@@ -647,6 +647,8 @@
     <sys:String x:Key="Str_History_Delete">স্ক্যান মুছুন</sys:String>
     <sys:String x:Key="Str_History_Rename">স্ক্যানের নাম পরিবর্তন...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">উপরে স্ক্রল করুন</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">আগের মাস</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">পরের মাস</sys:String>
     <sys:String x:Key="Str_Scroll_Down">নিচে স্ক্রল করুন</sys:String>
     <sys:String x:Key="Str_Scroll_Left">বাঁয়ে স্ক্রল করুন</sys:String>
     <sys:String x:Key="Str_Scroll_Right">ডানে স্ক্রল করুন</sys:String>

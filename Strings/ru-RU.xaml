@@ -673,6 +673,8 @@
     <sys:String x:Key="Str_History_Delete">Удалить сканирования</sys:String>
     <sys:String x:Key="Str_History_Rename">Переименовать сканирование...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Прокрутить вверх</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Предыдущий месяц</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Следующий месяц</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Прокрутить вниз</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Прокрутить влево</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Прокрутить вправо</sys:String>

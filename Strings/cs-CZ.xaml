@@ -645,6 +645,8 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_History_Delete">Odstranit skeny</sys:String>
     <sys:String x:Key="Str_History_Rename">Přejmenovat sken...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Posunout nahoru</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Předchozí měsíc</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Další měsíc</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Posunout dolů</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Posunout doleva</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Posunout doprava</sys:String>

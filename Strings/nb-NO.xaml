@@ -689,6 +689,8 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_History_Delete">Slett skanninger</sys:String>
     <sys:String x:Key="Str_History_Rename">Gi skanningen nytt navn...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rull opp</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Forrige måned</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Neste måned</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Rull ned</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Rull til venstre</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Rull til høyre</sys:String>

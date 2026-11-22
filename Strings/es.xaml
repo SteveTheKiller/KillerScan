@@ -647,6 +647,8 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_History_Delete">Eliminar escaneos</sys:String>
     <sys:String x:Key="Str_History_Rename">Cambiar nombre del escaneo...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Desplazar hacia arriba</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Mes anterior</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Mes siguiente</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Desplazar hacia abajo</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Desplazar hacia la izquierda</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Desplazar hacia la derecha</sys:String>

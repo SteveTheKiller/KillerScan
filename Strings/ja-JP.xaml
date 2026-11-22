@@ -658,6 +658,8 @@
     <sys:String x:Key="Str_History_Delete">スキャンを削除</sys:String>
     <sys:String x:Key="Str_History_Rename">スキャン名を変更...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">上へスクロール</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">前の月</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">次の月</sys:String>
     <sys:String x:Key="Str_Scroll_Down">下へスクロール</sys:String>
     <sys:String x:Key="Str_Scroll_Left">左へスクロール</sys:String>
     <sys:String x:Key="Str_Scroll_Right">右へスクロール</sys:String>

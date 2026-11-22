@@ -691,6 +691,8 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_History_Delete">Delete scans</sys:String>
     <sys:String x:Key="Str_History_Rename">Rename scan...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Scroll up</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Previous month</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Next month</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Scroll down</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Scroll left</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Scroll right</sys:String>

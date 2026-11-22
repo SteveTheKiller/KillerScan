@@ -689,6 +689,8 @@
     <sys:String x:Key="Str_History_Delete">Сканерлеулерді жою</sys:String>
     <sys:String x:Key="Str_History_Rename">Сканерлеу атын өзгерту...</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Жоғары айналдыру</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Алдыңғы ай</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Келесі ай</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Төмен айналдыру</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Солға айналдыру</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Оңға айналдыру</sys:String>
