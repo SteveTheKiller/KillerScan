@@ -341,7 +341,7 @@ namespace KillerFamily.Controls
 
             // The drawer: its own panel beside the card, its own shape and size, sliding out from behind the card's
             // right edge. It holds the tiles stashed away, two across and scrolling, under Reset to default and the
-            // red-hover close X that ends editing, the same X the windows close with.
+            // close X that ends editing, the same X the family's small windows close with.
             var drawerTiles = new Border { HorizontalAlignment = HorizontalAlignment.Left };
             var drawerHint = new TextBlock { Text = edit.HiddenHint, TextWrapping = TextWrapping.Wrap, FontSize = 11, Margin = new Thickness(4, 6, 4, 6), TextAlignment = TextAlignment.Center };
             drawerHint.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
@@ -648,16 +648,9 @@ namespace KillerFamily.Controls
                 on = on || ReferenceEquals(cursor, done);
                 if (on == doneHot) return;
                 doneHot = on;
-                if (on)
-                {
-                    done.SetResourceReference(Control.BackgroundProperty, "CaptionCloseHoverBrush");
-                    done.SetResourceReference(Control.ForegroundProperty, "CaptionCloseHoverFgBrush");
-                }
-                else
-                {
-                    done.Background = Brushes.Transparent;
-                    done.SetResourceReference(Control.ForegroundProperty, "DimTextBrush");
-                }
+                // Only the glyph's color: the style's own Foreground comes back when the hover ends.
+                if (on) done.SetResourceReference(Control.ForegroundProperty, "AboutCloseHoverFg");
+                else done.ClearValue(Control.ForegroundProperty);
             }
             bool Over(MouseEventArgs e, FrameworkElement el)
             {
@@ -1096,41 +1089,15 @@ namespace KillerFamily.Controls
             return b;
         }
 
-        // The windows' close X at a small button's size: red on hover (CaptionCloseHoverBrush), the pixel-art X on the
-        // flat 98SE theme. The card drives the hover itself while it holds the mouse.
-        private static Button CloseButton(string tip)
+        // The family's small-window close X (OverlayCloseButton with the AboutClose glyph, as the dialogs and About use):
+        // the glyph alone reddens on hover, never a filled red block, which is the main window's caption treatment and
+        // read wrong on a drawer floating over the app (Steve 2026-11-21). The card drives the hover itself while it
+        // holds the mouse (HotDone).
+        internal static Button CloseButton(string tip)
         {
-            var bd = new FrameworkElementFactory(typeof(Border), "Bd");
-            bd.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
-            bd.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
-            var glyph = new FrameworkElementFactory(typeof(ContentPresenter));
-            glyph.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
-            glyph.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-            glyph.SetResourceReference(UIElement.VisibilityProperty, "CaptionFontGlyphVisibility");
-            bd.AppendChild(glyph);
-            var pixels = new FrameworkElementFactory(typeof(System.Windows.Shapes.Path));
-            pixels.SetValue(FrameworkElement.WidthProperty, 10.0);
-            pixels.SetValue(FrameworkElement.HeightProperty, 9.0);
-            pixels.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
-            pixels.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-            pixels.SetValue(UIElement.IsHitTestVisibleProperty, false);
-            pixels.SetValue(UIElement.SnapsToDevicePixelsProperty, true);
-            pixels.SetValue(RenderOptions.EdgeModeProperty, EdgeMode.Aliased);
-            pixels.SetValue(System.Windows.Shapes.Shape.FillProperty, new TemplateBindingExtension(Control.ForegroundProperty));
-            pixels.SetValue(System.Windows.Shapes.Path.DataProperty, Geometry.Parse("M0,0h2v1h-2z M8,0h2v1h-2z M1,1h2v1h-2z M7,1h2v1h-2z M2,2h2v1h-2z M6,2h2v1h-2z M3,3h4v1h-4z M4,4h2v1h-2z M3,5h4v1h-4z M2,6h2v1h-2z M6,6h2v1h-2z M1,7h2v1h-2z M7,7h2v1h-2z M0,8h2v1h-2z M8,8h2v1h-2z"));
-            pixels.SetResourceReference(UIElement.VisibilityProperty, "CaptionDrawnGlyphVisibility");
-            var grid = new FrameworkElementFactory(typeof(Grid));
-            grid.AppendChild(bd);
-            grid.AppendChild(pixels);
-            var b = new Button
-            {
-                Content = "\uE8BB", ToolTip = tip, Width = 22, Height = 22, Padding = new Thickness(0), FontSize = 10,
-                FontFamily = new FontFamily("Segoe MDL2 Assets"), Cursor = Cursors.Hand, Background = Brushes.Transparent,
-                Focusable = true, Template = new ControlTemplate(typeof(Button)) { VisualTree = grid },
-            };
-            b.SetResourceReference(Control.ForegroundProperty, "DimTextBrush");
-            b.MouseEnter += (_, _) => { b.SetResourceReference(Control.BackgroundProperty, "CaptionCloseHoverBrush"); b.SetResourceReference(Control.ForegroundProperty, "CaptionCloseHoverFgBrush"); };
-            b.MouseLeave += (_, _) => { b.Background = Brushes.Transparent; b.SetResourceReference(Control.ForegroundProperty, "DimTextBrush"); };
+            var b = new Button { ToolTip = tip, Width = 22, Height = 22, Padding = new Thickness(0), Focusable = true };
+            b.SetResourceReference(FrameworkElement.StyleProperty, "OverlayCloseButton");
+            b.SetResourceReference(ContentControl.ContentProperty, "AboutCloseGlyph");
             AutomationProperties.SetName(b, tip);
             return b;
         }
