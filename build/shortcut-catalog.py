@@ -1,4 +1,4 @@
-"""Print website shortcut data from the application's one binding table. --check verifies it."""
+"""Print website shortcut data from the application's one binding table. --check verifies it, --write rebuilds it."""
 from pathlib import Path
 import json,re,sys,xml.etree.ElementTree as ET
 
@@ -27,5 +27,8 @@ target=root/'scan-landing/shortcuts.generated.js'
 if '--check' in sys.argv:
     assert target.read_text(encoding='utf-8')==output,'Regenerate shortcuts.generated.js from the current app table.'
     print(f'PASS: {len(entries)} bindings and {len(locales)} locales match the app shortcut table.')
+elif '--write' in sys.argv:
+    target.write_text(output,encoding='utf-8',newline='')
+    print(f'Wrote {len(entries)} bindings in {len(locales)} locales to {target.name}.')
 else:
     sys.stdout.buffer.write(output.encode('utf-8'))
