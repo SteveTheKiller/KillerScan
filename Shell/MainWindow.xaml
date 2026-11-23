@@ -865,7 +865,7 @@
               Margin="{DynamicResource OverlayFrameBleed}"
               Background="#88000000" MouseLeftButtonDown="ShortcutsOverlay_Click">
             <Grid x:Name="ShortcutCardGrid" MaxWidth="420" Margin="24"
-                  HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
                   MouseLeftButtonDown="ShortcutsCard_Click">
                 <Border Background="{DynamicResource OverlayWindowBrush}" CornerRadius="{DynamicResource PanelCornerRadius}" IsHitTestVisible="False">
                     <Border.Effect>
