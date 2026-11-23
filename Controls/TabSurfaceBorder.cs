@@ -248,6 +248,24 @@ namespace KillerScan.Controls
             border.Background = brush;
         }
 
+        /// <summary>
+        /// A tab is never a motif surface of its own: tabInk inside it carries the active tab's ink, and an inactive tab
+        /// is see-through. ThemeMotif marks any element that loads painting the plain menu brush as a popup surface
+        /// (OnPopupContentLoaded), and an active tab that reloads while its face is that brush (a drag between slots, a
+        /// pane rebuilt) got marked. The popup piece then repainted over every Background the tab set, so it stayed a
+        /// flat gray face with a stray piece of ink behind the icon, wherever it moved, until it was closed. Undo the mark
+        /// and put the tab's own face back.
+        /// </summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property != ThemeMotif.PartProperty || e.NewValue is not MotifPart part || part == MotifPart.None) return;
+            ClearValue(ThemeMotif.PartProperty);
+            ClearValue(ThemeMotif.BaseBrushProperty);
+            _blend = null;
+            Refresh(this, e);
+        }
+
         private sealed class Blend
         {
             public readonly Brush Menu, Content;
