@@ -155,7 +155,7 @@ internal static class ReleaseUiTests
             CaptureSettings("SlSI-narrow", 800);
             window.GetType().GetMethod("ApplyAppScale", Instance)!.Invoke(window, new object[] { 1.5, false });
             CaptureSettings("SlSI-scale150");
-            Console.WriteLine("PASS: scan settings button, menu, profile JSON, defaults, dependencies, 14 themes and 20 locales.");
+            Console.WriteLine("PASS: scan settings button, menu, profile JSON, defaults, dependencies, 14 themes and 22 locales.");
             Console.WriteLine("Offscreen scan settings UI: " + output);
             return;
         }
@@ -307,7 +307,7 @@ internal static class ReleaseUiTests
         var sheet = new RenderTargetBitmap(columns * 370, rows * 370, 96, 96, PixelFormats.Pbgra32);
         sheet.Render(drawing);
         Save(sheet, Path.Combine(output, "ButtonStates.png"));
-        Console.WriteLine("PASS: 45 theme/accent states, 20 locales, new-language scaling, services and topology rendered.");
+        Console.WriteLine("PASS: 45 theme/accent states, 22 locales, new-language scaling, services and topology rendered.");
         Console.WriteLine("Offscreen release UI: " + output);
     }
 

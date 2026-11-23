@@ -16,9 +16,11 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - `Strings/it-IT.xaml` - Italian
 - `Strings/ja-JP.xaml` - Japanese
 - `Strings/kk-KZ.xaml` - Kazakh
+- `Strings/ko-KR.xaml` - Korean
 - `Strings/pl-PL.xaml` - Polish
 - `Strings/ru-RU.xaml` - Russian
 - `Strings/sl-SI.xaml` - Slovenian
+- `Strings/sv-SE.xaml` - Swedish
 - `Strings/tr-TR.xaml` - Turkish
 - `Strings/nb-NO.xaml` - Norwegian (Bokmål)
 - `Strings/pt-BR.xaml` - Portuguese (Brazil)
@@ -54,7 +56,7 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 ## Notes
 
 - Missing keys always fall back to `Strings/en-US.xaml`, so you never have to keep a file fully in sync.
-- The Chinese and Bengali files are a machine-assisted first pass - native corrections are very welcome.
+- The Chinese, Bengali, Swedish and Korean files are a machine-assisted first pass - native corrections are very welcome.
 
 ## Questions
 

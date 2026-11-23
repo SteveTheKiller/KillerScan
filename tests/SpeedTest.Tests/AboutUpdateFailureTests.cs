@@ -25,7 +25,7 @@ internal static class AboutUpdateFailureTests
         Require(dir != null, "The string tables are found.");
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         var tables = Directory.GetFiles(Path.Combine(dir!, "Strings"), "*.xaml");
-        Require(tables.Length == 20, "All 20 string tables are checked.");
+        Require(tables.Length == 22, "All 22 string tables are checked.");
         foreach (var table in tables)
         {
             var strings = XDocument.Load(table).Descendants()

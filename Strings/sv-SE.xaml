@@ -1,0 +1,772 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Svenska (sv-SE) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">Nätverksskanner</sys:String>
+    <sys:String x:Key="Str_TT_Language">Språk</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">Rulla över ordmärket för att ändra appens storlek</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">Visa eller dölj nätverkskortet och länkhastigheten</sys:String>
+    <sys:String x:Key="Str_Light_Idle">Inget har skannats än</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">Skannar</sys:String>
+    <sys:String x:Key="Str_Light_Deep">Djupskanning pågår</sys:String>
+    <sys:String x:Key="Str_Light_Done">Skanningen är klar</sys:String>
+    <sys:String x:Key="Str_TT_Export">Exportera</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">TEMA</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">ACCENT</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">Subnät</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">Skanna</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">Djupskanna</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">Lokal</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">Gateway</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">Stoppa</sys:String>
+    <sys:String x:Key="Str_Status_Ready">Klar - {0} OUI-tillverkare inlästa</sys:String>
+    <sys:String x:Key="Str_Count_Found">{0} enheter hittades</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">{0} enhet hittades</sys:String>
+    <sys:String x:Key="Str_Count_Shown">{0} av {1} visas</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">Upptäckta enheter</sys:String>
+    <sys:String x:Key="Str_Topology_Title">Nätverkstopologi</sys:String>
+    <sys:String x:Key="Str_Topology_Role">Roll</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">Ordna topologin efter</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">Växla topologins ordning</sys:String>
+    <sys:String x:Key="Str_History_Title">Skanningshistorik</sys:String>
+    <sys:String x:Key="Str_History_Empty">Inga slutförda skanningar än.</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">Skanningshistoriken kunde inte läsas. Filen lämnades orörd.</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">Skanningshistoriken kunde inte läsas, så den visas inte och nya skanningar läggs inte till i den.&#10;&#10;{0}&#10;&#10;Filen lämnades orörd: {1}&#10;Stäng andra KillerScan-fönster, eller flytta undan filen för att börja en ny historik. Försöka igen?</sys:String>
+    <sys:String x:Key="Str_History_Change">Ändring</sys:String>
+    <sys:String x:Key="Str_History_Added">Tillagd</sys:String>
+    <sys:String x:Key="Str_History_Removed">Saknas</sys:String>
+    <sys:String x:Key="Str_History_Changed">Ändrad</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">Första skanningen av det här målet. Alla enheter är nya.</sys:String>
+    <sys:String x:Key="Str_History_Summary">{0} tillagda, {1} saknas, {2} ändrade</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">Ändringar</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">Alla enheter</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">{0} enheter i den här skanningen</sys:String>
+    <sys:String x:Key="Str_TT_Topology">Visa eller dölj nätverkstopologin</sys:String>
+    <sys:String x:Key="Str_Topology_Network">Lokalt nätverk</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">Härledd anslutning</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">Skanna nätverket för att lägga till upptäckta enheter.</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">Filtrera enheter...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">Exportera som CSV</sys:String>
+    <sys:String x:Key="Str_Export_Html">Exportera som HTML</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">Exportera topologin som PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">Exportera som transparent PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">Exportera till JPG</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">Exportera till HTML</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">Exportera korten som PNG</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">Exportera sessionen till TXT</sys:String>
+    <sys:String x:Key="Str_Filter_Text">Textfil</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">JPEG-bild</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">Exportera tjänster som CSV</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">IP-adress</sys:String>
+    <sys:String x:Key="Str_Col_Host">Värdnamn</sys:String>
+    <sys:String x:Key="Str_Col_Mac">MAC-adress</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">Tillverkare</sys:String>
+    <sys:String x:Key="Str_Col_Type">Typ</sys:String>
+    <sys:String x:Key="Str_Col_Ports">Öppna portar</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">Skanna om IP</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">Skanna om IP-adresser</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">Kopiera IP-adress</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">Kopiera MAC-adress</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">Kopiera värdnamn</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">Öppna i webbläsare</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">SSH som...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">Ange enhetstyp</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">Rensa åsidosättning</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">Åtkomst</sys:String>
+    <sys:String x:Key="Str_Access_None">Inga öppna portar registrerade</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">Kopiera adress</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">svarade {0}</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">begär inloggning</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">begär inloggning ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">inloggningssida</sys:String>
+    <sys:String x:Key="Str_Access_Banner">banner mottagen</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">port öppen</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">Webbservern svarade HTTP {0} på den här adressen.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">Den bad om inloggningsuppgifter. KillerScan skickade inga.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">Sidan har ett lösenordsfält, så det är en inloggningssida. Om en inloggning skulle fungera är inte känt.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">Om den kräver inloggning är inte känt.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">SSH-servern skickade sin banner. Ingen inloggning försöktes.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">Porten tog emot en anslutning. Protokollet gissas utifrån portnumret.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">Sedd {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">Ingen app öppnar det här protokollet, så ett klick kopierar adressen.</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">Varför den här typen?</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">Låg säkerhet</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">Medelhög säkerhet</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">Hög säkerhet</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">Angiven manuellt</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">inga belägg registrerade</sys:String>
+    <sys:String x:Key="Str_Rec_None">Inga belägg registrerades för den här enheten.</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">Belägg</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">Också möjligt</sys:String>
+    <sys:String x:Key="Str_Rec_More">och {0} till</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">En annan typ fick nästan lika högt resultat, så säkerheten sänktes.</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">Automatiskt resultat: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">Säkerheten anger hur väl beläggen passar typen. Den är ingen sannolikhet, och en enhet kan uppge vad som helst om sig själv.</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">Namn</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">MAC-tillverkare</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">Öppna portar</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">Webbsida</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">TLS-certifikat</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">SSH-banner</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">NetBIOS-namn</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">mDNS-tjänst</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">UPnP-server</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows använder den som standardgateway</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows använder den som standardgateway och DNS-server</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">En privat (slumpmässig) MAC-adress och få öppna portar, typiskt för telefoner och surfplattor</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">Port 22 (SSH) är öppen</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">Portar för Windows fildelning eller Fjärrskrivbord är öppna</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">En webbport är öppen</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">En MAC-adress från en datortillverkare och inga öppna portar, typiskt för en dator i viloläge</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">Svarar på nätverket men har inga öppna portar, typiskt för smarta hem-enheter</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">Inget identifierande hittades</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">Har öppna portar, men inga som matchar en känd typ</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">Anslut till {0} via SSH</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">Kontot att logga in som. KillerScan kommer ihåg det för den här enheten, så du får bara frågan en gång. Lämna fältet tomt för att låta SSH-klienten bestämma.</sys:String>
+    <sys:String x:Key="Str_Ssh_User">ANVÄNDARNAMN</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">Anslut</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">Avbryt</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">Mörkt</sys:String>
+    <sys:String x:Key="Str_Theme_Light">Ljust</sys:String>
+    <sys:String x:Key="Str_Theme_Black">Svart</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">Blod</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">Girighet</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotisk</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplasma</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">Förfall</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">Olust</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">Gravkammare</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">Sorg</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">Filmkorn</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">VERSION</sys:String>
+    <sys:String x:Key="Str_About_Publisher">UTGIVARE</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">TUMAVTRYCK</sys:String>
+    <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
+    <sys:String x:Key="Str_About_Db">TILLVERKARDATABAS</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">Uppdatera från de senaste registren</sys:String>
+    <sys:String x:Key="Str_About_DbHint">Från Wiresharks OUI-lista.</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} poster</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">uppdaterad {0}</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">medföljer appen</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ARP- och IP-svep med tillverkaruppslag, enhetsklassificering och en sorterbar HTML-export med teman. Ett </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">-verktyg.</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">Söker efter värdar på {0}...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">Slår upp {0} MAC-adresser...</sys:String>
+    <sys:String x:Key="Str_St_Probing">Undersöker {0} aktiva värdar...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">Slår upp {0} värdar...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">Skanningen är klar - {0} enheter hittades</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">Skanningen är klar - {0} enhet hittades</sys:String>
+    <sys:String x:Key="Str_St_Ready">Klar</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">Skanningen avbröts</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">Djupskannar {0} ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">Omskanningen är klar - {0} värd(ar) uppdaterade</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">Omskanningen är slutförd - {0} av {1} värd(ar) uppdaterade, {2} svarade inte</sys:String>
+    <sys:String x:Key="Str_St_Exported">Exporterad till {0}</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">Åsidosättning angiven: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">Åsidosättningen rensad för {0}</sys:String>
+    <sys:String x:Key="Str_St_AppSize">Appstorlek {0} %</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">Inte ett giltigt mål: "{0}" - använd 192.168.1.0/24, 192.168.1.7 eller 192.168.1.10-50, avgränsade med kommatecken</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">Det är {0} adresser - för många för en skanning (gräns {1}). Begränsa intervallet eller skanna det i delar.</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">Ange ett subnät, en adress eller ett intervall att skanna</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">PORTABEL</sys:String>
+    <sys:String x:Key="Str_TT_Portable">Portabelt läge - installera KillerScan</sys:String>
+    <sys:String x:Key="Str_InstallBtn">Installera KillerScan</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">Installera för alla användare (kräver administratör)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">Installeras i Program Files för alla konton på den här datorn. Windows ber om behörighet.</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">Vill du installera KillerScan i din användarprofil?</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">Vill du installera KillerScan för alla användare på den här datorn?</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan är redan installerat för alla användare på den här datorn, så den kopian uppdateras. Windows ber om behörighet.</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">Installationen avbröts</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">Återställ</sys:String>
+    <sys:String x:Key="Str_Sys_Move">Flytta</sys:String>
+    <sys:String x:Key="Str_Sys_Size">Storlek</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">Minimera</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">Maximera</sys:String>
+    <sys:String x:Key="Str_Sys_Close">Stäng</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">Kortkommandon (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">Visa skanningshistorik</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Dölj skanningshistorik</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">Kortkommandon</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">LISTA</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">TANGENTBORD</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">Fullständig guide &amp; instruktioner online</sys:String>
+    <sys:String x:Key="Str_KS_Views">VYER</sys:String>
+    <sys:String x:Key="Str_KS_Scan">SKANNING</sys:String>
+    <sys:String x:Key="Str_KS_Device">ENHETER</sys:String>
+    <sys:String x:Key="Str_KS_Topology">TOPOLOGI</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">VERKTYGSFÄLT</sys:String>
+    <sys:String x:Key="Str_KS_App">APP</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">Starta eller stoppa en skanning</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">Avbryt skanningen eller stäng det här</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">Djupskanna om de markerade värdarna</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">Gå till subnätrutan</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">Markera alla enheter</sys:String>
+    <sys:String x:Key="Str_Sc_Export">Spara enheter som CSV</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">Öppna den markerade enheten i en webbläsare</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">Pinga den markerade enheten</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">Öppna Fjärrskrivbord till den markerade enheten</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">Anslut till den markerade enheten via SSH</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">Välj ett SSH-konto och anslut</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">Kopiera den markerade IP-adressen</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">Kopiera den markerade MAC-adressen</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">Kopiera det markerade värdnamnet</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">Öppna alla åtgärder för den markerade enheten</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">Gör appen större</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">Gör appen mindre</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">Återställ appens storlek</sys:String>
+    <sys:String x:Key="Str_Sc_Help">Visa eller dölj kortkommandon</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">Visa enheter</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">Visa terminalen</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">Visa den markerade enheten i Anslutningsövervakning</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">Klipp ut</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">Kopiera</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">Klistra in</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">Markera allt</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">Åtgärder</sys:String>
+    <sys:String x:Key="Str_Card_Browser">Webbläsare</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">Diagnostik</sys:String>
+    <sys:String x:Key="Str_Card_Devices">{0} enheter</sys:String>
+    <sys:String x:Key="Str_Card_Services">{0} tjänster</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">Slutpunkt</sys:String>
+    <sys:String x:Key="Str_Card_Port">Port</sys:String>
+    <sys:String x:Key="Str_Card_Open">Öppna</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Redigera</sys:String>
+    <sys:String x:Key="Str_Card_Export">Exportera</sys:String>
+    <sys:String x:Key="Str_Card_Details">Detaljer</sys:String>
+    <sys:String x:Key="Str_Card_Rename">Byt namn</sys:String>
+    <sys:String x:Key="Str_Card_Check">Kontrollera</sys:String>
+    <sys:String x:Key="Str_Card_Reset">Återställ</sys:String>
+    <sys:String x:Key="Str_Card_Remove">Ta bort</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">Kopiera allt</sys:String>
+    <sys:String x:Key="Str_Card_Clear">Rensa</sys:String>
+    <sys:String x:Key="Str_Sc_About">Öppna fönstret Om</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">Appens storlek följer också mushjulet över ordmärket.</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">Håll ned Ctrl / Shift / Alt för att förhandsgranska ett lager</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">Om KillerScan</sys:String>
+    <sys:String x:Key="Str_TT_About">Om KillerScan</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">ALIAS </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(inte signerad eller kedjan misslyckades)</sys:String>
+    <sys:String x:Key="Str_About_Computing">beräknar...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">SSH-konto</sys:String>
+    <sys:String x:Key="Str_Btn_Install">Installera</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- Genväg på Start-menyn</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- Visas under Lägg till/ta bort program</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">Söker efter nyare tillverkardata...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">Laddar ned tillverkardata...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">Provar reservkälla...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">Uppdateringen misslyckades - nedladdningen blockerades eller var tom. Din lista är oförändrad.</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">Den senaste datan hade {0} poster, färre än dina nuvarande {1}. Din lista behölls.</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">Databasen är redan uppdaterad ({0} poster).</sys:String>
+    <sys:String x:Key="Str_Db_Updated">Uppdaterad till {0} poster.</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">Det gick inte att spara databasen: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">Uppdateringen misslyckades: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">Uppdatering tillgänglig: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Den nedladdade uppdateringen kunde inte verifieras och har tagits bort. Inget installerades.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Uppdateringen kunde inte starta.&#10;{0}&#10;&#10;Vill du öppna sidan med versioner och ladda ned den själv?</sys:String>
+    <sys:String x:Key="Str_About_Downloading">Laddar ned...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">Ladda ned och installera {0} {1}?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">Appen stängs och öppnas igen automatiskt.</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">Sök efter uppdateringar vid start</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">Visa kortkommandon i menyer</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} är tillgänglig</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">Vill du ladda ned och installera den nu? Appen stängs och öppnas igen automatiskt.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">Uppdatera</sys:String>
+    <sys:String x:Key="Str_About_NotNow">Inte nu</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Sök alltid vid start</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">installationskonflikt</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för den aktuella användaren nu?
+
+Dina inställningar tas inte bort.</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för alla användare nu?
+
+Dina inställningar tas inte bort.</sys:String>
+    <sys:String x:Key="Str_Install_Failed">Installationen misslyckades:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">Avinstallera</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">Vill du avinstallera KillerScan från den här datorn?</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">Avinstallationen kunde inte begära administratörsåtkomst:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan har avinstallerats.</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan är fortfarande öppet. Stäng alla KillerScan-fönster och välj sedan Försök igen.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Försök igen</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">Kopian av KillerScan för alla användare är öppen i ett annat fönster eller en annan session, så den togs inte bort. Stäng den och starta KillerScan igen.</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">Kopian av KillerScan för alla användare kunde inte tas bort (fel {0}).</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">Exportfel: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">Skanningsfel: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">CSV-fil</sys:String>
+    <sys:String x:Key="Str_Filter_Html">HTML-rapport</sys:String>
+    <sys:String x:Key="Str_Filter_Png">PNG-bild</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">Ethernet</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(Slumpmässig)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Rep_Title">KillerScan-rapport</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">Accent</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">Subnät</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">Skannat</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">enheter</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">Uppdaterad senare</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">Delvis uppdatering</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">Skapad av</sys:String>
+    <sys:String x:Key="Str_Accent_Red">Röd</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">Orange</sys:String>
+    <sys:String x:Key="Str_Accent_Green">Grön</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">Blågrön</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">Blå</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">Lila</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">Gul</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">Magenta</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">Router</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">Router/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">Switch/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">Nätverk</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">Server</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">Skrivare</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">Smart-tv</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">Mediaspelare</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">Apple-enhet</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">Mobil</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">Kamera</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">Hypervisor</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">DNS-server</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">Webbenhet</sys:String>
+    <sys:String x:Key="Str_Dev_Other">Övrigt</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">Okänd</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">Öppna</sys:String>
+    <sys:String x:Key="Str_Btn_Save">Spara</sys:String>
+    <sys:String x:Key="Str_Btn_Select">Markera</sys:String>
+    <sys:String x:Key="Str_Col_Modified">ändrad</sys:String>
+    <sys:String x:Key="Str_Col_Name">namn</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">Namn</sys:String>
+    <sys:String x:Key="Str_Col_Size">storlek</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">Alla filer</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">Filnamn:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">Filtyp:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">Platser</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">Inget här matchar den aktuella filtypen.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">Ingen förhandsgranskning tillgänglig</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">Filen finns inte.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">Mappen finns inte.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">Ange ett giltigt filnamn eller en giltig sökväg.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">Vill du ersätta {0}?</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">Ersätt</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">Förhandsgranskning</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">Fäst på platser</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">Ta bort från platser</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">Skrivbord</sys:String>
+    <sys:String x:Key="Str_QA_Documents">Dokument</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">Hämtade filer</sys:String>
+    <sys:String x:Key="Str_QA_Home">Hem</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} mapp(ar), {1} fil(er)</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">Senaste platser</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">Visa dolda objekt och systemobjekt</sys:String>
+    <sys:String x:Key="Str_TT_Up">Upp en mapp</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">Detaljvy</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">Ikonvy</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">Listvy</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">Byt namn på enhet</sys:String>
+    <sys:String x:Key="Str_Rename_Label">Namn:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">Spara</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">Rensa manuellt namn</sys:String>
+    <sys:String x:Key="Str_Trust_Device">Godkänd enhet</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">Grön: godkänd. Gul: ny sedan platsens baslinje. Grå: känd, inte godkänd.</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">Betrodd baslinje skapad med {0} enheter.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">Baslinje angiven: {0} enheter är nu kända. Ingen är godkänd än.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">Baslinje angiven: {0} enhet är nu känd. Den är inte godkänd än.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">Varning: {0} okända enheter hittades.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">Varning: {0} okänd enhet hittades.</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">Nya sedan platsens baslinje:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">och {0} till</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">Högerklicka på en enhet för att godkänna den.</sys:String>
+    <sys:String x:Key="Str_Loc_Title">Plats</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">Tillfällig skanning</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">Ej tilldelad</sys:String>
+    <sys:String x:Key="Str_Loc_New">Ny plats...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">Ny plats</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ Ny</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">Sparade skanningar</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">Spara skanning</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">Nål</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">Hem</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">Kontor</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">Butik</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">Skola</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">Serverrum</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">Moln</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">Wi-Fi-punkt</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">Redigera plats...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">Hantera platser...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">Platser</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (aktuell)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">Byt till den här platsen</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">Ta bort plats...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">Ta bort plats</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">Vill du ta bort {0}? Dess sparade skanningar, enhetsnamn, godkännanden och historik försvinner ur KillerScan. Filerna sparas i mappen "deleted" under Platser, så att de kan återställas.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">Ta bort</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">Ta bort skanning</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">Det finns redan en sparad skanning med namnet {0}. Välj ett annat namn.</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">Stoppa skanningen innan du byter plats.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} togs bort i ett annat fönster. Välj Spara resultat på plats om du vill behålla de här resultaten.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">Den här platsfilen är större än {0} MB, vilket är mer än KillerScan importerar.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">Vill du förkasta de här resultaten?</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">De här resultaten från Tillfällig skanning är inte sparade någonstans. Om du byter plats rensas de. Välj Spara resultat på plats i stället om du vill behålla dem.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">Förkasta</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">Platser kunde inte konfigureras, så KillerScan använder dina befintliga enheter, sparade skanningar och historik som tidigare.&#10;&#10;{0}&#10;&#10;Inget ändrades eller togs bort. KillerScan försöker igen nästa gång appen startar.</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">Anteckningar (Ctrl+Enter sparar)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">Router (gatewayns MAC):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">Ingen än. När en skanning sparas här kommer platsen ihåg dess router.</sys:String>
+    <sys:String x:Key="Str_Loc_Export">Exportera plats...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">Sparar platsens namn, anteckningar, sparade skanningar, enhetsnamn, godkännanden, kända enheter, enhetstyper och historik i en fil som du kan importera på en annan dator.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">Exportera</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">Ta med sparade SSH-användarnamn (lösenord sparas aldrig)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">Importera plats...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">Platsen {0} importerades.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">Platsen kunde inte importeras. Inget lades till.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">KillerScan-plats</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">Det här nätverkets gateway har setts i {0}. Vill du byta till den platsen?</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">Det här nätverkets gateway har setts i mer än en plats: {0}. Välj en med platsknappen.</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">Byt</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">Stäng</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">Nätverkskortet är inte anslutet</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">Den här skanningen är inställd på att använda {0}, som inte är anslutet. Vill du skanna med det nätverkskort som Windows väljer i stället?</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0} finns inte i nätverket för {1} ({2}), och Windows dirigerar inte trafiken via {1}. Välj Automatiskt under Nätverkskort för att skanna det.</sys:String>
+    <sys:String x:Key="Str_Rep_Location">Plats</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">Nätverkskort</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">Spara resultat på plats</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">Tillfällig skanning, inte sparad. Välj Spara skanning för att behålla den.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} togs bort i ett annat fönster, så inget flyttades. Välj en annan plats.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">Inget flyttades, eftersom historikgränsen på {0} skulle ta bort den här skanningen direkt. Höj gränsen eller spara på en annan plats.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">Allt kunde inte sparas i {0}, så resultaten blir kvar här. Spara dem igen för att slutföra.</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">{0} enheter, {1} med öppna portar</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">Övervakar {0} mål, {1} svarar inte</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} kl. {1}, {2} enheter registrerade</sys:String>
+    <sys:String x:Key="Str_Services_Title">Tjänster</sys:String>
+    <sys:String x:Key="Str_Services_Service">Tjänst</sys:String>
+    <sys:String x:Key="Str_Watch_Title">Anslutningsövervakning</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">IP-adresser (upp till 16, avgränsade med kommatecken)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">Start</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">Stoppa</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">Kontrollerar ICMP varannan sekund. Uteblivet svar kan bero på filtrering och behöver inte betyda ett avbrott.</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">Ange 1 till 16 giltiga IP-adresser.</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">Svar</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">Inget svar</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">Väntar</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">Skickade</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">Förlust</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">Senaste / medel (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">Senaste ändring</sys:String>
+    <sys:String x:Key="Str_Watch_Events">Senaste ändringar</sys:String>
+    <sys:String x:Key="Str_Export_Txt">Exportera som TXT</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">Rensa loggen</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">Kopiera adress</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">Återställ statistik</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">Sluta övervaka det här målet</sys:String>
+    <sys:String x:Key="Str_Trace_Run">Spåra rutt</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">Hopp {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">Inget svar</sys:String>
+    <sys:String x:Key="Str_Diag_Working">Kontrollerar</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">Kontrollera igen</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">Välj ett kort för att köra kontroller mot det målet.</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">Stoppad</sys:String>
+    <sys:String x:Key="Str_Diag_Title">Enhetsdiagnostik</sys:String>
+    <sys:String x:Key="Str_Diag_Run">Kör kontroller</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">Kontrollerar DNS, ICMP, den lokala rutten och vanliga eller tidigare upptäckta TCP-portar. En misslyckad kontroll bevisar inte att enheten är offline.</sys:String>
+    <sys:String x:Key="Str_Diag_Check">Kontroll</sys:String>
+    <sys:String x:Key="Str_Diag_Result">Resultat</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">Omvänd DNS</sys:String>
+    <sys:String x:Key="Str_Diag_Match">Framåt-DNS stämmer</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">Framåt-DNS stämmer inte</sys:String>
+    <sys:String x:Key="Str_Diag_Route">Lokal rutt</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">Gränssnitt: {0}; nästa hopp: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">På länken</sys:String>
+    <sys:String x:Key="Str_Diag_Open">Ansluten</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">Inget svar eller anslutningen nekades</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">Inte tillgänglig</sys:String>
+    <sys:String x:Key="Str_Diag_Select">Välj en enhet först.</sys:String>
+    <sys:String x:Key="Str_Diag_Error">Kontrollerna kunde inte slutföras.</sys:String>
+    <sys:String x:Key="Str_Diag_Time">Kontrollerad</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">Om du startar igen rensas de tidigare resultaten.</sys:String>
+    <sys:String x:Key="Str_Watch_Add">Övervaka enhet</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">Ny skanning</sys:String>
+    <sys:String x:Key="Str_View_Devices">Enheter</sys:String>
+    <sys:String x:Key="Str_View_Topology">Topologi</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">Anslutningsövervakning</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">Terminal</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">Flikar överst</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">Flikar nederst</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">Terminalen kunde inte ta emot så mycket indata på en gång, så det skickades inte.</sys:String>
+    <sys:String x:Key="Str_Term_Copy">Kopiera</sys:String>
+    <sys:String x:Key="Str_Term_Paste">Klistra in</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">Markera allt</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">Kopiera allt</sys:String>
+    <sys:String x:Key="Str_Term_Clear">Rensa</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">Något körs i terminalen. Vill du stoppa det och starta {0} i stället?</sys:String>
+    <sys:String x:Key="Str_Term_Replace">Stoppa och starta</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">Vill du klistra in flera rader?</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">Texten har {0} rader. Om den klistras in här körs varje rad så snart den kommer fram.</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">Esc för att stoppa</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">Dela fönsterrutor</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">Flytta till den andra rutan</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">Stäng flik</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">Nästa flik</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">Öppna i flik</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">Öppna bredvid</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">Öppna i separat fönster</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">Processen avslutades ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">Det gick inte att starta terminalen: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">Det gick inte att kopiera till Urklipp. Försök igen.</sys:String>
+    <sys:String x:Key="Str_KS_Base">Bas</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">Mät nedladdning, uppladdning och latens under belastning.</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">Tryck på Enter för att starta eller Esc för att avbryta.</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">Ooklas speedtest CLI är inte installerat.</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan kan ladda ned det från install.speedtest.net (cirka 4 MB), eller köra sitt eget HTTP-genomströmningstest i stället, som inte installerar något.</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">Ladda ned Ookla CLI? (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">Nedladdningen misslyckades: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">Server</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">Internetleverantör</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">Latens</sys:String>
+    <sys:String x:Key="Str_Speed_Download">Nedladdning</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">Uppladdning</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">jitter</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">Kör det inbyggda HTTP-genomströmningstestet. Värdena är ungefärliga och inte ett officiellt resultat från speedtest.net.</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">inget svar</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">Testet kunde inte slutföras: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">Testserverns URL</sys:String>
+    <sys:String x:Key="Str_Speed_Start">Starta test</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">Stoppa test</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">Latens i vila</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">Latens under belastning</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">Ange en URL till en testserver och starta sedan testet. Det kan överföra upp till 6 GiB.</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">Värmer upp</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">Testet är klart</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">Testet avbröts</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">Datagränsen nåddes; mättiden förkortades.</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">Kopiera resultat</sys:String>
+    <sys:String x:Key="Str_Speed_Error">Testet misslyckades: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">Ange en HTTPS-URL till en testserver.</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">Anslutningar</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">Överfört</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">Inte uppmätt</sys:String>
+    <sys:String x:Key="Str_Speed_Run">Testar</sys:String>
+    <sys:String x:Key="Str_Speed_Native">Mäter genomströmning och HTTP-svarstid till den valda servern. Resultaten beror på den rutten och servern.</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">Testservern svarade inte i tid.</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">Det gick inte att ansluta till testservern.</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">Testservern kunde inte upprätta en säker anslutning.</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">Testservern är upptagen. Försök igen senare.</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">Testservern returnerade ett ogiltigt svar.</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare blockerade testet med en säkerhetskontroll.</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">Detaljer: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">Överföringen misslyckades. Kontrollera anslutningen och försök igen.</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">Det gick inte att kopiera resultaten. Försök igen.</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">Något körs i terminalen. Vill du stoppa det och köra hastighetstestet i stället?</sys:String>
+    <sys:String x:Key="Str_Term_Font">Teckensnitt och storlek</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">Topologiinställningar</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">Mönster</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">Orientering</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">Rutstorlek</sys:String>
+    <sys:String x:Key="Str_Topology_Font">Teckensnitt</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">Teckenstorlek</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">Hierarki</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">Radiell</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">Uppifrån och ned</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">Vänster till höger</sys:String>
+    <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
+    <sys:String x:Key="Str_Topology_Links">Visa anslutningar</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">Återställ topologiinställningar</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">Kopiera slutpunkt</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">Kopiera tjänstnamn</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">Kopiera port</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">Jämfört med {0}</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">Kopiera sparade enhetsdetaljer</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">Växla historikvy</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">Snabbmeny</sys:String>
+    <sys:String x:Key="Str_History_Settings">Historikinställningar</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">Visa alla platser</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">Behåll skanningar i</sys:String>
+    <sys:String x:Key="Str_History_Days">dagar</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">Behåll de senaste</sys:String>
+    <sys:String x:Key="Str_History_Scans">skanningarna</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">Spara alla skanningar</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">Ange 1-36500 dagar eller ett positivt antal skanningar.</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">Det här tar bort {0} sparade skanningar permanent. Vill du tillämpa inställningarna?</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">Det gick inte att spara historikinställningarna: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">Skanningsjämförelse: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">Ta bort skanningar</sys:String>
+    <sys:String x:Key="Str_History_Rename">Byt namn på skanning...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">Rulla uppåt</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Föregående månad</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Nästa månad</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">Rulla nedåt</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">Rulla åt vänster</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">Rulla åt höger</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">Sida upp</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">Sida ned</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">Sida åt vänster</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">Sida åt höger</sys:String>
+    <sys:String x:Key="Str_SaveFailed">Det gick inte att spara ändringarna. De finns kvar under den här sessionen. Vill du försöka spara igen?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">Delvis skanning</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">Skanningsinställningar</sys:String>
+    <sys:String x:Key="Str_Options_Detail">Gäller den här fliken och sparas med profiler. Färre kontroller kan ge färre resultat. HTTP, TLS och SSH kräver portskanning; det gör inte SNMP och NetBIOS.</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">Återställ standard (alla aktiverade)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">Läs grannlistan</sys:String>
+    <sys:String x:Key="Str_Options_arp">Slå upp MAC via ARP</sys:String>
+    <sys:String x:Key="Str_Options_icmp">ICMP-upptäckt och TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">TCP-upptäckt som reserv</sys:String>
+    <sys:String x:Key="Str_Options_dns">Verifierad omvänd DNS (och töm den lokala DNS-cachen)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">Berikning via mDNS</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">Berikning via SSDP</sys:String>
+    <sys:String x:Key="Str_Options_ports">TCP-portskanning</sys:String>
+    <sys:String x:Key="Str_Options_http">HTTP/HTTPS-titel och server</sys:String>
+    <sys:String x:Key="Str_Options_tls">Detaljer om TLS-certifikat</sys:String>
+    <sys:String x:Key="Str_Options_ssh">SSH-banner</sys:String>
+    <sys:String x:Key="Str_Options_snmp">SNMP-beskrivning</sys:String>
+    <sys:String x:Key="Str_Options_netbios">NetBIOS-namn</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">Djupskanning: identifiera okända portar (aldrig skrivarportar)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">Nätverkskort</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">Automatiskt (Windows väljer)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">Använd piltangenterna för att navigera i tabellen.</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">Vänster</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">Höger</sys:String>
+    <sys:String x:Key="Str_Sidebar">SIDOFÄLT</sys:String>
+    <sys:String x:Key="Str_Card_Delete">Ta bort</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">Ta bort skanning</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">Cache</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">TCP-portar</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">Okända portar</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">Hitta</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">Portar</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">Namn</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">Djup</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">Alla på</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">Slå på alla kontroller, även okända portar</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">Upptäckt</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">Endast upptäckt: hitta enheter utan att undersöka dem</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">{0} sparade skanningar</sys:String>
+    <sys:String x:Key="Str_Card_New">Ny</sys:String>
+    <sys:String x:Key="Str_Card_Import">Importera</sys:String>
+    <sys:String x:Key="Str_Topology_Order">Ordning</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">Sidofält</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">Sida</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">Arbetsytans flikar</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">Placering</sys:String>
+    <sys:String x:Key="Str_Layout_Top">Överst</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">Nederst</sys:String>
+    <sys:String x:Key="Str_History_Show">Visa</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">Den här platsen</sys:String>
+    <sys:String x:Key="Str_History_AllShort">Alla platser</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">Ny mapp (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">Ny mapp</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">Skriv ett namn på mappen.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">Ett mappnamn får inte innehålla något av följande tecken: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows reserverar det namnet. Välj ett annat.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">Ett mappnamn får inte sluta med en punkt eller ett blanksteg.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">Namnet är för långt. Använd högst 255 tecken.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">Det finns redan en mapp eller fil med det namnet här.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">Det gick inte att skapa mappen:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">Snabbåtgärder</sys:String>
+    <sys:String x:Key="Str_Card_Customize">Anpassa det här kortet</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">Klar</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Återställ till standard</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Återställ</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Dolda</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Dra en ruta hit för att dölja den</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Visas alltid</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, position {1} av {2}</sys:String>
+</ResourceDictionary>

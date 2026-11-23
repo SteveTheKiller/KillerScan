@@ -1,0 +1,772 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  한국어 (ko-KR) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">네트워크 스캐너</sys:String>
+    <sys:String x:Key="Str_TT_Language">언어</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">워드마크 위에서 스크롤하면 앱 크기가 바뀝니다</sys:String>
+    <sys:String x:Key="Str_TT_Theme">테마</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">어댑터와 링크 속도 표시 또는 숨기기</sys:String>
+    <sys:String x:Key="Str_Light_Idle">아직 스캔한 항목 없음</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">스캔 중</sys:String>
+    <sys:String x:Key="Str_Light_Deep">정밀 스캔 실행 중</sys:String>
+    <sys:String x:Key="Str_Light_Done">스캔 완료</sys:String>
+    <sys:String x:Key="Str_TT_Export">내보내기</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">테마</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">강조색</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">서브넷</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">스캔</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">정밀 스캔</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">로컬</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">게이트웨이</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">중지</sys:String>
+    <sys:String x:Key="Str_Status_Ready">준비 - OUI 제조업체 {0}개 로드됨</sys:String>
+    <sys:String x:Key="Str_Count_Found">장치 {0}대 발견</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">장치 {0}대 발견</sys:String>
+    <sys:String x:Key="Str_Count_Shown">{1}개 중 {0}개 표시</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">발견된 장치</sys:String>
+    <sys:String x:Key="Str_Topology_Title">네트워크 토폴로지</sys:String>
+    <sys:String x:Key="Str_Topology_Role">역할</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">토폴로지 정렬 기준</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">토폴로지 정렬 순환</sys:String>
+    <sys:String x:Key="Str_History_Title">스캔 기록</sys:String>
+    <sys:String x:Key="Str_History_Empty">아직 완료된 스캔이 없습니다.</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">스캔 기록을 읽을 수 없습니다. 파일은 그대로 두었습니다.</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">스캔 기록을 읽을 수 없어 표시하지 않으며, 새 스캔도 기록에 추가되지 않습니다.&#10;&#10;{0}&#10;&#10;파일은 그대로 두었습니다: {1}&#10;다른 KillerScan 창을 닫거나, 파일을 다른 곳으로 옮겨 새 기록을 시작하세요. 다시 시도하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_History_Change">변경</sys:String>
+    <sys:String x:Key="Str_History_Added">추가됨</sys:String>
+    <sys:String x:Key="Str_History_Removed">없음</sys:String>
+    <sys:String x:Key="Str_History_Changed">변경됨</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">이 대상의 첫 스캔입니다. 모든 장치가 새 장치입니다.</sys:String>
+    <sys:String x:Key="Str_History_Summary">추가 {0}, 없음 {1}, 변경 {2}</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">변경 사항</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">모든 장치</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">이 스캔의 장치 {0}대</sys:String>
+    <sys:String x:Key="Str_TT_Topology">네트워크 토폴로지 표시/숨기기</sys:String>
+    <sys:String x:Key="Str_Topology_Network">로컬 네트워크</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">추정 연결</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">네트워크를 스캔하면 발견된 장치가 추가됩니다.</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">장치 필터...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">CSV로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_Html">HTML로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">토폴로지를 PNG로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">투명 PNG로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">JPG로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">HTML로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">카드를 PNG로 내보내기</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">세션을 TXT로 내보내기</sys:String>
+    <sys:String x:Key="Str_Filter_Text">텍스트 파일</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">JPEG 이미지</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">서비스를 CSV로 내보내기</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">IP 주소</sys:String>
+    <sys:String x:Key="Str_Col_Host">호스트 이름</sys:String>
+    <sys:String x:Key="Str_Col_Mac">MAC 주소</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">제조업체</sys:String>
+    <sys:String x:Key="Str_Col_Type">유형</sys:String>
+    <sys:String x:Key="Str_Col_Ports">열린 포트</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">IP 다시 스캔</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">IP 여러 개 다시 스캔</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">IP 주소 복사</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">MAC 주소 복사</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">호스트 이름 복사</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">브라우저에서 열기</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">다른 계정으로 SSH...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">장치 유형 설정</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">재정의 지우기</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">접속</sys:String>
+    <sys:String x:Key="Str_Access_None">기록된 열린 포트 없음</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">주소 복사</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">{0} 응답</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">로그인 요청</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">로그인 요청 ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">로그인 페이지</sys:String>
+    <sys:String x:Key="Str_Access_Banner">배너 수신됨</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">포트 열림</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">이 주소에서 웹 서버가 HTTP {0}(으)로 응답했습니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">자격 증명을 요청했습니다. KillerScan은 아무것도 보내지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">페이지에 암호 필드가 있으므로 로그인 페이지입니다. 로그인이 될지는 알 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">로그인이 필요한지는 알 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">SSH 서버가 배너를 보냈습니다. 로그인은 시도하지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">포트가 연결을 수락했습니다. 프로토콜은 포트 번호로 추정한 것입니다.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">확인 시각 {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">이 프로토콜을 여는 앱이 없으므로 클릭하면 주소가 복사됩니다.</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">이 유형인 이유</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">신뢰도 낮음</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">신뢰도 보통</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">신뢰도 높음</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">수동 설정</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">기록된 근거 없음</sys:String>
+    <sys:String x:Key="Str_Rec_None">이 장치에 대해 기록된 근거가 없습니다.</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">근거</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">다른 가능성</sys:String>
+    <sys:String x:Key="Str_Rec_More">외 {0}개</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">다른 유형의 점수가 이 유형과 비슷해 신뢰도를 낮췄습니다.</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">자동 결과: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">신뢰도는 근거가 유형에 얼마나 잘 맞는지를 나타냅니다. 확률이 아니며, 장치는 자신에 대해 무엇이든 보고할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">이름</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">MAC 제조업체</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">열린 포트</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">웹 페이지</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">TLS 인증서</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">SSH 배너</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">NetBIOS 이름</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">mDNS 서비스</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">UPnP 서버</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows가 기본 게이트웨이로 사용</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows가 기본 게이트웨이 및 DNS 서버로 사용</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">개인(임의) MAC 주소와 적은 수의 열린 포트, 휴대폰과 태블릿의 전형적인 특징</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">포트 22(SSH)가 열려 있음</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">Windows 파일 공유 또는 원격 데스크톱 포트가 열려 있음</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">웹 포트가 열려 있음</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">PC 제조업체의 MAC 주소이며 열린 포트 없음, 절전 상태 컴퓨터의 전형적인 특징</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">네트워크에서 응답하지만 열린 포트 없음, 스마트 홈 장치의 전형적인 특징</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">식별할 수 있는 정보를 찾지 못함</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">열린 포트가 있지만 알려진 유형과 일치하는 포트 없음</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">SSH로 {0}에 연결</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">로그인할 계정입니다. KillerScan이 이 장치에 대해 기억하므로 한 번만 묻습니다. 비워 두면 SSH 클라이언트가 결정합니다.</sys:String>
+    <sys:String x:Key="Str_Ssh_User">사용자 이름</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">연결</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">취소</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">어둡게</sys:String>
+    <sys:String x:Key="Str_Theme_Light">밝게</sys:String>
+    <sys:String x:Key="Str_Theme_Black">블랙</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">블러드</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">탐욕</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">청색증</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">엑토플라즘</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">부패</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">무덤</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">섬망</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">애도</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">필름 그레인</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">버전</sys:String>
+    <sys:String x:Key="Str_About_Publisher">게시자</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">지문</sys:String>
+    <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
+    <sys:String x:Key="Str_About_Db">제조업체 데이터베이스</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">최신 레지스트리에서 업데이트</sys:String>
+    <sys:String x:Key="Str_About_DbHint">Wireshark OUI 목록 기반입니다.</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">항목 {0}개</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">{0} 새로 고침</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">앱에 포함됨</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">제조업체 조회, 장치 분류, 테마와 정렬을 지원하는 HTML 내보내기를 갖춘 ARP + IP 스윕 도구. </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> 유틸리티입니다.</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">{0}에서 호스트를 찾는 중...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">MAC 주소 {0}개 확인 중...</sys:String>
+    <sys:String x:Key="Str_St_Probing">활성 호스트 {0}개 검사 중...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">호스트 {0}개 확인 중...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">스캔 완료 - 장치 {0}대 발견</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">스캔 완료 - 장치 {0}대 발견</sys:String>
+    <sys:String x:Key="Str_St_Ready">준비</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">스캔 취소됨</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">{0} 정밀 스캔 중...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">다시 스캔 완료 - 호스트 {0}개 새로 고침</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">다시 스캔 종료 - 호스트 {1}개 중 {0}개 새로 고침, {2}개 응답 없음</sys:String>
+    <sys:String x:Key="Str_St_Exported">{0}(으)로 내보냄</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">재정의 설정: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">{0}의 재정의를 지웠습니다</sys:String>
+    <sys:String x:Key="Str_St_AppSize">앱 크기 {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">올바른 대상이 아닙니다: "{0}" - 192.168.1.0/24, 192.168.1.7, 192.168.1.10-50 형식을 쉼표로 구분해 입력하세요</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">주소가 {0}개입니다. 한 번에 스캔하기에는 너무 많습니다(제한 {1}개). 범위를 좁히거나 나누어 스캔하세요.</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">스캔할 서브넷, 주소 또는 범위를 입력하세요</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">포터블</sys:String>
+    <sys:String x:Key="Str_TT_Portable">포터블 모드 - KillerScan 설치</sys:String>
+    <sys:String x:Key="Str_InstallBtn">KillerScan 설치</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">모든 사용자용으로 설치(관리자 권한 필요)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">이 PC의 모든 계정을 위해 Program Files에 설치합니다. Windows에서 권한을 요청합니다.</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">KillerScan을 사용자 프로필에 설치하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">이 PC의 모든 사용자용으로 KillerScan을 설치하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan이 이미 이 PC의 모든 사용자용으로 설치되어 있으므로 해당 사본을 업데이트합니다. Windows에서 권한을 요청합니다.</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">설치 취소됨</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">이전 크기로</sys:String>
+    <sys:String x:Key="Str_Sys_Move">이동</sys:String>
+    <sys:String x:Key="Str_Sys_Size">크기 조정</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">최소화</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">최대화</sys:String>
+    <sys:String x:Key="Str_Sys_Close">닫기</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">바로 가기 키 (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">스캔 기록 표시</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">스캔 기록 숨기기</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">바로 가기 키</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">목록</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">키보드</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">온라인 전체 가이드 및 사용 방법</sys:String>
+    <sys:String x:Key="Str_KS_Views">보기</sys:String>
+    <sys:String x:Key="Str_KS_Scan">스캔</sys:String>
+    <sys:String x:Key="Str_KS_Device">장치</sys:String>
+    <sys:String x:Key="Str_KS_Topology">토폴로지</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">도구 모음</sys:String>
+    <sys:String x:Key="Str_KS_App">앱</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">스캔 시작 또는 중지</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">스캔 취소 또는 이 창 닫기</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">선택한 호스트 정밀 재스캔</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">서브넷 입력란으로 이동</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">모든 장치 선택</sys:String>
+    <sys:String x:Key="Str_Sc_Export">장치를 CSV로 저장</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">선택한 장치를 브라우저에서 열기</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">선택한 장치에 Ping</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">선택한 장치에 원격 데스크톱 열기</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">SSH로 선택한 장치에 연결</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">SSH 계정을 선택하고 연결</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">선택한 IP 주소 복사</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">선택한 MAC 주소 복사</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">선택한 호스트 이름 복사</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">선택한 장치의 모든 작업 열기</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">앱 크게</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">앱 작게</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">앱 크기 초기화</sys:String>
+    <sys:String x:Key="Str_Sc_Help">바로 가기 키 표시 또는 숨기기</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">장치 표시</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">터미널 표시</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">선택한 장치를 연결 감시에 표시</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">잘라내기</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">복사</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">붙여넣기</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">모두 선택</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">작업</sys:String>
+    <sys:String x:Key="Str_Card_Browser">브라우저</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">진단</sys:String>
+    <sys:String x:Key="Str_Card_Devices">장치 {0}대</sys:String>
+    <sys:String x:Key="Str_Card_Services">서비스 {0}개</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">엔드포인트</sys:String>
+    <sys:String x:Key="Str_Card_Port">포트</sys:String>
+    <sys:String x:Key="Str_Card_Open">열기</sys:String>
+    <sys:String x:Key="Str_Card_Edit">편집</sys:String>
+    <sys:String x:Key="Str_Card_Export">내보내기</sys:String>
+    <sys:String x:Key="Str_Card_Details">자세히</sys:String>
+    <sys:String x:Key="Str_Card_Rename">이름 바꾸기</sys:String>
+    <sys:String x:Key="Str_Card_Check">검사</sys:String>
+    <sys:String x:Key="Str_Card_Reset">초기화</sys:String>
+    <sys:String x:Key="Str_Card_Remove">제거</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">모두 복사</sys:String>
+    <sys:String x:Key="Str_Card_Clear">지우기</sys:String>
+    <sys:String x:Key="Str_Sc_About">정보 창 열기</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">워드마크 위에서 마우스 휠을 돌려도 앱 크기가 바뀝니다.</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">Ctrl / Shift / Alt 키를 누르고 있으면 레이어를 미리 봅니다</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">KillerScan 정보</sys:String>
+    <sys:String x:Key="Str_TT_About">KillerScan 정보</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">별칭 </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(서명되지 않았거나 체인 확인 실패)</sys:String>
+    <sys:String x:Key="Str_About_Computing">계산 중...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">SSH 계정</sys:String>
+    <sys:String x:Key="Str_Btn_Install">설치</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- 시작 메뉴 바로 가기</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- 프로그램 추가/제거에 표시</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">새 제조업체 데이터 확인 중...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">제조업체 데이터 다운로드 중...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">대체 소스 시도 중...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">업데이트 실패 - 다운로드가 차단되었거나 비어 있습니다. 목록은 그대로입니다.</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">최신 데이터의 항목이 {0}개로 현재 {1}개보다 적습니다. 기존 목록을 유지했습니다.</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">데이터베이스가 이미 최신 상태입니다(항목 {0}개).</sys:String>
+    <sys:String x:Key="Str_Db_Updated">항목 {0}개로 업데이트했습니다.</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">데이터베이스를 저장할 수 없습니다: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">업데이트 실패: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">업데이트 사용 가능: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">다운로드한 업데이트를 확인할 수 없어 삭제했습니다. 아무것도 설치되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">업데이트를 시작할 수 없습니다.&#10;{0}&#10;&#10;릴리스 페이지를 열어 직접 다운로드하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_About_Downloading">다운로드 중...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">{0} {1}을(를) 다운로드하여 설치하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">앱이 자동으로 닫혔다가 다시 열립니다.</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">시작할 때 업데이트 확인</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">메뉴에 바로 가기 키 표시</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1}을(를) 사용할 수 있습니다</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">지금 다운로드하여 설치하시겠습니까? 앱이 자동으로 닫혔다가 다시 열립니다.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">업데이트</sys:String>
+    <sys:String x:Key="Str_About_NotNow">나중에</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">시작할 때 항상 확인</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">설치 충돌</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan이 두 번 설치되어 있습니다. 다른 사용자별 사본을 지금 제거하시겠습니까?
+
+설정은 제거되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan이 두 번 설치되어 있습니다. 다른 모든 사용자용 사본을 지금 제거하시겠습니까?
+
+설정은 제거되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Install_Failed">설치하지 못했습니다.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">제거</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">이 컴퓨터에서 KillerScan을 제거하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">제거 프로그램에서 관리자 권한을 요청할 수 없습니다.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan을 제거했습니다.</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan이 아직 열려 있습니다. KillerScan 창을 모두 닫은 다음 다시 시도를 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">다시 시도</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">모든 사용자용 KillerScan 사본이 다른 창이나 세션에서 열려 있어 제거하지 않았습니다. 해당 사본을 닫고 KillerScan을 다시 시작하세요.</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">모든 사용자용 KillerScan 사본을 제거할 수 없습니다(오류 {0}).</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">내보내기 오류: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">스캔 오류: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">CSV 파일</sys:String>
+    <sys:String x:Key="Str_Filter_Html">HTML 보고서</sys:String>
+    <sys:String x:Key="Str_Filter_Png">PNG 이미지</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">이더넷</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(임의 주소)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">테마</sys:String>
+    <sys:String x:Key="Str_Rep_Title">KillerScan 보고서</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">강조색</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">서브넷</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">스캔</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">장치</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">나중에 새로 고침</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">일부 새로 고침</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">생성 도구</sys:String>
+    <sys:String x:Key="Str_Accent_Red">빨강</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">주황</sys:String>
+    <sys:String x:Key="Str_Accent_Green">녹색</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">청록</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">파랑</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">보라</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">노랑</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">마젠타</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">라우터</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">라우터/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">스위치/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">네트워크</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">서버</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">프린터</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">스마트 TV</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">미디어 스트리머</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">Apple 장치</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">모바일</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">카메라</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">하이퍼바이저</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">DNS 서버</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">웹 장치</sys:String>
+    <sys:String x:Key="Str_Dev_Other">기타</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">알 수 없음</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">열기</sys:String>
+    <sys:String x:Key="Str_Btn_Save">저장</sys:String>
+    <sys:String x:Key="Str_Btn_Select">선택</sys:String>
+    <sys:String x:Key="Str_Col_Modified">수정한 날짜</sys:String>
+    <sys:String x:Key="Str_Col_Name">이름</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">이름</sys:String>
+    <sys:String x:Key="Str_Col_Size">크기</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">모든 파일</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">파일 이름:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">파일 형식:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">위치</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">현재 파일 형식과 일치하는 항목이 없습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">미리 보기를 사용할 수 없음</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">해당 파일이 없습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">해당 폴더가 없습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">올바른 파일 이름이나 경로를 입력하세요.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">{0}을(를) 바꾸시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">바꾸기</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">미리 보기</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">위치에 고정</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">위치에서 제거</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">바탕 화면</sys:String>
+    <sys:String x:Key="Str_QA_Documents">문서</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">다운로드</sys:String>
+    <sys:String x:Key="Str_QA_Home">홈</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">사진</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">폴더 {0}개, 파일 {1}개</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">최근 위치</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">숨김 항목 및 시스템 항목 표시</sys:String>
+    <sys:String x:Key="Str_TT_Up">상위 폴더로</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">자세히 보기</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">아이콘 보기</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">목록 보기</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">장치 이름 바꾸기</sys:String>
+    <sys:String x:Key="Str_Rename_Label">이름:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">저장</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">수동 이름 지우기</sys:String>
+    <sys:String x:Key="Str_Trust_Device">승인된 장치</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">녹색: 승인됨. 호박색: 이 위치의 기준선 이후 새 장치. 회색: 알려진 장치, 승인되지 않음.</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">장치 {0}대로 신뢰할 수 있는 기준선을 만들었습니다.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">기준선 설정: 이제 장치 {0}대가 알려진 장치입니다. 아직 승인된 장치는 없습니다.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">기준선 설정: 이제 장치 {0}대가 알려진 장치입니다. 아직 승인되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">경고: 알 수 없는 장치 {0}대가 발견되었습니다.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">경고: 알 수 없는 장치 {0}대가 발견되었습니다.</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">이 위치의 기준선 이후 새 장치:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">외 {0}대</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">장치를 마우스 오른쪽 단추로 클릭하여 승인하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_Title">위치</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">임시 스캔</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">할당되지 않음</sys:String>
+    <sys:String x:Key="Str_Loc_New">새 위치...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">새 위치</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ 새로 만들기</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">저장된 스캔</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">스캔 저장</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">핀</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">집</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">사무실</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">매장</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">학교</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">서버실</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">클라우드</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">Wi-Fi 장소</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">위치 편집...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">위치 관리...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">위치</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (현재)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">이 위치로 전환</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">위치 삭제...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">위치 삭제</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">{0}을(를) 삭제하시겠습니까? 저장된 스캔, 장치 이름, 승인 및 기록이 KillerScan에서 제거됩니다. 파일은 위치의 "deleted" 폴더에 보관되므로 복구할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">삭제</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">스캔 삭제</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">{0}(이)라는 저장된 스캔이 이미 있습니다. 다른 이름을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">위치를 바꾸기 전에 스캔을 중지하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">다른 창에서 {0}이(가) 삭제되었습니다. 이 결과를 유지하려면 결과를 위치에 저장을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">이 위치 파일은 {0}MB보다 커서 KillerScan에서 가져올 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">이 결과를 버리시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">이 임시 스캔 결과는 어디에도 저장되지 않았습니다. 위치를 바꾸면 지워집니다. 유지하려면 대신 결과를 위치에 저장을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">버리기</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">위치를 설정할 수 없어 KillerScan이 기존 장치, 저장된 스캔 및 기록을 이전처럼 사용합니다.&#10;&#10;{0}&#10;&#10;변경되거나 제거된 것은 없습니다. 다음에 시작할 때 KillerScan이 다시 시도합니다.</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">메모 (Ctrl+Enter로 저장)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">라우터 (게이트웨이 MAC):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">아직 없음. 여기에 스캔을 저장하면 해당 라우터를 기억합니다.</sys:String>
+    <sys:String x:Key="Str_Loc_Export">위치 내보내기...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">이 위치의 이름, 메모, 저장된 스캔, 장치 이름, 승인, 알려진 장치, 장치 유형 및 기록을 다른 PC에서 가져올 수 있는 하나의 파일로 저장합니다.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">내보내기</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">기억된 SSH 사용자 이름 포함(암호는 저장되지 않음)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">위치 가져오기...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">위치 {0}을(를) 가져왔습니다.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">위치를 가져올 수 없습니다. 아무것도 추가되지 않았습니다.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">KillerScan 위치</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">이 네트워크의 게이트웨이가 {0}에서 확인되었습니다. 해당 위치로 전환하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">이 네트워크의 게이트웨이가 여러 위치에서 확인되었습니다: {0}. 위치 단추에서 하나를 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">전환</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">닫기</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">네트워크 어댑터가 연결되지 않음</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">이 스캔은 {0}을(를) 사용하도록 설정되어 있지만 연결되어 있지 않습니다. 대신 Windows가 선택하는 어댑터로 스캔하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0}은(는) {1}의 네트워크({2})에 없으며, Windows는 {1}을(를) 통해 라우팅하지 않습니다. 스캔하려면 네트워크 어댑터에서 자동을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Rep_Location">위치</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">어댑터</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">결과를 위치에 저장</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">임시 스캔이며 저장되지 않았습니다. 유지하려면 스캔 저장을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">다른 창에서 {0}이(가) 삭제되어 아무것도 이동하지 않았습니다. 다른 위치를 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">기록 제한 {0}에 따라 이 스캔이 바로 삭제되므로 아무것도 이동하지 않았습니다. 제한을 늘리거나 다른 위치에 저장하세요.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">{0}에 모두 저장하지 못해 결과를 여기에 그대로 두었습니다. 다시 저장하여 마무리하세요.</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">장치 {0}대, 열린 포트가 있는 장치 {1}대</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">대상 {0}개 감시 중, {1}개 응답 없음</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} {1}, 장치 {2}대 기록됨</sys:String>
+    <sys:String x:Key="Str_Services_Title">서비스</sys:String>
+    <sys:String x:Key="Str_Services_Service">서비스</sys:String>
+    <sys:String x:Key="Str_Watch_Title">연결 감시</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">IP 주소(최대 16개, 쉼표로 구분)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">시작</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">중지</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">2초마다 ICMP를 확인합니다. 응답이 없는 것은 중단이 아니라 필터링 때문일 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">올바른 IP 주소를 1~16개 입력하세요.</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">응답</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">응답 없음</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">대기 중</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">보냄</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">손실</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">최근 / 평균 (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">마지막 변경</sys:String>
+    <sys:String x:Key="Str_Watch_Events">최근 변경 사항</sys:String>
+    <sys:String x:Key="Str_Export_Txt">TXT로 내보내기</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">로그 지우기</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">주소 복사</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">통계 초기화</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">이 대상 감시 중지</sys:String>
+    <sys:String x:Key="Str_Trace_Run">경로 추적</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">홉 {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">응답 없음</sys:String>
+    <sys:String x:Key="Str_Diag_Working">검사 중</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">다시 검사</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">카드를 선택하면 해당 대상을 검사합니다.</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">중지됨</sys:String>
+    <sys:String x:Key="Str_Diag_Title">장치 진단</sys:String>
+    <sys:String x:Key="Str_Diag_Run">검사 실행</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">DNS, ICMP, 로컬 경로와 일반적이거나 이전에 발견된 TCP 포트를 검사합니다. 검사에 실패했다고 해서 장치가 오프라인이라는 뜻은 아닙니다.</sys:String>
+    <sys:String x:Key="Str_Diag_Check">검사</sys:String>
+    <sys:String x:Key="Str_Diag_Result">결과</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">역방향 DNS</sys:String>
+    <sys:String x:Key="Str_Diag_Match">정방향 DNS 일치</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">정방향 DNS 불일치</sys:String>
+    <sys:String x:Key="Str_Diag_Route">로컬 경로</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">인터페이스: {0}; 다음 홉: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">직접 연결</sys:String>
+    <sys:String x:Key="Str_Diag_Open">연결됨</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">응답 없음 또는 연결 거부됨</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">사용할 수 없음</sys:String>
+    <sys:String x:Key="Str_Diag_Select">먼저 장치를 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Diag_Error">검사를 완료할 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Diag_Time">검사 시각</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">다시 시작하면 이전 결과가 지워집니다.</sys:String>
+    <sys:String x:Key="Str_Watch_Add">장치 감시</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">새 스캔</sys:String>
+    <sys:String x:Key="Str_View_Devices">장치</sys:String>
+    <sys:String x:Key="Str_View_Topology">토폴로지</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">연결 감시</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">터미널</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">위쪽에 탭</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">아래쪽에 탭</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">터미널이 한 번에 그만큼의 입력을 받을 수 없어 보내지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Term_Copy">복사</sys:String>
+    <sys:String x:Key="Str_Term_Paste">붙여넣기</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">모두 선택</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">모두 복사</sys:String>
+    <sys:String x:Key="Str_Term_Clear">지우기</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">터미널에서 무언가 실행 중입니다. 중지하고 대신 {0}을(를) 시작하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Term_Replace">중지 후 시작</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">여러 줄을 붙여넣으시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">이 텍스트는 {0}줄입니다. 여기에 붙여넣으면 각 줄이 들어오는 즉시 실행됩니다.</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">Esc로 중지</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">창 분할</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">다른 창으로 이동</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">탭 닫기</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">다음 탭</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">탭에서 열기</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">옆에 열기</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">별도 창에서 열기</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">프로세스 종료됨 ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">터미널을 시작할 수 없습니다: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">클립보드에 복사할 수 없습니다. 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_KS_Base">기본</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">다운로드, 업로드 및 부하 시 지연 시간을 측정합니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">시작하려면 Enter, 취소하려면 Esc를 누르세요.</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">Ookla speedtest CLI가 설치되어 있지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan이 install.speedtest.net에서 다운로드(약 4MB)하거나, 아무것도 설치하지 않는 자체 HTTP 처리량 테스트를 대신 실행할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">Ookla CLI를 다운로드하시겠습니까? (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">다운로드 실패: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">서버</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ISP</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">지연 시간</sys:String>
+    <sys:String x:Key="Str_Speed_Download">다운로드</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">업로드</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">지터</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">기본 제공 HTTP 처리량 테스트를 실행합니다. 이 수치는 참고용이며 공식 speedtest.net 결과가 아닙니다.</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">응답 없음</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">테스트를 완료할 수 없습니다: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">테스트 서버 URL</sys:String>
+    <sys:String x:Key="Str_Speed_Start">테스트 시작</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">테스트 중지</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">유휴 지연 시간</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">부하 시 지연 시간</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">테스트 서버 URL을 입력한 다음 테스트를 시작하세요. 최대 6GiB를 전송할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">준비 중</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">테스트 완료</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">테스트 취소됨</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">데이터 한도에 도달하여 측정 시간을 줄였습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">결과 복사</sys:String>
+    <sys:String x:Key="Str_Speed_Error">테스트 실패: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">HTTPS 테스트 서버 URL을 입력하세요.</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">연결</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">전송량</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">측정 안 됨</sys:String>
+    <sys:String x:Key="Str_Speed_Run">테스트 중</sys:String>
+    <sys:String x:Key="Str_Speed_Native">선택한 서버까지의 처리량과 HTTP 왕복 지연 시간을 측정합니다. 결과는 해당 경로와 서버에 따라 달라집니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">테스트 서버가 제때 응답하지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">테스트 서버에 연결할 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">테스트 서버와 보안 연결을 설정할 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">테스트 서버가 사용 중입니다. 나중에 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">테스트 서버가 잘못된 응답을 반환했습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare가 보안 확인으로 테스트를 차단했습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">세부 정보: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">전송에 실패했습니다. 연결을 확인하고 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">결과를 복사할 수 없습니다. 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">터미널에서 무언가 실행 중입니다. 중지하고 대신 속도 테스트를 실행하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Term_Font">글꼴 및 크기</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">토폴로지 설정</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">패턴</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">방향</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">상자 크기</sys:String>
+    <sys:String x:Key="Str_Topology_Font">글꼴</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">글꼴 크기</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">계층</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">방사형</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">위에서 아래로</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">왼쪽에서 오른쪽으로</sys:String>
+    <sys:String x:Key="Str_Topology_Default">기본값</sys:String>
+    <sys:String x:Key="Str_Topology_Links">연결 표시</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">토폴로지 설정 초기화</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">엔드포인트 복사</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">서비스 이름 복사</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">포트 복사</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">{0}과(와) 비교</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">저장된 장치 세부 정보 복사</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">기록 보기 전환</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">상황에 맞는 메뉴</sys:String>
+    <sys:String x:Key="Str_History_Settings">기록 설정</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">모든 위치 표시</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">스캔 보관 기간</sys:String>
+    <sys:String x:Key="Str_History_Days">일</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">최근 항목 보관</sys:String>
+    <sys:String x:Key="Str_History_Scans">개 스캔</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">모든 스캔 저장</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">1-36500일 또는 양수 스캔 수를 입력하세요.</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">저장된 스캔 {0}개가 영구적으로 삭제됩니다. 이 설정을 적용하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">기록 설정을 저장할 수 없습니다: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">스캔 비교: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">스캔 삭제</sys:String>
+    <sys:String x:Key="Str_History_Rename">스캔 이름 바꾸기...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">위로 스크롤</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">이전 달</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">다음 달</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">아래로 스크롤</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">왼쪽으로 스크롤</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">오른쪽으로 스크롤</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">페이지 위로</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">페이지 아래로</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">페이지 왼쪽으로</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">페이지 오른쪽으로</sys:String>
+    <sys:String x:Key="Str_SaveFailed">변경 내용을 저장할 수 없습니다. 이 세션에서는 계속 사용할 수 있습니다. 다시 저장하시겠습니까?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">일부 스캔</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">스캔 설정</sys:String>
+    <sys:String x:Key="Str_Options_Detail">이 탭에 적용되며 프로필과 함께 저장됩니다. 검사를 줄이면 결과가 줄어들 수 있습니다. HTTP, TLS, SSH는 포트 스캔이 필요하며 SNMP와 NetBIOS는 필요하지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">기본값 복원(모두 사용)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">이웃 캐시 읽기</sys:String>
+    <sys:String x:Key="Str_Options_arp">ARP로 MAC 확인</sys:String>
+    <sys:String x:Key="Str_Options_icmp">ICMP 검색 및 TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">TCP 검색 대체</sys:String>
+    <sys:String x:Key="Str_Options_dns">확인된 역방향 DNS(로컬 DNS 캐시 비우기 포함)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">mDNS 정보 보강</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">SSDP 정보 보강</sys:String>
+    <sys:String x:Key="Str_Options_ports">TCP 포트 스캔</sys:String>
+    <sys:String x:Key="Str_Options_http">HTTP/HTTPS 제목 및 서버</sys:String>
+    <sys:String x:Key="Str_Options_tls">TLS 인증서 세부 정보</sys:String>
+    <sys:String x:Key="Str_Options_ssh">SSH 배너</sys:String>
+    <sys:String x:Key="Str_Options_snmp">SNMP 설명</sys:String>
+    <sys:String x:Key="Str_Options_netbios">NetBIOS 이름</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">정밀 스캔: 알 수 없는 포트 식별(프린터 포트 제외)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">네트워크 어댑터</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">자동(Windows가 선택)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">화살표 키로 표를 탐색하세요.</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">왼쪽</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">오른쪽</sys:String>
+    <sys:String x:Key="Str_Sidebar">사이드바</sys:String>
+    <sys:String x:Key="Str_Card_Delete">삭제</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">스캔 삭제</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">캐시</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">TCP 포트</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">알 수 없는 포트</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">검색</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">포트</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">이름</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">정밀</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">모두 켜기</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">알 수 없는 포트를 포함한 모든 검사 켜기</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">검색</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">검색만: 장치를 검사하지 않고 찾기만 합니다</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">저장된 스캔 {0}개</sys:String>
+    <sys:String x:Key="Str_Card_New">새로 만들기</sys:String>
+    <sys:String x:Key="Str_Card_Import">가져오기</sys:String>
+    <sys:String x:Key="Str_Topology_Order">순서</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">사이드바</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">쪽</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">작업 영역 탭</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">배치</sys:String>
+    <sys:String x:Key="Str_Layout_Top">위쪽</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">아래쪽</sys:String>
+    <sys:String x:Key="Str_History_Show">표시</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">이 위치</sys:String>
+    <sys:String x:Key="Str_History_AllShort">모든 위치</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">새 폴더 (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">새 폴더</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">폴더 이름을 입력하세요.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">폴더 이름에는 다음 문자를 사용할 수 없습니다: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows에서 예약된 이름입니다. 다른 이름을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">폴더 이름은 마침표나 공백으로 끝날 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">이름이 너무 깁니다. 255자 이하로 입력하세요.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">이 위치에 같은 이름의 폴더나 파일이 이미 있습니다.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">폴더를 만들 수 없습니다:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">빠른 작업</sys:String>
+    <sys:String x:Key="Str_Card_Customize">이 카드 사용자 지정</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">완료</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">기본값으로 초기화</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">초기화</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">숨김</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">숨기려면 타일을 여기로 끌어 놓으세요</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">항상 표시</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, {2}개 중 {1}번째 위치</sys:String>
+</ResourceDictionary>
