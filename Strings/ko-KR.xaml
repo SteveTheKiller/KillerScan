@@ -769,4 +769,13 @@
     <sys:String x:Key="Str_Card_HiddenHint">숨기려면 타일을 여기로 끌어 놓으세요</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">항상 표시</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, {2}개 중 {1}번째 위치</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0}의 새로운 기능</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">확인</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">보안</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">수정됨</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">변경됨</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">추가됨</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">제거됨</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">사용 중단</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">업데이트 후 변경 내용 표시</sys:String>
 </ResourceDictionary>

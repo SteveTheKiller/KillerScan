@@ -727,4 +727,13 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Gizlemek için bir kutucuğu buraya sürükleyin</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Her zaman gösterilir</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, {2} içinde {1}. sıra</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0} sürümündeki yenilikler</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Anladım</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Güvenlik</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Düzeltildi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Değiştirildi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Eklendi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Kaldırıldı</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Kullanımdan kalkıyor</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Güncellemelerden sonra değişiklikleri göster</sys:String>
 </ResourceDictionary>

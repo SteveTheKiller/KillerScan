@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
+- After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
 
 ## [1.9.7] - 2026-11-21
 

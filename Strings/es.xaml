@@ -727,4 +727,13 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Arrastra un mosaico aquí para ocultarlo</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Siempre visible</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, posición {1} de {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Novedades de {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Entendido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Seguridad</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Corregido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Cambiado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Añadido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Eliminado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Obsoleto</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar los cambios tras cada actualización</sys:String>
 </ResourceDictionary>

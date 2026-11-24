@@ -769,4 +769,13 @@
     <sys:String x:Key="Str_Card_HiddenHint">Жасыру үшін тақтаны осында сүйреңіз</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Әрқашан көрсетіледі</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, {2} ішінен {1}-орын</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0} нұсқасындағы жаңалықтар</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Түсінікті</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Қауіпсіздік</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Түзетілді</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Өзгертілді</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Қосылды</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Алынып тасталды</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Ескірген</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Жаңартудан кейін өзгерістер тізімін көрсету</sys:String>
 </ResourceDictionary>

@@ -769,4 +769,13 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Arraste um bloco para cá para ocultá-lo</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Sempre exibido</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, posição {1} de {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Novidades da {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Entendi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Segurança</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Corrigido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Alterado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Adicionado</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Removido</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Obsoleto</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar as novidades após atualizações</sys:String>
 </ResourceDictionary>

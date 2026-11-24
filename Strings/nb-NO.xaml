@@ -769,4 +769,13 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Dra en flis hit for å skjule den</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Vises alltid</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, plass {1} av {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Nytt i {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Skjønner</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Sikkerhet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Rettet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Endret</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Lagt til</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Fjernet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Foreldet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Vis endringslogg etter oppdateringer</sys:String>
 </ResourceDictionary>

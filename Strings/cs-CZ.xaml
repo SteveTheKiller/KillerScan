@@ -725,4 +725,13 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Přetažením dlaždice sem ji skryjete</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Vždy zobrazeno</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, pozice {1} z {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Co je nového ve verzi {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Rozumím</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Zabezpečení</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Opraveno</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Změněno</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Přidáno</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Odebráno</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Zastaralé</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Po aktualizaci zobrazit seznam změn</sys:String>
 </ResourceDictionary>

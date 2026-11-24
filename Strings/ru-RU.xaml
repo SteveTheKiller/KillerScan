@@ -753,4 +753,13 @@
     <sys:String x:Key="Str_Card_HiddenHint">Перетащите плитку сюда, чтобы скрыть её</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Всегда видно</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, позиция {1} из {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Что нового в {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Понятно</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Безопасность</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Исправлено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Изменено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Добавлено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Удалено</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Устарело</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показывать список изменений после обновлений</sys:String>
 </ResourceDictionary>

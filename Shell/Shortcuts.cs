@@ -116,6 +116,8 @@ namespace KillerScan.Shell
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Handled) return;
+            // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
+            if (WhatsNewOwnsKey(e)) return;
             var modifiers = Keyboard.Modifiers;
             Key key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (HandleHistorySettingsShortcut(key, modifiers)) { e.Handled = true; return; }

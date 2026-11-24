@@ -769,4 +769,13 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Dra en ruta hit för att dölja den</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Visas alltid</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, position {1} av {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Nyheter i {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Uppfattat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Säkerhet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Åtgärdat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Ändrat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Tillagt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Borttaget</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Föråldrat</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Visa ändringslogg efter uppdateringar</sys:String>
 </ResourceDictionary>

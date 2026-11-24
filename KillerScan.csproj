@@ -85,6 +85,8 @@
     <EmbeddedResource Include="Terminal\Unicode-LICENSE.txt" />
     <EmbeddedResource Include="Terminal\KillerPrompt.ps1" />
     <EmbeddedResource Include="Resources\report-logo.svg" LogicalName="KillerScan.ReportLogo.svg" />
+    <!-- The What's new card reads this version's notes from it (Services/ReleaseNotes.cs). -->
+    <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\ks-icon.ico" />

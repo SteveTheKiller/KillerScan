@@ -771,4 +771,13 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Drag a tile here to hide it</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Always shown</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, position {1} of {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">What's new in {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Got it</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Security</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Fixed</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Changed</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Added</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Removed</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Deprecated</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Show the changelog after updates</sys:String>
 </ResourceDictionary>

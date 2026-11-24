@@ -743,4 +743,13 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Húzzon ide egy csempét az elrejtéséhez</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Mindig látható</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, {1}. hely a {2} közül</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">A {0} újdonságai</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Értem</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Biztonság</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Javítva</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Módosítva</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Új</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Eltávolítva</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Elavult</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Változások mutatása frissítés után</sys:String>
 </ResourceDictionary>

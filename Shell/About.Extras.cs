@@ -16,13 +16,23 @@ namespace KillerScan.Shell
 
         private void AboutDbUpdate_Click(object sender, RoutedEventArgs e) => _about.UpdateVendorDb();
 
-        // The dim backdrop behind the About and shortcuts overlays stays up while either shows.
+        // The dim backdrop behind the About, shortcuts and What's new overlays stays up while any shows.
         partial void OnOverlayShowing(UIElement overlay) => FrameDimmer.Visibility = Visibility.Visible;
 
         partial void OnOverlayHidden(UIElement overlay)
         {
-            if (ShortcutsOverlay.Visibility != Visibility.Visible && AboutOverlay.Visibility != Visibility.Visible)
+            if (ShortcutsOverlay.Visibility != Visibility.Visible && AboutOverlay.Visibility != Visibility.Visible
+                && WhatsNewOverlay.Visibility != Visibility.Visible)
                 FrameDimmer.Visibility = Visibility.Collapsed;
+        }
+
+        // Demo and screenshot runs never show the What's new card, and record nothing.
+        partial void SkipWhatsNew(ref bool skip) => skip |= DemoMode;
+
+        // One overlay at a time: the shortcuts overlay steps aside for the What's new card.
+        partial void ShowingWhatsNew()
+        {
+            if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
         }
     }
 }

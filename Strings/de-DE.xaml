@@ -728,4 +728,13 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Card_HiddenHint">Kachel hierher ziehen, um sie auszublenden</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">Immer sichtbar</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, Position {1} von {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Neu in {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Verstanden</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Sicherheit</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Behoben</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Geändert</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Hinzugefügt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Entfernt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Veraltet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Änderungen nach Updates anzeigen</sys:String>
 </ResourceDictionary>

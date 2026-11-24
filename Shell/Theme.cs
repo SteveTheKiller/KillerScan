@@ -82,6 +82,12 @@ namespace KillerScan.Shell
             // also removes the second background it paints.
             if (FindName("AboutShadow") is UIElement sh)
                 sh.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
+            // The What's new card follows the About card: no shadow on 98SE, and its caption band
+            // with the close X shows only there, where the card has a title bar.
+            if (FindName("WhatsNewShadow") is UIElement wsh)
+                wsh.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
+            if (FindName("WhatsNewCaption") is UIElement wcap)
+                wcap.Visibility = flat ? Visibility.Visible : Visibility.Collapsed;
             // AboutInfoShadow is NOT collapsed here any more: it now carries the info panel's
             // opaque fill (KillerShell construction), and its shadow opacity is the
             // FlyoutShadowOpacity theme token, which 98SE already zeroes.

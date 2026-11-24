@@ -727,4 +727,13 @@
     <sys:String x:Key="Str_Card_HiddenHint">将磁贴拖到此处即可隐藏</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">始终显示</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}，第 {1} 个，共 {2} 个</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0} 新功能</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">知道了</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">安全</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">修复</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">更改</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">新增</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">移除</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">弃用</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新后显示更新日志</sys:String>
 </ResourceDictionary>
