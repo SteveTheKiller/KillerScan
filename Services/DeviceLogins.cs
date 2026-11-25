@@ -23,23 +23,39 @@ namespace KillerScan.Services
     internal sealed class DeviceLoginStore
     {
         private readonly JsonPreferenceFile<Dictionary<string, string>> _store;
+        // Keys whose username came in with an imported Location. Someone else chose those, so the
+        // first SSH to each device still shows the prompt, pre-filled, until the user confirms it.
+        private readonly JsonPreferenceFile<HashSet<string>> _unconfirmed;
         private readonly bool _memoryOnly;
         private Dictionary<string, string> _logins => _store.Value;
-        public string? SaveError => _store.Error;
+        public string? SaveError => _store.Error ?? _unconfirmed.Error;
         private bool MemoryOnly => _memoryOnly || DemoData.Enabled;
 
         internal DeviceLoginStore(string path, bool memoryOnly = false)
         {
             _memoryOnly = memoryOnly;
             _store = new(path, () => new(StringComparer.OrdinalIgnoreCase), value => new(value, StringComparer.OrdinalIgnoreCase));
+            string unconfirmed = Path.Combine(Path.GetDirectoryName(path) ?? string.Empty, Path.GetFileNameWithoutExtension(path) + "-unconfirmed.json");
+            _unconfirmed = new(unconfirmed, () => new(StringComparer.OrdinalIgnoreCase), value => new(value, StringComparer.OrdinalIgnoreCase));
         }
 
         public void Load()
         {
-            if (!MemoryOnly) _store.Load();
+            if (!MemoryOnly) { _store.Load(); _unconfirmed.Load(); }
         }
 
-        public bool Save() => MemoryOnly || _store.Save();
+        public bool Save() => MemoryOnly || _store.Save() & _unconfirmed.Save();
+
+        /// <summary>False for a username that arrived with an imported Location and was never confirmed here.</summary>
+        public bool IsConfirmed(string? mac, string? ip)
+        {
+            string key = KeyFor(mac, ip);
+            return key.Length == 0 || !_unconfirmed.Value.Contains(key);
+        }
+
+        /// <summary>Marks every stored username as unconfirmed. Used on the staged copy of an import.</summary>
+        internal bool MarkAllUnconfirmed() =>
+            _unconfirmed.Change(values => { foreach (string key in _logins.Keys) values.Add(key); }, MemoryOnly);
 
         /// <summary>MAC when there is one, otherwise the IP. Empty when neither is known, which the
         /// callers treat as "do not remember this one".</summary>
@@ -63,11 +79,13 @@ namespace KillerScan.Services
         {
             string key = KeyFor(mac, ip);
             if (key.Length == 0) return true;
-            return _store.Change(values =>
+            bool saved = _store.Change(values =>
             {
                 if (string.IsNullOrWhiteSpace(user)) values.Remove(key);
                 else values[key] = user!.Trim();
             }, MemoryOnly);
+            if (_unconfirmed.Value.Contains(key)) saved &= _unconfirmed.Change(values => values.Remove(key), MemoryOnly);
+            return saved;
         }
     }
 

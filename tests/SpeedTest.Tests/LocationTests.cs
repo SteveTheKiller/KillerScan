@@ -884,6 +884,13 @@ internal static class LocationTests
             copy.Overrides.Get(device.MacAddress) == "Printer" && copy.Logins.Get(device.MacAddress, device.IpAddress) == "admin" &&
             copy.SavedScans.Items.Single().DeepScanAfter && copy.History.Entries.Count == 1,
             "The imported Location has the names, approvals, baseline, types, usernames, saved scans and history.");
+        // An imported username came from someone else, so the first SSH asks before using it.
+        Require(data.Logins.IsConfirmed(device.MacAddress, device.IpAddress), "A username typed here is confirmed.");
+        Require(!copy.Logins.IsConfirmed(device.MacAddress, device.IpAddress), "An imported username is unconfirmed.");
+        Require(!catalog.Open(imported).Logins.IsConfirmed(device.MacAddress, device.IpAddress), "An imported username stays unconfirmed after a reopen.");
+        copy.Logins.Set(device.MacAddress, device.IpAddress, "admin");
+        Require(copy.Logins.IsConfirmed(device.MacAddress, device.IpAddress) && catalog.Open(imported).Logins.IsConfirmed(device.MacAddress, device.IpAddress),
+            "Confirming the prompt once makes the username confirmed for good.");
         copy.Devices.SetName(device, "Changed in the copy");
         Require(data.Devices.GetName(device) == "Reception", "The import is independent of the original.");
 
