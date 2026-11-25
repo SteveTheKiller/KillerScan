@@ -33,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Vendor names from a vendor list update lose control characters and stop at 128 characters, and the nmap fallback list comes from a fixed tagged commit instead of nmap's moving master branch.
 - An SSH username that came in with an imported Location is a suggestion until you confirm it. The first SSH to that device shows the username prompt, filled in, instead of connecting straight away.
 - The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
+- The website runs no inline script, so its content policy no longer allows inline script, and the analytics loader is pinned by hash.
 
 ## [1.9.7] - 2026-11-21
 
