@@ -79,6 +79,21 @@ namespace KillerScan.Services
             return loneSign ? text : "'" + text;
         }
 
+        // Device text comes from the network. A copy drops C0, DEL and C1 controls so a pasted
+        // hostname cannot carry a newline or an escape sequence into a shell.
+        internal static string ClipboardText(string? value)
+        {
+            string text = value ?? string.Empty;
+            var sb = new StringBuilder(text.Length);
+            foreach (char c in text)
+                if (c >= 0x20 && !(c >= 0x7f && c <= 0x9f)) sb.Append(c);
+            return sb.ToString();
+        }
+
+        // A tab-joined copy pastes into spreadsheet cells, so each field is also kept formula-inert.
+        internal static string ClipboardDetails(params string?[] fields) =>
+            string.Join("\t", fields.Select(field => SpreadsheetSafeValue(ClipboardText(field))));
+
         internal static string CsvField(string? value) =>
             "\"" + SpreadsheetSafeValue(value).Replace("\"", "\"\"") + "\"";
 

@@ -111,6 +111,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--topology-keyboard" })) { HistoryUiTests.Isolated = TopologyKeyboardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--topology-stream" })) { HistoryUiTests.Isolated = TopologyStreamTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--csv-export" })) { await CsvExportTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--clipboard" })) { await ClipboardTextTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--export-publication" })) { ExportPublicationTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--history-load" })) { HistoryLoadTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--run-evidence" })) { HistoryUiTests.Isolated = RunEvidenceTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
@@ -167,6 +168,7 @@ internal static class Program
                 await Run("Topology radial geometry, zoom and rendered interactions", TopologyTests.RunIsolated);
                 await Run("History identity, saved-data menus and contextual shortcuts", HistoryUiTests.RunIsolated);
                 await Run("CSV exports keep spreadsheet formulas inert", CsvExportTests.Run);
+                await Run("Clipboard copies strip controls and keep formulas inert", ClipboardTextTests.Run);
                 await Run("HTML report columns sort from the keyboard and expose aria-sort", ReportSortTests.Run);
                 await Run("network and vendor /json match their text output", () => { CliJsonTests.Run(); return Task.CompletedTask; });
                 await Run("watch /max-seconds is a hard cap", () => { CliWatchDeadlineTests.Run(); return Task.CompletedTask; });

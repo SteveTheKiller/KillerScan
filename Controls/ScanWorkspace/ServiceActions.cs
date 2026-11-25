@@ -3,6 +3,7 @@ using System.Net;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
@@ -110,9 +111,9 @@ namespace KillerScan.Controls
                     "CopyIp" => row.IpAddress,
                     "CopyHost" => row.Hostname,
                     _ => ""
-                }).Where(text => !string.IsNullOrWhiteSpace(text)).Distinct(StringComparer.Ordinal));
+                }).Select(ReportExport.ClipboardText).Where(text => !string.IsNullOrWhiteSpace(text)).Distinct(StringComparer.Ordinal));
 
-        private void CopyServiceText(string action) => CopyDeviceText(ServiceCopyText(action));
+        private void CopyServiceText(string action) => CopyToClipboard(ServiceCopyText(action));
 
         private void RunServiceMenuAction(string action, object sender, RoutedEventArgs e)
         {

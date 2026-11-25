@@ -36,9 +36,12 @@ namespace KillerScan.Controls
         private void CopyHostname_Click(object sender, RoutedEventArgs e)
         { if (_showServices) { CopyServiceText("CopyHost"); return; } var d = GetSelectedDevice(); if (d != null) CopyDeviceText(d.Hostname); }
 
-        private async void CopyDeviceText(string? text)
+        private void CopyDeviceText(string? value) => CopyToClipboard(ReportExport.ClipboardText(value));
+
+        // The text is already clean: one stripped value, or stripped values one per line.
+        private async void CopyToClipboard(string text)
         {
-            if (string.IsNullOrEmpty(text)) return;
+            if (text.Length == 0) return;
             for (int attempt = 0; attempt < 5; attempt++)
             {
                 try { Clipboard.SetText(text); return; }

@@ -98,15 +98,15 @@ namespace KillerScan.Controls
         {
             var device = SelectedHistoryDevice;
             if (device == null) return string.Empty;
-            return (action switch
+            return action switch
             {
-                "ip" => device.IpAddress,
-                "mac" => device.MacAddress,
-                "host" => device.Hostname,
-                "details" => string.Join("\t", device.IpAddress, device.Hostname, device.MacAddress,
+                "ip" => ReportExport.ClipboardText(device.IpAddress),
+                "mac" => ReportExport.ClipboardText(device.MacAddress),
+                "host" => ReportExport.ClipboardText(device.Hostname),
+                "details" => ReportExport.ClipboardDetails(device.IpAddress, device.Hostname, device.MacAddress,
                     device.Vendor, DeviceTypeConverter.Display(device.DeviceType), string.Join(", ", device.OpenPorts)),
                 _ => string.Empty
-            }) ?? string.Empty;
+            };
         }
 
         private async void ExecuteAction(string action)
