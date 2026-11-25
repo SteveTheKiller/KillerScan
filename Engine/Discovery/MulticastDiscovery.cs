@@ -21,6 +21,11 @@ namespace KillerScan.Engine
             public readonly HashSet<string> Services = new(StringComparer.OrdinalIgnoreCase);
         }
 
+        // A hostile device can flood the listen window, so the results stop growing past these.
+        internal const int MaxEntries = 4096;
+        internal const int MaxServicesPerEntry = 64;
+        internal const int MaxServerLength = 256;
+
         // Service types we explicitly ask about (responders also volunteer extras).
         private static readonly string[] MdnsQueries =
         [
@@ -106,16 +111,22 @@ namespace KillerScan.Engine
                     UdpReceiveResult r;
                     try { r = recv.Result; } catch { break; }
                     recv = udp.ReceiveAsync().ObserveFault();
-                    string ip = r.RemoteEndPoint.Address.ToString();
-                    if (map.ContainsKey(ip)) continue;
-                    string text = Encoding.ASCII.GetString(r.Buffer);
-                    string server = ExtractHeader(text, "SERVER");
-                    if (string.IsNullOrEmpty(server)) server = ExtractHeader(text, "USN");
-                    if (!string.IsNullOrEmpty(server)) map[ip] = server.Trim();
+                    AddSsdp(map, r.RemoteEndPoint.Address.ToString(), Encoding.ASCII.GetString(r.Buffer));
                 }
             }
             catch { }
             return map;
+        }
+
+        // Keeps the first SERVER (or USN) a source sends, truncated, up to the entry cap.
+        internal static void AddSsdp(Dictionary<string, string> map, string ip, string text)
+        {
+            if (map.Count >= MaxEntries || map.ContainsKey(ip)) return;
+            string server = ExtractHeader(text, "SERVER");
+            if (string.IsNullOrEmpty(server)) server = ExtractHeader(text, "USN");
+            server = server.Trim();
+            if (server.Length > MaxServerLength) server = server.Substring(0, MaxServerLength);
+            if (server.Length > 0) map[ip] = server;
         }
 
         private static string ExtractHeader(string text, string header)
@@ -214,20 +225,20 @@ namespace KillerScan.Engine
             // and only in a packet that gives no addresses to say otherwise.
             string? Owner(string instance) => !targets.TryGetValue(instance, out var host) ? sender
                 : hosts.TryGetValue(host, out var known) ? Address(known) : addresses.Count == 0 ? srcIp : null;
-            MdnsInfo Entry(string ip) => map.TryGetValue(ip, out var found) ? found : map[ip] = new MdnsInfo();
+            MdnsInfo? Entry(string ip) => map.TryGetValue(ip, out var found) ? found
+                : map.Count >= MaxEntries ? null : map[ip] = new MdnsInfo();
 
             foreach (var (service, instance) in services)
-                if (Owner(instance) is { } owner) Entry(owner).Services.Add(service);
+                if (Owner(instance) is { } owner && Entry(owner) is { } entry && entry.Services.Count < MaxServicesPerEntry)
+                    entry.Services.Add(service);
             foreach (var host in hosts)
             {
-                var info = Entry(Address(host.Value));
-                if (info.Name.Length == 0) info.Name = host.Key;
+                if (Entry(Address(host.Value)) is { } info && info.Name.Length == 0) info.Name = host.Key;
             }
             if (addresses.Count == 0)
                 foreach (string host in targets.Values)
                 {
-                    var info = Entry(srcIp);
-                    if (info.Name.Length == 0) info.Name = host;
+                    if (Entry(srcIp) is { } info && info.Name.Length == 0) info.Name = host;
                 }
         }
 

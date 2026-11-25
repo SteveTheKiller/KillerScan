@@ -25,9 +25,33 @@ internal static class MdnsTests
             "A response without an A record still belongs to its sender.");
 
         MixedHosts();
+        Flood();
 
         Console.WriteLine("PASS: mDNS names and services land only on the host the records describe.");
         return Task.CompletedTask;
+    }
+
+    // A hostile device flooding the listen window cannot grow the results without bound.
+    private static void Flood()
+    {
+        var map = new Dictionary<string, MulticastDiscovery.MdnsInfo>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < 10000; i++)
+        {
+            string ip = "10." + (i >> 16 & 255) + "." + (i >> 8 & 255) + "." + (i & 255);
+            MulticastDiscovery.ParseResponse(Packet(true, ("h" + i + ".local", 1, Address(ip))), ip, map);
+        }
+        Require(map.Count == MulticastDiscovery.MaxEntries, "An mDNS flood stops at the entry cap: " + map.Count);
+
+        map = new Dictionary<string, MulticastDiscovery.MdnsInfo>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < 500; i++)
+            MulticastDiscovery.ParseResponse(Packet(true, ("_s" + i + "._tcp.local", 12, Name("X" + i + "._s" + i + "._tcp.local"))), "192.0.2.50", map);
+        Require(map["192.0.2.50"].Services.Count == MulticastDiscovery.MaxServicesPerEntry, "One host's services stop at the cap: " + map["192.0.2.50"].Services.Count);
+
+        var ssdp = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < 10000; i++)
+            MulticastDiscovery.AddSsdp(ssdp, "10.0." + (i >> 8 & 255) + "." + (i & 255),"HTTP/1.1 200 OK\r\nSERVER: " + new string('A', 5000) + "\r\n\r\n");
+        Require(ssdp.Count == MulticastDiscovery.MaxEntries, "An SSDP flood stops at the entry cap: " + ssdp.Count);
+        Require(ssdp.Values.All(server => server.Length <= MulticastDiscovery.MaxServerLength), "A SERVER header is truncated.");
     }
 
     private static byte[] Srv(string target) => [0, 0, 0, 0, 2, 119, .. Name(target)];

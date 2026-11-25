@@ -25,6 +25,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
 
+### Security
+- A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
+
 ## [1.9.7] - 2026-11-21
 
 1.9.7 fixes the 98SE theme.
