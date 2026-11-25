@@ -30,7 +30,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
 - The terminal looks for pwsh.exe only in fully qualified PATH folders, so a relative PATH entry cannot point it at a copy in the current folder.
 - The terminal speed test counts Enter only after its consent text is on screen, so a key typed ahead or pasted in early cannot start a test you have not read.
-- Vendor names from a vendor list update lose control characters and stop at 128 characters, and the nmap fallback list comes from a fixed tagged commit instead of nmap's moving master branch.
 - The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
 - Updates take a release only when it is signed with the publisher's own signing key, not just a certificate carrying the publisher's name. Elevated installs and updates also wait for a revocation check that can finish instead of accepting a cached answer. The machine uninstall helper now holds the installed copy to the exact publisher name on that key, where it used to accept any signer whose name merely contained it.
 

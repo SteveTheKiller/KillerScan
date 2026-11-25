@@ -21,26 +21,7 @@ namespace KillerScan.Engine
     {
         private const string Ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
         private const string ManufUrl = "https://www.wireshark.org/download/automated/data/manuf";
-        // Pinned to the commit tagged v7.992, so the fallback cannot change under a moving branch.
-        internal const string NmapFallbackUrl = "https://raw.githubusercontent.com/nmap/nmap/0ee561663c1d7d2d4e708cd414dccfd3d9df30d9/nmap-mac-prefixes";
-        private const string NmapUrl = NmapFallbackUrl;
-
-        // Longest vendor name kept. Real names run well under this.
-        internal const int MaxVendorLength = 128;
-
-        // Vendor lists come from upstream, so a name loses C0, DEL and C1 controls and is bounded.
-        private static string CleanVendor(string vendor)
-        {
-            var sb = new StringBuilder(Math.Min(vendor.Length, MaxVendorLength));
-            foreach (char c in vendor)
-            {
-                if (c < 0x20 || c >= 0x7f && c <= 0x9f) continue;
-                if (sb.Length == MaxVendorLength) break;
-                sb.Append(c);
-            }
-            if (sb.Length > 0 && char.IsHighSurrogate(sb[sb.Length - 1])) sb.Length--;
-            return sb.ToString().Trim();
-        }
+        private const string NmapUrl  = "https://raw.githubusercontent.com/nmap/nmap/master/nmap-mac-prefixes";
 
         /// <summary>What the updater has to say, as a RESOURCE KEY plus its numeric arguments -
         /// never as a finished sentence. This service has no access to the resource dictionary and
@@ -208,7 +189,7 @@ namespace KillerScan.Engine
                 if (f.Length < 2) continue;
                 var prefix = f[0].Trim();
                 if (prefix.Length == 0) continue;
-                var vendor = CleanVendor((f.Length >= 3 && f[2].Trim().Length > 0) ? f[2].Trim() : f[1].Trim());
+                var vendor = (f.Length >= 3 && f[2].Trim().Length > 0) ? f[2].Trim() : f[1].Trim();
                 if (vendor.Length == 0) continue;
 
                 int bits = 24;
@@ -231,7 +212,7 @@ namespace KillerScan.Engine
         }
 
         // Nmap mac-prefixes: "<6 hex> <vendor>", comment lines start with '#'.
-        internal static (int, StringBuilder) ParseNmap(string content)
+        private static (int, StringBuilder) ParseNmap(string content)
         {
             var sb = new StringBuilder(); int n = 0;
             foreach (var raw in content.Split('\n'))
@@ -245,7 +226,7 @@ namespace KillerScan.Engine
                 bool allHex = true;
                 for (int i = 0; i < 6; i++) if (!Uri.IsHexDigit(hex[i])) { allHex = false; break; }
                 if (!allHex) continue;
-                var vendor = CleanVendor(line[(sp + 1)..].Trim());
+                var vendor = line[(sp + 1)..].Trim();
                 if (vendor.Length == 0) continue;
                 sb.Append(hex[..6]).Append('\t').Append(vendor).Append('\n');
                 n++;
