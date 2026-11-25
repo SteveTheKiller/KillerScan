@@ -549,7 +549,7 @@ namespace KillerScan.Shell
                 // Usernames belong to the Location, so another site's same IP never skips the prompt.
                 var logins = ShellLocation.Logins;
                 string? user = logins.Get(device.MacAddress, ip);
-                if (user == null || !logins.IsConfirmed(device.MacAddress, ip) || action.StartsWith("SshAs", StringComparison.Ordinal))
+                if (user == null || action.StartsWith("SshAs", StringComparison.Ordinal))
                 {
                     var dialog = new InputDialog(string.Format(Loc("Str_Ssh_Head"), ip), Loc("Str_Ssh_Detail"), Loc("Str_Ssh_User"), user ?? "", Loc("Str_Ssh_Connect"), Loc("Str_Btn_Cancel")) { Owner = this };
                     dialog.ShowDialog(); if (!dialog.Confirmed) return;

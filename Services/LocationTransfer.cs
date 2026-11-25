@@ -110,13 +110,9 @@ namespace KillerScan.Services
                 // Open the staged copy the way the app will. A file the stores cannot read is
                 // refused before the catalog changes, so no unusable Location is ever listed.
                 string? unreadable;
-                LocationData? staged = null;
-                try { staged = LocationData.Open(new LocationInfo { Id = "import", Name = prepared.Name }, prepared.Staging); unreadable = staged.ReadError; }
+                try { unreadable = LocationData.Open(new LocationInfo { Id = "import", Name = prepared.Name }, prepared.Staging).ReadError; }
                 catch (Exception ex) { unreadable = ex.Message; }
                 if (unreadable != null) { error = "This Location file is damaged. " + unreadable; prepared.Dispose(); return null; }
-                // Usernames in someone else's file are suggestions until confirmed at the SSH prompt.
-                if (files.Keys.Any(name => name.Equals(Logins, StringComparison.OrdinalIgnoreCase)) && !staged!.Logins.MarkAllUnconfirmed())
-                { error = staged.Logins.SaveError ?? "The Location could not be added."; prepared.Dispose(); return null; }
                 error = null;
                 return prepared;
             }
