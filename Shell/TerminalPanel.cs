@@ -123,15 +123,24 @@ namespace KillerScan.Shell
             return true;
         }
 
-        private static string ResolveTerminalShell()
+        private static string ResolveTerminalShell() =>
+            ResolveTerminalShellFrom(Environment.GetEnvironmentVariable("PATH") ?? "", File.Exists);
+
+        // Only a fully qualified PATH folder (C:\... or \\server\...) is searched. A relative,
+        // drive-relative or root-relative entry resolves against the current folder, which a
+        // download folder or a planted pwsh.exe could control.
+        internal static string ResolveTerminalShellFrom(string searchPath, Func<string, bool> exists)
         {
-            foreach (string directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+            foreach (string entry in searchPath.Split(Path.PathSeparator))
             {
-                if (string.IsNullOrWhiteSpace(directory)) continue;
+                string directory = entry.Trim().Trim('"');
+                bool qualified = directory.StartsWith(@"\\", StringComparison.Ordinal)
+                    || directory.Length >= 3 && char.IsLetter(directory[0]) && directory[1] == ':' && (directory[2] == '\\' || directory[2] == '/');
+                if (!qualified) continue;
                 try
                 {
-                    string candidate = Path.Combine(directory.Trim().Trim('"'), "pwsh.exe");
-                    if (File.Exists(candidate)) return candidate;
+                    string candidate = Path.Combine(directory, "pwsh.exe");
+                    if (exists(candidate)) return candidate;
                 }
                 catch (ArgumentException) { }
             }
@@ -139,7 +148,7 @@ namespace KillerScan.Shell
                 foreach (string version in new[] { "7", "7-preview" })
                 {
                     string candidate = Path.Combine(Environment.GetFolderPath(folder), "PowerShell", version, "pwsh.exe");
-                    if (File.Exists(candidate)) return candidate;
+                    if (exists(candidate)) return candidate;
                 }
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
                 "WindowsPowerShell", "v1.0", "powershell.exe");

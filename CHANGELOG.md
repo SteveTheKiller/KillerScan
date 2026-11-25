@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Security
 - A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
 - Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
+- The terminal looks for pwsh.exe only in fully qualified PATH folders, so a relative PATH entry cannot point it at a copy in the current folder.
 
 ## [1.9.7] - 2026-11-21
 
