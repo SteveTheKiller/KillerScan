@@ -34,6 +34,17 @@ namespace KillerScan.Services
             + " -and $rule.IdentityReference.Value -notin $trusted -and -not ($rule.IdentityReference.Value -eq 'S-1-3-0'"
             + " -and ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly))){throw 'The machine installation permits untrusted writes.'}};";
 
+        /// <summary>The installed image must carry a valid signature whose common name is exactly the
+        /// update path's publisher name, on one of its pinned signing keys. A certificate that only
+        /// contains the name, or names the publisher on another key, is refused.</summary>
+        internal static string MachinePublisherCheck =>
+            "$signature=Get-AuthenticodeSignature -LiteralPath $image;$publisher=" + Data(ReleaseIdentity.PublisherCommonName) + ";"
+            + "$keys=@(" + string.Join(",", Array.ConvertAll(ReleaseIdentity.PublisherPublicKeys, k => "'" + k + "'")) + ");"
+            + "$signer=$signature.SignerCertificate;$name=$null;$key='';"
+            + "if($null -ne $signer){$name=$signer.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false);"
+            + "$sha=[Security.Cryptography.SHA256]::Create();try{$key=[BitConverter]::ToString($sha.ComputeHash($signer.GetPublicKey())).Replace('-','')}finally{$sha.Dispose()}};"
+            + "if($signature.Status -ne 'Valid' -or $name -ne $publisher -or $keys -notcontains $key){throw 'The installed uninstall helper does not match its trusted publisher.'};";
+
         internal static ProcessStartInfo StartInfo(bool machine, bool silent, int parentId = 0, long parentTicks = 0)
         {
             string script = "$ErrorActionPreference='Stop';try{\n";
@@ -51,9 +62,7 @@ namespace KillerScan.Services
                 // name, not a thumbprint that a renewed certificate would change.
                 script += "$acl=[IO.Directory]::GetAccessControl($root);$creator=[Security.Principal.WindowsIdentity]::GetCurrent();"
                     + "try{$creatorOwner=$creator.Owner.Value}finally{$creator.Dispose()};" + MachineDirectoryPolicy
-                    + "$signature=Get-AuthenticodeSignature -LiteralPath $image;"
-                    + "if($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false) -notlike ('*'+"
-                    + Data(AppInfo.SignerName) + "+'*')){throw 'The installed uninstall helper does not match its trusted publisher.'};\n";
+                    + MachinePublisherCheck + "\n";
             }
             // A machine uninstall asks in the unelevated wrapper below, before the UAC prompt.
             const string confirmation = "$confirm=[Diagnostics.Process]::Start($image,'/confirm-uninstall');if($null -eq $confirm){throw 'The uninstall confirmation did not start.'};"

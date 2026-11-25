@@ -22,14 +22,15 @@ internal static class ReleaseIdentityTests
     {
         var running = new Version(1, 9, 0, 0);
         AssemblyName Image(string name, string version) => new AssemblyName(name) { Version = new Version(version) };
+        string pinned = ReleaseIdentity.PublisherPublicKeys[0];
         void Accept(string what, AssemblyName image, string tag, (bool, string) installed, (bool, string) incoming, bool strict = false, string? thumb = null)
         {
-            try { ReleaseIdentity.Verify(image, tag, running, installed, incoming, strict, thumb); }
+            try { ReleaseIdentity.Verify(image, tag, running, installed, incoming, strict, thumb, pinned); }
             catch (SecurityException error) { throw new InvalidOperationException("Rejected " + what + ": " + error.Message); }
         }
-        void Refuse(string what, AssemblyName image, string tag, (bool, string) installed, (bool, string) incoming, bool strict = false, string? thumb = null)
+        void Refuse(string what, AssemblyName image, string tag, (bool, string) installed, (bool, string) incoming, bool strict = false, string? thumb = null, string? key = "pinned")
         {
-            try { ReleaseIdentity.Verify(image, tag, running, installed, incoming, strict, thumb); }
+            try { ReleaseIdentity.Verify(image, tag, running, installed, incoming, strict, thumb, key == "pinned" ? pinned : key); }
             catch (SecurityException) { return; }
             throw new InvalidOperationException("Accepted " + what + ".");
         }
@@ -41,7 +42,9 @@ internal static class ReleaseIdentityTests
             (false, "(none)"), (true, Publisher), thumb: ReleaseIdentity.DevelopmentUpdateSigner);
         Refuse("a release signed by another certificate on an unsigned local build", Image("KillerScan", "1.9.1.0"), "1.9.1",
             (false, "(none)"), (true, Publisher), thumb: new string('0', 40));
-        Refuse("an unsigned download", Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (false, "(none)"));
+        Refuse("the publisher's name on another signing key", Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (true, Publisher), key: new string('D', 64));
+        Refuse("a signature whose key could not be read", Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (true, Publisher), key: null);
+        Refuse("an unsigned download",Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (false, "(none)"));
         Refuse("an unsigned download on an unsigned build", Image("KillerScan", "1.9.1.0"), "v1.9.1", (false, "(none)"), (false, "(none)"));
         Refuse("another publisher's signature", Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (true, "Open Source Developer Someone Else"));
         Refuse("a subject that only contains the publisher name", Image("KillerScan", "1.9.1.0"), "v1.9.1", (true, Publisher), (true, "Stephen Riley Imitations Ltd"));

@@ -24,6 +24,20 @@ namespace KillerScan.Services
         internal const string PublisherCommonName = "Open Source Developer Stephen Riley";
         internal const string DevelopmentUpdateSigner = "E478E4940DFD3547DAF2199494B399214FB3E0FD";
 
+        /// <summary>SHA-256 of each public key the publisher signs releases with (KillerMCP's pin).
+        /// A certificate renewed on the same key keeps working. A new signing key must be added here
+        /// in a release still signed with a key already on this list, before any release is signed
+        /// with the new key, or installed copies refuse that release.</summary>
+        internal static readonly string[] PublisherPublicKeys =
+        {
+            "E09F43EEE1DF45D4FDE291303F671C978DFC992E59FAD9DF29367B7223F0A83B",
+        };
+
+        /// <summary>True when <paramref name="keySha256"/> is one of <see cref="PublisherPublicKeys"/>.</summary>
+        internal static bool IsPublisherKey(string? keySha256)
+            => !string.IsNullOrEmpty(keySha256)
+                && Array.Exists(PublisherPublicKeys, k => string.Equals(k, keySha256.Trim(), StringComparison.OrdinalIgnoreCase));
+
         /// <summary>Throws <see cref="SecurityException"/> unless <paramref name="exe"/> is a validly
         /// signed <paramref name="version"/> that is newer than the running copy and, when
         /// the running copy is signed, signed by the same publisher (any certificate of it). An unsigned running copy is a
@@ -34,10 +48,10 @@ namespace KillerScan.Services
         internal static string Verify(string exe, string version, bool requireInstalledSignature)
         {
             var installed = CodeSignature.GetSignerInfo();
-            var incoming = CodeSignature.GetSignerInfo(exe);
+            var incoming = CodeSignature.GetVerifiedSigner(exe);
             AssemblyName name = ReadIdentity(exe);
             Verify(name, version, Assembly.GetExecutingAssembly().GetName().Version!,
-                (installed.valid, installed.subject), (incoming.valid, incoming.subject), requireInstalledSignature, incoming.thumb);
+                (installed.valid, installed.subject), (incoming.valid, incoming.subject), requireInstalledSignature, incoming.thumb, incoming.key);
             // KillerShell's same-publisher rule: a signed copy only takes a replacement from the same
             // publisher, and a copy whose own signature is present but fails is refused outright
             // instead of being treated as an unsigned local build.
@@ -75,8 +89,8 @@ namespace KillerScan.Services
             VerifyPackageVersion(new Version(file.FileMajorPart, file.FileMinorPart, file.FileBuildPart, file.FilePrivatePart),
                 version, Assembly.GetExecutingAssembly().GetName().Version!);
             var installed = CodeSignature.GetSignerInfo();
-            var incoming = CodeSignature.GetSignerInfo(package);
-            VerifySigner((installed.valid, installed.subject), (incoming.valid, incoming.subject), requireInstalledSignature: false, incoming.thumb);
+            var incoming = CodeSignature.GetVerifiedSigner(package);
+            VerifySigner((installed.valid, installed.subject), (incoming.valid, incoming.subject), requireInstalledSignature: false, incoming.thumb, incoming.key);
             string current;
             using (var self = Process.GetCurrentProcess()) current = self.MainModule?.FileName ?? string.Empty;
             if (!CodeSignature.MayReplace(current, package))
@@ -98,9 +112,9 @@ namespace KillerScan.Services
         /// CodeSignature.GetSignerInfo reports them.</summary>
         internal static void Verify(AssemblyName incoming, string version, Version installed,
             (bool valid, string subject) installedSigner, (bool valid, string subject) incomingSigner,
-            bool requireInstalledSignature, string? incomingThumbprint = null)
+            bool requireInstalledSignature, string? incomingThumbprint = null, string? incomingKey = null)
         {
-            VerifySigner(installedSigner, incomingSigner, requireInstalledSignature, incomingThumbprint);
+            VerifySigner(installedSigner, incomingSigner, requireInstalledSignature, incomingThumbprint, incomingKey);
             string requested = NormalizeVersion(version);
             if (incoming.Name != AppInfo.DisplayName || incoming.Version == null
                 || NormalizeVersion(incoming.Version.ToString()) != requested
@@ -108,10 +122,12 @@ namespace KillerScan.Services
                 throw new SecurityException("The update's product or release version does not match a newer " + AppInfo.DisplayName + " release.");
         }
 
-        /// <summary>Requires the exact release publisher and a valid signature. Unsigned development
-        /// builds require the pinned certificate; signed copies accept that publisher's renewed certificates.</summary>
+        /// <summary>Requires the exact release publisher, a pinned publisher key and a valid signature.
+        /// Unsigned development builds require the pinned certificate; signed copies accept that
+        /// publisher's renewed certificates on a pinned key.</summary>
         internal static void VerifySigner((bool valid, string subject) installedSigner,
-            (bool valid, string subject) incomingSigner, bool requireInstalledSignature, string? incomingThumbprint = null)
+            (bool valid, string subject) incomingSigner, bool requireInstalledSignature, string? incomingThumbprint = null,
+            string? incomingKey = null)
         {
             if (requireInstalledSignature && !installedSigner.valid)
                 throw new SecurityException("The installed update helper has no valid signature.");
@@ -119,6 +135,8 @@ namespace KillerScan.Services
                 throw new SecurityException("The update has no valid Authenticode signature.");
             if (!CodeSignature.SamePublisher(incomingSigner.subject, PublisherCommonName))
                 throw new SecurityException("The update is not signed by the publisher.");
+            if (!IsPublisherKey(incomingKey))
+                throw new SecurityException("The update is not signed with the publisher's key.");
             if (!installedSigner.valid && !string.Equals(incomingThumbprint, DevelopmentUpdateSigner, StringComparison.OrdinalIgnoreCase))
                 throw new SecurityException("The update signer is not trusted by this development build.");
             if (installedSigner.valid && !CodeSignature.SamePublisher(installedSigner.subject, incomingSigner.subject))

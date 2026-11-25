@@ -13,9 +13,30 @@ using System.Text;
 
 namespace KillerScan.Services
 {
+    /// <summary>
+    /// The elevated update helper stopped with an installer exit code. The code is kept so the app
+    /// can say what it means in the interface language; Windows' own text for these numbers
+    /// ("This installation is forbidden by system policy", "Incorrect function.") misleads.
+    /// </summary>
+    internal sealed class UpdateHelperException : Exception
+    {
+        internal UpdateHelperException(int exitCode)
+            : base("The update helper stopped with exit code " + exitCode.ToString(CultureInfo.InvariantCulture) + ".")
+            => ExitCode = exitCode;
+
+        internal int ExitCode { get; }
+    }
+
     internal static class TrustedUpdate
     {
         internal const string HelperArgument = "/apply-verified-update";
+
+        /// <summary>What a non-zero helper exit becomes. A cancel (1223) stays the Win32 cancel the
+        /// app already treats as the user's own answer; every other code is kept as a number.</summary>
+        internal static Exception FailureFor(int exitCode)
+            => exitCode == KillerFamily.Deployment.InstallerExitCodes.Cancelled
+                ? new Win32Exception(exitCode)
+                : new UpdateHelperException(exitCode);
 
         /// <summary>The protected machine installation folder, the only one the elevated helper updates.</summary>
         internal static string MachineDirectory =>
@@ -29,6 +50,7 @@ namespace KillerScan.Services
             if (!string.Equals(current, target, StringComparison.OrdinalIgnoreCase))
                 throw new SecurityException("Automatic elevated updates require the protected machine installation. Download retained at: "
                     + download + ". Manual download: " + UpdateService.ReleasesUrl);
+            ElevatedStart.RefuseInjectedEnvironment();
             using var pinned = InstallationFiles.PinDirectory(directory, mustExist: true);
             ValidateMachineOwner(directory);
             if (!CodeSignature.GetSignerInfo().valid) throw new SecurityException("The installed update helper has no valid signature.");
@@ -51,7 +73,7 @@ namespace KillerScan.Services
                 WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
             using var helper = platform.Start(start) ?? throw new IOException("The trusted update helper did not start.");
             helper.WaitForExit();
-            if (helper.ExitCode != 0) throw new Win32Exception(helper.ExitCode);
+            if (helper.ExitCode != 0) throw FailureFor(helper.ExitCode);
             // The verified copy now sits in protected staging, and its own report lives beside it, so
             // the download and the report written above are no longer anyone's recovery path.
             UpdateService.DiscardDownload(download);
@@ -62,6 +84,7 @@ namespace KillerScan.Services
         {
             try
             {
+                ElevatedStart.Enter();
                 ValidateRequest(args);
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     throw new SecurityException("The machine update operation requires a complete elevated request.");
@@ -106,8 +129,9 @@ namespace KillerScan.Services
                 using (var original = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     originalHash = Hex(hash.ComputeHash(original));
-                    var identity = CodeSignature.GetSignerInfo(target);
-                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName))
+                    var identity = CodeSignature.GetVerifiedSigner(target);
+                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName)
+                        || !ReleaseIdentity.IsPublisherKey(identity.key))
                         throw new SecurityException("The installed recovery image publisher is invalid.");
                     originalSigner = identity.thumb;
                 }
@@ -181,10 +205,7 @@ namespace KillerScan.Services
                 + "if(-not $exited){exit 1};try{Start-KillerUpdatedApp (" + Data(target) + ") '" + UpdateService.RelaunchArgument.Replace("'", "''") + "' $true (" + Data(originalSigner) + ") ("
                 + Data(ReleaseIdentity.PublisherCommonName) + ") (" + Data(report) + ") (" + Data(originalHash) + ")}catch{};exit 1}"
                 + "finally{if($null -ne $lease){if($owned){$lease.ReleaseMutex()};$lease.Dispose()}}";
-            return new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
-                @"WindowsPowerShell\v1.0\powershell.exe"), ImmutablePowerShell.Arguments(body))
-            { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
-                WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
+            return ElevatedStart.PowerShell(body);
         }
 
         /// <summary>PowerShell that waits up to a minute for one process, identified by id and start
