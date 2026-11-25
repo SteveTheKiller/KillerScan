@@ -408,8 +408,9 @@ namespace KillerScan
                 string startMenuLnk = Path.Combine(startMenuDir, $"{AppName}.lnk");
 
                 Directory.CreateDirectory(installDir);
-                string src = Process.GetCurrentProcess().MainModule!.FileName;
-                Services.ExecutableDeployment.Install(src, installExe);
+                // Copy the image this process actually mapped, not whatever now sits at its start
+                // path, which another user may be able to swap while this runs elevated.
+                Services.ExecutableDeployment.InstallRunningImage(installExe, requireSignature: true);
                 AddToPath(installDir, EnvironmentVariableTarget.Machine);
 
                 Directory.CreateDirectory(startMenuDir);
