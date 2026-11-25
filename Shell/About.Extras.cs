@@ -33,6 +33,30 @@ namespace KillerScan.Shell
         partial void ShowingWhatsNew()
         {
             if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
+            if (!_whatsNewClipFollowsTheme)
+            {
+                // The clip is a local value cut to one theme's corner, so a theme change cuts it again.
+                _whatsNewClipFollowsTheme = true;
+                Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(new System.Action(ClipWhatsNewNotes),
+                    System.Windows.Threading.DispatcherPriority.Background);
+            }
+            ClipWhatsNewNotes();
+        }
+
+        private bool _whatsNewClipFollowsTheme;
+
+        private void WhatsNewNotesClip_SizeChanged(object sender, SizeChangedEventArgs e) => ClipWhatsNewNotes();
+
+        /// <summary>A Border's CornerRadius never clips its children, and the notes' ScrollViewer
+        /// clips square, so lines scrolling under the top and bottom edges painted over the rounded
+        /// corners. The clip follows the pane's inner edge: the theme's corner less the 1px border.</summary>
+        private void ClipWhatsNewNotes()
+        {
+            double width = WhatsNewNotesClip.ActualWidth, height = WhatsNewNotesClip.ActualHeight;
+            if (width <= 0 || height <= 0) return;
+            double corner = TryFindResource("ControlCornerRadius") is CornerRadius r ? r.TopLeft : 0;
+            double radius = System.Math.Max(0, corner - 1);
+            WhatsNewNotesClip.Clip = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
         }
     }
 }
