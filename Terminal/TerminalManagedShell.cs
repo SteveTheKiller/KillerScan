@@ -57,9 +57,27 @@ namespace KillerScan.Terminal
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
             timeout.CancelAfter(TimeSpan.FromSeconds(15));
             using var registration = timeout.Token.Register(() => pipe.Dispose());
-            try { await pipe.WaitForConnectionAsync(timeout.Token); }
+            try { await AcceptBridgeClientAsync(pipe, _pty!.ProcessId, timeout.Token); }
             catch { pipe.Dispose(); _bridge = null; IsManaged = false; throw; }
         }
+
+        /// <summary>
+        /// The pipe name shows in the shell's command line, so another process running as the user
+        /// could connect first. Only the terminal's own shell is kept: anyone else is disconnected
+        /// before a byte is written, and the wait goes on for the shell.
+        /// </summary>
+        internal static async Task AcceptBridgeClientAsync(NamedPipeServerStream pipe, int shellProcessId, CancellationToken cancellation)
+        {
+            while (true)
+            {
+                await pipe.WaitForConnectionAsync(cancellation).ConfigureAwait(false);
+                if (GetNamedPipeClientProcessId(pipe.SafePipeHandle, out uint client) && client == (uint)shellProcessId) return;
+                pipe.Disconnect();
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetNamedPipeClientProcessId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out uint clientProcessId);
 
         private void WriteShellManaged(string text)
         {

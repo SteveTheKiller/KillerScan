@@ -11,6 +11,9 @@ namespace KillerScan.Terminal
     {
         private IntPtr _pc = IntPtr.Zero;          // HPCON
         private IntPtr _process = IntPtr.Zero;
+
+        /// <summary>The shell's process ID, for checking who connects to the speed-test bridge.</summary>
+        internal int ProcessId { get; private set; }
         private IntPtr _thread = IntPtr.Zero;
         private SafeFileHandle? _inWrite;
         private SafeFileHandle? _outRead;
@@ -109,6 +112,7 @@ namespace KillerScan.Terminal
 
                 _process = pi.hProcess;
                 _thread  = pi.hThread;
+                ProcessId = pi.dwProcessId;
             }
             finally
             {
