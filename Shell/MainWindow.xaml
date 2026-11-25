@@ -1233,8 +1233,9 @@
                             </Grid>
                         </Border>
 
-                        <!-- Header: icon, wordmark and title on the left, the choice and Got it on the right. -->
-                        <Grid Grid.Row="1" Margin="12,10,10,10">
+                        <!-- Header: icon and wordmark on the left, the choice and Got it on the right. The
+                             version title is the notes' first line, which keeps this bar short. -->
+                        <Grid Grid.Row="1" Margin="12,8,10,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
@@ -1254,14 +1255,11 @@
                                                Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" FontSize="17.21" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="25.85" Foreground="#D8000000"/></TextBlock>
                                     <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}"><Run Text="Killer" FontSize="17.21" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="25.85" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                                 </Grid>
-                                <TextBlock x:Name="WhatsNewTitle" FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                           FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="1,2,0,0"
-                                           TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                 <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0"
-                                          MaxWidth="190" FontSize="11" Click="WhatsNewShowCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                                          FontSize="11" Click="WhatsNewShowCheck_Click">
+                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"/>
                                 </CheckBox>
                                 <Button x:Name="WhatsNewGotIt" Style="{StaticResource OutlineButton}" Padding="14,7"
                                         VerticalAlignment="Center" Cursor="Hand" Click="WhatsNewClose_Click">
@@ -1292,7 +1290,14 @@
                                 <ScrollViewer x:Name="WhatsNewScroller" VerticalScrollBarVisibility="Auto"
                                               HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
                                               MaxHeight="520" Focusable="False">
-                                    <StackPanel x:Name="WhatsNewList" Margin="14,12,14,8"/>
+                                    <!-- "What's new in 1.9.8" is the first line of the notes and scrolls with them. -->
+                                    <StackPanel Margin="14,8,14,8">
+                                        <TextBlock x:Name="WhatsNewTitle" HorizontalAlignment="Center" TextAlignment="Center"
+                                                   FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}" Margin="0,0,0,2"
+                                                   TextWrapping="Wrap"/>
+                                        <StackPanel x:Name="WhatsNewList"/>
+                                    </StackPanel>
                                 </ScrollViewer>
                             </Border>
                             <Control Panel.ZIndex="20" Style="{StaticResource PaneBevelOverlay}"/>
