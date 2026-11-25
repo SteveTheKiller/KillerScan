@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
 - The terminal looks for pwsh.exe only in fully qualified PATH folders, so a relative PATH entry cannot point it at a copy in the current folder.
 - The terminal speed test counts Enter only after its consent text is on screen, so a key typed ahead or pasted in early cannot start a test you have not read.
+- Vendor names from a vendor list update lose control characters and stop at 128 characters, and the nmap fallback list comes from a fixed tagged commit instead of nmap's moving master branch.
 
 ## [1.9.7] - 2026-11-21
 

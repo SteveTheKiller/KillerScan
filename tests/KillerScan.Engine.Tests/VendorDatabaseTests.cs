@@ -93,6 +93,18 @@ internal static class VendorDatabaseTests
         Require(count == 3 && parsed.ToString() == "00000C\tCisco Systems\n0050C20\tIEEE Registration\n70B3D5000\tSmall Block\n",
             "manuf masks other than 24, 28 and 36 are skipped: " + count + " " + parsed.ToString().Replace("\n", " | "));
         Console.WriteLine("PASS: manuf blocks outside 24, 28 and 36 bits are skipped instead of truncated.");
+
+        // Vendor names from either list lose control characters and stay short.
+        string longName = new string('V', 500);
+        var (manufCount, manuf) = VendorDbUpdater.ParseManuf("00:00:0C\tCisco\tCis\u001b[31mco\u0085 Sys\u0007tems\n00:00:0D\tLong\t" + longName + "\n00:00:0E\tCtl\t\u001b\u0007\n");
+        Require(manufCount == 2 && manuf.ToString() == "00000C\tCis[31mco Systems\n00000D\t" + new string('V', VendorDbUpdater.MaxVendorLength) + "\n",
+            "manuf vendor names are cleaned and bounded: " + manuf.ToString().Replace("\n", " | "));
+        var (nmapCount, nmap) = VendorDbUpdater.ParseNmap("00000C Cis\u009bco\u007f\r\n00000D " + longName + "\n");
+        Require(nmapCount == 2 && nmap.ToString() == "00000C\tCisco\n00000D\t" + new string('V', VendorDbUpdater.MaxVendorLength) + "\n",
+            "nmap vendor names are cleaned and bounded: " + nmap.ToString().Replace("\n", " | "));
+        Require(VendorDbUpdater.NmapFallbackUrl.Contains("/nmap/nmap/0ee561663c1d7d2d4e708cd414dccfd3d9df30d9/"),
+            "The nmap fallback is pinned to a tagged commit, not master: " + VendorDbUpdater.NmapFallbackUrl);
+        Console.WriteLine("PASS: vendor names are cleaned and bounded, and the nmap fallback is pinned.");
         return Task.CompletedTask;
     }
 
