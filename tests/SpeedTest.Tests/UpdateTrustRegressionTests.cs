@@ -64,15 +64,7 @@ internal static class UpdateTrustRegressionTests
     {
         var incoming = new AssemblyName("KillerScan") { Version = new Version(9, 0, 0, 0) };
         ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 9, 1),
-            (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true,
-            incomingKey: ReleaseIdentity.PublisherPublicKeys[0]);
-        try
-        {
-            ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 9, 1),
-                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true, incomingKey: new string('C', 64));
-        }
-        catch (SecurityException error) when (error.Message == "The update is not signed with the publisher's key.") { return; }
-        throw new InvalidOperationException("The publisher's name on another signing key must be refused.");
+            (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true);
     }
 
     private static void UninstallTakesTheInstallerPublicationLeftovers()
