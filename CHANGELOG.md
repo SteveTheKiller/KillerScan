@@ -28,7 +28,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Security
 - A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
 - Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
-- The terminal looks for pwsh.exe only in fully qualified PATH folders, so a relative PATH entry cannot point it at a copy in the current folder.
 - The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
 - Updates take a release only when it is signed with the publisher's own signing key, not just a certificate carrying the publisher's name. Elevated installs and updates also wait for a revocation check that can finish instead of accepting a cached answer. The machine uninstall helper now holds the installed copy to the exact publisher name on that key, where it used to accept any signer whose name merely contained it.
 

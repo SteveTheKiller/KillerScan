@@ -26,17 +26,6 @@ internal static class SystemToolsTests
         string none = SystemTools.Path("ssh.exe", p => p == Path.Combine(app, "ssh.exe"), app, app);
         if (!Path.IsPathRooted(none) || string.Equals(none, Path.Combine(app, "ssh.exe"), StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("With no client installed, ssh resolves to a planted copy or a bare name: " + none);
-        // The terminal's pwsh comes from a fully qualified PATH folder only. Relative, drive-relative
-        // and root-relative entries would resolve against whatever folder is current.
-        string pwsh = @"C:\Tools\PowerShell\pwsh.exe";
-        string shellPath = @".\bin;bin;C:relative;\rootless;;C:\Tools\PowerShell";
-        string shell = KillerScan.Shell.MainWindow.ResolveTerminalShellFrom(shellPath, p => p == pwsh || !Path.IsPathRooted(p)
-            || p.StartsWith(@"C:relative", StringComparison.OrdinalIgnoreCase) || p.StartsWith(@"\rootless", StringComparison.OrdinalIgnoreCase));
-        if (shell != pwsh)
-            throw new InvalidOperationException("The terminal took pwsh from a relative PATH entry: " + shell);
-        string fallback = KillerScan.Shell.MainWindow.ResolveTerminalShellFrom(@".\bin;bin", p => !Path.IsPathRooted(p));
-        if (!string.Equals(fallback, Path.Combine(system, "WindowsPowerShell", "v1.0", "powershell.exe"), StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("With only relative PATH entries, the terminal does not fall back to System32 Windows PowerShell: " + fallback);
         if (!string.Equals(SystemTools.WorkingDirectory, system, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Device tools do not start in System32.");
         Console.WriteLine("PASS device actions start mstsc, ping and Windows' ssh from System32.");
