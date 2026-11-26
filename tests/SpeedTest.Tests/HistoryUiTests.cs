@@ -754,7 +754,10 @@ internal static partial class HistoryUiTests
             var type = row.GetType(); string gesture = (string)type.GetField("Item1")!.GetValue(row)!;
             string key = (string)type.GetField("Item2")!.GetValue(row)!;
             var args = new object[] { gesture, Activator.CreateInstance(typeof(MainWindow).GetNestedType("KbLayer", BindingFlags.NonPublic)!)!, "" };
-            Require((bool)typeof(MainWindow).GetMethod("TryParseGesture", Static)!.Invoke(null, args)!, "Keyboard map recognizes " + gesture);
+            // Alt+drag and Alt+right-drag are mouse gestures with no keycap; the map must skip them.
+            bool mouse = gesture.EndsWith("drag", StringComparison.Ordinal);
+            Require((bool)typeof(MainWindow).GetMethod("TryParseGesture", Static)!.Invoke(null, args)! != mouse,
+                mouse ? "Keyboard map leaves the mouse gesture off the keys: " + gesture : "Keyboard map recognizes " + gesture);
             Require(app.FindResource(key) is string text && text.Length > 0, "Shortcut description resolves: " + key);
         }
         Call(window, "BuildShortcutRows"); Call(window, "BuildKeyboardMap");

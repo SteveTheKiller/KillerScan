@@ -264,6 +264,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Gjør appen større</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Gjør appen mindre</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Tilbakestill appstørrelsen</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Flytt vinduet</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Endre størrelsen på vinduet fra nærmeste kant eller hjørne</sys:String>
     <sys:String x:Key="Str_Sc_Help">Vis eller skjul hurtigtaster</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Vis Enheter</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Vis Terminal</sys:String>

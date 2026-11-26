@@ -238,6 +238,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Uygulamayı büyüt</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Uygulamayı küçült</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Uygulama boyutunu sıfırla</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Pencereyi taşı</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Pencereyi en yakın kenardan veya köşeden yeniden boyutlandır</sys:String>
     <sys:String x:Key="Str_Sc_Help">Klavye kısayollarını göster veya gizle</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Cihazları göster</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Terminali göster</sys:String>

@@ -265,6 +265,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Tedd nagyobbá az alkalmazást</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Csökkentse az alkalmazást</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Állítsa vissza az alkalmazás méretét</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Az ablak áthelyezése</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Az ablak átméretezése a legközelebbi széltől vagy saroktól</sys:String>
     <sys:String x:Key="Str_Sc_Help">Billentyűparancsok megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Eszközök megjelenítése</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Terminál megjelenítése</sys:String>

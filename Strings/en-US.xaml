@@ -262,6 +262,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Make the app bigger</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Make the app smaller</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Reset the app size</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Move the window</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Resize the window from the nearest edge or corner</sys:String>
     <sys:String x:Key="Str_Sc_Help">Show or hide keyboard shortcuts</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Show Devices</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Show Terminal</sys:String>

@@ -262,6 +262,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">앱 크게</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">앱 작게</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">앱 크기 초기화</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">창 이동</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">가장 가까운 가장자리나 모서리에서 창 크기 조절</sys:String>
     <sys:String x:Key="Str_Sc_Help">바로 가기 키 표시 또는 숨기기</sys:String>
     <sys:String x:Key="Str_Sc_Devices">장치 표시</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">터미널 표시</sys:String>

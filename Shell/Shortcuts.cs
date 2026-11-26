@@ -87,6 +87,10 @@ namespace KillerScan.Shell
             ("Ctrl + Shift + -", "Str_Sc_AppSmaller",       "App"),
             ("Ctrl + Shift + 0", "Str_Sc_AppReset",         "App"),
             ("Alt + Shift + G", "Str_Theme_FilmGrain",      "App"),
+            // Mouse gestures (Controls/AltDrag.cs). They have no keycap, so TryParseGesture
+            // rejects them and the keyboard map skips them; the list still shows them.
+            ("Alt + drag",       "Str_Sc_MoveWindow",       "App"),
+            ("Alt + right-drag", "Str_Sc_ResizeWindow",     "App"),
             ("F1",              "Str_Sc_Help",              "App"),
             ("F12",             "Str_Sc_About",             "App"),
         ];

@@ -265,6 +265,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Қолданбаны үлкейту</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Қолданбаны кішірейту</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Қолданба өлшемін қалпына келтіру</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Терезені жылжыту</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Терезе өлшемін ең жақын жиектен не бұрыштан өзгерту</sys:String>
     <sys:String x:Key="Str_Sc_Help">Перне тіркесімдерін көрсету немесе жасыру</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Құрылғыларды көрсету</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Терминалды көрсету</sys:String>

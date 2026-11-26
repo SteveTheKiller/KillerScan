@@ -230,6 +230,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Povečaj prikaz programa</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Pomanjšaj prikaz programa</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Ponastavi velikost programa</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Premakni okno</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Spremeni velikost okna od najbližjega roba ali kota</sys:String>
     <sys:String x:Key="Str_Sc_Help">Prikaži ali skrij bližnjice na tipkovnici</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Prikaži naprave</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Prikaži terminal</sys:String>

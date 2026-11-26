@@ -262,6 +262,8 @@
     <sys:String x:Key="Str_Sc_AppBigger">Gör appen större</sys:String>
     <sys:String x:Key="Str_Sc_AppSmaller">Gör appen mindre</sys:String>
     <sys:String x:Key="Str_Sc_AppReset">Återställ appens storlek</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Flytta fönstret</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Ändra fönstrets storlek från närmaste kant eller hörn</sys:String>
     <sys:String x:Key="Str_Sc_Help">Visa eller dölj kortkommandon</sys:String>
     <sys:String x:Key="Str_Sc_Devices">Visa enheter</sys:String>
     <sys:String x:Key="Str_Sc_Terminal">Visa terminalen</sys:String>
