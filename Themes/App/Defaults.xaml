@@ -22,14 +22,16 @@
     <GridLength x:Key="RailColumnWidth">24</GridLength>
     <sys:Double x:Key="RailWidth">24</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0,6,0,6</Thickness>
-    <Thickness x:Key="DevicesPaneMargin">0,0,8,0</Thickness>
-    <Thickness x:Key="ScanTitleBarPadding">5,4,0,0</Thickness>
-    <!-- The title-bar scan bar: the bar's content row starts at the padding's top, so a -4 top margin recentres it on the whole bar (2px up). -->
-    <Thickness x:Key="ScanTitleToolbarMargin">16,-4,0,0</Thickness>
+    <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
+    <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>
+    <!-- The title-bar scan bar rides in the logo row, which TitleLogoTransform draws 3px low. A -6 top
+         margin lifts its center 3px, so the bar stays centered on the whole title bar. -->
+    <Thickness x:Key="ScanTitleToolbarMargin">16,-6,0,0</Thickness>
     <!-- The scan bar's inset after the wordmark; 98SE puts the bar in its own row and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
     <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>
-    <Thickness x:Key="ScanAboutContentMargin">8,10,8,18</Thickness>
+    <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
+    <Thickness x:Key="ScanAboutContentMargin">4,10,4,18</Thickness>
     <Thickness x:Key="ShortcutsScrollBleed">0,0,-24,-12</Thickness>
     <Thickness x:Key="ShortcutsScrollInset">0,0,24,4</Thickness>
     <SolidColorBrush x:Key="KsCatViews"    Color="#00fff9" po:Freeze="True"/>

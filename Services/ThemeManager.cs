@@ -400,9 +400,9 @@ namespace KillerScan.Services
             // panes kept three rounded corners on 98SE no matter what the markup said.
             SetIfAbsent("PaneCornerRadiusValue", 6.0);
             SetIfAbsent("BarCornerRadiusValue", 5.0);
-            // The pane card and tab-strip insets.
-            SetIfAbsent("PaneOuterMargin", new Thickness(0, -1, 8, 0));
-            SetIfAbsent("TabBarMargin", new Thickness(0, 0, 8, 0));
+            // The pane card and tab-strip insets: 4 from the window edge, the family gutter (was 8).
+            SetIfAbsent("PaneOuterMargin", new Thickness(0, -1, 4, 0));
+            SetIfAbsent("TabBarMargin", new Thickness(0, 0, 4, 0));
             // Keep the pane's top and side rails. Only the BOTTOM rule follows scroll position:
             // a fixed bottom line reads as the end of content while a tab is still scrolling,
             // whereas the top rail is the pane's real frame and must remain present.
@@ -461,7 +461,8 @@ namespace KillerScan.Services
             Mirror("BgFlyout", "MenuBackgroundBrush");
             Mirror("ButtonEdgeBrush", "CardBorderBrush");
             SetIfAbsent("CaptionButtonBrush", Transparent);
-            SetIfAbsent("CaptionButtonHeight", 32.0);
+            // The caption buttons fill the main title bar, so they follow its height.
+            SetIfAbsent("CaptionButtonHeight", combined["TitleBarHeight"] is double captionBar ? captionBar : 29.0);
             SetIfAbsent("CaptionButtonMargin", new Thickness(0));
             SetIfAbsent("CaptionButtonWidth", 44.0);
             SetIfAbsent("CaptionButtonsMargin", new Thickness(0));
@@ -546,9 +547,10 @@ namespace KillerScan.Services
             SetIfAbsent("RailColumnWidth", new GridLength(24));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
             // the way a Win98 message box does.
-            SetIfAbsent("ConfirmBodyMargin", new Thickness(24, 18, 24, 18));
+            // 16 all round (24 and 18 until KillerPDF 1.9.7; 8 crowded the text and buttons against the edge).
+            SetIfAbsent("ConfirmBodyMargin", new Thickness(16));
             SetIfAbsent("ConfirmCheckMargin", new Thickness(0, 8, 0, 0));
-            SetIfAbsent("ConfirmButtonsMargin", new Thickness(24, 0, 24, 20));
+            SetIfAbsent("ConfirmButtonsMargin", new Thickness(16, 0, 16, 16));
             SetIfAbsent("ConfirmButtonGap", new Thickness(0, 0, 8, 0));
             SetIfAbsent("DialogButtonHeight", 28.0);
             SetIfAbsent("DialogContentMargin", new Thickness(0));
@@ -1023,7 +1025,9 @@ namespace KillerScan.Services
             // needs because its selection is a solid navy fill at full opacity.
             Mirror("TextSelectionTextBrush", "TextBrush");
             SetIfAbsent("TitleBarBleed", new Thickness(0));
-            SetIfAbsent("TitleBarHeight", 32.0);
+            // 29, so the bottom of the wordmark's drip meets the toolbar. It was 32, which left a 3px band of
+            // empty title bar under the drip.
+            SetIfAbsent("TitleBarHeight", 29.0);
             // These six are the title bar's EXISTING hardcoded numbers, moved into the contract
             // rather than replaced by it. A generic default would have quietly resized the icon
             // and the wordmark on all twelve non-flat themes the moment the markup started
@@ -1042,7 +1046,16 @@ namespace KillerScan.Services
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
                 combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
             SetIfAbsent("TitleLogoMargin", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fc && fc
-                ? combined["TitleBarPadding"] : new Thickness(4, 3, 0, 0));
+                ? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));
+            if (!combined.Contains("TitleLogoTransform"))
+            {
+                // The logo row gets the whole bar as its slot and moves down 3 with a transform, so the 27px icon
+                // sits 4 below the top. A slot no taller than the icon let WPF's layout clip shave its top off.
+                bool captionLogo = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fl && fl;
+                var logoShift = new TranslateTransform(0, captionLogo ? 0 : 3);
+                logoShift.Freeze();
+                combined["TitleLogoTransform"] = logoShift;
+            }
             // The UI face for everything that is not the app (mono) slot; a flat theme keeps its caption font.
             SetIfAbsent("UiFont", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fu && fu
                 ? combined["ChromeFontFamily"] : KillerSansUiStack);
@@ -1066,10 +1079,15 @@ namespace KillerScan.Services
             SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             if (!combined.Contains("FileNameTransform"))
             {
-                var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 3);
+                // 1 puts the name's baseline on the wordmark's in the running app. Screenshots of the real title bar
+                // showed 3 leaving the name 2px low and 2 leaving it 1px low (#490).
+                var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 1);
                 fileNameShift.Freeze();
                 combined["FileNameTransform"] = fileNameShift;
             }
+            // The title bar lost 3px at the bottom. The file name takes a 3px top margin, so it stays centered
+            // where it was and only the toolbar moves up. The logo row's offset lives in TitleLogoTransform.
+            SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));
             // The app (mono) slot: Killer Sans UI, the family UI face, over the Segoe stack. It is
             // completed here rather than in AppStyles.xaml so 98SE can state its own face; a font
             // picked in Fonts still overrides it from the top-level application dictionary.

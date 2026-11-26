@@ -33,7 +33,7 @@
          WindowChrome.cs). The 36px title bar becomes the draggable caption; interactive bits in
          it opt back in with WindowChrome.IsHitTestVisibleInChrome. -->
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="32"
+        <WindowChrome CaptionHeight="29"
                       ResizeBorderThickness="8"
                       CornerRadius="0"
                       GlassFrameThickness="0"
@@ -59,7 +59,7 @@
 
     <Grid x:Name="RootGrid" Opacity="0" Panel.ZIndex="9500" Margin="{DynamicResource WindowFramePadding}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="32"/>     <!-- 0: title bar -->
+            <RowDefinition Height="29"/>     <!-- 0: title bar (Theme.cs sets it from TitleBarHeight) -->
             <RowDefinition Height="Auto"/>   <!-- 1: scan toolbar -->
             <RowDefinition Height="*"/>      <!-- 2: devices pane -->
             <RowDefinition Height="24"/>     <!-- 3: footer / status bar (24px + 11.5/10.5 type, family standard) -->
@@ -84,7 +84,9 @@
                                     ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
                     </Border.Background>
                 </Border>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource ScanTitleBarPadding}">
+                <!-- KillerPDF's logo block: TitleLogoMargin and its TitleLogoTransform, never an app inset. -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
+                            RenderTransform="{DynamicResource TitleLogoTransform}">
                     <icons:AppIcon x:Name="TitleIcon" Width="27" Height="27"
                             VerticalAlignment="Center" Margin="0,0,7,0"
                             WindowChrome.IsHitTestVisibleInChrome="True"
@@ -1269,8 +1271,9 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- The notes pane: 8px in from the card, built like the About info panel. -->
-                        <Grid Grid.Row="2" Margin="8,0,8,8">
+                        <!-- The notes pane: 4px in from the card (the family gutter, 8 until KillerPDF 1.9.7),
+                             built like the About info panel. -->
+                        <Grid Grid.Row="2" Margin="4,0,4,4">
                             <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

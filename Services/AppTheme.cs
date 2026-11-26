@@ -39,16 +39,8 @@ namespace KillerScan.Services
             if (ThemeManager.SupportsAccents(theme))
                 Merge(d, $"Themes/App/Accents/{FileName(theme)}/{accent}.xaml", overwrite: true);
             Merge(d, "Themes/App/Defaults.xaml", overwrite: false);
-
-            // The title bar subtitle sits one pixel higher on KillerScan's frame than on
-            // KillerShell's, so it lines up with the "Killer" baseline here.
-            bool flat = d.Contains("UseDialogCaption") && d["UseDialogCaption"] is bool f && f;
-            if (!d.Contains("FileNameTransform"))
-            {
-                var shift = new TranslateTransform(0, flat ? 0 : -1);
-                shift.Freeze();
-                d["FileNameTransform"] = shift;
-            }
+            // FileNameTransform is ThemeManager's, as in KillerPDF. The -1 KillerScan set here was a
+            // per-app shift to make up for its 32px bar.
         }
 
         // After the family contract: tokens built from family ones.

@@ -104,7 +104,8 @@ namespace KillerScan.Shell
                 icon.Margin = new Thickness(0, 0, flat ? 5 : 7, 0);
             }
 
-            double h = flat ? 18 : 32;
+            // The family's 29px bar (TitleBarHeight) everywhere but the 18px Win98 caption.
+            double h = flat ? 18 : TryFindResource("TitleBarHeight") is double bar && bar > 0 ? bar : 29;
             if (FindName("RootGrid") is System.Windows.Controls.Grid root && root.RowDefinitions.Count > 0)
                 root.RowDefinitions[0].Height = new GridLength(h);
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
