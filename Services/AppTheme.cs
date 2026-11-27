@@ -48,9 +48,9 @@ namespace KillerScan.Services
         {
             ThemeManager.Mirror(d, "ScanContentPaneBrush", "ListPaneBrush");
 
-            // The shade along the foot of the view tab strip follows the bar shadow unless a theme turns it off (Trash
-            // Polka: inactive tabs sit on the window background with no darkening).
-            ThemeManager.SetIfAbsent(d, "TabStripFadeOpacity", d.Contains("BarShadowOpacity") ? d["BarShadowOpacity"] : 0.38);
+            // Inactive view tabs sit straight on the window background, with no shade under the strip, and the active tab
+            // is outlined by the pane border instead (KillerPDF's tab).
+            ThemeManager.SetIfAbsent(d, "TabStripFadeOpacity", 0.0);
 
             // Trash Polka inks every surface painting the menu brush (Controls/ThemeMotif.cs). Topology nodes and the
             // Keep Alive log are data, not menus: their own copy of the color keeps them plain and readable.

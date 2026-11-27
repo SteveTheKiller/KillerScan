@@ -552,7 +552,7 @@ namespace KillerScan.Services
             SetIfAbsent("ConfirmCheckMargin", new Thickness(0, 8, 0, 0));
             SetIfAbsent("ConfirmButtonsMargin", new Thickness(16, 0, 16, 16));
             SetIfAbsent("ConfirmButtonGap", new Thickness(0, 0, 8, 0));
-            SetIfAbsent("DialogButtonHeight", 28.0);
+            SetIfAbsent("DialogButtonHeight", 26.0);
             SetIfAbsent("DialogContentMargin", new Thickness(0));
             SetIfAbsent("DialogOuterBorderThickness", new Thickness(1));
             // Right 2: the card themes' close X has no visible face, so it reads against the card's
@@ -755,18 +755,18 @@ namespace KillerScan.Services
             // keeps the active padding: its ring brush is transparent, and even a transparent
             // 1px border kept the tab's fill out of its own edge column, which let the menu
             // bar's white top line show through as a stray white pixel.
-            SetIfAbsent("TabFocusThickness",      new Thickness(1, 3, 1, 0));
-            SetIfAbsent("TabFocusFirstThickness", new Thickness(0, 3, 1, 0));
-            SetIfAbsent("TabFocusLastThickness",  new Thickness(1, 3, 0, 0));
-            SetIfAbsent("TabFocusOnlyThickness",  new Thickness(0, 3, 0, 0));
+            SetIfAbsent("TabFocusThickness",      new Thickness(1, 1, 1, 0));
+            SetIfAbsent("TabFocusFirstThickness", new Thickness(0, 1, 1, 0));
+            SetIfAbsent("TabFocusLastThickness",  new Thickness(1, 1, 0, 0));
+            SetIfAbsent("TabFocusOnlyThickness",  new Thickness(0, 1, 0, 0));
             // Every tab padding below carries 2px more on top and 2px less below than the band
             // needs, so the icon and title sit level in the tab: the art and Killer Sans both
             // ride high in their boxes. Same total height, and the same top in every state, so
             // nothing jumps when a tab becomes active.
-            SetIfAbsent("TabFocusPadding",      new Thickness(1, 3, 4, 3));
-            SetIfAbsent("TabFocusFirstPadding", new Thickness(2, 3, 4, 3));
-            SetIfAbsent("TabFocusLastPadding",  new Thickness(1, 3, 5, 3));
-            SetIfAbsent("TabFocusOnlyPadding",  new Thickness(2, 3, 5, 3));
+            SetIfAbsent("TabFocusPadding",      new Thickness(1, 2, 4, 3));
+            SetIfAbsent("TabFocusFirstPadding", new Thickness(2, 2, 4, 3));
+            SetIfAbsent("TabFocusLastPadding",  new Thickness(1, 2, 5, 3));
+            SetIfAbsent("TabFocusOnlyPadding",  new Thickness(2, 2, 5, 3));
             Mirror("MonitorCellBrush", "MenuBackgroundBrush");
 
             // A terminal that overrides its BACKGROUND has to override its foreground and accent
@@ -869,7 +869,7 @@ namespace KillerScan.Services
             // supplies its compact horizontal inset and state-aligned vertical padding.
             // Pulls the X into the tab's right padding, leaving 8px from the glyph to the edge.
             SetIfAbsent("TabCloseMargin", new Thickness(4, -4, -4, 0));
-            SetIfAbsent("TabPadding", new Thickness(2, 6, 5, 3));   // 2px lower: see TabFocusPadding
+            SetIfAbsent("TabPadding", new Thickness(2, 3, 5, 3));   // 2px lower: see TabFocusPadding
             // No PageBevel* keys: the tab page reuses the PaneBevel* set the sidebar well already
             // uses, so the two recesses are the same four Borders and cannot drift apart. A
             // single-ring PageBevel* pair was tried on 2026-08-09 and rejected - a Win98 recess is
@@ -1043,8 +1043,11 @@ namespace KillerScan.Services
             double bar = combined["DialogTitleBarHeight"] is double barH ? barH : 32.0;
             SetIfAbsent("DialogCloseWidth", pickerCaption ? bar - 2 : 28.0);
             SetIfAbsent("DialogCloseHeight", pickerCaption ? bar - 4 : 26.0);
+            // Without a caption the bare X sits as far in from the card's right edge as its centre
+            // sits below the card's top, the same corner as the overlay cards' X (AboutCloseMargin).
+            // Flush right it sat 2px closer to the side than to the top (Steve 2026-11-26).
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
-                combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
+                !pickerCaption ? 2 : combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
             SetIfAbsent("TitleLogoMargin", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fc && fc
                 ? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));
             if (!combined.Contains("TitleLogoTransform"))
@@ -1163,7 +1166,11 @@ namespace KillerScan.Services
                 // (matching KillerNotes' card).
                 combined["AboutCloseWidth"]  = flat ? combined["DialogCloseWidth"] : 28.0;
                 combined["AboutCloseHeight"] = flat ? combined["DialogCloseHeight"] : 26.0;
-                combined["AboutCloseMargin"] = flat ? new Thickness(0, 4, 4, 0) : new Thickness(0, 6, 6, 0);
+                // The card X's centre sits 17px below the card's top and 17px in from its right,
+                // where the file picker's and the confirm dialog's X sit on their title rows, so
+                // every window's close lands in the same corner (Steve 2026-11-26: at 6,6 it sat
+                // 20 and 21 in, and read as randomly placed against the dialogs).
+                combined["AboutCloseMargin"] = flat ? new Thickness(0, 4, 4, 0) : new Thickness(0, 3, 2, 0);
                 // A dialog close sits INSIDE its caption band and is centered there: on 98SE only
                 // the band's 2px right inset, elsewhere the same 6,6 corner slot as before (the
                 // 26px X centered in a 32px band with a 6px top lands exactly where Top put it).
@@ -1356,10 +1363,10 @@ namespace KillerScan.Services
                 // A flat theme gets none because a Win98 tab is identified by its bevel and join.
                 // The padding compensates either way so the title never shifts on activation.
                 if (!combined.Contains("TabStripeThickness"))
-                    combined["TabStripeThickness"] = flat ? new Thickness(0) : new Thickness(1, 3, 1, 0);
+                    combined["TabStripeThickness"] = flat ? new Thickness(0) : new Thickness(1, 1, 1, 0);
                 if (!combined.Contains("TabActivePadding"))
                     combined["TabActivePadding"] = flat ? new Thickness(12, 4, 5, 5)
-                                                        : new Thickness(1, 3, 4, 3);
+                                                        : new Thickness(1, 2, 4, 3);
 
                 // The tab's picture: larger on the rounded themes, overlapping the tab's padding by
                 // a pixel top and bottom so the tab keeps its height. 98SE keeps its 20px box.
@@ -1370,9 +1377,12 @@ namespace KillerScan.Services
                 // A TAB is the panel radius on its TOP corners only - the bottom two are where it
                 // joins the pane and must stay square. Derived so it tracks PanelCornerRadius and
                 // squares off automatically on a flat theme rather than needing its own token.
+                // A rounded theme's tab is at least 8px, the corner KillerPDF's redesigned tabs
+                // settled on (#528), so the tab reads rounder than the panels below it.
                 if (!combined.Contains("TabCornerRadius"))
                 {
                     double p = combined["PanelCornerRadius"] is CornerRadius pcr2 ? pcr2.TopLeft : 6.0;
+                    if (p > 0) p = Math.Max(p, 8.0);
                     combined["TabCornerRadius"] = new CornerRadius(p, p, 0, 0);
                 }
 
@@ -1428,6 +1438,40 @@ namespace KillerScan.Services
                     combined["TabActiveRingFadeBrush"] = fade;
                 }
                 else combined["TabActiveRingFadeBrush"] = combined["TabActiveRingBrush"];
+            }
+
+            // Split view: the unfocused pane's active tab keeps its accent line, desaturated to
+            // the accent's own gray (same brightness), so only the focused pane carries color (#528).
+            if (!combined.Contains("TabAccentDimBrush"))
+            {
+                if (combined["TabActiveRingBrush"] is SolidColorBrush ring)
+                {
+                    var c = ring.Color;
+                    byte gray = (byte)Math.Round(0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B);
+                    var dim = new SolidColorBrush(Color.FromArgb(c.A, gray, gray, gray));
+                    dim.Freeze();
+                    combined["TabAccentDimBrush"] = dim;
+                }
+                else combined["TabAccentDimBrush"] = combined["TabActiveRingBrush"];
+            }
+
+            // The divider between inactive tabs fades out toward the top, so the tabs read as one
+            // strip that only splits near the card (#528). 98SE keeps its solid frame.
+            if (!combined.Contains("TabDividerFadeBrush"))
+            {
+                bool flatDivider = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool flatTheme && flatTheme;
+                if (!flatDivider && combined.Contains("PaneEdgeBrush") && combined["PaneEdgeBrush"] is SolidColorBrush divider)
+                {
+                    var c = divider.Color;
+                    var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                    fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 0));
+                    fade.GradientStops.Add(new GradientStop(c, 0.6));
+                    fade.GradientStops.Add(new GradientStop(c, 1));
+                    fade.Freeze();
+                    combined["TabDividerFadeBrush"] = fade;
+                }
+                else if (combined.Contains("PaneEdgeBrush"))
+                    combined["TabDividerFadeBrush"] = combined["PaneEdgeBrush"];
             }
 
             // A flat-theme checkbox keeps its white sunken well when selected, so its mark uses

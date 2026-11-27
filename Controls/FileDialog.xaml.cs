@@ -345,12 +345,25 @@ namespace KillerScan.Controls
 
         private bool _fadeDone;
 
+        // The caption's wordmark carries the app's own name, as ConfirmDialog's does: "Killer" plus
+        // the accent word for a KillerX app, "The " plus the name otherwise (The Killendar).
+        private void ApplyAppName()
+        {
+            string name = Services.AppInfo.DisplayName;
+            bool killer = name.StartsWith("Killer") && name.Length > "Killer".Length;
+            string lead = killer ? "Killer" : "The ";
+            string accent = killer ? name.Substring("Killer".Length) : name;
+            foreach (var run in new[] { WordLead0, WordLead1, WordLead2, WordLead3 }) run.Text = lead;
+            foreach (var run in new[] { WordAccent0, WordAccent1, WordAccent2, WordAccent3 }) run.Text = accent;
+        }
+
         public FileDialog(FileDialogMode mode = FileDialogMode.Open)
         {
             _mode = mode;
             InitializeComponent();
             Closed += (_, _) => CloseDirectoryListing();
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
+            ApplyAppName();
             Loaded += (_, _) => Anim.FadeIn(RootFade);
             SourceInitialized += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this);
 
@@ -997,9 +1010,9 @@ namespace KillerScan.Controls
             var sv = FindDescendant<ScrollViewer>(PlacesList);
             if (sv == null) return;
 
-            PlacesFadeTop.Opacity    = Ramp(sv.VerticalOffset, PlacesFadeTop.Height, 18);
+            PlacesFadeTop.Opacity    = Ramp(sv.VerticalOffset, PlacesFadeTop.Height, 24);
             PlacesFadeBottom.Opacity = Ramp(sv.ExtentHeight - sv.ViewportHeight - sv.VerticalOffset,
-                                            PlacesFadeBottom.Height, 22);
+                                            PlacesFadeBottom.Height, 28);
         }
 
         /// <summary>
@@ -1249,6 +1262,30 @@ namespace KillerScan.Controls
             RecentsPopup.IsOpen = true;
         }
 
+        // The recents list joins the path box like a dropdown joins its box: square corners where
+        // they meet while it is open, and the theme's own corners back once it closes. ClearValue
+        // hands each border back to its resource-bound radius, so a theme switch still lands.
+        private void RecentsPopup_Opened(object? sender, EventArgs e)
+        {
+            if (PathBox.Template?.FindName("border", PathBox) is Border box)
+            {
+                box.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareBottom.Convert(box.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture);
+                // The box takes the list's shadow while open, so box and list lift as one piece.
+                box.SetResourceReference(UIElement.EffectProperty, "ComboPopupShadow");
+            }
+            RecentsBd.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareTop.Convert(RecentsBd.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private void RecentsPopup_Closed(object? sender, EventArgs e)
+        {
+            if (PathBox.Template?.FindName("border", PathBox) is Border box)
+            {
+                box.ClearValue(Border.CornerRadiusProperty);
+                box.ClearValue(UIElement.EffectProperty);
+            }
+            RecentsBd.SetResourceReference(Border.CornerRadiusProperty, "MenuCornerRadius");
+        }
+
         private void RecentsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_navigating) return;
@@ -1324,7 +1361,7 @@ namespace KillerScan.Controls
             }
 
             ImagePreviewHost.Visibility = Visibility.Visible;
-            ImagePreviewGapColumn.Width = new GridLength(8);
+            ImagePreviewGapColumn.Width = new GridLength(8);   // the gap between the panes
             ImagePreviewColumn.Width = new GridLength(230);
 
             // A preview should not consume the file list. Only image pickers grow; the remembered
@@ -1402,16 +1439,19 @@ namespace KillerScan.Controls
         {
             if (e.Key != Key.Enter) return;
             e.Handled = true;
-            await _nameEnter.RunAsync(AcceptTypedNameAsync);
+            // #513: Shift is read as Enter comes down. The folder probe below awaits, and a quick
+            // Shift+Enter has let go of Shift by the time the accept runs.
+            bool shift = (e.KeyboardDevice.Modifiers & ModifierKeys.Shift) != 0;
+            await _nameEnter.RunAsync(() => AcceptTypedNameAsync(shift));
         }
 
-        private async Task AcceptTypedNameAsync()
+        private async Task AcceptTypedNameAsync(bool shift)
         {
             var typed = FileNameBox.Text?.Trim() ?? "";
 
             // Several quoted names are a multiselect answer, not a path.
             var quoted = Multiselect && _mode == FileDialogMode.Open ? QuotedNames(typed) : null;
-            if (quoted != null && quoted.Length > 1) { Accept(); return; }
+            if (quoted != null && quoted.Length > 1) { Accept(shift); return; }
             if (IsMalformedTyped(typed.Trim('"'))) { RejectTyped(); return; }
 
             // A directory typed into the name box navigates instead of accepting - matches the
@@ -1427,7 +1467,7 @@ namespace KillerScan.Controls
 
             if (TryApplyWildcard(typed)) return;
 
-            Accept();
+            Accept(shift);
         }
 
         /// <summary>A wildcard retargets the listing rather than naming a file: it becomes the first
@@ -1620,10 +1660,11 @@ namespace KillerScan.Controls
         /// leaves the dialog OPEN with focus back in the name box - a file dialog that closes on a
         /// bad name and makes you start over is the worst outcome.
         /// </summary>
-        private async void Accept()
+        private async void Accept(bool? shiftAtKey = null)
         {
-            // Read as the key or click arrives: the accept below may wait on a slow folder probe.
-            OpenInNewWindow = PickerAcceptRule.OpensInNewWindow((Keyboard.Modifiers & ModifierKeys.Shift) != 0, _mode == FileDialogMode.Open);
+            // Read as the key or click arrives: the accept below may wait on a slow folder probe. The name
+            // box passes the Shift state it saw at Enter, because its own folder probe ran first.
+            OpenInNewWindow = PickerAcceptRule.OpensInNewWindow(shiftAtKey ?? (Keyboard.Modifiers & ModifierKeys.Shift) != 0, _mode == FileDialogMode.Open);
             // A name no path can carry is refused with its message straight away: that needs no
             // listing, so a folder still loading (after a filter change, say) must not swallow it.
             if (_mode != FileDialogMode.Folder && !_accepting)
@@ -1842,6 +1883,9 @@ namespace KillerScan.Controls
             // returns - by then the button is UP, and WM_NCLBUTTONDOWN with no button held puts
             // Windows into its sticky keyboard-style size loop: the window chases the mouse,
             // resizing, until a click. (2026-07-30)
+            // The title bar's own top and side edges belong to the resize band: left unhandled,
+            // the press bubbles on to Resize_MouseDown while the button is still down.
+            if (e.ButtonState == MouseButtonState.Pressed && HitTestEdge(e.GetPosition(this)) != 0) return;
             e.Handled = true;
             if (e.ButtonState != MouseButtonState.Pressed) return;
             try { DragMove(); }
@@ -1884,16 +1928,21 @@ namespace KillerScan.Controls
         private const int HTLEFT = 10, HTRIGHT = 11, HTTOP = 12, HTTOPLEFT = 13,
                           HTTOPRIGHT = 14, HTBOTTOM = 15, HTBOTTOMLEFT = 16, HTBOTTOMRIGHT = 17;
 
-        /// <summary>Width of the grab band, matching the ResizeBorderThickness WindowChrome used.</summary>
-        private const double ResizeEdge = 8;
+        /// <summary>How far inside the card's visible edge a resize still grabs: its border and the
+        /// empty gutter, so the edge you see is the edge you can drag. The band also covers the
+        /// whole shadow halo outside the card.</summary>
+        private const double ResizeGrabInside = 4;
 
         /// <summary>Which edge the pointer is in, or 0 for none.</summary>
         private int HitTestEdge(Point p)
         {
-            bool left   = p.X <= ResizeEdge;
-            bool right  = p.X >= ActualWidth  - ResizeEdge;
-            bool top    = p.Y <= ResizeEdge;
-            bool bottom = p.Y >= ActualHeight - ResizeEdge;
+            // An 8 band from the window's edge sat wholly in the 10 halo, so a drag had to start
+            // out in the shadow, past the card's visible edge.
+            Thickness halo = RootBorder.Margin;
+            bool left   = p.X <= halo.Left + ResizeGrabInside;
+            bool right  = p.X >= ActualWidth  - halo.Right - ResizeGrabInside;
+            bool top    = p.Y <= halo.Top + ResizeGrabInside;
+            bool bottom = p.Y >= ActualHeight - halo.Bottom - ResizeGrabInside;
 
             if (top && left)     return HTTOPLEFT;
             if (top && right)    return HTTOPRIGHT;
@@ -1920,10 +1969,12 @@ namespace KillerScan.Controls
 
         private void Resize_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            // Only a press on the halo Grid ITSELF may start a resize. Every press on the card
-            // bubbles up here too (with OriginalSource somewhere in the card's tree), and a stale
-            // bubbled press must never reach WM_NCLBUTTONDOWN - see TitleBar_MouseLeftButtonDown.
-            if (!ReferenceEquals(e.OriginalSource, sender)) return;
+            // A press on the halo, or one bubbled up from the card's own edge band (its border and
+            // empty gutter), starts a resize; a control there handles its press first. A stale
+            // bubbled press must never reach WM_NCLBUTTONDOWN with the button already up, or
+            // Windows starts its sticky keyboard size loop - see TitleBar_MouseLeftButtonDown - so
+            // the button has to still be down.
+            if (e.ButtonState != MouseButtonState.Pressed || Mouse.LeftButton != MouseButtonState.Pressed) return;
             int ht = HitTestEdge(e.GetPosition(this));
             if (ht == 0) return;
             e.Handled = true;

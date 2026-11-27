@@ -9,6 +9,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:kui="clr-namespace:KillerScan.Controls"
+        xmlns:theme="clr-namespace:KillerFamily.Theming"
         Title="KillerScan"
         Width="720" Height="520" MinWidth="560" MinHeight="420"
         WindowStyle="None" ResizeMode="CanResize" ShowInTaskbar="False"
@@ -20,8 +21,8 @@
         SnapsToDevicePixels="True"
         WindowStartupLocation="CenterOwner">
 
-    <!-- Every picker style lives in the family Controls.xaml. Only the recent-locations arrow,
-         which no other control uses, is kept here. -->
+    <!-- Every picker style lives in the family Controls.xaml. Only the recent-locations arrow and
+         its list rows, which no other control uses, are kept here. -->
     <Window.Resources>
         <!-- The recent-locations arrow. On a Win98 caption theme (RootBorder.Tag is
              UseDialogCaption) it is the Win98 combo drop button: 16 wide, standing inside the path
@@ -31,9 +32,9 @@
         <Style x:Key="PickerComboArrowBtn" TargetType="Button">
             <Setter Property="Width" Value="{DynamicResource ComboButtonSize}"/>
             <Setter Property="Height" Value="{DynamicResource ComboButtonHeight}"/>
-            <Setter Property="Margin" Value="0,0,1,0"/>
+            <Setter Property="Margin" Value="0,0,3,0"/>
             <Setter Property="FontFamily" Value="{DynamicResource ComboChevFont}"/>
-            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Focusable" Value="False"/>
@@ -57,8 +58,10 @@
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                         <ControlTemplate.Triggers>
+                            <!-- Hover turns the chevron red like a card's close X, with no face behind it.
+                                 On 98SE AboutCloseHoverFg is the caption color, so a Win98 button stays put. -->
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="face" Property="Background" Value="{DynamicResource ComboButtonHoverBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource AboutCloseHoverFg}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="bevelLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
@@ -73,6 +76,7 @@
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Width" Value="{DynamicResource ComboButtonMinWidth}"/>
+                    <Setter Property="FontSize" Value="8"/>
                     <Setter Property="Height" Value="Auto"/>
                     <Setter Property="VerticalAlignment" Value="Stretch"/>
                     <Setter Property="Margin" Value="0,2,2,2"/>
@@ -80,11 +84,40 @@
             </Style.Triggers>
         </Style>
 
-        <!-- The file type combo: its height follows the file name box above it, so on 98SE both
-             drop to the compact Win98 field height together instead of a 28px combo under a 22px
-             box. -->
-        <Style x:Key="PickerFilterCombo" TargetType="ComboBox" BasedOn="{StaticResource DarkComboBox}">
+        <!-- A recent-locations row: the family ComboBoxItem as a ListBoxItem, so the recents list
+             reads like every other dropdown list. -->
+        <Style x:Key="RecentsRow" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bg" Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- The file type combo: the family's field combo, so its face is the file name box's field
+             and its open list carries the grain and ink like every other dropdown. Its height
+             follows the file name box beside it, so on 98SE both drop to the compact Win98 field
+             height together. -->
+        <Style x:Key="PickerFilterCombo" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
             <Setter Property="Height" Value="26"/>
+            <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+            <Setter Property="FontSize" Value="12"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Height" Value="{DynamicResource CompactInputMinHeight}"/>
@@ -135,7 +168,10 @@
                 </Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate>
+        <!-- Both picker buttons share the family dialog button size: 14,4 padding at 12px. -->
         <Style x:Key="PickerCancelButton" TargetType="Button" BasedOn="{StaticResource SurfaceButton}">
+            <Setter Property="Padding" Value="14,4"/>
+            <Setter Property="FontSize" Value="12"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Template" Value="{StaticResource PickerClassicButtonTemplate}"/>
@@ -146,6 +182,8 @@
             </Style.Triggers>
         </Style>
         <Style x:Key="PickerAcceptButton" TargetType="Button" BasedOn="{StaticResource OutlineButton}">
+            <Setter Property="Padding" Value="14,4"/>
+            <Setter Property="FontSize" Value="12"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Template" Value="{StaticResource PickerClassicButtonTemplate}"/>
@@ -165,15 +203,17 @@
             <Setter Property="Orientation" Value="Horizontal"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="6,0,0,0"/>
+            <!-- 2 puts the icon 3 in from the card, as DialogFrame does (6 until KillerPDF 1.9.7). -->
+            <Setter Property="Margin" Value="2,0,0,0"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Margin" Value="4,0,0,0"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-        <!-- The four-layer sunken edge as one control, for the picker's wells. Every thickness is
-             zero on the flat themes, so it draws nothing there. -->
+        <!-- The pane's 1px frame in PaneBorderBrush, as the main window's panes have, then the
+             four-layer sunken edge. The bevel thicknesses are zero on the flat themes, so only
+             the frame draws there; on 98SE the bevel's outer ring covers the frame. -->
         <Style x:Key="PaneBevelOverlay" TargetType="{x:Type Control}">
             <Setter Property="IsHitTestVisible" Value="False"/>
             <Setter Property="Focusable" Value="False"/>
@@ -181,6 +221,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type Control}">
                         <Grid>
+                            <Border BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource ControlCornerRadius}"/>
                             <Border BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
                             <Border BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
                             <Border Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
@@ -269,12 +311,35 @@
                     <kui:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                  Margin="{DynamicResource TitleIconMargin}" VerticalAlignment="Center"
                                  RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                    <!-- A file picker caption names the operation. It is window chrome, not a
-                         branding surface; the caller's Title belongs here and nowhere else. -->
+                    <!-- The family wordmark, then the caller's Title ("Save PDF as") in the main
+                         window's file name face, as DialogFrame titles its dialogs. The wordmark
+                         block is ConfirmDialog's, copied as is; the title rides in the same TextBlock
+                         so it shares the wordmark's baseline. The title layer is split from the
+                         bevelled wordmark layer so it keeps ClearType, as DialogFrame does. -->
+                    <Grid VerticalAlignment="Center" Margin="0,-18,0,-22" IsHitTestVisible="False">
+                        <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
+                        <StackPanel Orientation="Horizontal" Margin="1,2,0,0"
+                                    Visibility="{DynamicResource DialogWordmarkVisibility}"
+                                    Opacity="{DynamicResource WordmarkShadowOpacity}">
+                            <StackPanel.Effect><BlurEffect Radius="3"/></StackPanel.Effect>
+                            <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run x:Name="WordLead0" Text="Killer" Foreground="#D8000000"/><Run x:Name="WordAccent0" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="#D8000000" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}  {0}'}"/></TextBlock>
+                        </StackPanel>
+                        <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                   Visibility="{DynamicResource DialogWordmarkVisibility}" Margin="1,2,0,0" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run x:Name="WordLead1" Text="Killer" Foreground="Transparent"/><Run x:Name="WordAccent1" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                        <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                   Visibility="{DynamicResource DialogWordmarkVisibility}"><Run x:Name="WordLead2" Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run x:Name="WordAccent2" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="Transparent" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}  {0}'}"/></TextBlock>
+                        <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                   Visibility="{DynamicResource DialogWordmarkVisibility}"
+                                   TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                                   RenderOptions.ClearTypeHint="Enabled"><Run x:Name="WordLead3" Text="Killer" Foreground="Transparent"/><Run x:Name="WordAccent3" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="Transparent"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="{DynamicResource FilenameBrush}" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}  {0}'}"/></TextBlock>
+                    </Grid>
+                    <!-- 98SE's plain caption keeps the bare operation name, outside the wordmark grid so
+                         the wordmark's lift and bleed never move it. -->
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                                FontFamily="{DynamicResource ChromeFontFamily}"
                                FontSize="{DynamicResource MenuFontSize}" FontWeight="Bold"
                                Foreground="{DynamicResource ChromeTextBrush}"
+                               Visibility="{DynamicResource DialogPlainTitleVisibility}"
                                VerticalAlignment="Center" IsHitTestVisible="False"/>
                     </StackPanel>
                     <!-- The family overlay and dialog close (App.xaml, OverlayCloseButton): the glyph
@@ -292,7 +357,9 @@
             </Border>
 
             <!-- Path row: up one level + current path + view modes -->
-            <Grid Grid.Row="2" Margin="16,8,16,8">
+            <!-- 16 at the sides like every other dialog body; only the two panes below keep the 4 px
+                 window gutter. -4 above takes the 12 spare under the title bar. -->
+            <Grid Grid.Row="2" Margin="16,-4,16,4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
@@ -335,39 +402,36 @@
                             ToolTip="{DynamicResource Str_TT_RecentLocations}"
                             Style="{StaticResource PickerComboArrowBtn}"
                             HorizontalAlignment="Right"/>
-                    <!-- Recent locations. Same raised-surface pattern as everything else:
-                         shadow on an item-free sibling, content border on top. -->
+                    <!-- Recent locations: the family dropdown list, built exactly like the implicit
+                         ComboBox's popup in Controls.xaml (surface, edge, corners, shadow, ink and
+                         grain), as wide as the path box and hanging straight off it. The 1px offset
+                         shares the box's bottom edge, the margin leaves the shadow room on the three
+                         free sides, and RecentsPopup_Opened squares the corners where the two meet. -->
                     <Popup x:Name="RecentsPopup" PlacementTarget="{Binding ElementName=PathBox}"
-                           Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
-                           VerticalOffset="2" HorizontalOffset="-8">
-                        <Grid Margin="8">
-                            <Border Background="{DynamicResource FileDialogPaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
-                                <Border.Effect>
-                                    <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>
-                                </Border.Effect>
-                            </Border>
-                            <Border Background="{DynamicResource FileDialogPaneBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
-                                    BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
-                                <Grid>
-                                    <ListBox x:Name="RecentsList" Background="Transparent" BorderThickness="0" Padding="2,4" AutomationProperties.Name="{DynamicResource Str_TT_RecentLocations}"
-                                             Width="{Binding ActualWidth, ElementName=PathBox}" MaxHeight="260"
-                                             ItemContainerStyle="{StaticResource PickerRow}"
-                                             SelectionChanged="RecentsList_SelectionChanged"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding}" FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                                           TextTrimming="CharacterEllipsis"/>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
-                                    <!-- Grain last, over the rows, so the highlighted row keeps its texture. -->
-                                    <Border IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                            Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                </Grid>
-                            </Border>
-                            <Control Panel.ZIndex="20" Style="{StaticResource PaneBevelOverlay}"/>
-                        </Grid>
+                           Placement="Bottom" VerticalOffset="-1" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade"
+                           Opened="RecentsPopup_Opened" Closed="RecentsPopup_Closed">
+                        <Border x:Name="RecentsBd" Width="{Binding ActualWidth, ElementName=PathBox}" MaxHeight="280"
+                                kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
+                                Background="{DynamicResource ComboPopupBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
+                                BorderThickness="1" CornerRadius="{DynamicResource MenuCornerRadius}" Margin="22,0,22,26" UseLayoutRounding="True"
+                                Effect="{DynamicResource ComboPopupShadow}">
+                            <Grid>
+                                <ListBox x:Name="RecentsList" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,4"
+                                         AutomationProperties.Name="{DynamicResource Str_TT_RecentLocations}"
+                                         ItemContainerStyle="{StaticResource RecentsRow}"
+                                         SelectionChanged="RecentsList_SelectionChanged"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <!-- Grain last, over the rows, so a highlighted row keeps its texture. -->
+                                <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=RecentsBd}"
+                                        Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                            </Grid>
+                        </Border>
                     </Popup>
                 </Grid>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
@@ -407,8 +471,10 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Main: quick places on the left, folder contents on the right -->
-            <Grid Grid.Row="3" Margin="16,0">
+            <!-- Main: quick places on the left, folder contents on the right. The panes sit 8 px
+                 from the card's sides and from each other; the rows around them sit 16 in, as
+                 dialog content does. The 4 px window gutter looked cramped here (Steve 2026-11-26). -->
+            <Grid Grid.Row="3" Margin="8,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="170"/>
                     <ColumnDefinition Width="8"/>
@@ -562,35 +628,20 @@
                             <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         </Grid>
                     </Border>
-                    <!-- Same edge fades for the places list (2026-07-30): rows dissolve
-                         at both ends unless the list is flush there. Same surface, same ramp
-                         (SyncPlacesEdgeFades); no scrollbar lift needed - horizontal scrolling
-                         is disabled on this list. -->
-                    <Border x:Name="PlacesFadeTop" Grid.Row="2" Height="18" Opacity="0"
-                            VerticalAlignment="Top" Margin="0,0,12,0" IsHitTestVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Color="#FF000000" Offset="0"/>
-                                <GradientStop Color="#00000000" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Grid>
-                            <Border Background="{DynamicResource FileDialogPaneBrush}"/>
-                            <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        </Grid>
+                    <!-- The places list's scroll cues: the family scroll shadow (ScrollTopCue and
+                         ScrollBottomCue), shown only while there is more past that edge and ramped in
+                         by SyncPlacesEdgeFades. They used to be a band of the flat pane color, which on
+                         Trash Polka covered the ink and read as a dead chin under the list (Steve
+                         2026-11-26). The shadow runs under the scrollbar to the pane's edges. -->
+                    <Border x:Name="PlacesFadeTop" Grid.Row="2" Height="24" Opacity="0"
+                            VerticalAlignment="Top" IsHitTestVisible="False">
+                        <Border Style="{StaticResource ScrollTopCue}" Height="24"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     </Border>
-                    <Border x:Name="PlacesFadeBottom" Grid.Row="2" Height="22" Opacity="0"
-                            VerticalAlignment="Bottom" Margin="0,0,12,0" IsHitTestVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Color="#00000000" Offset="0"/>
-                                <GradientStop Color="#FF000000" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Grid>
-                            <Border Background="{DynamicResource FileDialogPaneBrush}"/>
-                            <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        </Grid>
+                    <Border x:Name="PlacesFadeBottom" Grid.Row="2" Height="28" Opacity="0"
+                            VerticalAlignment="Bottom" IsHitTestVisible="False">
+                        <Border Style="{StaticResource ScrollBottomCue}" Height="28"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     </Border>
                 </Grid>
 
@@ -705,40 +756,39 @@
                 </Grid>
             </Grid>
 
-            <!-- File name + filter. Labels are DimTextBrush on the dark card: 3.15:1, the tier
-                 these brushes are calibrated for. -->
+            <!-- File name and file type share one row: the name takes the width, the type only what
+                 its longest entry needs. With no filter (folder mode) the name runs the full row.
+                 Labels are DimTextBrush on the dark card: 3.15:1, the tier these brushes are
+                 calibrated for. -->
             <Grid x:Name="FileFields" Grid.Row="4" Margin="16,12,16,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Str_Dlg_FileName}" VerticalAlignment="Center"
+                <TextBlock Grid.Column="0" Text="{DynamicResource Str_Dlg_FileName}" VerticalAlignment="Center"
                            Margin="0,0,10,0" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11"/>
-                <!-- Left padding 5, not 8: a TextBox's content host carries its own ~2px inset
-                     (WPF's TextBoxView), so at 8 the name started visibly right of the filter
-                     combo's text directly below it (combo padding is 7 with no inherent inset).
-                     5 + 2 lines the two up. (2026-07-31) -->
-                <TextBox x:Name="FileNameBox" Grid.Row="0" Grid.Column="1"
+                <!-- Left padding 2.5: a TextBox's content host carries its own ~2px inset (WPF's
+                     TextBoxView), so this starts the name where the combo's text starts. -->
+                <TextBox x:Name="FileNameBox" Grid.Column="1"
                          AutomationProperties.Name="{DynamicResource Str_Dlg_FileName}"
                          Style="{StaticResource DialogPickerTextBox}"
                          FontFamily="{DynamicResource UiFont}" FontSize="12" Padding="2.5,0,8,0"
                          VerticalContentAlignment="Center" KeyDown="FileNameBox_KeyDown"
                          TextChanged="FileNameBox_TextChanged"/>
 
-                <TextBlock x:Name="FilterLabel" Grid.Row="1" Grid.Column="0" Text="{DynamicResource Str_Dlg_FileType}" VerticalAlignment="Center"
-                           Margin="0,8,10,0" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11"/>
-                <ComboBox x:Name="FilterCombo" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"
+                <TextBlock x:Name="FilterLabel" Grid.Column="2" Text="{DynamicResource Str_Dlg_FileType}" VerticalAlignment="Center"
+                           Margin="16,0,10,0" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11"/>
+                <ComboBox x:Name="FilterCombo" Grid.Column="3" Width="220"
                           AutomationProperties.Name="{DynamicResource Str_Dlg_FileType}"
                           Style="{StaticResource PickerFilterCombo}"
                           SelectionChanged="Filter_SelectionChanged"/>
             </Grid>
 
-            <!-- Footer: selection details on the left, actions on the right -->
+            <!-- Footer: selection details on the left, actions on the right, 16 from the sides and
+                 bottom like the confirm dialogs' button row. -->
             <Grid Grid.Row="5" Margin="16,12,16,16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

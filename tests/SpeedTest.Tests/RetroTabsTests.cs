@@ -89,7 +89,9 @@ internal static class RetroTabsTests
             At(50, 1, clear, "the strip above an inactive tab");
             At(150, 0, Light, "the selected tab's top highlight on the band's first row");
             At(150, 27, Page, "the selected tab's face down to the page line");
-            At(150, 28, Light, "the page line running under the selected tab too");
+            At(150, 28, Page, "the page line broken under the selected tab, as in Win98");
+            At(150, 29, Page, "the selected tab's face running through the page's join rows");
+            At(100, 28, Light, "the selected tab's white left edge meeting the page line");
             At(50, 28, Light, "the page's white top line under an inactive tab");
             At(50, 29, clear, "the page row below the line, outside every tab");
             At(50, 27, Behind, "an inactive tab stopping above the page line");
@@ -99,14 +101,14 @@ internal static class RetroTabsTests
         {
             At(50, 0, Shade, "the page's #808080 shade on the band's first row, over an inactive tab");
             At(50, 1, Dark, "the page's black foot against an inactive tab");
-            At(150, 0, Shade, "the page's shade running over the selected tab too");
-            At(150, 1, Dark, "the page's black foot running over the selected tab too");
+            At(150, 0, Page, "the page's shade broken over the selected tab, as in Win98");
+            At(150, 1, Page, "the page's black foot broken over the selected tab");
             At(150, 28, Shade, "the selected tab's #808080 foot");
             At(150, 29, Dark, "the selected tab's black foot on the band's last row");
             At(50, 26, Shade, "an inactive tab's #808080 foot, a step up");
             At(50, 27, Dark, "an inactive tab's black foot, a step up");
             At(50, 29, clear, "the strip below an inactive tab");
-            At(100, 2, Light, "the selected tab's white left edge starting under the page foot");
+            At(100, 0, Light, "the selected tab's white left edge running up into the page");
         }
 
         // Leaving 98SE: nothing the retro styling set survives on a tab or in the band.

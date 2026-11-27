@@ -75,6 +75,13 @@ internal static class ReleaseUiTests
             manager.GetField("_current", Static)!.SetValue(null, Enum.Parse(themeType, theme));
             manager.GetMethod("LoadDict", Static)!.Invoke(null,
                 new[] { Enum.Parse(themeType, theme), Enum.Parse(accentType, accent) });
+            // What ThemeManager.Apply does after LoadDict: the window restyles what code styles (the view tabs) on
+            // ThemeChanged, deferred to Loaded. Without both, every shot carried the previous theme's tabs.
+            ((Action?)manager.GetField("ThemeChanged", Static)!.GetValue(null))?.Invoke();
+            var settle = new DispatcherFrame();
+            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+                new Action(() => settle.Continue = false));
+            Dispatcher.PushFrame(settle);
         }
         void Locale(string locale)
         {

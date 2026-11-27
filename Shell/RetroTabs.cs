@@ -60,7 +60,7 @@ namespace KillerScan.Shell
 
         /// <summary>One tab's 98SE chrome. Called for every tab on every placement or theme
         /// change; with retro false it only clears what this set.</summary>
-        internal static void StyleTab(ViewTab tab, bool retro, bool active, bool bottom)
+        internal static void StyleTab(ViewTab tab, bool retro, bool active, bool bottom, string activeFace = "BackgroundBrush")
         {
             tab.RetroTopEdges = retro && !bottom;
             tab.RetroBottomEdges = retro && bottom;
@@ -69,7 +69,9 @@ namespace KillerScan.Shell
             tab.CornerRadius = new CornerRadius(0);
             tab.BorderThickness = new Thickness(0);
             tab.BorderBrush = null;
-            tab.SetResourceReference(Border.BackgroundProperty, active ? "BackgroundBrush" : "TabInactiveBrush");
+            // The selected tab wears the face of the surface it opens into (the list, or the column header above a
+            // table), so it reads as part of the content rather than a gray box under it.
+            tab.SetResourceReference(Border.BackgroundProperty, active ? activeFace : "TabInactiveBrush");
             tab.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
             // The margin is layout, which the bottom strip's flip does not touch, and it is the
             // same both ways up: the selected tab overhangs its cell and runs the full row; the
@@ -77,8 +79,9 @@ namespace KillerScan.Shell
             // outer edge (where they sit a step lower than the selected one).
             // Both stop on the page line, so no tab runs down into the content; the selected one
             // stands Step taller at the outer edge instead.
-            tab.Margin = !active ? new Thickness(0, Step, 0, Step)
-                : bottom ? new Thickness(-Overhang, Step, -Overhang, 0) : new Thickness(-Overhang, 0, -Overhang, Step);
+            // The selected tab is part of the page, as in Win98 (and KillerShell's 98SE tab): it covers the page's two
+            // join rows, so the page's line breaks under it instead of running across it as if the tab hung below.
+            tab.Margin = !active ? new Thickness(0, Step, 0, Step) : new Thickness(-Overhang, 0, -Overhang, 0);
         }
 
         /// <summary>

@@ -24,6 +24,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The title bar is 29px, as in KillerPDF, with the wordmark and file name in KillerPDF's places. The devices pane, the About card and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background. Exported reports use the same colors.
+- View tabs take KillerPDF's shape. The active tab has 8px rounded top corners in the page's color, an outline that curves out into the page at its foot, and an accent line along its foot. The tab beside it drops its divider, since the outline already marks that edge.
+- A view tab title too long for its tab, such as a long translation, fades out instead of being cut off, and scrolls to its end while the pointer is on the tab.
+- Under 98SE, the selected view tab breaks the page's edge line, as Windows 98 tabs do, instead of standing on it.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.

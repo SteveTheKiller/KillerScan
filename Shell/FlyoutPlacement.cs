@@ -17,7 +17,8 @@ namespace KillerScan.Controls
     /// of stranded down in the corner. It never drops below the corner and never rises past the
     /// pane's top, except a menu taller than the pane: that one keeps its foot in the corner and
     /// rises as high as it needs, bounded only by the window. With the sidebar on the right the same rule mirrors; on
-    /// the top or bottom the menu takes the pane's near corner, as before.
+    /// the top or bottom the menu takes the pane's near right corner, because the strip's rail
+    /// buttons sit at its right end (2026-11-25).
     ///
     /// Why the pane and not the button or a built-in mode: a Popup is its own top-level window and
     /// WPF's modes only avoid the SCREEN edge. They do not know the app window, the footer or the
@@ -50,6 +51,10 @@ namespace KillerScan.Controls
     /// list) says where its visible foot is with SetVisibleFoot. The corner then sits eight pixels
     /// above that strip instead of over it. It is read each time a flyout opens, so it follows
     /// the strip as it comes and goes. An app that never sets it keeps the pane's own foot.
+    ///
+    /// A strip along the pane's head (a row of document tabs above the card) works the same way
+    /// with SetVisibleHead: a top sidebar's menus then sit eight pixels below the card's top
+    /// instead of over the tabs (2026-11-26).
     ///
     /// Fixed placements for menus that are not rail flyouts, measured against the pane itself:
     ///     AttachTopLeft(popup)                  the pane's top-left corner
@@ -112,11 +117,29 @@ namespace KillerScan.Controls
         internal static void SetVisibleFoot(FrameworkElement pane, Func<FrameworkElement, double>? foot)
             => pane.SetValue(VisibleFootProperty, foot);
 
+        /// <summary>The pane's visible head: the Y of the card's top below a strip along the
+        /// pane's head, in the root's DIPs, or NaN while no strip covers the head.</summary>
+        internal static readonly DependencyProperty VisibleHeadProperty = DependencyProperty.RegisterAttached(
+            "VisibleHead", typeof(Func<FrameworkElement, double>), typeof(FlyoutPlacement), new PropertyMetadata(null));
+
+        internal static void SetVisibleHead(FrameworkElement pane, Func<FrameworkElement, double>? head)
+            => pane.SetValue(VisibleHeadProperty, head);
+
         /// <summary>The pane in the root's DIPs, its foot raised to the visible foot when the pane
-        /// gives one. A top sidebar's corner is at the pane's top, so its foot is left alone.</summary>
+        /// gives one. A top sidebar's corner is at the pane's top, so its foot is left alone and
+        /// its top drops to the visible head instead.</summary>
         private static Rect PaneIn(FrameworkElement pane, FrameworkElement root)
         {
             Rect bounds = pane.TransformToAncestor(root).TransformBounds(new Rect(pane.RenderSize));
+            if (_side == SidebarSide.Top && pane.GetValue(VisibleHeadProperty) is Func<FrameworkElement, double> head)
+            {
+                double y = head(root);
+                if (!double.IsNaN(y) && y > bounds.Top && y < bounds.Bottom)
+                {
+                    bounds.Height = bounds.Bottom - y;
+                    bounds.Y = y;
+                }
+            }
             if (_side != SidebarSide.Top && pane.GetValue(VisibleFootProperty) is Func<FrameworkElement, double> foot)
             {
                 double y = foot(root);
@@ -188,7 +211,9 @@ namespace KillerScan.Controls
             double fx = flyout.ActualWidth > 0 ? popupSize.Width / flyout.ActualWidth : sx;
             double fy = flyout.ActualHeight > 0 ? popupSize.Height / flyout.ActualHeight : sy;
 
-            double x = _side != SidebarSide.Right
+            // A top or bottom strip keeps its rail buttons at its right end, so its menus take
+            // the pane's right corner, under or over the buttons that open them.
+            double x = _side == SidebarSide.Left
                 ? topLeft.X + inX - halo.Left * fx
                 : bottomRight.X - popupSize.Width + halo.Right * fx - inX;
 
@@ -284,7 +309,7 @@ namespace KillerScan.Controls
             menu.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
             {
                 var halo = FlyoutCardHalo();
-                double x = _side == SidebarSide.Right
+                double x = _side != SidebarSide.Left
                     ? targetSize.Width - popupSize.Width + halo.Right - Inset
                     : Inset - halo.Left;
                 // Popup target sizes include the app's layout scale. TranslatePoint returns
