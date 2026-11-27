@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
 
 ### Changed
+- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
 - The title bar is 29px, as in KillerPDF, with the wordmark and file name in KillerPDF's places. The devices pane, the About card and the What's new notes sit 4px in from the edge instead of 8.
