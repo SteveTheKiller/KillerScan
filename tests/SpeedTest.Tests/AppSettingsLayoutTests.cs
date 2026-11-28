@@ -66,30 +66,38 @@ internal static class AppSettingsLayoutTests
             Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
-        // the content sits 8px in from the sides, the columns are 16px apart, rows are 6px apart,
-        // labels wrap, and the footer is a single Close.
+        // the content sits 8px in from the sides in one column with Behavior first (three options do not
+        // need two), every box is a SettingsCheck row that lights up under the pointer, labels wrap, and
+        // the only button is Close, at the right under the settings.
         var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
         Require((string?)dialog.Root!.Attribute("Title") == "KillerScan - App Settings", "The window title is not \"KillerScan - App Settings\".");
         Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
             "The window title is not built from Str_Settings_Title with a hyphen.");
-        var columns = Named(dialog, "SettingsColumns");
-        Require((string?)columns.Attribute("Margin") == "8,8,8,0", "The settings sit other than 8px from the window's sides.");
-        var widths = columns.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").Select(e => (string?)e.Attribute("Width")).ToArray();
-        Require(widths.SequenceEqual(new[] { "*", "16", "*" }), "The two columns are not 16px apart.");
-        Require(!columns.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
+        var body = Named(dialog, "SettingsBody");
+        Require(body.Name.LocalName == "StackPanel" && (string?)body.Attribute("Margin") == "8,8,8,8", "The settings are not one column 8px from the window's sides.");
+        var headings = body.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}").ToList();
+        Require(headings.Count == 2 && (string?)headings[0].Attribute("Text") == "{DynamicResource Str_Settings_Behavior}",
+            "Behavior is not the first heading.");
+        Require(!body.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
         Require(!dialog.Descendants().Any(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox"),
             "The SettingsBox style is back.");
         string? Setter(XElement style, string property) => (string?)style.Elements()
             .Single(e => (string?)e.Attribute("Property") == property).Attribute("Value");
         var heading = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsHeading");
         Require(Setter(heading, "Margin") == "0,0,0,6", "The headings do not sit 6px above their settings.");
-        Require((string?)Named(dialog, "WhatsNewBox").Attribute("Margin") == "0,6,0,0", "Rows are not 6px apart.");
+        var check = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsCheck");
+        Require((string?)check.Attribute("BasedOn") == "{StaticResource ThemeCheck}", "SettingsCheck is not the ThemeCheck row.");
         foreach (var box in dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"))
+        {
             Require(box.Descendants().Any(t => t.Name.LocalName == "TextBlock" && (string?)t.Attribute("TextWrapping") == "Wrap"),
                 (string?)box.Attribute(X + "Name") + "'s label does not wrap.");
+            Require((string?)box.Attribute("Style") == "{StaticResource SettingsCheck}" && box.Attribute("Margin") == null,
+                (string?)box.Attribute(X + "Name") + " is not a SettingsCheck row.");
+        }
         var footer = dialog.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Style") != "{StaticResource OverlayCloseButton}").ToList();
-        Require(footer.Count == 1 && (string?)footer[0].Attribute("IsCancel") == "True" && (string?)footer[0].Attribute("HorizontalAlignment") == "Right",
-            "The footer is not a single Close at the right that Escape presses.");
+        Require(footer.Count == 1 && (string?)footer[0].Attribute("IsCancel") == "True" && (string?)footer[0].Attribute("HorizontalAlignment") == "Right"
+                && footer[0].Parent == body && footer[0].ElementsAfterSelf().FirstOrDefault() == null,
+            "The only button is not Close at the right under the settings, pressed by Escape.");
 
         // Every language carries the window's title and both headings.
         var strings = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");

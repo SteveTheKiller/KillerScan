@@ -6,7 +6,7 @@
         xmlns:icons="clr-namespace:KillerScan.Controls"
         xmlns:kui="clr-namespace:KillerScan.Controls"
         Title="KillerScan - App Settings"
-        Width="520" SizeToContent="Height"
+        Width="340" SizeToContent="Height"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="ClearType"
@@ -21,13 +21,19 @@
          card used to carry, in an ordinary dialog framed like History settings. The window only lays
          the settings out; Shell/AppSettings.cs binds each box to the value it shows and acts on every
          click. A plain window: headings with their settings under them, no boxes. The content sits
-         8px in from the window's sides, the columns are 16px apart and rows are 6px apart. -->
+         8px in from the window's sides in one column. -->
     <Window.Resources>
         <Style x:Key="SettingsHeading" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <!-- Each option is the theme flyout's on/off row, so it lights up under the pointer. Its hover
+             fill reaches 4px past the box on the left and its own padding spaces the rows. Each box
+             sets Foreground itself so the label keeps the text color when ticked. -->
+        <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
+            <Setter Property="Margin" Value="4,0,0,0"/>
         </Style>
     </Window.Resources>
 
@@ -108,42 +114,30 @@
                     </Grid>
                 </Border>
 
-                <!-- Startup and Behavior side by side. Tab runs down the left column, then the right. -->
-                <Grid x:Name="SettingsColumns" Grid.Row="1" Margin="8,8,8,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="16"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                        <StackPanel Grid.Row="1">
-                            <CheckBox x:Name="StartupUpdateCheckBox"
-                                      AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
-                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="WhatsNewBox" Margin="0,6,0,0"
-                                      AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
-                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                        </StackPanel>
+                <!-- Three options, so one narrow column: Behavior, then Startup, then Close at the right. -->
+                <StackPanel x:Name="SettingsBody" Grid.Row="1" Margin="8,8,8,8">
+                    <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
+                    <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_About_ShowShortcutsInMenus}"
+                              IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
+                        <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                    </CheckBox>
 
-                    <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                        <StackPanel Grid.Column="2" Grid.Row="1">
-                            <CheckBox x:Name="ShowShortcutsBox"
-                                      AutomationProperties.Name="{DynamicResource Str_About_ShowShortcutsInMenus}"
-                                      IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                        </StackPanel>
-                </Grid>
+                    <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                    <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
+                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
+                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                    </CheckBox>
 
-                <!-- One Close at the right; Escape closes too. -->
-                <Grid Grid.Row="2" Margin="8,8,8,8">
-                    <Button x:Name="CloseButton" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
+                    <!-- One Close at the right; Escape closes too. -->
+                    <Button x:Name="CloseButton" Margin="0,8,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
                             Style="{StaticResource OutlineButton}" IsCancel="True"
                             MinWidth="80" HorizontalAlignment="Right"/>
-                </Grid>
+                </StackPanel>
             </Grid>
         </Grid>
     </kui:PickerBorder>

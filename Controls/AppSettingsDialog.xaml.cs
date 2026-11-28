@@ -23,7 +23,7 @@ namespace KillerScan.Controls
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);
-                StartupUpdateCheckBox.Focus();
+                ShowShortcutsBox.Focus();
             };
             // Ctrl+, opens this window, so pressing it again closes it, the way Escape does.
             PreviewKeyDown += (_, e) =>
