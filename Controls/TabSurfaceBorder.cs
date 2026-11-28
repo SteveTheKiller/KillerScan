@@ -18,14 +18,9 @@ namespace KillerScan.Controls
 
         protected override void OnRender(DrawingContext drawingContext)
         {
-            // The right-only divider shares the next tab's left outline, rather than
-            // sitting one pixel inside the preceding tab. Child content stays in place.
-            // Not on a 98SE bottom strip, whose edges are drawn on the tab's true bounds below.
-            bool dividerOnly = BorderThickness == new Thickness(0, 0, 1, 0) && !RetroBottomEdges;
-            if (dividerOnly) drawingContext.PushTransform(new TranslateTransform(1, 0));
+            // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do (Steve 2026-11-28).
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
-            if (dividerOnly) drawingContext.Pop();
         }
 
         /// <summary>
@@ -396,7 +391,7 @@ namespace KillerScan.Controls
 
         public static readonly DependencyProperty FlareLeftProperty = DependencyProperty.Register(
             nameof(FlareLeft), typeof(bool), typeof(TabSurfaceBorder),
-            new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.AffectsRender));
         /// <summary>Whether the foot curves out on the left. False for a tab on the pane's left edge.</summary>
         public bool FlareLeft
         {
@@ -406,7 +401,7 @@ namespace KillerScan.Controls
 
         public static readonly DependencyProperty FlareRightProperty = DependencyProperty.Register(
             nameof(FlareRight), typeof(bool), typeof(TabSurfaceBorder),
-            new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsRender));
+            new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.AffectsRender));
         /// <summary>Whether the foot curves out on the right. False for a tab on the pane's right edge.</summary>
         public bool FlareRight
         {
@@ -524,8 +519,19 @@ namespace KillerScan.Controls
             // Cut corners show the strip behind the tab.
             Px(face, 0, h - 2, 1, 2); Px(face, 1, h - 1);
             Px(face, w - 1, h - 2, 1, 2); Px(face, w - 2, h - 1);
-            Px(light, 0, 0, 1, h - 2);            // left highlight
-            Px(light, 1, h - 2);                  // its diagonal into the foot
+            if (PageEdgeLeft)
+            {
+                Brush inner = (TryFindResource("BevelInnerLightBrush") as Brush) ?? Brushes.Gainsboro;
+                Px(shadow, 0, 0, 1, h - 2);       // the page's gray rule
+                Px(light, 1, 0, 1, h - 2);        // its white line
+                Px(inner, 2, 0, 1, h - 2);        // its #dfdfdf line
+                Px(shadow, 1, h - 2);             // the rule's diagonal into the foot
+            }
+            else
+            {
+                Px(light, 0, 0, 1, h - 2);        // left highlight
+                Px(light, 1, h - 2);              // its diagonal into the foot
+            }
             Px(shadow, w - 2, 0, 1, h - 2);       // right, inner
             Px(dark, w - 1, 0, 1, h - 2);         // right, outer
             Px(shadow, 2, h - 2, w - 4, 1);       // foot, inner
@@ -541,6 +547,20 @@ namespace KillerScan.Controls
         {
             get => (bool)GetValue(RetroBottomEdgesProperty);
             set => SetValue(RetroBottomEdgesProperty, value);
+        }
+
+        /// <summary>
+        /// 98SE bottom strip: the selected tab stands on the page's left edge, so its left side is the
+        /// page's own border (#808080 rule, white, #dfdfdf) carried straight down rather than a fresh
+        /// white highlight that jogs the edge one column out. From KillerPDF's tab.
+        /// </summary>
+        public static readonly DependencyProperty PageEdgeLeftProperty = DependencyProperty.Register(
+            nameof(PageEdgeLeft), typeof(bool), typeof(TabSurfaceBorder),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+        public bool PageEdgeLeft
+        {
+            get => (bool)GetValue(PageEdgeLeftProperty);
+            set => SetValue(PageEdgeLeftProperty, value);
         }
 
         public static readonly DependencyProperty DividerBrushProperty = DependencyProperty.Register(
