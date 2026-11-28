@@ -513,6 +513,12 @@ namespace KillerScan.Shell
             columns.Children.Add(left);
             columns.Children.Add(divider);
             columns.Children.Add(right);
+            // The rows take the language lists' spacing in place of the flyout rows' (on 98SE those are
+            // packed menu rows). Horizontal padding stays the radio row's.
+            var radioPad = (Thickness)Application.Current.FindResource("ThemeRadioPadding");
+            var rowPad = (Thickness)Application.Current.FindResource("LanguageRowPadding");
+            columns.Resources["ThemeRadioMargin"] = (Thickness)Application.Current.FindResource("LanguageRowMargin");
+            columns.Resources["ThemeRadioPadding"] = new Thickness(radioPad.Left, rowPad.Top, radioPad.Right, rowPad.Bottom);
             int half = (Languages.Length + 1) / 2;
             int index = 0;
             var current = Services.LocaleManager.Current;

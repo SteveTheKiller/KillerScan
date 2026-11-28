@@ -195,7 +195,8 @@ namespace KillerScan.Controls
             sub.SetResourceReference(TextElement.FontFamilyProperty, "BrandSansFont");
             sub.SetResourceReference(TextElement.FontSizeProperty, "TitleSubtitleSize");
 
-            if (flat != null) { neutral.Foreground = flat; accent.Foreground = flat; sub.Foreground = flat; }
+            // A shadow copy covers the wordmark only: the title words after it never carry a shadow.
+            if (flat != null) { neutral.Foreground = flat; accent.Foreground = flat; sub.Foreground = Brushes.Transparent; }
             else
             {
                 neutral.SetResourceReference(TextElement.ForegroundProperty, neutralKey);

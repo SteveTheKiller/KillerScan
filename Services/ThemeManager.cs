@@ -543,6 +543,12 @@ namespace KillerScan.Services
             SetIfAbsent("ThemeCommandRowPadding", new Thickness(14, 5, 6, 5));
             SetIfAbsent("ThemeFlyoutInnerMargin", new Thickness(15, 7, 5, 7));
             SetIfAbsent("AccentStripDotMargin", new Thickness(0, 0, 0, 8));
+            // The two-column language lists (the locale picker and any other language list) share one
+            // row spacing: the gap under a row and the top and bottom padding inside it. On the card
+            // themes it is the flyout rows' spacing; 98SE sets its own, between its 18px menu rows and
+            // the card themes' (Steve 2026-11-26).
+            SetIfAbsent("LanguageRowMargin", new Thickness(0, 0, 0, 8));
+            SetIfAbsent("LanguageRowPadding", new Thickness(0, 4, 0, 4));
             // The icon rail column. 98SE narrows it to hug the 20px rail buttons.
             SetIfAbsent("RailColumnWidth", new GridLength(24));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
@@ -734,7 +740,6 @@ namespace KillerScan.Services
             SetIfAbsent("PerformancePageFrameDarkThickness", new Thickness(0));
             SetIfAbsent("PerformancePageFrameLightThickness", new Thickness(0));
             SetIfAbsent("OverlayCardBorderThickness", new Thickness(1));
-            SetIfAbsent("CheckBoxBackgroundBrush", combined["SurfaceBrush"]);
             SetIfAbsent("CheckBoxCheckedBackgroundBrush", combined["PrimaryBrush"]);
             SetIfAbsent("CheckBoxBorderBrush", combined["InputBorderBrush"]);
             SetIfAbsent("CheckBoxCheckedBorderBrush", combined["PrimaryBrush"]);
@@ -839,10 +844,26 @@ namespace KillerScan.Services
             SetIfAbsent("PaneBevelLightThickness", new Thickness(0));
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);
-            // TRANSPARENT: a theme radio row has no fill of its own on any ordinary theme.
-            // Mirroring SurfaceBrush would have put an opaque tile behind every option in the
-            // theme and language flyouts.
-            SetIfAbsent("RadioWellBrush", Transparent);
+            // The well inside a checkbox's box and a radio's ring: a dark see-through fill over whatever
+            // the box sits on, so an empty box reads as a box on every theme. A light theme gets a lighter
+            // shade of the same dark. Only the box and ring take it, never the row (a row fill would put a
+            // tile behind every option in the theme and language flyouts). 98SE keeps its white Win98
+            // well and Trash Polka its black one, both stated in their own palettes.
+            if (!combined.Contains("RadioWellBrush"))
+            {
+                Color under = combined["BackgroundBrush"] switch
+                {
+                    SolidColorBrush s => s.Color,
+                    GradientBrush g when g.GradientStops.Count > 0 => g.GradientStops[0].Color,
+                    _ => Colors.Black,
+                };
+                bool lightUnder = under.R * 0.299 + under.G * 0.587 + under.B * 0.114 > 140;
+                var well = new SolidColorBrush(Color.FromArgb(lightUnder ? (byte)0x1f : (byte)0x73, 0, 0, 0));
+                well.Freeze();
+                combined["RadioWellBrush"] = well;
+            }
+            // The plain checkbox's box takes the same well, not the raised SurfaceBrush tile.
+            SetIfAbsent("CheckBoxBackgroundBrush", combined["RadioWellBrush"]);
             SetIfAbsent("RowSelectedBrush", Transparent);
             SetIfAbsent("ScrollArrowSize", 0.0);
             // 12, the width the ScrollBar style already used. 98SE asks for 16, a real Win98 bar.
