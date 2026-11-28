@@ -17,6 +17,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
+- The Terminal font dialog shows the app icon in its title bar instead of an empty gap.
+- Under the Light theme, the wordmark's shadow in the title bar is faint instead of a gray smudge, and the words after the wordmark in a dialog title carry no shadow.
+- A checkbox shows the keyboard focus ring when Tab reaches it.
+- The card customize drawer opens on the card's left when the screen has no room on its right.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
@@ -30,6 +34,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The curves at the active view tab's foot land on the page's edge at every app size, and the tab's ink and grain run on inside them. They take on the tab strip's shadow where they land, and the tab's side ends where its curve starts, so no straight line runs on beside the curve.
 - A view tab title too long for its tab, such as a long translation, fades out instead of being cut off, and scrolls to its end while the pointer is on the tab.
 - Under 98SE, the selected view tab breaks the page's edge line, as Windows 98 tabs do, instead of standing on it.
+- Checkbox and radio wells are a see-through tint of the page instead of a solid fill, and checkboxes no longer show grain under the pointer.
+- A confirmation that defaults to Cancel shows its action button in red, so the risky choice stands out.
+- App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.
+- Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.

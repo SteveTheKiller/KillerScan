@@ -95,7 +95,7 @@
                 </Border>
 
                 <!-- History retention: exactly one policy is active. -->
-                <Grid x:Name="RetentionRows" Grid.Row="1" Margin="24,10,24,12">
+                <Grid x:Name="RetentionRows" Grid.Row="1" Margin="8,6,8,12">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <RadioButton x:Name="TimeMode" Grid.Row="0" GroupName="Retention" Style="{StaticResource ThemeRadio}"
@@ -118,7 +118,7 @@
 
                 <!-- Buttons -->
                 <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Right" Margin="24,0,24,14">
+                            HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="CancelButton" IsCancel="True" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                             Style="{StaticResource SurfaceButton}"
                             MinWidth="80" Margin="0,0,8,0"/>

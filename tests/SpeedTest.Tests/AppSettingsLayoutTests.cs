@@ -77,7 +77,8 @@ internal static class AppSettingsLayoutTests
         Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
             "The window title is not built from Str_Settings_Title with a hyphen.");
         var body = Named(dialog, "SettingsBody");
-        Require(body.Name.LocalName == "StackPanel" && (string?)body.Attribute("Margin") == "8,8,8,8", "The settings are not one column 8px from the window's sides.");
+        Require(body.Name.LocalName == "StackPanel" && (string?)body.Attribute("Margin") == "8,6,8,8", "The settings are not one column 8px from the window's sides and bottom and 6px under the title.");
+        Require(Named(dialog, "CloseButton").Attribute("IsDefault")?.Value == "True", "Close is not the default button.");
         var headings = body.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}").ToList();
         Require(headings.Count == 3 && (string?)headings[0].Attribute("Text") == "{DynamicResource Str_Settings_Behavior}",
             "Behavior is not the first heading.");
