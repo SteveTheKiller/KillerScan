@@ -20,22 +20,14 @@
     <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice the About
          card used to carry, in an ordinary dialog framed like History settings. The window only lays
          the settings out; Shell/AppSettings.cs binds each box to the value it shows and acts on every
-         click. Spacing follows the family dialog rule: the boxes and the footer button sit 8px in
-         from the window's sides, headings go above their boxes, boxes side by side are 4px apart and
-         their content is inset 8px all round, with 6px between rows. -->
+         click. A plain window: headings with their settings under them, no boxes. The content sits
+         8px in from the window's sides, the columns are 16px apart and rows are 6px apart. -->
     <Window.Resources>
         <Style x:Key="SettingsHeading" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
-        </Style>
-        <Style x:Key="SettingsBox" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource PaneBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
-            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
     </Window.Resources>
 
@@ -116,19 +108,16 @@
                     </Grid>
                 </Border>
 
-                <!-- Startup and Behavior side by side. Headings share the first row and the boxes the
-                     second, so the two boxes are always the same height. Tab runs down the left box,
-                     then down the right. -->
+                <!-- Startup and Behavior side by side. Tab runs down the left column, then the right. -->
                 <Grid x:Name="SettingsColumns" Grid.Row="1" Margin="8,8,8,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="4"/>
+                        <ColumnDefinition Width="16"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                     <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                    <Border Grid.Row="1" Style="{StaticResource SettingsBox}">
-                        <StackPanel>
+                        <StackPanel Grid.Row="1">
                             <CheckBox x:Name="StartupUpdateCheckBox"
                                       AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
                                 <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
@@ -138,18 +127,15 @@
                                 <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
-                    </Border>
 
                     <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                    <Border Grid.Column="2" Grid.Row="1" Style="{StaticResource SettingsBox}">
-                        <StackPanel>
+                        <StackPanel Grid.Column="2" Grid.Row="1">
                             <CheckBox x:Name="ShowShortcutsBox"
                                       AutomationProperties.Name="{DynamicResource Str_About_ShowShortcutsInMenus}"
                                       IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                                 <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
-                    </Border>
                 </Grid>
 
                 <!-- One Close at the right; Escape closes too. -->

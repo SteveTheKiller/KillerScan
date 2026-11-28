@@ -65,8 +65,9 @@ internal static class AppSettingsLayoutTests
         })
             Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
 
-        // The window: its title uses a hyphen, the boxes sit 8px in from the sides and 4px apart,
-        // each box is inset 8px, rows are 6px apart, labels wrap, and the footer is a single Close.
+        // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
+        // the content sits 8px in from the sides, the columns are 16px apart, rows are 6px apart,
+        // labels wrap, and the footer is a single Close.
         var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
         Require((string?)dialog.Root!.Attribute("Title") == "KillerScan - App Settings", "The window title is not \"KillerScan - App Settings\".");
         Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
@@ -74,13 +75,14 @@ internal static class AppSettingsLayoutTests
         var columns = Named(dialog, "SettingsColumns");
         Require((string?)columns.Attribute("Margin") == "8,8,8,0", "The settings sit other than 8px from the window's sides.");
         var widths = columns.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").Select(e => (string?)e.Attribute("Width")).ToArray();
-        Require(widths.SequenceEqual(new[] { "*", "4", "*" }), "The two boxes are not 4px apart.");
-        var boxStyle = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox");
+        Require(widths.SequenceEqual(new[] { "*", "16", "*" }), "The two columns are not 16px apart.");
+        Require(!columns.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
+        Require(!dialog.Descendants().Any(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox"),
+            "The SettingsBox style is back.");
         string? Setter(XElement style, string property) => (string?)style.Elements()
             .Single(e => (string?)e.Attribute("Property") == property).Attribute("Value");
-        Require(Setter(boxStyle, "Padding") == "8", "The boxes' content is not inset 8px.");
         var heading = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsHeading");
-        Require(Setter(heading, "Margin") == "0,0,0,4", "The headings do not sit directly above their boxes.");
+        Require(Setter(heading, "Margin") == "0,0,0,6", "The headings do not sit 6px above their settings.");
         Require((string?)Named(dialog, "WhatsNewBox").Attribute("Margin") == "0,6,0,0", "Rows are not 6px apart.");
         foreach (var box in dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"))
             Require(box.Descendants().Any(t => t.Name.LocalName == "TextBlock" && (string?)t.Attribute("TextWrapping") == "Wrap"),
