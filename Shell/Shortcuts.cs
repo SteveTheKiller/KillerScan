@@ -93,6 +93,7 @@ namespace KillerScan.Shell
             ("Alt + right-drag", "Str_Sc_ResizeWindow",     "App"),
             ("F1",              "Str_Sc_Help",              "App"),
             ("F12",             "Str_Sc_About",             "App"),
+            ("Ctrl + ,",        "Str_Settings_Title",       "App"),
         ];
 
         /// <summary>
@@ -145,8 +146,15 @@ namespace KillerScan.Shell
             bool ctrl = modifiers.HasFlag(ModifierKeys.Control);
             bool shift = modifiers.HasFlag(ModifierKeys.Shift);
             bool alt = modifiers.HasFlag(ModifierKeys.Alt);
+            // App Settings (AppSettings.cs), the settings key every Killer Tools app shares. A shell
+            // has no use for Ctrl+, so it is taken from a focused terminal or text box too.
+            if (key == Key.OemComma && modifiers == ModifierKeys.Control)
+            {
+                ShowAppSettings();
+                e.Handled = true; return;
+            }
             // A shell in the terminal owns its Ctrl chords (Ctrl+E end of line, Ctrl+T transpose);
-            // only Ctrl+Shift+T, which closes that panel, is taken from it.
+            // only Ctrl+Shift+T, which closes that panel, and Ctrl+, above are taken from it.
             bool inTerminal = Keyboard.FocusedElement is KillerScan.Terminal.TerminalControl;
             if (ctrl && !alt)
             {

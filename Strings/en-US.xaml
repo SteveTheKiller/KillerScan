@@ -782,4 +782,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Removed</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Deprecated</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Show changelog after updates</sys:String>
+    <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
 </ResourceDictionary>

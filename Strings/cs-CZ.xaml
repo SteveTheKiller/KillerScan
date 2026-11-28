@@ -736,4 +736,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Odebráno</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Zastaralé</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Po aktualizaci zobrazit seznam změn</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
 </ResourceDictionary>

@@ -77,7 +77,7 @@ internal static class WhatsNewTests
     {
         string root = TestRepository.Find().FullName;
         string xaml = File.ReadAllText(Path.Combine(root, "Shell", "MainWindow.xaml"));
-        foreach (string name in new[] { "WhatsNewOverlay", "WhatsNewTitle", "WhatsNewList", "WhatsNewScroller", "WhatsNewShowCheck", "AboutWhatsNewCheck" })
+        foreach (string name in new[] { "WhatsNewOverlay", "WhatsNewTitle", "WhatsNewList", "WhatsNewScroller", "WhatsNewShowCheck" })
             Require(xaml.IndexOf("x:Name=\"" + name + "\"", StringComparison.Ordinal) >= 0, "MainWindow.xaml names " + name + ".");
         string[] keys = { "Str_WhatsNew_Title", "Str_WhatsNew_GotIt", "Str_WhatsNew_ShowAfterUpdates", "Str_WhatsNew_Security",
             "Str_WhatsNew_Fixed", "Str_WhatsNew_Changed", "Str_WhatsNew_Added", "Str_WhatsNew_Removed", "Str_WhatsNew_Deprecated" };

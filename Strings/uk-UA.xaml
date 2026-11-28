@@ -780,4 +780,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">Вилучено</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Застаріло</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показувати список змін після оновлень</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметри застосунку</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
 </ResourceDictionary>

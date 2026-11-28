@@ -723,4 +723,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Usunięte</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Przestarzałe</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Pokazuj listę zmian po aktualizacji</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
 </ResourceDictionary>

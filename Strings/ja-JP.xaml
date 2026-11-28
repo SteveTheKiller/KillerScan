@@ -749,4 +749,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">削除</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">非推奨</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後に変更履歴を表示する</sys:String>
+    <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
 </ResourceDictionary>

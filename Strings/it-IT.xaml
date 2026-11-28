@@ -754,4 +754,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Rimosso</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Deprecato</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostra le novità dopo gli aggiornamenti</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Impostazioni app</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
 </ResourceDictionary>

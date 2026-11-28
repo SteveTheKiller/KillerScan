@@ -1,0 +1,109 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using KillerScan.Shell;
+
+/// <summary>
+/// App Settings, from the source: the About card no longer carries the app-wide boxes, the gear sits
+/// directly below Theme in Theme's style and is the rail's outermost edge button, Ctrl+, opens the
+/// window from every field, each box in the window still reaches the handler that saves it, the
+/// window follows the family spacing rule, and every language has the three new strings. Reads files
+/// only; no window is shown.
+/// </summary>
+internal static class AppSettingsLayoutTests
+{
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
+
+    internal static void Run()
+    {
+        string root = TestRepository.Find().FullName;
+        string Read(params string[] parts) => File.ReadAllText(Path.Combine(new[] { root }.Concat(parts).ToArray()));
+
+        // The About card keeps its identity rows, the update button and the vendor database link,
+        // and the settings boxes are gone from it.
+        var main = XDocument.Load(Path.Combine(root, "Shell", "MainWindow.xaml"));
+        XElement Named(XDocument doc, string name) => doc.Descendants().Single(e => (string?)e.Attribute(X + "Name") == name);
+        var about = Named(main, "AboutOverlay");
+        foreach (string gone in new[] { "AboutStartupUpdateCheck", "AboutShowShortcutsInMenus", "AboutWhatsNewCheck" })
+            Require(!main.Descendants().Any(e => (string?)e.Attribute(X + "Name") == gone), "MainWindow.xaml still has " + gone + ".");
+        foreach (string kept in new[] { "AboutUpdateButton", "AboutDbUpdateLink" })
+            Require(about.Descendants().Any(e => (string?)e.Attribute(X + "Name") == kept), "The About card lost " + kept + ".");
+
+        // The gear is the last rail button, directly below Theme, with Theme's style and glyph size.
+        var rail = Named(main, "RailButtons").Elements().Where(e => e.Attribute(X + "Name") != null).ToList();
+        int theme = rail.FindIndex(e => (string?)e.Attribute(X + "Name") == "ThemeButton");
+        Require(theme >= 0 && theme + 1 < rail.Count && (string?)rail[theme + 1].Attribute(X + "Name") == "SettingsButton",
+            "SettingsButton does not follow ThemeButton on the rail.");
+        var gear = rail[theme + 1];
+        foreach (string attribute in new[] { "Style", "FontSize" })
+            Require((string?)gear.Attribute(attribute) == (string?)rail[theme].Attribute(attribute), "The gear's " + attribute + " differs from Theme's.");
+        Require((string?)gear.Attribute("Content") == "", "The gear is not glyph E713.");
+        Require((string?)gear.Attribute("Click") == "SettingsButton_Click", "The gear does not open App Settings.");
+        Require(gear.ToString().Contains("(Ctrl+,)"), "The gear's tooltip does not show Ctrl+,.");
+        Require(MainWindow.RailEdgeNames.FirstOrDefault() == "SettingsButton", "The gear is not first in the rail's edge list.");
+
+        // Ctrl+, is in the shortcut table and is taken before any field or the terminal sees it.
+        string shortcuts = Read("Shell", "Shortcuts.cs");
+        Require(System.Text.RegularExpressions.Regex.IsMatch(shortcuts, "\\(\"Ctrl \\+ ,\",\\s*\"Str_Settings_Title\",\\s*\"App\"\\)"),
+            "The shortcut table lacks Ctrl + ,.");
+        int comma = shortcuts.IndexOf("key == Key.OemComma && modifiers == ModifierKeys.Control", StringComparison.Ordinal);
+        int terminal = shortcuts.IndexOf("bool inTerminal", StringComparison.Ordinal);
+        Require(comma >= 0 && terminal > comma, "Ctrl+, is not handled ahead of the terminal and text-box checks.");
+        Require(shortcuts.IndexOf("ShowAppSettings();", comma, StringComparison.Ordinal) is int call && call > comma && call < terminal,
+            "Ctrl+, does not open App Settings.");
+
+        // Each box in the window reaches the handler the About card's box used.
+        string wiring = Read("Shell", "AppSettings.cs");
+        foreach (string line in new[]
+        {
+            "dialog.StartupUpdateCheckBox.Click += AboutStartupUpdateCheck_Click;",
+            "dialog.WhatsNewBox.Click += AboutWhatsNewCheck_Click;",
+            "Mirror(dialog.StartupUpdateCheckBox, AboutStartupUpdateCheck);",
+            "Mirror(dialog.WhatsNewBox, AboutWhatsNewCheck);",
+            "Owner = this",
+        })
+            Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
+
+        // The window: its title uses a hyphen, the boxes sit 8px in from the sides and 4px apart,
+        // each box is inset 8px, rows are 6px apart, labels wrap, and the footer is a single Close.
+        var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
+        Require((string?)dialog.Root!.Attribute("Title") == "KillerScan - App Settings", "The window title is not \"KillerScan - App Settings\".");
+        Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
+            "The window title is not built from Str_Settings_Title with a hyphen.");
+        var columns = Named(dialog, "SettingsColumns");
+        Require((string?)columns.Attribute("Margin") == "8,8,8,0", "The settings sit other than 8px from the window's sides.");
+        var widths = columns.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").Select(e => (string?)e.Attribute("Width")).ToArray();
+        Require(widths.SequenceEqual(new[] { "*", "4", "*" }), "The two boxes are not 4px apart.");
+        var boxStyle = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox");
+        string? Setter(XElement style, string property) => (string?)style.Elements()
+            .Single(e => (string?)e.Attribute("Property") == property).Attribute("Value");
+        Require(Setter(boxStyle, "Padding") == "8", "The boxes' content is not inset 8px.");
+        var heading = dialog.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsHeading");
+        Require(Setter(heading, "Margin") == "0,0,0,4", "The headings do not sit directly above their boxes.");
+        Require((string?)Named(dialog, "WhatsNewBox").Attribute("Margin") == "0,6,0,0", "Rows are not 6px apart.");
+        foreach (var box in dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"))
+            Require(box.Descendants().Any(t => t.Name.LocalName == "TextBlock" && (string?)t.Attribute("TextWrapping") == "Wrap"),
+                (string?)box.Attribute(X + "Name") + "'s label does not wrap.");
+        var footer = dialog.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Style") != "{StaticResource OverlayCloseButton}").ToList();
+        Require(footer.Count == 1 && (string?)footer[0].Attribute("IsCancel") == "True" && (string?)footer[0].Attribute("HorizontalAlignment") == "Right",
+            "The footer is not a single Close at the right that Escape presses.");
+
+        // Every language carries the window's title and both headings.
+        var strings = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");
+        Require(strings.Length > 1, "No string files found.");
+        foreach (string file in strings)
+        {
+            var keys = XDocument.Load(file).Root!.Elements().Select(e => (string?)e.Attribute(X + "Key")).ToHashSet();
+            foreach (string key in new[] { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior" })
+                Require(keys.Contains(key), Path.GetFileName(file) + " lacks " + key + ".");
+        }
+
+        Console.WriteLine("PASS: App Settings holds the app-wide settings, opens from Ctrl+, and the gear, and follows the dialog spacing.");
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+}

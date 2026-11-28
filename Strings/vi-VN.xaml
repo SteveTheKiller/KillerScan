@@ -719,4 +719,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Đã gỡ bỏ</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Không còn dùng</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Hiện nhật ký thay đổi sau khi cập nhật</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
 </ResourceDictionary>

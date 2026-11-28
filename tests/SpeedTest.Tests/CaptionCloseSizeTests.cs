@@ -16,6 +16,7 @@ internal static class CaptionCloseSizeTests
     {
         "Controls/ConfirmDialog.xaml", "Controls/InputDialog.xaml", "Controls/FileDialog.xaml",
         "Controls/HistorySettingsDialog.xaml", "Controls/TerminalFontDialog.xaml",
+        "Controls/AppSettingsDialog.xaml",
     };
 
     internal static void Run()

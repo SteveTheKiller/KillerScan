@@ -84,7 +84,7 @@ namespace KillerScan.Features.About
 
         internal static bool StartupCheckEnabled => ThemeManager.GetSetting(StartupCheckSetting) != "0";
 
-        /// <summary>Saves the startup check choice from either the About checkbox or the prompt.</summary>
+        /// <summary>Saves the startup check choice from either the App Settings checkbox or the prompt.</summary>
         internal void SetStartupCheck(bool enabled)
         {
             ThemeManager.SetSetting(StartupCheckSetting, enabled ? "1" : "0");
@@ -113,7 +113,7 @@ namespace KillerScan.Features.About
 
         /// <summary>Once per run, after the main window is showing: when a newer release exists, offers
         /// it in the same dialog as the About card's update, with an "Always check on startup" box so the
-        /// check can be turned off right there. The About card's checkbox turns it back on.</summary>
+        /// check can be turned off right there. The box under Startup in App Settings turns it back on.</summary>
         internal async void CheckOnStartup()
         {
             bool skip = false;

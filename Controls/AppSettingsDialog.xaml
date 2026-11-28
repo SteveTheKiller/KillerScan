@@ -1,0 +1,165 @@
+<Window x:Class="KillerScan.Controls.AppSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:KillerFamily.Theming"
+        xmlns:kl="clr-namespace:KillerFamily.Layout"
+        xmlns:icons="clr-namespace:KillerScan.Controls"
+        xmlns:kui="clr-namespace:KillerScan.Controls"
+        Title="KillerScan - App Settings"
+        Width="520" SizeToContent="Height"
+        FontFamily="{DynamicResource UiFont}" FontSize="12"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        ShowInTaskbar="False">
+    <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice the About
+         card used to carry, in an ordinary dialog framed like History settings. The window only lays
+         the settings out; Shell/AppSettings.cs binds each box to the value it shows and acts on every
+         click. Spacing follows the family dialog rule: the boxes and the footer button sit 8px in
+         from the window's sides, headings go above their boxes, boxes side by side are 4px apart and
+         their content is inset 8px all round, with 6px between rows. -->
+    <Window.Resources>
+        <Style x:Key="SettingsHeading" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="SettingsBox" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource PaneBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootBorder" Opacity="0">
+        <Border IsHitTestVisible="False" Background="{DynamicResource BackgroundBrush}"
+                CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource DialogHaloMargin}">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="3" Direction="270"
+                                  Opacity="{DynamicResource FlyoutShadowOpacity}" RenderingBias="Quality"/>
+            </Border.Effect>
+        </Border>
+    <kui:PickerBorder x:Name="DialogCard" RenderOptions.ClearTypeHint="Enabled"
+            Background="{DynamicResource BackgroundBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource PanelCornerRadius}"
+            Margin="{DynamicResource DialogHaloMargin}">
+        <Grid>
+            <Border IsHitTestVisible="False" Panel.ZIndex="8"
+                    Margin="{DynamicResource FrameInnerMargin}"
+                    BorderBrush="{DynamicResource FrameInnerLightBrush}"
+                    BorderThickness="{DynamicResource FrameInnerLightThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="8"
+                    Margin="{DynamicResource FrameInnerMargin}"
+                    BorderBrush="{DynamicResource FrameInnerDarkBrush}"
+                    BorderThickness="{DynamicResource FrameInnerDarkThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="8"
+                    BorderBrush="{DynamicResource FrameOuterLightBrush}"
+                    BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="8"
+                    BorderBrush="{DynamicResource FrameOuterDarkBrush}"
+                    BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
+            <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
+                    Opacity="{DynamicResource GrainOpacity}"
+                    Background="{DynamicResource GrainTileBrush}"/>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- The caption is History settings', with this window's name beside the wordmark. -->
+                <Border Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}"
+                        Background="{DynamicResource InputDialogTitleBrush}"
+                        MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{DynamicResource DialogTitleBarPadding}"
+                                    Visibility="{DynamicResource DialogWordmarkVisibility}">
+                        <icons:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
+                               VerticalAlignment="Center" Margin="{DynamicResource TitleIconMargin}"
+                               RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22">
+                            <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
+                            <StackPanel Orientation="Horizontal" Margin="1,2,0,0"
+                                        Opacity="{DynamicResource WordmarkShadowOpacity}">
+                                <StackPanel.Effect><BlurEffect Radius="3"/></StackPanel.Effect>
+                                <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="#D8000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                            </StackPanel>
+                            <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}" Margin="1,2,0,0" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                            <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
+                        </Grid>
+                        <TextBlock x:Name="SettingsCaption" Text="{DynamicResource Str_Settings_Title}" Margin="10,0,0,0"
+                                   FontFamily="{DynamicResource BrandSansFont}" FontSize="18" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedTextBrush}"/>
+                        </StackPanel>
+                        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center"
+                                   Visibility="{DynamicResource DialogPlainTitleVisibility}"
+                                   FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
+                                   Foreground="{DynamicResource ChromeTextBrush}"><Run Text="KillerScan"/><Run Text=" - "/><Run Text="{DynamicResource Str_Settings_Title}"/></TextBlock>
+                        <Button x:Name="CaptionCloseButton" Grid.Column="1" Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click" AutomationProperties.Name="{DynamicResource Str_Sys_Close}"
+                                Style="{StaticResource OverlayCloseButton}"
+                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"
+                                Margin="{DynamicResource DialogCloseMargin}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Startup and Behavior side by side. Headings share the first row and the boxes the
+                     second, so the two boxes are always the same height. Tab runs down the left box,
+                     then down the right. -->
+                <Grid x:Name="SettingsColumns" Grid.Row="1" Margin="8,8,8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="4"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                    <Border Grid.Row="1" Style="{StaticResource SettingsBox}">
+                        <StackPanel>
+                            <CheckBox x:Name="StartupUpdateCheckBox"
+                                      AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
+                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="WhatsNewBox" Margin="0,6,0,0"
+                                      AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
+                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
+                    <Border Grid.Column="2" Grid.Row="1" Style="{StaticResource SettingsBox}">
+                        <StackPanel>
+                            <CheckBox x:Name="ShowShortcutsBox"
+                                      AutomationProperties.Name="{DynamicResource Str_About_ShowShortcutsInMenus}"
+                                      IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
+                                <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- One Close at the right; Escape closes too. -->
+                <Grid Grid.Row="2" Margin="8,8,8,8">
+                    <Button x:Name="CloseButton" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
+                            Style="{StaticResource OutlineButton}" IsCancel="True"
+                            MinWidth="80" HorizontalAlignment="Right"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </kui:PickerBorder>
+    </Grid>
+</Window>

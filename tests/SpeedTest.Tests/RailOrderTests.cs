@@ -7,12 +7,12 @@ using System.Windows.Controls;
 using KillerScan.Shell;
 
 /// <summary>
-/// The family rail order: theme, language and shortcuts hold the rail's bottom edge with theme
-/// outermost, and the other rail buttons keep a saved order of their own.
+/// The family rail order: the App Settings gear, theme, language and shortcuts hold the rail's bottom
+/// edge with the gear outermost, and the other rail buttons keep a saved order of their own.
 /// </summary>
 internal static class RailOrderTests
 {
-    private static readonly string[] Edge = ["ThemeButton", "LangButton", "ShortcutsButton"];
+    private static readonly string[] Edge = ["SettingsButton", "ThemeButton", "LangButton", "ShortcutsButton"];
     private static readonly string[] Movable = ["SpeedTestButton", "LocationsButton", "HistoryButton"];
 
     public static Task Run()
@@ -29,13 +29,13 @@ internal static class RailOrderTests
     private static void Check()
     {
         Same(RailOrder.Arrange(Movable, Edge, null),
-            ["SpeedTestButton", "LocationsButton", "HistoryButton", "ShortcutsButton", "LangButton", "ThemeButton"],
-            "The default rail ends with shortcuts, language and theme, theme outermost.");
+            ["SpeedTestButton", "LocationsButton", "HistoryButton", "ShortcutsButton", "LangButton", "ThemeButton", "SettingsButton"],
+            "The default rail ends with shortcuts, language, theme and the gear, the gear outermost.");
         Same(RailOrder.Arrange(Movable, Edge, "HistoryButton,SpeedTestButton,LocationsButton"),
-            ["HistoryButton", "SpeedTestButton", "LocationsButton", "ShortcutsButton", "LangButton", "ThemeButton"],
+            ["HistoryButton", "SpeedTestButton", "LocationsButton", "ShortcutsButton", "LangButton", "ThemeButton", "SettingsButton"],
             "A saved order rearranges only the movable buttons.");
         Same(RailOrder.Arrange(Movable, Edge, "ThemeButton,Gone,HistoryButton,SpeedTestButton,HistoryButton"),
-            ["HistoryButton", "LocationsButton", "SpeedTestButton", "ShortcutsButton", "LangButton", "ThemeButton"],
+            ["HistoryButton", "LocationsButton", "SpeedTestButton", "ShortcutsButton", "LangButton", "ThemeButton", "SettingsButton"],
             "Saved edge buttons, unknown names and repeats are ignored.");
         foreach (string? empty in new[] { null, "", " , ," })
             Same(RailOrder.Arrange(Movable, Edge, empty), RailOrder.Arrange(Movable, Edge, null), "An empty saved order is the default.");
@@ -48,19 +48,20 @@ internal static class RailOrderTests
         var spacer = new Border { Name = "Spacer" };
         rail.Children.Add(spacer);
         foreach (string name in Movable.Concat(Enumerable.Reverse(Edge)))
-            rail.Children.Add(new Button { Name = name, Margin = name == "ThemeButton" ? new Thickness(0) : new Thickness(0, 0, 0, 10) });
+            rail.Children.Add(new Button { Name = name, Margin = name == "SettingsButton" ? new Thickness(0) : new Thickness(0, 0, 0, 10) });
         string? saved = null;
         RailOrder.Attach(rail, Edge.Select(n => Find(rail, n)).ToList(), Movable.Select(n => Find(rail, n)).ToList(),
             "LocationsButton,HistoryButton,SpeedTestButton", value => saved = value);
         Same(rail.Children.OfType<FrameworkElement>().Select(e => e.Name).ToArray(),
-            ["Spacer", "LocationsButton", "HistoryButton", "SpeedTestButton", "ShortcutsButton", "LangButton", "ThemeButton"],
+            ["Spacer", "LocationsButton", "HistoryButton", "SpeedTestButton", "ShortcutsButton", "LangButton", "ThemeButton", "SettingsButton"],
             "The saved order is restored with the edge buttons at the bottom.");
-        Require(Find(rail, "ThemeButton").Margin == new Thickness(0) && Find(rail, "SpeedTestButton").Margin.Bottom == 10,
+        Require(Find(rail, "SettingsButton").Margin == new Thickness(0) && Find(rail, "ThemeButton").Margin.Bottom == 10
+            && Find(rail, "SpeedTestButton").Margin.Bottom == 10,
             "Each button keeps its own gap.");
         Require(saved == null, "Restoring does not rewrite the saved order.");
 
         // KillerScan's own rail registers the same buttons, so a new rail button cannot be left out.
-        Same(MainWindow.RailEdgeNames, Edge, "KillerScan's edge buttons are theme, language and shortcuts.");
+        Same(MainWindow.RailEdgeNames, Edge, "KillerScan's edge buttons are the gear, theme, language and shortcuts.");
         Same(MainWindow.RailMovableNames, Movable, "KillerScan's movable buttons are speed test, saved scans and history.");
     }
 

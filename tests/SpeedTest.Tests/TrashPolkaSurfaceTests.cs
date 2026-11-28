@@ -115,10 +115,11 @@ internal static class TrashPolkaSurfaceTests
         CheckDialog(new ConfirmDialog("Heading", "Detail text for the dialog.", "OK"), "confirm-dialog");
         CheckDialog(new TerminalFontDialog("Consolas", 13), "terminal-font-dialog");
         CheckDialog(new FileDialog(), "file-dialog");
+        CheckDialog(new AppSettingsDialog(), "app-settings-dialog");
         window.Close();
 
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
-        Console.WriteLine("PASS: Trash Polka ink on five views with both tab rows at 100% and 124%, screen-strength tables and terminal, Keep Alive cards, selected rows in every accent, History, About, shortcuts and four dialogs.");
+        Console.WriteLine("PASS: Trash Polka ink on five views with both tab rows at 100% and 124%, screen-strength tables and terminal, Keep Alive cards, selected rows in every accent, History, About, shortcuts and five dialogs.");
     }
 
     private static void CheckPane(Window window, FrameworkElement root, FrameworkElement pane, FrameworkElement? tab, string name)

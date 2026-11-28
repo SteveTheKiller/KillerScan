@@ -780,4 +780,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Fjernet</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Foreldet</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Vis endringslogg etter oppdateringer</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Appinnstillinger</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
 </ResourceDictionary>

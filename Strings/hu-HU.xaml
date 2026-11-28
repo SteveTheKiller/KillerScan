@@ -754,4 +754,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Eltávolítva</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Elavult</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Változások mutatása frissítés után</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
 </ResourceDictionary>

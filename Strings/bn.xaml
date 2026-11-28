@@ -738,4 +738,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">সরানো হয়েছে</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">বাতিলের পথে</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">আপডেটের পরে পরিবর্তনের তালিকা দেখান</sys:String>
+    <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
 </ResourceDictionary>

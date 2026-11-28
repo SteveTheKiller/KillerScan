@@ -739,4 +739,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Entfernt</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Veraltet</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Änderungen nach Updates anzeigen</sys:String>
+    <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
 </ResourceDictionary>

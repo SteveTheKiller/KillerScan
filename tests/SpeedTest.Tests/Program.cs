@@ -132,6 +132,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--button-shadows" })) { ButtonShadowTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--caption-close-size" })) { CaptionCloseSizeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--title-block" })) { TitleBlockTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--app-settings" })) { AppSettingsLayoutTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--whats-new" })) { WhatsNewTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--outline-caption" })) { await OutlineButtonCaptionTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--theme-dump" })) { HistoryUiTests.Isolated = ThemeDumpTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

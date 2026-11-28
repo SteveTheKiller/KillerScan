@@ -780,4 +780,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Borttaget</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Föråldrat</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Visa ändringslogg efter uppdateringar</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
 </ResourceDictionary>

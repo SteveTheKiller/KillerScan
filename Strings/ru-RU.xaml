@@ -764,4 +764,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">Удалено</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Устарело</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показывать список изменений после обновлений</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
 </ResourceDictionary>

@@ -639,8 +639,16 @@
                 </Button.ContextMenu>
             </Button>
             <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
-                    Content="&#xE790;" FontSize="15"
+                    Content="&#xE790;" FontSize="15" Margin="0,0,0,10"
                     Click="ThemeButton_Click" ToolTip="{DynamicResource Str_TT_Theme}"/>
+            <!-- E713, the standard gear: App Settings (Shell/AppSettings.cs). Last on the rail,
+                 directly below Theme, and held at the edge by the rail order (RailLayout.cs). -->
+            <Button x:Name="SettingsButton" Style="{StaticResource RailButton}"
+                    Content="&#xE713;" FontSize="15"
+                    Click="SettingsButton_Click"
+                    AutomationProperties.Name="{DynamicResource Str_Settings_Title}">
+                <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Settings_Title}"/><Run Text=" (Ctrl+,)"/></TextBlock></Button.ToolTip>
+            </Button>
         </StackPanel>
         </Grid>
         </Border>
@@ -1146,32 +1154,8 @@
                                         Height="{DynamicResource ScanPaneBandSize}" Background="{DynamicResource ScanPaneBottomBrush}"/>
                             </Grid>
 
-                            <!-- About options sit below the identity pane, the startup check first. -->
-                            <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <CheckBox x:Name="AboutStartupUpdateCheck"
-                                          FontSize="11" Click="AboutStartupUpdateCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="AboutShowShortcutsInMenus" Grid.Column="2" FontSize="11"
-                                          IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                    <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- The What's new card's own box, so a user who cleared it can turn it back on
-                                     (Shell/WhatsNew.cs keeps the two in step). -->
-                                <CheckBox x:Name="AboutWhatsNewCheck" Grid.Row="1" Margin="0,6,0,0"
-                                          FontSize="11" Click="AboutWhatsNewCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                            </Grid>
+                            <!-- The settings that sat here moved to App Settings (Ctrl+, or the rail's gear,
+                                 Shell/AppSettings.cs). The vendor database link above stays on the card. -->
 
                             <!-- Update notice: shown only when a newer release is found -->
                             <Button x:Name="AboutUpdateButton" Style="{StaticResource OutlineButton}" Padding="14,7" Visibility="Collapsed" Margin="0,14,0,0"

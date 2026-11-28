@@ -738,4 +738,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">移除</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">淘汰</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後顯示更新記錄</sys:String>
+    <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
 </ResourceDictionary>

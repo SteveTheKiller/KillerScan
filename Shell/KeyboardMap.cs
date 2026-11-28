@@ -140,6 +140,7 @@ namespace KillerScan.Shell
             "Delete" => "Delete",
             "Up" or "Down" or "Left" or "Right" => key,
             "\\" => "BSl",
+            "," => "Comma",
             _ when key.Length == 1 && char.IsDigit(key[0]) => "D" + key,
             _ when key.Length == 1 => key.ToUpperInvariant(),
             _ when key.StartsWith("F", System.StringComparison.Ordinal) => key,

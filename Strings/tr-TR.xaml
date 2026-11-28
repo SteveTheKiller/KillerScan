@@ -738,4 +738,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_WhatsNew_Removed">Kaldırıldı</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Kullanımdan kalkıyor</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Güncellemelerden sonra değişiklikleri göster</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
 </ResourceDictionary>

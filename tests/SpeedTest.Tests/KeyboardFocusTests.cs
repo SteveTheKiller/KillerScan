@@ -92,7 +92,7 @@ internal static class KeyboardFocusTests
     /// </summary>
     private static void CheckTitleBarDrags()
     {
-        foreach (string name in new[] { "ConfirmDialog", "InputDialog", "HistorySettingsDialog", "TerminalFontDialog" })
+        foreach (string name in new[] { "ConfirmDialog", "InputDialog", "HistorySettingsDialog", "TerminalFontDialog", "AppSettingsDialog" })
         {
             string source = System.IO.File.ReadAllText(System.IO.Path.Combine(TestRepository.Find().FullName, "Controls", name + ".xaml.cs"));
             int calls = 0;

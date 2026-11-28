@@ -780,4 +780,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">제거됨</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">사용 중단</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">업데이트 후 변경 내용 표시</sys:String>
+    <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
 </ResourceDictionary>

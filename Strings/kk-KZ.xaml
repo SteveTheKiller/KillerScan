@@ -780,4 +780,7 @@
     <sys:String x:Key="Str_WhatsNew_Removed">Алынып тасталды</sys:String>
     <sys:String x:Key="Str_WhatsNew_Deprecated">Ескірген</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Жаңартудан кейін өзгерістер тізімін көрсету</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
 </ResourceDictionary>
