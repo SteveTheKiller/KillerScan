@@ -258,8 +258,8 @@ internal static class ReleaseUiTests
         var leftColumn = (StackPanel)columnsPanel.Children[0];
         var rightColumn = (StackPanel)columnsPanel.Children[2];
         var languages = leftColumn.Children.Cast<RadioButton>().Concat(rightColumn.Children.Cast<RadioButton>()).ToArray();
-        Require(leftColumn.Children.Count == 10 && rightColumn.Children.Count == 10, "Language menu has two balanced columns.");
-        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI" })
+        Require(leftColumn.Children.Count == 11 && rightColumn.Children.Count == 11, "Language menu has two balanced columns.");
+        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR" })
             Require(languages.Any(radio => Equals(radio.Tag, locale)), locale + ": language is selectable in the menu.");
         Require(languages.Count(radio => radio.IsChecked == true) == 1, "Language menu marks exactly one current locale.");
         columnsItem.Header = null;
