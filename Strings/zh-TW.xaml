@@ -741,4 +741,5 @@
     <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">廠商資料庫</sys:String>
 </ResourceDictionary>

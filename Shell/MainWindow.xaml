@@ -1122,14 +1122,6 @@
                                             <TextBlock Text="{DynamicResource Str_About_Sha}" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10"/>
                                             <TextBlock x:Name="AboutSha256Block" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11" TextWrapping="NoWrap" Margin="0,1,0,0"/>
                                         </StackPanel>
-                                        <StackPanel Margin="0,0,0,10">
-                                            <TextBlock Text="{DynamicResource Str_About_Db}" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10"/>
-                                            <TextBlock x:Name="AboutDbBlock" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11" TextWrapping="Wrap" Margin="0,1,0,0"/>
-                                            <TextBlock FontFamily="{DynamicResource UiFont}" FontSize="11" Margin="0,2,0,0">
-                                                <Hyperlink x:Name="AboutDbUpdateLink" Click="AboutDbUpdate_Click" Foreground="{DynamicResource PrimaryBrush}"><Run Text="{DynamicResource Str_About_DbUpdate}"/></Hyperlink>
-                                            </TextBlock>
-                                            <TextBlock x:Name="AboutDbStatus" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                                 <Border IsHitTestVisible="False"
@@ -1155,7 +1147,7 @@
                             </Grid>
 
                             <!-- The settings that sat here moved to App Settings (Ctrl+, or the rail's gear,
-                                 Shell/AppSettings.cs). The vendor database link above stays on the card. -->
+                                 Shell/AppSettings.cs), and so did the vendor database rows. -->
 
                             <!-- Update notice: shown only when a newer release is found -->
                             <Button x:Name="AboutUpdateButton" Style="{StaticResource OutlineButton}" Padding="14,7" Visibility="Collapsed" Margin="0,14,0,0"

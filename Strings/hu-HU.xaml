@@ -757,4 +757,5 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Gyártói adatbázis</sys:String>
 </ResourceDictionary>

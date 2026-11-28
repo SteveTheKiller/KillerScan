@@ -783,4 +783,5 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Tillverkardatabas</sys:String>
 </ResourceDictionary>

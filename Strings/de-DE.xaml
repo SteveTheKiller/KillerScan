@@ -742,4 +742,5 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Herstellerdatenbank</sys:String>
 </ResourceDictionary>

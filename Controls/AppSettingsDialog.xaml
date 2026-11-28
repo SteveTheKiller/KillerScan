@@ -114,7 +114,8 @@
                     </Grid>
                 </Border>
 
-                <!-- Three options, so one narrow column: Behavior, then Startup, then Close at the right. -->
+                <!-- Three options, so one narrow column: Behavior, Startup, the vendor database, then
+                     Close at the right. -->
                 <StackPanel x:Name="SettingsBody" Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
                     <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
@@ -132,6 +133,18 @@
                               AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
                         <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                     </CheckBox>
+
+                    <!-- The vendor database: its size and origin, the refresh link, and the line that
+                         reports what a refresh did. AboutController fills all three through the main
+                         window (Shell/About.Extras.cs). The rows start where the heading starts. -->
+                    <TextBlock Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                    <StackPanel x:Name="VendorDbRows">
+                        <TextBlock x:Name="DbInfoBlock" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Margin="0,2,0,0" TextWrapping="Wrap">
+                            <Hyperlink x:Name="DbUpdateLink" Foreground="{DynamicResource PrimaryBrush}"><Run Text="{DynamicResource Str_About_DbUpdate}"/></Hyperlink>
+                        </TextBlock>
+                        <TextBlock x:Name="DbStatusBlock" Foreground="{DynamicResource DimTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    </StackPanel>
 
                     <!-- One Close at the right; Escape closes too. -->
                     <Button x:Name="CloseButton" Margin="0,8,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"

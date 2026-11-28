@@ -5,7 +5,7 @@ using KillerScan.Services;
 
 namespace KillerScan.Features.About
 {
-    /// <summary>The About card's vendor-database rows (KillerScan's own, beside the shared core).</summary>
+    /// <summary>The vendor-database rows in App Settings (KillerScan's own, beside the shared core).</summary>
     internal interface IAboutVendorDb
     {
         /// <summary>Vendor-database size and origin, and the line under the refresh link that
@@ -24,10 +24,13 @@ namespace KillerScan.Features.About
     internal sealed partial class AboutController
     {
         private IAboutVendorDb? VendorDb => _host as IAboutVendorDb;
+        private bool _dbUpdating;
 
-        partial void OnShow()
+        /// <summary>Fills the vendor-database rows as App Settings opens. While a refresh is still
+        /// running, its own progress line stays put instead of being reset to the hint.</summary>
+        internal void ShowVendorDb()
         {
-            if (VendorDb is not { } db) return;
+            if (VendorDb is not { } db || _dbUpdating) return;
             RefreshDbInfo();
             db.DbStatus = _host.Loc("Str_About_DbHint");
         }
@@ -89,7 +92,8 @@ namespace KillerScan.Features.About
         /// status is reported inline under the link.</summary>
         internal async void UpdateVendorDb()
         {
-            if (VendorDb is not { } db) return;
+            if (VendorDb is not { } db || _dbUpdating) return;
+            _dbUpdating = true;
             db.DbUpdateEnabled = false;
             db.DbStatus = _host.Loc("Str_Db_Checking");
             // The updater reports progress and its outcome as RESOURCE KEYS plus arguments, not as
@@ -107,6 +111,7 @@ namespace KillerScan.Features.About
                 db.DbStatus = string.Format(_host.Loc("Str_Db_Failed"), ex.Message);
             }
             RefreshDbInfo();
+            _dbUpdating = false;
             db.DbUpdateEnabled = true;
         }
 

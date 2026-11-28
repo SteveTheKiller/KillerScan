@@ -752,4 +752,5 @@
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">ベンダーデータベース</sys:String>
 </ResourceDictionary>

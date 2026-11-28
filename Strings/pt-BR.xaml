@@ -783,4 +783,5 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Configurações do aplicativo</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Banco de dados de fabricantes</sys:String>
 </ResourceDictionary>

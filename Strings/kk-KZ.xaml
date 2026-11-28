@@ -783,4 +783,5 @@
     <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Өндірушілер дерекқоры</sys:String>
 </ResourceDictionary>

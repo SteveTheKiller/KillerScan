@@ -718,4 +718,5 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Nastavitve aplikacije</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Zbirka proizvajalcev</sys:String>
 </ResourceDictionary>

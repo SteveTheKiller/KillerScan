@@ -783,4 +783,5 @@
     <sys:String x:Key="Str_Settings_Title">Параметри застосунку</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">База виробників</sys:String>
 </ResourceDictionary>

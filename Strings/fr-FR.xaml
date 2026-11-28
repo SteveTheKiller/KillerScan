@@ -741,4 +741,5 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Paramètres de l'application</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportement</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Base de données des fabricants</sys:String>
 </ResourceDictionary>

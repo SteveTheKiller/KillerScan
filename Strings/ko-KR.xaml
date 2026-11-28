@@ -783,4 +783,5 @@
     <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
     <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">제조업체 데이터베이스</sys:String>
 </ResourceDictionary>

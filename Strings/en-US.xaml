@@ -785,4 +785,5 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Vendor database</sys:String>
 </ResourceDictionary>

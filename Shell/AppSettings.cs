@@ -40,10 +40,15 @@ namespace KillerScan.Shell
                 Mirror(dialog.WhatsNewBox, AboutWhatsNewCheck);
                 dialog.StartupUpdateCheckBox.Click += AboutStartupUpdateCheck_Click;
                 dialog.WhatsNewBox.Click += AboutWhatsNewCheck_Click;
+                dialog.DbUpdateLink.Click += AboutDbUpdate_Click;
+                _openSettings = dialog;
+                _about.ShowVendorDb();
+                ShowVendorDbRows();
                 dialog.ShowDialog();
             }
             finally
             {
+                _openSettings = null;
                 _appSettingsOpen = false;
             }
         }

@@ -4,15 +4,30 @@ using KillerScan.Features.About;
 namespace KillerScan.Shell
 {
     /// <summary>
-    /// APP-OWNED: KillerScan's About rows beside the shared core (Shell/About.cs): the vendor
-    /// database line, its status and refresh link, and the frame dimmer behind both overlays.
+    /// APP-OWNED: KillerScan's additions beside the shared About core (Shell/About.cs): the vendor
+    /// database rows App Settings shows, and the frame dimmer behind both overlays.
     /// Kept out of the kit drift check (KillerHarness family/kit-owned.json).
     /// </summary>
     public partial class MainWindow : IAboutVendorDb
     {
-        string IAboutVendorDb.DbInfo        { set => AboutDbBlock.Text = value; }
-        string IAboutVendorDb.DbStatus      { set => AboutDbStatus.Text = value; }
-        bool IAboutVendorDb.DbUpdateEnabled { set => AboutDbUpdateLink.IsEnabled = value; }
+        // The vendor-database rows live in App Settings, which can close while a refresh is still
+        // running. The last values are kept here and shown in whichever App Settings is open, so a
+        // reopened window picks the refresh up where it is.
+        private string _dbInfo = "", _dbStatus = "";
+        private bool _dbUpdateEnabled = true;
+        private Controls.AppSettingsDialog? _openSettings;
+
+        string IAboutVendorDb.DbInfo        { set { _dbInfo = value; ShowVendorDbRows(); } }
+        string IAboutVendorDb.DbStatus      { set { _dbStatus = value; ShowVendorDbRows(); } }
+        bool IAboutVendorDb.DbUpdateEnabled { set { _dbUpdateEnabled = value; ShowVendorDbRows(); } }
+
+        private void ShowVendorDbRows()
+        {
+            if (_openSettings is not { } dialog) return;
+            dialog.DbInfoBlock.Text = _dbInfo;
+            dialog.DbStatusBlock.Text = _dbStatus;
+            dialog.DbUpdateLink.IsEnabled = _dbUpdateEnabled;
+        }
 
         private void AboutDbUpdate_Click(object sender, RoutedEventArgs e) => _about.UpdateVendorDb();
 

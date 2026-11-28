@@ -20,15 +20,15 @@ internal static class AppSettingsLayoutTests
         string root = TestRepository.Find().FullName;
         string Read(params string[] parts) => File.ReadAllText(Path.Combine(new[] { root }.Concat(parts).ToArray()));
 
-        // The About card keeps its identity rows, the update button and the vendor database link,
-        // and the settings boxes are gone from it.
+        // The About card keeps its identity rows and the update button. The settings boxes and the
+        // vendor database rows are gone from it.
         var main = XDocument.Load(Path.Combine(root, "Shell", "MainWindow.xaml"));
         XElement Named(XDocument doc, string name) => doc.Descendants().Single(e => (string?)e.Attribute(X + "Name") == name);
         var about = Named(main, "AboutOverlay");
-        foreach (string gone in new[] { "AboutStartupUpdateCheck", "AboutShowShortcutsInMenus", "AboutWhatsNewCheck" })
+        foreach (string gone in new[] { "AboutStartupUpdateCheck", "AboutShowShortcutsInMenus", "AboutWhatsNewCheck",
+                     "AboutDbBlock", "AboutDbUpdateLink", "AboutDbStatus" })
             Require(!main.Descendants().Any(e => (string?)e.Attribute(X + "Name") == gone), "MainWindow.xaml still has " + gone + ".");
-        foreach (string kept in new[] { "AboutUpdateButton", "AboutDbUpdateLink" })
-            Require(about.Descendants().Any(e => (string?)e.Attribute(X + "Name") == kept), "The About card lost " + kept + ".");
+        Require(about.Descendants().Any(e => (string?)e.Attribute(X + "Name") == "AboutUpdateButton"), "The About card lost AboutUpdateButton.");
 
         // The gear is the last rail button, directly below Theme, with Theme's style and glyph size.
         var rail = Named(main, "RailButtons").Elements().Where(e => e.Attribute(X + "Name") != null).ToList();
@@ -62,13 +62,16 @@ internal static class AppSettingsLayoutTests
             "Mirror(dialog.StartupUpdateCheckBox, AboutStartupUpdateCheck);",
             "Mirror(dialog.WhatsNewBox, AboutWhatsNewCheck);",
             "Owner = this",
+            "dialog.DbUpdateLink.Click += AboutDbUpdate_Click;",
+            "_about.ShowVendorDb();",
         })
             Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
-        // the content sits 8px in from the sides in one column with Behavior first (three options do not
-        // need two), every box is a SettingsCheck row that lights up under the pointer, labels wrap, and
-        // the only button is Close, at the right under the settings.
+        // the content sits 8px in from the sides in one column with Behavior first and the vendor
+        // database last (three options do not need two columns), every box is a SettingsCheck row that
+        // lights up under the pointer, labels wrap, and the only button is Close, at the right under
+        // the settings.
         var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
         Require((string?)dialog.Root!.Attribute("Title") == "KillerScan - App Settings", "The window title is not \"KillerScan - App Settings\".");
         Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
@@ -76,8 +79,12 @@ internal static class AppSettingsLayoutTests
         var body = Named(dialog, "SettingsBody");
         Require(body.Name.LocalName == "StackPanel" && (string?)body.Attribute("Margin") == "8,8,8,8", "The settings are not one column 8px from the window's sides.");
         var headings = body.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}").ToList();
-        Require(headings.Count == 2 && (string?)headings[0].Attribute("Text") == "{DynamicResource Str_Settings_Behavior}",
+        Require(headings.Count == 3 && (string?)headings[0].Attribute("Text") == "{DynamicResource Str_Settings_Behavior}",
             "Behavior is not the first heading.");
+        Require((string?)headings[2].Attribute("Text") == "{DynamicResource Str_Settings_VendorDb}",
+            "The vendor database is not the last heading.");
+        foreach (string row in new[] { "DbInfoBlock", "DbUpdateLink", "DbStatusBlock" })
+            Require(body.Descendants().Any(e => (string?)e.Attribute(X + "Name") == row), "App Settings lacks " + row + ".");
         Require(!body.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
         Require(!dialog.Descendants().Any(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox"),
             "The SettingsBox style is back.");
@@ -99,13 +106,13 @@ internal static class AppSettingsLayoutTests
                 && footer[0].Parent == body && footer[0].ElementsAfterSelf().FirstOrDefault() == null,
             "The only button is not Close at the right under the settings, pressed by Escape.");
 
-        // Every language carries the window's title and both headings.
+        // Every language carries the window's title and its three headings.
         var strings = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");
         Require(strings.Length > 1, "No string files found.");
         foreach (string file in strings)
         {
             var keys = XDocument.Load(file).Root!.Elements().Select(e => (string?)e.Attribute(X + "Key")).ToHashSet();
-            foreach (string key in new[] { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior" })
+            foreach (string key in new[] { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior", "Str_Settings_VendorDb" })
                 Require(keys.Contains(key), Path.GetFileName(file) + " lacks " + key + ".");
         }
 

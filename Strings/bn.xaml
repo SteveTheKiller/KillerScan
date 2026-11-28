@@ -741,4 +741,5 @@
     <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">প্রস্তুতকারক ডেটাবেস</sys:String>
 </ResourceDictionary>

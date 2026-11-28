@@ -757,4 +757,5 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Impostazioni app</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Database dei produttori</sys:String>
 </ResourceDictionary>
