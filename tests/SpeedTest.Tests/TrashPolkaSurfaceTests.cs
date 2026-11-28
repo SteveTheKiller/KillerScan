@@ -163,9 +163,15 @@ internal static class TrashPolkaSurfaceTests
         // own step is left: a flat tab under an inked page leaves the whole ink brightness as a step.
         int seam = (int)Math.Round(tabBounds.Top);
         int left = (int)Math.Ceiling(tabBounds.Left) + 8, right = (int)Math.Floor(tabBounds.Right) - 8;
+        // KillerPDF's accent line crosses the tab's foot as a solid 2px bar (WorkspaceTabs.cs). It carries no ink by
+        // design, so over a heavily inked page it read as a seam; the tab's rows are taken from just past it.
+        int below = seam + 2;
+        var accent = Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7);
+        if (accent != null)
+            below = Math.Max(below, (int)Math.Ceiling(accent.TransformToAncestor(root).TransformBounds(new Rect(accent.RenderSize)).Bottom));
         double Step(BitmapSource image) =>
             (RowLuma(image, seam - 3, left, right) + RowLuma(image, seam - 2, left, right)) / 2
-            - (RowLuma(image, seam + 2, left, right) + RowLuma(image, seam + 3, left, right)) / 2;
+            - (RowLuma(image, below, left, right) + RowLuma(image, below + 1, left, right)) / 2;
         double inked = Step(on), plain = Step(off), inkStep = inked - plain;
         var profile = Enumerable.Range(seam - 5, 11).Select(y => $"{y - seam:+0;-0;0}:{RowLuma(on, y, left, right) - RowLuma(off, y, left, right):F1}");
         Console.WriteLine($"{name}: seam step inked {inked:F2} plain {plain:F2} ink {inkStep:F2}; ink rows {string.Join(" ", profile)}");
