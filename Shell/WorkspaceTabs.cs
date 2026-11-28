@@ -136,6 +136,20 @@ namespace KillerScan.Shell
                 Child = body, Padding = new Thickness(14, 6, 16, 6), MinWidth = 0,
                 Cursor = Cursors.Hand, Focusable = true, Tag = view
             };
+            // KillerShell's FilePane.TabFootEdge and TabFootShade: the foot's curves land on the pane's measured edge line
+            // at every app size and take on the strip's shadow where they land.
+            tab.FootEdge = DevicesPane;
+            tab.FootShade = _viewTabBandShadow;
+            // The ink and grain reach out past the tab's sides under its foot's curves (TabSurfaceBorder.FaceBleed), so
+            // the face inside each curve carries the same texture as the tab instead of a flat fill.
+            System.ComponentModel.DependencyPropertyDescriptor.FromProperty(TabSurfaceBorder.FaceBleedProperty, typeof(TabSurfaceBorder))
+                .AddValueChanged(tab, (_, _) =>
+                {
+                    Thickness bleed = tab.FaceBleed;
+                    var reach = new Thickness(-14 + bleed.Left, -6, -16 + bleed.Right, -6);
+                    grainLayer.Margin = reach;
+                    inkLayer.Margin = reach;
+                });
             Controls.TabTitleScroll.SetHoverSource(label, tab);
             tab.SetResourceReference(TextElement.ForegroundProperty, "MutedTextBrush");
             tab.SetResourceReference(TabSurfaceBorder.DividerBrushProperty, "PaneBorderBrush");
@@ -194,6 +208,7 @@ namespace KillerScan.Shell
             var ink = (Border)grid.Children[4];
             Controls.ThemeMotif.SetPart(ink, Controls.MotifPart.None);
             ink.Visibility = Visibility.Collapsed;
+            tab.InkBrushKey = null;
             tab.RenderTransform = bottom ? FlipVertical : Transform.Identity;
             content.RenderTransform = bottom ? FlipVertical : Transform.Identity;
             shade.RenderTransform = bottom ? FlipVertical : Transform.Identity;
@@ -230,6 +245,8 @@ namespace KillerScan.Shell
                     Controls.ThemeMotif.SetScreen(ink, screen);
                     Controls.ThemeMotif.SetPart(ink, Controls.MotifPart.Window);
                     ink.Visibility = Visibility.Visible;
+                    // The foot's curves fill with the ink's own ground (FilePane.ActiveTabInkBrush).
+                    tab.InkBrushKey = screen ? "TerminalBackgroundBrush" : face;
                 }
                 tab.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
                 tab.SetResourceReference(Border.BorderThicknessProperty, "TabStripeThickness");

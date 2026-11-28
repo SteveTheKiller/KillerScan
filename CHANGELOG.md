@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background. Exported reports use the same colors.
 - View tabs take KillerPDF's shape. The active tab has 8px rounded top corners in the page's color, an outline that curves out into the page at its foot, and an accent line along its foot. The tab beside it drops its divider, since the outline already marks that edge.
+- The curves at the active view tab's foot land on the page's edge at every app size, and the tab's ink and grain run on inside them. They take on the tab strip's shadow where they land, and the tab's side ends where its curve starts, so no straight line runs on beside the curve.
 - A view tab title too long for its tab, such as a long translation, fades out instead of being cut off, and scrolls to its end while the pointer is on the tab.
 - Under 98SE, the selected view tab breaks the page's edge line, as Windows 98 tabs do, instead of standing on it.
 
