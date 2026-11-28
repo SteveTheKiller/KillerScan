@@ -320,14 +320,28 @@ namespace KillerScan.Shell
             // they are overridden for the pane's subtree and square on the tab side with it.
             TerminalLayout.Resources["PanelCornerRadius"] = corners;
             TerminalLayout.Resources["PaneGrainCornerRadius"] = corners;
-            // The strip overlaps the pane's edge so the active tab's fill covers that line.
-            // 2px, not 1: the strip scales with the app size, and at a fractional size a 1px overlap
-            // lands between device pixels and the pane edge shows through under the active tab.
-            // The family tab (KillerPDF) tucks 1px instead: its last row must be the pane's border row, because its foot
-            // curves out along that row (TabSurfaceBorder.DrawFlare). 98SE keeps the 2px tuck its own edges are cut for.
-            double tuck = Services.ThemeManager.Current == Services.Theme.SE98 ? 2 : 1;
-            _viewTabBand.Margin = _tabsAtBottom ? new Thickness(0, -tuck, 0, 0) : new Thickness(0, 0, 0, -tuck);
+            ApplyTabTuck();
             ClipWorkspaceSurface();
+        }
+
+        /// <summary>
+        /// The strip overlaps the pane's edge so the active tab's fill covers that line. The family
+        /// tab (KillerPDF) tucks 1px: its last row must be the pane's border row, because its foot
+        /// curves out along that row (TabSurfaceBorder.DrawFlare). Off whole device rows, by app size
+        /// and Windows scaling together, it tucks one stroke more, or the pane's border shows as a
+        /// line under the active tab (KillerUI TabTuck, Steve 2026-11-28). 98SE keeps the 2px tuck
+        /// its own edges are cut for. Runs again on app size, Loaded and DpiChanged.
+        /// </summary>
+        private void ApplyTabTuck()
+        {
+            double tuck = 2;
+            if (Services.ThemeManager.Current != Services.Theme.SE98)
+            {
+                double stroke = _tabsAtBottom ? DevicesPane.BorderThickness.Bottom : DevicesPane.BorderThickness.Top;
+                tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(_viewTabBand), stroke);
+            }
+            var margin = _tabsAtBottom ? new Thickness(0, -tuck, 0, 0) : new Thickness(0, 0, 0, -tuck);
+            if (_viewTabBand.Margin != margin) _viewTabBand.Margin = margin;
         }
 
         private double PaneRadius() => TryFindResource("PaneCornerRadiusValue") is double d && d >= 0 ? d : 6.0;

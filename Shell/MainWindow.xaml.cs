@@ -64,6 +64,10 @@ namespace KillerScan.Shell
 
             ApplyGrainTexture();                                    // WindowChrome.cs
             SourceInitialized += MainWindow_SourceInitialized;      // WindowChrome.cs
+            // The tab tuck follows the monitor's scaling, known once the window is on screen and again
+            // when it moves to another monitor (WorkspaceTabs.ApplyTabTuck, KillerUI TabTuck).
+            Loaded += (_, _) => ApplyTabTuck();
+            DpiChanged += (_, _) => ApplyTabTuck();
 
             Loaded += (_, _) =>
             {

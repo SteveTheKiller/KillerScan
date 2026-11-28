@@ -506,6 +506,11 @@ namespace KillerScan.Shell
                 if (content is ScanWorkspace scan) scan.ApplyScale(scale);
                 else if (content is NetworkToolsWindow tools) tools.ApplyScale(scale);
                 else content.LayoutTransform = new ScaleTransform(scale, scale);
+            // WorkspaceTabs.cs: the strip reads its old size until layout runs, so the tuck is measured once
+            // the new size is laid out, still before that frame is drawn (KillerUI TabTuck).
+            EventHandler? tuck = null;
+            tuck = (_, _) => { LayoutUpdated -= tuck; ApplyTabTuck(); };
+            LayoutUpdated += tuck;
         }
 
         private void RefreshWorkspaceLocale()

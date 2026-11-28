@@ -69,6 +69,14 @@ internal static class TrashPolkaSurfaceTests
             Invoke(window, "ApplyAppScale", scale, false);
             Pump(400);
             string place = (bottom ? "bottom" : "top") + (scale == 1.0 ? "" : "-" + (int)Math.Round(scale * 100));
+            // The strip tucks 1px under the pane on whole device rows and one stroke more off them, so the pane's border
+            // can't show as a line under the active tab (KillerUI TabTuck). This desktop runs at 100% Windows scaling.
+            var band = (FrameworkElement)Field(window, "_viewTabBand")!;
+            var stroke = ((Border)pane).BorderThickness;
+            double tuck = bottom ? -band.Margin.Top : -band.Margin.Bottom;
+            double want = 1 + (scale == 1.0 ? 0 : bottom ? stroke.Bottom : stroke.Top);
+            Console.WriteLine($"tuck-{place}: {tuck:0.##} under the pane, want {want:0.##}.");
+            if (Math.Abs(tuck - want) > 0.001) Failures.Add($"tuck-{place}: the strip tucks {tuck:0.##} under the pane, want {want:0.##}.");
             foreach (var view in views)
             {
                 view.Show();
