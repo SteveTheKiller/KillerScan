@@ -113,6 +113,22 @@
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 <Grid x:Name="ScanToolbar">
 <StackPanel Orientation="Horizontal" Margin="0,2">
+<!-- Scan leads the bar (Steve 2026-11-28): the app's main action, so its largest button, the
+     family's filled accent PrimaryButton in the interface's Killer Sans, with its settings gear
+     beside it. Then what it scans, then the Location the scan belongs to. -->
+<Button x:Name="ScanBtn" Content="{DynamicResource Str_Btn_Scan}" Style="{StaticResource PrimaryButton}" Click="ScanBtn_Click"
+        FontFamily="{DynamicResource ChromeFontFamily}" FontSize="14" FontWeight="Normal"
+        Height="26" Padding="12,0" Margin="0,0,2,0" VerticalContentAlignment="Center">
+<Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Btn_Scan}"/><Run Text=" (F5)"/></TextBlock></Button.ToolTip>
+</Button>
+<Button x:Name="ScanOptionsButton" AutomationProperties.Name="{DynamicResource Str_Options_Title}"
+        ToolTip="{DynamicResource Str_Options_Title}" Style="{StaticResource BareButton}"
+        FontSize="12" Padding="8,3" Margin="0,2,6,2">
+    <StackPanel Orientation="Horizontal">
+        <a11y:Glyph Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+    </StackPanel>
+</Button>
+<TextBox x:Name="SubnetInput" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" VerticalAlignment="Center" Margin="0,2,8,2"/>
 <!-- The Location picker: the site this scan belongs to, and a click lists the Locations, this
      Location's saved scans and the Location actions (ScanWorkspace/Location.cs). -->
 <Button x:Name="LocationButton" ToolTip="{DynamicResource Str_Loc_Title}" Style="{StaticResource OutlineButton}"
@@ -121,26 +137,6 @@
     <StackPanel Orientation="Horizontal">
         <a11y:Glyph x:Name="LocationGlyph" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" VerticalAlignment="Center"/>
         <TextBlock x:Name="LocationLabel" MaxWidth="140" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-    </StackPanel>
-</Button>
-<TextBox x:Name="SubnetInput" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" VerticalAlignment="Center" Margin="0,2,8,2"/>
-<!-- The app's main action, so its largest button: the family's filled accent PrimaryButton with
-     the label in the wordmark's Lacquer, like KillerNotes' + New. -->
-<Button x:Name="ScanBtn" Content="{DynamicResource Str_Btn_Scan}" Style="{StaticResource PrimaryButton}" Click="ScanBtn_Click"
-        FontFamily="{DynamicResource WordmarkAccentFont}" FontSize="19" FontWeight="Normal"
-        Height="26" Padding="10,0" Margin="0,0,8,0" VerticalContentAlignment="Center">
-<Button.ContentTemplate>
-    <DataTemplate>
-        <TextBlock Text="{Binding}"><TextBlock.RenderTransform><TranslateTransform Y="-1"/></TextBlock.RenderTransform></TextBlock>
-    </DataTemplate>
-</Button.ContentTemplate>
-<Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Btn_Scan}"/><Run Text=" (F5)"/></TextBlock></Button.ToolTip>
-</Button>
-<Button x:Name="ScanOptionsButton" AutomationProperties.Name="{DynamicResource Str_Options_Title}"
-        ToolTip="{DynamicResource Str_Options_Title}" Style="{StaticResource BareButton}"
-        FontSize="12" Padding="8,3" Margin="0,2,6,2">
-    <StackPanel Orientation="Horizontal">
-        <a11y:Glyph Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
     </StackPanel>
 </Button>
 <Button x:Name="DeepScanAllButton" Content="{DynamicResource Str_Btn_DeepScanAll}" Style="{StaticResource BareButton}" Click="DeepScanAll_Click" Visibility="Collapsed" FontSize="12" Padding="8,3" Margin="0,2,10,2"/>
