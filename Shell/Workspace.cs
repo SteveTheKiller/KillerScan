@@ -381,6 +381,7 @@ namespace KillerScan.Shell
             _historyWorkspace?.RefreshLocale();
             UpdateWorkspaceStatus();
             UpdateScanLight();
+            ResetTitleTabWidths();
         }
 
         private void UpdateWorkspaceStatus()
@@ -501,6 +502,7 @@ namespace KillerScan.Shell
             _workspaceToolbar.LayoutTransform = new ScaleTransform(scale, scale);
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             _viewTabBand.LayoutTransform = new ScaleTransform(scale, scale);
+            ResetTitleTabWidths();
             foreach (var content in _workspaceBody.Children.OfType<FrameworkElement>())
                 if (content is ScanWorkspace scan) scan.ApplyScale(scale);
                 else if (content is NetworkToolsWindow tools) tools.ApplyScale(scale);

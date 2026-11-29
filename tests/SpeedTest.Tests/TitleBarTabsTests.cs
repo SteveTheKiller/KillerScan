@@ -114,6 +114,27 @@ internal static class TitleBarTabsTests
 
         CheckTile(window, enabled: true, on: true, "tabs on top");
 
+        // A wider view bar measured at a larger app size or in a longer language must not keep the tabs out of the
+        // title bar once the app is back at a size where they fit.
+        window.GetType().GetField("_titleBarWidest", Any)!.SetValue(window, 1500.0);
+        Invoke(window, "UpdateTitleTabs", false);
+        Pump(300);
+        if (ReferenceEquals(band.Parent, title)) Failures.Add("the planted 1500px view bar did not push the tabs out (test setup).");
+        Invoke(window, "ApplyAppScale", 1.0, false);
+        InTitle("back to 100% after a wider bar");
+        window.GetType().GetField("_titleBarWidest", Any)!.SetValue(window, 1500.0);
+        Invoke(window, "UpdateTitleTabs", false);
+        LocaleManager.Apply(LocaleManager.Current);
+        InTitle("after a language change following a wider bar");
+        // The scan bar widening on its own (a longer label or Location name) re-runs the fit without a window resize.
+        var scanBar = (FrameworkElement)window.FindName("TitleToolbarHost");
+        scanBar.MinWidth = 1300;
+        Pump(500);
+        if (ReferenceEquals(band.Parent, title)) Failures.Add("a scan bar grown to 1300px left the tabs in the title bar over it.");
+        scanBar.MinWidth = 0;
+        Invoke(window, "ApplyAppScale", 1.0, false);
+        InTitle("scan bar back to its own width");
+
         window.Width = 1000;
         InRow("1000 wide", 2);
         Save(window, shots, "title-tabs-dark-1000");
