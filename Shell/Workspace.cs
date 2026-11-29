@@ -95,12 +95,12 @@ namespace KillerScan.Shell
 
         private void UpdateViewToolbar()
         {
-            // Scan-backed views and History share the scan bar, so a scan can start from either.
-            // Other views use their own toolbar.
-            string key = ActiveScan != null || _workspaceView == "history" ? "scan" : _workspaceView;
+            // A view with a bar of its own (Keep Alive) shows it. Every other view, the terminal and History
+            // included, keeps the scan bar, so a scan can start from anywhere and brings Devices forward
+            // (Steve 2026-11-28).
+            string key = ActiveScan == null && _viewToolbars.ContainsKey(_workspaceView) ? _workspaceView : "scan";
             foreach (var pair in _viewToolbars)
                 pair.Value.Visibility = pair.Key == key ? Visibility.Visible : Visibility.Collapsed;
-            // A view with no bar of its own (the terminal) gets the row back.
             _toolbarSurface.Visibility = _viewToolbars.ContainsKey(key) ? Visibility.Visible : Visibility.Collapsed;
             // The filter acts on the live table, so it stays with the scan views.
             TitleTools.Visibility = ActiveScan != null ? Visibility.Visible : Visibility.Collapsed;
@@ -134,10 +134,13 @@ namespace KillerScan.Shell
                 var scanToolbar = _scanWorkspace.DetachToolbar();
                 _viewToolbarTargets["scan"] = (FrameworkElement)_scanWorkspace.FindName("SubnetInput");
                 RegisterViewToolbar("scan", scanToolbar);
-                // Scan pressed from History starts the scan and brings the live devices forward.
-                ((System.Windows.Controls.Button)_scanWorkspace.FindName("ScanBtn")).Click += (_, _) =>
+                // Scan pressed, or Enter in the address box, from a view that is not the scan's own (History,
+                // the terminal) starts the scan and brings the live devices forward.
+                void BringDevicesForward() { if (ActiveScan == null) ShowScanView("devices"); }
+                ((System.Windows.Controls.Button)_scanWorkspace.FindName("ScanBtn")).Click += (_, _) => BringDevicesForward();
+                ((UIElement)_scanWorkspace.FindName("SubnetInput")).PreviewKeyDown += (_, e) =>
                 {
-                    if (_workspaceView == "history") ShowScanView("devices");
+                    if (e.Key == System.Windows.Input.Key.Enter) BringDevicesForward();
                 };
                 // After RegisterViewToolbar, whose FitToTitleBar writes a local margin: the inset
                 // after the wordmark is the theme's, and 98SE, where the bar sits in its own row

@@ -101,6 +101,12 @@ internal static class TitleBarTabsTests
         }
         Invoke(window, "NewTerminalView");
         InTitle("1700 wide, terminal");
+        // The terminal has no bar of its own, so the scan bar stays, and a scan started there brings Devices forward.
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var surface = (FrameworkElement)window.GetType().GetField("_toolbarSurface", flags)!.GetValue(window)!;
+        var bars = (System.Collections.Generic.Dictionary<string, FrameworkElement>)window.GetType().GetField("_viewToolbars", flags)!.GetValue(window)!;
+        if (surface.Visibility != Visibility.Visible || bars["scan"].Visibility != Visibility.Visible)
+            Failures.Add("the scan bar disappears in the terminal view.");
         double moved = Bounds(strip, window).Left - settled;
         if (Math.Abs(moved) > 0.5) Failures.Add($"switching views moved the tabs {moved:0.#} along the title bar.");
         Save(window, shots, "title-tabs-dark-terminal");
