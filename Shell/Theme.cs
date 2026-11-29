@@ -583,17 +583,13 @@ namespace KillerScan.Shell
                 && Enum.TryParse<Services.Locale>(tag, out var loc)
                 && loc != Services.LocaleManager.Current)
             {
+                // LocaleChanged relocalizes the code-built UI; see OnShellLocaleChanged.
                 Services.LocaleManager.Apply(loc);
-                RelocalizeDynamicUi();
             }
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>
         private string Loc(string key) => Application.Current.TryFindResource(key) as string ?? key;
-
-        /// <summary>Re-applies strings to UI built in code (column headers, status, count, scan button),
-        /// so a live language switch updates them. Static {DynamicResource Str_*} XAML updates itself.</summary>
-        private void RelocalizeDynamicUi() => RefreshWorkspaceLocale();
 
 
         // The theme flyout and context menus take mouse capture while open (StaysOpen=False),

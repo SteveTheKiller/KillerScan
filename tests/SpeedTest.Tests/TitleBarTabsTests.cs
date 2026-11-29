@@ -126,6 +126,13 @@ internal static class TitleBarTabsTests
         Invoke(window, "UpdateTitleTabs", false);
         LocaleManager.Apply(LocaleManager.Current);
         InTitle("after a language change following a wider bar");
+        // A language change from any source restates the device grid's column headers, which sit outside
+        // the visual tree, so the shell's single locale handler has to carry the whole workspace refresh.
+        var devicesGrid = window.GetType().GetField("_scanWorkspace", Any)!.GetValue(window)!;
+        var ipColumn = (System.Windows.Controls.DataGridColumn)devicesGrid.GetType().GetField("ColIp", Any)!.GetValue(devicesGrid)!;
+        ipColumn.Header = "stale";
+        LocaleManager.Apply(LocaleManager.Current);
+        if (Equals(ipColumn.Header, "stale")) Failures.Add("a language change left the device grid's column headers in the old language.");
         // The scan bar widening on its own (a longer label or Location name) re-runs the fit without a window resize.
         var scanBar = (FrameworkElement)window.FindName("TitleToolbarHost");
         scanBar.MinWidth = 1300;

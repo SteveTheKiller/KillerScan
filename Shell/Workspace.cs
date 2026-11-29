@@ -375,11 +375,11 @@ namespace KillerScan.Shell
                 : view == "services" ? "services" : "scan");
         }
 
+        // The one place a language change relocalizes the workspace, so History reloads its run once.
         private void OnShellLocaleChanged()
         {
             _scanWorkspace?.RefreshLocalizedText();
-            _historyWorkspace?.RefreshLocale();
-            UpdateWorkspaceStatus();
+            RefreshWorkspaceLocale();
             UpdateScanLight();
             ResetTitleTabWidths();
         }
