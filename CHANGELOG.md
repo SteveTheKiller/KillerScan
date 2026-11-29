@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Under 98SE, Chinese, Japanese and Korean text in menus and dialogs uses the language's own face instead of the system default.
 - The file dialog's Open and Up buttons work as soon as the folder is read, instead of waiting for every row to be drawn.
 - Switching to Light with the Yellow or Orange accent outlines yellow text already on screen, not only text drawn afterward.
+- The arrow at the tip of a terminal prompt is the same color as the bar behind the path, instead of a lighter shade.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

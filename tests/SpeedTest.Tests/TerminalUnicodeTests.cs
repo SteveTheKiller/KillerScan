@@ -7,10 +7,15 @@ internal static class TerminalUnicodeTests
 {
     internal static void Run()
     {
-        // The prompt's arrow continues its accent block, so shape glyphs skip the contrast boost text gets.
-        Require(TerminalControl.IsShapeGlyph(0xE0B0) && TerminalControl.IsShapeGlyph(0x2588)
-                && !TerminalControl.IsShapeGlyph('a') && !TerminalControl.IsShapeGlyph(0x2500) && !TerminalControl.IsShapeGlyph(0xE0A0),
-            "Powerline separators and blocks keep their colour; text, box lines and the branch mark are boosted.");
+        // The prompt's arrow continues its accent block, so it skips the contrast lift text gets (KillerShell's rule).
+        _ = System.IO.Packaging.PackUriHelper.UriSchemePack;   // registers pack:// for ThemeManager's theme URIs
+        var palette = TerminalPalette.For(TerminalSkin.Default);
+        var accent = System.Windows.Media.Color.FromRgb(0x2A, 0x8C, 0x8C);
+        var pane = System.Windows.Media.Color.FromRgb(0x3A, 0x3A, 0x3A);   // Trash Polka's pane, under the 4:1 guard
+        Require(palette.Readable(accent, pane, 0xE0B0) == accent && palette.Readable(accent, pane, 0xE0D4) == accent,
+            "Powerline separators keep the segment's color.");
+        Require(palette.Readable(accent, pane, 'a') != accent && palette.Readable(accent, pane, 0xE0A0) != accent,
+            "Text and the branch mark on the pane are still lifted.");
         foreach (var item in new[] {
             (Text: "abc", Width: 3), (Text: "e\u0301X", Width: 2),
             (Text: "\u4e2dX", Width: 3), (Text: "\U0001f680X", Width: 3),

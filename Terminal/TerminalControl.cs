@@ -489,14 +489,8 @@ namespace KillerScan.Terminal
             if ((cell.Flags & CellFlags.Hidden) != 0) return CellBg(cell);
             bool inv = (cell.Flags & CellFlags.Inverse) != 0;
             var fg = _palette.Resolve(inv ? cell.Bg : cell.Fg, inv);
-
-            // A shape glyph (a powerline separator or a block element) continues the colour of the cell beside it,
-            // so it is never lightened for contrast: the prompt's arrow keeps the exact accent of the block behind
-            // the path instead of a paler teal (Steve 2026-11-28). Box lines and text still get the boost.
-            return IsShapeGlyph(cell.Ch) ? fg : _palette.Readable(fg, CellBg(cell));
+            return _palette.Readable(fg, CellBg(cell), cell.Ch);
         }
-
-        internal static bool IsShapeGlyph(int ch) => ch is (>= 0x2580 and <= 0x259F) or (>= 0xE0B0 and <= 0xE0D7);
 
         private void DrawGlyphs(DrawingContext dc, Cell[] line, double y)
         {

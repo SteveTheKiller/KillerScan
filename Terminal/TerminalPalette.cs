@@ -181,6 +181,15 @@ namespace KillerScan.Terminal
             return target;   // bg is mid-gray enough that nothing clears it; take the extreme
         }
 
+        /// <summary>
+        /// <see cref="Readable(Color, Color)"/> for the glyph <paramref name="ch"/>. A Powerline separator
+        /// (U+E0B0 to U+E0D4) is a solid shape that carries the segment before it on into the pane, painted in that
+        /// segment's background color. It is not text, so it keeps its color: lifting it left a lighter tip on a
+        /// prompt bar whose color sat close to the pane's.
+        /// </summary>
+        public Color Readable(Color fg, Color bg, int ch)
+            => ch >= 0xE0B0 && ch <= 0xE0D4 ? fg : Readable(fg, bg);
+
         private static Color Mix(Color a, Color b, double t) => Color.FromRgb(
             (byte)(a.R + (b.R - a.R) * t),
             (byte)(a.G + (b.G - a.G) * t),
