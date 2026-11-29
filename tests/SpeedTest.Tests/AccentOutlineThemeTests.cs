@@ -76,11 +76,29 @@ internal static class AccentOutlineThemeTests
             Require(early.Effect is AccentShadow.Outline, $"Light/{accent}: accent text laid out under Dark picks up the outline after the switch.");
             var late = Lay(new TextBlock { Text = "Head office" });
             Require(late.Effect is AccentShadow.Outline, $"Light/{accent}: accent text laid out under Light has the outline.");
+            Save($"accent-outline-light-{accent}");
 
             KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
             Pump();
             Require(early.Effect == null && late.Effect == null, $"Dark/{accent}: switching back drops the outline.");
         }
+    }
+
+    // With KS_SURFACE_SHOTS set, the outlined text is saved at 4x on the Light page for a look.
+    private static void Save(string name)
+    {
+        string? folder = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        if (folder is not { Length: > 0 }) return;
+        Directory.CreateDirectory(folder);
+        _host.SetResourceReference(Panel.BackgroundProperty, "BackgroundBrush");
+        _host.UpdateLayout();
+        var size = new Size(_host.ActualWidth, _host.ActualHeight);
+        var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap((int)(size.Width * 4), (int)(size.Height * 4), 384, 384, System.Windows.Media.PixelFormats.Pbgra32);
+        bitmap.Render(_host);
+        var png = new System.Windows.Media.Imaging.PngBitmapEncoder();
+        png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+        using var file = File.Create(Path.Combine(folder, name + ".png"));
+        png.Save(file);
     }
 
     private static TextBlock Lay(TextBlock text)
