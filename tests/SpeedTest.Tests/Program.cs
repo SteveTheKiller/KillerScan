@@ -106,6 +106,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--menu-icons-ui" })) { await HistoryUiTests.Run(menusOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--topology" })) { await TopologyTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--report-language" })) { HistoryUiTests.Isolated = ReportLanguageTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--column-card" })) { HistoryUiTests.Isolated = ColumnCardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--device-table" })) { HistoryUiTests.Isolated = DeviceTableTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--card-edit" })) { HistoryUiTests.Isolated = CardEditTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--topology-keyboard" })) { HistoryUiTests.Isolated = TopologyKeyboardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

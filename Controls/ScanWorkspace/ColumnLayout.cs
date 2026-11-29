@@ -1,9 +1,113 @@
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
+using KillerFamily.Controls;
 
 namespace KillerScan.Controls
 {
     public partial class ScanWorkspace
     {
+        // The grid's columns as the XAML builds them, taken before a saved layout is restored:
+        // Reset width and Reset columns put a column back to these.
+        private Dictionary<string, (int Index, DataGridLength Width)> _columnDefaults = new();
+
+        private void CaptureColumnDefaults() =>
+            _columnDefaults = ColumnMap().ToDictionary(kv => kv.Key, kv => (ResultsGrid.Columns.IndexOf(kv.Value), kv.Value.Width));
+
+        private static bool SameWidth(DataGridLength a, DataGridLength b) =>
+            a.UnitType == b.UnitType && (a.UnitType is DataGridLengthUnitType.Auto or DataGridLengthUnitType.SizeToCells
+                or DataGridLengthUnitType.SizeToHeader || Math.Abs(a.Value - b.Value) < 0.5);
+
+        private bool WidthChanged(string key) =>
+            _columnDefaults.TryGetValue(key, out var d) && !SameWidth(ColumnMap()[key].Width, d.Width);
+
+        private bool LayoutChanged() => ColumnMap().Any(kv =>
+            kv.Value.Visibility != Visibility.Visible || WidthChanged(kv.Key) ||
+            (_columnDefaults.TryGetValue(kv.Key, out var d) && kv.Value.DisplayIndex != d.Index));
+
+        /// <summary>The column header a right-click landed on, or null when it was not on the header row.</summary>
+        private static DataGridColumnHeader? HeaderAt(DependencyObject? source)
+        {
+            for (var node = source; node != null;
+                 node = node is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
+            {
+                if (node is DataGridColumnHeader header) return header;
+                if (node is DataGridRow or DataGrid) return null;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The column card, opened by a right-click on the header row in place of the device card: the column's
+        /// name over Hide column, Reset width and Reset columns, and a Columns list that shows or hides each one.
+        /// Off any column (the empty header past the last one) it keeps only the tiles for every column.
+        /// </summary>
+        internal ContextMenu OpenColumnCard(DataGridColumn? column)
+        {
+            var map = ColumnMap();
+            string? key = column == null ? null : map.FirstOrDefault(kv => ReferenceEquals(kv.Value, column)).Key;
+            int shown = map.Values.Count(c => c.Visibility == Visibility.Visible);
+            var card = ScanCards.Menu();
+            card.PlacementTarget = ResultsGrid;
+            card.Placement = PlacementMode.MousePoint;
+            card.Items.Add(ScanCards.Header(card, key == null ? Loc("Str_ColCard_Columns") : column!.Header?.ToString() ?? key,
+                key == null ? null : Loc("Str_ColCard_Meta"), icon: CardBuilder.HeaderGlyph("", "PrimaryBrush")));
+
+            // A tile that would do nothing is left off, not dimmed (Steve 2026-11-29): Hide column while another
+            // column is on show, Reset width once this one was resized, Reset columns once anything moved.
+            var tiles = new List<CardTile>();
+            if (key != null && shown > 1)
+                tiles.Add(new CardTile("", Loc("Str_ColCard_Hide"), null, () => SetColumnShown(column!, false)) { Id = "HideColumn" });
+            if (key != null && WidthChanged(key))
+                tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth" });
+            if (LayoutChanged())
+                tiles.Add(new CardTile("", Loc("Str_ColCard_ResetAll"), null, ResetColumns) { Id = "ResetColumns" });
+            var rows = map.Values.OrderBy(c => c.DisplayIndex).Select(c =>
+            {
+                bool on = c.Visibility == Visibility.Visible;
+                var row = new MenuItem { Header = c.Header?.ToString(), IsCheckable = true, IsChecked = on, IsEnabled = !on || shown > 1 };
+                var target = c;
+                row.Click += (_, _) => SetColumnShown(target, row.IsChecked);
+                return (object)row;
+            });
+            tiles.Add(ScanCards.Flyout("", Loc("Str_ColCard_Columns"), null, rows) with { Id = "ColumnList" });
+            // One or two tiles narrow the card to their width rather than leave empty cells.
+            card.Items.Add(tiles.Count < ScanCards.Columns ? ScanCards.Grid(card, tiles.Count, tiles) : ScanCards.Grid(card, tiles));
+            card.IsOpen = true;
+            return card;
+        }
+
+        private void SetColumnShown(DataGridColumn column, bool shown)
+        {
+            // The last column on show stays: a grid with no columns has nothing left to right-click.
+            if (!shown && ColumnMap().Values.Count(c => c.Visibility == Visibility.Visible) <= 1) return;
+            column.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+            SaveColumnLayout();
+        }
+
+        private void ResetColumnWidth(string key)
+        {
+            if (!_columnDefaults.TryGetValue(key, out var d)) return;
+            ColumnMap()[key].Width = d.Width;
+            if (key == "ColMac") FitMacColumn();
+            SaveColumnLayout();
+        }
+
+        private void ResetColumns()
+        {
+            var map = ColumnMap();
+            foreach (var kv in map)
+            {
+                kv.Value.Visibility = Visibility.Visible;
+                if (_columnDefaults.TryGetValue(kv.Key, out var d)) kv.Value.Width = d.Width;
+            }
+            foreach (var kv in _columnDefaults.OrderBy(kv => kv.Value.Index))
+                if (map.TryGetValue(kv.Key, out var col) && kv.Value.Index >= 0 && kv.Value.Index < ResultsGrid.Columns.Count)
+                    col.DisplayIndex = kv.Value.Index;
+            FitMacColumn();
+            SaveColumnLayout();
+        }
         private Dictionary<string, DataGridColumn> ColumnMap() => new()
         {
             ["ColIp"]     = ColIp,
@@ -43,7 +147,8 @@ namespace KillerScan.Controls
                     string w = c.Width.UnitType == DataGridLengthUnitType.Pixel
                         ? c.Width.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)
                         : "-";
-                    return $"{kv.Key}:{c.DisplayIndex}:{w}";
+                    // A hidden column carries a fourth field; a shown one keeps the three older versions read.
+                    return $"{kv.Key}:{c.DisplayIndex}:{w}" + (c.Visibility == Visibility.Visible ? "" : ":h");
                 });
                 App.SetSetting("GridColumns", string.Join("|", parts));
             }
@@ -62,7 +167,8 @@ namespace KillerScan.Controls
                 foreach (string part in s!.Split('|'))
                 {
                     string[] f = part.Split(':');
-                    if (f.Length != 3 || !map.TryGetValue(f[0], out var col)) continue;
+                    if (f.Length is not (3 or 4) || !map.TryGetValue(f[0], out var col)) continue;
+                    if (f.Length == 4 && f[3] == "h") col.Visibility = Visibility.Collapsed;
                     if (int.TryParse(f[1], out int idx) && idx >= 0 && idx < count)
                         order.Add((col, idx));
                     if (f[2] != "-" &&
@@ -73,6 +179,9 @@ namespace KillerScan.Controls
                 }
                 foreach (var (col, idx) in order.OrderBy(o => o.Idx))
                     col.DisplayIndex = idx;
+                // A hand-edited setting that hides them all would leave nothing to right-click.
+                if (map.Values.All(c => c.Visibility != Visibility.Visible))
+                    foreach (var c in map.Values) c.Visibility = Visibility.Visible;
             }
             catch { /* best-effort */ }
         }

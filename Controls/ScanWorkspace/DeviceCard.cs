@@ -36,7 +36,17 @@ namespace KillerScan.Controls
             ("Other", "Str_Dev_Other", ""),
         ];
 
-        private void ResultsGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e) => PrepareDeviceContextMenu();
+        private void ResultsGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            // The header row has its own card, about the columns, not the devices under them.
+            if (HeaderAt(e.OriginalSource as DependencyObject) is { } header)
+            {
+                e.Handled = true;
+                OpenColumnCard(header.Column);
+                return;
+            }
+            PrepareDeviceContextMenu();
+        }
 
         /// <summary>Rebuilds the device card from the current selection.</summary>
         internal void PrepareDeviceContextMenu()

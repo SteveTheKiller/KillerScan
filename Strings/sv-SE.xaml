@@ -675,6 +675,11 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Visa anslutningar</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Återställ topologiinställningar</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">Kolumn</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">Dölj kolumn</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">Återställ bredd</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">Återställ kolumner</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">Kolumner</sys:String>
     <sys:String x:Key="Str_Services_CopyEndpoint">Kopiera slutpunkt</sys:String>
     <sys:String x:Key="Str_Services_CopyName">Kopiera tjänstnamn</sys:String>
     <sys:String x:Key="Str_Services_CopyPort">Kopiera port</sys:String>

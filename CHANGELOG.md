@@ -95,6 +95,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Close to system tray, in App Settings, hides the window to the notification area instead of quitting, so scans and Keep Alive keep running. It is off by default.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
+- A right-click on the device table's header opens a column card with Hide column, Reset width, Reset columns and a Columns list to show hidden ones again. Hidden columns stay hidden after a restart.
 
 ### Security
 - A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.

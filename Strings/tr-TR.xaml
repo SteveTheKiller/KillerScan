@@ -634,6 +634,11 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Topology_Default">Varsayılan</sys:String>
     <sys:String x:Key="Str_Topology_Links">Bağlantıları göster</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topoloji ayarlarını sıfırla</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">Sütun</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">Sütunu gizle</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">Genişliği sıfırla</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">Sütunları sıfırla</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">Sütunlar</sys:String>
     <sys:String x:Key="Str_Services_CopyEndpoint">Adresi ve bağlantı noktasını kopyala</sys:String>
     <sys:String x:Key="Str_Services_CopyName">Hizmet adını kopyala</sys:String>
     <sys:String x:Key="Str_Services_CopyPort">Bağlantı noktasını kopyala</sys:String>

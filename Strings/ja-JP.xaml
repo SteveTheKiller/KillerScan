@@ -645,6 +645,11 @@
     <sys:String x:Key="Str_Topology_Default">既定</sys:String>
     <sys:String x:Key="Str_Topology_Links">接続を表示</sys:String>
     <sys:String x:Key="Str_Topology_Reset">トポロジー設定をリセット</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">列</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">列を非表示</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">幅をリセット</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">列をリセット</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">列</sys:String>
     <sys:String x:Key="Str_Services_CopyEndpoint">アドレスとポートをコピー</sys:String>
     <sys:String x:Key="Str_Services_CopyName">サービス名をコピー</sys:String>
     <sys:String x:Key="Str_Services_CopyPort">ポートをコピー</sys:String>

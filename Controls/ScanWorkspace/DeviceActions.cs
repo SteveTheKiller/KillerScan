@@ -14,6 +14,8 @@ namespace KillerScan.Controls
 
         private void ResultsGrid_RightClick(object sender, MouseButtonEventArgs e)
         {
+            // A right-click on the header row opens the column card and leaves the selection alone.
+            if (HeaderAt(e.OriginalSource as DependencyObject) != null) return;
             var row = ItemsControl.ContainerFromElement(ResultsGrid, e.OriginalSource as DependencyObject) as DataGridRow;
             if (row?.Item is not NetworkDevice device) { ResultsGrid.UnselectAll(); return; }
             if (!ResultsGrid.SelectedItems.Contains(device))

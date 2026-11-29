@@ -609,6 +609,11 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Topology_Default">Privzeto</sys:String>
     <sys:String x:Key="Str_Topology_Links">Prikaži povezave</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Ponastavi nastavitve topologije</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">Stolpec</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">Skrij stolpec</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">Ponastavi širino</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">Ponastavi stolpce</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">Stolpci</sys:String>
     <sys:String x:Key="Str_Services_CopyEndpoint">Kopiraj naslov storitve</sys:String>
     <sys:String x:Key="Str_Services_CopyName">Kopiraj ime storitve</sys:String>
     <sys:String x:Key="Str_Services_CopyPort">Kopiraj vrata</sys:String>
