@@ -476,6 +476,10 @@ namespace KillerScan.Terminal
                 if (final == 'h' || final == 'l') { PrivateMode(p, final == 'h'); Version++; }
                 return;
             }
+            // >, = and < mark other commands (xterm's key modes, secondary and tertiary DA), none of
+            // which this terminal implements. Running them as the bare CSI would turn vim's
+            // CSI > 4 ; 1 m into bold underline.
+            if (prefix != '\0') return;
 
             switch (final)
             {

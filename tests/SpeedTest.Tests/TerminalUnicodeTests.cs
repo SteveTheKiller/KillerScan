@@ -37,6 +37,13 @@ internal static class TerminalUnicodeTests
         var promoted = new TerminalBuffer(4, 3); var promotedFeed = new VtParser(promoted);
         Write(promotedFeed, "abc\u2764\ufe0fX");
         Require(promoted.CursorRow == 1 && promoted.CursorCol == 3 && promoted.LineAt(1)[0].Text == "\u2764\ufe0f", "Emoji promotion wraps its complete cluster.");
+        // CSI with a >, = or < prefix is a different command from the bare one: vim's modifyOtherKeys
+        // request (CSI > 4 ; 1 m) is not SGR, and a secondary or tertiary DA query is not a primary one.
+        var prefixed = new TerminalBuffer(8, 3); var prefixedFeed = new VtParser(prefixed);
+        int replies = 0; prefixed.Respond += _ => replies++;
+        Write(prefixedFeed, "\u001b[>4;1m\u001b[>c\u001b[=c\u001b[<1Ja");
+        Require(prefixed.LineAt(0)[0].Flags == 0 && replies == 0 && prefixed.CursorCol == 1,
+            "A prefixed CSI is ignored instead of running as the bare command: flags " + prefixed.LineAt(0)[0].Flags + ", replies " + replies);
         var edits = new TerminalBuffer(8, 3); var editFeed = new VtParser(edits);
         Write(editFeed, "\u4e2dX\u001b[1;2HZ");
         Require(edits.LineAt(0)[0].Ch == 0 && edits.LineAt(0)[1].Ch == 'Z' && edits.LineAt(0)[2].Ch == 'X', "Overwriting a continuation clears its whole former cluster.");
