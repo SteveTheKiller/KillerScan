@@ -86,15 +86,12 @@ namespace KillerScan
             // Startup prompts can close before the main window exists.
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-            // Force CPU (software) rendering. WPF composites through the GPU by default, and
-            // console-session screen scrapers (ScreenConnect, LiveConnect, VNC, TeamViewer) can't
+            // Console-session screen scrapers (ScreenConnect, LiveConnect, VNC, TeamViewer) can't
             // capture GPU-composited surfaces, so the window renders black in the remote view while
             // looking fine on the physical machine. Those tools aren't Terminal Services sessions,
-            // so SM_REMOTESESSION is false and WPF never auto-falls-back on its own. Software
-            // rendering lands every surface in the normal desktop framebuffer they can capture.
-            // Cost is negligible for an app this light (static shadows/grain, short opacity fades).
-            System.Windows.Media.RenderOptions.ProcessRenderMode =
-                System.Windows.Interop.RenderMode.SoftwareOnly;
+            // so SM_REMOTESESSION is false and WPF never falls back on its own. Software rendering
+            // runs only when one is found; everywhere else the GPU draws (RenderModeService).
+            Services.RenderModeService.Apply();
 
             // Silent install: KillerScan.exe /silent
             // No UI. With admin rights (winget/choco/RMM) it installs machine-wide to Program

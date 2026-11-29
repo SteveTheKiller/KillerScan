@@ -26,6 +26,11 @@ internal static class WhatsNewCardTests
 
     internal static void Run()
     {
+        // The notes scrolled at 8 to 20 frames a second because App forced software rendering for
+        // every user; it now does so only when a remote-control tool is found (RenderModeService).
+        string app = File.ReadAllText(Path.Combine(TestRepository.Find().FullName, "App.xaml.cs"));
+        if (!app.Contains("Services.RenderModeService.Apply();") || app.Contains("RenderMode.SoftwareOnly"))
+            Failures.Add("App.xaml.cs forces software rendering instead of calling RenderModeService.Apply().");
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
         ThemeManager.Apply(Theme.Dark);

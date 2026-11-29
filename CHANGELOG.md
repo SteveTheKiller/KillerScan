@@ -48,6 +48,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The About card's release date is bold, so its slant stays readable.
 - The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
+- KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
 
