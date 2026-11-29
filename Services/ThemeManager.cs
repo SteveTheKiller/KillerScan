@@ -1528,6 +1528,14 @@ namespace KillerScan.Services
             // the accent overlay, for the same reason as TabActiveRingBrush above.
             if (!combined.Contains("GridSelectedTextBrush"))
                 combined["GridSelectedTextBrush"] = combined["PrimaryBrush"];
+
+            // PrimaryButton's face and caption: the accent fill and its on-accent text, as it always
+            // drew. A theme may state its own; 98SE states Win98's button gray and black, because a
+            // Windows 98 push button is never colored. HERE, after the accent overlay, like the above.
+            if (!combined.Contains("PrimaryButtonFaceBrush"))
+                combined["PrimaryButtonFaceBrush"] = combined["PrimaryFillBrush"];
+            if (!combined.Contains("PrimaryButtonTextBrush"))
+                combined["PrimaryButtonTextBrush"] = combined["OnPrimaryBrush"];
             // The Devices table's Type cell on a selected row: the SelectionFg it always used, unless the theme states
             // its own (Trash Polka, whose SelectionFg is dark for the bright SelectionBg).
             if (!combined.Contains("GridSelectedTypeTextBrush"))

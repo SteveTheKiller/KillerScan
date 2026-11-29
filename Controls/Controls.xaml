@@ -69,8 +69,10 @@
 
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
-        <Setter Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
+        <!-- The accent fill and its text on every ordinary theme; 98SE states Win98's button gray and
+             black, since a Windows 98 push button is never colored (ThemeManager fills these in). -->
+        <Setter Property="Background" Value="{DynamicResource PrimaryButtonFaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonTextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Padding" Value="10,6"/>
@@ -97,14 +99,14 @@
                     <!-- Raised bevel. Nothing on any theme but 98SE, where a default button is a
                          real raised control rather than a flat accent slab. -->
                     <Grid x:Name="bevels">
-                    <Border IsHitTestVisible="False"
+                    <Border x:Name="rbLight" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
                     <!-- #dfdfdf under the #808080, so the gray takes the inner corners as Win32's DrawEdge does. -->
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                    <Border x:Name="rbInnerLight" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                    <Border x:Name="rbDark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
-                    <Border IsHitTestVisible="False"
+                    <Border x:Name="rbOuterDark" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                     </Grid>
                     <!-- Win98's default button: a 1px black frame all round, with the raised bevel one pixel in.
@@ -122,6 +124,13 @@
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="#38000000"/>
+                            <!-- Sunken on 98SE, the Windows 98 pressed button: black and gray on the top and
+                                 left, white and light gray on the bottom and right. The bevel brushes are
+                                 transparent on every other theme, so nothing changes there. -->
+                            <Setter TargetName="rbLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
+                            <Setter TargetName="rbInnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="rbDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
+                            <Setter TargetName="rbOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5"/>
@@ -167,14 +176,14 @@
                     </Border>
                     <!-- Raised button bevel. Nothing on any theme but 98SE. -->
                     <Grid x:Name="bevels">
-                    <Border IsHitTestVisible="False"
+                    <Border x:Name="rbLight" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
                     <!-- #dfdfdf under the #808080, so the gray takes the inner corners as Win32's DrawEdge does. -->
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                    <Border x:Name="rbInnerLight" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                    <Border x:Name="rbDark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
-                    <Border IsHitTestVisible="False"
+                    <Border x:Name="rbOuterDark" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                     </Grid>
                     <!-- Win98's default button: a 1px black frame all round, with the raised bevel one pixel in.
@@ -205,6 +214,11 @@
                             <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource OutlinePressedFillBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/>
                             <Setter TargetName="label" Property="Effect" Value="{x:Null}"/>
+                            <!-- Sunken on 98SE, as PrimaryButton; transparent bevels everywhere else. -->
+                            <Setter TargetName="rbLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
+                            <Setter TargetName="rbInnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="rbDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
+                            <Setter TargetName="rbOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5"/>
@@ -1311,7 +1325,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Separator">
-                    <Border Background="{TemplateBinding Background}" Height="{TemplateBinding Height}"/>
+                    <Border Background="{TemplateBinding Background}" Height="{TemplateBinding Height}"
+                            OpacityMask="{x:Static input:CardBuilder.DividerFade}"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

@@ -72,13 +72,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
 - Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
 - Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them, and sink when pressed.
-- Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
+- Under 98SE, the main button is Windows 98 gray with black text instead of the accent color, and it sinks when pressed like the others. The button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
+- Card dividers and menu separators fade out toward their ends.
 - Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
 - Topology map devices are smoked pills, with the top and bottom edges lit 2px in the device type's color, like the tabs, and fading into the round ends. The exported SVG matches, and 98SE keeps square cards.
 - The device card's header shows the detected type's icon in its color, with the address and MAC on one line and the vendor on its own line. A divider separates every card's header from its tiles.
-- A card header line too long to fit fades out at its end instead of ending in an ellipsis, and scrolls to show the rest when you point at it, as tab titles do.
+- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.
 - Clear manual name and Clear Override on the device card are dimmed unless the device has a name or type you set by hand.
 - Right-clicking a saved scan in History now offers Export as CSV and Export as HTML beside Rename, for that scan.

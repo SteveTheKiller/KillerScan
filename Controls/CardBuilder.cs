@@ -139,8 +139,9 @@ namespace KillerFamily.Controls
 
         /// <summary>
         /// Set once at startup by an app that has TabTitleScroll, as
-        /// <c>CardBuilder.LineScroll = clip =&gt; TabTitleScroll.SetHoverSource(clip, clip);</c>. Header lines then
-        /// fade at the card's edge and scroll to their end under the pointer, as a tab title does. This file is
+        /// <c>CardBuilder.LineScroll = clip =&gt; { TabTitleScroll.SetHoverSource(clip, clip); TabTitleScroll.PlayWhenShown(clip); };</c>.
+        /// Header lines then fade at the card's edge, scroll to their end once a second after the card opens, and
+        /// scroll again under the pointer, as a tab title does. This file is
         /// copied unchanged into every app and TabTitleScroll takes each app's namespace, so the kit cannot name
         /// it; without the hook a long line ends in an ellipsis.
         /// </summary>
@@ -174,8 +175,7 @@ namespace KillerFamily.Controls
                 dock.Children.Add(icon);
             }
             dock.Children.Add(text);
-            var rule = new Border { Height = 1, Margin = new Thickness(0, 6, 0, 2), SnapsToDevicePixels = true };
-            rule.SetResourceReference(Border.BackgroundProperty, "MenuSeparatorBrush");
+            var rule = Rule("MenuSeparatorBrush", new Thickness(0, 6, 0, 2));
             var body = new StackPanel();
             body.Children.Add(dock);
             body.Children.Add(rule);
@@ -224,6 +224,32 @@ namespace KillerFamily.Controls
             return mark;
         }
 
+        /// <summary>
+        /// The mask every card divider and menu separator draws through: it fades the line out over its first
+        /// and last 15%, so a divider never stops hard at the card's edge (Steve 2026-11-28). Controls.xaml's
+        /// Separator style uses it too.
+        /// </summary>
+        public static readonly Brush DividerFade = MakeDividerFade();
+
+        private static Brush MakeDividerFade()
+        {
+            var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+            fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 0));
+            fade.GradientStops.Add(new GradientStop(Colors.Black, 0.15));
+            fade.GradientStops.Add(new GradientStop(Colors.Black, 0.85));
+            fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 1));
+            fade.Freeze();
+            return fade;
+        }
+
+        /// <summary>A 1px card divider in the colour behind <paramref name="brushKey"/>, faded at both ends.</summary>
+        public static Border Rule(string brushKey, Thickness margin)
+        {
+            var rule = new Border { Height = 1, Margin = margin, SnapsToDevicePixels = true, OpacityMask = DividerFade };
+            rule.SetResourceReference(Border.BackgroundProperty, brushKey);
+            return rule;
+        }
+
         // A row that draws its own rule above it (the quick strip), so the header over it leaves its divider off.
         private static readonly DependencyProperty RuledAboveProperty = DependencyProperty.RegisterAttached(
             "RuledAbove", typeof(bool), typeof(CardBuilder), new PropertyMetadata(false));
@@ -252,15 +278,20 @@ namespace KillerFamily.Controls
                 grid.Children.Add(b);
             }
             // No inset: with the card's 7px padding and border, a tile's hover sits 8px from the edge (family rule).
-            var rule = new Border { Margin = new Thickness(0), BorderThickness = new Thickness(0, 1, 0, 1), Padding = new Thickness(0, 4, 0, 4), Child = grid };
-            rule.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+            grid.Margin = new Thickness(0, 4, 0, 4);
+            var above = Rule("MenuBorderBrush", new Thickness(0));
+            var below = Rule("MenuBorderBrush", new Thickness(0));
+            var rule = new StackPanel();
+            rule.Children.Add(above);
+            rule.Children.Add(grid);
+            rule.Children.Add(below);
             var slot = Slot(rule);
             slot.Padding = new Thickness(0);
             slot.SetValue(RuledAboveProperty, true);
             AutomationProperties.SetName(slot, name);
             // The rule below only separates the strip from rows under it; a card that ends at the
             // strip drew a stray line at its bottom edge.
-            slot.Loaded += (_, _) => rule.BorderThickness = new Thickness(0, 1, 0, EndsCard(slot) ? 0 : 1);
+            slot.Loaded += (_, _) => below.Visibility = EndsCard(slot) ? Visibility.Collapsed : Visibility.Visible;
             return slot;
         }
 
