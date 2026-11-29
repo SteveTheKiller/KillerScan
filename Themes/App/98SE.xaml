@@ -52,7 +52,7 @@
     <sys:Double x:Key="RailWidth">20</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0</Thickness>
     <Thickness x:Key="DevicesPaneMargin">0,0,2,0</Thickness>
-    <Thickness x:Key="ScanAboutContentMargin">8,30,8,18</Thickness>
+    <Thickness x:Key="ScanAboutContentMargin">8,30,8,8</Thickness>
     <Thickness x:Key="ShortcutsScrollBleed">0,0,-22,-18</Thickness>
     <Thickness x:Key="ShortcutsScrollInset">0,0,22,10</Thickness>
     <SolidColorBrush x:Key="TopologyNodeHoverTextBrush" Color="#FFFFFF" po:Freeze="True"/>

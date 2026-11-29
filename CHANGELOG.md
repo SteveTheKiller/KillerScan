@@ -24,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Chinese, Japanese and Korean text in headings and dialog titles draws at 90%, so it reads the same size as the Latin text beside it, as in KillerPDF.
 - Under 98SE, Chinese, Japanese and Korean text in menus and dialogs uses the language's own face instead of the system default.
 - The file dialog's Open and Up buttons work as soon as the folder is read, instead of waiting for every row to be drawn.
+- Switching to Light with the Yellow or Orange accent outlines yellow text already on screen, not only text drawn afterward.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
@@ -42,6 +43,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.
 - Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
 - The About card's release date is bold, so its slant stays readable.
+- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.

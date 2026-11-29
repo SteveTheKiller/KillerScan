@@ -351,7 +351,19 @@ internal static class TrashPolkaSurfaceTests
         var (on, off) = RenderBoth(root, name);
         var bounds = card.TransformToAncestor(root).TransformBounds(new Rect(card.RenderSize));
         // About's info panel stays plain, as KillerPDF's does, so its card is measured across the header band.
-        if (name == "about") bounds = new Rect(bounds.X, bounds.Y, bounds.Width, Math.Min(bounds.Height, 90));
+        if (name == "about")
+        {
+            // The info panel sits the same 8px inside the card's border on the left, the right and the foot, as a
+            // dialog's content does: no chin.
+            var info = (FrameworkElement)window.FindName("AboutInfoGrid");
+            var inside = (FrameworkElement)card.Child;
+            var panel = info.TransformToAncestor(inside).TransformBounds(new Rect(info.RenderSize));
+            double left = panel.Left, right = inside.ActualWidth - panel.Right, foot = inside.ActualHeight - panel.Bottom;
+            Console.WriteLine($"about: info panel gaps left {left:F1}, right {right:F1}, foot {foot:F1}.");
+            foreach (var (side, gap) in new[] { ("left", left), ("right", right), ("foot", foot) })
+                if (Math.Abs(gap - 8) > 0.5) Failures.Add($"about: the info panel sits {gap:F1}px from the card's {side} edge, not 8px.");
+            bounds = new Rect(bounds.X, bounds.Y, bounds.Width, Math.Min(bounds.Height, 90));
+        }
         var (mean, changed) = Difference(on, off, Inset(bounds, 8));
         Console.WriteLine($"{name}: card mean diff {mean:F2}, {changed:P0} changed.");
         if (mean < 1.0 || changed < 0.25) Failures.Add($"{name}: the card renders flat, mean diff {mean:F2}.");
