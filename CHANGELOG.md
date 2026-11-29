@@ -4,7 +4,7 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.8] - Unreleased
+## [1.9.8] - 2026-11-28
 
 1.9.8 adds Swedish and Korean and redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar.
 
