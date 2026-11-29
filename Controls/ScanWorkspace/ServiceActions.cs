@@ -71,10 +71,11 @@ namespace KillerScan.Controls
             bool Offered(string action) => selected && CanOpenService(row!, action);
             int count = ServicesGrid.SelectedItems.Count;
             string title = count > 1 ? string.Format(Loc("Str_Card_Services"), count) : selected ? row!.Service : Loc("Str_Services_Title");
-            string meta = count == 1 && selected
-                ? string.Join("  ·  ", new[] { ServiceEndpoint(row!.IpAddress, row.Port), row.Hostname }.Where(part => !string.IsNullOrWhiteSpace(part)))
-                : "";
-            card.Items.Add(ScanCards.Header(card, title, meta));
+            // One service: its endpoint, then the device it runs on with that device's type icon, as the device card shows it.
+            bool single = count == 1 && selected;
+            string meta = single ? ServiceEndpoint(row!.IpAddress, row.Port) : "";
+            string host = single ? string.Join("  ·  ", new[] { row!.DeviceName, row.DeviceTypeDisplay }.Where(part => !string.IsNullOrWhiteSpace(part))) : "";
+            card.Items.Add(ScanCards.Header(card, title, meta, icon: single ? DeviceHeaderIcon(row!.DeviceType) : null, detail: host));
             KillerFamily.Controls.CardTile Tile(string id, string glyph, string caption, string? keys, bool enabled, string? shown = null, bool mirror = false) =>
                 new(glyph, caption, keys, () => RunServiceMenuAction(id, this, new RoutedEventArgs()), mirror, enabled) { Id = id, Shown = shown };
             var open = new[]

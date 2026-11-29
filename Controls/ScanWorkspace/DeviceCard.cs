@@ -46,7 +46,11 @@ namespace KillerScan.Controls
             int count = ResultsGrid.SelectedItems.Count;
             var device = GetSelectedDevice();
             bool one = device != null;
-            card.Items.Add(ScanCards.Header(card, DeviceCardTitle(device, count, out string meta), meta));
+            string title = DeviceCardTitle(device, count, out string meta, out string vendor);
+            card.Items.Add(ScanCards.Header(card, title, meta, icon: device == null ? null : DeviceHeaderIcon(device), detail: vendor));
+            // Clear tiles only light when there is something to clear: a name set here, or a type picked by hand.
+            bool named = device != null && _location.Devices.GetName(device) != null;
+            bool overridden = device != null && !string.IsNullOrEmpty(device.MacAddress) && _location.Overrides.Get(device.MacAddress) != null;
 
             CardTile Tile(string id, string glyph, string caption, string? keys, Action run, bool enabled, string? shown = null) =>
                 new(glyph, caption, keys, run, false, enabled) { Id = id, Shown = shown };
@@ -80,30 +84,44 @@ namespace KillerScan.Controls
                 Tile("Rescan", "", Loc(count > 1 ? "Str_Ctx_RescanMany" : "Str_Ctx_RescanOne"), "Ctrl+R",
                     () => Run(RescanSelected_Click), count > 0 && _rescanCts == null && _active.Cts == null),
                 Tile("Rename", "", Loc("Str_Rename_Title"), "F2", () => Run(RenameDevice_Click), one, Loc("Str_Card_Rename")),
-                Tile("ClearName", "", Loc("Str_Rename_Clear"), "Ctrl+Alt+N", () => Run(ClearDeviceName_Click), one),
+                Tile("ClearName", "", Loc("Str_Rename_Clear"), "Ctrl+Alt+N", () => Run(ClearDeviceName_Click), named),
             };
             var type = new List<CardTile>
             {
                 Tile("Trust", "", Loc("Str_Trust_Device"), "Ctrl+Shift+B", () => Run(TrustDevice_Click), one)
                     with { Checked = device != null && _location.Devices.IsTrusted(device) },
                 ScanCards.Flyout("", Loc("Str_Ctx_SetType"), null, TypeRows(), one) with { Id = "SetType", Mirror = true },
-                Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), one) with { Mirror = true },
+                Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Mirror = true },
             };
             var why = new List<CardTile> { Tile("WhyType", "", Loc("Str_Rec_Menu"), "Ctrl+I", () => Run(WhyType_Click), one) };
             card.Items.Add(ScanCards.Editable(card, "Device", ["Browser", "Ping"], ["External"], connect, reach, copy, name, type, why));
         }
 
-        /// <summary>The card's title: the device's shown name over its address, MAC and vendor,
-        /// or "N devices" when several are selected (Rescan and Keep Alive take them all).</summary>
-        private string DeviceCardTitle(NetworkDevice? device, int count, out string meta)
+        /// <summary>The card's title: the device's shown name over its address and MAC, with the vendor on a
+        /// line of its own because vendor names run long, or "N devices" when several are selected (Rescan
+        /// and Keep Alive take them all).</summary>
+        private string DeviceCardTitle(NetworkDevice? device, int count, out string meta, out string vendor)
         {
-            meta = "";
+            meta = vendor = "";
             if (count > 1) return string.Format(Loc("Str_Card_Devices"), count);
             if (device == null) return Loc("Str_View_Devices");
             string title = string.IsNullOrWhiteSpace(device.Hostname) ? device.IpAddress : device.Hostname;
-            meta = string.Join("  ·  ", new[] { device.IpAddress, device.MacAddress, device.Vendor }
+            meta = string.Join("  ·  ", new[] { device.IpAddress, device.MacAddress }
                 .Where(part => !string.IsNullOrWhiteSpace(part) && part != title));
+            vendor = string.IsNullOrWhiteSpace(device.Vendor) || device.Vendor == title ? "" : device.Vendor;
             return title;
+        }
+
+        /// <summary>The header icon: the detected type's Set Device Type glyph in the type's colour, as on the
+        /// topology map, or Other's for a type that list does not name.</summary>
+        private static FrameworkElement DeviceHeaderIcon(NetworkDevice device) => DeviceHeaderIcon(device.DeviceType);
+
+        private static FrameworkElement DeviceHeaderIcon(string type)
+        {
+            string glyph = DeviceTypes.FirstOrDefault(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase)).Glyph
+                ?? DeviceTypes.First(t => t.Type == "Other").Glyph;
+            string brush = DeviceBrush(type);
+            return ScanCards.HeaderGlyph(glyph, brush == "MutedTextBrush" ? "DimTextBrush" : brush);
         }
 
         private List<object> TypeRows() => DeviceTypes.Select(t =>
