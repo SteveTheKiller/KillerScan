@@ -39,6 +39,15 @@ internal static class CliWatchDeadlineTests
         if (err.IndexOf("max-seconds", StringComparison.OrdinalIgnoreCase) < 0)
             throw new Exception("text-mode watch did not say the /max-seconds cap ended it early. stderr: " + err);
         Console.WriteLine("PASS: watch /max-seconds is a hard cap and text mode reports the early stop.");
+
+        // diagnose's reverse lookup is the call a broken DNS server hangs, the very case diagnose is for.
+        var hung = Stopwatch.StartNew();
+        string name = CliRunner.ReverseName(IPAddress.Parse("192.0.2.1"), _ => new TaskCompletionSource<IPHostEntry>().Task, TimeSpan.FromMilliseconds(300));
+        if (name.Length != 0 || hung.ElapsedMilliseconds > 2000) throw new Exception($"a hung reverse lookup held diagnose for {hung.ElapsedMilliseconds} ms.");
+        string answered = CliRunner.ReverseName(IPAddress.Parse("192.0.2.1"), _ => Task.FromResult(new IPHostEntry { HostName = "printer.lan" }), TimeSpan.FromSeconds(2));
+        string failed = CliRunner.ReverseName(IPAddress.Parse("192.0.2.1"), _ => Task.FromException<IPHostEntry>(new System.Net.Sockets.SocketException()), TimeSpan.FromSeconds(2));
+        if (answered != "printer.lan" || failed.Length != 0) throw new Exception($"reverse lookup returned '{answered}' and '{failed}'.");
+        Console.WriteLine("PASS: diagnose gives up on a hung reverse DNS lookup.");
     }
 
     private static (int Code, string Out, string Err) Watch(params string[] args)

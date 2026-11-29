@@ -675,6 +675,20 @@ namespace KillerScan.Features.Cli
             return hops.Any(hop => hop.Arrived) ? 0 : 3;
         }
 
+        /// <summary>The reverse DNS name, or empty when the lookup fails or outlasts <paramref name="timeout"/>. An unreachable
+        /// DNS server, the case diagnose exists for, would otherwise hold the command through the resolver's retries.</summary>
+        internal static string ReverseName(IPAddress address, Func<IPAddress, Task<IPHostEntry>> lookup, TimeSpan timeout)
+        {
+            Task<IPHostEntry> pending;
+            try { pending = lookup(address); } catch { return ""; }
+            try
+            {
+                if (!pending.Wait(timeout)) { _ = pending.ContinueWith(t => _ = t.Exception, TaskScheduler.Default); return ""; }
+                return pending.Result.HostName ?? "";
+            }
+            catch { return ""; }
+        }
+
         private static int RunDiagnose(List<string> positionals, Dictionary<string, string> options,
                                        TextWriter @out, TextWriter err)
         {
@@ -683,8 +697,7 @@ namespace KillerScan.Features.Cli
             if (!TryResolveIPv4(positionals[0], out var address)) return Usage(err, "the diagnostic target could not be resolved.");
             int[] ports = ParsePorts(Value(options, "/ports", "--ports")) ?? [22, 80, 443, 445, 3389];
             if (ports.Length == 0) return Usage(err, "/ports must be comma-separated numbers from 1 to 65535.");
-            string reverse = "";
-            try { reverse = Dns.GetHostEntry(address).HostName; } catch { }
+            string reverse = ReverseName(address, Dns.GetHostEntryAsync, TimeSpan.FromSeconds(3));
             long? ping = ConnectionChecks.PingAsync(address).GetAwaiter().GetResult();
             var route = ConnectionChecks.Route(address);
             var checks = ports.Select(port => new { port, open = ConnectionChecks.TcpAsync(address, port, CancellationToken.None).GetAwaiter().GetResult() }).ToArray();
