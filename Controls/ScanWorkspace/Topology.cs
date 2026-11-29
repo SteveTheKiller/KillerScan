@@ -374,8 +374,9 @@ namespace KillerScan.Controls
 
         private Border AddNode(double x, double y, string title, string detail, string brushKey, NetworkDevice? device)
         {
-            // Kept for the SVG export (Snapshot.cs), which draws the type colour from it; on screen
-            // the card's own ring carries that colour now (TopologyNode).
+            // A hidden strip in the type colour. The pill's lit edges carry that colour on screen and
+            // in the SVG export (TopologyNode, Snapshot.cs); the strip stays so the stack keeps its
+            // shape for anything that walks it.
             var accent = new Border { Height = 2, Visibility = Visibility.Collapsed };
             accent.SetResourceReference(Border.BackgroundProperty, brushKey);
 

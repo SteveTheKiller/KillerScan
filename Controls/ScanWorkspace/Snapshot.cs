@@ -145,6 +145,7 @@ namespace KillerScan.Controls
                    .Append(line.Opacity.ToString("0.##", ci)).Append("\"/>\n");
             }
 
+            int nodeIndex = 0;
             foreach (var node in TopologyCanvas.Children.OfType<Border>())
             {
                 double x = Canvas.GetLeft(node), y = Canvas.GetTop(node);
@@ -152,26 +153,37 @@ namespace KillerScan.Controls
                 double w = node.Width, h = node.Height;
                 if (double.IsNaN(w) || double.IsNaN(h)) continue;
 
-                svg.Append("  <g>\n    <rect x=\"").Append(x.ToString("0.##", ci))
+                // The same smoked pill as on screen (TopologyNode): round ends, a faint rim, and
+                // the top and bottom lit in the device type's colour, fading out into both ends.
+                bool pill = node is TopologyNode { IsPill: true };
+                string rx = (pill ? h / 2 : 0).ToString("0.##", ci);
+                string ends = Hex(node.BorderBrush, "#808080");
+                string id = "ends" + (++nodeIndex).ToString(ci);
+                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id).Append("\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">")
+                   .Append("<stop offset=\"0\" stop-color=\"").Append(ends).Append("\" stop-opacity=\"0\"/>")
+                   .Append("<stop offset=\"0.3\" stop-color=\"").Append(ends).Append("\"/>")
+                   .Append("<stop offset=\"0.7\" stop-color=\"").Append(ends).Append("\"/>")
+                   .Append("<stop offset=\"1\" stop-color=\"").Append(ends).Append("\" stop-opacity=\"0\"/>")
+                   .Append("</linearGradient></defs>\n");
+                svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
                    .Append("\" y=\"").Append(y.ToString("0.##", ci))
                    .Append("\" width=\"").Append(w.ToString("0.##", ci))
                    .Append("\" height=\"").Append(h.ToString("0.##", ci))
-                   .Append("\" rx=\"3\" fill=\"").Append(Hex(node.Background, "#101010"))
-                   .Append("\" stroke=\"").Append(Hex(node.BorderBrush, "#404040"))
+                   .Append("\" rx=\"").Append(rx).Append("\" fill=\"").Append(Hex(node.Background, "#101010"))
+                   .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1")
+                   .Append("\" stroke=\"").Append(Hex(TryFindResource("TopologyNodeBorderBrush") as Brush, "#404040"))
                    .Append("\" stroke-width=\"1\"/>\n");
+                svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
+                   .Append("\" y=\"").Append(y.ToString("0.##", ci))
+                   .Append("\" width=\"").Append(w.ToString("0.##", ci))
+                   .Append("\" height=\"").Append(h.ToString("0.##", ci))
+                   .Append("\" rx=\"").Append(rx).Append("\" fill=\"none\" stroke=\"url(#").Append(id)
+                   .Append(")\" stroke-width=\"1\"/>\n");
 
                 if (node.Child is StackPanel stack)
                 {
-                    // The accent strip along the top is the device type's colour, and the two text
-                    // lines are the name and the address.
-                    if (stack.Children.Count > 0 && stack.Children[0] is Border accent)
-                        svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
-                           .Append("\" y=\"").Append(y.ToString("0.##", ci))
-                           .Append("\" width=\"").Append(w.ToString("0.##", ci))
-                           .Append("\" height=\"").Append(accent.Height.ToString("0.##", ci))
-                           .Append("\" fill=\"").Append(Hex(accent.Background, "#808080")).Append("\"/>\n");
-
-                    double textY = y + 4;
+                    // The two text lines are the name and the address.
+                    double textY = y + node.BorderThickness.Top + node.Padding.Top + 1;
                     foreach (var text in stack.Children.OfType<TextBlock>())
                     {
                         textY += text.Margin.Top + text.FontSize;
