@@ -108,6 +108,7 @@ internal static class TitleBarTabsTests
             Invoke(window, "ShowScanView", view);
             InTitle("1700 wide, " + view);
         }
+        TopShade(window, shots, "1700 wide");
         Invoke(window, "NewTerminalView");
         InTitle("1700 wide, terminal");
         // The terminal has no bar of its own, so the scan bar stays, and a scan started there brings Devices forward.
@@ -231,6 +232,7 @@ internal static class TitleBarTabsTests
             string at = $"{scale * 100:0}% app size";
             InTitle(at);
             LabelSteady(window, strip, at, 27);
+            TopShade(window, shots, at);
             Save(window, shots, $"title-tabs-dark-{scale * 100:0}");
         }
         Invoke(window, "ApplyAppScale", 1.0, false);
@@ -289,6 +291,74 @@ internal static class TitleBarTabsTests
         if (packed.Count != 6) Failures.Add($"{when}: the window card packs {packed.Count} tiles, want two rows of three.");
         if (tiles[1].IndexOf(tile) != 2) Failures.Add($"{when}: the tile is not in the Move and Size row's free spot.");
         Console.WriteLine($"{when}: tile '{tile.Caption}' {(tile.Enabled ? "enabled" : "dimmed")}, {(tile.Checked == true ? "on" : "off")}, card of {packed.Count}.");
+    }
+
+    /// <summary>
+    /// The topology scrolled down with the tabs on top: the page's top scroll shade along the pane's top edge, read off
+    /// the render a few rows into the pane. It clears out of the active tab's column with a soft ease each side instead
+    /// of stopping at a hard edge there (WorkspaceTabs.UpdateTabScrollShadow).
+    /// </summary>
+    private static void TopShade(MainWindow window, string? shots, string when)
+    {
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } active
+            && active.GetType().GetProperty("Devices")?.GetValue(active) is System.Collections.ICollection { Count: 0 })
+            Invoke(scan, "GenerateDemoScan");
+        Invoke(window, "ShowScanView", "topology");
+        Pump(800);
+        var viewer = (ScrollViewer)scan.FindName("TopologyScrollViewer");
+        Invoke(scan, "SetTopologyZoom", 2.0, new Point());
+        Pump(500);
+        viewer.ScrollToVerticalOffset(viewer.ScrollableHeight / 2);
+        Pump(500);
+        var root = (FrameworkElement)window.Content;
+        var pane = (FrameworkElement)window.FindName("DevicesPane");
+        var tab = (FrameworkElement)((System.Collections.IDictionary)Field(window, "_viewTabs")!)["topology"]!;
+        Rect p = Bounds(pane, root), t = Bounds(tab, root);
+        byte[] Render()
+        {
+            var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(root);
+            var pixels = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
+            bitmap.CopyPixels(pixels, bitmap.PixelWidth * 4, 0);
+            return pixels;
+        }
+        // The shade's own darkness: the render with the list's top cue against the same frame without it, so the cards
+        // and ink under the pane's top edge cancel out.
+        var cue = (Border?)typeof(MainWindow).GetMethod("TopCue", Any)!.Invoke(null, [viewer]);
+        if (cue == null) { Failures.Add($"{when}: the topology viewer has no top scroll cue."); return; }
+        var shaded = Render();
+        cue.Opacity = 0;
+        Pump(200);
+        var plain = Render();
+        cue.ClearValue(UIElement.OpacityProperty);
+        Pump(200);
+        int width = (int)root.ActualWidth;
+        double Luma(byte[] pixels, int x, int y) { int i = (y * width + x) * 4; return 0.0722 * pixels[i] + 0.7152 * pixels[i + 1] + 0.2126 * pixels[i + 2]; }
+        Console.WriteLine($"{when}: scrolled {viewer.VerticalOffset:0} of {viewer.ScrollableHeight:0}, pane top {p.Top:0.##}, tab {t.Left:0.##}-{t.Right:0.##}.");
+        // The shade eases out of the active tab's column over ColumnEase (12px) each side, so the strip just outside
+        // the tab sits between the shaded pane and the clear column: a ramp, never a hard edge (Steve 2026-11-29).
+        double Dark(double from, double to)
+        {
+            double sum = 0; int count = 0;
+            for (int y = (int)Math.Round(p.Top) + 1; y <= (int)Math.Round(p.Top) + 4; y++)
+                for (int x = (int)Math.Round(from); x < (int)Math.Round(to); x++) { sum += Luma(plain, x, y) - Luma(shaded, x, y); count++; }
+            return sum / count;
+        }
+        if (viewer.VerticalOffset < 1) Failures.Add($"{when}: the topology did not scroll for the top shade check (test setup).");
+        double inside = Dark(t.Left + 20, t.Right - 20);
+        foreach (var (side, outer, ramp) in new[] { ("left", Dark(t.Left - 40, t.Left - 14), Dark(t.Left - 9, t.Left - 3)),
+                     ("right", Dark(t.Right + 14, t.Right + 40), Dark(t.Right + 3, t.Right + 9)) })
+        {
+            Console.WriteLine($"{when}: top shade darkness {side} of the tab: {outer:0.#} outside, {ramp:0.#} in the ease, {inside:0.#} under the tab.");
+            if (outer < 8) Failures.Add($"{when}: no top shade {side} of the active tab ({outer:0.#}).");
+            if (inside > 1) Failures.Add($"{when}: the top shade runs on under the active tab ({inside:0.#} under it).");
+            if (ramp < inside + 2 || ramp > outer - 2)
+                Failures.Add($"{when}: the top shade stops with a hard edge {side} of the active tab ({outer:0.#}, {ramp:0.#}, {inside:0.#}).");
+        }
+        Save(window, shots, "title-tabs-topology-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
+        Invoke(scan, "SetTopologyZoom", 1.0, new Point());
+        Pump(300);
     }
 
     // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar.
