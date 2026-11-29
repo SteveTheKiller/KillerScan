@@ -77,7 +77,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
-- Topology map devices are smoked pills, with the top and bottom edges lit 2px in the device type's color, like the tabs, and fading into the round ends. The exported SVG matches, and 98SE keeps square cards.
+- Topology map devices are smoked cards with the view tabs' 8px corners, and their top and bottom edges are lit 2px in the device type's color, like the tabs, fading out toward both sides. The exported SVG matches, and 98SE keeps square cards.
 - The device card's header shows the detected type's icon in its color, with the address and MAC on one line and the vendor on its own line. A divider separates every card's header from its tiles.
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.

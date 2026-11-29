@@ -15,11 +15,12 @@ namespace KillerScan.Controls
     /// items named after their device, with the same selection as the device table.
     /// </summary>
     /// <summary>
-    /// A topology card drawn as a smoked pill: fully round ends, a face of TopologyNodeBrush the
+    /// A topology card drawn as a smoked rounded rectangle: corners as round as a view tab's
+    /// (TabCornerRadius, 8px; Steve 2026-11-29, not fully round ends), a face of TopologyNodeBrush the
     /// pane shows faintly through, with a soft sheen across its top half. The outline is a faint
     /// TopologyNodeBorderBrush ring, and the top and bottom edges are lit in the device type's
-    /// colour, fading out into both round ends (Steve 2026-11-28). Selected cards light them in the
-    /// accent instead. A theme with square corners (ControlCornerRadius 0, 98SE) gets a solid
+    /// colour, fading out toward both sides (Steve 2026-11-28). Selected cards light them in the
+    /// accent instead. A theme with square corners (TabCornerRadius 0, 98SE) gets a solid
     /// square card with the same lit edges. BorderBrush holds the plain colour, which the SVG
     /// export reads.
     /// </summary>
@@ -53,11 +54,16 @@ namespace KillerScan.Controls
         }
 
         /// <summary>
-        /// True while the card is a pill; false on a square-cornered theme. Read when the card
-        /// draws, since a theme can change under a card without rebuilding it. The padding stays
-        /// the same either way, so the card's pinned size and its links never move.
+        /// The card's corner radius: a view tab's top corner, never more than half the card's height,
+        /// and 0 on a square-cornered theme. Read when the card draws, since a theme can change under a
+        /// card without rebuilding it. The padding stays the same either way, so the card's pinned size
+        /// and its links never move.
         /// </summary>
-        internal bool IsPill => TryFindResource("ControlCornerRadius") is not CornerRadius cr || cr.TopLeft > 0;
+        internal double Corner(double height) =>
+            Math.Min(height / 2, TryFindResource("TabCornerRadius") is CornerRadius cr ? cr.TopLeft : 8);
+
+        /// <summary>True while the card has round corners; false on a square-cornered theme.</summary>
+        internal bool IsPill => Corner(double.MaxValue) > 0;
 
         internal void RefreshRing()
         {
@@ -69,8 +75,8 @@ namespace KillerScan.Controls
         {
             double w = RenderSize.Width, h = RenderSize.Height;
             if (w <= 2 || h <= 2) return;
-            _round = IsPill;
-            double r = _round ? h / 2 : 0;
+            double r = Corner(h);
+            _round = r > 0;
             var outer = new Rect(0, 0, w, h);
             var line = new Rect(0.5, 0.5, w - 1, h - 1);
 

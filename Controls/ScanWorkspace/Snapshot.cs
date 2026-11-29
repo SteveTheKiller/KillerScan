@@ -153,10 +153,11 @@ namespace KillerScan.Controls
                 double w = node.Width, h = node.Height;
                 if (double.IsNaN(w) || double.IsNaN(h)) continue;
 
-                // The same smoked pill as on screen (TopologyNode): round ends, a faint rim, and
-                // the top and bottom lit in the device type's colour, fading out into both ends.
-                bool pill = node is TopologyNode { IsPill: true };
-                string rx = (pill ? h / 2 : 0).ToString("0.##", ci);
+                // The same smoked card as on screen (TopologyNode): a view tab's corners, a faint rim,
+                // and the top and bottom lit in the device type's colour, fading out toward both sides.
+                double corner = node is TopologyNode card ? card.Corner(h) : 0;
+                bool pill = corner > 0;
+                string rx = corner.ToString("0.##", ci);
                 string ends = Hex(node.BorderBrush, "#808080");
                 string id = "ends" + (++nodeIndex).ToString(ci);
                 svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id).Append("\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">")
@@ -173,7 +174,7 @@ namespace KillerScan.Controls
                    .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1")
                    .Append("\" stroke=\"").Append(Hex(TryFindResource("TopologyNodeBorderBrush") as Brush, "#404040"))
                    .Append("\" stroke-width=\"1\"/>\n");
-                string innerRx = (pill ? Math.Max(0, h / 2 - 1) : 0).ToString("0.##", ci);
+                string innerRx = Math.Max(0, corner - 1).ToString("0.##", ci);
                 svg.Append("    <rect x=\"").Append((x + 0.5).ToString("0.##", ci))
                    .Append("\" y=\"").Append((y + 0.5).ToString("0.##", ci))
                    .Append("\" width=\"").Append((w - 1).ToString("0.##", ci))
