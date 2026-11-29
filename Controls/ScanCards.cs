@@ -127,6 +127,16 @@ internal static class ScanCards
     public static MenuItem Grid(ContextMenu card, params IEnumerable<CardTile>[] groups) => Build(card, null, groups);
 
     /// <summary>
+    /// A tile grid for a small card that is fewer than three tiles across, such as Scan's split chevron
+    /// with its two tiles: the card narrows to that many tile widths instead of leaving an empty cell.
+    /// </summary>
+    public static MenuItem Grid(ContextMenu card, int columns, params IEnumerable<CardTile>[] groups)
+    {
+        card.MinWidth = card.MaxWidth = Width / Columns * columns + 44;
+        return Build(card, null, groups, columns);
+    }
+
+    /// <summary>
     /// A customizable tile grid for a big card (the kit's CardEdit): a pencil in the corner opens edit mode, and
     /// tiles move between the card and its Hidden drawer. Locked tiles always show; spares start in the drawer
     /// (both named by tile Id, or by glyph for a tile without one), so the default card is full rows. The layout is kept as the "Card.{name}.Hidden" setting.
@@ -154,7 +164,7 @@ internal static class ScanCards
     // The rows a lazy flyout holds once it has been filled.
     private static readonly ConditionalWeakTable<CardTile, IList<object>> Filled = new();
 
-    private static MenuItem Build(ContextMenu card, CardEdit? edit, IEnumerable<CardTile>[] groups)
+    private static MenuItem Build(ContextMenu card, CardEdit? edit, IEnumerable<CardTile>[] groups, int columns = Columns)
     {
         // The tiles run on as one list, so every row is full but the last: a group never leaves blank cells
         // in the middle of a card, and a tile moved to the drawer closes up the rest.
@@ -181,7 +191,7 @@ internal static class ScanCards
                         host.Items.OfType<MenuItem>().FirstOrDefault(i => i.IsEnabled)?.Focus()));
             }));
         }
-        var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Quick"), tiles.Count > 0 ? [tiles] : [], edit, Columns);
+        var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Quick"), tiles.Count > 0 ? [tiles] : [], edit, columns);
         var slot = CardBuilder.Slot(strip, new Thickness(0));
         AutomationProperties.SetName(slot, Loc("Str_Card_Quick"));
         // The grid is not on the card yet, so its tiles are named from this build's own list.

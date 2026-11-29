@@ -31,7 +31,15 @@ internal static class ScanOptionsUiChecks
         Require(scanCard != null && scanCard.IsOpen
                 && CardMenuTestHelpers.TileIds(scanCard).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
             "The chevron opens a tile card with Deep scan and Scan settings.");
-        scanCard!.IsOpen = false;
+        Require(scanCard!.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
+            "The chevron's card has no heading and is two tiles wide.");
+        var scanEdge = scan.Template.FindName("border", scan) as Border;
+        var chevronEdge = button.Template.FindName("border", button) as Border;
+        Require(scanEdge != null && chevronEdge != null
+                && scanEdge.CornerRadius.TopRight == 0 && scanEdge.CornerRadius.BottomRight == 0
+                && chevronEdge.CornerRadius.TopLeft == 0 && chevronEdge.CornerRadius.BottomLeft == 0,
+            "Scan and its chevron are square where they meet.");
+        scanCard.IsOpen = false;
         var menu = Open(button);
         Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, button),
             "Scan settings opens from the chevron.");

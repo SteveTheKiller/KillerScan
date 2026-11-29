@@ -19,6 +19,23 @@ namespace KillerScan.Controls
 
         private void ScanMenuButton_Click(object sender, RoutedEventArgs e) => OpenScanMenu();
 
+        /// <summary>
+        /// Squares the inner corners of the split pair: Scan keeps its rounded left side, the
+        /// chevron its rounded right side. The keys follow the theme, so 98SE stays square all round.
+        /// </summary>
+        private static void SplitCorners(Button button, string key)
+        {
+            void Apply()
+            {
+                button.ApplyTemplate();
+                foreach (var part in new[] { "border", "tint" })
+                    if (button.Template?.FindName(part, button) is Border border)
+                        border.SetResourceReference(Border.CornerRadiusProperty, key);
+            }
+            Apply();
+            button.Loaded += (_, _) => Apply();
+        }
+
         internal ContextMenu? OpenScanMenu()
         {
             if (_disposed || !ScanMenuButton.IsEnabled) return null;
@@ -26,10 +43,10 @@ namespace KillerScan.Controls
             menu.PlacementTarget = ScanMenuButton;
             menu.Placement = PlacementMode.Bottom;
             menu.VerticalOffset = 4;
-            menu.Items.Add(ScanCards.Header(menu, Loc("Str_Btn_Scan")));
             bool deepRunning = _rescanCts != null;
             _scanMenuBuiltFor = ScanMenuState;
-            menu.Items.Add(ScanCards.Grid(menu, new[]
+            // No heading: the card hangs off Scan, and its two tiles sit two across (Steve 2026-11-28).
+            menu.Items.Add(ScanCards.Grid(menu, 2, new[]
             {
                 new CardTile(char.ConvertFromUtf32(deepRunning ? 0xE71A : 0xE721),
                     Loc(deepRunning ? "Str_Btn_Stop" : "Str_Btn_DeepScanAll"), null,

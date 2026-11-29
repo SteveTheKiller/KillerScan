@@ -28,6 +28,9 @@
          margin lifts its center by half that, which layout rounding lands so Scan and Location (23 tall) sit 3px clear of the title bar's
          29 above and below (Steve 2026-11-28). -->
     <Thickness x:Key="ScanTitleToolbarMargin">16,-7,0,0</Thickness>
+    <!-- Scan and its chevron are one split button: square where they meet, ControlCornerRadius outside. -->
+    <CornerRadius x:Key="ScanSplitLeftCorners">4,0,0,4</CornerRadius>
+    <CornerRadius x:Key="ScanSplitRightCorners">0,4,4,0</CornerRadius>
     <!-- The scan bar's inset after the wordmark; 98SE puts the bar in its own row and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
     <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>

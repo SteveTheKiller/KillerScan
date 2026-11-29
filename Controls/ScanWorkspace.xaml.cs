@@ -79,6 +79,8 @@ namespace KillerScan.Controls
             ApplyLocationHooks();
             InitializeLocationSuggestions();
             ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); };
+            SplitCorners(ScanBtn, "ScanSplitLeftCorners");
+            SplitCorners(ScanMenuButton, "ScanSplitRightCorners");
             ActivateSession();
             StartVendorNoticeTimer();
             RestoreColumnLayout();
