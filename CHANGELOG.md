@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in the folder KillerScan runs from cannot become its shell.
 
 ### Fixed
+- In Light, text fields have a darker edge, so they stand out from the window.
 - Clicking a flyout tile on a card while another tile's flyout is open opens the new flyout, instead of snapping it shut.
 - The history settings, terminal font and name dialogs keep 8px between their fields and buttons, instead of 12px.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
@@ -52,6 +53,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A dialog's title bar icon sits as far from the top as from the left, so it reads square in the corner on every theme and app size.
 - Under 98SE, History settings and Terminal font show the app icon in their title bars, and their title bars sit inside the window frame instead of under its edge. Their titles read "KillerScan - History settings" and "KillerScan - Font and size".
 - Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
+- The topology map scrolls only when its cards reach past the window's edge, instead of showing scrollbars over empty space when zoomed in.
+- With the tabs on top or in the title bar, the scroll shade along the top of a scrolled page fades out under the active tab, as it does with the tabs below, instead of stopping at a hard edge.
 - A device with no DNS, mDNS or NetBIOS name takes the host name from its own TLS certificate, such as a Proxmox node's, when that name is a single label or ends in a private suffix like .internal or .lan.
 
 ### Changed
@@ -75,7 +78,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.
 - Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
 - The About card's release date is bold, so its slant stays readable.
-- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
 - KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
@@ -87,15 +89,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
-- Topology map devices are smoked cards with the view tabs' 8px corners and the tabs' pane border all the way round. A selected card's outline is 2px in the accent. The exported SVG matches, and 98SE keeps square cards.
-- Pattern and Orientation on the topology card open a small card of tiles, one per choice with its own icon, instead of a text list.
+- Topology map devices are smoked cards with the view tabs' 8px corners and the tabs' pane border all the way round. A 2px strip along each card's foot takes the device type's color and fades toward both ends, and turns to the accent on a selected card. The exported SVG matches, and 98SE keeps square cards.
+- Pattern and Orientation on the topology card open a small card of four tiles, two across, one per choice with its own icon, instead of a text list.
+- The topology card's order tiles read Arrange by role, Arrange by type, Arrange by IP and Arrange by vendor, and its export tiles read Export as Transparent PNG, Export to JPG and Export to HTML, instead of bare names like Role and PNG.
 - The device card has one Copy tile holding the IP address, MAC address, hostname and every service address, instead of three copy tiles plus a Copy Address list under Access.
 - The device card's header shows the detected type's icon in its color, with the address and MAC on one line and the vendor on its own line. A divider separates every card's header from its tiles.
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.
 - The Location card's header shows the Location's icon at its left, both in the Locations list and from the scan bar's Location button.
 - A saved device's card in History shows its type's icon, as the live device card does. The History view, terminal and Keep Alive host cards show their tab's icon.
-- Clear manual name and Clear Override on the device card are dimmed unless the device has a name or type you set by hand.
+- Clear manual name and Clear Override show on the device card only when the device has a name or type you set by hand.
 - Right-clicking a saved scan in History now offers Export as CSV and Export as HTML beside Rename, for that scan.
 
 ### Added
@@ -109,7 +112,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 - A right-click on the device table's header opens a column card with Hide column, Reset width, Reset columns and a Columns list to show hidden ones again. Hidden columns stay hidden after a restart.
-- The topology map has three new patterns. Ring sets the devices evenly round the network, Grid stacks them in rows of columns, and Lanes gives each group of the chosen order, such as each role or type, its own column.
+- The topology map has two new patterns. Ring sets the devices evenly on rings round the network, one inside the next, so a large network still fits the window. Grid stacks them in rows of columns.
 - The topology map can also run bottom to top or right to left, beside top to bottom and left to right.
 
 ## [1.9.7] - 2026-11-21
