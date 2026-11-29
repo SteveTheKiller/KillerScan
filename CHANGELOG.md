@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.8] - Unreleased
 
-1.9.8 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
+1.9.8 adds Swedish and Korean and redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar.
 
 ### Fixed
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
