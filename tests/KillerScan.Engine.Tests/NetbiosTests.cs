@@ -25,6 +25,10 @@ internal static class NetbiosTests
         var probe = NetworkScanner.ProbeNetbiosAsync(device, IPAddress.Loopback, ((IPEndPoint)server.Client.LocalEndPoint!).Port);
         Require(await Task.WhenAny(request, Task.Delay(2000)) == request, "The NBSTAT query reaches the owned loopback fixture.");
         var received = await request;
+        // The query goes to one host, so its flags word has no broadcast bit (RFC 1002 4.2.18).
+        // Some Samba and NAS stacks drop a unicast query that claims to be a broadcast.
+        Require(received.Buffer[2] == 0 && received.Buffer[3] == 0,
+            $"The unicast NBSTAT query's flags are 0x{received.Buffer[2]:X2}{received.Buffer[3]:X2}, not 0x0000.");
         if (wrongSource)
         {
             using var rogue = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
