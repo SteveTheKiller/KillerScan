@@ -35,6 +35,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal ignores CSI commands marked with `>`, `=` or `<`, so vim's key-mode request no longer turns the text bold and underlined.
 - Stop ends a deep scan's port checks at once, instead of waiting up to 1.6 seconds for the ones already sent.
 - The NetBIOS name query no longer claims to be a broadcast, so NAS and Samba devices that ignored it now report their names.
+- A device whose web page is larger than 256 KB keeps its page title and server name, instead of losing both.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

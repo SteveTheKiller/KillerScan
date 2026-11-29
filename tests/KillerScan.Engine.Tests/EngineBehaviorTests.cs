@@ -68,6 +68,27 @@ internal static class EngineBehaviorTests
         Require(device.HttpServer == "KillerScan-Test", "The real HTTP probe extracts the exact Server header.");
     }
 
+    // A root page past 256 KB still gives its title and Server header; the probe reads only the
+    // start of it. A device that sends its headers and then stalls ends on the probe's timeout.
+    public static async Task HttpLargePages()
+    {
+        using (var large = new LoopbackHttpServer(stall: false, ephemeral: true, page: "large"))
+        {
+            var device = new NetworkDevice { IpAddress = "127.0.0.1", OpenPorts = [large.Port] };
+            await StartFingerprint("ProbeHttpAsync", device);
+            Require(device.HttpTitle == "KillerScan loopback fixture" && device.HttpServer == "KillerScan-Test",
+                $"A 300 KB root page keeps its title and Server header: '{device.HttpTitle}', '{device.HttpServer}'.");
+        }
+        using (var stalled = new LoopbackHttpServer(stall: false, ephemeral: true, page: "stalled-body"))
+        {
+            var device = new NetworkDevice { IpAddress = "127.0.0.1", OpenPorts = [stalled.Port] };
+            var probe = StartFingerprint("ProbeHttpAsync", device);
+            Require(await Task.WhenAny(probe, Task.Delay(5000)) == probe, "A page that stalls after its headers ends on the probe's timeout.");
+            await probe;
+            Require(device.HttpServer == "KillerScan-Test", "A stalled page still gives the Server header it sent.");
+        }
+    }
+
     public static async Task DeepProbeCancellation()
     {
         var platform = NetworkPlatform.Current;
@@ -204,9 +225,12 @@ internal static class EngineBehaviorTests
         public Task RequestReceived => _requested.Task;
         public Task Disconnected => _disconnected.Task;
 
-        public LoopbackHttpServer(bool stall, bool ephemeral = false, bool tls = false)
+        private readonly string _page;
+
+        public LoopbackHttpServer(bool stall, bool ephemeral = false, bool tls = false, string page = "")
         {
             _stall = stall;
+            _page = page;
             _tls = tls;
             foreach (int port in ephemeral ? new[] { 0 } : new[] { 8080, 5000, 8123 })
             {
@@ -258,10 +282,12 @@ internal static class EngineBehaviorTests
                     }
                     if (!http) return;
                     _requested.TrySetResult(true);
-                    const string body = "<html><title>KillerScan loopback fixture</title></html>";
+                    string body = "<html><title>KillerScan loopback fixture</title>" + new string(' ', _page == "large" ? 300 * 1024 : 0) + "</html>";
                     byte[] response = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + body.Length +
-                        "\r\nConnection: close\r\nServer: KillerScan-Test\r\n\r\n" + body);
+                        "\r\nConnection: close\r\nServer: KillerScan-Test\r\n\r\n" + (_page == "stalled-body" ? "<html>" : body));
                     await stream.WriteAsync(response, 0, response.Length, _stop.Token);
+                    // Headers and the start of the page, then nothing: the rest never comes.
+                    if (_page == "stalled-body") while (await stream.ReadAsync(input, 0, input.Length, _stop.Token) > 0) { }
                 }
                 catch (Exception ex) when (ex is OperationCanceledException or System.IO.IOException or ObjectDisposedException) { }
             }

@@ -1725,11 +1725,9 @@ namespace KillerScan.Engine
             }
 
             using var handler = CreateFingerprintHandler();
-            using var client = new HttpClient(handler)
-            {
-                Timeout = TimeSpan.FromMilliseconds(deep ? 1000 : 1500),
-                MaxResponseContentBufferSize = 256 * 1024
-            };
+            // The client's timeout covers the request up to the headers; ReadPageStartAsync
+            // gives the page the same time again.
+            using var client = new HttpClient(handler) { Timeout = TimeSpan.FromMilliseconds(deep ? 1000 : 1500) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd("KillerScan/1.3");
 
             foreach (var (port, https) in candidates)
@@ -1745,19 +1743,21 @@ namespace KillerScan.Engine
                     if (resp == null) continue;
                     using (resp)
                     {
-                        var body = await resp.Content.ReadAsStringAsync();
-                        ct.ThrowIfCancellationRequested();
+                        // Headers first: a page too large or too slow to read still names its server.
                         int status = (int)resp.StatusCode;
                         string authScheme = resp.Headers.WwwAuthenticate.Select(a => a.Scheme).FirstOrDefault(IsTokenSafe) ?? string.Empty;
+                        bool classify = device.HttpTitle.Length == 0 && device.HttpServer.Length == 0;
+                        if (classify && resp.Headers.TryGetValues("Server", out var serverVals))
+                            device.HttpServer = string.Join(", ", serverVals).Trim();
+                        var body = await ReadPageStartAsync(resp.Content, client.Timeout, ct);
+                        ct.ThrowIfCancellationRequested();
                         var login = status == 401 ? AccessLogin.Requested : HasLoginForm(body) ? AccessLogin.LoginForm : AccessLogin.Unknown;
                         // A same-address redirect to another root path still answers for that endpoint.
                         RecordWeb(device, final.Scheme, final.Port, status, login, authScheme);
 
                         // Classification reads the first useful page; later ports only add evidence.
-                        if (device.HttpTitle.Length == 0 && device.HttpServer.Length == 0)
+                        if (classify)
                         {
-                            if (resp.Headers.TryGetValues("Server", out var serverVals))
-                                device.HttpServer = string.Join(", ", serverVals).Trim();
                             // Bounded like HasLoginForm: the body is the device's, up to 256 KB, and a
                             // run of "<title" with no ">" backtracks for seconds on .NET Framework.
                             try
@@ -1836,6 +1836,42 @@ namespace KillerScan.Engine
             scheme.Length is > 0 and <= 32 && scheme.All(c => c < 128 && (char.IsLetterOrDigit(c) || c is '-' or '_'));
 
         private static readonly TimeSpan HtmlScanLimit = TimeSpan.FromMilliseconds(200);
+
+        // The title and login-form checks read at most this much of a page.
+        private const int PageReadLimit = 256 * 1024;
+
+        /// <summary>
+        /// The first <see cref="PageReadLimit"/> bytes of a page as text, in its declared charset or
+        /// UTF-8. A page that stalls is cut off after <paramref name="timeout"/>, and an unreadable
+        /// one reads as empty; Stop still cancels.
+        /// </summary>
+        private static async Task<string> ReadPageStartAsync(HttpContent content, TimeSpan timeout, CancellationToken ct)
+        {
+            var buffer = new byte[PageReadLimit];
+            int total = 0;
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            limit.CancelAfter(timeout);
+            try
+            {
+                using var stream = await content.ReadAsStreamAsync();
+                // .NET Framework's response stream ignores the token, so closing it is what ends a stalled read.
+                using (limit.Token.Register(stream.Dispose))
+                {
+                    while (total < buffer.Length)
+                    {
+                        int read = await stream.ReadAsync(buffer, total, buffer.Length - total, limit.Token);
+                        if (read == 0) break;
+                        total += read;
+                    }
+                }
+            }
+            catch (Exception) when (!ct.IsCancellationRequested) { }
+            ct.ThrowIfCancellationRequested();
+            var encoding = Encoding.UTF8;
+            try { if (content.Headers.ContentType?.CharSet is { Length: > 0 } charset) encoding = Encoding.GetEncoding(charset.Trim('"')); }
+            catch (ArgumentException) { }
+            return encoding.GetString(buffer, 0, total);
+        }
 
         /// <summary>
         /// True when the page has a form with a password field: a sign-in page, which says a
@@ -1917,11 +1953,11 @@ namespace KillerScan.Engine
                 var local = ScanSource.Current?.LocalAddress;
                 ServicePointManager.FindServicePoint(uri).BindIPEndPointDelegate =
                     local == null ? null : (_, _, retry) => BindOnce(local, retry);
-                return await client.SendAsync(request, ct);
+                return await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
             }
             finally { gate.Release(); }
 #else
-            return await client.SendAsync(request, ct);
+            return await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
 #endif
         }
 
