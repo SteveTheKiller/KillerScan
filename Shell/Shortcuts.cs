@@ -123,7 +123,8 @@ namespace KillerScan.Shell
             if (e.Handled) return;
             // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
             if (WhatsNewOwnsKey(e)) return;
-            var modifiers = Keyboard.Modifiers;
+            // Keyboard.Modifiers reads the real keyboard; tests set the scan workspace's override.
+            var modifiers = ScanWorkspace.KeyboardModifiersOverride ?? Keyboard.Modifiers;
             Key key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (HandleHistorySettingsShortcut(key, modifiers)) { e.Handled = true; return; }
             // Let WPF open the focused rail icon's own menu before history's table
@@ -270,7 +271,10 @@ namespace KillerScan.Shell
             // The Locations list owns its keys (Enter, F2, Delete, the menu key); the scan tab would
             // otherwise take F2 and Enter for the selected device first.
             if (LocationsList.IsKeyboardFocusWithin) { LocationList_KeyDown(LocationsList, e); return; }
-            ActiveScan?.HandleKey(e);
+            if (ActiveScan != null) ActiveScan.HandleKey(e);
+            // History and the terminal carry the scan bar, so its keys work there too. A focused
+            // shell returned above and keeps F5, Esc and Ctrl+F for itself.
+            else if (ScanBarRidesAlong && _scanWorkspace!.HandleBarKey(key, modifiers)) e.Handled = true;
         }
 
         // Title-bar "?" button (MainWindow.xaml), matching KillerNotes and KillerPDF.

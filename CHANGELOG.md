@@ -39,6 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Clicking the Services tab while it is already open keeps you on Services, like every other tab, instead of switching to Devices.
 - Stop, or Scan during a device refresh, no longer jumps to Devices from History or the terminal.
 - Deep Scan from the Scan arrow card brings Devices forward from History or the terminal, like Scan.
+- F5, Esc and Ctrl+F work on the scan bar in History and the terminal view, as they do on Devices. A focused terminal still keeps those keys for the shell.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

@@ -93,6 +93,9 @@ namespace KillerScan.Shell
             else if (element is Decorator { Child: FrameworkElement inner } && element is not Control) FitToTitleBar(inner);
         }
 
+        /// <summary>The scan bar is showing on a view that is not the scan's own, such as History or the terminal.</summary>
+        private bool ScanBarRidesAlong => ActiveScan == null && _scanWorkspace != null && !_viewToolbars.ContainsKey(_workspaceView);
+
         private void UpdateViewToolbar()
         {
             // A view with a bar of its own (Keep Alive) shows it. Every other view, the terminal and History

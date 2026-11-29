@@ -37,6 +37,24 @@ namespace KillerScan.Controls
                 // The view tabs are focusable tab surfaces with their own Enter handler.
                 or TabSurfaceBorder;
 
+        /// <summary>
+        /// The scan bar's own keys while it rides on a view that is not the scan's (History, the
+        /// terminal): F5 scans, Esc stops a running scan and Ctrl+F goes to the address box. The
+        /// filter's Ctrl+Shift+F stays with the scan views, where the filter shows.
+        /// </summary>
+        internal bool HandleBarKey(Key key, ModifierKeys modifiers)
+        {
+            Action? action = (key, modifiers) switch
+            {
+                (Key.F5, ModifierKeys.None) => Scan,
+                (Key.Escape, ModifierKeys.None) when IsScanning => Stop,
+                (Key.F, ModifierKeys.Control) => FocusTargets,
+                _ => null,
+            };
+            action?.Invoke();
+            return action != null;
+        }
+
         public void HandleKey(KeyEventArgs e)
         {
             if (e.Handled) return;

@@ -154,6 +154,36 @@ internal static class TitleBarTabsTests
         devices.Remove(parked);
         Invoke(window, "ShowScanView", "devices");
 
+        // The scan bar rides on the terminal view too, so its keys work there while focus is off the shell.
+        var modifierOverride = scanType.GetProperty("KeyboardModifiersOverride", Any)!;
+        var windowKeys = window.GetType().GetMethod("Window_PreviewKeyDown", Any)!;
+        void Press(System.Windows.Input.Key key, System.Windows.Input.ModifierKeys modifiers = System.Windows.Input.ModifierKeys.None)
+        {
+            var args = new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
+                PresentationSource.FromVisual(window)!, 0, key) { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent };
+            modifierOverride.SetValue(null, modifiers);
+            try { windowKeys.Invoke(window, [window, args]); }
+            finally { modifierOverride.SetValue(null, null); }
+        }
+        var targets = (TextBox)scanType.GetMethod("FindName")!.Invoke(scanView, ["SubnetInput"])!;
+        Invoke(window, "NewTerminalView");
+        System.Windows.Input.Keyboard.ClearFocus();
+        targets.Text = "192.0.2.0/24"; targets.Select(0, 0);
+        Press(System.Windows.Input.Key.F, System.Windows.Input.ModifierKeys.Control);
+        if (targets.SelectionLength != targets.Text.Length)
+            Failures.Add("Ctrl+F in the terminal view did not go to the scan bar's address box.");
+        var running = new System.Threading.CancellationTokenSource();
+        session.GetType().GetProperty("Cts")!.SetValue(session, running);
+        Press(System.Windows.Input.Key.Escape);
+        session.GetType().GetProperty("Cts")!.SetValue(session, null);
+        if (!running.IsCancellationRequested) Failures.Add("Esc in the terminal view did not stop the running scan.");
+        if (Shown() != "terminal") Failures.Add($"Esc moved the terminal view to {Shown()}.");
+        System.Windows.Input.Keyboard.ClearFocus();
+        targets.Text = "";
+        Press(System.Windows.Input.Key.F5);
+        if (Shown() != "scan") Failures.Add($"F5 in the terminal view did not start a scan; the view stayed on {Shown()}.");
+        Invoke(window, "ShowScanView", "devices");
+
         CheckTile(window, enabled: true, on: true, "tabs on top");
 
         // A wider view bar measured at a larger app size or in a longer language must not keep the tabs out of the
