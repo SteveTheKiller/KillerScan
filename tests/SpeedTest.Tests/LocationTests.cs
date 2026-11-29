@@ -828,6 +828,15 @@ internal static class LocationTests
         KillerScan.Features.Cli.CliRunner.RecordToLocation(data, "10.1.0.0/24", "10.1.0.0/24", devices, quick: false, err, quiet: true, keyed: false, skipped);
         Require(Equals(data.History.Entries.Last().Options, skipped), "History records the checks a command-line scan skipped.");
 
+        // A quick scan never probes hosts, so SNMP and NetBIOS never run either. A full scan that
+        // skips only the port checks still asks SNMP and NetBIOS, so the quick run is not its baseline.
+        KillerScan.Features.Cli.CliRunner.RecordToLocation(data, "10.1.0.0/24", "10.1.0.0/24", devices, quick: true, err, quiet: true, keyed: false);
+        var quickRun = data.History.Entries.Last();
+        Require(quickRun.Options is { Snmp: false, Netbios: false },"History records that a quick scan asked no SNMP or NetBIOS.");
+        KillerScan.Features.Cli.CliRunner.RecordToLocation(data, "10.1.0.0/24", "10.1.0.0/24", devices, quick: false, err, quiet: true, keyed: false,
+            new ScanOptions().Without("ports,http,tls,ssh"));
+        Require(!quickRun.IsBaselineFor(data.History.Entries.Last()), "A quick scan is not the baseline for a full scan that skips only the port checks.");
+
         var ethernet = new ScanBinding("Ethernet", System.Net.IPAddress.Parse("192.168.1.5"), 24);
         var wifi = new ScanBinding("Wi-Fi", System.Net.IPAddress.Parse("10.0.0.7"), 24);
         var adapters = new[] { ethernet, wifi };

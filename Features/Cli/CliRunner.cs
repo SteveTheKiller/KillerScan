@@ -226,9 +226,10 @@ namespace KillerScan.Features.Cli
             IReadOnlyList<NetworkDevice> devices, bool quick, TextWriter err, bool quiet, bool keyed, ScanOptions? scanOptions = null,
             string adapter = "", ScanNetwork? network = null)
         {
-            // A quick scan checks no ports, so it never becomes the baseline for a full one.
+            // A quick scan never probes a host, so it runs none of the probe checks and never
+            // becomes the baseline for a full one that skips only some of them.
             var options = scanOptions ?? new ScanOptions();
-            if (quick) options = options.Without("ports,http,tls,ssh");
+            if (quick) options = options.Without("ports,http,tls,ssh,snmp,netbios");
             var history = location.History;
             if (!history.Record(caption, targets, devices, ScanCompletion.Complete, options, deep: false, adapter, network).Saved)
                 err.WriteLine(PaintErr("Warning: the scan could not be saved to history - " + Flatten(history.SaveError), AnsiBad));

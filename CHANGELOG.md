@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - After a Location is renamed, its card shows the new name at the top, as the Location button does.
 - The view tabs come back up into the title bar after the app size goes down or the language changes, instead of staying in their own row until a restart. They also drop to their own row as soon as a wider scan bar needs the space, instead of covering it until the window is resized.
 - `killerscan /diagnose` gives up on reverse DNS after 3 seconds, so an unreachable DNS server no longer holds the whole report.
+- A `killerscan scan /quick` run is no longer the baseline for a full scan run with `/skip ports,http,tls,ssh`, which still checks SNMP and NetBIOS.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
