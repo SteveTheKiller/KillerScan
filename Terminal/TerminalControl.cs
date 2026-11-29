@@ -269,6 +269,7 @@ namespace KillerScan.Terminal
         private void Drain(bool complete = false)
         {
             int previousHistory = _buf.ScrollbackCount;
+            long previousTrimmed = _buf.TrimmedLines;
             int budget = complete ? int.MaxValue : 262144;
             while (budget > 0)
             {
@@ -283,8 +284,33 @@ namespace KillerScan.Terminal
                 _parser.Feed(chunk, chunk.Length);
                 budget -= chunk.Length;
             }
-            if (_scroll > 0) _scroll += _buf.ScrollbackCount - previousHistory;
+            FollowHistory(previousHistory, previousTrimmed);
             if (_buf.Version != _drawnVersion) InvalidateVisual();
+        }
+
+        /// <summary>
+        /// The scroll offset that keeps a scrolled-back view on the same line after output or a resize. The line's index
+        /// drops by the lines trimmed off the top, so the offset grows by the net change plus the trim. A view whose line
+        /// was trimmed away rests at the oldest line left; a live view (0) stays live.
+        /// </summary>
+        internal static int Rebase(int scroll, int countBefore, long trimmedBefore, TerminalBuffer buf)
+        {
+            if (scroll <= 0) return 0;
+            long moved = (long)scroll + buf.ScrollbackCount - countBefore + (buf.TrimmedLines - trimmedBefore);
+            return (int)Math.Max(0, Math.Min(buf.ScrollbackCount, moved));
+        }
+
+        /// <summary>A buffer line index after <paramref name="trimmed"/> lines left the top, never above the first line.</summary>
+        internal static int ShiftLine(int line, long trimmed) => (int)Math.Max(0, line - trimmed);
+
+        // Moves the scroll offset and the selection with the text they point at after the buffer changed.
+        private void FollowHistory(int countBefore, long trimmedBefore)
+        {
+            _scroll = Rebase(_scroll, countBefore, trimmedBefore, _buf);
+            long trimmed = _buf.TrimmedLines - trimmedBefore;
+            if (trimmed <= 0) return;
+            _selAnchorLine = ShiftLine(_selAnchorLine, trimmed);
+            _selHeadLine = ShiftLine(_selHeadLine, trimmed);
         }
 
         /// <summary>
@@ -397,8 +423,9 @@ namespace KillerScan.Terminal
             if (cols != _buf.Cols || rows != _buf.Rows)
             {
                 int previousHistory = _buf.ScrollbackCount;
+                long previousTrimmed = _buf.TrimmedLines;
                 _buf.Resize(cols, rows);
-                if (_scroll > 0) _scroll += _buf.ScrollbackCount - previousHistory;
+                FollowHistory(previousHistory, previousTrimmed);
                 _pty?.Resize((short)cols, (short)rows);
                 InvalidateVisual();
             }

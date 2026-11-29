@@ -83,7 +83,29 @@ internal static class TerminalUnicodeTests
         Require(Enumerable.Range(cleared.ScrollbackCount, 2).All(r => cleared.LineAt(r).All(cell => cell.Ch == 0)),
             "Clearing the screen leaves no stale text beyond the visible width.");
         Console.WriteLine("PASS: erasing after a narrowing resize clears hidden columns too.");
+
+        // A batch trim at the scrollback limit must not drag a scrolled-back view toward live or past the end.
+        var history = new TerminalBuffer(8, 2) { ScrollbackLimit = 50 }; var historyFeed = new VtParser(history);
+        int n = 0;
+        while (history.ScrollbackCount < 562) Write(historyFeed, "L" + n++ + "\r\n");
+        int scroll = 5;
+        string anchor = Text(history.LineAt(history.ScrollbackCount - scroll));
+        int countBefore = history.ScrollbackCount; long trimmedBefore = history.TrimmedLines;
+        for (int i = 0; i < 3; i++) Write(historyFeed, "L" + n++ + "\r\n");
+        Require(history.TrimmedLines > trimmedBefore, "The test pushes the buffer through a batch trim.");
+        scroll = TerminalControl.Rebase(scroll, countBefore, trimmedBefore, history);
+        Require(scroll > 0 && scroll <= history.ScrollbackCount && Text(history.LineAt(history.ScrollbackCount - scroll)) == anchor,
+            "The scrolled-back view keeps showing " + anchor + " after a trim, scroll " + scroll + " of " + history.ScrollbackCount);
+        // When the line the view sat on is trimmed away, the view stops at the top of what is left.
+        countBefore = history.ScrollbackCount; trimmedBefore = history.TrimmedLines; scroll = 40;
+        for (int i = 0; i < 600; i++) Write(historyFeed, "L" + n++ + "\r\n");
+        scroll = TerminalControl.Rebase(scroll, countBefore, trimmedBefore, history);
+        Require(scroll == history.ScrollbackCount, "A view whose line was trimmed rests at the oldest line: " + scroll + " of " + history.ScrollbackCount);
+        Require(TerminalControl.Rebase(0, countBefore, trimmedBefore, history) == 0, "A live view stays live.");
+        Require(TerminalControl.ShiftLine(600, 513) == 87 && TerminalControl.ShiftLine(10, 513) == 0, "A selection moves with its trimmed text.");
+        Console.WriteLine("PASS: a scrolled-back view and selection hold their line through a scrollback trim.");
     }
+    private static string Text(Cell[] line) => new string(line.Where(c => c.Ch > 0).Select(c => (char)c.Ch).ToArray());
     private static void Write(VtParser parser, string text)
     { byte[] bytes = Encoding.UTF8.GetBytes(text); parser.Feed(bytes, bytes.Length); }
     private static void Require(bool value, string message)

@@ -49,9 +49,15 @@ namespace KillerScan.Terminal
         private void TrimScrollback()
         {
             // Written as a difference: ScrollbackLimit + 512 overflows when the limit is int.MaxValue.
-            if (_scrollback.Count - ScrollbackLimit > 512)
-                _scrollback.RemoveRange(0, _scrollback.Count - ScrollbackLimit);
+            if (_scrollback.Count - ScrollbackLimit <= 512) return;
+            int cut = _scrollback.Count - ScrollbackLimit;
+            _scrollback.RemoveRange(0, cut);
+            TrimmedLines += cut;
         }
+
+        /// <summary>History lines dropped off the top so far. A scrolled-back view or a selection holds a line by
+        /// its index, so it moves up by however many lines were trimmed in between.</summary>
+        public long TrimmedLines { get; private set; }
 
         public int ScrollbackCount => _scrollback.Count;
 
