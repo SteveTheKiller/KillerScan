@@ -798,14 +798,13 @@
                     <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v1.5.2"
                                Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"
-                               kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"
-                               MouseLeftButtonUp="VersionLabel_Click"/>
+                               kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"/>
                     <!-- Shown only when running from outside the installed location; opens the install dialog.
-                         Labelled for the state it reports, and the tooltip says what clicking it does. The
-                         compiled XAML adds the Click handler with AddHandler and never runs AddClickHandler, so
-                         IsLink is set here too: it hooks the press and release that raise Click. -->
+                         Labelled for the state it reports, and the tooltip says what clicking it does. Its click,
+                         like the version's, is wired in MainWindow's constructor with FooterLink.AddClickHandler:
+                         the markup compiler drops kfc:FooterLink.Click written here, without an error. -->
                     <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
-                               ToolTip="{DynamicResource Str_TT_Portable}" kfc:FooterLink.IsLink="True" kfc:FooterLink.Click="Install_Click"
+                               ToolTip="{DynamicResource Str_TT_Portable}" kfc:FooterLink.IsLink="True"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->

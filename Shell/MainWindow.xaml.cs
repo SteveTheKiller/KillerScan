@@ -44,6 +44,12 @@ namespace KillerScan.Shell
             // inside the window, above the footer, and just to the right of the icon rail.
             FlyoutPlacement.UsePane(DevicesPane, RootGrid);
             _portableBadge = (TextBlock)FindName("PortableBadge")!;
+            // In code, not XAML: the markup compiler drops kfc:FooterLink.Click without an error.
+            // The kit's About.cs takes mouse button arguments; FooterLink's Click also comes from Enter and Space.
+            KillerFamily.Controls.FooterLink.AddClickHandler(VersionLabel, (sender, e) =>
+                VersionLabel_Click(sender, new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice,
+                    System.Environment.TickCount, System.Windows.Input.MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonUpEvent }));
+            KillerFamily.Controls.FooterLink.AddClickHandler(_portableBadge, Install_Click);
             _grainBrush    = (ImageBrush)FindName("GrainBrush")!;
 
             OuiLookup.Load();

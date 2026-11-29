@@ -121,6 +121,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--locations-sidebar" })) { HistoryUiTests.Isolated = LocationsSidebarTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--trash-polka-surfaces" })) { HistoryUiTests.Isolated = TrashPolkaSurfaceTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--footer-links" })) { HistoryUiTests.Isolated = FooterLinkTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--whats-new-card" })) { HistoryUiTests.Isolated = WhatsNewCardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--title-tabs" })) { HistoryUiTests.Isolated = TitleBarTabsTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--site-shots" })) { HistoryUiTests.Isolated = SiteShots.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

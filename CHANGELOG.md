@@ -69,7 +69,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
 - KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
+- The version, PORTABLE and copyright links in the footer take the theme's main text color under the pointer, with no underline, and turn red while clicked. Tab reaches each of them, and Enter or Space clicks it.
 - Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
 - Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them, and sink when pressed.
 - Under 98SE, the main button is Windows 98 gray with black text instead of the accent color, and it sinks when pressed like the others. The button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
