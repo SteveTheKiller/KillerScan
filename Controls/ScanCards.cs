@@ -50,9 +50,6 @@ internal static class ScanCards
     /// <summary>A new card at the three-across width.</summary>
     public static ContextMenu Menu() => CardBuilder.Menu(Width);
 
-    /// <summary>A card header's icon in the accent: the glyph of the button, tab or thing the card belongs to.</summary>
-    public static FrameworkElement Icon(string glyph) => CardBuilder.HeaderGlyph(glyph, "PrimaryBrush");
-
     /// <summary>
     /// Hangs a card 2px under a title-bar button with its left edge on the button's, like a dropdown.
     /// The offsets cancel the menu template's shadow halo (22 at the sides, 18 above).

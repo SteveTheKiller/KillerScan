@@ -149,7 +149,7 @@ namespace KillerScan.Shell
         {
             if (_sidebarCard == null) return;
             var card = ScanCards.Prepare(_sidebarCard);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_Sidebar_Title"), Loc("Str_Sidebar_Side"), icon: ScanCards.Icon(_sidebarRight ? "" : "")));
+            card.Items.Add(ScanCards.Header(card, Loc("Str_Sidebar_Title"), Loc("Str_Sidebar_Side")));
             card.Items.Add(ScanCards.Grid(card, new[] { SidebarSide.Left, SidebarSide.Right }.Select(side =>
                 new KillerFamily.Controls.CardTile(side == SidebarSide.Right ? "" : "", Loc(side.StringKey()),
                     side == SidebarSide.Right ? "Alt+Shift+Right" : "Alt+Shift+Left",

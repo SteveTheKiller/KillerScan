@@ -125,7 +125,7 @@ namespace KillerScan.Controls
         internal void PrepareExportCard(string context)
         {
             var card = ScanCards.Prepare(ExportCard);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_Card_Export"), "", icon: ScanCards.Icon("")));
+            card.Items.Add(ScanCards.Header(card, Loc("Str_Card_Export"), ""));
             CardTile Tile(string id, string glyph, string key, string keys, RoutedEventHandler handler) =>
                 new(glyph, Loc(key), keys, () => handler(this, new RoutedEventArgs()), false, true) { Id = id };
             List<CardTile> tiles = context switch

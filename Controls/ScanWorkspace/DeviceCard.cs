@@ -116,7 +116,7 @@ namespace KillerScan.Controls
         /// topology map, or Other's for a type that list does not name.</summary>
         private static FrameworkElement DeviceHeaderIcon(NetworkDevice device) => DeviceHeaderIcon(device.DeviceType);
 
-        internal static FrameworkElement DeviceHeaderIcon(string type)
+        private static FrameworkElement DeviceHeaderIcon(string type)
         {
             string glyph = DeviceTypes.FirstOrDefault(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase)).Glyph
                 ?? DeviceTypes.First(t => t.Type == "Other").Glyph;

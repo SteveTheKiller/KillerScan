@@ -22,7 +22,7 @@ namespace KillerScan.Shell
         {
             bool canShowAll = LocationService.Loaded && !DemoData.Enabled && LocationService.Items.Count > 0;
             var card = ScanCards.Prepare(HistoryButton.ContextMenu);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_History_Title"), Loc("Str_History_Show"), icon: ScanCards.Icon("")));
+            card.Items.Add(ScanCards.Header(card, Loc("Str_History_Title"), Loc("Str_History_Show")));
             card.Items.Add(ScanCards.Grid(card,
                 new[]
                 {
@@ -159,7 +159,7 @@ namespace KillerScan.Shell
             var card = ScanCards.Prepare(HistoryList.ContextMenu);
             string when = entry.ScannedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
             card.Items.Add(ScanCards.Header(card, entry.DisplayName, entry.DisplayName == entry.Target ? when : when + "  ·  " + entry.Target,
-                Loc("Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry, icon: ScanCards.Icon("")));
+                Loc("Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
             bool devices = entry.Devices.Count > 0;
             card.Items.Add(ScanCards.Grid(card, new[]
             {

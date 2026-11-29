@@ -63,7 +63,7 @@ namespace KillerScan.Controls
             var menu = TopologyOrderButton.ContextMenu;
             if (menu == null) return;
             var card = ScanCards.Prepare(menu);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_Topology_Settings"), Loc("Str_Topology_Order"), icon: ScanCards.Icon("")));
+            card.Items.Add(ScanCards.Header(card, Loc("Str_Topology_Settings"), Loc("Str_Topology_Order")));
             var order = new[]
             {
                 (TopologyOrder.Role, "Str_Topology_Role", "Ctrl+1", "\uE902"), (TopologyOrder.Type, "Str_Col_Type", "Ctrl+2", "\uE8FD"),
