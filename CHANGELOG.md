@@ -52,6 +52,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A dialog's title bar icon sits as far from the top as from the left, so it reads square in the corner on every theme and app size.
 - Under 98SE, History settings and Terminal font show the app icon in their title bars, and their title bars sit inside the window frame instead of under its edge. Their titles read "KillerScan - History settings" and "KillerScan - Font and size".
 - Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
+- A device with no DNS, mDNS or NetBIOS name takes the host name from its own TLS certificate, such as a Proxmox node's, when that name is a single label or ends in a private suffix like .internal or .lan.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

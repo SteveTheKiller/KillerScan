@@ -910,6 +910,40 @@ namespace KillerScan.Engine
                 device.Hostname = lookup.Ptr;
         }
 
+        // Suffixes kept for private networks, so a name under one is the host's own and never a vendor's site.
+        private static readonly string[] PrivateNameSuffixes =
+            [".internal", ".lan", ".local", ".home", ".home.arpa", ".localdomain", ".intranet", ".corp", ".private"];
+
+        /// <summary>
+        /// The host name in a TLS certificate's subject, for the last resort once reverse DNS, mDNS and NetBIOS
+        /// have no name: a Proxmox node with no DNS record still serves a certificate for itself on 8006. Only a
+        /// single label or a name under a private suffix counts, so a vendor's default certificate for its
+        /// public site never names a device; localhost, wildcards and addresses never count either.
+        /// </summary>
+        internal static string CertificateHostName(string? subject)
+        {
+            if (string.IsNullOrEmpty(subject)) return string.Empty;
+            var match = System.Text.RegularExpressions.Regex.Match(subject, @"(?:^|,)\s*CN=(""(?:[^""]|"""")*""|[^,]*)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (!match.Success) return string.Empty;
+            string name = match.Groups[1].Value.Trim().Trim('"').TrimEnd('.');
+            if (name.Length == 0 || name.Length > 253 || IPAddress.TryParse(name, out _)) return string.Empty;
+            if (!System.Text.RegularExpressions.Regex.IsMatch(name,
+                @"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$"))
+                return string.Empty;
+            string lower = name.ToLowerInvariant();
+            if (lower is "localhost" or "localhost.localdomain") return string.Empty;
+            bool single = name.IndexOf('.') < 0;
+            return single || PrivateNameSuffixes.Any(suffix => lower.EndsWith(suffix, StringComparison.Ordinal)) ? name : string.Empty;
+        }
+
+        // The certificate's name, when nothing else named the device.
+        private static void NameFromCertificate(NetworkDevice device)
+        {
+            if (string.IsNullOrEmpty(device.Hostname) && CertificateHostName(device.TlsSubject) is { Length: > 0 } name)
+                device.Hostname = name;
+        }
+
         private static Task<string> ResolveMacAsync(IPAddress address, CancellationToken ct) =>
             ResolveMacAsync(address, NativeMacSlots, ct);
 
@@ -1070,6 +1104,7 @@ namespace KillerScan.Engine
             if (string.IsNullOrEmpty(device.Hostname) && !string.IsNullOrEmpty(device.NetbiosName))
                 device.Hostname = device.NetbiosName;
             PreferCorroboratedPtr(device, lookup, mdnsName);
+            NameFromCertificate(device);
 
             // Classify device type using weighted scoring over all signals.
             Finish(device);
@@ -1184,6 +1219,7 @@ namespace KillerScan.Engine
             if (string.IsNullOrEmpty(device.Hostname) && !string.IsNullOrEmpty(device.NetbiosName))
                 device.Hostname = device.NetbiosName;
             PreferCorroboratedPtr(device, lookup, mdnsName);
+            NameFromCertificate(device);
 
             Finish(device);
             return device;

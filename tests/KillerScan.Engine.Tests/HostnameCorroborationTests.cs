@@ -17,6 +17,22 @@ internal static class HostnameCorroborationTests
         Require(!NetworkScanner.PtrMatchesDeviceName("", "XCc12789", ""),
             "An empty PTR never matches.");
         Console.WriteLine("PASS: an unconfirmed PTR names a device only when the device agrees.");
+
+        // The subject chromedome, a Proxmox node with no DNS record, serves on 8006.
+        Require(NetworkScanner.CertificateHostName("CN=chromedome.internal, O=Proxmox Virtual Environment, OU=PVE Cluster Node")
+            == "chromedome.internal", "A Proxmox node's own certificate names it.");
+        Require(NetworkScanner.CertificateHostName("O=Synology Inc., CN=synology") == "synology",
+            "A single-label CN anywhere in the subject names the device.");
+        Require(NetworkScanner.CertificateHostName("CN=nas.home.arpa") == "nas.home.arpa", "A name under home.arpa counts.");
+        Require(NetworkScanner.CertificateHostName("CN=www.routerlogin.net, O=NETGEAR") == "",
+            "A vendor's public site never names a device.");
+        Require(NetworkScanner.CertificateHostName("CN=*.example.lan") == "", "A wildcard never names a device.");
+        Require(NetworkScanner.CertificateHostName("CN=localhost") == "", "localhost never names a device.");
+        Require(NetworkScanner.CertificateHostName("CN=192.168.8.6") == "", "An address never names a device.");
+        Require(NetworkScanner.CertificateHostName("CN=Proxmox Virtual Environment") == "", "Words with spaces never name a device.");
+        Require(NetworkScanner.CertificateHostName("O=Acme") == "" && NetworkScanner.CertificateHostName("") == "",
+            "A subject with no CN names nothing.");
+        Console.WriteLine("PASS: a certificate names a device only with its own private host name.");
         return Task.CompletedTask;
     }
 
