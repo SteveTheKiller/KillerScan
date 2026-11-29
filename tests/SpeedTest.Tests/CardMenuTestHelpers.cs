@@ -65,6 +65,47 @@ internal static class CardMenuTestHelpers
         return actions;
     }
 
+    /// <summary>
+    /// The tiles a FlyoutTiles tile opens, as the kit holds them on the tile's cell. Running one runs exactly what
+    /// a click on it in the open tile card does.
+    /// </summary>
+    internal static IReadOnlyList<KillerFamily.Controls.CardTile> FlyoutTiles(Button tile) =>
+        Owner(tile).FlyoutTiles?.SelectMany(group => group).ToList()
+            ?? throw new System.InvalidOperationException(tile.Uid + " opens no tile card.");
+
+    /// <summary>The menu rows a Flyout tile opens, as the kit holds them on the tile's cell.</summary>
+    internal static IReadOnlyList<MenuItem> FlyoutRows(Button tile) =>
+        Owner(tile).Flyout?.OfType<MenuItem>().ToList()
+            ?? throw new System.InvalidOperationException(tile.Uid + " opens no flyout.");
+
+    /// <summary>
+    /// The small card a flyout tile opens, built exactly as the kit builds it on the tile's click, without opening it,
+    /// so a test can render what the user sees beside the tile.
+    /// </summary>
+    internal static ContextMenu OpenedFlyout(ContextMenu card, Button tile)
+    {
+        var builder = typeof(KillerFamily.Controls.CardTile).Assembly.GetType("KillerFamily.Controls.CardBuilder", true)!;
+        const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        var owner = Owner(tile);
+        object result = owner.FlyoutTiles is { } groups
+            ? builder.GetMethod("TileGridFlyout", Private)!.Invoke(null,
+                new object[] { card, tile, System.Windows.Automation.AutomationProperties.GetName(tile), groups })!
+            : builder.GetMethod("TileFlyout", Private)!.Invoke(null, new object[] { card, tile, owner.Flyout! })!;
+        return (ContextMenu)result;
+    }
+
+    private static KillerFamily.Controls.CardTile Owner(Button tile)
+    {
+        var builder = typeof(KillerFamily.Controls.CardTile).Assembly.GetType("KillerFamily.Controls.CardBuilder", true)!;
+        var property = (DependencyProperty)builder.GetField("TileProperty",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)!;
+        DependencyObject? element = tile;
+        while (element != null && element.GetValue(property) is not KillerFamily.Controls.CardTile)
+            element = System.Windows.Media.VisualTreeHelper.GetParent(element) ?? LogicalTreeHelper.GetParent(element);
+        return element?.GetValue(property) as KillerFamily.Controls.CardTile
+            ?? throw new System.InvalidOperationException(tile.Uid + " carries no card tile.");
+    }
+
     /// <summary>Runs an action the way a click does, for a row or a card button.</summary>
     internal static void Click(FrameworkElement action) =>
         action.RaiseEvent(new RoutedEventArgs(action is MenuItem ? MenuItem.ClickEvent : ButtonBase.ClickEvent, action));

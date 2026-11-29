@@ -283,7 +283,9 @@ internal static class ReleaseUiTests
         workspace.SetView("services");
         Render(root, 1200, 780);
         CheckServiceMenu(workspace, root, output);
-        CheckDeviceCard(workspace);
+        // In English, so the card shot it saves reads the way the release notes describe it.
+        Locale("EnUS");
+        CheckDeviceCard(workspace, output);
         workspace.SetView("topology");
         Render(root, 1200, 780);
         string svg = (string)workspace.GetType().GetMethod("BuildTopologySvg", Instance)!.Invoke(workspace, null)!;
@@ -333,7 +335,7 @@ internal static class ReleaseUiTests
     // The device card: its header names the right-clicked device (or counts a selection), every
     // quick button and chip shows its shortcut, nothing is live with no device selected, and a
     // button runs the same action its old menu row did.
-    private static void CheckDeviceCard(KillerScan.Controls.ScanWorkspace workspace)
+    private static void CheckDeviceCard(KillerScan.Controls.ScanWorkspace workspace, string output)
     {
         var type = workspace.GetType();
         var grid = (DataGrid)workspace.FindName("ResultsGrid");
@@ -353,20 +355,56 @@ internal static class ReleaseUiTests
         {
             load.Invoke(workspace, new object?[] { "192.0.2.0/24", new[] { named, other }, null });
             // The tiles a single device offers, each carrying its shortcut; the lists open from flyout tiles.
-            string[] keyed = ["Browser", "Ping", "Diagnose", "Watch", "Rdp", "Ssh", "SshAs", "CopyIp", "CopyMac", "CopyHost",
+            string[] keyed = ["Browser", "Ping", "Diagnose", "Watch", "Rdp", "Ssh", "SshAs",
                 "Rename", "ClearName", "Trust", "ClearOverride", "WhyType"];
+            // Clear Name and Clear Type only light when there is a name or a hand-picked type to clear.
+            string[] live = keyed.Except(["ClearName", "ClearOverride"]).Append("Copy").ToArray();
             List<Button> Tiles() => CardMenuTestHelpers.CardButtons(menu).OfType<Button>().Where(b => b.Uid.Length > 0).ToList();
+            string[] CopyGestures() => CardMenuTestHelpers.FlyoutRows(Tiles().Single(b => b.Uid == "Copy"))
+                .Select(row => row.InputGestureText).Where(keys => keys.Length > 0).ToArray();
 
             grid.SelectedItems.Clear();
             prepare.Invoke(workspace, null);
             Require(keyed.All(id => Tiles().Any(b => b.Uid == id && !string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(b)))),
                 "The device card has a tile with its shortcut for every device action.");
-            Require(Tiles().Where(b => keyed.Contains(b.Uid)).All(b => !b.IsEnabled), "With no device selected, no device tile is live.");
+            Require(!Tiles().Any(b => b.Uid is "CopyIp" or "CopyMac" or "CopyHost") && Tiles().Count(b => b.Uid == "Copy") == 1,
+                "Copying lives on one Copy tile, not three.");
+            Require(Tiles().Where(b => live.Contains(b.Uid)).All(b => !b.IsEnabled), "With no device selected, no device tile is live.");
 
             grid.SelectedItem = named; grid.CurrentItem = named;
             prepare.Invoke(workspace, null);
-            Require(HeaderText(menu) == "card-test" && Tiles().Where(b => keyed.Contains(b.Uid)).All(b => b.IsEnabled),
-                "The card is titled with the device's name and its tiles are live.");
+            Require(HeaderText(menu) == "card-test" && Tiles().Where(b => live.Contains(b.Uid)).All(b => b.IsEnabled),
+                "The card is titled with the device's name and its tiles are live: '" + HeaderText(menu) + "', dead: "
+                + string.Join(", ", Tiles().Where(b => live.Contains(b.Uid) && !b.IsEnabled).Select(b => b.Uid)));
+            Require(CopyGestures().SequenceEqual(new[] { "Ctrl+C", "Ctrl+Shift+C", "Ctrl+Alt+C" }),
+                "The Copy tile offers the IP address, MAC address and hostname with their shortcuts.");
+            {
+                // The card and the Copy card it opens, side by side, as the user sees them.
+                var copyTile = Tiles().Single(b => b.Uid == "Copy");
+                var copyRows = CardMenuTestHelpers.OpenedFlyout(menu, copyTile);
+                var cardRows = menu.Items.Cast<object>().ToArray();
+                menu.Items.Clear();
+                var cardPanel = new StackPanel { Width = 300, VerticalAlignment = VerticalAlignment.Top };
+                foreach (UIElement row in cardRows) cardPanel.Children.Add(row);
+                var flyoutRows = copyRows.Items.Cast<object>().ToArray();
+                copyRows.Items.Clear();
+                var flyoutPanel = new StackPanel { MinWidth = 220, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(4, 0, 0, 0) };
+                foreach (UIElement row in flyoutRows) flyoutPanel.Children.Add(row);
+                var pair = new StackPanel { Orientation = Orientation.Horizontal, Background = (Brush)Application.Current.FindResource("MenuBackgroundBrush") };
+                pair.Children.Add(cardPanel);
+                pair.Children.Add(flyoutPanel);
+                SaveScaled(pair, 560, 520, output, "DeviceCardCopy");
+                pair.Children.Clear();
+                cardPanel.Children.Clear();
+                foreach (var row in cardRows) menu.Items.Add(row);
+                flyoutPanel.Children.Clear();
+            }
+            grid.SelectedItems.Clear();
+            grid.SelectedItem = other; grid.CurrentItem = other;
+            prepare.Invoke(workspace, null);
+            Require(CopyGestures().SequenceEqual(new[] { "Ctrl+C" }), "A device with no MAC or hostname offers only its IP address to copy.");
+            grid.SelectedItems.Clear();
+            grid.SelectedItem = named; grid.CurrentItem = named;
             raised = null;
             CardMenuTestHelpers.Click(CardMenuTestHelpers.Actions(menu)["Ping"]);
             Require(raised?.Device == named && raised.Action == "Ping", "The Ping button runs Ping on the selected device.");
@@ -392,8 +430,10 @@ internal static class ReleaseUiTests
         while (pending.Count > 0)
         {
             var current = pending.Pop();
-            if (current is TextBlock text) return text.Text;
-            if (current is DependencyObject d)
+            // The header icon (CardBuilder.HeaderGlyph) is a TextBlock too, in the icon font; the title is the first
+            // TextBlock after it.
+            if (current is TextBlock text && text.FontFamily?.Source != "Segoe MDL2 Assets") return text.Text;
+            if (current is DependencyObject d and not TextBlock)
                 foreach (var child in LogicalTreeHelper.GetChildren(d).Cast<object>().Reverse()) pending.Push(child);
         }
         return "";
@@ -556,10 +596,32 @@ internal static class ReleaseUiTests
             Require(orderField.GetValue(workspace)!.ToString() == order,
                 "Topology grouping choices apply independently of appearance settings.");
         }
+        // Pattern and Orientation open tile cards: one tile per choice, each with its own glyph, the current one filled.
+        var expected = new Dictionary<string, string[]>
+        {
+            ["Pattern"] = new[] { "Hierarchy", "Radial", "Ring", "Grid", "Lanes" },
+            ["Orientation"] = new[] { "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft" }
+        };
+        foreach (var setting in expected)
+            foreach (string value in setting.Value)
+            {
+                workspace.PrepareTopologyCard();
+                var tiles = CardMenuTestHelpers.FlyoutTiles(CardMenuTestHelpers.Tile(settings, setting.Key)!);
+                Require(tiles.Select(tile => tile.Id).SequenceEqual(setting.Value.Select(v => setting.Key + v)) &&
+                    tiles.Select(tile => tile.Glyph).Distinct().Count() == tiles.Count &&
+                    tiles.All(tile => tile.Caption.Length > 0 && !tile.Caption.StartsWith("Str_")),
+                    setting.Key + " opens one captioned tile per choice, each with its own glyph.");
+                tiles.Single(tile => tile.Id == setting.Key + value).Run!();
+                workspace.PrepareTopologyCard();
+                var after = CardMenuTestHelpers.FlyoutTiles(CardMenuTestHelpers.Tile(settings, setting.Key)!);
+                Require(options[setting.Key] == value && after.Count(tile => tile.Checked == true) == 1 &&
+                    after.Single(tile => tile.Checked == true).Id == setting.Key + value,
+                    "Topology choice applies and stays checked: " + setting.Key + "=" + value);
+            }
         MenuItem[] OptionRows()
         {
             workspace.PrepareTopologyCard();
-            return new[] { "Pattern", "Orientation", "NodeScale", "Font", "FontSize" }
+            return new[] { "NodeScale", "Font", "FontSize" }
                 .SelectMany(id => KillerScan.Controls.ScanCards.GetFlyoutRows(CardMenuTestHelpers.Tile(settings, id)!)!.OfType<MenuItem>()).ToArray();
         }
         foreach (string tag in OptionRows().Select(item => (string)item.Tag).ToArray())
@@ -585,11 +647,47 @@ internal static class ReleaseUiTests
         Require(positions.ContainsKey(ip), "Toggling connections preserves manually positioned devices.");
         reset.Invoke(workspace, new object[] { workspace, new RoutedEventArgs() });
         int combinations = 0;
-        foreach (string pattern in new[] { "Hierarchy", "Radial" })
-            foreach (string orientation in new[] { "Vertical", "Horizontal" })
+        // Box size scales the cards themselves: a card at 200% is twice the size of the same card at 100%.
+        Size CardAt(string scale)
+        {
+            options["NodeScale"] = scale;
+            type.GetMethod("RefreshTopology", Instance)!.Invoke(workspace, null);
+            var card = canvas.Children.OfType<Border>().First(node => node.Tag != null);
+            return new Size(card.Width, card.Height);
+        }
+        Size normal = CardAt("100"), doubled = CardAt("200"), small = CardAt("75");
+        Require(doubled.Width >= normal.Width * 1.85 && doubled.Height >= normal.Height * 1.85 &&
+            small.Width < normal.Width && small.Height < normal.Height,
+            "Box size scales the cards: 75% " + small + ", 100% " + normal + ", 200% " + doubled + ".");
+        options["NodeScale"] = "100";
+        // Bottom to top mirrors top to bottom: the gateway sits below the network card instead of above it.
+        double GatewayOffset(string orientation)
+        {
+            options["Orientation"] = orientation;
+            type.GetMethod("RefreshTopology", Instance)!.Invoke(workspace, null);
+            var cards = canvas.Children.OfType<Border>().ToList();
+            Point Middle(Border b) => new(Canvas.GetLeft(b) + b.Width / 2, Canvas.GetTop(b) + b.Height / 2);
+            var network = cards.Single(node => node.Tag == null && ((TextBlock)((StackPanel)node.Child).Children[0]).Text == (string)Application.Current.FindResource("Str_Topology_Network"));
+            var gateway = cards.First(node => ((TextBlock)((StackPanel)node.Child).Children[0]).Text == (string)Application.Current.FindResource("Str_Lbl_Gateway"));
+            var delta = Middle(gateway) - Middle(network);
+            return orientation.StartsWith("Horizontal") ? delta.X : delta.Y;
+        }
+        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring" })
+        {
+            options["Pattern"] = pattern;
+            Require(GatewayOffset("Vertical") < 0 && GatewayOffset("VerticalUp") > 0 &&
+                GatewayOffset("Horizontal") < 0 && GatewayOffset("HorizontalLeft") > 0,
+                pattern + ": each orientation puts the gateway on its own side of the network card.");
+        }
+        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring", "Grid", "Lanes" })
+            foreach (string orientation in new[] { "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft" })
                 foreach (string scale in new[] { "75", "100", "125", "150", "200" })
                     foreach (string size in new[] { "10", "11", "12", "14", "16", "18" })
                     {
+                        // Every size and font on the first two patterns and directions; the ends and the
+                        // default on the rest, which share the same card sizing.
+                        bool full = pattern is "Hierarchy" or "Radial" && orientation is "Vertical" or "Horizontal";
+                        if (!full && !(scale is "75" or "100" or "200" && size is "10" or "11" or "18")) continue;
                         options["Pattern"] = pattern;
                         options["Orientation"] = orientation;
                         options["NodeScale"] = scale;
@@ -612,15 +710,38 @@ internal static class ReleaseUiTests
                             var content = (StackPanel)node.Child;
                             Require(content.DesiredSize.Height <= node.Height, "Larger topology fonts fit inside the boxes.");
                         }
+                        // Grid and Lanes chain their columns, so no link may cross a card it doesn't join.
+                        if (pattern is "Grid" or "Lanes")
+                            foreach (var line in canvas.Children.OfType<System.Windows.Shapes.Line>())
+                            {
+                                var a = new Point(line.X1, line.Y1);
+                                var b = new Point(line.X2, line.Y2);
+                                int steps = (int)Math.Ceiling((b - a).Length / 2) + 1;
+                                foreach (var box in bounds.Where(r => !r.Contains(a) && !r.Contains(b)))
+                                {
+                                    var inner = Rect.Inflate(box, -1, -1);
+                                    Require(!Enumerable.Range(0, steps + 1).Any(k => inner.Contains(a + (b - a) * (k / (double)steps))),
+                                        "No link runs through a card: " + pattern + "/" + orientation + "/" + scale + "/" + size + " " + a + " to " + b + " crosses " + box + ".");
+                                }
+                            }
+                        string shot = "Topology-" + pattern + "-" + orientation;
                         if (scale == "100" && size == "11")
-                            Save(Render(root, 1200, 780), Path.Combine(output, "Topology-" + pattern + "-" + orientation + ".png"));
+                            Save(Render(root, 1200, 780), Path.Combine(output, shot + ".png"));
+                        // The whole canvas through the app's own JPEG export, at the default size and both
+                        // Box size ends, so every card and link can be checked.
+                        if (size == "11" && (scale == "100" || pattern == "Hierarchy" && orientation == "Vertical"))
+                            type.GetMethod("WriteTopologyRaster", Instance)!.Invoke(workspace, new object[]
+                            {
+                                Path.Combine(output, shot + "-" + scale + "-canvas.jpg"),
+                                Enum.Parse(type.GetNestedType("SnapshotFormat", BindingFlags.NonPublic)!, "Jpeg")
+                            });
                         combinations++;
                     }
         foreach (string language in Enum.GetNames(typeof(KillerScan.App).Assembly.GetType("KillerScan.Services.Locale", true)!))
         {
             locale(language);
             foreach (string key in new[] { "Settings", "Pattern", "Orientation", "NodeScale", "Font", "FontSize", "Hierarchy",
-                "Radial", "Vertical", "Horizontal", "Default", "Links", "Reset" })
+                "Radial", "Ring", "Grid", "Lanes", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "Reset" })
                 Require(Application.Current.FindResource("Str_Topology_" + key) is string text && text.Length > 0,
                     language + ": topology setting label resolves.");
         }
@@ -630,10 +751,22 @@ internal static class ReleaseUiTests
         var entries = settings.Items.Cast<object>().ToArray();
         settings.Items.Clear();
         foreach (UIElement entry in entries) surface.Children.Add(entry);
-        Save(Render(surface, 300, 360), Path.Combine(output, "TopologySettings.png"));
+        SaveScaled(surface, 300, 360, output, "TopologySettings");
         surface.Children.Clear();
         foreach (var entry in entries) settings.Items.Add(entry);
+        // The small tile cards Pattern and Orientation open, as wide as the card they open beside.
+        foreach (string id in new[] { "Pattern", "Orientation" })
+        {
+            var tile = CardMenuTestHelpers.Tile(settings, id) ?? throw new InvalidOperationException("The topology card has no " + id + " tile.");
+            var flyout = CardMenuTestHelpers.OpenedFlyout(settings, tile);
+            var rows = flyout.Items.Cast<object>().ToArray();
+            flyout.Items.Clear();
+            var shot = new StackPanel { Background = (Brush)Application.Current.FindResource("MenuBackgroundBrush") };
+            foreach (UIElement row in rows) shot.Children.Add(row);
+            SaveScaled(shot, 300, 220, output, "Topology" + id + "Card");
+        }
         options["Font"] = "Consolas";
+        options["NodeScale"] = "100";
         type.GetMethod("RefreshTopology", Instance)!.Invoke(workspace, null);
         Render(root, 1200, 780);
         string svg = (string)type.GetMethod("BuildTopologySvg", Instance)!.Invoke(workspace, null)!;
@@ -702,6 +835,20 @@ internal static class ReleaseUiTests
             if (pixels[i + 3] > 0 && (pixels[i] > 0 || pixels[i + 1] > 0 || pixels[i + 2] > 0)) painted++;
         Require(painted > width * height / 100, "Rendered content must contain visible colored pixels.");
         return image;
+    }
+
+    // The same element at 100%, 125% and 110% display scaling, saved as name.png, name-125.png and name-110.png.
+    private static void SaveScaled(FrameworkElement element, int width, int height, string output, string name)
+    {
+        Save(Render(element, width, height), Path.Combine(output, name + ".png"));
+        foreach (int percent in new[] { 125, 110 })
+        {
+            double scale = percent / 100.0;
+            var image = new RenderTargetBitmap((int)Math.Ceiling(width * scale), (int)Math.Ceiling(height * scale),
+                96 * scale, 96 * scale, PixelFormats.Pbgra32);
+            image.Render(element);
+            Save(image, Path.Combine(output, name + "-" + percent + ".png"));
+        }
     }
 
     private static void Save(BitmapSource image, string path)

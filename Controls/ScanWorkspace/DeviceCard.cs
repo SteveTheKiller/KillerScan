@@ -12,8 +12,8 @@ namespace KillerScan.Controls
     /// <summary>
     /// The device card: the KillerUI tile card (Controls/ScanCards.cs) on the device grid and topology. A header
     /// names what was right-clicked, or counts a selection; every action is a tile with its shortcut, and the
-    /// lists (Access, Set Device Type, the separate window) are flyout tiles. The card is built as it opens, from
-    /// the selection, so it is never stale. Every tile runs the handler its old menu row used.
+    /// lists (Access, Copy, Set Device Type, the separate window) are flyout tiles. The card is built as it opens,
+    /// from the selection, so it is never stale. Every tile runs the handler its old menu row used.
     /// </summary>
     public partial class ScanWorkspace
     {
@@ -80,15 +80,11 @@ namespace KillerScan.Controls
                 Tile("SshAs", "", Loc("Str_Ctx_SshAs"), "Ctrl+Shift+S", () => Run(SshAsDevice_Click), one),
                 ScanCards.LazyFlyout("", Loc("Str_Access_Menu"), Loc("Str_Access_None"),
                     host => { host.Items.Clear(); foreach (var row in AccessRows()) host.Items.Add(row); }, one, "Access"),
+                // One Copy tile holds everything the device has to copy, so nothing nests a third level deep.
+                ScanCards.Flyout("", Loc("Str_Ctx_Copy"), null, CopyRows(), one) with { Id = "Copy" },
             };
             if (_externalDeviceActions)
                 reach.Add(ScanCards.Flyout("", Loc("Str_Workspace_OpenExternal"), null, ExternalRows(), one) with { Id = "External", Mirror = true });
-            var copy = new List<CardTile>
-            {
-                Tile("CopyIp", "", Loc("Str_Ctx_CopyIp"), "Ctrl+C", () => Run(CopyIp_Click), one),
-                Tile("CopyMac", "", Loc("Str_Ctx_CopyMac"), "Ctrl+Shift+C", () => Run(CopyMac_Click), one) with { Mirror = true },
-                Tile("CopyHost", "", Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", () => Run(CopyHostname_Click), one),
-            };
             var name = new List<CardTile>
             {
                 Tile("Rescan", "", Loc(count > 1 ? "Str_Ctx_RescanMany" : "Str_Ctx_RescanOne"), "Ctrl+R",
@@ -104,7 +100,7 @@ namespace KillerScan.Controls
                 Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Mirror = true },
             };
             var why = new List<CardTile> { Tile("WhyType", "", Loc("Str_Rec_Menu"), "Ctrl+I", () => Run(WhyType_Click), one) };
-            card.Items.Add(ScanCards.Editable(card, "Device", ["Browser", "Ping"], ["External"], connect, reach, copy, name, type, why));
+            card.Items.Add(ScanCards.Editable(card, "Device", ["Browser", "Ping"], ["External"], connect, reach, name, type, why));
         }
 
         /// <summary>The card's title: the device's shown name over its address and MAC, with the vendor on a
@@ -152,9 +148,39 @@ namespace KillerScan.Controls
         }).ToList();
 
         /// <summary>
+        /// The Copy tile's rows: the IP address, then the MAC address and hostname when the device has them,
+        /// then each service address the scan found. A value the device doesn't have gets no row.
+        /// </summary>
+        private List<object> CopyRows()
+        {
+            var rows = new List<object>();
+            var d = GetSelectedDevice();
+            if (d == null) return rows;
+            MenuItem Row(string header, string? keys, int glyph, Action copy)
+            {
+                var row = new MenuItem { Header = header, InputGestureText = keys ?? "", Icon = MenuGlyph.Create(glyph) };
+                row.Click += (_, _) => copy();
+                return row;
+            }
+            void Run(RoutedEventHandler handler) => handler(this, new RoutedEventArgs());
+            rows.Add(Row(Loc("Str_Ctx_CopyIp"), "Ctrl+C", 0xE8C8, () => Run(CopyIp_Click)));
+            if (!string.IsNullOrWhiteSpace(d.MacAddress))
+                rows.Add(Row(Loc("Str_Ctx_CopyMac"), "Ctrl+Shift+C", 0xE8C8, () => Run(CopyMac_Click)));
+            if (!string.IsNullOrWhiteSpace(d.Hostname))
+                rows.Add(Row(Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", 0xE8C8, () => Run(CopyHostname_Click)));
+            foreach (var endpoint in DeviceAccess.ForDevice(d))
+            {
+                string? address = DeviceAccess.Address(d.IpAddress, endpoint);
+                if (address == null) continue;
+                rows.Add(Row(address, null, AccessGlyph(endpoint), () => CopyDeviceText(address)));
+            }
+            return rows;
+        }
+
+        /// <summary>
         /// The Access rows for the selected device, from what the scan recorded. Building them sends nothing;
         /// clicking an endpoint opens it with the existing browser, SSH or Remote Desktop action, or copies the
-        /// address when no app handles the protocol. Copy Address lists each endpoint's address.
+        /// address when no app handles the protocol. Copying an address lives on the Copy tile.
         /// </summary>
         internal List<MenuItem> AccessRows()
         {
@@ -173,16 +199,6 @@ namespace KillerScan.Controls
                 item.Click += (_, _) => OpenAccess(d, endpoint);
                 rows.Add(item);
             }
-            var copy = new MenuItem { Header = Loc("Str_Access_CopyMenu"), Icon = MenuGlyph.Create(0xE8C8) };
-            foreach (var endpoint in endpoints)
-            {
-                string? address = DeviceAccess.Address(d.IpAddress, endpoint);
-                if (address == null) continue;
-                var item = new MenuItem { Header = address, Icon = MenuGlyph.Create(0xE8C8) };
-                item.Click += (_, _) => CopyDeviceText(address);
-                copy.Items.Add(item);
-            }
-            rows.Add(copy);
             return rows;
         }
     }
