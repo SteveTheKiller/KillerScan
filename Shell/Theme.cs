@@ -88,6 +88,9 @@ namespace KillerScan.Shell
                 wsh.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
             if (FindName("WhatsNewCaption") is UIElement wcap)
                 wcap.Visibility = flat ? Visibility.Visible : Visibility.Collapsed;
+            // The caption band names the card there, so the header row drops its icon and wordmark.
+            if (FindName("WhatsNewLogo") is UIElement wlogo)
+                wlogo.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
             // AboutInfoShadow is NOT collapsed here any more: it now carries the info panel's
             // opaque fill (KillerShell construction), and its shadow opacity is the
             // FlyoutShadowOpacity theme token, which 98SE already zeroes.

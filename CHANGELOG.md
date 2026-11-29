@@ -46,6 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The About card's release date is bold, so its slant stays readable.
 - The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
+- The What's new card's header is one title bar row, as in KillerPDF, with the title bar's icon and wordmark and a small Got it. Under 98SE the caption band names the card, so the row drops the icon and wordmark.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
