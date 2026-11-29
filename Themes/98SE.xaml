@@ -471,7 +471,9 @@
     <Thickness x:Key="DialogContentMargin" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">3,3,3,3</Thickness>
     <!-- The raised frame is the dialog edge; the ordinary card ring would double its right/bottom. -->
     <Thickness x:Key="DialogOuterBorderThickness">0</Thickness>
-    <Thickness x:Key="DialogTitleBarPadding">8,0,2,0</Thickness>
+    <!-- Left 1: the 19px caption icon is 1 down from the band's top (TitleIconMargin), so 1 in
+         from its left puts it square in the corner. -->
+    <Thickness x:Key="DialogTitleBarPadding">1,0,2,0</Thickness>
 
     <Thickness x:Key="DialogRowMargin" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">3,0,3,0</Thickness>
 
@@ -492,6 +494,8 @@
     <Thickness x:Key="SidebarPanelMargin" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">0,5,0,0</Thickness>
 
     <sys:Double x:Key="ScrollBarThickness" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">16</sys:Double>
+    <!-- A Win98 horizontal bar has its own row: the viewport stops above it instead of running under it. -->
+    <sys:Int32 x:Key="ScrollViewportRowSpan" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">1</sys:Int32>
 
     <CornerRadius x:Key="ScrollThumbRadius" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">0</CornerRadius>
 
@@ -656,9 +660,13 @@
     <FontFamily x:Key="FooterStatusFont" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">Consolas</FontFamily>
     <FontFamily x:Key="FooterMetaFont" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">Consolas</FontFamily>
 
-    <sys:Double x:Key="TitleIconSize" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">16</sys:Double>
+    <sys:Double x:Key="TitleIconSize" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">19</sys:Double>
 
-    <Thickness x:Key="TitleIconMargin" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">0,0,4,0</Thickness>
+    <!-- 19 in the 20px band, 1 down and (DialogTitleBarPadding) 1 in, so the icon fills the band
+         and sits square in its corner (Steve 2026-11-28: 16 read too small, 18 left room under
+         it). The art is flush top-left in every ico frame with 1-2px of clear padding at its
+         right and bottom, so a 19px box shows about 1px of band below the art, as above it. -->
+    <Thickness x:Key="TitleIconMargin" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">0,1,4,0</Thickness>
 
     <Thickness x:Key="TitleBarPadding" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">4,2,0,0</Thickness>
 

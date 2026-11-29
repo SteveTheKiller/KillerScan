@@ -48,7 +48,7 @@
     <kui:PickerBorder x:Name="DialogCard" RenderOptions.ClearTypeHint="Enabled"
             Background="{DynamicResource BackgroundBrush}"
             BorderBrush="{DynamicResource CardBorderBrush}"
-            BorderThickness="1"
+            BorderThickness="{DynamicResource DialogOuterBorderThickness}"
             CornerRadius="{DynamicResource PanelCornerRadius}"
             Margin="{DynamicResource DialogHaloMargin}">
         <Grid>
@@ -78,17 +78,18 @@
                 </Grid.RowDefinitions>
 
                 <!-- The caption is History settings', with this window's name beside the wordmark. -->
-                <Border Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}"
+                <Border Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}"
                         Background="{DynamicResource InputDialogTitleBrush}"
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{DynamicResource DialogTitleBarPadding}"
-                                    Visibility="{DynamicResource DialogWordmarkVisibility}">
+                        <!-- The icon shows on every theme, 98SE's plain caption included; only the
+                             wordmark and the plain title trade places. -->
+                        <StackPanel x:Name="CaptionRow" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="{DynamicResource DialogTitleBarPadding}">
                         <icons:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
-                               VerticalAlignment="Center" Margin="{DynamicResource TitleIconMargin}"
+                               VerticalAlignment="Top" Margin="{DynamicResource TitleIconMargin}"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22">
+                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22" Visibility="{DynamicResource DialogWordmarkVisibility}">
                             <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
                             <StackPanel Orientation="Horizontal" Margin="1,2,0,0"
                                         Opacity="{DynamicResource WordmarkShadowOpacity}">
@@ -100,12 +101,12 @@
                         </Grid>
                         <TextBlock x:Name="SettingsCaption" Text="{DynamicResource Str_Settings_Title}" Margin="10,0,0,0"
                                    FontFamily="{DynamicResource BrandSansFont}" FontSize="18" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource MutedTextBrush}"/>
-                        </StackPanel>
-                        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource MutedTextBrush}" Visibility="{DynamicResource DialogWordmarkVisibility}"/>
+                        <TextBlock VerticalAlignment="Center"
                                    Visibility="{DynamicResource DialogPlainTitleVisibility}"
                                    FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
                                    Foreground="{DynamicResource ChromeTextBrush}"><Run Text="KillerScan"/><Run Text=" - "/><Run Text="{DynamicResource Str_Settings_Title}"/></TextBlock>
+                        </StackPanel>
                         <Button x:Name="CaptionCloseButton" Grid.Column="1" Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click" AutomationProperties.Name="{DynamicResource Str_Sys_Close}"
                                 Style="{StaticResource OverlayCloseButton}"
                                 HorizontalAlignment="Right" VerticalAlignment="Center"

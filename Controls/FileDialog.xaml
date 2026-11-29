@@ -202,7 +202,8 @@
         <Style x:Key="PickerTitleRow" TargetType="StackPanel">
             <Setter Property="Orientation" Value="Horizontal"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+            <!-- Stretch: the icon is pinned to TitleIconMargin's top, the text centers in the band. -->
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
             <!-- 2 puts the icon 3 in from the card, as DialogFrame does (6 until KillerPDF 1.9.7). -->
             <Setter Property="Margin" Value="2,0,0,0"/>
             <Style.Triggers>
@@ -309,7 +310,7 @@
                 <Grid>
                     <StackPanel Style="{StaticResource PickerTitleRow}">
                     <kui:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
-                                 Margin="{DynamicResource TitleIconMargin}" VerticalAlignment="Center"
+                                 Margin="{DynamicResource TitleIconMargin}" VerticalAlignment="Top"
                                  RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                     <!-- The family wordmark, then the caller's Title ("Save PDF as") in the main
                          window's file name face, as DialogFrame titles its dialogs. The wordmark

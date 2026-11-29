@@ -15,7 +15,7 @@
     <kui:PickerBorder x:Name="RootBorder" Opacity="0"
             Background="{StaticResource BackgroundBrush}"
             BorderBrush="{StaticResource CardBorderBrush}"
-            BorderThickness="1"
+            BorderThickness="{DynamicResource DialogOuterBorderThickness}"
             CornerRadius="{DynamicResource PanelCornerRadius}"
             Margin="{DynamicResource DialogHaloMargin}">
         <kui:PickerBorder.Effect>
@@ -50,17 +50,16 @@
                 </Grid.RowDefinitions>
 
 
-                <Border x:Name="DialogTitleBar" Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}" Panel.ZIndex="1"
+                <Border x:Name="DialogTitleBar" Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}" Margin="{DynamicResource DialogCaptionInset}" Panel.ZIndex="1"
                         Background="{DynamicResource InputDialogTitleBrush}"
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                     <Grid>
 
                         <!-- The app icon leads the caption and the wordmark sits on the main title bar's geometry. -->
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{DynamicResource DialogTitleBarPadding}"
-                                    Visibility="{DynamicResource DialogWordmarkVisibility}">
-                        <kui:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}" VerticalAlignment="Center" Margin="{DynamicResource TitleIconMargin}"
+                        <StackPanel x:Name="CaptionRow" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="{DynamicResource DialogTitleBarPadding}">
+                        <kui:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}" VerticalAlignment="Top" Margin="{DynamicResource TitleIconMargin}"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
-                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22">
+                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22" Visibility="{DynamicResource DialogWordmarkVisibility}">
                             <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
                             <StackPanel Orientation="Horizontal" Margin="1,2,0,0"
                                         Opacity="{DynamicResource WordmarkShadowOpacity}">
@@ -70,11 +69,11 @@
                             <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}" Margin="1,2,0,0" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
                             <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                         </Grid>
-                        </StackPanel>
-                        <TextBlock Text="{DynamicResource Str_Term_Font}" Margin="6,0,0,0" VerticalAlignment="Center"
+                        <TextBlock VerticalAlignment="Center"
                                    Visibility="{DynamicResource DialogPlainTitleVisibility}"
                                    FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
-                                   Foreground="{DynamicResource ChromeTextBrush}"/>
+                                   Foreground="{DynamicResource ChromeTextBrush}"><Run Text="KillerScan"/><Run Text=" - "/><Run Text="{DynamicResource Str_Term_Font}"/></TextBlock>
+                        </StackPanel>
 
                         <Button Content="{DynamicResource AboutCloseGlyph}" Click="Cancel_Click" AutomationProperties.Name="{DynamicResource Str_Sys_Close}"
                                 Style="{StaticResource OverlayCloseButton}"

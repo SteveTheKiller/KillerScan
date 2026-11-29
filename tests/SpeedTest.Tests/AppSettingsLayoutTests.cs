@@ -129,6 +129,46 @@ internal static class AppSettingsLayoutTests
                 && footer[0].Parent == right && (string?)footer[0].Attribute("DockPanel.Dock") == "Bottom",
             "The only button is not Close at the right, docked under the vendor database, pressed by Escape.");
 
+        // Every dialog caption shows the app icon on every theme, 98SE's plain caption included, pinned
+        // to the band's top by TitleIconMargin (centering 27 in 32 lands on a half pixel), so it sits
+        // as far down as DialogTitleBarPadding puts it in. The three settings captions sit inside the
+        // 98SE frame as ConfirmDialog's does, and their plain titles read "KillerScan - Name".
+        foreach (string file in new[] { "AppSettingsDialog", "HistorySettingsDialog", "TerminalFontDialog", "ConfirmDialog", "InputDialog", "FileDialog" })
+        {
+            var doc = XDocument.Load(Path.Combine(root, "Controls", file + ".xaml"));
+            var icon = Named(doc, "TitleIcon");
+            Require((string?)icon.Attribute("VerticalAlignment") == "Top" && (string?)icon.Attribute("Margin") == "{DynamicResource TitleIconMargin}",
+                file + "'s caption icon is not pinned to TitleIconMargin's top.");
+            Require(!icon.Ancestors().Any(a => ((string?)a.Attribute("Visibility") ?? "").Contains("DialogWordmarkVisibility")),
+                file + "'s caption icon hides with the wordmark, so 98SE loses it.");
+            if (file is "AppSettingsDialog" or "HistorySettingsDialog" or "TerminalFontDialog")
+            {
+                var row = Named(doc, "CaptionRow");
+                Require((string?)row.Attribute("VerticalAlignment") == "Stretch" && (string?)row.Attribute("Margin") == "{DynamicResource DialogTitleBarPadding}",
+                    file + "'s caption row does not fill the band from DialogTitleBarPadding.");
+                Require((string?)row.Parent!.Parent!.Attribute("Margin") == "{DynamicResource DialogCaptionInset}", file + "'s caption is not inside the 98SE frame.");
+                var plain = row.Elements().Single(e => (string?)e.Attribute("Visibility") == "{DynamicResource DialogPlainTitleVisibility}");
+                var runs = plain.Elements().Select(r => (string?)r.Attribute("Text")).ToArray();
+                Require(runs.Length == 3 && runs[0] == "KillerScan" && runs[1] == " - ", file + "'s plain title is not \"KillerScan - Name\".");
+                Require(doc.Descendants().Any(e => (string?)e.Attribute("BorderThickness") == "{DynamicResource DialogOuterBorderThickness}"),
+                    file + " draws the card ring round the 98SE frame.");
+            }
+        }
+
+        // 98SE: a SurfaceButton (the vendor database's Update) stands raised at rest, as Close does,
+        // with OutlineButton's four bevel layers, and every one swaps on press so it sinks.
+        string controls = Read("Controls", "Controls.xaml");
+        int surface = controls.IndexOf("<Style x:Key=\"SurfaceButton\"", StringComparison.Ordinal);
+        int surfaceEnd = controls.IndexOf("</Style>", surface, StringComparison.Ordinal);
+        string surfaceStyle = controls.Substring(surface, surfaceEnd - surface);
+        foreach (string layer in new[] { "rbLight", "rbDark", "rbInnerLight", "rbOuterDark" })
+        {
+            Require(surfaceStyle.Contains("x:Name=\"" + layer + "\""), "SurfaceButton lacks the " + layer + " bevel layer.");
+            int pressed = surfaceStyle.IndexOf("<Trigger Property=\"IsPressed\"", StringComparison.Ordinal);
+            Require(surfaceStyle.IndexOf("TargetName=\"" + layer + "\" Property=\"BorderBrush\"", pressed, StringComparison.Ordinal) > pressed,
+                "SurfaceButton's " + layer + " does not change on press.");
+        }
+
         // Every language carries the window's title and its three headings.
         var strings = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");
         Require(strings.Length > 1, "No string files found.");

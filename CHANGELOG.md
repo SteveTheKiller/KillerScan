@@ -41,6 +41,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Stop, or Scan during a device refresh, no longer jumps to Devices from History or the terminal.
 - Deep Scan from the Scan arrow card brings Devices forward from History or the terminal, like Scan.
 - F5, Esc and Ctrl+F work on the scan bar in History and the terminal view, as they do on Devices. A focused terminal still keeps those keys for the shell.
+- A dialog's title bar icon sits as far from the top as from the left, so it reads square in the corner on every theme and app size.
+- Under 98SE, History settings and Terminal font show the app icon in their title bars, and their title bars sit inside the window frame instead of under its edge. Their titles read "KillerScan - History settings" and "KillerScan - Font and size".
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
@@ -68,6 +70,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
+- Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
+- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them, and sink when pressed.
+- Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
+- The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
+- A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
