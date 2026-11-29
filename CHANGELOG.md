@@ -8,7 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 1.9.8 adds Swedish and Korean and redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar.
 
+### Security
+- A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
+- Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
+- An elevated silent install copies the exact program image that is running, and only when it is signed by the publisher, so another user who swaps the file at its start path mid-install cannot get their program into Program Files.
+- The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
+- The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in the folder KillerScan runs from cannot become its shell.
+
 ### Fixed
+- Clicking a flyout tile on a card while another tile's flyout is open opens the new flyout, instead of snapping it shut.
 - The history settings, terminal font and name dialogs keep 8px between their fields and buttons, instead of 12px.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
@@ -96,13 +104,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 - A right-click on the device table's header opens a column card with Hide column, Reset width, Reset columns and a Columns list to show hidden ones again. Hidden columns stay hidden after a restart.
-
-### Security
-- A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
-- Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
-- An elevated silent install copies the exact program image that is running, and only when it is signed by the publisher, so another user who swaps the file at its start path mid-install cannot get their program into Program Files.
-- The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
-- The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in the folder KillerScan runs from cannot become its shell.
 
 ## [1.9.7] - 2026-11-21
 

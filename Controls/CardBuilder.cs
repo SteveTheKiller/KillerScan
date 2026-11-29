@@ -1604,6 +1604,9 @@ namespace KillerFamily.Controls
             flyout.Closed += (_, _) =>
             {
                 if (picked || !card.IsOpen) return;
+                // A popup closes a beat after IsOpen drops. A tile clicked while this flyout was open has opened its own
+                // flyout by now, which holds the mouse; taking it back for the card would snap that one shut.
+                if (Mouse.Captured is { } holder && !ReferenceEquals(holder, card)) return;
                 if (!byKeyboard && card.InputHitTest(Mouse.GetPosition(card)) is null) { card.IsOpen = false; return; }
                 Mouse.Capture(card, CaptureMode.SubTree);
                 if (byKeyboard) tile.Focus();
@@ -1647,6 +1650,8 @@ namespace KillerFamily.Controls
             flyout.Closed += (_, _) =>
             {
                 if (!card.IsOpen) return;
+                // Another tile's flyout may already hold the mouse (see TileFlyout).
+                if (Mouse.Captured is { } holder && !ReferenceEquals(holder, card)) return;
                 if (!byKeyboard && card.InputHitTest(Mouse.GetPosition(card)) is null) { card.IsOpen = false; return; }
                 Mouse.Capture(card, CaptureMode.SubTree);
                 if (byKeyboard) tile.Focus();
