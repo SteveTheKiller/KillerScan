@@ -7,8 +7,9 @@ using System.Windows.Threading;
 // Tabs in the title bar (Steve 2026-11-28). With the tabs on top, the window card's "Tabs in title
 // bar" tile moves the five view tabs out of their own row and into the title bar's free space,
 // right-aligned before the window buttons, with their feet tucked into the pane's top edge just
-// below, so the active tab still runs into its page. The tabs go narrow there (TitleTabMax at
-// most, no icon) and always leave at least TitleTabGrab of empty title bar to drag the window by.
+// below, so the active tab still runs into its page. The tabs keep their icon there, all one width
+// (TitleTabMax at most, which fits the longest English title with its icon), and always leave at
+// least TitleTabGrab of empty title bar to drag the window by (Steve 2026-11-29).
 // When the bar is too short for that, or the tabs are at the bottom, or the theme is 98SE (a
 // navy Win98 caption has no tabs in it), they sit in their own row as before; the setting stays
 // on and they come back up once the window is wide enough again.
@@ -17,7 +18,7 @@ namespace KillerScan.Shell
 {
     public partial class MainWindow
     {
-        private const double TitleTabMax = 120, TitleTabMin = 84, TitleTabGrab = 120, TitleTabGap = 8;
+        private const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGrab = 120, TitleTabGap = 8;
         private bool _tabsInTitleSetting;
         private bool _tabsInTitle;
         private double _titleTabLeft, _titleTabWidth;
@@ -28,7 +29,8 @@ namespace KillerScan.Shell
 
         private void BuildTitleBarTabs()
         {
-            _tabsInTitleSetting = App.GetSetting("TabsInTitleBar") == "1";
+            // On unless turned off on the window card (Steve 2026-11-29).
+            _tabsInTitleSetting = App.GetSetting("TabsInTitleBar") != "0";
             // The tabs are clickable inside the caption; the rest of the bar stays the window's to drag.
             System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(_viewTabBand, true);
             TitleBarGrid.SizeChanged += (_, _) => QueueTitleTabs();

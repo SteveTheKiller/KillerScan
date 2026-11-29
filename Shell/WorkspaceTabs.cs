@@ -181,6 +181,9 @@ namespace KillerScan.Shell
             // the face inside each curve carries the same texture as the tab instead of a flat fill.
             System.ComponentModel.DependencyPropertyDescriptor.FromProperty(TabSurfaceBorder.FaceBleedProperty, typeof(TabSurfaceBorder))
                 .AddValueChanged(tab, (_, _) => ApplyTabInsets(tab));
+            // A theme's TabStripeThickness can change the outline without a restyle; the padding follows it.
+            System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Border.BorderThicknessProperty, typeof(TabSurfaceBorder))
+                .AddValueChanged(tab, (_, _) => ApplyTabInsets(tab));
             Controls.TabTitleScroll.SetHoverSource(label, tab);
             tab.SetResourceReference(TextElement.ForegroundProperty, "MutedTextBrush");
             tab.SetResourceReference(TabSurfaceBorder.DividerBrushProperty, "PaneBorderBrush");
@@ -204,14 +207,30 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// The tab's padding and the layers that reach out through it. In the title bar the tab is shorter and
-        /// narrower and drops its icon, so five fit beside the window buttons; the grain, shade and ink still reach
-        /// the tab's edges (and past its sides under the foot's curves, FaceBleed), and the accent line still sits
-        /// 10px in from each side, just inside the pane's edge.
+        /// The tab's padding and the layers that reach out through it. In the title bar the tab is 27px tall, so it
+        /// stands 3px clear of the bar's top, and keeps its icon (Steve 2026-11-29). The padding takes the tab's own
+        /// border off the inset, so the icon and title sit at the same spot whether the tab is active (1px outline),
+        /// inactive (right divider) or just left of the active one (no divider): selecting a tab used to push them
+        /// 1px down and right. The grain, shade and ink still reach the face's edges (and past its sides under the
+        /// foot's curves, FaceBleed), and the accent line still sits 10px in from each side, just inside the pane's edge.
         /// </summary>
+        private const double TitleTabHeight = 27, TabTitleHeight = 16;
+
         private void ApplyTabInsets(TabSurfaceBorder tab)
         {
-            var pad = _tabsInTitle ? new Thickness(10, 3, 10, 3) : new Thickness(14, 6, 16, 6);
+            // The row's tab stays 29px tall with its title where the active one always had it, 7px down. The title bar
+            // keeps its 29px at every app size while the band scales, so there the tab's height is set in screen pixels:
+            // 27 tall, 6 above the 16px title and 5 below at 100%, and less padding as the app size grows.
+            var inset = new Thickness(14, 7, 16, 6);
+            if (_tabsInTitle)
+            {
+                double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
+                double room = Math.Max(2, TitleTabHeight / scale - TabTitleHeight);
+                inset = new Thickness(14, room / 2 + 0.5, 16, room / 2 - 0.5);
+            }
+            Thickness b = tab.BorderThickness;
+            var pad = new Thickness(Math.Max(0, inset.Left - b.Left), Math.Max(0, inset.Top - b.Top),
+                Math.Max(0, inset.Right - b.Right), Math.Max(0, inset.Bottom - b.Bottom));
             if (tab.Padding != pad) tab.Padding = pad;
             var body = (Grid)tab.Child;
             Thickness bleed = tab.FaceBleed;
@@ -220,9 +239,6 @@ namespace KillerScan.Shell
             ((FrameworkElement)body.Children[1]).Margin = new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom);
             ((FrameworkElement)body.Children[3]).Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
             ((FrameworkElement)body.Children[4]).Margin = reach;
-            var content = (Grid)body.Children[2];
-            content.Children[0].Visibility = _tabsInTitle ? Visibility.Collapsed : Visibility.Visible;
-            ((FrameworkElement)content.Children[1]).Margin = _tabsInTitle ? new Thickness(0) : new Thickness(20, 0, 20, 0);
         }
 
         private static readonly Transform FlipVertical = (Transform)new ScaleTransform(1, -1).GetAsFrozen();
@@ -271,7 +287,6 @@ namespace KillerScan.Shell
             // top edge there for its foot to curve into.
             // In the title bar the strip lands inside the pane's top edge, so the first tab curves out on both sides.
             tab.FlareLeft = index != 0 || _tabsInTitle;
-            ApplyTabInsets(tab);
             tab.FlareRight = index != last || !_stripAtRightEdge;
             // 98SE: Win98's own tab control, drawn by RetroTabs (Shell/RetroTabs.cs).
             bool retro = Services.ThemeManager.Current == Services.Theme.SE98;
@@ -281,7 +296,7 @@ namespace KillerScan.Shell
             bool onHeader = !bottom && (string)tab.Tag is "scan" or "services";
             string face = onHeader ? "TableHeaderBrush" : "ScanContentPaneBrush";
             RetroTabs.StyleTab((ViewTab)tab, retro, active, bottom, face);
-            if (retro) return;
+            if (retro) { ApplyTabInsets(tab); return; }
             if (active)
             {
                 // KillerPDF's tab: 8px tops (TabCornerRadius), outlined in the pane's own border, which the foot curves
@@ -322,6 +337,8 @@ namespace KillerScan.Shell
                 tab.SetResourceReference(TextElement.ForegroundProperty, "MutedTextBrush");
                 grain.Opacity = 0;
             }
+            // After the border is set, so the padding can take it off the inset.
+            ApplyTabInsets(tab);
         }
 
         private void BuildTabPlacementMenu(ContextMenu menu)

@@ -28,7 +28,8 @@ internal static class TitleBarTabsTests
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
         App.SetSetting("TabsAtBottom", "0");
-        App.SetSetting("TabsInTitleBar", "1");
+        // No setting at all: the tabs go to the title bar by default (Steve 2026-11-29).
+        App.RemoveSetting("TabsInTitleBar");
         ThemeManager.Apply(Theme.Dark);
         var window = new MainWindow
         {
@@ -68,8 +69,15 @@ internal static class TitleBarTabsTests
             Console.WriteLine($"{when}: strip {s.Left:0.#}-{s.Right:0.#}, {grab:0.#} free after the title, window buttons at {b.Left + toolsWidth:0.#}.");
             foreach (FrameworkElement tab in strip.Children)
             {
-                double w = Bounds(tab, window).Width;
-                if (w > 120.5 || w < 83.5) Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside 84 to 120.");
+                // In the band's own units, which carry the app size.
+                // The height in the bar's own pixels, since the bar keeps its 29 at every app size.
+                double w = tab.ActualWidth, h = Bounds(tab, window).Height;
+                if (w > TitleTabMax + 0.5 || w < TitleTabMin - 0.5)
+                    Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
+                // The title bar's tabs keep their icon and stand tall in the bar, as Steve asked (2026-11-29).
+                if (!Glyph(tab).IsVisible) Failures.Add($"{when}: {tab.Tag} has no icon in the title bar.");
+                // Layout rounds in the band's own units, so 110% lands on 27.5.
+                if (h < 26.5 || h > 28) Failures.Add($"{when}: {tab.Tag} is {h:0.#} tall in the title bar, want 27.");
             }
             if (grab < 119.5) Failures.Add($"{when}: only {grab:0.#} of empty title bar is left to drag by, want 120.");
             if (s.Right > b.Left + 0.5) Failures.Add($"{when}: the strip runs under the window buttons ({s.Right:0.#} past {b.Left:0.#}).");
@@ -92,6 +100,7 @@ internal static class TitleBarTabsTests
         }
 
         InTitle("1700 wide");
+        LabelSteady(window, strip, "1700 wide", 27);
         double settled = Bounds(strip, window).Left;
         Save(window, shots, "title-tabs-dark-1700");
         foreach (var view in new[] { "topology", "devices" })
@@ -214,8 +223,24 @@ internal static class TitleBarTabsTests
         Invoke(window, "ApplyAppScale", 1.0, false);
         InTitle("scan bar back to its own width");
 
+        // At a larger app size the band scales as a whole, and the titles still hold still on whole device rows.
+        window.Width = 2400;
+        foreach (double scale in new[] { 1.25, 1.1 })
+        {
+            Invoke(window, "ApplyAppScale", scale, false);
+            string at = $"{scale * 100:0}% app size";
+            InTitle(at);
+            LabelSteady(window, strip, at, 27);
+            Save(window, shots, $"title-tabs-dark-{scale * 100:0}");
+        }
+        Invoke(window, "ApplyAppScale", 1.0, false);
+        window.Width = 1700;
+        InTitle("back to 100% app size");
+
         window.Width = 1000;
         InRow("1000 wide", 2);
+        // The tab row keeps its 29px.
+        LabelSteady(window, strip, "1000 wide", 29);
         Save(window, shots, "title-tabs-dark-1000");
         window.Width = 1700;
         InTitle("back to 1700 wide");
@@ -235,6 +260,10 @@ internal static class TitleBarTabsTests
         ThemeManager.Apply(Theme.Light);
         InTitle("Light");
         Save(window, shots, "title-tabs-light-1700");
+        ThemeManager.Apply(Theme.TrashPolka);
+        InTitle("Trash Polka");
+        LabelSteady(window, strip, "Trash Polka", 27);
+        Save(window, shots, "title-tabs-trashpolka-1700");
         ThemeManager.Apply(Theme.SE98);
         InRow("98SE", 2);
         ThemeManager.Apply(Theme.Dark);
@@ -260,6 +289,53 @@ internal static class TitleBarTabsTests
         if (packed.Count != 6) Failures.Add($"{when}: the window card packs {packed.Count} tiles, want two rows of three.");
         if (tiles[1].IndexOf(tile) != 2) Failures.Add($"{when}: the tile is not in the Move and Size row's free spot.");
         Console.WriteLine($"{when}: tile '{tile.Caption}' {(tile.Enabled ? "enabled" : "dimmed")}, {(tile.Checked == true ? "on" : "off")}, card of {packed.Count}.");
+    }
+
+    // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar.
+    private const double TitleTabMin = 120, TitleTabMax = 150;
+
+    private static Grid Content(FrameworkElement tab) => (Grid)((Grid)((Border)tab).Child).Children[2];
+    private static FrameworkElement Glyph(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[0];
+    private static FrameworkElement Label(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[1];
+
+    /// <summary>
+    /// Selecting a tab must not move its icon or title: each tab is made active and inactive in turn, and both sit at
+    /// the same spot in the tab either way. The active tab's 1px outline used to push them down and right (Steve 2026-11-29).
+    /// </summary>
+    private static void LabelSteady(MainWindow window, Panel strip, string when, double want)
+    {
+        var seen = new Dictionary<string, (Point label, Point glyph, double height)>();
+        var tabs = strip.Children.OfType<FrameworkElement>().ToList();
+        // Keep Alive starts pinging the gateway when it opens, so it is checked inactive only.
+        foreach (var pick in tabs.Where(t => (string)t.Tag != "watch"))
+        {
+            if ((string)pick.Tag == "terminal") Invoke(window, "NewTerminalView");
+            else Invoke(window, "ShowScanView", (string)pick.Tag == "scan" ? "devices" : (string)pick.Tag);
+            Pump(300);
+            foreach (var tab in tabs)
+            {
+                var label = Label(tab).TransformToAncestor(tab).Transform(new Point());
+                var glyph = Glyph(tab).TransformToAncestor(tab).Transform(new Point());
+                string key = (string)tab.Tag + (ReferenceEquals(tab, pick) ? "+active" : "");
+                if (!seen.TryGetValue(key, out var was)) { seen[key] = (label, glyph, Bounds(tab, window).Height); continue; }
+                if ((label - was.label).Length > 0.01 || (glyph - was.glyph).Length > 0.01)
+                    Failures.Add($"{when}: {key}'s icon or title moved between two inactive turns.");
+            }
+        }
+        foreach (var tab in tabs)
+        {
+            string tag = (string)tab.Tag;
+            if (!seen.TryGetValue(tag, out var off) || !seen.TryGetValue(tag + "+active", out var on)) continue;
+            Console.WriteLine($"{when}: {tag} title at {off.label.X:0.##},{off.label.Y:0.##} inactive, {on.label.X:0.##},{on.label.Y:0.##} active, " +
+                $"{tab.ActualWidth:0.#} wide, {off.height:0.##}/{on.height:0.##} tall, natural {tab.DesiredSize.Width:0.#}.");
+            if (want > 0 && (Math.Abs(off.height - want) > 0.6 || Math.Abs(on.height - want) > 0.6))
+                Failures.Add($"{when}: {tag} is {off.height:0.##} tall inactive and {on.height:0.##} active, want {want}.");
+            if ((on.label - off.label).Length > 0.01 || (on.glyph - off.glyph).Length > 0.01)
+                Failures.Add($"{when}: selecting {tag} moves its title by {on.label.X - off.label.X:0.##},{on.label.Y - off.label.Y:0.##} " +
+                    $"and its icon by {on.glyph.X - off.glyph.X:0.##},{on.glyph.Y - off.glyph.Y:0.##}.");
+        }
+        Invoke(window, "ShowScanView", "devices");
+        Pump(500);
     }
 
     private static Rect Bounds(FrameworkElement element, Visual root) =>

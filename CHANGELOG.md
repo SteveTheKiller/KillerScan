@@ -97,7 +97,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
-- A Tabs in title bar tile in the window menu moves the view tabs into the title bar when they sit on top. They go narrow there and leave empty bar to drag the window by, and they drop back to their own row on a narrower window.
+- The view tabs sit in the title bar when they are on top, with their icons, and leave empty bar to drag the window by. They drop back to their own row on a narrower window, and the window menu's Tabs in title bar tile turns this off.
+- A view tab's icon and title stay put when it is selected.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. About now shows only the version and signature.
 - App Settings has two columns, as in KillerPDF. Behavior and Startup sit on the left, and the vendor database sits on the right with its own Update button.
 - Close to system tray, in App Settings, hides the window to the notification area instead of quitting, so scans and Keep Alive keep running. It is off by default.

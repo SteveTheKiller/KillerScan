@@ -501,6 +501,8 @@ namespace KillerScan.Shell
             _workspaceToolbar.LayoutTransform = new ScaleTransform(scale, scale);
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             _viewTabBand.LayoutTransform = new ScaleTransform(scale, scale);
+            // A title-bar tab's padding follows the app size (WorkspaceTabs.cs ApplyTabInsets).
+            foreach (var tab in _viewTabs.Values) ApplyTabInsets((TabSurfaceBorder)tab);
             ResetTitleTabWidths();
             foreach (var content in _workspaceBody.Children.OfType<FrameworkElement>())
                 if (content is ScanWorkspace scan) scan.ApplyScale(scale);
