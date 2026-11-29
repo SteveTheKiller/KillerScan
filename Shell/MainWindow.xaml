@@ -1093,16 +1093,17 @@
                                     <StackPanel>
                                         <StackPanel Margin="0,0,0,10">
                                             <TextBlock Text="{DynamicResource Str_About_Version}" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="10"/>
-                                            <!-- One row, two ends: version accent left, release date muted and
-                                                 italic hard right. Bottom-aligned so the two sizes share a
-                                                 baseline. Only the version text is clickable. -->
+                                            <!-- One row, two ends: version accent left, release date muted, bold
+                                                 and italic hard right (bold so the slant stays readable, as in
+                                                 KillerPDF). Bottom-aligned so the two sizes share a baseline.
+                                                 Only the version text is clickable. -->
                                             <Grid Margin="0,1,0,0">
                                                 <TextBlock x:Name="AboutVersionBlock" Foreground="{DynamicResource PrimaryBrush}"
                                                            FontFamily="{DynamicResource UiFont}" FontSize="13" Cursor="Hand"
                                                            HorizontalAlignment="Left" VerticalAlignment="Bottom"
                                                            MouseLeftButtonUp="AboutVersion_Click"/>
                                                 <TextBlock x:Name="AboutReleaseDateBlock" Foreground="{DynamicResource MutedTextBrush}"
-                                                           FontFamily="{DynamicResource UiFont}" FontSize="11" FontStyle="Italic"
+                                                           FontFamily="{DynamicResource UiFont}" FontSize="11" FontStyle="Italic" FontWeight="Bold"
                                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
                                             </Grid>
                                         </StackPanel>

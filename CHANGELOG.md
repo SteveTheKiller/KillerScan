@@ -41,6 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A confirmation that defaults to Cancel shows its action button in red, so the risky choice stands out.
 - App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.
 - Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
+- The About card's release date is bold, so its slant stays readable.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
