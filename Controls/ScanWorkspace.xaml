@@ -117,7 +117,8 @@
      PrimaryButton in bold Killer Sans, split like KillerNotes' New button. Its chevron opens a tile
      card with Deep scan and Scan settings (ScanWorkspace/ScanMenu.cs). Then what it scans, then
      the Location the scan belongs to. Scan and Location are 23 tall so they sit 3px clear of the
-     29px title bar above and below. -->
+     29px title bar above and below. FitScanLabel (ScanWorkspace/ScanMenu.cs) gives it 2px of bottom
+     padding off 98SE, which centers the bold Killer Sans label instead of leaving it 1px low. -->
 <Button x:Name="ScanBtn" Content="{DynamicResource Str_Btn_Scan}" Style="{StaticResource PrimaryButton}" Click="ScanBtn_Click"
         FontFamily="{DynamicResource ChromeFontFamily}" FontSize="14" FontWeight="Bold"
         Height="23" Padding="12,0" Margin="0" VerticalAlignment="Center" VerticalContentAlignment="Center">

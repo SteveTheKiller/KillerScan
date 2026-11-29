@@ -81,12 +81,13 @@ namespace KillerScan.Shell
         /// The bars were laid out for their own 34px row and now ride in the 32px title bar (22px
         /// on 98SE), where their 2px margins and 3px padding clipped the address box's text top
         /// and bottom. Vertical margins go and vertical padding drops to 1px, so every control
-        /// fits whatever height the caption has.
+        /// fits whatever height the caption has. A control with its own Height keeps its padding: its
+        /// size is already set, and Scan's 2px bottom padding is what centers its label.
         /// </summary>
         private static void FitToTitleBar(FrameworkElement element)
         {
             element.Margin = new Thickness(element.Margin.Left, 0, element.Margin.Right, 0);
-            if (element is Control c)
+            if (element is Control c && double.IsNaN(c.Height))
                 c.Padding = new Thickness(c.Padding.Left, Math.Min(c.Padding.Top, 1), c.Padding.Right, Math.Min(c.Padding.Bottom, 1));
             if (element is Panel panel)
                 foreach (var child in panel.Children.OfType<FrameworkElement>()) FitToTitleBar(child);

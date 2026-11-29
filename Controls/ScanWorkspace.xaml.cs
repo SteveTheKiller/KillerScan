@@ -81,6 +81,9 @@ namespace KillerScan.Controls
             ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); };
             SplitCorners(ScanBtn, "ScanSplitLeftCorners");
             SplitCorners(ScanMenuButton, "ScanSplitRightCorners");
+            FitScanLabel();
+            Loaded += (_, _) => { ThemeManager.ThemeChanged += FitScanLabel; FitScanLabel(); };
+            Unloaded += (_, _) => ThemeManager.ThemeChanged -= FitScanLabel;
             ActivateSession();
             StartVendorNoticeTimer();
             RestoreColumnLayout();
