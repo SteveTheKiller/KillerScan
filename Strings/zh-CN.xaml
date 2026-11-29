@@ -664,6 +664,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">扫描设置</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">扫描选项</sys:String>
     <sys:String x:Key="Str_Options_Detail">应用于当前标签页，并保存在配置中。减少检查可能会减少结果。HTTP、TLS 和 SSH 需要扫描端口；SNMP 和 NetBIOS 则不需要。</sys:String>
     <sys:String x:Key="Str_Options_Defaults">恢复默认值（全部启用）</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">读取邻居缓存</sys:String>

@@ -1,0 +1,69 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Threading;
+using KillerFamily.Controls;
+
+namespace KillerScan.Controls
+{
+    // Scan's split chevron (Steve 2026-11-28), like KillerNotes' New button: a tile card with Deep
+    // scan, which turns into Stop while a deep scan runs, and Scan settings, which opens the
+    // settings card in its place from the same chevron. The chevron dims during a regular scan,
+    // when neither is available, but stays live through a manual deep scan so it can stop it.
+    public partial class ScanWorkspace
+    {
+        private bool CanDeepScan => !DemoMode && ActiveDevices.Count > 0 && _active.Cts == null;
+        // What the open card was built for; UpdateDeepScanButton closes it once this changes.
+        private (bool Scanning, bool Deep, bool CanDeep) ScanMenuState => (IsScanning, _rescanCts != null, CanDeepScan);
+        private (bool, bool, bool) _scanMenuBuiltFor;
+
+        private void ScanMenuButton_Click(object sender, RoutedEventArgs e) => OpenScanMenu();
+
+        internal ContextMenu? OpenScanMenu()
+        {
+            if (_disposed || !ScanMenuButton.IsEnabled) return null;
+            var menu = ScanCards.Menu();
+            menu.PlacementTarget = ScanMenuButton;
+            menu.Placement = PlacementMode.Bottom;
+            menu.VerticalOffset = 4;
+            menu.Items.Add(ScanCards.Header(menu, Loc("Str_Btn_Scan")));
+            bool deepRunning = _rescanCts != null;
+            _scanMenuBuiltFor = ScanMenuState;
+            menu.Items.Add(ScanCards.Grid(menu, new[]
+            {
+                new CardTile(char.ConvertFromUtf32(deepRunning ? 0xE71A : 0xE721),
+                    Loc(deepRunning ? "Str_Btn_Stop" : "Str_Btn_DeepScanAll"), null,
+                    () => DeepScanAll_Click(this, new RoutedEventArgs()), false, deepRunning || CanDeepScan)
+                    { Id = "DeepScan" },
+                new CardTile(char.ConvertFromUtf32(0xE713), Loc("Str_Options_Title"), null,
+                    // The tile has already closed this card, so the settings card takes its place.
+                    () => OpenScanSettings(),
+                    false, !IsScanning)
+                    { Id = "ScanSettings" },
+            }));
+            menu.Opened += (_, _) => Dispatcher.BeginInvoke(new System.Action(() =>
+            {
+                if (menu.IsOpen) ScanCards.FirstTile(menu)?.Focus();
+            }), DispatcherPriority.Input);
+            ScanMenuButton.ContextMenu = menu;
+            menu.IsOpen = true;
+            return menu;
+        }
+
+        /// <summary>The scan settings card, anchored to the chevron.</summary>
+        internal ContextMenu? OpenScanSettings()
+        {
+            if (_disposed || IsScanning) return null;
+            if (ScanMenuButton.ContextMenu is { IsOpen: true } open) open.IsOpen = false;
+            var menu = ScanOptionsMenu.Create(ScanMenuButton, () => !IsScanning && !_disposed, () => _active.Options,
+                value => { if (!_disposed && !IsScanning) _active.Options = value; },
+                new ScanOptionsMenu.AdapterHooks(() => AdapterChoice,
+                    value => { if (!_disposed && !IsScanning) AdapterChoice = value; },
+                    () => DemoMode ? [] : AvailableAdapters()));
+            _scanMenuBuiltFor = ScanMenuState;
+            ScanMenuButton.ContextMenu = menu;
+            menu.IsOpen = true;
+            return menu;
+        }
+    }
+}

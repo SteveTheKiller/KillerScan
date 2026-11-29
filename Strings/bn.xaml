@@ -664,6 +664,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">স্ক্যান সেটিংস</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">স্ক্যানের বিকল্প</sys:String>
     <sys:String x:Key="Str_Options_Detail">এই ট্যাবে প্রযোজ্য; প্রোফাইলে সংরক্ষিত হয়। কম পরীক্ষা করলে ফলাফল কম হতে পারে। HTTP, TLS ও SSH-এর জন্য পোর্ট স্ক্যান প্রয়োজন; SNMP ও NetBIOS-এর জন্য নয়।</sys:String>
     <sys:String x:Key="Str_Options_Defaults">ডিফল্টে ফিরুন (সব সক্রিয়)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">প্রতিবেশী ক্যাশ পড়ুন</sys:String>

@@ -664,6 +664,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Paramètres d’analyse</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Options d’analyse</sys:String>
     <sys:String x:Key="Str_Options_Detail">S’appliquent à cet onglet et sont enregistrés dans les profils. Moins de vérifications peuvent limiter les résultats. HTTP, TLS et SSH nécessitent l’analyse des ports ; SNMP et NetBIOS non.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Rétablir les valeurs par défaut (tout activer)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Lire le cache des voisins</sys:String>

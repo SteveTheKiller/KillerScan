@@ -662,6 +662,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Nastavení skenování</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Možnosti skenování</sys:String>
     <sys:String x:Key="Str_Options_Detail">Platí pro tuto kartu; ukládá se do profilů. Méně kontrol může omezit výsledky. HTTP, TLS a SSH vyžadují skenování portů; SNMP a NetBIOS ne.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Obnovit výchozí nastavení (vše zapnuto)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Číst mezipaměť sousedů</sys:String>

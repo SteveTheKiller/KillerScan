@@ -690,6 +690,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Настройки сканирования</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Параметры сканирования</sys:String>
     <sys:String x:Key="Str_Options_Detail">Применяются к этой вкладке и сохраняются в профилях. Меньше проверок может дать меньше результатов. HTTP, TLS и SSH требуют сканирования портов; SNMP и NetBIOS не требуют.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Восстановить значения по умолчанию (всё включено)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Чтение кэша соседей</sys:String>

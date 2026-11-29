@@ -15,18 +15,12 @@ namespace KillerScan.Controls
 
         private void UpdateDeepScanButton()
         {
-            ScanOptionsButton.IsEnabled = !IsScanning;
+            // The chevron stays live through a manual deep scan, whose Stop lives in its card.
+            ScanMenuButton.IsEnabled = _active.Cts == null;
             LocationButton.IsEnabled = !IsScanning;
             if (IsScanning && LocationButton.ContextMenu != null) LocationButton.ContextMenu.IsOpen = false;
-            if (IsScanning && ScanOptionsButton.ContextMenu != null)
-                ScanOptionsButton.ContextMenu.IsOpen = false;
-            if (DeepScanAllButton == null) return;
-            DeepScanAllButton.Visibility = !DemoMode && ActiveDevices.Count > 0 && _active.Cts == null
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-            DeepScanAllButton.Content = Loc(_rescanCts == null
-                ? "Str_Btn_DeepScanAll"
-                : "Str_Btn_Stop");
+            // A scan starting or a deep scan ending closes the card, so it never shows a stale tile.
+            if (ScanMenuButton.ContextMenu is { IsOpen: true } open && ScanMenuState != _scanMenuBuiltFor) open.IsOpen = false;
         }
 
         private async void RescanSelected_Click(object sender, RoutedEventArgs e)

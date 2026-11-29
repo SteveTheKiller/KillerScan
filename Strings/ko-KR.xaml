@@ -706,6 +706,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">스캔 설정</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">스캔 옵션</sys:String>
     <sys:String x:Key="Str_Options_Detail">이 탭에 적용되며 프로필과 함께 저장됩니다. 검사를 줄이면 결과가 줄어들 수 있습니다. HTTP, TLS, SSH는 포트 스캔이 필요하며 SNMP와 NetBIOS는 필요하지 않습니다.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">기본값 복원(모두 사용)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">이웃 캐시 읽기</sys:String>

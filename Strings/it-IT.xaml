@@ -680,6 +680,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Impostazioni di scansione</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Opzioni di scansione</sys:String>
     <sys:String x:Key="Str_Options_Detail">Si applicano a questa scheda e vengono salvate nei profili. Meno controlli possono ridurre i risultati. HTTP, TLS e SSH richiedono la scansione delle porte; SNMP e NetBIOS no.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Ripristina valori predefiniti (tutto attivo)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Leggi cache dei vicini</sys:String>

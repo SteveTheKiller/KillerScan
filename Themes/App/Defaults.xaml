@@ -24,9 +24,10 @@
     <Thickness x:Key="RailSeparatorMargin">0,6,0,6</Thickness>
     <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
     <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>
-    <!-- The title-bar scan bar rides in the logo row, which TitleLogoTransform draws 3px low. A -6 top
-         margin lifts its center 3px, so the bar stays centered on the whole title bar. -->
-    <Thickness x:Key="ScanTitleToolbarMargin">16,-6,0,0</Thickness>
+    <!-- The title-bar scan bar rides in the logo row, which TitleLogoTransform draws 3px low. A -7 top
+         margin lifts its center by half that, which layout rounding lands so Scan and Location (23 tall) sit 3px clear of the title bar's
+         29 above and below (Steve 2026-11-28). -->
+    <Thickness x:Key="ScanTitleToolbarMargin">16,-7,0,0</Thickness>
     <!-- The scan bar's inset after the wordmark; 98SE puts the bar in its own row and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
     <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>

@@ -103,7 +103,7 @@ internal static class ReleaseUiTests
             var scanWorkspace = (KillerScan.Controls.ScanWorkspace)window.GetType().GetField("_scanWorkspace", Instance)!.GetValue(window)!;
             Render(root, 1200, 780);
             ScanOptionsUiChecks.Run(scanWorkspace);
-            var settingsButton = (Button)scanWorkspace.FindName("ScanOptionsButton");
+            var settingsButton = (Button)scanWorkspace.FindName("ScanMenuButton");
             void Pump()
             {
                 var frame = new DispatcherFrame();
@@ -118,9 +118,21 @@ internal static class ReleaseUiTests
                 var buttonBounds = settingsButton.TransformToAncestor(root).TransformBounds(new Rect(settingsButton.RenderSize));
                 Require(buttonBounds.Width > 0 && buttonBounds.Left >= 0 && buttonBounds.Right <= windowWidth,
                     name + ": the complete scan settings button remains inside the window.");
+                // The chevron's own card, Deep scan and Scan settings, before the settings card.
                 settingsButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-                var settingsMenu = settingsButton.ContextMenu;
-                settingsMenu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
+                var scanCard = settingsButton.ContextMenu;
+                scanCard.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
+                Pump();
+                scanCard.Measure(new Size(650, 900));
+                if (scanCard.Template.FindName("MenuRoot", scanCard) is UIElement cardRoot)
+                {
+                    cardRoot.BeginAnimation(UIElement.OpacityProperty, null);
+                    cardRoot.Opacity = 1;
+                }
+                Save(Render(scanCard, (int)Math.Ceiling(scanCard.DesiredSize.Width), (int)Math.Ceiling(scanCard.DesiredSize.Height)),
+                    Path.Combine(output, name + "-scan-card.png"));
+                scanCard.IsOpen = false;
+                var settingsMenu = ScanOptionsUiChecks.OpenSettings(settingsButton);
                 Pump();
                 settingsMenu.Measure(new Size(650, 900));
                 // The family menu fades in from 0 when it opens; render its settled state.
@@ -149,8 +161,8 @@ internal static class ReleaseUiTests
                 Pump();
                 Render(root, 1200, 780);
                 Require(System.Windows.Automation.AutomationProperties.GetName(settingsButton)
-                    == (string)app.FindResource("Str_Options_Title"), locale + ": scan settings accessible label follows the language.");
-                settingsButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                    == (string)app.FindResource("Str_Btn_ScanMenu"), locale + ": the scan chevron's accessible label follows the language.");
+                ScanOptionsUiChecks.OpenSettings(settingsButton);
                 foreach (var item in settingsButton.ContextMenu.Items.OfType<MenuItem>().Where(item => item.IsCheckable))
                     // Untagged is the unknown-port choice, which sits outside ScanOptions.Features.
                     Require(item.Header is string label && label == (string)app.FindResource("Str_Options_" + (item.Tag as string ?? "ProbeUnknownPorts")),

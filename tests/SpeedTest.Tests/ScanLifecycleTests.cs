@@ -124,9 +124,14 @@ internal static class ScanLifecycleTests
                 { new() { IpAddress = "192.0.2.1", OpenPorts = [80] } }));
             workspace.RunProfile(new ScanProfile { Target = "192.0.2.1", DeepScanAfter = true });
             Require(workspace.IsScanning && ScanHistory.Entries.Count == 4, "An automatic profile remains active and unsaved while its deep phase is pending.");
-            var settings = (System.Windows.Controls.Button)workspace.FindName("ScanOptionsButton");
-            Require(!settings.IsEnabled && !settings.ContextMenu.IsOpen,
-                "Scan settings stay locked throughout an automatic deep scan.");
+            // The chevron stays live so its card can stop the deep phase, but Scan settings stays locked.
+            var settings = (System.Windows.Controls.Button)workspace.FindName("ScanMenuButton");
+            settings.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            var deepCard = settings.ContextMenu;
+            var stopTile = CardMenuTestHelpers.Tile(deepCard, "DeepScan");
+            Require(stopTile is { IsEnabled: true } && CardMenuTestHelpers.Tile(deepCard, "ScanSettings") is { IsEnabled: false },
+                "Scan settings stay locked throughout an automatic deep scan, and the chevron's card offers Stop.");
+            deepCard.IsOpen = false;
             ExportSnapshotTests.CheckPartial(workspace);
             workspace.RunProfile(new ScanProfile { Target = "192.0.2.1", DeepScanAfter = true });
             workspace.Stop();

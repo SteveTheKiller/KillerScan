@@ -706,6 +706,7 @@ Dina inställningar tas inte bort.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Skanningsinställningar</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Skanningsalternativ</sys:String>
     <sys:String x:Key="Str_Options_Detail">Gäller den här fliken och sparas med profiler. Färre kontroller kan ge färre resultat. HTTP, TLS och SSH kräver portskanning; det gör inte SNMP och NetBIOS.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Återställ standard (alla aktiverade)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Läs grannlistan</sys:String>

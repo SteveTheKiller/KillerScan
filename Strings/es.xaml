@@ -664,6 +664,7 @@ Su configuración no se eliminará.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Configuración del análisis</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Opciones de análisis</sys:String>
     <sys:String x:Key="Str_Options_Detail">Se aplica a esta pestaña y se guarda en los perfiles. Menos comprobaciones pueden reducir los resultados. HTTP, TLS y SSH requieren análisis de puertos; SNMP y NetBIOS no.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Restaurar valores predeterminados (todo activado)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Leer caché de vecinos</sys:String>

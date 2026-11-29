@@ -665,6 +665,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Scaneinstellungen</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Scanoptionen</sys:String>
     <sys:String x:Key="Str_Options_Detail">Gelten für diesen Tab; werden in Profilen gespeichert. Weniger Prüfungen können weniger Ergebnisse liefern. HTTP, TLS und SSH benötigen einen Portscan; SNMP und NetBIOS nicht.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Standardwerte wiederherstellen (alles aktiviert)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Nachbarcache lesen</sys:String>

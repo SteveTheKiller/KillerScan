@@ -78,11 +78,7 @@ namespace KillerScan.Controls
             WireSession(_active);
             ApplyLocationHooks();
             InitializeLocationSuggestions();
-            ScanOptionsMenu.Attach(ScanOptionsButton, () => _active.Options,
-                value => { if (!_disposed && !IsScanning) _active.Options = value; },
-                new ScanOptionsMenu.AdapterHooks(() => AdapterChoice,
-                    value => { if (!_disposed && !IsScanning) AdapterChoice = value; },
-                    () => DemoMode ? [] : AvailableAdapters()));
+            ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); };
             ActivateSession();
             StartVendorNoticeTimer();
             RestoreColumnLayout();
@@ -102,12 +98,9 @@ namespace KillerScan.Controls
             };
             ScanToolbar.SizeChanged += (_, _) => FitToolbarInputs();
             FilterBox.IsVisibleChanged += (_, _) => FitToolbarInputs();
-            DeepScanAllButton.IsVisibleChanged += (_, _) => FitToolbarInputs();
             // A language switch changes these buttons' widths without resizing the bar.
             ScanBtn.SizeChanged += (_, _) => FitToolbarInputs();
-            ScanOptionsButton.SizeChanged += (_, _) => FitToolbarInputs();
             LocationButton.SizeChanged += (_, _) => FitToolbarInputs();
-            DeepScanAllButton.SizeChanged += (_, _) => FitToolbarInputs();
             TopologyOrderButton.IsVisibleChanged += (_, _) => FitToolbarInputs();
             SubnetInput.TextChanged += (_, _) => { _active.SubnetText = Targets; StateChanged?.Invoke(this, EventArgs.Empty); };
             SubnetInput.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Scan(); e.Handled = true; } };

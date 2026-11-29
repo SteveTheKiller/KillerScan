@@ -664,6 +664,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">掃描設定</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">掃描選項</sys:String>
     <sys:String x:Key="Str_Options_Detail">套用至目前分頁，並儲存於設定檔中。減少檢查可能會減少結果。HTTP、TLS 和 SSH 需要掃描連接埠；SNMP 和 NetBIOS 則不需要。</sys:String>
     <sys:String x:Key="Str_Options_Defaults">還原預設值（全部啟用）</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">讀取鄰居快取</sys:String>

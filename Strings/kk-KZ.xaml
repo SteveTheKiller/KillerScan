@@ -706,6 +706,7 @@
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Сканерлеу параметрлері</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Сканерлеу опциялары</sys:String>
     <sys:String x:Key="Str_Options_Detail">Осы қойындыға қолданылады және профильдерде сақталады. Тексерулер азайса, нәтижелер де азаюы мүмкін. HTTP, TLS және SSH үшін порттарды сканерлеу қажет; SNMP және NetBIOS үшін қажет емес.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Әдепкі мәндерді қалпына келтіру (бәрі қосулы)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Көршілер кэшін оқу</sys:String>

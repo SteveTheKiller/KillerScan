@@ -649,6 +649,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Ustawienia skanowania</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Opcje skanowania</sys:String>
     <sys:String x:Key="Str_Options_Detail">Dotyczą tej karty i są zapisywane w profilach. Mniej sprawdzeń może ograniczyć wyniki. HTTP, TLS i SSH wymagają skanowania portów; SNMP i NetBIOS nie.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Przywróć domyślne (wszystko włączone)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Odczyt pamięci podręcznej sąsiadów</sys:String>

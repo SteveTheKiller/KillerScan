@@ -9,30 +9,16 @@ namespace KillerScan.Controls
         /// <summary>The tab's adapter choice: read it, write it, and list the adapters to offer.</summary>
         internal sealed record AdapterHooks(Func<string> Read, Action<string> Write, Func<IReadOnlyList<ScanBinding>> List);
 
-        internal static void Attach(Button button, Func<ScanOptions> read, Action<ScanOptions> write, AdapterHooks? adapters = null)
-        {
-            void Open()
-            {
-                if (!button.IsEnabled) return;
-                // Match other toolbar menus: resolve the current language and palette on opening.
-                button.ContextMenu = Create(button, read, write, adapters);
-                button.ContextMenu.IsOpen = true;
-            }
-            button.ContextMenu = Create(button, read, write, adapters);
-            button.Click += (_, _) => Open();
-            button.ContextMenuOpening += (_, e) => { e.Handled = true; Open(); };
-        }
-
         // Automatic, then every connected adapter with its address. A remembered choice that is
         // not connected right now stays listed, checked and disabled, so it is not lost silently.
         // The rows are built as the card opens, for the Adapter tile's flyout.
-        private static List<object> AdapterRows(Button button, AdapterHooks hooks)
+        private static List<object> AdapterRows(Func<bool> editable, AdapterHooks hooks)
         {
             var rows = new List<object>();
             string chosen = hooks.Read();
             var automatic = new MenuItem { IsCheckable = true, IsChecked = chosen.Length == 0 };
             automatic.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Options_AdapterAuto");
-            automatic.Click += (_, _) => { if (button.IsEnabled) hooks.Write(string.Empty); };
+            automatic.Click += (_, _) => { if (editable()) hooks.Write(string.Empty); };
             rows.Add(automatic);
             var available = hooks.List();
             foreach (var binding in available.GroupBy(b => b.InterfaceName).Select(g => g.First()))
@@ -45,7 +31,7 @@ namespace KillerScan.Controls
                     IsChecked = string.Equals(binding.InterfaceName, chosen, StringComparison.OrdinalIgnoreCase)
                 };
                 string name = binding.InterfaceName;
-                item.Click += (_, _) => { if (button.IsEnabled) hooks.Write(name); };
+                item.Click += (_, _) => { if (editable()) hooks.Write(name); };
                 rows.Add(item);
             }
             if (chosen.Length > 0 && !available.Any(b => string.Equals(b.InterfaceName, chosen, StringComparison.OrdinalIgnoreCase)))
@@ -73,12 +59,13 @@ namespace KillerScan.Controls
         /// <summary>
         /// The scan settings card: the checks as chips grouped by what they do, a strip of
         /// presets, and the adapter row. Chips stay open on click, since a person usually flips
-        /// several; the full description of each check is its tooltip.
+        /// several; the full description of each check is its tooltip. Built fresh on each opening,
+        /// so it follows the current language and palette; editable is false while a scan runs.
         /// </summary>
-        private static ContextMenu Create(Button button, Func<ScanOptions> read, Action<ScanOptions> write, AdapterHooks? adapters)
+        internal static ContextMenu Create(UIElement anchor, Func<bool> editable, Func<ScanOptions> read, Action<ScanOptions> write, AdapterHooks? adapters)
         {
             var menu = ScanCards.Menu();
-            menu.PlacementTarget = button;
+            menu.PlacementTarget = anchor;
             menu.Placement = PlacementMode.Bottom;
             menu.VerticalOffset = 4;
             menu.Items.Add(ScanCards.Header(menu, Loc("Str_Options_Title")));
@@ -99,12 +86,12 @@ namespace KillerScan.Controls
                 {
                     if (chip.Tag is not string feature) continue;
                     chip.IsChecked = options.IsEnabled(feature);
-                    chip.IsEnabled = button.IsEnabled && (options.Ports || feature is not ("http" or "tls" or "ssh"));
+                    chip.IsEnabled = editable() && (options.Ports || feature is not ("http" or "tls" or "ssh"));
                 }
                 if (unknownPorts != null)
                 {
                     unknownPorts.IsChecked = options.ProbeUnknownPorts;
-                    unknownPorts.IsEnabled = button.IsEnabled && options.Ports && (options.Http || options.Tls);
+                    unknownPorts.IsEnabled = editable() && options.Ports && (options.Http || options.Tls);
                 }
             }
 
@@ -116,7 +103,7 @@ namespace KillerScan.Controls
                 chip.SetResourceReference(FrameworkElement.ToolTipProperty, tipKey);
                 chip.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, tipKey);
                 ToolTipService.SetShowOnDisabled(chip, true);
-                chip.Click += (_, _) => { if (button.IsEnabled) apply(chip.IsChecked == true); Refresh(); };
+                chip.Click += (_, _) => { if (editable()) apply(chip.IsChecked == true); Refresh(); };
                 chips.Add(chip);
                 return chip;
             }
@@ -139,22 +126,22 @@ namespace KillerScan.Controls
             chips.Remove(unknownPorts);
             Group("Str_Options_GroupDeep", Array.Empty<(string, string?, string?)>(), unknownPorts);
 
-            void Apply(ScanOptions options) { if (button.IsEnabled) write(options); }
+            void Apply(ScanOptions options) { if (editable()) write(options); }
             var none = new ScanOptions().Without(string.Join(",", ScanOptions.Features));
             // The presets and the adapter list as tiles under the chips.
             var tiles = new List<KillerFamily.Controls.CardTile>
             {
-                new("", Loc("Str_Options_AllOnTip"), null, () => Apply(new ScanOptions { ProbeUnknownPorts = true }), false, button.IsEnabled)
+                new("", Loc("Str_Options_AllOnTip"), null, () => Apply(new ScanOptions { ProbeUnknownPorts = true }), false, editable())
                     { Id = "AllOn", Shown = Loc("Str_Options_AllOn") },
                 new("", Loc("Str_Options_DiscoveryTip"), null,
                     () => Apply(none.WithFeature("neighbor-cache", true).WithFeature("arp", true).WithFeature("icmp", true)
-                        .WithFeature("tcp-liveness", true)), false, button.IsEnabled)
+                        .WithFeature("tcp-liveness", true)), false, editable())
                     { Id = "Discovery", Shown = Loc("Str_Options_Discovery") },
-                new("", Loc("Str_Options_Defaults"), null, () => Apply(new ScanOptions()), false, button.IsEnabled)
+                new("", Loc("Str_Options_Defaults"), null, () => Apply(new ScanOptions()), false, editable())
                     { Id = "Defaults", Shown = Loc("Str_Card_Reset") },
             };
             if (adapters != null)
-                tiles.Add(ScanCards.Flyout("", Loc("Str_Options_Adapter"), null, AdapterRows(button, adapters))
+                tiles.Add(ScanCards.Flyout("", Loc("Str_Options_Adapter"), null, AdapterRows(editable, adapters))
                     with { Id = "Adapter", Mirror = true });
             menu.Items.Add(ScanCards.Grid(menu, tiles));
             menu.Opened += (_, _) => Refresh();

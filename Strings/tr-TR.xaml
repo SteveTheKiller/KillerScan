@@ -664,6 +664,7 @@ Ayarlarınız silinmeyecek.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Tarama ayarları</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Tarama seçenekleri</sys:String>
     <sys:String x:Key="Str_Options_Detail">Bu sekmeye uygulanır ve profillere kaydedilir. Daha az denetim daha az sonuç verebilir. HTTP, TLS ve SSH için bağlantı noktası taraması gerekir; SNMP ve NetBIOS için gerekmez.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Varsayılanları geri yükle (tümü etkin)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Komşu önbelleğini oku</sys:String>

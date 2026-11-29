@@ -706,6 +706,7 @@ Suas configurações não serão removidas.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Configurações de verificação</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Opções de verificação</sys:String>
     <sys:String x:Key="Str_Options_Detail">Aplicam-se a esta aba e são salvas nos perfis. Menos testes podem reduzir os resultados. HTTP, TLS e SSH exigem verificação de portas; SNMP e NetBIOS não.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Restaurar padrões (tudo ativado)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Ler cache de vizinhos</sys:String>

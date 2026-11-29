@@ -1030,14 +1030,13 @@ internal static class LocationWorkspaceTests
             workspace.SetLocation(site);
 
             // Scan settings offers Automatic and each connected adapter.
-            var settings = (System.Windows.Controls.Button)workspace.FindName("ScanOptionsButton");
-            settings.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-            var adapterTile = CardMenuTestHelpers.Tile(settings.ContextMenu, "Adapter")!;
+            var settings = ScanOptionsUiChecks.OpenSettings((System.Windows.Controls.Button)workspace.FindName("ScanMenuButton"));
+            var adapterTile = CardMenuTestHelpers.Tile(settings, "Adapter")!;
             var choices = KillerScan.Controls.ScanCards.GetFlyoutRows(adapterTile)!.OfType<System.Windows.Controls.MenuItem>().ToList();
             Require(choices.Count == 2 && choices[0].IsChecked && Equals(choices[1].Header, "Ethernet"),
                 "Network adapter lists Automatic, checked, and the connected adapter.");
             choices[1].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
-            settings.ContextMenu.IsOpen = false;
+            settings.IsOpen = false;
             Require(workspace.AdapterChoice == "Ethernet" && scanner.Binding == ethernet, "Choosing an adapter binds the tab's scanner.");
 
             workspace.Scan();

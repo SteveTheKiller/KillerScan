@@ -13,21 +13,28 @@ internal static class ScanOptionsUiChecks
 {
     internal static void Run(ScanWorkspace workspace)
     {
-        var button = workspace.FindName("ScanOptionsButton") as Button;
-        Require(button != null, "Scan settings is available beside Scan.");
+        var button = workspace.FindName("ScanMenuButton") as Button;
+        Require(button != null, "Scan has its split chevron.");
         var scan = (Button)workspace.FindName("ScanBtn");
         var row = (Panel)scan.Parent;
         Require(row.Children.IndexOf(button!) == row.Children.IndexOf(scan) + 1,
-            "Scan settings immediately follows Scan.");
-        Require(!string.IsNullOrWhiteSpace(AutomationProperties.GetName(button!)),
-            "Scan settings has an accessible name.");
-        // Icon-only since the scan bar moved into the title bar; the name is its tooltip.
-        Require(button!.Content is Panel content && content.Children.OfType<TextBlock>().Any(t => t.Text == "")
-                && button.ToolTip != null,
-            "Scan settings shows its gear icon with a tooltip.");
+            "The chevron is attached right after Scan.");
+        Require(scan.FontWeight == FontWeights.Bold, "Scan's label is bold.");
+        Require(!string.IsNullOrWhiteSpace(AutomationProperties.GetName(button!)) && button!.ToolTip != null,
+            "The chevron has an accessible name and a tooltip.");
+        Require(Equals(button!.Content, "") && Math.Abs(button.Height - scan.Height) < 0.01,
+            "The chevron shows its down arrow at Scan's height.");
+        Require(workspace.FindName("ScanOptionsButton") == null && workspace.FindName("DeepScanAllButton") == null,
+            "The separate gear and Deep Scan buttons are gone; their home is the chevron's card.");
+        button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        var scanCard = button.ContextMenu;
+        Require(scanCard != null && scanCard.IsOpen
+                && CardMenuTestHelpers.TileIds(scanCard).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
+            "The chevron opens a tile card with Deep scan and Scan settings.");
+        scanCard!.IsOpen = false;
         var menu = Open(button);
         Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, button),
-            "Scan settings opens from its own button.");
+            "Scan settings opens from the chevron.");
         var probes = Chips(menu).Where(chip => chip.Tag is string).ToList();
         Require(probes.Count == 13, "All thirteen probe choices are available.");
         Require(probes.All(chip => chip.IsChecked == true), "All probe choices start enabled.");
@@ -60,6 +67,7 @@ internal static class ScanOptionsUiChecks
         string reset = (string)Application.Current.FindResource("Str_Card_Reset");
         var resetButton = Descendants(menu).OfType<Button>().Single(b => Equals(b.Tag, reset));
         resetButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        menu.IsOpen = false;
         menu = Open(button);
         Require(Chips(menu).Where(chip => chip.Tag is string).All(chip => chip.IsChecked == true && chip.IsEnabled)
                 && Chips(menu).Single(chip => chip.Tag is null) is { IsEnabled: true } off && off.IsChecked != true,
@@ -72,11 +80,23 @@ internal static class ScanOptionsUiChecks
         menu.IsOpen = false;
     }
 
-    private static ContextMenu Open(Button button)
+    private static ContextMenu Open(Button button) => OpenSettings(button);
+
+    /// <summary>
+    /// Opens the scan settings card the way a person does: the chevron beside Scan, then its Scan
+    /// settings tile. Returns the settings card, anchored to the chevron.
+    /// </summary>
+    internal static ContextMenu OpenSettings(Button chevron)
     {
-        button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        var menu = button.ContextMenu;
-        Require(menu != null, "Scan settings has a card.");
+        chevron.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        var card = chevron.ContextMenu;
+        Require(card != null, "The chevron has a card.");
+        var tile = CardMenuTestHelpers.Tile(card!, "ScanSettings");
+        Require(tile != null && tile.IsEnabled, "The chevron's card offers Scan settings.");
+        CardMenuTestHelpers.Click(tile!);
+        // No pump here: an off-screen popup closes itself once its window is created.
+        var menu = chevron.ContextMenu;
+        Require(menu != null && !ReferenceEquals(menu, card), "Scan settings has a card.");
         // The offscreen host has no presentation source to raise the popup's opened event.
         menu!.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
         return menu;

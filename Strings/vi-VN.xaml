@@ -645,6 +645,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Cài đặt quét</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Tùy chọn quét</sys:String>
     <sys:String x:Key="Str_Options_Detail">Áp dụng cho thẻ này và được lưu trong hồ sơ. Ít phép kiểm tra hơn có thể cho ít kết quả hơn. HTTP, TLS và SSH cần quét cổng; SNMP và NetBIOS thì không.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Khôi phục mặc định (bật tất cả)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Đọc bộ nhớ đệm láng giềng</sys:String>

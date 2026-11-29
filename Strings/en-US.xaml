@@ -708,6 +708,7 @@ Your settings will not be removed.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Scan settings</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Scan options</sys:String>
     <sys:String x:Key="Str_Options_Detail">Applies to this tab; saved with profiles. Fewer checks may reduce results. HTTP, TLS, and SSH require port scanning; SNMP and NetBIOS do not.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Restore defaults (all enabled)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Read neighbor cache</sys:String>

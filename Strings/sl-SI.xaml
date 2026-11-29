@@ -641,6 +641,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Nastavitve pregleda</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Možnosti pregleda</sys:String>
     <sys:String x:Key="Str_Options_Detail">Veljajo za ta zavihek in se shranijo v profile. Manj preverjanj lahko pomeni manj rezultatov. HTTP, TLS in SSH zahtevajo pregled vrat; SNMP in NetBIOS ga ne.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Obnovi privzeto (vse omogočeno)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Preberi predpomnilnik sosedov</sys:String>

@@ -680,6 +680,7 @@ A beállítások nem törlődnek.</sys:String>
 
     <!-- Scan settings -->
     <sys:String x:Key="Str_Options_Title">Vizsgálati beállítások</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Vizsgálati lehetőségek</sys:String>
     <sys:String x:Key="Str_Options_Detail">Erre a lapra érvényesek, és a profilokkal együtt menthetők. Kevesebb ellenőrzés kevesebb eredményt adhat. A HTTP, TLS és SSH portvizsgálatot igényel; az SNMP és NetBIOS nem.</sys:String>
     <sys:String x:Key="Str_Options_Defaults">Alapértékek visszaállítása (minden engedélyezve)</sys:String>
     <sys:String x:Key="Str_Options_neighbor-cache">Szomszédgyorsítótár olvasása</sys:String>
