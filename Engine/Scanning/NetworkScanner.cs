@@ -1137,8 +1137,8 @@ namespace KillerScan.Engine
                 await gate.WaitAsync(ct);
                 try
                 {
-                    if (await TryConnectAsync(addr, port, 700)) return port;
-                    if (await TryConnectAsync(addr, port, 900)) return port;   // retry catches slow responders
+                    if (await TryConnectAsync(addr, port, 700, ct)) return port;
+                    if (await TryConnectAsync(addr, port, 900, ct)) return port;   // retry catches slow responders
                     return -1;
                 }
                 finally { gate.Release(); }
@@ -1201,16 +1201,21 @@ namespace KillerScan.Engine
         }
 
         // Single TCP connect attempt with a timeout. True if the port accepts the connection.
-        private static async Task<bool> TryConnectAsync(IPAddress addr, int port, int timeoutMs)
+        // Stop ends the wait at once; disposing the client then abandons the connect.
+        private static async Task<bool> TryConnectAsync(IPAddress addr, int port, int timeoutMs, CancellationToken ct)
         {
+            ct.ThrowIfCancellationRequested();
             try
             {
                 using var client = ScanSource.Tcp();
-                var connect = client.ConnectAsync(addr, port).ObserveFault();
-                if (await Task.WhenAny(connect, Task.Delay(timeoutMs)) == connect && client.Connected)
-                    return true;
+                var connect = ScanSource.Connect(client, addr, port).ObserveFault();
+                using var wait = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                bool answered = await Task.WhenAny(connect, Task.Delay(timeoutMs, wait.Token)) == connect;
+                wait.Cancel();   // releases the timer when the connect won
+                if (answered && client.Connected) return true;
             }
             catch { }
+            ct.ThrowIfCancellationRequested();
             return false;
         }
 

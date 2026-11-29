@@ -33,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A `killerscan scan /quick` run is no longer the baseline for a full scan run with `/skip ports,http,tls,ssh`, which still checks SNMP and NetBIOS.
 - Switching the language reloads the open History run once instead of twice.
 - The terminal ignores CSI commands marked with `>`, `=` or `<`, so vim's key-mode request no longer turns the text bold and underlined.
+- Stop ends a deep scan's port checks at once, instead of waiting up to 1.6 seconds for the ones already sent.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.

@@ -109,6 +109,34 @@ internal static class EngineBehaviorTests
         Require(completionHooks == 0, "Releasing the canceled lookup cannot complete a stale device.");
     }
 
+    // A host that never answers its port checks holds each one for its full 700 ms and then its
+    // 900 ms retry. Stop has to end the checks in flight, not wait them out.
+    public static async Task DeepPortCheckCancellation()
+    {
+        var platform = NetworkPlatform.Current;
+        var connecting = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var cancel = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        Task<NetworkDevice>? scan = null;
+        try
+        {
+            NetworkPlatform.Current = new LoopbackPlatform();
+            NetworkScanner.DeepPortsOverride = [.. Enumerable.Range(40000, 8)];
+            ScanSource.ConnectOverride = (_, _, _) => { connecting.TrySetResult(true); return new TaskCompletionSource<bool>().Task; };
+            var options = new ScanOptions().Without(string.Join(",", ScanOptions.Features)).WithFeature("ports", true);
+            scan = new NetworkScanner(new IsolatedDiscovery()).DeepProbeHostAsync("127.0.0.1", cancel.Token, options);
+            Require(await Task.WhenAny(connecting.Task, Task.Delay(5000)) == connecting.Task, "The deep probe reaches its port checks.");
+            await RequirePromptCancellation(scan, cancel);
+        }
+        finally
+        {
+            cancel.Cancel();
+            if (scan != null) try { await scan; } catch { }
+            ScanSource.ConnectOverride = null;
+            NetworkScanner.DeepPortsOverride = null;
+            NetworkPlatform.Current = platform;
+        }
+    }
+
     public static Task HttpFingerprintCancellation() => FingerprintCancellation("ProbeHttpAsync", tls: false);
     public static Task TlsFingerprintCancellation() => FingerprintCancellation("ProbeTlsCertAsync", tls: true);
 

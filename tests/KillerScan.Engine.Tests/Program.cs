@@ -13,6 +13,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--vendor-snapshot" })) { await VendorSnapshotTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--subnet" })) { await Subnet(); Console.WriteLine("PASS: IPv4 subnet boundaries."); return 0; }
             if (args.SequenceEqual(new[] { "--fingerprint-cancellation" })) { await EngineBehaviorTests.HttpFingerprintCancellation(); await EngineBehaviorTests.TlsFingerprintCancellation(); Console.WriteLine("PASS: active HTTP/TLS cancellation closes I/O and skips later ports."); return 0; }
+            if (args.SequenceEqual(new[] { "--port-check-cancellation" })) { await EngineBehaviorTests.DeepPortCheckCancellation(); Console.WriteLine("PASS: Stop ends a deep probe's port checks in flight."); return 0; }
             if (args.SequenceEqual(new[] { "--http-redirects" })) { await HttpRedirectTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--mac-cancellation" })) { await MacCancellationTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--arp-sweep" })) { await ArpSweepTests.Run(); return 0; }
@@ -48,6 +49,7 @@ internal static class Program
             await Run("Full scan preserves HTTP results, manual classification and saved names", EngineBehaviorTests.FullScan);
             await Run("HTTP fingerprint extracts the controlled title and Server header", EngineBehaviorTests.HttpFingerprintResults);
             await Run("Stop cancels a deep probe before device completion", EngineBehaviorTests.DeepProbeCancellation);
+            await Run("Stop ends a deep probe's port checks in flight", EngineBehaviorTests.DeepPortCheckCancellation);
             await Run("Stop cancels the wait for a stalled HTTP fingerprint", EngineBehaviorTests.HttpFingerprintCancellation);
             await Run("Stop cancels the wait for a stalled TLS fingerprint", EngineBehaviorTests.TlsFingerprintCancellation);
             Console.WriteLine("PASS: " + _passed + " engine regression checks.");

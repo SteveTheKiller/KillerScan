@@ -24,6 +24,12 @@ namespace KillerScan.Engine
         /// <summary>Tests only: replaces the echo request, the one probe the suite cannot fake through the platform.</summary>
         internal static Func<IPAddress, int, Task<(bool Success, int Ttl)>>? PingOverride { get; set; }
 
+        /// <summary>Tests only: replaces a deep probe's port-check connect, so a host that never answers can be staged.</summary>
+        internal static Func<TcpClient, IPAddress, int, Task>? ConnectOverride { get; set; }
+
+        internal static Task Connect(TcpClient client, IPAddress address, int port) =>
+            ConnectOverride is { } fake ? fake(client, address, port) : client.ConnectAsync(address, port);
+
         internal static TcpClient Tcp()
         {
             var client = new TcpClient(AddressFamily.InterNetwork);
