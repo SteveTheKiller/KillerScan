@@ -137,22 +137,103 @@ namespace KillerFamily.Controls
             return menu;
         }
 
-        /// <summary>The card's title, with an optional dim line under it.</summary>
-        public static MenuItem Header(string title, string? meta = null)
+        /// <summary>
+        /// Set once at startup by an app that has TabTitleScroll, as
+        /// <c>CardBuilder.LineScroll = clip =&gt; TabTitleScroll.SetHoverSource(clip, clip);</c>. Header lines then
+        /// fade at the card's edge and scroll to their end under the pointer, as a tab title does. This file is
+        /// copied unchanged into every app and TabTitleScroll takes each app's namespace, so the kit cannot name
+        /// it; without the hook a long line ends in an ellipsis.
+        /// </summary>
+        public static Action<Border>? LineScroll { get; set; }
+
+        /// <summary>
+        /// The card's header: an optional icon at the left, the title, up to two dim lines under it, and a
+        /// divider between it and the tiles (Steve 2026-11-28). The divider is left off when the header ends the
+        /// card or a quick strip, which rules itself, comes next. <paramref name="actions"/> docks at the right
+        /// end, for an app's header button such as Delete.
+        /// </summary>
+        public static MenuItem Header(string title, string? meta = null, FrameworkElement? icon = null,
+            string? detail = null, FrameworkElement? actions = null)
         {
-            var stack = new StackPanel { Margin = new Thickness(4, 2, 4, 6) };
-            var head = new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-            head.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            stack.Children.Add(head);
-            if (!string.IsNullOrEmpty(meta))
+            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            text.Children.Add(HeaderLine(title, 14, FontWeights.SemiBold, "TextBrush", 0));
+            if (!string.IsNullOrEmpty(meta)) text.Children.Add(HeaderLine(meta!, 11, FontWeights.Normal, "DimTextBrush", 1));
+            if (!string.IsNullOrEmpty(detail)) text.Children.Add(HeaderLine(detail!, 11, FontWeights.Normal, "DimTextBrush", 1));
+            var dock = new DockPanel { LastChildFill = true };
+            if (actions != null)
             {
-                var sub = new TextBlock { Text = meta, FontSize = 11, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-                sub.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
-                stack.Children.Add(sub);
+                DockPanel.SetDock(actions, Dock.Right);
+                dock.Children.Add(actions);
             }
-            var slot = Slot(stack);
+            if (icon != null)
+            {
+                var own = icon.Margin;
+                icon.Margin = new Thickness(own.Left, own.Top, own.Right + 10, own.Bottom);
+                icon.VerticalAlignment = VerticalAlignment.Center;
+                DockPanel.SetDock(icon, Dock.Left);
+                dock.Children.Add(icon);
+            }
+            dock.Children.Add(text);
+            var rule = new Border { Height = 1, Margin = new Thickness(0, 6, 0, 2), SnapsToDevicePixels = true };
+            rule.SetResourceReference(Border.BackgroundProperty, "MenuSeparatorBrush");
+            var body = new StackPanel();
+            body.Children.Add(dock);
+            body.Children.Add(rule);
+            var slot = Slot(body, new Thickness(4, 2, 4, 2));
             AutomationProperties.SetName(slot, title);
+            slot.Loaded += (_, _) =>
+            {
+                bool bare = EndsCard(slot) || NextItem(slot) is MenuItem next && (bool)next.GetValue(RuledAboveProperty);
+                rule.Visibility = bare ? Visibility.Collapsed : Visibility.Visible;
+                slot.Padding = new Thickness(4, 2, 4, bare ? 6 : 2);
+            };
             return slot;
+        }
+
+        /// <summary>
+        /// One header line at its full length inside a clip, so with LineScroll set a long one fades at the
+        /// card's edge and scrolls to its end under the pointer; without it the line ends in an ellipsis.
+        /// </summary>
+        public static FrameworkElement HeaderLine(string value, double size, FontWeight weight, string brushKey, double top)
+        {
+            var line = new TextBlock { Text = value, FontSize = size, FontWeight = weight };
+            line.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+            if (LineScroll is not { } scroll)
+            {
+                line.TextTrimming = TextTrimming.CharacterEllipsis;
+                line.Margin = new Thickness(0, top, 0, 0);
+                return line;
+            }
+            var run = new StackPanel { Orientation = Orientation.Horizontal };
+            run.Children.Add(line);
+            var clip = new Border { ClipToBounds = true, Child = run, Margin = new Thickness(0, top, 0, 0), Background = Brushes.Transparent };
+            scroll(clip);
+            return clip;
+        }
+
+        /// <summary>A header icon: an MDL2 glyph in a 32px box, in the colour behind <paramref name="brushKey"/>.</summary>
+        public static FrameworkElement HeaderGlyph(string glyph, string brushKey)
+        {
+            var mark = new TextBlock
+            {
+                Text = glyph, FontSize = 24, Width = 32, Height = 32, TextAlignment = TextAlignment.Center,
+                LineHeight = 32, LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+            };
+            mark.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+            return mark;
+        }
+
+        // A row that draws its own rule above it (the quick strip), so the header over it leaves its divider off.
+        private static readonly DependencyProperty RuledAboveProperty = DependencyProperty.RegisterAttached(
+            "RuledAbove", typeof(bool), typeof(CardBuilder), new PropertyMetadata(false));
+
+        private static object? NextItem(MenuItem item)
+        {
+            if (ItemsControl.ItemsControlFromItemContainer(item) is not { } owner) owner = item.Parent as ItemsControl;
+            if (owner == null) return null;
+            int index = owner.Items.IndexOf(item);
+            return index >= 0 && index + 1 < owner.Items.Count ? owner.Items[index + 1] : null;
         }
 
         /// <summary>The strip of quick buttons, ruled above and below like the note card's.</summary>
@@ -175,6 +256,7 @@ namespace KillerFamily.Controls
             rule.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
             var slot = Slot(rule);
             slot.Padding = new Thickness(0);
+            slot.SetValue(RuledAboveProperty, true);
             AutomationProperties.SetName(slot, name);
             // The rule below only separates the strip from rows under it; a card that ends at the
             // strip drew a stray line at its bottom edge.

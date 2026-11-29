@@ -121,7 +121,7 @@ namespace KillerScan.Controls
             string glyph = DeviceTypes.FirstOrDefault(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase)).Glyph
                 ?? DeviceTypes.First(t => t.Type == "Other").Glyph;
             string brush = DeviceBrush(type);
-            return ScanCards.HeaderGlyph(glyph, brush == "MutedTextBrush" ? "DimTextBrush" : brush);
+            return CardBuilder.HeaderGlyph(glyph, brush == "MutedTextBrush" ? "DimTextBrush" : brush);
         }
 
         private List<object> TypeRows() => DeviceTypes.Select(t =>

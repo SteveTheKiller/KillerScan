@@ -72,21 +72,16 @@ internal static class ScanCards
     }
 
     /// <summary>
-    /// The card's header: an optional icon at the left (KillerShell's card headers), its title, up to two
-    /// dim lines under it, and, on a card for one thing, that thing's Delete as an icon button at the right
-    /// end (the KillerPDF mark card's WithHeaderDelete). A line too long for the card fades out at its end
-    /// instead of an ellipsis and scrolls to show the rest under the pointer, as a tab title does
-    /// (TabTitleScroll). A divider runs under the header, between it and the tiles.
+    /// The card's header, the kit's (CardBuilder.Header): an optional icon at the left, its title, up to two
+    /// dim lines under it that fade and scroll when too long (App sets CardBuilder.LineScroll), a divider under
+    /// it, and, on a card for one thing, that thing's Delete as an icon button at the right end (the KillerPDF
+    /// mark card's WithHeaderDelete).
     /// </summary>
     public static MenuItem Header(ContextMenu card, string title, string? meta = null,
         string? deleteName = null, string? deleteKeys = null, Action? delete = null, bool deleteEnabled = true,
         FrameworkElement? icon = null, string? detail = null)
     {
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(ScrollingLine(title, 14, FontWeights.SemiBold, "TextBrush", 0));
-        if (!string.IsNullOrEmpty(meta)) text.Children.Add(ScrollingLine(meta!, 11, FontWeights.Normal, "DimTextBrush", 1));
-        if (!string.IsNullOrEmpty(detail)) text.Children.Add(ScrollingLine(detail!, 11, FontWeights.Normal, "DimTextBrush", 1));
-        var dock = new DockPanel { LastChildFill = true };
+        Button? deleteButton = null;
         if (delete != null && deleteName != null)
         {
             var button = new Button
@@ -103,8 +98,7 @@ internal static class ScanCards
             ToolTipService.SetShowOnDisabled(button, true);
             var run = delete;
             button.Click += (_, _) => { card.IsOpen = false; run(); };
-            DockPanel.SetDock(button, Dock.Right);
-            dock.Children.Add(button);
+            deleteButton = button;
             card.SetValue(DeleteButtonProperty, button);
             if (!(bool)card.GetValue(WatchedProperty))
             {
@@ -124,51 +118,7 @@ internal static class ScanCards
                 };
             }
         }
-        if (icon != null)
-        {
-            var own = icon.Margin;
-            icon.Margin = new Thickness(own.Left, own.Top, own.Right + 10, own.Bottom);
-            icon.VerticalAlignment = VerticalAlignment.Center;
-            DockPanel.SetDock(icon, Dock.Left);
-            dock.Children.Add(icon);
-        }
-        dock.Children.Add(text);
-        var rule = new Border { Height = 1, Margin = new Thickness(0, 6, 0, 2), SnapsToDevicePixels = true };
-        rule.SetResourceReference(Border.BackgroundProperty, "MenuSeparatorBrush");
-        var body = new StackPanel();
-        body.Children.Add(dock);
-        body.Children.Add(rule);
-        var slot = CardBuilder.Slot(body, new Thickness(4, 2, 4, 2));
-        AutomationProperties.SetName(slot, title);
-        return slot;
-    }
-
-    /// <summary>
-    /// A header line laid out at its full length inside a clip, so a long one fades at the card's edge
-    /// and scrolls to its end while the pointer is on it (TabTitleScroll), instead of ending in "...".
-    /// </summary>
-    private static Border ScrollingLine(string value, double size, FontWeight weight, string brushKey, double top)
-    {
-        var line = new TextBlock { Text = value, FontSize = size, FontWeight = weight };
-        line.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
-        var run = new StackPanel { Orientation = Orientation.Horizontal };
-        run.Children.Add(line);
-        var clip = new Border { ClipToBounds = true, Child = run, Margin = new Thickness(0, top, 0, 0), Background = Brushes.Transparent };
-        TabTitleScroll.SetHoverSource(clip, clip);
-        return clip;
-    }
-
-    /// <summary>A header icon: an MDL2 glyph in a 32px box, in the colour behind <paramref name="brushKey"/>.</summary>
-    public static FrameworkElement HeaderGlyph(string glyph, string brushKey)
-    {
-        var mark = new TextBlock
-        {
-            Text = glyph, FontSize = 24, Width = 32, Height = 32, TextAlignment = TextAlignment.Center,
-            LineHeight = 32, LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
-            FontFamily = new FontFamily("Segoe MDL2 Assets"),
-        };
-        mark.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
-        return mark;
+        return CardBuilder.Header(title, meta, icon, detail, deleteButton);
     }
 
     /// <summary>

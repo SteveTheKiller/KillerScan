@@ -49,6 +49,10 @@ namespace KillerScan
         // Startup
         // ============================================================
 
+        // Card header lines fade and scroll like a tab title (KillerUI's CardBuilder.LineScroll). Set here, before
+        // any card is built, rather than in OnStartup, so a test that creates the App gets the same cards.
+        static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip => Controls.TabTitleScroll.SetHoverSource(clip, clip);
+
         protected override void OnStartup(StartupEventArgs e)
         {
             KillerFamily.Accessibility.AccessibleControls.Initialize();
