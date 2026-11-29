@@ -69,15 +69,15 @@ internal static class TitleBarTabsTests
             Console.WriteLine($"{when}: strip {s.Left:0.#}-{s.Right:0.#}, {grab:0.#} free after the title, window buttons at {b.Left + toolsWidth:0.#}.");
             foreach (FrameworkElement tab in strip.Children)
             {
-                // In the band's own units, which carry the app size.
-                // The height in the bar's own pixels, since the bar keeps its 29 at every app size.
-                double w = tab.ActualWidth, h = Bounds(tab, window).Height;
+                // The width in the band's own units, which carry the app size. The height in the window's pixels: the bar
+                // grows with the app size to whole pixels, and the tab stays 2px shorter than it.
+                double w = tab.ActualWidth, h = Bounds(tab, window).Height, want = Bounds(title, window).Height - 2;
                 if (w > TitleTabMax + 0.5 || w < TitleTabMin - 0.5)
                     Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
                 // The title bar's tabs keep their icon and stand tall in the bar, as Steve asked (2026-11-29).
                 if (!Glyph(tab).IsVisible) Failures.Add($"{when}: {tab.Tag} has no icon in the title bar.");
-                // Layout rounds in the band's own units, so 110% lands on 27.5.
-                if (h < 26.5 || h > 28) Failures.Add($"{when}: {tab.Tag} is {h:0.#} tall in the title bar, want 27.");
+                // Layout rounds in the band's own units, so a fractional app size can land half a pixel off.
+                if (Math.Abs(h - want) > 0.6) Failures.Add($"{when}: {tab.Tag} is {h:0.#} tall in the title bar, want {want:0.#}.");
             }
             if (grab < 119.5) Failures.Add($"{when}: only {grab:0.#} of empty title bar is left to drag by, want 120.");
             if (s.Right > b.Left + 0.5) Failures.Add($"{when}: the strip runs under the window buttons ({s.Right:0.#} past {b.Left:0.#}).");
@@ -109,6 +109,8 @@ internal static class TitleBarTabsTests
             InTitle("1700 wide, " + view);
         }
         TopShade(window, shots, "1700 wide");
+        ScanBarCentered(window, shots, "1700 wide");
+        BarFits(window, "1700 wide", 1);
         Invoke(window, "NewTerminalView");
         InTitle("1700 wide, terminal");
         // The terminal has no bar of its own, so the scan bar stays, and a scan started there brings Devices forward.
@@ -231,9 +233,17 @@ internal static class TitleBarTabsTests
             Invoke(window, "ApplyAppScale", scale, false);
             string at = $"{scale * 100:0}% app size";
             InTitle(at);
-            LabelSteady(window, strip, at, 27);
+            LabelSteady(window, strip, at, Math.Round(29 * scale) - 2);
             TopShade(window, shots, at);
+            ScanBarCentered(window, shots, at);
+            BarFits(window, at, scale);
             Save(window, shots, $"title-tabs-dark-{scale * 100:0}");
+        }
+        // The rest of the app size's range, from its smallest to its largest, in the steps a wheel can land on.
+        foreach (double scale in new[] { 0.7, 0.86, 1.24, 1.5, 2.0, 2.5 })
+        {
+            Invoke(window, "ApplyAppScale", scale, false);
+            BarFits(window, $"{scale * 100:0}% app size", scale);
         }
         Invoke(window, "ApplyAppScale", 1.0, false);
         window.Width = 1700;
@@ -262,13 +272,26 @@ internal static class TitleBarTabsTests
         ThemeManager.Apply(Theme.Light);
         InTitle("Light");
         Save(window, shots, "title-tabs-light-1700");
+        ScanBarCentered(window, shots, "Light");
         ThemeManager.Apply(Theme.TrashPolka);
         InTitle("Trash Polka");
         LabelSteady(window, strip, "Trash Polka", 27);
         Save(window, shots, "title-tabs-trashpolka-1700");
+        ScanBarCentered(window, shots, "Trash Polka");
+        // The theme menu sizes the caption after the palette (Theme.cs ThemeRadio_Checked), so the switches to and from
+        // 98SE do the same here.
         ThemeManager.Apply(Theme.SE98);
+        Invoke(window, "ApplyFlatChrome");
         InRow("98SE", 2);
+        ScanBarCentered(window, shots, "98SE");
+        Invoke(window, "ApplyAppScale", 1.25, false);
+        Pump(500);
+        double classic = Bounds(title, window).Height;
+        if (Math.Abs(classic - 18) > 0.01) Failures.Add($"98SE at 125%: the caption is {classic:0.##} tall, want its fixed 18.");
+        else Console.WriteLine("98SE at 125%: the caption stays 18 tall.");
+        Invoke(window, "ApplyAppScale", 1.0, false);
         ThemeManager.Apply(Theme.Dark);
+        Invoke(window, "ApplyFlatChrome");
         InTitle("back to Dark");
 
         window.Close();
@@ -359,6 +382,82 @@ internal static class TitleBarTabsTests
         Save(window, shots, "title-tabs-topology-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
         Invoke(scan, "SetTopologyZoom", 1.0, new Point());
         Pump(300);
+    }
+
+    /// <summary>
+    /// The scan bar's Scan label, its arrow and the Location button's icon and name each sit centered in their 23px
+    /// face: as much space over the ink as under it, give or take the odd pixel. The arrow sat 1px high and the
+    /// Location 1px low (Steve 2026-11-29).
+    /// </summary>
+    private static void ScanBarCentered(MainWindow window, string? shots, string when)
+    {
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        var root = (FrameworkElement)window.Content;
+        Pump(300);
+        double scale = PresentationSource.FromVisual(root)?.CompositionTarget.TransformToDevice.M22 ?? 1;
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * scale), (int)Math.Ceiling(root.ActualHeight * scale),
+            96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        int width = bitmap.PixelWidth;
+        var pixels = new byte[width * bitmap.PixelHeight * 4];
+        bitmap.CopyPixels(pixels, width * 4, 0);
+        foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
+        {
+            var button = (FrameworkElement)scan.FindName(name);
+            var face = button.TransformToVisual(root).TransformBounds(new Rect(button.RenderSize));
+            int left = (int)Math.Round(face.Left * scale), right = (int)Math.Round(face.Right * scale);
+            int top = (int)Math.Round(face.Top * scale), bottom = (int)Math.Round(face.Bottom * scale);
+            // The face's own color, a little inside its left edge at mid height, against which the ink stands out.
+            int at = ((top + bottom) / 2 * width + left + (int)Math.Round(4 * scale)) * 4;
+            int Ink(int x, int y) { int i = (y * width + x) * 4; return Math.Abs(pixels[i] - pixels[at]) + Math.Abs(pixels[i + 1] - pixels[at + 1]) + Math.Abs(pixels[i + 2] - pixels[at + 2]); }
+            int edge = (int)Math.Ceiling(2 * scale), first = -1, last = -1;
+            for (int y = top + edge; y < bottom - edge; y++)
+                for (int x = left + (int)Math.Round(6 * scale); x < right - (int)Math.Round(6 * scale); x++)
+                    if (Ink(x, y) > 150) { if (first < 0) first = y; last = y; break; }
+            if (first < 0) { Failures.Add($"{when}: {name} shows no ink to measure (test setup)."); continue; }
+            int over = first - top, under = bottom - 1 - last;
+            Console.WriteLine($"{when}: {name} ink rows {first - top}-{last - top} of {bottom - top}, {over}px over and {under}px under.");
+            if (Math.Abs(over - under) > 1) Failures.Add($"{when}: {name}'s content sits {over}px under the top and {under}px over the bottom, not centered.");
+        }
+        Save(window, shots, "title-tabs-scan-bar-" + when.Replace(' ', '-').Replace("%", ""));
+    }
+
+    /// <summary>
+    /// The title bar grows with the app size, because the scan bar and the tabs inside it do (Steve 2026-11-29): the
+    /// bar is 29px times the app size to whole pixels, the address box keeps at least a pixel over and under it at every
+    /// size from 70% to 250%, the draggable caption and the window buttons match it, and the
+    /// scan bar keeps its 3px of clearance, grown with the app size, over and under it. At 125% Scan used to fill all
+    /// but a quarter pixel of a 29px bar and the address box touched both edges.
+    /// </summary>
+    private static void BarFits(MainWindow window, string when, double scale)
+    {
+        Pump(300);
+        var title = (FrameworkElement)window.FindName("TitleBarGrid");
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        var scanButton = (FrameworkElement)scan.FindName("ScanBtn");
+        Rect bar = Bounds(title, window), button = Bounds(scanButton, window);
+        // 29 times the size, or the view bar's height times the size plus a pixel each side where that is taller (70%).
+        var viewBar = (FrameworkElement)Field(window, "_workspaceToolbar")!;
+        double want = Math.Max(Math.Round(29 * scale), Math.Ceiling(viewBar.ActualHeight * scale - 0.01) + 2);
+        double caption = System.Windows.Shell.WindowChrome.GetWindowChrome(window).CaptionHeight;
+        var close = ((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last();
+        double over = button.Top - bar.Top, under = bar.Bottom - button.Bottom, clear = 3 * scale;
+        Console.WriteLine($"{when}: title bar {bar.Height:0.##} tall, caption {caption:0.##}, close button {close.ActualHeight:0.##}, " +
+            $"Scan {button.Height:0.##} tall with {over:0.##} over and {under:0.##} under.");
+        if (Math.Abs(bar.Height - want) > 0.01) Failures.Add($"{when}: the title bar is {bar.Height:0.##} tall, want {want}.");
+        if (Math.Abs(caption - want) > 0.01) Failures.Add($"{when}: the draggable caption is {caption:0.##} tall, want {want}.");
+        if (Math.Abs(close.ActualHeight - want) > 0.01) Failures.Add($"{when}: the window buttons are {close.ActualHeight:0.##} tall, want {want}.");
+        if (Math.Abs(over - clear) > 1 || Math.Abs(under - clear) > 1)
+            Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the title bar, want {clear:0.##} each.");
+        // The address box is the tallest thing in the bar, and touching the bar's edge it ran over the pane's border
+        // below (Steve 2026-11-29), so it always keeps at least a pixel each side.
+        var box = (FrameworkElement)scan.FindName("SubnetInput");
+        Rect input = Bounds(box, window);
+        double boxOver = input.Top - bar.Top, boxUnder = bar.Bottom - input.Bottom;
+        var host = (FrameworkElement)window.FindName("TitleToolbarHost");
+        Console.WriteLine($"{when}: address box {input.Height:0.##} tall with {boxOver:0.##} over and {boxUnder:0.##} under, view bar {host.ActualHeight:0.##} tall.");
+        if (boxOver < 1 || boxUnder < 1)
+            Failures.Add($"{when}: the address box has {boxOver:0.##} over and {boxUnder:0.##} under it in the title bar, want at least 1 each.");
     }
 
     // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar.

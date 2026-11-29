@@ -22,7 +22,8 @@ internal static class ScanOptionsUiChecks
         Require(scan.FontWeight == FontWeights.Bold, "Scan's label is bold.");
         Require(!string.IsNullOrWhiteSpace(AutomationProperties.GetName(button!)) && button!.ToolTip != null,
             "The chevron has an accessible name and a tooltip.");
-        Require(Equals(button!.Content, "") && Math.Abs(button.Height - scan.Height) < 0.01,
+        // The arrow is a TextBlock in its own box, so it can sit centered (ScanWorkspace.xaml).
+        Require(button!.Content is TextBlock { Text: "" } && Math.Abs(button.Height - scan.Height) < 0.01,
             "The chevron shows its down arrow at Scan's height.");
         Require(workspace.FindName("ScanOptionsButton") == null && workspace.FindName("DeepScanAllButton") == null,
             "The separate gear and Deep Scan buttons are gone; their home is the chevron's card.");

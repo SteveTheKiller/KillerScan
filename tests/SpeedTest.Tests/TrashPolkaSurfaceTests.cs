@@ -195,7 +195,15 @@ internal static class TrashPolkaSurfaceTests
         Console.WriteLine($"{name}: tab mean diff {tabMean:F2}.");
         if (tabMean < 0.3 && (string)tab.Tag is "scan" or "services") { Console.WriteLine($"{name}: tab without ink on the column header."); return; }
         if (tabMean < 0.3) Failures.Add($"{name}: the active tab renders flat against an inked page.");
-        CheckContinuity(on, off, tabBounds, (int)Math.Round(tabBounds.Bottom), pageAbove: false, name);
+        // The accent line crosses the foot with no ink by design (WorkspaceTabs.cs), as on the bottom join below. Landing
+        // on it left only the columns at its faded ends, where one ink stroke decided the result, so the tab's row is
+        // taken from just above it.
+        int seam = (int)Math.Round(tabBounds.Bottom), tabRow = seam - 2;
+        var accent = Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7);
+        if (accent != null)
+            tabRow = Math.Min(tabRow, (int)Math.Floor(accent.TransformToAncestor((Visual)Window.GetWindow(tab).Content)
+                .TransformBounds(new Rect(accent.RenderSize)).Top) - 1);
+        CheckContinuity(on, off, tabBounds, seam, pageAbove: false, name, tabRow);
     }
 
     /// <summary>
@@ -204,14 +212,14 @@ internal static class TrashPolkaSurfaceTests
     /// column, has to look like any other four-row step inside the page; a tab painting its own copy or a shifted one
     /// breaks every hex and dot at the join, and that step is far larger.
     /// </summary>
-    private static void CheckContinuity(BitmapSource on, BitmapSource off, Rect tabBounds, int seam, bool pageAbove, string name)
+    private static void CheckContinuity(BitmapSource on, BitmapSource off, Rect tabBounds, int seam, bool pageAbove, string name, int? tabRow = null)
     {
         int left = (int)Math.Ceiling(tabBounds.Left) + 8, right = (int)Math.Floor(tabBounds.Right) - 8;
         int into = pageAbove ? -1 : 1;
         var a = Pixels(on); var b = Pixels(off);
         // Two rows either side: the Keep Alive cards start three rows under a top tab, and their border is a layout edge,
         // not the page.
-        double join = ColumnStep(a, b, on.PixelWidth, seam - into * 2, seam + into * 2, left, right);
+        double join = ColumnStep(a, b, on.PixelWidth, tabRow ?? seam - into * 2, seam + into * 2, left, right);
         double baseline = 0; int n = 0;
         for (int k = 10; k <= 34; k += 2, n++)
             baseline += ColumnStep(a, b, on.PixelWidth, seam + into * k, seam + into * (k + 4), left, right);

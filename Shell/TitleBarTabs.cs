@@ -39,6 +39,9 @@ namespace KillerScan.Shell
             // TitleLeftStack stretches across the bar, so a wider scan bar or device filter inside it changes no
             // size above; their own sizes re-run the fit.
             TitleToolbarHost.SizeChanged += (_, _) => QueueTitleTabs();
+            // The bar also grows to keep the view bar clear of its edges (Theme.cs SizeTitleBar), and a view bar's
+            // height is only known once it is laid out.
+            _workspaceToolbar.SizeChanged += (_, e) => { if (e.HeightChanged) SizeTitleBar(); };
             TitleTools.SizeChanged += (_, _) => QueueTitleTabs();
         }
 

@@ -107,14 +107,48 @@ namespace KillerScan.Shell
                 icon.Margin = new Thickness(0, 0, flat ? 5 : 7, 0);
             }
 
-            // The family's 29px bar (TitleBarHeight) everywhere but the 18px Win98 caption.
-            double h = flat ? 18 : TryFindResource("TitleBarHeight") is double bar && bar > 0 ? bar : 29;
+            SizeTitleBar();
+            PlaceClassicToolbar(flat);
+            UpdateCaptionGlyphs();
+        }
+
+        private double _titleBarHeight = 29;
+
+        /// <summary>
+        /// The family's 29px bar (TitleBarHeight) everywhere but the 18px Win98 caption. Outside 98SE the scan bar
+        /// and the view tabs ride in the bar and grow with the app size, so the bar grows with them, to whole pixels
+        /// (Steve 2026-11-29: at 125% Scan was 28.75px tall in a 29px bar and the address box touched both edges).
+        /// 98SE moves both to their own rows, so its caption stays fixed. The row, the draggable caption and the
+        /// window buttons move together, or the strip you can drag stops matching the bar you can see.
+        /// </summary>
+        private void SizeTitleBar()
+        {
+            bool flat = ThemeManager.Current == Theme.SE98;
+            double bar = TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
+            // The view bar's tallest control, the address box, always keeps at least a pixel over and under it: touching the
+            // bar's edge it ran over the pane's border below (Steve 2026-11-29). At 70% the plain 29 times the size is short.
+            // The view bar's own height times the size, since layout rounds the scaled host down past the box's last fraction.
+            double scale = _appScale > 0 ? _appScale : 1;
+            double content = !flat && TitleToolbarHost.IsVisible && _workspaceToolbar.ActualHeight > 0
+                ? Math.Ceiling(_workspaceToolbar.ActualHeight * scale - 0.01) + 2 : 0;
+            double h = flat ? 18 : Math.Max(Math.Round(bar * scale), content);
+            // Trash Polka pins its ink to the window and repaints a surface only when its size changes. A taller bar moves
+            // everything under it down without resizing some of it, like the active tab in its own row, whose ink then
+            // sat 7px off the page's at 124%. So every surface repaints once the new bar is laid out.
+            if (h != _titleBarHeight && IsLoaded)
+                Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
+            bool changed = h != _titleBarHeight;
+            _titleBarHeight = h;
+            // The title bar's tabs are sized from the bar (WorkspaceTabs.cs ApplyTabInsets).
+            if (changed && _tabsInTitle)
+                foreach (var tab in _viewTabs.Values) ApplyTabInsets((Controls.TabSurfaceBorder)tab);
             if (FindName("RootGrid") is System.Windows.Controls.Grid root && root.RowDefinitions.Count > 0)
                 root.RowDefinitions[0].Height = new GridLength(h);
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
             chrome?.CaptionHeight = h;
-            PlaceClassicToolbar(flat);
-            UpdateCaptionGlyphs();
+            // The window's own value outranks the theme's, so 98SE takes its 18px back from the theme.
+            if (flat) Resources.Remove("CaptionButtonHeight");
+            else Resources["CaptionButtonHeight"] = h;
         }
 
         private Panel? _toolbarCaptionParent, _filterCaptionParent;

@@ -498,6 +498,8 @@ namespace KillerScan.Shell
 
         private void ApplyWorkspaceScale(double scale)
         {
+            // The title bar grows with what rides in it (Theme.cs SizeTitleBar), before the tabs size to it.
+            SizeTitleBar();
             _workspaceToolbar.LayoutTransform = new ScaleTransform(scale, scale);
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             _viewTabBand.LayoutTransform = new ScaleTransform(scale, scale);

@@ -207,25 +207,25 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// The tab's padding and the layers that reach out through it. In the title bar the tab is 27px tall, so it
-        /// stands 3px clear of the bar's top, and keeps its icon (Steve 2026-11-29). The padding takes the tab's own
+        /// The tab's padding and the layers that reach out through it. In the title bar the tab is 2px shorter than
+        /// the bar, 27px at 100%, so it stands clear of the bar's top, and keeps its icon (Steve 2026-11-29). The padding takes the tab's own
         /// border off the inset, so the icon and title sit at the same spot whether the tab is active (1px outline),
         /// inactive (right divider) or just left of the active one (no divider): selecting a tab used to push them
         /// 1px down and right. The grain, shade and ink still reach the face's edges (and past its sides under the
         /// foot's curves, FaceBleed), and the accent line still sits 10px in from each side, just inside the pane's edge.
         /// </summary>
-        private const double TitleTabHeight = 27, TabTitleHeight = 16;
+        private const double TitleTabClear = 2, TabTitleHeight = 16;
 
         private void ApplyTabInsets(TabSurfaceBorder tab)
         {
             // The row's tab stays 29px tall with its title where the active one always had it, 7px down. The title bar
-            // keeps its 29px at every app size while the band scales, so there the tab's height is set in screen pixels:
-            // 27 tall, 6 above the 16px title and 5 below at 100%, and less padding as the app size grows.
+            // grows with the app size to whole pixels (Theme.cs SizeTitleBar) while the band scales exactly, so there the
+            // tab's height is set in screen pixels from the bar's: 27 tall, 6 above the 16px title and 5 below at 100%.
             var inset = new Thickness(14, 7, 16, 6);
             if (_tabsInTitle)
             {
                 double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
-                double room = Math.Max(2, TitleTabHeight / scale - TabTitleHeight);
+                double room = Math.Max(2, (_titleBarHeight - TitleTabClear) / scale - TabTitleHeight);
                 inset = new Thickness(14, room / 2 + 0.5, 16, room / 2 - 0.5);
             }
             Thickness b = tab.BorderThickness;

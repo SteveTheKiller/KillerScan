@@ -55,6 +55,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
 - The topology map scrolls only when its cards reach past the window's edge, instead of showing scrollbars over empty space when zoomed in.
 - With the tabs on top or in the title bar, the scroll shade along the top of a scrolled page fades out under the active tab, as it does with the tabs below, instead of stopping at a hard edge.
+- The arrow beside Scan and the Location button's icon and name sit centered in their buttons, instead of 1px high and 1px low.
+- The title bar grows with the app size, so the scan bar and the tabs in it keep their room, instead of filling a fixed 29px bar edge to edge at larger sizes.
 - A device with no DNS, mDNS or NetBIOS name takes the host name from its own TLS certificate, such as a Proxmox node's, when that name is a single label or ends in a private suffix like .internal or .lan.
 
 ### Changed
