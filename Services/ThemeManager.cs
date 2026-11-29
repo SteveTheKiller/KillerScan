@@ -269,6 +269,9 @@ namespace KillerScan.Services
             var merged = app.Resources.MergedDictionaries;
             if (merged.Count > 0) merged[0] = combined;
             else merged.Add(combined);
+            // Text laid out while a theme without the accent outline showed was set aside; a switch
+            // to Light/Yellow or Light/Orange has to outline it now, not only text created afterward.
+            KillerFamily.Theming.AccentShadow.Refresh();
         }
 
         /// <summary>The app's first-run theme, for a standalone installer window that saves nothing.</summary>

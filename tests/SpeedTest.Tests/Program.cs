@@ -131,6 +131,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--tab-foot" })) { TabFootCurveTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--focus-ring-styles" })) { KeyboardFocusRingStyleTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--button-shadows" })) { ButtonShadowTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--accent-outline" })) { AccentOutlineThemeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--caption-close-size" })) { CaptionCloseSizeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--title-block" })) { TitleBlockTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--app-settings" })) { AppSettingsLayoutTests.Run(); return 0; }
