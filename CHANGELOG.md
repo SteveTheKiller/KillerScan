@@ -70,6 +70,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
 - An elevated silent install copies the exact program image that is running, and only when it is signed by the publisher, so another user who swaps the file at its start path mid-install cannot get their program into Program Files.
 - The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
+- The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in the folder KillerScan runs from cannot become its shell.
 
 ## [1.9.7] - 2026-11-21
 

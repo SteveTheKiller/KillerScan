@@ -130,7 +130,10 @@ namespace KillerScan.Shell
                 if (string.IsNullOrWhiteSpace(directory)) continue;
                 try
                 {
-                    string candidate = Path.Combine(directory.Trim().Trim('"'), "pwsh.exe");
+                    // A relative entry would resolve against the app's working folder, where anyone could drop a pwsh.exe.
+                    string entry = directory.Trim().Trim('"');
+                    if (!Path.IsPathRooted(entry) || entry.StartsWith("\\", StringComparison.Ordinal) && !entry.StartsWith("\\\\", StringComparison.Ordinal)) continue;
+                    string candidate = Path.Combine(entry, "pwsh.exe");
                     if (File.Exists(candidate)) return candidate;
                 }
                 catch (ArgumentException) { }
