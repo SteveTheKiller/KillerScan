@@ -173,12 +173,13 @@ namespace KillerScan.Controls
                    .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1")
                    .Append("\" stroke=\"").Append(Hex(TryFindResource("TopologyNodeBorderBrush") as Brush, "#404040"))
                    .Append("\" stroke-width=\"1\"/>\n");
-                svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
-                   .Append("\" y=\"").Append(y.ToString("0.##", ci))
-                   .Append("\" width=\"").Append(w.ToString("0.##", ci))
-                   .Append("\" height=\"").Append(h.ToString("0.##", ci))
-                   .Append("\" rx=\"").Append(rx).Append("\" fill=\"none\" stroke=\"url(#").Append(id)
-                   .Append(")\" stroke-width=\"1\"/>\n");
+                string innerRx = (pill ? Math.Max(0, h / 2 - 1) : 0).ToString("0.##", ci);
+                svg.Append("    <rect x=\"").Append((x + 0.5).ToString("0.##", ci))
+                   .Append("\" y=\"").Append((y + 0.5).ToString("0.##", ci))
+                   .Append("\" width=\"").Append((w - 1).ToString("0.##", ci))
+                   .Append("\" height=\"").Append((h - 1).ToString("0.##", ci))
+                   .Append("\" rx=\"").Append(innerRx).Append("\" fill=\"none\" stroke=\"url(#").Append(id)
+                   .Append(")\" stroke-width=\"2\"/>\n");
 
                 if (node.Child is StackPanel stack)
                 {

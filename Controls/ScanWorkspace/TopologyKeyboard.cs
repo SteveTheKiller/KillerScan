@@ -95,16 +95,13 @@ namespace KillerScan.Controls
             double lr = Math.Max(0, r - 0.5);
             if (TryFindResource("TopologyNodeBorderBrush") is Brush rim)
                 dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
-            // 1px on the rim's own pixel row, or 2px for a selected card, centered on the second
-            // row in, so both land on whole pixels instead of smearing across two.
+            // 2px, like the tabs' highlight (Steve 2026-11-28), centered on the second row in so it
+            // covers the rim's row and the one inside it on whole pixels. A selected card swaps
+            // the colour for the accent.
             if (EndsBrush(BorderBrush) is Brush ends)
             {
-                if (_selected)
-                {
-                    double sr = Math.Max(0, r - 1);
-                    dc.DrawRoundedRectangle(null, new Pen(ends, 2), new Rect(1, 1, w - 2, h - 2), sr, sr);
-                }
-                else dc.DrawRoundedRectangle(null, new Pen(ends, 1), line, lr, lr);
+                double sr = Math.Max(0, r - 1);
+                dc.DrawRoundedRectangle(null, new Pen(ends, 2), new Rect(1, 1, w - 2, h - 2), sr, sr);
             }
         }
 
