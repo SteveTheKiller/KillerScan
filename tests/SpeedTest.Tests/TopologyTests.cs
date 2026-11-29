@@ -96,6 +96,40 @@ internal static class TopologyTests
                         bounds.Add(box);
                     }
                 }
+        // Ring: every count up to 160, both directions and three card shapes. No card touches another, the
+        // network card or the gateway, local and DNS cards beside it, and a big network stays compact: 33
+        // devices fit inside 1250 by 860 at 100% (one ring of them was over 2100 wide, Steve 2026-11-29).
+        foreach (Size card in new[] { new Size(126, 36), new Size(180, 30), new Size(100, 60) })
+            foreach (bool horizontal in new[] { false, true })
+                for (int count = 1; count <= 160; count++)
+                {
+                    const double Gap = 16;
+                    var points = (Point[])Geometry.GetMethod("Ring", Static)!.Invoke(null, new object[] { count, card, Gap, horizontal })!;
+                    Require(points.Length == count, "Ring places every device.");
+                    Rect Box(Point p) => new(p.X - card.Width / 2, p.Y - card.Height / 2, card.Width, card.Height);
+                    // The gateway sits a card's depth above (or left of) the network card, local and DNS a card's
+                    // width across from it, as BuildTopology places them.
+                    var placed = horizontal
+                        ? new List<Rect> { Box(new Point()), Box(new Point(-(card.Width + 56), 0)),
+                            Box(new Point(0, -(card.Height + 64))), Box(new Point(0, card.Height + 64)) }
+                        : new List<Rect> { Box(new Point()), Box(new Point(0, -(card.Height + 56))),
+                            Box(new Point(-(card.Width + 64), 0)), Box(new Point(card.Width + 64, 0)) };
+                    foreach (var point in points)
+                    {
+                        var box = Box(point);
+                        var padded = box;
+                        padded.Inflate(1, 1);
+                        Require(placed.All(other => !padded.IntersectsWith(other)),
+                            "Ring cards never touch: " + count + " cards of " + card + (horizontal ? " left to right" : " top to bottom") + " at " + point + ".");
+                        placed.Add(box);
+                    }
+                    if (count == 33 && card == new Size(126, 36))
+                    {
+                        var all = Rect.Empty;
+                        foreach (var box in placed) all.Union(box);
+                        Require(all.Width <= 1250 && all.Height <= 860, "33 devices on Ring stay compact: " + all.Size + ".");
+                    }
+                }
     }
 
     private static void CheckUi()
@@ -210,7 +244,7 @@ internal static class TopologyTests
         var deviceNode = canvas.Children.OfType<Border>().First(n => n.Tag is NetworkDevice);
         var click = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonDownEvent, Source = deviceNode };
         deviceNode.RaiseEvent(click);
-        // A selected card wears the accent ring (TopologyNode.Selected); the stripe width never changes.
+        // A selected card's bottom strip turns to the accent (TopologyNode.Selected); the outline never changes.
         Require(ReferenceEquals(grid.SelectedItem, deviceNode.Tag) && deviceNode is KillerScan.Controls.TopologyNode { Selected: true },
             "Selection works while zoomed.");
         deviceNode.ReleaseMouseCapture();

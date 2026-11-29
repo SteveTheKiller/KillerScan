@@ -635,7 +635,10 @@
     <sys:String x:Key="Str_Topology_HorizontalLeft">ডান থেকে বামে</sys:String>
     <sys:String x:Key="Str_Topology_Ring">বলয়</sys:String>
     <sys:String x:Key="Str_Topology_Grid">গ্রিড</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">লেন</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">ভূমিকা অনুযায়ী সাজান</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">ধরন অনুযায়ী সাজান</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">IP অনুযায়ী সাজান</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">বিক্রেতা অনুযায়ী সাজান</sys:String>
     <sys:String x:Key="Str_Topology_Default">ডিফল্ট</sys:String>
     <sys:String x:Key="Str_Topology_Links">সংযোগ দেখান</sys:String>
     <sys:String x:Key="Str_Topology_Reset">টপোলজি সেটিংস রিসেট করুন</sys:String>

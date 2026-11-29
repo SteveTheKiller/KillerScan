@@ -294,6 +294,12 @@ internal static class ReleaseUiTests
         Save(Render(root, 1200, 780), Path.Combine(output, "Topology.png"));
         var canvas = (Canvas)workspace.FindName("TopologyCanvas");
         Require(canvas.Width > 0 && canvas.Height > 0 && canvas.Children.Count > 0, "Topology has arranged device content.");
+        var picked = canvas.Children.OfType<KillerScan.Controls.TopologyNode>().First(node => node.Tag is KillerScan.Engine.NetworkDevice);
+        picked.Selected = true;
+        Require(ReferenceEquals(picked.StripBrush, Application.Current.FindResource("PrimaryBrush")),
+            "A selected topology card's bottom strip is the accent.");
+        SaveScaled(root, 1200, 780, output, "TopologySelected");
+        picked.Selected = false;
         CheckTopologySettings(workspace, root, canvas, output, Locale);
         foreach (string view in new[] { "devices", "services", "topology" })
         {
@@ -356,9 +362,8 @@ internal static class ReleaseUiTests
             load.Invoke(workspace, new object?[] { "192.0.2.0/24", new[] { named, other }, null });
             // The tiles a single device offers, each carrying its shortcut; the lists open from flyout tiles.
             string[] keyed = ["Browser", "Ping", "Diagnose", "Watch", "Rdp", "Ssh", "SshAs",
-                "Rename", "ClearName", "Trust", "ClearOverride", "WhyType"];
-            // Clear Name and Clear Type only light when there is a name or a hand-picked type to clear.
-            string[] live = keyed.Except(["ClearName", "ClearOverride"]).Append("Copy").ToArray();
+                "Rename", "Trust", "WhyType"];
+            string[] live = keyed.Append("Copy").ToArray();
             List<Button> Tiles() => CardMenuTestHelpers.CardButtons(menu).OfType<Button>().Where(b => b.Uid.Length > 0).ToList();
             string[] CopyGestures() => CardMenuTestHelpers.FlyoutRows(Tiles().Single(b => b.Uid == "Copy"))
                 .Select(row => row.InputGestureText).Where(keys => keys.Length > 0).ToArray();
@@ -370,6 +375,29 @@ internal static class ReleaseUiTests
             Require(!Tiles().Any(b => b.Uid is "CopyIp" or "CopyMac" or "CopyHost") && Tiles().Count(b => b.Uid == "Copy") == 1,
                 "Copying lives on one Copy tile, not three.");
             Require(Tiles().Where(b => live.Contains(b.Uid)).All(b => !b.IsEnabled), "With no device selected, no device tile is live.");
+            Require(!Tiles().Any(b => b.Uid is "ClearName" or "ClearOverride"), "With no device selected, the clear tiles are not on the card.");
+
+            // Clear manual name and Clear Override are on the card only while there is a name or a type to clear.
+            {
+                var location = type.GetField("_location", Instance)!.GetValue(workspace)!;
+                object devices = location.GetType().GetProperty("Devices")!.GetValue(location)!;
+                object overrides = location.GetType().GetProperty("Overrides")!.GetValue(location)!;
+                void SetName(string? value) => devices.GetType().GetMethod("SetName")!.Invoke(devices, new object?[] { named, value });
+                void SetType(string? value) => overrides.GetType().GetMethod("Set")!.Invoke(overrides, new object?[] { named.MacAddress, value });
+                grid.SelectedItem = named; grid.CurrentItem = named;
+                prepare.Invoke(workspace, null);
+                Require(!Tiles().Any(b => b.Uid is "ClearName" or "ClearOverride"),
+                    "A device with no hand-set name or type has no clear tiles: " + string.Join(", ", Tiles().Select(b => b.Uid)));
+                SetName("my-name");
+                SetType("Printer");
+                prepare.Invoke(workspace, null);
+                Require(Tiles().Count(b => b.Uid == "ClearName" && b.IsEnabled) == 1 && Tiles().Count(b => b.Uid == "ClearOverride" && b.IsEnabled) == 1,
+                    "A hand-set name and type each bring their clear tile, live.");
+                SetName(null);
+                SetType(null);
+                grid.SelectedItems.Clear();
+                prepare.Invoke(workspace, null);
+            }
 
             grid.SelectedItem = named; grid.CurrentItem = named;
             prepare.Invoke(workspace, null);
@@ -599,7 +627,7 @@ internal static class ReleaseUiTests
         // Pattern and Orientation open tile cards: one tile per choice, each with its own glyph, the current one filled.
         var expected = new Dictionary<string, string[]>
         {
-            ["Pattern"] = new[] { "Hierarchy", "Radial", "Ring", "Grid", "Lanes" },
+            ["Pattern"] = new[] { "Hierarchy", "Radial", "Ring", "Grid" },
             ["Orientation"] = new[] { "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft" }
         };
         foreach (var setting in expected)
@@ -679,7 +707,7 @@ internal static class ReleaseUiTests
                 GatewayOffset("Horizontal") < 0 && GatewayOffset("HorizontalLeft") > 0,
                 pattern + ": each orientation puts the gateway on its own side of the network card.");
         }
-        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring", "Grid", "Lanes" })
+        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring", "Grid" })
             foreach (string orientation in new[] { "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft" })
                 foreach (string scale in new[] { "75", "100", "125", "150", "200" })
                     foreach (string size in new[] { "10", "11", "12", "14", "16", "18" })
@@ -710,8 +738,8 @@ internal static class ReleaseUiTests
                             var content = (StackPanel)node.Child;
                             Require(content.DesiredSize.Height <= node.Height, "Larger topology fonts fit inside the boxes.");
                         }
-                        // Grid and Lanes chain their columns, so no link may cross a card it doesn't join.
-                        if (pattern is "Grid" or "Lanes")
+                        // Grid chains its columns, so no link may cross a card it doesn't join.
+                        if (pattern == "Grid")
                             foreach (var line in canvas.Children.OfType<System.Windows.Shapes.Line>())
                             {
                                 var a = new Point(line.X1, line.Y1);
@@ -741,7 +769,8 @@ internal static class ReleaseUiTests
         {
             locale(language);
             foreach (string key in new[] { "Settings", "Pattern", "Orientation", "NodeScale", "Font", "FontSize", "Hierarchy",
-                "Radial", "Ring", "Grid", "Lanes", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "Reset" })
+                "Radial", "Ring", "Grid", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "Reset",
+                "ByRole", "ByType", "ByIp", "ByVendor" })
                 Require(Application.Current.FindResource("Str_Topology_" + key) is string text && text.Length > 0,
                     language + ": topology setting label resolves.");
         }
@@ -761,9 +790,33 @@ internal static class ReleaseUiTests
             var flyout = CardMenuTestHelpers.OpenedFlyout(settings, tile);
             var rows = flyout.Items.Cast<object>().ToArray();
             flyout.Items.Clear();
-            var shot = new StackPanel { Background = (Brush)Application.Current.FindResource("MenuBackgroundBrush") };
-            foreach (UIElement row in rows) shot.Children.Add(row);
-            SaveScaled(shot, 300, 220, output, "Topology" + id + "Card");
+            var tiles = new StackPanel();
+            foreach (UIElement row in rows) tiles.Children.Add(row);
+            // Drawn as the card draws it: 7px padding inside a 1px edge, and only as tall as its tiles, so the
+            // shot shows no blank band a fixed canvas would add under them (Steve 2026-11-29).
+            var shot = new Border
+            {
+                Background = (Brush)Application.Current.FindResource("MenuBackgroundBrush"),
+                BorderBrush = (Brush)Application.Current.FindResource("MenuBorderBrush"),
+                BorderThickness = new Thickness(1), Padding = new Thickness(7), Child = tiles,
+            };
+            // Four choices are two rows of two, never three and a lone one (Steve 2026-11-29).
+            shot.Measure(new Size(215, double.PositiveInfinity));
+            int tall = (int)Math.Ceiling(shot.DesiredSize.Height);
+            shot.Arrange(new Rect(0, 0, 215, tall));
+            shot.UpdateLayout();
+            static IEnumerable<DependencyObject> Under(DependencyObject parent)
+            {
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+                {
+                    var child = VisualTreeHelper.GetChild(parent, i);
+                    yield return child;
+                    foreach (var deeper in Under(child)) yield return deeper;
+                }
+            }
+            var grid = Under(shot).OfType<Grid>().First(g => g.ColumnDefinitions.Count > 0);
+            Require(grid.ColumnDefinitions.Count == 2 && grid.RowDefinitions.Count == 2, id + " lays its four choices out two by two.");
+            SaveScaled(shot, 215, tall, output, "Topology" + id + "Card");
         }
         options["Font"] = "Consolas";
         options["NodeScale"] = "100";
@@ -774,6 +827,29 @@ internal static class ReleaseUiTests
         reset.Invoke(workspace, new object[] { workspace, new RoutedEventArgs() });
         Require(options["Pattern"] == "Hierarchy" && options["Orientation"] == "Vertical" && options["Font"] == "Default" &&
             options["FontSize"] == "11" && options["NodeScale"] == "100" && options["Links"] == "On", "Topology settings reset to the original appearance.");
+        Render(root, 1200, 780);
+        // The map scrolls only when a card is past the edge: never into empty space at 100% or a little
+        // zoomed in, on any pattern (Steve 2026-11-29).
+        var viewer = (ScrollViewer)workspace.FindName("TopologyScrollViewer");
+        var setZoom = type.GetMethod("SetTopologyZoom", Instance)!;
+        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring", "Grid" })
+            foreach (double zoom in new[] { 1.0, 1.04, 1.1, 0.5 })
+            {
+                options["Pattern"] = pattern;
+                type.GetMethod("RefreshTopology", Instance)!.Invoke(workspace, null);
+                setZoom.Invoke(workspace, new object[] { zoom, new Point() });
+                Render(root, 1200, 780);
+                var cards = canvas.Children.OfType<Border>().Select(node => new Rect(Canvas.GetLeft(node), Canvas.GetTop(node), node.Width, node.Height)).ToArray();
+                double right = cards.Max(box => box.Right) * zoom, bottom = cards.Max(box => box.Bottom) * zoom;
+                Require(right > viewer.ViewportWidth || viewer.ScrollableWidth < 1,
+                    pattern + " at " + zoom.ToString("P0") + " scrolls sideways with every card in view: " + viewer.ScrollableWidth + "px.");
+                Require(bottom > viewer.ViewportHeight || viewer.ScrollableHeight < 1,
+                    pattern + " at " + zoom.ToString("P0") + " scrolls down with every card in view: " + viewer.ScrollableHeight + "px.");
+                Require(right <= viewer.ExtentWidth + 1 && bottom <= viewer.ExtentHeight + 1,
+                    pattern + " at " + zoom.ToString("P0") + " can scroll to every card.");
+            }
+        setZoom.Invoke(workspace, new object[] { 1.0, new Point() });
+        reset.Invoke(workspace, new object[] { workspace, new RoutedEventArgs() });
         Render(root, 1200, 780);
         Console.WriteLine("PASS: " + combinations + " topology layout/size/font combinations and all menu choices.");
     }

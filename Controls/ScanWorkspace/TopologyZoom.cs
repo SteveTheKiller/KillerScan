@@ -48,6 +48,7 @@ namespace KillerScan.Controls
             double y = TopologyGeometry.AnchoredOffset(TopologyScrollViewer.VerticalOffset, pointer.Y, _topologyZoom, zoom);
             _topologyZoom = zoom;
             TopologyZoomHost.LayoutTransform = new ScaleTransform(zoom, zoom);
+            FitTopologyCanvas();
             TopologyScrollViewer.UpdateLayout();
             // WPF clamps offsets at the canvas edges, where exact anchoring is impossible.
             TopologyScrollViewer.ScrollToHorizontalOffset(x);

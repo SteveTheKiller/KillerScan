@@ -620,7 +620,10 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Od prawej do lewej</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Pierścień</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Siatka</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Pasy</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Układaj według roli</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Układaj według typu</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Układaj według IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Układaj według producenta</sys:String>
     <sys:String x:Key="Str_Topology_Default">Domyślne</sys:String>
     <sys:String x:Key="Str_Topology_Links">Pokaż połączenia</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Resetuj ustawienia topologii</sys:String>

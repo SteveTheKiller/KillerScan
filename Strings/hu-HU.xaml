@@ -651,7 +651,10 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Jobbról balra</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Gyűrű</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Rács</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Sávok</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Rendezés szerep szerint</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Rendezés típus szerint</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Rendezés IP szerint</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Rendezés gyártó szerint</sys:String>
     <sys:String x:Key="Str_Topology_Default">Alapértelmezett</sys:String>
     <sys:String x:Key="Str_Topology_Links">Kapcsolatok megjelenítése</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topológia beállításainak visszaállítása</sys:String>

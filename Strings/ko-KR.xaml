@@ -676,7 +676,10 @@
     <sys:String x:Key="Str_Topology_HorizontalLeft">오른쪽에서 왼쪽으로</sys:String>
     <sys:String x:Key="Str_Topology_Ring">링</sys:String>
     <sys:String x:Key="Str_Topology_Grid">격자</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">레인</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">역할별 정렬</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">유형별 정렬</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">IP별 정렬</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">제조사별 정렬</sys:String>
     <sys:String x:Key="Str_Topology_Default">기본값</sys:String>
     <sys:String x:Key="Str_Topology_Links">연결 표시</sys:String>
     <sys:String x:Key="Str_Topology_Reset">토폴로지 설정 초기화</sys:String>

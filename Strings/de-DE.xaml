@@ -636,7 +636,10 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Von rechts nach links</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Raster</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Spalten</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Nach Rolle anordnen</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Nach Typ anordnen</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Nach IP anordnen</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Nach Hersteller anordnen</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Verbindungen anzeigen</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topologieeinstellungen zurücksetzen</sys:String>

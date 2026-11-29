@@ -678,7 +678,10 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Right to left</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Grid</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Lanes</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Arrange by role</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Arrange by type</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Arrange by IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Arrange by vendor</sys:String>
     <sys:String x:Key="Str_Topology_Default">Default</sys:String>
     <sys:String x:Key="Str_Topology_Links">Show connections</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Reset topology settings</sys:String>

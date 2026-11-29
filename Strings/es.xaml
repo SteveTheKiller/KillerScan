@@ -635,7 +635,10 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">De derecha a izquierda</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Anillo</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Cuadrícula</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Carriles</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Ordenar por función</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Ordenar por tipo</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Ordenar por IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Ordenar por fabricante</sys:String>
     <sys:String x:Key="Str_Topology_Default">Predeterminado</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostrar conexiones</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Restablecer ajustes de topología</sys:String>

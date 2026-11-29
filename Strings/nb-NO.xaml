@@ -677,7 +677,10 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Fra høyre mot venstre</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Rutenett</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Baner</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Ordne etter rolle</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Ordne etter type</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Ordne etter IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Ordne etter produsent</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Vis forbindelser</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Tilbakestill topologiinnstillinger</sys:String>

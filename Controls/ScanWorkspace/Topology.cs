@@ -18,7 +18,7 @@ namespace KillerScan.Controls
         private bool _showTopology;
         private readonly Dictionary<string, Point> _topologyPositions = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Line> _topologyLinks = new(StringComparer.OrdinalIgnoreCase);
-        // On Lanes, the link that starts at a card and runs to the next card in its lane.
+        // On Grid, the link that starts at a card and runs to the next card in its column.
         private readonly Dictionary<string, Line> _topologyTrails = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<Border, Point> _topologyDragStarts = [];
         private Point _topologyDragMouseStart;
@@ -129,6 +129,7 @@ namespace KillerScan.Controls
                 _topologyCardSize = slot;
                 BuildTopology();
             }
+            FitTopologyCanvas();
             RestoreTopologyFocus(hadFocus);
         }
 
@@ -157,8 +158,8 @@ namespace KillerScan.Controls
             double centerDepth = gatewayDepth + nodeDepth + 56 * scale;
             double rowStart = centerDepth + nodeDepth + 40 * scale;
             string pattern = _topologyOptions["Pattern"];
-            // Radial and Ring sit around the network card; Hierarchy, Grid and Lanes hang below it in
-            // rows or columns. Bottom to top and right to left mirror either kind along its depth.
+            // Radial and Ring sit around the network card; Hierarchy and Grid hang below it in rows
+            // or columns. Bottom to top and right to left mirror either kind along its depth.
             bool radial = pattern is "Radial" or "Ring";
             bool horizontal = TopologyHorizontal;
             double mirror = TopologyReversed ? -1 : 1;
@@ -180,26 +181,6 @@ namespace KillerScan.Controls
                     layered.Add((ordered[index], left + column * pitch, rowStart + row * step));
                 }
                 contentEnd = rowStart + Math.Ceiling(ordered.Count / (double)gridColumns) * step;
-            }
-            else if (!radial && pattern == "Lanes")
-            {
-                // One column per group of the chosen order. IP order has no groups, so it splits into
-                // even columns instead.
-                var lanes = BuildDeviceRows(regular, int.MaxValue, _topologyOrder).Select(row => row.Devices).ToList();
-                if (lanes.Count == 1 && lanes[0].Count > 1)
-                {
-                    var all = lanes[0];
-                    int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(all.Count * step / pitch)));
-                    int each = (int)Math.Ceiling(all.Count / (double)count);
-                    lanes = [.. Enumerable.Range(0, (all.Count + each - 1) / each).Select(lane => all.Skip(lane * each).Take(each).ToList())];
-                }
-                double lanePitch = nodeCross + 32 * scale;
-                cross = Math.Max(cross, lanes.Count * lanePitch + 36 * scale);
-                double left = (cross - (lanes.Count * lanePitch - 32 * scale)) / 2 + nodeCross / 2;
-                for (int lane = 0; lane < lanes.Count; lane++)
-                    for (int index = 0; index < lanes[lane].Count; index++)
-                        layered.Add((lanes[lane][index], left + lane * lanePitch, rowStart + index * step));
-                contentEnd = rowStart + (lanes.Count == 0 ? 0 : lanes.Max(lane => lane.Count)) * step;
             }
             else if (!radial)
             {
@@ -253,6 +234,8 @@ namespace KillerScan.Controls
                 height = Math.Max(viewportHeight, bounds.Height + 44 * scale);
                 center = new Point((width - bounds.Width) / 2 - bounds.Left, (height - bounds.Height) / 2 - bounds.Top);
             }
+            // The laid-out size; RefreshTopology trims the canvas to what is on it (FitTopologyCanvas).
+            _topologyLayoutSize = new Size(width, height);
             TopologyCanvas.Width = width;
             TopologyCanvas.Height = height;
             TopologyCanvas.Children.Clear();
@@ -276,8 +259,8 @@ namespace KillerScan.Controls
             local = Positioned(localDevice, local);
             var gatewayLink = DrawInferredLink(center, gateway);
             var localLink = DrawInferredLink(center, local);
-            AddRoleNode(gateway.X, gateway.Y, Loc("Str_Lbl_Gateway"), gatewayIp, gatewayDevice, gatewayLink);
-            AddRoleNode(local.X, local.Y, Loc("Str_Lbl_Local"), localIp, localDevice, localLink);
+            AddRoleNode(gateway.X, gateway.Y, Loc("Str_Lbl_Gateway"), gatewayIp, "TypeRouter", gatewayDevice, gatewayLink);
+            AddRoleNode(local.X, local.Y, Loc("Str_Lbl_Local"), localIp, "PrimaryBrush", localDevice, localLink);
 
             if (!string.IsNullOrWhiteSpace(dnsIp) && dnsIp != "--" && !SameIp(dnsIp, gatewayIp))
             {
@@ -285,7 +268,7 @@ namespace KillerScan.Controls
                 var dnsDevice = visible.FirstOrDefault(d => SameIp(d.IpAddress, dnsIp));
                 dns = Positioned(dnsDevice, dns);
                 var dnsLink = DrawInferredLink(center, dns);
-                AddRoleNode(dns.X, dns.Y, Loc("Str_Lbl_Dns"), dnsIp, dnsDevice, dnsLink);
+                AddRoleNode(dns.X, dns.Y, Loc("Str_Lbl_Dns"), dnsIp, "TypeDns", dnsDevice, dnsLink);
             }
 
             AddNetworkNode(center.X, center.Y);
@@ -318,11 +301,11 @@ namespace KillerScan.Controls
                 return;
             }
 
-            // Grid columns and lanes read as chains, hung off a bus like an org chart: a trunk from the
+            // Grid columns read as chains, hung off a bus like an org chart: a trunk from the
             // network card to a rail in the gap before the first row, a straight drop from the rail to
             // the head of each column, and every card after that linked to the one before it. A
             // diagonal to a far column would cut through the heads beside it.
-            bool chain = pattern is "Grid" or "Lanes";
+            bool chain = pattern == "Grid";
             double rail = (centerDepth + rowStart) / 2;
             if (chain && layered.Count > 0)
             {
@@ -417,14 +400,14 @@ namespace KillerScan.Controls
         private void AddNetworkNode(double x, double y)
         {
             string subnet = string.IsNullOrWhiteSpace(ActiveSubnet) ? SubnetInput.Text : ActiveSubnet;
-            AddNode(x, y, Loc("Str_Topology_Network"), subnet, null);
+            AddNode(x, y, Loc("Str_Topology_Network"), subnet, "PrimaryBrush", null);
         }
 
-        private void AddRoleNode(double x, double y, string role, string value,
+        private void AddRoleNode(double x, double y, string role, string value, string brushKey,
                                  NetworkDevice? device, Line link)
         {
             if (string.IsNullOrWhiteSpace(value) || value == "--") value = Loc("Str_Dev_Unknown");
-            AddNode(x, y, role, value, device);
+            AddNode(x, y, role, value, brushKey, device);
             if (device != null)
                 _topologyLinks[device.IpAddress] = link;
         }
@@ -434,14 +417,14 @@ namespace KillerScan.Controls
             string title = string.IsNullOrWhiteSpace(device.Hostname)
                 ? Controls.DeviceTypeConverter.Display(device.DeviceType)
                 : device.Hostname;
-            var node = AddNode(x, y, title, device.IpAddress, device);
+            var node = AddNode(x, y, title, device.IpAddress, DeviceBrush(device.DeviceType), device);
             _topologyLinks[device.IpAddress] = link;
             node.ToolTip = string.Join(Environment.NewLine,
                 new[] { title, device.IpAddress, Controls.DeviceTypeConverter.Display(device.DeviceType), device.Vendor }
                     .Where(s => !string.IsNullOrWhiteSpace(s)));
         }
 
-        private Border AddNode(double x, double y, string title, string detail, NetworkDevice? device)
+        private Border AddNode(double x, double y, string title, string detail, string brushKey, NetworkDevice? device)
         {
             // Box size scales the card itself: its text and its side room grow together, so 200% is
             // a card twice as wide and twice as tall, and the layout spaces by that real size.
@@ -476,6 +459,7 @@ namespace KillerScan.Controls
             {
                 Child = stack,
                 Tag = device,
+                AccentKey = brushKey,
                 Padding = new Thickness(5 * TopologyScale, TopologyScale, 5 * TopologyScale, TopologyScale)
             };
             // Topology nodes have their own two keys rather than borrowing the menu surface. A
@@ -558,9 +542,9 @@ namespace KillerScan.Controls
         {
             foreach (var item in _topologyDragStarts)
             {
-                double left = Math.Max(0, Math.Min(TopologyCanvas.Width - item.Key.Width,
+                double left = Math.Max(0, Math.Min(_topologyLayoutSize.Width - item.Key.Width,
                     item.Value.X + delta.X));
-                double top = Math.Max(0, Math.Min(TopologyCanvas.Height - item.Key.Height,
+                double top = Math.Max(0, Math.Min(_topologyLayoutSize.Height - item.Key.Height,
                     item.Value.Y + delta.Y));
                 Canvas.SetLeft(item.Key, left);
                 Canvas.SetTop(item.Key, top);
@@ -579,6 +563,37 @@ namespace KillerScan.Controls
                     trail.Y1 = center.Y;
                 }
             }
+            FitTopologyCanvas();
+        }
+
+        /// <summary>The size the last build laid the diagram out in: the window's size, or more when the
+        /// devices need it. Cards drag anywhere inside it.</summary>
+        private Size _topologyLayoutSize;
+
+        /// <summary>
+        /// Sizes the canvas to what is on it, so the map only scrolls when there is something past the
+        /// edge (Steve 2026-11-29). It still fills the window at the current zoom, so the background
+        /// right-click works everywhere, and never grows past the laid-out size, so zooming out adds
+        /// no empty margin to the exported picture.
+        /// </summary>
+        private void FitTopologyCanvas()
+        {
+            if (TopologyCanvas == null || TopologyPane == null) return;
+            double right = 0, bottom = 0;
+            foreach (var child in TopologyCanvas.Children.OfType<FrameworkElement>().Where(child => child is not Line))
+            {
+                double left = Canvas.GetLeft(child), top = Canvas.GetTop(child);
+                if (double.IsNaN(left) || double.IsNaN(top)) continue;
+                right = Math.Max(right, left + (double.IsNaN(child.Width) ? child.ActualWidth : child.Width));
+                bottom = Math.Max(bottom, top + (double.IsNaN(child.Height) ? child.ActualHeight : child.Height));
+            }
+            double margin = 22 * TopologyScale;
+            double viewportWidth = Math.Max(1, TopologyPane.ActualWidth - SystemParameters.VerticalScrollBarWidth) / _topologyZoom;
+            double viewportHeight = Math.Max(1, TopologyPane.ActualHeight - SystemParameters.HorizontalScrollBarHeight) / _topologyZoom;
+            // The margin past the last card only counts once a card is past the edge; cards that fit with too
+            // little room for it left a strip of empty space to scroll into.
+            TopologyCanvas.Width = Math.Min(_topologyLayoutSize.Width, right > viewportWidth ? right + margin : viewportWidth);
+            TopologyCanvas.Height = Math.Min(_topologyLayoutSize.Height, bottom > viewportHeight ? bottom + margin : viewportHeight);
         }
 
         private void TopologyNode_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)

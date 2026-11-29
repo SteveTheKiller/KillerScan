@@ -677,7 +677,10 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Da direita para a esquerda</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Anel</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Grade</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Faixas</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Organizar por função</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Organizar por tipo</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Organizar por IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Organizar por fabricante</sys:String>
     <sys:String x:Key="Str_Topology_Default">Padrão</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostrar conexões</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Redefinir configurações de topologia</sys:String>

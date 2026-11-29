@@ -651,7 +651,10 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Da destra a sinistra</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Anello</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Griglia</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Corsie</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Ordina per ruolo</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Ordina per tipo</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Ordina per IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Ordina per produttore</sys:String>
     <sys:String x:Key="Str_Topology_Default">Predefinito</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostra connessioni</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Ripristina impostazioni topologia</sys:String>

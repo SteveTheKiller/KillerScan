@@ -68,8 +68,9 @@ namespace KillerScan.Controls
         /// </summary>
         private void WriteTopologyRaster(string path, SnapshotFormat format)
         {
-            int width = Math.Max(1, (int)Math.Ceiling(TopologyCanvas.Width));
-            int height = Math.Max(1, (int)Math.Ceiling(TopologyCanvas.Height));
+            // The laid-out size, not the canvas, which FitTopologyCanvas trims to the zoom on screen.
+            int width = Math.Max(1, (int)Math.Ceiling(_topologyLayoutSize.Width));
+            int height = Math.Max(1, (int)Math.Ceiling(_topologyLayoutSize.Height));
 
             var drawing = new DrawingVisual();
             using (DrawingContext dc = drawing.RenderOpen())
@@ -122,7 +123,7 @@ namespace KillerScan.Controls
         private string BuildTopologySvg()
         {
             var ci = CultureInfo.InvariantCulture;
-            double width = TopologyCanvas.Width, height = TopologyCanvas.Height;
+            double width = _topologyLayoutSize.Width, height = _topologyLayoutSize.Height;
 
             var svg = new StringBuilder();
             svg.Append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ")
@@ -145,6 +146,7 @@ namespace KillerScan.Controls
                    .Append(line.Opacity.ToString("0.##", ci)).Append("\"/>\n");
             }
 
+            int nodeIndex = 0;
             foreach (var node in TopologyCanvas.Children.OfType<Border>())
             {
                 double x = Canvas.GetLeft(node), y = Canvas.GetTop(node);
@@ -152,13 +154,24 @@ namespace KillerScan.Controls
                 double w = node.Width, h = node.Height;
                 if (double.IsNaN(w) || double.IsNaN(h)) continue;
 
-                // The same smoked card as on screen (TopologyNode): a view tab's corners and one pane
-                // border line all the way round, 2px in the accent on a selected card.
+                // The same smoked card as on screen (TopologyNode): a view tab's corners, one pane border
+                // line all the way round, and the bottom edge lit 2px in the type's colour, fading out
+                // toward both sides. Nothing along the top.
                 double corner = node is TopologyNode card ? card.Corner(h) : 0;
                 bool pill = corner > 0;
-                bool selected = node is TopologyNode { Selected: true };
-                double inset = selected ? 1 : 0.5;
-                svg.Append("  <g>\n");
+                const double inset = 0.5;
+                string id = "strip" + (++nodeIndex).ToString(ci);
+                string strip = Hex((node as TopologyNode)?.StripBrush, "#808080");
+                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id).Append("\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">")
+                   .Append("<stop offset=\"0\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
+                   .Append("<stop offset=\"0.3\" stop-color=\"").Append(strip).Append("\"/>")
+                   .Append("<stop offset=\"0.7\" stop-color=\"").Append(strip).Append("\"/>")
+                   .Append("<stop offset=\"1\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
+                   .Append("</linearGradient>")
+                   .Append("<clipPath id=\"").Append(id).Append("c\"><rect x=\"").Append(x.ToString("0.##", ci))
+                   .Append("\" y=\"").Append(y.ToString("0.##", ci)).Append("\" width=\"").Append(w.ToString("0.##", ci))
+                   .Append("\" height=\"").Append(h.ToString("0.##", ci)).Append("\" rx=\"").Append(corner.ToString("0.##", ci))
+                   .Append("\"/></clipPath></defs>\n");
                 svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
                    .Append("\" y=\"").Append(y.ToString("0.##", ci))
                    .Append("\" width=\"").Append(w.ToString("0.##", ci))
@@ -171,7 +184,12 @@ namespace KillerScan.Controls
                    .Append("\" height=\"").Append((h - 2 * inset).ToString("0.##", ci))
                    .Append("\" rx=\"").Append(Math.Max(0, corner - inset).ToString("0.##", ci))
                    .Append("\" fill=\"none\" stroke=\"").Append(Hex(node.BorderBrush, "#404040"))
-                   .Append("\" stroke-width=\"").Append(selected ? "2" : "1").Append("\"/>\n");
+                   .Append("\" stroke-width=\"1\"/>\n");
+                svg.Append("    <line x1=\"").Append(x.ToString("0.##", ci))
+                   .Append("\" y1=\"").Append((y + h - 1).ToString("0.##", ci))
+                   .Append("\" x2=\"").Append((x + w).ToString("0.##", ci))
+                   .Append("\" y2=\"").Append((y + h - 1).ToString("0.##", ci))
+                   .Append("\" stroke=\"url(#").Append(id).Append(")\" stroke-width=\"2\" clip-path=\"url(#").Append(id).Append("c)\"/>\n");
 
                 if (node.Child is StackPanel stack)
                 {

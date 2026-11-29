@@ -14,7 +14,7 @@ namespace KillerScan.Controls
     {
         private static readonly Dictionary<string, string[]> TopologyChoices = new()
         {
-            ["Pattern"] = ["Hierarchy", "Radial", "Ring", "Grid", "Lanes"],
+            ["Pattern"] = ["Hierarchy", "Radial", "Ring", "Grid"],
             // The stored names of the first two predate the reversed directions, so saved settings still load.
             ["Orientation"] = ["Vertical", "VerticalUp", "Horizontal", "HorizontalLeft"],
             ["NodeScale"] = ["75", "100", "125", "150", "200"],
@@ -73,8 +73,8 @@ namespace KillerScan.Controls
                 icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush")));
             var order = new[]
             {
-                (TopologyOrder.Role, "Str_Topology_Role", "Ctrl+1", ""), (TopologyOrder.Type, "Str_Col_Type", "Ctrl+2", ""),
-                (TopologyOrder.Ip, "Str_Col_Ip", "Ctrl+3", ""), (TopologyOrder.Vendor, "Str_Col_Vendor", "Ctrl+4", ""),
+                (TopologyOrder.Role, "Str_Topology_ByRole", "Ctrl+1", ""), (TopologyOrder.Type, "Str_Topology_ByType", "Ctrl+2", ""),
+                (TopologyOrder.Ip, "Str_Topology_ByIp", "Ctrl+3", ""), (TopologyOrder.Vendor, "Str_Topology_ByVendor", "Ctrl+4", ""),
             }.Select(o => new KillerFamily.Controls.CardTile(o.Item4, Loc(o.Item2), o.Item3,
                 () => { if (_topologyOrder != o.Item1) SetTopologyOrder(o.Item1); })
                 { Id = "Order" + o.Item1, Checked = _topologyOrder == o.Item1 }).ToList();
@@ -113,12 +113,13 @@ namespace KillerScan.Controls
             layout.Add(new KillerFamily.Controls.CardTile("", Loc("Str_Topology_Reset"), null,
                 () => TopologyReset_Click(this, new RoutedEventArgs())) { Id = "Reset" });
 
-            // The three picture formats, the same three the export button offers in this view.
+            // The three picture formats, the same three the export button offers in this view. Each says what it
+            // does ("Export to JPG"), never just the format's name (Steve 2026-11-29).
             var export = new List<KillerFamily.Controls.CardTile>
             {
-                new("", Loc("Str_Export_SnapPngAlpha"), "Ctrl+Shift+G", () => ExportSnapshotPngAlpha_Click(this, new RoutedEventArgs())) { Id = "Png", Shown = "PNG" },
-                new("", Loc("Str_Export_SnapJpeg"), "Ctrl+Shift+J", () => ExportSnapshotJpeg_Click(this, new RoutedEventArgs())) { Id = "Jpeg", Shown = "JPG" },
-                new("", Loc("Str_Export_SnapSvg"), "Ctrl+Alt+H", () => ExportSnapshotSvg_Click(this, new RoutedEventArgs())) { Id = "Svg", Shown = "HTML" },
+                new("", Loc("Str_Export_SnapPngAlpha"), "Ctrl+Shift+G", () => ExportSnapshotPngAlpha_Click(this, new RoutedEventArgs())) { Id = "Png" },
+                new("", Loc("Str_Export_SnapJpeg"), "Ctrl+Shift+J", () => ExportSnapshotJpeg_Click(this, new RoutedEventArgs())) { Id = "Jpeg" },
+                new("", Loc("Str_Export_SnapSvg"), "Ctrl+Alt+H", () => ExportSnapshotSvg_Click(this, new RoutedEventArgs())) { Id = "Svg" },
             };
             card.Items.Add(ScanCards.Grid(card, order, layout, export));
         }

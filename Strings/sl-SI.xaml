@@ -610,7 +610,10 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Topology_HorizontalLeft">Od desne proti levi</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Obroč</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Mreža</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Pasovi</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Razvrsti po vlogi</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Razvrsti po vrsti</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Razvrsti po IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Razvrsti po proizvajalcu</sys:String>
     <sys:String x:Key="Str_Topology_Default">Privzeto</sys:String>
     <sys:String x:Key="Str_Topology_Links">Prikaži povezave</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Ponastavi nastavitve topologije</sys:String>

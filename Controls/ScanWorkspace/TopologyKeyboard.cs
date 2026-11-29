@@ -18,14 +18,20 @@ namespace KillerScan.Controls
     /// A topology card drawn as a smoked rounded rectangle: corners as round as a view tab's
     /// (TabCornerRadius, 8px; Steve 2026-11-29, not fully round ends), a face of TopologyNodeBrush the
     /// pane shows faintly through, with a soft sheen across its top half. The outline is one
-    /// PaneBorderBrush line all the way round, the same as a view tab's, with no type-colour
-    /// strip (Steve 2026-11-29). A selected card draws it 2px in the accent instead. A theme with
-    /// square corners (TabCornerRadius 0, 98SE) gets a solid square card with the same outline.
-    /// BorderBrush holds the outline colour, which the SVG export reads.
+    /// PaneBorderBrush line all the way round, the same as a view tab's, and the bottom edge is lit
+    /// 2px in the device type's colour, fading out toward both sides, like the tab's foot. There is
+    /// no strip along the top (Steve 2026-11-29: remove the top strip only, keep the bottom one).
+    /// A selected card lights its bottom strip in the accent instead. A theme with square corners
+    /// (TabCornerRadius 0, 98SE) gets a solid square card with the same outline and strip.
+    /// BorderBrush holds the outline colour and StripBrush the strip's, which the SVG export reads.
     /// </summary>
     internal sealed class TopologyNode : Border
     {
         internal ScanWorkspace Owner { get; }
+        /// <summary>The resource key of the device type's colour, which lights the bottom strip.</summary>
+        internal string AccentKey { get; set; } = "PrimaryBrush";
+        /// <summary>The bottom strip's plain colour: the type's, or the accent while selected.</summary>
+        internal Brush? StripBrush { get; private set; }
         private bool _selected;
         private bool _round = true;
 
@@ -65,7 +71,8 @@ namespace KillerScan.Controls
 
         internal void RefreshRing()
         {
-            BorderBrush = TryFindResource(_selected ? "PrimaryBrush" : "PaneBorderBrush") as Brush;
+            BorderBrush = TryFindResource("PaneBorderBrush") as Brush;
+            StripBrush = TryFindResource(_selected ? "PrimaryBrush" : AccentKey) as Brush;
             InvalidateVisual();
         }
 
@@ -96,21 +103,35 @@ namespace KillerScan.Controls
             else if (Background != null)
                 dc.DrawRoundedRectangle(Background, null, outer, r, r);
 
-            // One 1px outline all the way round, the pane border the view tabs wear. A selected card
-            // draws it in the accent instead, 2px so it reads at a glance.
+            // One 1px outline all the way round, the pane border the view tabs wear.
             if (BorderBrush is Brush rim)
             {
-                if (_selected)
-                {
-                    double sr = Math.Max(0, r - 1);
-                    dc.DrawRoundedRectangle(null, new Pen(rim, 2), new Rect(1, 1, w - 2, h - 2), sr, sr);
-                }
-                else
-                {
-                    double lr = Math.Max(0, r - 0.5);
-                    dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
-                }
+                double lr = Math.Max(0, r - 0.5);
+                dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
             }
+            // The bottom strip: 2px over the outline's bottom row and the one above it, on whole pixels,
+            // fading out toward both sides and clipped to the card's corners. Nothing along the top.
+            if (EndsBrush(StripBrush) is Brush strip)
+            {
+                dc.PushClip(new RectangleGeometry(outer, r, r));
+                dc.DrawLine(new Pen(strip, 2), new Point(0, h - 1), new Point(w, h - 1));
+                dc.Pop();
+            }
+        }
+
+        /// <summary>The strip colour, full across the middle and fading out toward both sides.</summary>
+        internal static Brush? EndsBrush(Brush? brush)
+        {
+            if (brush is not SolidColorBrush solid) return brush;
+            var c = solid.Color;
+            var clear = Color.FromArgb(0, c.R, c.G, c.B);
+            var ends = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+            ends.GradientStops.Add(new GradientStop(clear, 0));
+            ends.GradientStops.Add(new GradientStop(c, 0.3));
+            ends.GradientStops.Add(new GradientStop(c, 0.7));
+            ends.GradientStops.Add(new GradientStop(clear, 1));
+            ends.Freeze();
+            return ends;
         }
 
         protected override AutomationPeer OnCreateAutomationPeer() => new TopologyNodePeer(this);

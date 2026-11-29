@@ -47,38 +47,74 @@ namespace KillerScan.Controls
             return best;
         }
 
-        // Evenly round an oval about the network card. Measured in card units (a card plus its gap),
-        // two neighbours a step apart on a ring of radius R are at least sqrt(2) * R * sin(pi / n)
-        // units apart along x or y, so R = 1 / (sqrt(2) * sin(pi / n)) keeps every pair clear. R
-        // never drops below 2.6 units, which clears the gateway, local and DNS cards inside; the
-        // oval is twice as tall in units, which only adds room, so it reads rounder than the wide
-        // cards would make it. The gateway, local and DNS cards sit on the two axes through the
-        // network card, so the ring turns until every device is as far off those axes as it can
-        // be; a device on an axis would have its link run straight through one of them.
+        // Evenly round ovals about the network card, one inside the next, so a big network stays
+        // the size of the window instead of one ring thousands of pixels wide (Steve 2026-11-29).
+        // Measured in units of a card plus its gap across (u) and two cards plus gaps down (v), so
+        // the ovals read round rather than squashed by the wide cards. Two cards clear each other
+        // when |du| >= 1 or |dv| >= 0.5, that is when max(|du|, 2|dv|) >= 1. Walking round a ring
+        // of radius r at angle a, that distance grows by r * max(|sin a|, 2|cos a|) per radian, so
+        // the cards go round at equal steps of it: close together at the sides, where they stack,
+        // and farther apart at the top and bottom, where they sit side by side. A full ring is
+        // 4 * sqrt(5) * r of it, and each card gets Step (1.15) for a margin. Rings sit Spacing
+        // (1.2) apart, which clears max(|du|, 2|dv|) >= 1 at every angle. The first ring sits 2.6
+        // units out, clear of the gateway, local and DNS cards. Rings fill in proportion to what
+        // each holds, so the inner and outer ones look equally full. The gateway, local and DNS
+        // cards sit on the two axes through the network card, so each ring turns until its devices
+        // are as far off those axes as they can be; a device on an axis would run its link through one.
         internal static Point[] Ring(int count, Size card, double gap, bool horizontal)
         {
             if (count <= 0) return [];
-            double unitX = card.Width + gap, unitY = card.Height + gap;
-            double radius = Math.Max(2.6, count > 2 ? 1 / (Math.Sqrt(2) * Math.Sin(Math.PI / count)) : 0);
-            double stride = 2 * Math.PI / count, quarter = Math.PI / 2, turn = 0, clearance = -1;
-            for (int trial = 0; trial < 64; trial++)
+            const double Inner = 2.6, Spacing = 1.2, Step = 1.15;
+            static int Holds(double radius) => Math.Max(1, (int)Math.Floor(4 * Math.Sqrt(5) * radius / Step));
+            // The distance walked round a ring of radius 1 up to each angle, in Samples steps.
+            const int Samples = 4096;
+            var walked = new double[Samples + 1];
+            for (int i = 1; i <= Samples; i++)
             {
-                double offset = stride * trial / 64, worst = double.MaxValue;
-                for (int index = 0; index < count; index++)
+                double a = 2 * Math.PI * (i - 0.5) / Samples;
+                walked[i] = walked[i - 1] + Math.Max(Math.Abs(Math.Sin(a)), 2 * Math.Abs(Math.Cos(a))) * 2 * Math.PI / Samples;
+            }
+            double around = walked[Samples];
+            double AngleAt(double distance)
+            {
+                distance = ((distance % around) + around) % around;
+                int low = 0, high = Samples;
+                while (high - low > 1) { int mid = (low + high) / 2; if (walked[mid] <= distance) low = mid; else high = mid; }
+                double part = (distance - walked[low]) / Math.Max(1e-12, walked[high] - walked[low]);
+                return 2 * Math.PI * (low + part) / Samples;
+            }
+            var radii = new List<double> { Inner };
+            while (radii.Sum(Holds) < count) radii.Add(radii[radii.Count - 1] + Spacing);
+            int capacity = radii.Sum(Holds);
+            var counts = radii.Select(radius => (int)Math.Floor(count * (double)Holds(radius) / capacity)).ToArray();
+            // The few left over by rounding down go to the outer rings first, never past what a ring holds.
+            for (int ring = radii.Count - 1, left = count - counts.Sum(); left > 0; ring = ring == 0 ? radii.Count - 1 : ring - 1)
+                if (counts[ring] < Holds(radii[ring])) { counts[ring]++; left--; }
+            double unitX = card.Width + gap, unitY = card.Height + gap, quarter = Math.PI / 2;
+            var points = new List<Point>(count);
+            for (int ring = 0; ring < radii.Count; ring++)
+            {
+                int n = counts[ring];
+                if (n <= 0) continue;
+                double stride = around / n, start = horizontal ? 0 : around / 4, turn = 0, clearance = -1;
+                for (int trial = 0; trial < 64; trial++)
                 {
-                    double off = (offset + stride * index) % quarter;
-                    worst = Math.Min(worst, Math.Min(off, quarter - off));
+                    double offset = stride * trial / 64, worst = double.MaxValue;
+                    for (int index = 0; index < n; index++)
+                    {
+                        double off = AngleAt(start + offset + stride * index) % quarter;
+                        worst = Math.Min(worst, Math.Min(off, quarter - off));
+                    }
+                    if (worst > clearance + 1e-9) { clearance = worst; turn = offset; }
                 }
-                if (worst > clearance + 1e-9) { clearance = worst; turn = offset; }
+                for (int index = 0; index < n; index++)
+                {
+                    double angle = AngleAt(start + turn + stride * index);
+                    points.Add(new Point(Math.Round(radii[ring] * unitX * Math.Cos(angle), 2),
+                        Math.Round(radii[ring] * unitY * 2 * Math.Sin(angle), 2)));
+                }
             }
-            double start = (horizontal ? 0 : quarter) + turn;
-            var points = new Point[count];
-            for (int index = 0; index < count; index++)
-            {
-                double angle = start + stride * index;
-                points[index] = new Point(Math.Round(radius * unitX * Math.Cos(angle), 2), Math.Round(radius * unitY * 2 * Math.Sin(angle), 2));
-            }
-            return points;
+            return [.. points];
         }
 
         private static Point[] PackRadial(IReadOnlyList<Size> sizes, IReadOnlyList<Rect> reserved,

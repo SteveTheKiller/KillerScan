@@ -677,7 +677,10 @@
     <sys:String x:Key="Str_Topology_HorizontalLeft">Оңнан солға</sys:String>
     <sys:String x:Key="Str_Topology_Ring">Сақина</sys:String>
     <sys:String x:Key="Str_Topology_Grid">Тор</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">Жолақтар</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Рөлі бойынша реттеу</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Түрі бойынша реттеу</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">IP бойынша реттеу</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Өндіруші бойынша реттеу</sys:String>
     <sys:String x:Key="Str_Topology_Default">Әдепкі</sys:String>
     <sys:String x:Key="Str_Topology_Links">Байланыстарды көрсету</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Топология параметрлерін қалпына келтіру</sys:String>

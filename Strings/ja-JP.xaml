@@ -646,7 +646,10 @@
     <sys:String x:Key="Str_Topology_HorizontalLeft">右から左</sys:String>
     <sys:String x:Key="Str_Topology_Ring">リング</sys:String>
     <sys:String x:Key="Str_Topology_Grid">グリッド</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">レーン</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">役割で並べる</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">種類で並べる</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">IP で並べる</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">ベンダーで並べる</sys:String>
     <sys:String x:Key="Str_Topology_Default">既定</sys:String>
     <sys:String x:Key="Str_Topology_Links">接続を表示</sys:String>
     <sys:String x:Key="Str_Topology_Reset">トポロジー設定をリセット</sys:String>

@@ -635,7 +635,10 @@
     <sys:String x:Key="Str_Topology_HorizontalLeft">由右到左</sys:String>
     <sys:String x:Key="Str_Topology_Ring">環形</sys:String>
     <sys:String x:Key="Str_Topology_Grid">格線</sys:String>
-    <sys:String x:Key="Str_Topology_Lanes">分欄</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">依角色排列</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">依類型排列</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">依 IP 排列</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">依廠商排列</sys:String>
     <sys:String x:Key="Str_Topology_Default">預設</sys:String>
     <sys:String x:Key="Str_Topology_Links">顯示連線</sys:String>
     <sys:String x:Key="Str_Topology_Reset">重設拓撲設定</sys:String>
