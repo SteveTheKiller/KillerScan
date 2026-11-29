@@ -66,7 +66,10 @@ namespace KillerScan.Controls
             return menu;
         }
 
-        /// <summary>The scan settings card, anchored to the chevron.</summary>
+        /// <summary>
+        /// The scan settings card. The chevron owns it, but it is placed under Scan so it lines up
+        /// with the whole split button rather than the narrow arrow half.
+        /// </summary>
         internal ContextMenu? OpenScanSettings()
         {
             if (_disposed || IsScanning) return null;

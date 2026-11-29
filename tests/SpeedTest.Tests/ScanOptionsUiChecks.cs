@@ -94,7 +94,7 @@ internal static class ScanOptionsUiChecks
 
     /// <summary>
     /// Opens the scan settings card the way a person does: the chevron beside Scan, then its Scan
-    /// settings tile. Returns the settings card, anchored to the chevron.
+    /// settings tile. Returns the settings card, which the chevron owns and Scan places.
     /// </summary>
     internal static ContextMenu OpenSettings(Button chevron)
     {
