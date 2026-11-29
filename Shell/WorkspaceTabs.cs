@@ -18,11 +18,22 @@ namespace KillerScan.Shell
         // TabCornerRadius (8px, KillerPDF's tab).
         private const double TabRadius = 3.0;
         private readonly Dictionary<string, Border> _viewTabs = [];
-        // One row, equal shares: the tabs span the pane's full width, as KillerShell's do.
+        // One row, equal shares: the tabs span the pane's width, as KillerShell's do, until each is ViewTabMaxWidth
+        // wide. Past that a wide window would stretch five tabs into long empty bars, so the strip stops and sits at
+        // the pane's left, with the last tab curving into the pane's top like the others.
+        private const double ViewTabMaxWidth = 200;
         private readonly System.Windows.Controls.Primitives.UniformGrid _viewTabStrip = new()
         {
-            Rows = 1, UseLayoutRounding = true, SnapsToDevicePixels = true
+            Rows = 1, UseLayoutRounding = true, SnapsToDevicePixels = true, HorizontalAlignment = HorizontalAlignment.Left
         };
+        private bool _stripAtRightEdge = true;
+
+        /// <summary>True when the strip runs to the pane's right edge, so the last tab's side drops straight into it.</summary>
+        private bool StripReachesRightEdge()
+        {
+            double reach = _viewTabStrip.ActualWidth + _viewTabStrip.Margin.Left + _viewTabStrip.Margin.Right;
+            return _viewTabBand.ActualWidth <= 0 || reach >= _viewTabBand.ActualWidth - 0.5;
+        }
         private bool _tabsAtBottom = true;
 
         // The strip sits in a band that carries KillerShell's TabBandShadow (Controls/FilePane.xaml):
@@ -48,8 +59,28 @@ namespace KillerScan.Shell
             _viewTabBandShadow.OpacityMask = ends;
             // 0 on a flat theme, so 98SE's strip stays flat, and 0 on Trash Polka, whose tabs sit on the inked window.
             _viewTabBandShadow.SetResourceReference(UIElement.OpacityProperty, "TabStripFadeOpacity");
+            // The shadow sits behind the tabs only, so it ends where a capped strip ends.
+            _viewTabBandShadow.HorizontalAlignment = HorizontalAlignment.Left;
             _viewTabBand.Children.Add(_viewTabBandShadow);
             _viewTabBand.Children.Add(_viewTabStrip);
+            _viewTabStrip.SizeChanged += (_, _) => FitTabBand();
+            _viewTabBand.SizeChanged += (_, _) => FitTabBand();
+        }
+
+        /// <summary>Keeps the band shadow under the strip and restyles the end tab and the pane's corner when the
+        /// strip starts or stops reaching the pane's right edge.</summary>
+        private void FitTabBand()
+        {
+            // A left-aligned grid would shrink to its labels, so the strip takes the band's width up to the cap.
+            double room = _viewTabBand.ActualWidth - _viewTabStrip.Margin.Left - _viewTabStrip.Margin.Right;
+            double fit = Math.Min(room, ViewTabMaxWidth * _viewTabStrip.Children.Count);
+            if (room > 0 && (double.IsNaN(_viewTabStrip.Width) || Math.Abs(_viewTabStrip.Width - fit) > 0.01)) _viewTabStrip.Width = fit;
+            _viewTabBandShadow.Margin = new Thickness(_viewTabStrip.Margin.Left, 0, 0, 0);
+            _viewTabBandShadow.Width = _viewTabStrip.ActualWidth;
+            bool atEdge = StripReachesRightEdge();
+            if (atEdge == _stripAtRightEdge) return;
+            _stripAtRightEdge = atEdge;
+            UpdateWorkspaceNavigation();
         }
 
         private void BuildWorkspaceNavigation()
@@ -217,7 +248,7 @@ namespace KillerScan.Shell
             // A tab on the pane's left or right edge runs its side straight down into the pane's border; there is no
             // top edge there for its foot to curve into.
             tab.FlareLeft = index != 0;
-            tab.FlareRight = index != last;
+            tab.FlareRight = index != last || !_stripAtRightEdge;
             // 98SE: Win98's own tab control, drawn by RetroTabs (Shell/RetroTabs.cs).
             bool retro = Services.ThemeManager.Current == Services.Theme.SE98;
             grain.Opacity = 0;
@@ -262,7 +293,8 @@ namespace KillerScan.Shell
                 // The active tab is the divider on its own sides, so the tab just left of it drops its divider too
                 // (KillerPDF's BeforeActive), as the last tab does at the pane's edge.
                 bool beforeActive = index < last && (string)((Border)_viewTabStrip.Children[index + 1]).Tag == _workspaceView;
-                tab.BorderThickness = index == last || beforeActive ? new Thickness(0) : new Thickness(0, 0, 1, 0);
+                // A capped strip's last tab ends short of the pane's edge, so it keeps its divider to close the row.
+                tab.BorderThickness = (index == last && _stripAtRightEdge) || beforeActive ? new Thickness(0) : new Thickness(0, 0, 1, 0);
                 tab.SetResourceReference(TextElement.ForegroundProperty, "MutedTextBrush");
                 grain.Opacity = 0;
             }
@@ -311,7 +343,7 @@ namespace KillerScan.Shell
         {
             double r = PaneRadius(), t = Math.Min(TabRadius, r);
             bool left = _workspaceView == (string)((Border)_viewTabStrip.Children[0]).Tag;
-            bool right = _workspaceView == (string)((Border)_viewTabStrip.Children[^1]).Tag;
+            bool right = _stripAtRightEdge && _workspaceView == (string)((Border)_viewTabStrip.Children[^1]).Tag;
             double l = left ? 0 : t, rt = right ? 0 : t;
             var corners = _tabsAtBottom ? new CornerRadius(r, r, rt, l) : new CornerRadius(l, rt, r, r);
             DevicesPane.CornerRadius = corners;

@@ -77,6 +77,12 @@ internal static class TrashPolkaSurfaceTests
             double want = 1 + (scale == 1.0 ? 0 : bottom ? stroke.Bottom : stroke.Top);
             Console.WriteLine($"tuck-{place}: {tuck:0.##} under the pane, want {want:0.##}.");
             if (Math.Abs(tuck - want) > 0.001) Failures.Add($"tuck-{place}: the strip tucks {tuck:0.##} under the pane, want {want:0.##}.");
+            // A wide window doesn't stretch the tabs past 200 each; the strip stops and the band runs on past it.
+            foreach (FrameworkElement each in tabs.Values)
+            {
+                Console.WriteLine($"tab-width-{place}: {each.Tag} is {each.ActualWidth:0.##} wide, the band {band.ActualWidth:0.##}.");
+                if (each.ActualWidth > 200.5) Failures.Add($"tab-width-{place}: {each.Tag} stretches to {each.ActualWidth:0.##}, past the 200 cap.");
+            }
             foreach (var view in views)
             {
                 view.Show();

@@ -44,6 +44,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
 - The About card's release date is bold, so its slant stays readable.
 - The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
+- The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
