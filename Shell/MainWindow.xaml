@@ -4,6 +4,7 @@
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:kl="clr-namespace:KillerFamily.Layout"
+        xmlns:kfc="clr-namespace:KillerFamily.Controls"
         xmlns:icons="clr-namespace:KillerScan.Controls"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -755,24 +756,6 @@
                     <StackPanel x:Name="DeviceCountFooter" Orientation="Horizontal" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
-                <!-- Compact portable install action, centered against the complete footer/window,
-                     not merely the shortened status cell to the left of the version block. -->
-                <StackPanel x:Name="PortableBadge" Grid.ColumnSpan="2" Panel.ZIndex="5"
-                            Orientation="Horizontal" HorizontalAlignment="Center"
-                            VerticalAlignment="Center" Visibility="Collapsed">
-                    <!-- Labelled for the state it reports, not the action it offers, matching
-                         KillerPDF: the badge tells you this copy is portable, and the tooltip
-                         says what clicking it does. -->
-                    <Button x:Name="InstallBtn" Content="{DynamicResource Str_Portable}"
-                            Click="Install_Click" Style="{StaticResource OutlineButton}"
-                            ToolTip="{DynamicResource Str_TT_Portable}"
-                            FontFamily="{DynamicResource ChromeFontFamily}" FontSize="10" Padding="8,1"
-                            VerticalAlignment="Center">
-                        <Button.Resources>
-                            <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
-                        </Button.Resources>
-                    </Button>
-                </StackPanel>
                 <!-- Version/progress cluster in its own sunken cell (crossed, like the status
                      cell). -->
                 <Grid x:Name="VersionCell" Grid.Column="1" HorizontalAlignment="Right" Margin="{DynamicResource FooterCellMargin}">
@@ -810,21 +793,23 @@
                                  Foreground="{DynamicResource HeaderLineBrush}"
                                  Background="{DynamicResource CardBorderBrush}"
                                  Visibility="Collapsed" Margin="0,0,12,0"/>
+                    <!-- The version, PORTABLE and the copyright are three links with one hover and press look
+                         (Controls/FooterLink.cs). -->
                     <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v1.5.2"
                                Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"
-                               Cursor="Hand" ToolTip="{DynamicResource Str_TT_About}"
+                               kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"
                                MouseLeftButtonUp="VersionLabel_Click"/>
+                    <!-- Shown only when running from outside the installed location; opens the install dialog.
+                         Labelled for the state it reports, and the tooltip says what clicking it does. -->
+                    <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
+                               ToolTip="{DynamicResource Str_TT_Portable}" kfc:FooterLink.Click="Install_Click"
+                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                               FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->
-                    <TextBlock Opacity="0.75" FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
-                               FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0">
-                        <Run Text="&#x00A9; 2026 " Foreground="{DynamicResource TextFooter}"/>
-                        <Hyperlink NavigateUri="https://thekiller.net"
-                                   RequestNavigate="Hyperlink_RequestNavigate"
-                                   Foreground="{DynamicResource TextFooter}" TextDecorations="None">
-                            <Run Text="Steve the Killer"/>
-                        </Hyperlink>
-                    </TextBlock>
+                    <TextBlock Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
+                               VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>
                 </Grid>
             </Grid>

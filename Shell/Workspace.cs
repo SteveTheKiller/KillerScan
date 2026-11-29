@@ -170,11 +170,12 @@ namespace KillerScan.Shell
                     { Source = _scanWorkspace.FindName("FooterNetSpeed") });
                 NetworkFooterIcon.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Text")
                     { Source = _scanWorkspace.FindName("InterfaceIcon") });
-                // The badge appears and disappears with portable mode, and the address changes
+                // The portable link widens the corner cell when it appears, and the address changes
                 // width with the network, so the fit is re-run on both rather than once.
                 UpdateScanLight();
                 FooterBar.SizeChanged += (_, _) => { FitFooterNetwork(); FitFooterStatus(); };
-                PortableBadge.IsVisibleChanged += (_, _) => { FitFooterNetwork(); FitFooterStatus(); };
+                PortableBadge.IsVisibleChanged += (_, _) => FitFooterNetwork();
+                VersionCell.SizeChanged += (_, _) => FitFooterStatus();
                 ScanProgress.IsVisibleChanged += (_, _) => FitFooterNetwork();
                 NetworkFooter.SizeChanged += (_, _) => FitFooterNetwork();
                 FitFooterNetwork();
@@ -284,9 +285,8 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// Keeps the network cell clear of the portable badge. The badge is centered on the whole
-        /// footer rather than on the space left over, so a wide right cell runs underneath it. The
-        /// adapter and speed are the part that can go: the address stays whatever happens.
+        /// Keeps the right cell in the right half of the footer, so the status line keeps its room.
+        /// The adapter and speed are the part that can go: the address stays whatever happens.
         /// </summary>
         private void FitFooterNetwork()
         {
@@ -302,12 +302,11 @@ namespace KillerScan.Shell
             double footer = FooterBar.ActualWidth;
             if (footer <= 0) return;
 
-            // Half the bar, plus half the badge and a little air, is where the right cell has to
-            // stop. The whole cell is measured rather than added up from its parts, so the
+            // Half the bar, plus a little air, is where the right cell has to stop. The whole cell
+            // is measured rather than added up from its parts, so the portable link, the
             // copyright, the margins and the scan progress bar (shown only while a scan runs)
             // all count.
-            double badge = PortableBadge.Visibility == Visibility.Visible ? PortableBadge.ActualWidth : 0;
-            double limit = footer / 2 + badge / 2 + FooterBadgeGap;
+            double limit = footer / 2 + FooterMidGap;
             double cellRight = VersionCell.TranslatePoint(new Point(VersionCell.ActualWidth, 0), FooterBar).X
                              + VersionCell.Margin.Right;
             double room = cellRight - limit;
@@ -333,16 +332,14 @@ namespace KillerScan.Shell
             return VersionCell.DesiredSize.Width;
         }
 
-        /// <summary>Breathing room between the right cell and the portable badge.</summary>
-        private const double FooterBadgeGap = 8;
+        /// <summary>Breathing room between the right cell and the middle of the footer.</summary>
+        private const double FooterMidGap = 8;
 
         /// <summary>
-        /// The same problem on the left of the bar. The status line had a fixed 230px cap so it
-        /// could not slide under the centered badge, which meant it was clipped to an ellipsis on
-        /// a wide window that had room to spare. The cap is measured instead: everything up to the
-        /// badge, or up to the version cell when no badge is showing, less whatever the device
-        /// count needs. A message still too long for that is trimmed, but only then, and the whole
-        /// of it is in the tooltip.
+        /// The same problem on the left of the bar. A fixed cap clipped the status line to an
+        /// ellipsis on a wide window that had room to spare, so the cap is measured instead:
+        /// everything up to the version cell, less whatever the device count needs. A message
+        /// still too long for that is trimmed, but only then, and the whole of it is in the tooltip.
         /// </summary>
         private void FitFooterStatus()
         {
@@ -350,8 +347,7 @@ namespace KillerScan.Shell
             double footer = FooterBar.ActualWidth;
             if (footer <= 0) return;
 
-            double badge = PortableBadge.Visibility == Visibility.Visible ? PortableBadge.ActualWidth : 0;
-            double right = badge > 0 ? footer / 2 - badge / 2 : footer - VersionCell.ActualWidth;
+            double right = footer - VersionCell.ActualWidth;
 
             double count = 0;
             if (DeviceCountFooter.Visibility == Visibility.Visible)
@@ -365,7 +361,7 @@ namespace KillerScan.Shell
 
         /// <summary>The status cell's own left inset, which the measurement starts after.</summary>
         private const double StatusCellInset = 18;
-        /// <summary>Breathing room so the text never touches the badge.</summary>
+        /// <summary>Breathing room so the text never touches the version cell.</summary>
         private const double FooterStatusGap = 16;
 
         private void ShowScanView(string view)

@@ -13,7 +13,7 @@ namespace KillerScan.Shell
     public partial class MainWindow : Window
     {
         private static bool DemoMode => DemoData.Enabled;
-        private readonly StackPanel _portableBadge = null!;
+        private readonly TextBlock _portableBadge = null!;
         private readonly ImageBrush _grainBrush = null!;
         private readonly string? _startupScanTarget;
         private readonly bool _startScanOnLoad;
@@ -35,7 +35,7 @@ namespace KillerScan.Shell
             // Family standard: rail flyouts hug the results pane's lower-left corner. That is
             // inside the window, above the footer, and just to the right of the icon rail.
             FlyoutPlacement.UsePane(DevicesPane, RootGrid);
-            _portableBadge = (StackPanel)FindName("PortableBadge")!;
+            _portableBadge = (TextBlock)FindName("PortableBadge")!;
             _grainBrush    = (ImageBrush)FindName("GrainBrush")!;
 
             OuiLookup.Load();
