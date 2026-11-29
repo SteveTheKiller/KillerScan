@@ -122,6 +122,8 @@ namespace KillerScan.Shell
         /// 98SE moves both to their own rows, so its caption stays fixed. The row, the draggable caption and the
         /// window buttons move together, or the strip you can drag stops matching the bar you can see.
         /// </summary>
+        private const double Win98CaptionButtonWidth = 16, Win98CaptionButtonHeight = 14;
+
         private void SizeTitleBar()
         {
             bool flat = ThemeManager.Current == Theme.SE98;
@@ -147,9 +149,18 @@ namespace KillerScan.Shell
                 root.RowDefinitions[0].Height = new GridLength(h);
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
             chrome?.CaptionHeight = h;
-            // The window's own value outranks the theme's, so 98SE takes its 18px back from the theme.
-            if (flat) Resources.Remove("CaptionButtonHeight");
-            else Resources["CaptionButtonHeight"] = h;
+            // The window's own value outranks the theme's. Win98's caption buttons are 16x14, 2px in from the top and
+            // bottom of its 18px caption (ScanCaptionButtonsMargin), where the kit's 20x18 fill it edge to edge.
+            if (flat)
+            {
+                Resources["CaptionButtonHeight"] = Win98CaptionButtonHeight;
+                Resources["CaptionButtonWidth"] = Win98CaptionButtonWidth;
+            }
+            else
+            {
+                Resources["CaptionButtonHeight"] = h;
+                Resources.Remove("CaptionButtonWidth");
+            }
         }
 
         /// <summary>
@@ -235,14 +246,18 @@ namespace KillerScan.Shell
                 || FindName("PaneBevelLight2") is not System.Windows.Controls.Border light2) return;
             if (flat)
             {
+                // Win98's page edge is two pixels a side: white then #dfdfdf on the top and left, #808080 then black on
+                // the right and foot. The strip's page line (RetroTabs) lies on the pane's white top row. Layers paint
+                // in this order: #808080, white, black, #dfdfdf, so the margins keep each from covering the next one's
+                // corner, and the #dfdfdf ring covers the first column header's own white top.
                 light.Margin = new Thickness(0);
                 light.BorderThickness = new Thickness(1, 1, 0, 0);
                 dark2.Margin = new Thickness(0);
                 dark2.BorderThickness = new Thickness(0, 0, 1, 1);
                 dark.Margin = new Thickness(1);
                 dark.BorderThickness = new Thickness(0, 0, 1, 1);
-                light2.Margin = new Thickness(1);
-                light2.BorderThickness = new Thickness(0);
+                light2.Margin = new Thickness(1, 1, 2, 2);
+                light2.BorderThickness = new Thickness(1, 1, 0, 0);
                 return;
             }
             light.ClearValue(FrameworkElement.MarginProperty);

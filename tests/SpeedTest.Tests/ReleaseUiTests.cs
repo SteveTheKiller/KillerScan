@@ -203,8 +203,8 @@ internal static class ReleaseUiTests
                     Require(tools.TransformToAncestor(captionRoot).TransformBounds(new Rect(tools.RenderSize)).Top >= 18,
                         "The scan toolbar sits below the original Windows 98 caption instead of being clipped inside it.");
                     Require(Math.Abs(captionRoot.RowDefinitions[0].ActualHeight - 18) < 0.1 &&
-                        Math.Abs(captionBox.Top) < 0.1 && Math.Abs(captionBox.Bottom - 18) < 0.1 && Math.Abs(captionBox.Width - 20) < 0.1,
-                        "Windows 98 has an eighteen-pixel caption whose 20 by 18 kit caption buttons fill it top to bottom: caption "
+                        Math.Abs(captionBox.Top - 2) < 0.1 && Math.Abs(captionBox.Bottom - 16) < 0.1 && Math.Abs(captionBox.Width - 16) < 0.1,
+                        "Windows 98 has an eighteen-pixel caption with 16 by 14 caption buttons 2px in from its top and bottom: caption "
                             + captionRoot.RowDefinitions[0].ActualHeight + ", button " + captionBox.Top + " to " + captionBox.Bottom + ", width " + captionBox.Width + ".");
                     Require(maximize.Content is FrameworkElement,
                         "98SE caption buttons use the established drawn classic glyphs, not modern font glyphs.");

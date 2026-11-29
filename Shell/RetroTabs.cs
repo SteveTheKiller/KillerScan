@@ -38,7 +38,8 @@ namespace KillerScan.Shell
             // the black foot the row after it, against the tabs.
             pageLine.Visibility = retro && !bottom ? Visibility.Visible : Visibility.Collapsed;
             pageLine.VerticalAlignment = VerticalAlignment.Bottom;
-            pageLine.Margin = new Thickness(0, 0, 0, 1);
+            // One short of the right end, where the page's black right edge runs up to the top row.
+            pageLine.Margin = new Thickness(0, 0, 1, 1);
             footShade.Visibility = retro && bottom ? Visibility.Visible : Visibility.Collapsed;
             footShade.VerticalAlignment = VerticalAlignment.Top;
             footShade.Margin = new Thickness(0);
@@ -92,23 +93,52 @@ namespace KillerScan.Shell
         /// </summary>
         internal static Geometry? TopEdgesClip(FrameworkElement tab)
         {
-            // Square corners, as KillerShell's 98SE tabs draw them: nothing is cut away.
-            return null;
+            // Win98's top corners are cut, as KillerNotes draws them (Steve 2026-11-29): the top row loses two pixels
+            // at each end and the row under it one, so the strip shows through the three pixels outside the diagonal.
+            double w = Math.Round(tab.RenderSize.Width), h = Math.Round(tab.RenderSize.Height);
+            if (w < 6 || h < 4) return null;
+            var figure = new PathFigure { StartPoint = new Point(2, 0), IsClosed = true, IsFilled = true };
+            foreach (var p in new[] { new Point(w - 2, 0), new Point(w - 2, 1), new Point(w - 1, 1), new Point(w - 1, 2), new Point(w, 2),
+                new Point(w, h), new Point(0, h), new Point(0, 2), new Point(1, 2), new Point(1, 1), new Point(2, 1) })
+                figure.Segments.Add(new LineSegment(p, false));
+            var clip = new PathGeometry([figure]);
+            clip.Freeze();
+            return clip;
         }
 
-        internal static void DrawTopEdges(DrawingContext dc, FrameworkElement tab)
+        internal static void DrawTopEdges(DrawingContext dc, FrameworkElement tab, bool active)
         {
             int w = (int)Math.Round(tab.RenderSize.Width), h = (int)Math.Round(tab.RenderSize.Height);
             if (w < 6 || h < 4) return;
             Brush light = (tab.TryFindResource("BevelLightBrush") as Brush) ?? Brushes.White;
+            Brush inner = (tab.TryFindResource("BevelInnerLightBrush") as Brush) ?? new SolidColorBrush(Color.FromRgb(0xDF, 0xDF, 0xDF));
             Brush shadow = (tab.TryFindResource("BevelDarkBrush") as Brush) ?? Brushes.Gray;
             Brush dark = (tab.TryFindResource("BevelOuterDarkBrush") as Brush) ?? Brushes.Black;
             void Px(Brush b, int x, int y, int cw = 1, int ch = 1) => dc.DrawRectangle(b, null, new Rect(x, y, cw, ch));
 
-            Px(light, 0, 0, 1, h);                // left highlight
-            Px(light, 1, 0, w - 3, 1);            // top highlight
-            Px(shadow, w - 2, 1, 1, h - 1);       // right, inner
-            Px(dark, w - 1, 0, 1, h);             // right, outer
+            // Two pixels a side, as the page: white then #dfdfdf on the top and left, #808080 then black down the right.
+            // The top corners are cut: the top row stops two short of each side and one diagonal pixel, white on the
+            // left and black on the right, joins it to the side a row down (TopEdgesClip cuts the face to match).
+            Px(light, 2, 0, w - 4, 1);            // top, outer
+            Px(light, 1, 1);                      // left corner
+            Px(inner, 2, 1, w - 4, 1);            // top, inner
+            Px(dark, w - 2, 1);                   // right corner
+            Px(light, 0, 2, 1, h - 2);            // left, outer
+            Px(inner, 1, 2, 1, h - 2);            // left, inner
+            if (!active)
+            {
+                Px(shadow, w - 2, 2, 1, h - 2);   // right, inner
+                Px(dark, w - 1, 2, 1, h - 2);     // right, outer
+                return;
+            }
+            // The selected tab runs the band's full height: its last two rows are the page's white top line
+            // (ApplyBand) and the page's #dfdfdf row under it. Its right edge meets them on a stairstep, outer to
+            // outer and inner to inner: the black stops a row above the white, which runs on under the black's
+            // column; the #808080 stops on the white row, and the #dfdfdf runs on under the #808080's column.
+            Px(dark, w - 1, 2, 1, h - 4);         // right, outer
+            Px(shadow, w - 2, 2, 1, h - 3);       // right, inner
+            Px(light, w - 1, h - 2);              // page top, outer
+            Px(inner, w - 2, h - 1, 2, 1);        // page top, inner
         }
     }
 }

@@ -723,7 +723,7 @@ namespace KillerScan.Shell
             if (clip != null) dc.PushClip(clip);
             base.OnRender(dc);
             if (clip != null) dc.Pop();
-            RetroTabs.DrawTopEdges(dc, this);
+            RetroTabs.DrawTopEdges(dc, this, _isActive());
         }
 
         protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new ViewTabPeer(this);

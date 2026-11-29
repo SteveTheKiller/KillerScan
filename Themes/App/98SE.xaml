@@ -10,7 +10,8 @@
     <Thickness x:Key="ScanToolbarInset">0</Thickness>
     <CornerRadius x:Key="ScanSplitLeftCorners">0</CornerRadius>
     <CornerRadius x:Key="ScanSplitRightCorners">0</CornerRadius>
-    <Thickness x:Key="ScanCaptionButtonsMargin">0,0,2,0</Thickness>
+    <!-- Win98's caption buttons sit 2px in from the top and right of the caption (Shell/Theme.cs SizeTitleBar). -->
+    <Thickness x:Key="ScanCaptionButtonsMargin">0,2,2,0</Thickness>
     <DrawingBrush x:Key="ScanContentPaneBrush" Viewport="0,0,2,2"
                   ViewportUnits="Absolute" TileMode="Tile" Stretch="None">
         <DrawingBrush.Drawing>
