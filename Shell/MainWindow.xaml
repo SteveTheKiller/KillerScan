@@ -75,7 +75,8 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the toolbar row below. -->
         <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
                 controls:ThemeMotif.Part="Chrome" controls:ThemeMotif.BaseBrush="TitleBarBrush">
-            <Grid>
+            <!-- TitleBarGrid also carries the view tabs when they sit in the title bar (Shell/TitleBarTabs.cs). -->
+            <Grid x:Name="TitleBarGrid">
                 <!-- Film grain over the whole bar (behind content). Stopping it short of the bottom
                      edge left a bare one-pixel line under the title bar on every grained theme. -->
                 <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
@@ -85,7 +86,7 @@
                     </Border.Background>
                 </Border>
                 <!-- KillerPDF's logo block: TitleLogoMargin and its TitleLogoTransform, never an app inset. -->
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
+                <StackPanel x:Name="TitleLeftStack" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                             RenderTransform="{DynamicResource TitleLogoTransform}">
                     <icons:AppIcon x:Name="TitleIcon" Width="27" Height="27"
                             VerticalAlignment="Center" Margin="0,0,7,0"
@@ -147,7 +148,7 @@
 
                 <!-- Window Controls (Segoe MDL2 glyphs, matched to KillerPDF) -->
                 <!-- The classic caption gives its buttons the original two-pixel insets. -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                <StackPanel x:Name="CaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
                             Margin="{DynamicResource ScanCaptionButtonsMargin}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                     <!-- The device filter, where KillerShell keeps its search: left of the window

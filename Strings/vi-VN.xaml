@@ -200,6 +200,7 @@
     <sys:String x:Key="Str_Sys_Restore">Khôi phục</sys:String>
     <sys:String x:Key="Str_Sys_Move">Di chuyển</sys:String>
     <sys:String x:Key="Str_Sys_Size">Kích thước</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Thẻ trên thanh tiêu đề</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Thu nhỏ</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Phóng to</sys:String>
     <sys:String x:Key="Str_Sys_Close">Đóng</sys:String>

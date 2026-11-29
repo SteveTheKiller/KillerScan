@@ -226,6 +226,7 @@
     <sys:String x:Key="Str_Sys_Restore">이전 크기로</sys:String>
     <sys:String x:Key="Str_Sys_Move">이동</sys:String>
     <sys:String x:Key="Str_Sys_Size">크기 조정</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">제목 표시줄에 탭</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">최소화</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">최대화</sys:String>
     <sys:String x:Key="Str_Sys_Close">닫기</sys:String>

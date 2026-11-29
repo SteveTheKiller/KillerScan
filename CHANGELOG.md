@@ -49,6 +49,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
+- A Tabs in title bar tile in the window menu moves the view tabs into the title bar when they sit on top. They go narrow there and leave empty bar to drag the window by, and they drop back to their own row on a narrower window.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds the startup update check, What's new and shortcuts in menus, and the vendor database with its update link, and About now shows only the version and signature. Its options sit in one narrow column, Behavior above Startup, and each lights up under the pointer.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.

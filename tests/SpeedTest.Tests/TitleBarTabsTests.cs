@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using KillerScan;
+using KillerScan.Shell;
+using KillerScan.Services;
+
+/// <summary>
+/// The window card's "Tabs in title bar" (Shell/TitleBarTabs.cs): on a wide window with the tabs on top they sit in
+/// the title bar, narrow, right of a stretch of empty bar to drag by and left of the window buttons, with their feet
+/// tucked into the pane's top edge. A narrow window, tabs at the bottom, 98SE or the tile turned off puts them back
+/// in their own row. Runs the real main window off screen.
+/// </summary>
+internal static class TitleBarTabsTests
+{
+    private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static;
+    private static readonly List<string> Failures = [];
+
+    internal static void Run()
+    {
+        string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
+        App.SetSetting("TabsAtBottom", "0");
+        App.SetSetting("TabsInTitleBar", "1");
+        ThemeManager.Apply(Theme.Dark);
+        var window = new MainWindow
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual, Left = -20000, Top = -20000,
+            Width = 1700, Height = 800, ShowActivated = false, ShowInTaskbar = false
+        };
+        window.Show();
+        Pump(900);
+        var band = (FrameworkElement)Field(window, "_viewTabBand")!;
+        var strip = (Panel)Field(window, "_viewTabStrip")!;
+        var title = (Panel)window.FindName("TitleBarGrid");
+        var host = (Panel)window.FindName("WorkspaceHost");
+        var pane = (FrameworkElement)window.FindName("DevicesPane");
+        var left = (FrameworkElement)window.FindName("TitleLeftStack");
+        var buttons = (FrameworkElement)window.FindName("CaptionButtons");
+        var tools = (FrameworkElement)window.FindName("TitleTools");
+
+        void InTitle(string when)
+        {
+            Pump(500);
+            if (!ReferenceEquals(band.Parent, title))
+            {
+                var host2 = (FrameworkElement)window.FindName("TitleToolbarHost");
+                Rect lb = Bounds(left, window), bb = Bounds(buttons, window);
+                Failures.Add($"{when}: the tabs are not in the title bar (bar {title.ActualWidth:0}, title {lb.Left:0}-{lb.Right:0} visible {left.IsVisible}, " +
+                    $"view bar {host2.ActualWidth:0} in {(host2.Parent as FrameworkElement)?.Name} visible {host2.IsVisible}, widest {Field(window, "_titleBarWidest"):0}, " +
+                    $"buttons {bb.Left:0}-{bb.Right:0} visible {buttons.IsVisible}, tools {tools.ActualWidth:0} in {(tools.Parent as FrameworkElement)?.Name} visible {tools.IsVisible}, " +
+                    $"tools widest {Field(window, "_titleToolsWidest"):0}, setting {Field(window, "_tabsInTitleSetting")}, bottom {Field(window, "_tabsAtBottom")}, theme {ThemeManager.Current}).");
+                return;
+            }
+            Rect s = Bounds(strip, window), p = Bounds(pane, window), l = Bounds(left, window), b = Bounds(buttons, window);
+            double toolsWidth = tools.IsVisible ? tools.ActualWidth + tools.Margin.Right : 0;
+            var viewBar = (FrameworkElement)window.FindName("TitleToolbarHost");
+            double titleEnd = viewBar.IsVisible && viewBar.ActualWidth > 0 ? Bounds(viewBar, window).Right
+                : left is Panel stack ? stack.Children.OfType<FrameworkElement>().Where(c => c.IsVisible && c.ActualWidth > 0).Max(c => Bounds(c, window).Right) : l.Right;
+            double grab = s.Left - titleEnd;
+            Console.WriteLine($"{when}: strip {s.Left:0.#}-{s.Right:0.#}, {grab:0.#} free after the title, window buttons at {b.Left + toolsWidth:0.#}.");
+            foreach (FrameworkElement tab in strip.Children)
+            {
+                double w = Bounds(tab, window).Width;
+                if (w > 120.5 || w < 83.5) Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside 84 to 120.");
+            }
+            if (grab < 119.5) Failures.Add($"{when}: only {grab:0.#} of empty title bar is left to drag by, want 120.");
+            if (s.Right > b.Left + 0.5) Failures.Add($"{when}: the strip runs under the window buttons ({s.Right:0.#} past {b.Left:0.#}).");
+            double tuck = s.Bottom - p.Top;
+            if (tuck < 0.5 || tuck > 3) Failures.Add($"{when}: the tabs' feet sit {tuck:0.##} into the pane's top edge, want the 1px tuck.");
+            if (s.Top < Bounds(title, window).Top + 2) Failures.Add($"{when}: the tabs reach the top of the title bar.");
+            foreach (FrameworkElement tab in strip.Children)
+            {
+                double tabTop = Bounds(tab, window).Top;
+                if (tabTop < Bounds(title, window).Top + 2) Failures.Add($"{when}: {tab.Tag} reaches the top of the title bar.");
+            }
+        }
+
+        void InRow(string when, int row)
+        {
+            Pump(500);
+            if (!ReferenceEquals(band.Parent, host)) Failures.Add($"{when}: the tabs stayed in the title bar.");
+            else if (Grid.GetRow(band) != row) Failures.Add($"{when}: the tabs sit in row {Grid.GetRow(band)}, want {row}.");
+            else Console.WriteLine($"{when}: the tabs sit in their own row.");
+        }
+
+        InTitle("1700 wide");
+        double settled = Bounds(strip, window).Left;
+        Save(window, shots, "title-tabs-dark-1700");
+        foreach (var view in new[] { "topology", "devices" })
+        {
+            Invoke(window, "ShowScanView", view);
+            InTitle("1700 wide, " + view);
+        }
+        Invoke(window, "NewTerminalView");
+        InTitle("1700 wide, terminal");
+        double moved = Bounds(strip, window).Left - settled;
+        if (Math.Abs(moved) > 0.5) Failures.Add($"switching views moved the tabs {moved:0.#} along the title bar.");
+        Save(window, shots, "title-tabs-dark-terminal");
+        Invoke(window, "ShowScanView", "devices");
+
+        CheckTile(window, enabled: true, on: true, "tabs on top");
+
+        window.Width = 1000;
+        InRow("1000 wide", 2);
+        Save(window, shots, "title-tabs-dark-1000");
+        window.Width = 1700;
+        InTitle("back to 1700 wide");
+
+        Invoke(window, "SetTabPlacement", true);
+        InRow("tabs at the bottom", 4);
+        CheckTile(window, enabled: false, on: true, "tabs at the bottom");
+        Invoke(window, "SetTabPlacement", false);
+        InTitle("tabs back on top");
+
+        Invoke(window, "SetTabsInTitleBar", false);
+        InRow("tile off", 2);
+        CheckTile(window, enabled: true, on: false, "tile off");
+        Invoke(window, "SetTabsInTitleBar", true);
+        InTitle("tile on again");
+
+        ThemeManager.Apply(Theme.Light);
+        InTitle("Light");
+        Save(window, shots, "title-tabs-light-1700");
+        ThemeManager.Apply(Theme.SE98);
+        InRow("98SE", 2);
+        ThemeManager.Apply(Theme.Dark);
+        InTitle("back to Dark");
+
+        window.Close();
+        App.SetSetting("TabsInTitleBar", "0");
+        if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
+        Console.WriteLine("PASS: tabs in the title bar at 1700px on Dark and Light, steady across views, back in their own row at 1000px, at the bottom, with the tile off and on 98SE.");
+    }
+
+    private static void CheckTile(MainWindow window, bool enabled, bool on, string when)
+    {
+        Func<string, string, string> text = (_, fallback) => fallback;
+        var tiles = (List<List<KillerFamily.Controls.CardTile>>)typeof(MainWindow).GetMethod("SystemMenuTiles", Any)!
+            .Invoke(null, new object[] { false, text, new Action<int>(_ => { }) })!;
+        typeof(MainWindow).GetMethod("AddSystemMenuTiles", Any)!.Invoke(window, new object[] { tiles });
+        var tile = tiles.SelectMany(g => g).FirstOrDefault(t => t.Id == "TabsInTitle");
+        var packed = (System.Collections.ICollection)typeof(MainWindow).GetMethod("PackSystemMenuTiles", Any)!.Invoke(null, new object[] { tiles })!;
+        if (tile == null) { Failures.Add($"{when}: the window card has no Tabs in title bar tile."); return; }
+        if (tile.Enabled != enabled) Failures.Add($"{when}: the tile is {(tile.Enabled ? "enabled" : "dimmed")}, want {(enabled ? "enabled" : "dimmed")}.");
+        if (tile.Checked != on) Failures.Add($"{when}: the tile shows {(tile.Checked == true ? "on" : "off")}, want {(on ? "on" : "off")}.");
+        if (packed.Count != 6) Failures.Add($"{when}: the window card packs {packed.Count} tiles, want two rows of three.");
+        if (tiles[1].IndexOf(tile) != 2) Failures.Add($"{when}: the tile is not in the Move and Size row's free spot.");
+        Console.WriteLine($"{when}: tile '{tile.Caption}' {(tile.Enabled ? "enabled" : "dimmed")}, {(tile.Checked == true ? "on" : "off")}, card of {packed.Count}.");
+    }
+
+    private static Rect Bounds(FrameworkElement element, Visual root) =>
+        element.TransformToAncestor(root).TransformBounds(new Rect(element.RenderSize));
+
+    private static void Save(MainWindow window, string? folder, string name)
+    {
+        if (folder == null) return;
+        var root = (FrameworkElement)window.Content;
+        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(bitmap));
+        using var file = File.Create(Path.Combine(folder, name + ".png"));
+        png.Save(file);
+    }
+
+    private static void Pump(int ms)
+    {
+        var frame = new DispatcherFrame();
+        var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(ms) };
+        timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
+        timer.Start();
+        Dispatcher.PushFrame(frame);
+    }
+
+    private static object? Field(object target, string name) => target.GetType().GetField(name, Any)?.GetValue(target);
+
+    private static void Invoke(object target, string name, params object[] args)
+    {
+        var method = target.GetType().GetMethods(Any).First(m => m.Name == name && m.GetParameters().Length == args.Length);
+        method.Invoke(target, args);
+    }
+}

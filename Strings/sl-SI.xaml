@@ -196,6 +196,7 @@
     <sys:String x:Key="Str_Sys_Restore">Obnovi</sys:String>
     <sys:String x:Key="Str_Sys_Move">Premakni</sys:String>
     <sys:String x:Key="Str_Sys_Size">Velikost</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Zavihki v naslovni vrstici</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Pomanjšaj</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Povečaj</sys:String>
     <sys:String x:Key="Str_Sys_Close">Zapri</sys:String>

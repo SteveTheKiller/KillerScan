@@ -226,6 +226,7 @@
     <sys:String x:Key="Str_Sys_Restore">Restore</sys:String>
     <sys:String x:Key="Str_Sys_Move">Move</sys:String>
     <sys:String x:Key="Str_Sys_Size">Size</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Tabs in title bar</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimize</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximize</sys:String>
     <sys:String x:Key="Str_Sys_Close">Close</sys:String>

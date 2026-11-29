@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+
+// ============================================================
+// Tabs in the title bar (Steve 2026-11-28). With the tabs on top, the window card's "Tabs in title
+// bar" tile moves the five view tabs out of their own row and into the title bar's free space,
+// right-aligned before the window buttons, with their feet tucked into the pane's top edge just
+// below, so the active tab still runs into its page. The tabs go narrow there (TitleTabMax at
+// most, no icon) and always leave at least TitleTabGrab of empty title bar to drag the window by.
+// When the bar is too short for that, or the tabs are at the bottom, or the theme is 98SE (a
+// navy Win98 caption has no tabs in it), they sit in their own row as before; the setting stays
+// on and they come back up once the window is wide enough again.
+// ============================================================
+namespace KillerScan.Shell
+{
+    public partial class MainWindow
+    {
+        private const double TitleTabMax = 120, TitleTabMin = 84, TitleTabGrab = 120, TitleTabGap = 8;
+        private bool _tabsInTitleSetting;
+        private bool _tabsInTitle;
+        private double _titleTabLeft, _titleTabWidth;
+        // The widest view bar and device filter seen so far, so switching views never pushes the
+        // tabs out of the title bar and back.
+        private double _titleBarWidest, _titleToolsWidest;
+        private bool _titleTabsQueued;
+
+        private void BuildTitleBarTabs()
+        {
+            _tabsInTitleSetting = App.GetSetting("TabsInTitleBar") == "1";
+            // The tabs are clickable inside the caption; the rest of the bar stays the window's to drag.
+            System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(_viewTabBand, true);
+            TitleBarGrid.SizeChanged += (_, _) => QueueTitleTabs();
+            TitleLeftStack.SizeChanged += (_, _) => QueueTitleTabs();
+            CaptionButtons.SizeChanged += (_, _) => QueueTitleTabs();
+        }
+
+        private void QueueTitleTabs()
+        {
+            if (_titleTabsQueued) return;
+            _titleTabsQueued = true;
+            Dispatcher.BeginInvoke(new System.Action(() => { _titleTabsQueued = false; UpdateTitleTabs(); }), DispatcherPriority.Loaded);
+        }
+
+        internal void SetTabsInTitleBar(bool on)
+        {
+            _tabsInTitleSetting = on;
+            App.SetSetting("TabsInTitleBar", on ? "1" : "0");
+            UpdateTitleTabs(force: true);
+        }
+
+        /// <summary>Puts the tabs in the title bar or their own row, whichever applies at this size.</summary>
+        private void UpdateTitleTabs(bool force = false)
+        {
+            bool fits = TitleTabsFit(out double left, out double width);
+            bool moved = fits && (System.Math.Abs(left - _titleTabLeft) > 0.25 || System.Math.Abs(width - _titleTabWidth) > 0.01);
+            if (!force && fits == _tabsInTitle && !moved) return;
+            _titleTabLeft = left;
+            _titleTabWidth = width;
+            if (fits != _tabsInTitle || force) { _tabsInTitle = fits; ApplyTabPlacement(); }
+            else { FitTabBand(); ApplyTabTuck(); }
+        }
+
+        /// <summary>
+        /// True when the five tabs fit the title bar at TitleTabMin or wider with TitleTabGrab left to
+        /// drag by. Left is the strip's left edge in the title bar, width one tab's width in the band's
+        /// own units (the band carries the app size as a LayoutTransform).
+        /// </summary>
+        private bool TitleTabsFit(out double left, out double width)
+        {
+            left = 0; width = 0;
+            if (!_tabsInTitleSetting || _tabsAtBottom || Services.ThemeManager.Current == Services.Theme.SE98) return false;
+            if (TitleBarGrid.ActualWidth <= 0 || !TitleLeftStack.IsVisible || !CaptionButtons.IsVisible) return false;
+            if (TitleToolbarHost.IsVisible) _titleBarWidest = System.Math.Max(_titleBarWidest, TitleToolbarHost.ActualWidth);
+            if (TitleTools.IsVisible) _titleToolsWidest = System.Math.Max(_titleToolsWidest, TitleTools.ActualWidth + TitleTools.Margin.Right);
+            // The stack stretches across the whole bar, so its own width says nothing; the title ends at
+            // its last visible child before the view bar, and the widest view bar seen follows it.
+            double titleEnd = 0;
+            foreach (UIElement child in TitleLeftStack.Children)
+                if (child is FrameworkElement fe && !ReferenceEquals(fe, TitleToolbarHost) && fe.IsVisible)
+                    titleEnd = System.Math.Max(titleEnd, fe.TranslatePoint(new Point(fe.ActualWidth + fe.Margin.Right, 0), TitleBarGrid).X);
+            double leftEnd = titleEnd + TitleToolbarHost.Margin.Left + _titleBarWidest + TitleToolbarHost.Margin.Right;
+            double buttons = CaptionButtons.TranslatePoint(new Point(0, 0), TitleBarGrid).X
+                + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? TitleTools.ActualWidth + TitleTools.Margin.Right : 0);
+            double right = buttons - _titleToolsWidest - TitleTabGap;
+            int count = _viewTabStrip.Children.Count;
+            double scale = _viewTabBand.LayoutTransform is System.Windows.Media.ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
+            double each = System.Math.Min(TitleTabMax * scale, (right - leftEnd - TitleTabGrab) / count);
+            if (count == 0 || each < TitleTabMin * scale) return false;
+            left = right - each * count;
+            width = each / scale;
+            return true;
+        }
+
+        /// <summary>Moves the band between its own row in the workspace and the title bar.</summary>
+        private void PlaceTabBand()
+        {
+            Panel target = _tabsInTitle ? TitleBarGrid : WorkspaceHost;
+            if (!ReferenceEquals(_viewTabBand.Parent, target))
+            {
+                (_viewTabBand.Parent as Panel)?.Children.Remove(_viewTabBand);
+                target.Children.Add(_viewTabBand);
+            }
+            if (_tabsInTitle)
+            {
+                Grid.SetRow(_viewTabBand, 0);
+                _viewTabBand.HorizontalAlignment = HorizontalAlignment.Left;
+                _viewTabBand.VerticalAlignment = VerticalAlignment.Bottom;
+            }
+            else
+            {
+                Grid.SetRow(_viewTabBand, _tabsAtBottom ? 4 : 2);
+                _viewTabBand.HorizontalAlignment = HorizontalAlignment.Stretch;
+                _viewTabBand.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+            }
+        }
+
+        // SystemMenu.cs hook: the tile takes the Move and Size row's free spot. It dims with the tabs at the
+        // bottom or on 98SE, where the tabs keep their own row.
+        partial void AddSystemMenuTiles(List<List<KillerFamily.Controls.CardTile>> groups)
+        {
+            string caption = Loc("Str_Sys_TabsInTitle") is var s && s != "Str_Sys_TabsInTitle" ? s : "Tabs in title bar";
+            bool enabled = !_tabsAtBottom && Services.ThemeManager.Current != Services.Theme.SE98;
+            groups[1].Add(new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE737), caption, null,
+                () => SetTabsInTitleBar(!_tabsInTitleSetting), false, enabled)
+            { Checked = _tabsInTitleSetting, Id = "TabsInTitle" });
+        }
+    }
+}

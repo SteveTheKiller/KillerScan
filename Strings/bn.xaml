@@ -212,6 +212,7 @@
     <sys:String x:Key="Str_Sys_Restore">পুনরুদ্ধার</sys:String>
     <sys:String x:Key="Str_Sys_Move">সরান</sys:String>
     <sys:String x:Key="Str_Sys_Size">আকার</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">টাইটেল বারে ট্যাব</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">ছোট করুন</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">বড় করুন</sys:String>
     <sys:String x:Key="Str_Sys_Close">বন্ধ করুন</sys:String>

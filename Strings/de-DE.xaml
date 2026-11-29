@@ -212,6 +212,7 @@
     <sys:String x:Key="Str_Sys_Restore">Wiederherstellen</sys:String>
     <sys:String x:Key="Str_Sys_Move">Verschieben</sys:String>
     <sys:String x:Key="Str_Sys_Size">Größe ändern</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Tabs in der Titelleiste</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimieren</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximieren</sys:String>
     <sys:String x:Key="Str_Sys_Close">Schließen</sys:String>

@@ -162,6 +162,7 @@
     <sys:String x:Key="Str_Sys_Restore">Przywróć</sys:String>
     <sys:String x:Key="Str_Sys_Move">Przenieś</sys:String>
     <sys:String x:Key="Str_Sys_Size">Rozmiar</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Karty na pasku tytułu</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimalizuj</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maksymalizuj</sys:String>
     <sys:String x:Key="Str_Sys_Close">Zamknij</sys:String>

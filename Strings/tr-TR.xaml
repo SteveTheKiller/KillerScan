@@ -212,6 +212,7 @@
     <sys:String x:Key="Str_Sys_Restore">Geri Yükle</sys:String>
     <sys:String x:Key="Str_Sys_Move">Taşı</sys:String>
     <sys:String x:Key="Str_Sys_Size">Boyutlandır</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Sekmeler başlık çubuğunda</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Simge Durumuna Küçült</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Ekranı Kapla</sys:String>
     <sys:String x:Key="Str_Sys_Close">Kapat</sys:String>

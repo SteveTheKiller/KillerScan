@@ -212,6 +212,7 @@
     <sys:String x:Key="Str_Sys_Restore">Restaurer</sys:String>
     <sys:String x:Key="Str_Sys_Move">Déplacer</sys:String>
     <sys:String x:Key="Str_Sys_Size">Taille</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Onglets dans la barre de titre</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Réduire</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Agrandir</sys:String>
     <sys:String x:Key="Str_Sys_Close">Fermer</sys:String>

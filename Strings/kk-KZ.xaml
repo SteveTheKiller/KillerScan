@@ -228,6 +228,7 @@
     <sys:String x:Key="Str_Sys_Restore">Қалпына келтіру</sys:String>
     <sys:String x:Key="Str_Sys_Move">Жылжыту</sys:String>
     <sys:String x:Key="Str_Sys_Size">Өлшем</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Қойындылар тақырып жолында</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Жиыру</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Жаю</sys:String>
     <sys:String x:Key="Str_Sys_Close">Жабу</sys:String>

@@ -228,6 +228,7 @@
     <sys:String x:Key="Str_Sys_Restore">Gjenopprett</sys:String>
     <sys:String x:Key="Str_Sys_Move">Flytt</sys:String>
     <sys:String x:Key="Str_Sys_Size">Størrelse</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Faner i tittellinjen</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimer</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maksimer</sys:String>
     <sys:String x:Key="Str_Sys_Close">Lukk</sys:String>

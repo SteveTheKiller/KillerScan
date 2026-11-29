@@ -31,6 +31,8 @@ namespace KillerScan.Shell
         /// <summary>True when the strip runs to the pane's right edge, so the last tab's side drops straight into it.</summary>
         private bool StripReachesRightEdge()
         {
+            // In the title bar the strip ends short of the window buttons, well inside the pane's width.
+            if (_tabsInTitle) return false;
             double reach = _viewTabStrip.ActualWidth + _viewTabStrip.Margin.Left + _viewTabStrip.Margin.Right;
             return _viewTabBand.ActualWidth <= 0 || reach >= _viewTabBand.ActualWidth - 0.5;
         }
@@ -74,6 +76,8 @@ namespace KillerScan.Shell
             // A left-aligned grid would shrink to its labels, so the strip takes the band's width up to the cap.
             double room = _viewTabBand.ActualWidth - _viewTabStrip.Margin.Left - _viewTabStrip.Margin.Right;
             double fit = Math.Min(room, ViewTabMaxWidth * _viewTabStrip.Children.Count);
+            // In the title bar the width comes from the bar's free space (Shell/TitleBarTabs.cs), not the band's.
+            if (_tabsInTitle) { room = 1; fit = _titleTabWidth * _viewTabStrip.Children.Count; }
             if (room > 0 && (double.IsNaN(_viewTabStrip.Width) || Math.Abs(_viewTabStrip.Width - fit) > 0.01)) _viewTabStrip.Width = fit;
             _viewTabBandShadow.Margin = new Thickness(_viewTabStrip.Margin.Left, 0, 0, 0);
             _viewTabBandShadow.Width = _viewTabStrip.ActualWidth;
@@ -99,9 +103,11 @@ namespace KillerScan.Shell
             _viewTabBand.ContextMenu.Opened += (_, _) => BuildTabPlacementMenu(_viewTabBand.ContextMenu);
             WorkspaceHost.Children.Add(_viewTabBand);
             BuildTabScrollShadow();
+            BuildTitleBarTabs();
             ApplyTabPlacement();
+            // A theme can take the tabs out of the title bar (98SE) or let them back in (Shell/TitleBarTabs.cs).
             Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(
-                new Action(ApplyTabPlacement), System.Windows.Threading.DispatcherPriority.Loaded);
+                new Action(() => UpdateTitleTabs(force: true)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void AddViewTab(string view, string key, string glyph, string shortcut, Action action)
@@ -174,13 +180,7 @@ namespace KillerScan.Shell
             // The ink and grain reach out past the tab's sides under its foot's curves (TabSurfaceBorder.FaceBleed), so
             // the face inside each curve carries the same texture as the tab instead of a flat fill.
             System.ComponentModel.DependencyPropertyDescriptor.FromProperty(TabSurfaceBorder.FaceBleedProperty, typeof(TabSurfaceBorder))
-                .AddValueChanged(tab, (_, _) =>
-                {
-                    Thickness bleed = tab.FaceBleed;
-                    var reach = new Thickness(-14 + bleed.Left, -6, -16 + bleed.Right, -6);
-                    grainLayer.Margin = reach;
-                    inkLayer.Margin = reach;
-                });
+                .AddValueChanged(tab, (_, _) => ApplyTabInsets(tab));
             Controls.TabTitleScroll.SetHoverSource(label, tab);
             tab.SetResourceReference(TextElement.ForegroundProperty, "MutedTextBrush");
             tab.SetResourceReference(TabSurfaceBorder.DividerBrushProperty, "PaneBorderBrush");
@@ -201,6 +201,28 @@ namespace KillerScan.Shell
             };
             _viewTabs.Add(view, tab);
             _viewTabStrip.Children.Add(tab);
+        }
+
+        /// <summary>
+        /// The tab's padding and the layers that reach out through it. In the title bar the tab is shorter and
+        /// narrower and drops its icon, so five fit beside the window buttons; the grain, shade and ink still reach
+        /// the tab's edges (and past its sides under the foot's curves, FaceBleed), and the accent line still sits
+        /// 10px in from each side, just inside the pane's edge.
+        /// </summary>
+        private void ApplyTabInsets(TabSurfaceBorder tab)
+        {
+            var pad = _tabsInTitle ? new Thickness(10, 3, 10, 3) : new Thickness(14, 6, 16, 6);
+            if (tab.Padding != pad) tab.Padding = pad;
+            var body = (Grid)tab.Child;
+            Thickness bleed = tab.FaceBleed;
+            var reach = new Thickness(-pad.Left + bleed.Left, -pad.Top, -pad.Right + bleed.Right, -pad.Bottom);
+            ((FrameworkElement)body.Children[0]).Margin = reach;
+            ((FrameworkElement)body.Children[1]).Margin = new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom);
+            ((FrameworkElement)body.Children[3]).Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
+            ((FrameworkElement)body.Children[4]).Margin = reach;
+            var content = (Grid)body.Children[2];
+            content.Children[0].Visibility = _tabsInTitle ? Visibility.Collapsed : Visibility.Visible;
+            ((FrameworkElement)content.Children[1]).Margin = _tabsInTitle ? new Thickness(0) : new Thickness(20, 0, 20, 0);
         }
 
         private static readonly Transform FlipVertical = (Transform)new ScaleTransform(1, -1).GetAsFrozen();
@@ -247,7 +269,9 @@ namespace KillerScan.Shell
             int last = _viewTabStrip.Children.Count - 1;
             // A tab on the pane's left or right edge runs its side straight down into the pane's border; there is no
             // top edge there for its foot to curve into.
-            tab.FlareLeft = index != 0;
+            // In the title bar the strip lands inside the pane's top edge, so the first tab curves out on both sides.
+            tab.FlareLeft = index != 0 || _tabsInTitle;
+            ApplyTabInsets(tab);
             tab.FlareRight = index != last || !_stripAtRightEdge;
             // 98SE: Win98's own tab control, drawn by RetroTabs (Shell/RetroTabs.cs).
             bool retro = Services.ThemeManager.Current == Services.Theme.SE98;
@@ -316,7 +340,8 @@ namespace KillerScan.Shell
             if (_tabsAtBottom == bottom) return;
             _tabsAtBottom = bottom;
             App.SetSetting("TabsAtBottom", bottom ? "1" : "0");
-            ApplyTabPlacement();
+            // Tabs at the bottom leave the title bar; back on top they return to it if it was on.
+            UpdateTitleTabs(force: true);
         }
 
         /// <summary>
@@ -326,8 +351,7 @@ namespace KillerScan.Shell
         /// </summary>
         private void ApplyTabPlacement()
         {
-            Grid.SetRow(_viewTabBand, _tabsAtBottom ? 4 : 2);
-            _viewTabBand.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+            PlaceTabBand();
             // Darkest against the pane: at the band's foot for a top strip, its head for a bottom one.
             _viewTabBandShadow.RenderTransform = _tabsAtBottom ? FlipVertical : Transform.Identity;
             RetroTabs.ApplyBand(_viewTabBand, _viewTabStrip, Services.ThemeManager.Current == Services.Theme.SE98, _tabsAtBottom);
@@ -342,9 +366,10 @@ namespace KillerScan.Shell
         private void ApplyPaneCorners()
         {
             double r = PaneRadius(), t = Math.Min(TabRadius, r);
-            bool left = _workspaceView == (string)((Border)_viewTabStrip.Children[0]).Tag;
+            // In the title bar the tabs land inside the pane's top edge, clear of both corners.
+            bool left = !_tabsInTitle && _workspaceView == (string)((Border)_viewTabStrip.Children[0]).Tag;
             bool right = _stripAtRightEdge && _workspaceView == (string)((Border)_viewTabStrip.Children[^1]).Tag;
-            double l = left ? 0 : t, rt = right ? 0 : t;
+            double l = left ? 0 : _tabsInTitle ? r : t, rt = right ? 0 : _tabsInTitle ? r : t;
             var corners = _tabsAtBottom ? new CornerRadius(r, r, rt, l) : new CornerRadius(l, rt, r, r);
             DevicesPane.CornerRadius = corners;
             DevicesPaneShadow.CornerRadius = corners;
@@ -372,7 +397,9 @@ namespace KillerScan.Shell
                 double stroke = _tabsAtBottom ? DevicesPane.BorderThickness.Bottom : DevicesPane.BorderThickness.Top;
                 tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(_viewTabBand), stroke);
             }
-            var margin = _tabsAtBottom ? new Thickness(0, -tuck, 0, 0) : new Thickness(0, 0, 0, -tuck);
+            // In the title bar the band sits at the bar's foot, its tabs tucked into the pane's top edge below.
+            var margin = _tabsInTitle ? new Thickness(_titleTabLeft, 0, 0, -tuck)
+                : _tabsAtBottom ? new Thickness(0, -tuck, 0, 0) : new Thickness(0, 0, 0, -tuck);
             if (_viewTabBand.Margin != margin) _viewTabBand.Margin = margin;
         }
 

@@ -226,6 +226,7 @@
     <sys:String x:Key="Str_Sys_Restore">Återställ</sys:String>
     <sys:String x:Key="Str_Sys_Move">Flytta</sys:String>
     <sys:String x:Key="Str_Sys_Size">Storlek</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Flikar i namnlisten</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimera</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximera</sys:String>
     <sys:String x:Key="Str_Sys_Close">Stäng</sys:String>

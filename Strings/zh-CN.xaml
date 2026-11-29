@@ -212,6 +212,7 @@
     <sys:String x:Key="Str_Sys_Restore">还原</sys:String>
     <sys:String x:Key="Str_Sys_Move">移动</sys:String>
     <sys:String x:Key="Str_Sys_Size">大小</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">标签页放在标题栏</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">最小化</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">最大化</sys:String>
     <sys:String x:Key="Str_Sys_Close">关闭</sys:String>

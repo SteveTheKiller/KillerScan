@@ -228,6 +228,7 @@
     <sys:String x:Key="Str_Sys_Restore">Visszaállítás</sys:String>
     <sys:String x:Key="Str_Sys_Move">Áthelyezés</sys:String>
     <sys:String x:Key="Str_Sys_Size">Méret</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Lapok a címsorban</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimalizálás</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximalizálás</sys:String>
     <sys:String x:Key="Str_Sys_Close">Bezárás</sys:String>

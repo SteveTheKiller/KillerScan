@@ -228,6 +228,7 @@
     <sys:String x:Key="Str_Sys_Restore">Відновити</sys:String>
     <sys:String x:Key="Str_Sys_Move">Перемістити</sys:String>
     <sys:String x:Key="Str_Sys_Size">Розмір</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Вкладки в заголовку</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Згорнути</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Розгорнути</sys:String>
     <sys:String x:Key="Str_Sys_Close">Закрити</sys:String>

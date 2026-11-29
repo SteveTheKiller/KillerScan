@@ -228,6 +228,7 @@
     <sys:String x:Key="Str_Sys_Restore">Ripristina</sys:String>
     <sys:String x:Key="Str_Sys_Move">Sposta</sys:String>
     <sys:String x:Key="Str_Sys_Size">Dimensione</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Schede nella barra del titolo</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Riduci a icona</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Ingrandisci</sys:String>
     <sys:String x:Key="Str_Sys_Close">Chiudi</sys:String>
