@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 DELL'EXE</sys:String>
     <sys:String x:Key="Str_About_Db">DATABASE DEI PRODUTTORI</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Aggiorna dai registri più recenti</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Chiudi nell'area di notifica</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Se attivo, chiudendo la finestra l'app resta in esecuzione nell'area di notifica.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Apri {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Esci</sys:String>
     <sys:String x:Key="Str_About_DbHint">Dalla lista OUI di Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} voci</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">aggiornato {0}</sys:String>

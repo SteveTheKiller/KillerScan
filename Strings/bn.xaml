@@ -159,6 +159,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">প্রস্তুতকারক ডেটাবেস</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">সর্বশেষ রেজিস্ট্রি থেকে আপডেট করুন</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">সিস্টেম ট্রেতে বন্ধ করুন</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">এটি চালু থাকলে, উইন্ডো বন্ধ করলেও অ্যাপটি নোটিফিকেশন এরিয়াতে চলতে থাকে।</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} খুলুন</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">প্রস্থান</sys:String>
     <sys:String x:Key="Str_About_DbHint">Wireshark OUI তালিকা থেকে।</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0}টি এন্ট্রি</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">{0} তারিখে রিফ্রেশ করা হয়েছে</sys:String>

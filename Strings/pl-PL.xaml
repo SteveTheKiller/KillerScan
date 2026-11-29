@@ -148,6 +148,10 @@
     <sys:String x:Key="Str_About_Publisher">WYDAWCA</sys:String>
     <sys:String x:Key="Str_About_Thumbprint">ODCISK CERTYFIKATU</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Aktualizuj z najnowszych rejestrów</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Zamykaj do zasobnika systemowego</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Gdy ta opcja jest włączona, zamknięcie okna pozostawia aplikację uruchomioną w obszarze powiadomień.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Otwórz {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Zakończ</sys:String>
     <sys:String x:Key="Str_St_Discovering">Wykrywanie hostów w {0}...</sys:String>
     <sys:String x:Key="Str_St_ResolvingMacs">Rozpoznawanie {0} adresów MAC...</sys:String>
     <sys:String x:Key="Str_St_Probing">Sprawdzanie {0} aktywnych hostów...</sys:String>

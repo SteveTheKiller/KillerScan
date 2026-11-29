@@ -62,10 +62,20 @@ internal static class AppSettingsLayoutTests
             "Mirror(dialog.StartupUpdateCheckBox, AboutStartupUpdateCheck);",
             "Mirror(dialog.WhatsNewBox, AboutWhatsNewCheck);",
             "Owner = this",
-            "dialog.DbUpdateLink.Click += AboutDbUpdate_Click;",
+            "dialog.DbUpdateButton.Click += AboutDbUpdate_Click;",
             "_about.ShowVendorDb();",
+            "dialog.CloseToTrayBox.IsChecked = App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == \"1\";",
+            "dialog.CloseToTrayBox.Click += (_, _) => App.SetSetting(KillerFamily.Shell.CloseToTray.SettingName,",
         })
             Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
+
+        // Close to system tray: the main window attaches the family tray and asks it first on every close.
+        string shell = Read("Shell", "MainWindow.xaml.cs");
+        Require(shell.Contains("_tray = KillerFamily.Shell.CloseToTray.Attach(this, \"KillerScan\", Loc,"), "MainWindow does not attach CloseToTray.");
+        int closing = shell.IndexOf("protected override void OnClosing(CancelEventArgs e)", StringComparison.Ordinal);
+        int hide = shell.IndexOf("if (_tray?.HideInstead(e) == true) return;", StringComparison.Ordinal);
+        int fade = shell.IndexOf("Anim.FadeOutAndClose(this, ref _closeFaded)", StringComparison.Ordinal);
+        Require(closing >= 0 && hide > closing && fade > hide, "OnClosing does not ask the tray before the close fade.");
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
         // the content sits 8px in from the sides in two columns 4px apart, as KillerPDF's: Behavior and
@@ -90,8 +100,13 @@ internal static class AppSettingsLayoutTests
             "The left column is not Behavior, then Startup.");
         Require(HeadingsIn(right).SequenceEqual(new[] { "{DynamicResource Str_Settings_VendorDb}" }),
             "The right column is not the vendor database.");
-        foreach (string row in new[] { "DbInfoBlock", "DbUpdateLink", "DbStatusBlock" })
-            Require(body.Descendants().Any(e => (string?)e.Attribute(X + "Name") == row), "App Settings lacks " + row + ".");
+        var rows = Named(dialog, "VendorDbRows").Elements().Select(e => (string?)e.Attribute(X + "Name")).ToArray();
+        Require(rows.SequenceEqual(new[] { "DbInfoBlock", "DbStatusBlock", "DbUpdateButton" }),
+            "The vendor database rows are not the info line, the status line, then the update button.");
+        var update = Named(dialog, "DbUpdateButton");
+        Require(update.Name.LocalName == "Button" && (string?)update.Attribute("Style") == "{StaticResource SurfaceButton}",
+            "The vendor database update is not a SurfaceButton.");
+        Require(left.Elements().Any(e => (string?)e.Attribute(X + "Name") == "CloseToTrayBox"), "Behavior lacks Close to system tray.");
         Require(!body.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
         Require(!dialog.Descendants().Any(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox"),
             "The SettingsBox style is back.");
@@ -108,7 +123,8 @@ internal static class AppSettingsLayoutTests
             Require((string?)box.Attribute("Style") == "{StaticResource SettingsCheck}" && box.Attribute("Margin") == null,
                 (string?)box.Attribute(X + "Name") + " is not a SettingsCheck row.");
         }
-        var footer = dialog.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Style") != "{StaticResource OverlayCloseButton}").ToList();
+        var footer = dialog.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Style") != "{StaticResource OverlayCloseButton}"
+            && (string?)e.Attribute(X + "Name") != "DbUpdateButton").ToList();
         Require(footer.Count == 1 && (string?)footer[0].Attribute("IsCancel") == "True" && (string?)footer[0].Attribute("HorizontalAlignment") == "Right"
                 && footer[0].Parent == right && (string?)footer[0].Attribute("DockPanel.Dock") == "Bottom",
             "The only button is not Close at the right, docked under the vendor database, pressed by Escape.");
@@ -119,7 +135,8 @@ internal static class AppSettingsLayoutTests
         foreach (string file in strings)
         {
             var keys = XDocument.Load(file).Root!.Elements().Select(e => (string?)e.Attribute(X + "Key")).ToHashSet();
-            foreach (string key in new[] { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior", "Str_Settings_VendorDb" })
+            foreach (string key in new[] { "Str_Settings_Title", "Str_Settings_Startup", "Str_Settings_Behavior", "Str_Settings_VendorDb",
+                         "Str_About_CloseToTray", "Str_About_CloseToTrayHint", "Str_Tray_Open", "Str_Tray_Exit" })
                 Require(keys.Contains(key), Path.GetFileName(file) + " lacks " + key + ".");
         }
 

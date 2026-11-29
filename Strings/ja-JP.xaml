@@ -176,6 +176,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">ベンダーデータベース</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">最新のレジストリから更新</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">閉じるときにシステム トレイに格納</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">オンにすると、ウィンドウを閉じてもアプリは通知領域で実行し続けます。</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} を開く</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">終了</sys:String>
     <sys:String x:Key="Str_About_DbHint">Wireshark の OUI リストより。</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} 件</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">{0} に更新</sys:String>

@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">제조업체 데이터베이스</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">최신 레지스트리에서 업데이트</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">닫을 때 시스템 트레이로</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">이 옵션을 켜면 창을 닫아도 앱이 알림 영역에서 계속 실행됩니다.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} 열기</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">끝내기</sys:String>
     <sys:String x:Key="Str_About_DbHint">Wireshark OUI 목록 기반입니다.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">항목 {0}개</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">{0} 새로 고침</sys:String>

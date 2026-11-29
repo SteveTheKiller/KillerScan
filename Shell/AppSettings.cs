@@ -40,7 +40,11 @@ namespace KillerScan.Shell
                 Mirror(dialog.WhatsNewBox, AboutWhatsNewCheck);
                 dialog.StartupUpdateCheckBox.Click += AboutStartupUpdateCheck_Click;
                 dialog.WhatsNewBox.Click += AboutWhatsNewCheck_Click;
-                dialog.DbUpdateLink.Click += AboutDbUpdate_Click;
+                dialog.DbUpdateButton.Click += AboutDbUpdate_Click;
+                // Read on every close (MainWindow's CloseToTray), so the click takes effect at once.
+                dialog.CloseToTrayBox.IsChecked = App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1";
+                dialog.CloseToTrayBox.Click += (_, _) => App.SetSetting(KillerFamily.Shell.CloseToTray.SettingName,
+                    dialog.CloseToTrayBox.IsChecked == true ? "1" : "0");
                 _openSettings = dialog;
                 _about.ShowVendorDb();
                 ShowVendorDbRows();

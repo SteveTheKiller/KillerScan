@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">GYÁRTÓI ADATBÁZIS</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Frissítés a legújabb nyilvántartásokból</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Bezárás az értesítési területre</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Ha be van kapcsolva, az ablak bezárása után az alkalmazás tovább fut az értesítési területen.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">A(z) {0} megnyitása</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Kilépés</sys:String>
     <sys:String x:Key="Str_About_DbHint">A Wireshark OUI listából.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} bejegyzés</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">frissítve: {0}</sys:String>

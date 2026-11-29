@@ -159,6 +159,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">厂商数据库</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">从最新的注册库更新</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">关闭时最小化到系统托盘</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">开启后，关闭窗口时应用会继续在通知区域运行。</sys:String>
+    <sys:String x:Key="Str_Tray_Open">打开 {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">退出</sys:String>
     <sys:String x:Key="Str_About_DbHint">来自 Wireshark OUI 列表。</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} 个条目</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">更新于 {0}</sys:String>

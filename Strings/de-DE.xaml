@@ -159,6 +159,10 @@
     <sys:String x:Key="Str_About_Sha">EXE-SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">HERSTELLERDATENBANK</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Aus den neuesten Registern aktualisieren</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">In den Infobereich schließen</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Ist dies an, läuft die App nach dem Schließen des Fensters im Infobereich weiter.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} öffnen</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Beenden</sys:String>
     <sys:String x:Key="Str_About_DbHint">Aus der Wireshark-OUI-Liste.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} Einträge</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">aktualisiert {0}</sys:String>

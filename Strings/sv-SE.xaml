@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">TILLVERKARDATABAS</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Uppdatera från de senaste registren</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Stäng till systemfältet</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">När det här är aktiverat fortsätter appen att köras i meddelandefältet när du stänger fönstret.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Öppna {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Avsluta</sys:String>
     <sys:String x:Key="Str_About_DbHint">Från Wiresharks OUI-lista.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} poster</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">uppdaterad {0}</sys:String>

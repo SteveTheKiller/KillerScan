@@ -159,6 +159,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">ÜRETİCİ VERİTABANI</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">En son kayıtlardan güncelle</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Sistem tepsisine kapat</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Bu açıkken pencereyi kapatmak uygulamayı bildirim alanında çalışır durumda tutar.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} uygulamasını aç</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Çıkış</sys:String>
     <sys:String x:Key="Str_About_DbHint">Wireshark OUI listesinden.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} giriş</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">{0} tarihinde güncellendi</sys:String>

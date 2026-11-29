@@ -158,6 +158,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 DATOTEKE EXE</sys:String>
     <sys:String x:Key="Str_About_Db">ZBIRKA PROIZVAJALCEV</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Posodobi iz najnovejših registrov</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Ob zapiranju skrij v sistemsko vrstico</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Če je ta možnost vklopljena, se aplikacija po zaprtju okna še naprej izvaja v območju za obvestila.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Odpri {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Izhod</sys:String>
     <sys:String x:Key="Str_About_DbHint">Iz seznama OUI projekta Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">Število vnosov: {0}</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">posodobljeno {0}</sys:String>

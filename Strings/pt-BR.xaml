@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 DO EXE</sys:String>
     <sys:String x:Key="Str_About_Db">BANCO DE DADOS DE FABRICANTES</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Atualizar a partir dos registros mais recentes</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Fechar para a bandeja do sistema</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Quando ativado, fechar a janela mantém o aplicativo em execução na área de notificação.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Abrir o {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Sair</sys:String>
     <sys:String x:Key="Str_About_DbHint">Da lista OUI do Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} entradas</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">atualizado em {0}</sys:String>

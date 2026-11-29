@@ -26,7 +26,7 @@ namespace KillerScan.Shell
             if (_openSettings is not { } dialog) return;
             dialog.DbInfoBlock.Text = _dbInfo;
             dialog.DbStatusBlock.Text = _dbStatus;
-            dialog.DbUpdateLink.IsEnabled = _dbUpdateEnabled;
+            dialog.DbUpdateButton.IsEnabled = _dbUpdateEnabled;
         }
 
         private void AboutDbUpdate_Click(object sender, RoutedEventArgs e) => _about.UpdateVendorDb();

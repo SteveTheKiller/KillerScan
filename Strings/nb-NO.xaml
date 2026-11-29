@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">PRODUSENTDATABASE</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Oppdater fra de nyeste registrene</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Lukk til systemstatusfeltet</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Når dette er på, fortsetter appen å kjøre i systemstatusfeltet når du lukker vinduet.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Åpne {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Avslutt</sys:String>
     <sys:String x:Key="Str_About_DbHint">Fra Wireshark OUI-listen.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} oppføringer</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">oppdatert {0}</sys:String>

@@ -159,6 +159,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 DE L'EXE</sys:String>
     <sys:String x:Key="Str_About_Db">BASE DE DONNÉES DES FABRICANTS</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Mettre à jour depuis les derniers registres</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Fermer dans la zone de notification</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Lorsque cette option est activée, fermer la fenêtre laisse l'application active dans la zone de notification.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Ouvrir {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Quitter</sys:String>
     <sys:String x:Key="Str_About_DbHint">Depuis la liste OUI de Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} entrées</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">actualisé le {0}</sys:String>

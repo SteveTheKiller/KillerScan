@@ -161,6 +161,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 EXE</sys:String>
     <sys:String x:Key="Str_About_Db">CƠ SỞ DỮ LIỆU NHÀ SẢN XUẤT</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Cập nhật từ các sổ đăng ký mới nhất</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Đóng xuống khay hệ thống</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Khi bật, đóng cửa sổ sẽ giữ ứng dụng chạy trong vùng thông báo.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Mở {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Thoát</sys:String>
     <sys:String x:Key="Str_About_DbHint">Từ danh sách OUI của Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} mục</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">đã làm mới {0}</sys:String>

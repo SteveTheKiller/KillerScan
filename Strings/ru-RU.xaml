@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">БАЗА ПРОИЗВОДИТЕЛЕЙ</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Обновить из последних реестров</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Сворачивать в системный трей при закрытии</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Если включено, после закрытия окна приложение продолжает работать в области уведомлений.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Открыть {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Выход</sys:String>
     <sys:String x:Key="Str_About_DbHint">Из списка OUI Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} записей</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">обновлено {0}</sys:String>

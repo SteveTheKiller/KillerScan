@@ -68,13 +68,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
-- App Settings is two columns, as in KillerPDF: Behavior and Startup on the left, the vendor database on the right with Close under it.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - A Tabs in title bar tile in the window menu moves the view tabs into the title bar when they sit on top. They go narrow there and leave empty bar to drag the window by, and they drop back to their own row on a narrower window.
-- App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds the startup update check, What's new and shortcuts in menus, and the vendor database with its update link, and About now shows only the version and signature. Its options sit in one narrow column, Behavior above Startup, and each lights up under the pointer.
+- App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. About now shows only the version and signature.
+- App Settings has two columns, as in KillerPDF. Behavior and Startup sit on the left, and the vendor database sits on the right with its own Update button.
+- Close to system tray, in App Settings, hides the window to the notification area instead of quitting, so scans and Keep Alive keep running. It is off by default.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 

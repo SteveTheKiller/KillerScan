@@ -131,6 +131,13 @@
                               IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                         <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                     </CheckBox>
+                    <!-- KillerPDF's option: a close hides the window to the notification area, so a
+                         running scan or Keep Alive carries on. Shell/AppSettings.cs saves each click. -->
+                    <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_About_CloseToTray}"
+                              ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                        <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                    </CheckBox>
 
                     <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
                     <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
@@ -143,17 +150,19 @@
                     </CheckBox>
                 </StackPanel>
 
-                <!-- The vendor database: its size and origin, the refresh link, and the line that
-                     reports what a refresh did. AboutController fills all three through the main
-                     window (Shell/About.Extras.cs). The rows start where the heading starts. -->
+                <!-- The vendor database: its size and origin, the line that reports what a refresh did,
+                     and the refresh itself as a button (Steve 2026-11-28), the plain secondary button
+                     beside Close's accent outline, as in History settings. AboutController fills the text
+                     and turns the button off while a refresh runs (Shell/About.Extras.cs). The rows start
+                     where the heading starts. -->
                 <DockPanel x:Name="SettingsRight" Grid.Column="2" LastChildFill="False">
                     <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}"/>
                     <StackPanel x:Name="VendorDbRows" DockPanel.Dock="Top">
                         <TextBlock x:Name="DbInfoBlock" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
-                        <TextBlock Margin="0,2,0,0" TextWrapping="Wrap">
-                            <Hyperlink x:Name="DbUpdateLink" Foreground="{DynamicResource PrimaryBrush}"><Run Text="{DynamicResource Str_About_DbUpdate}"/></Hyperlink>
-                        </TextBlock>
                         <TextBlock x:Name="DbStatusBlock" Foreground="{DynamicResource DimTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        <Button x:Name="DbUpdateButton" Margin="0,6,0,0" HorizontalAlignment="Left" MinWidth="80"
+                                Style="{StaticResource SurfaceButton}" Content="{DynamicResource Str_About_DbUpdate}"
+                                AutomationProperties.Name="{DynamicResource Str_About_DbUpdate}"/>
                     </StackPanel>
 
                     <!-- One Close at the right, the default button: Enter and Escape both close. Docked to

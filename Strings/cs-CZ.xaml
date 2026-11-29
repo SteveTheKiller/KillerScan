@@ -168,6 +168,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 SOUBORU EXE</sys:String>
     <sys:String x:Key="Str_About_Db">DATABÁZE VÝROBCŮ</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Aktualizovat z nejnovějších registrů</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Zavírat do oznamovací oblasti</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Když je tato volba zapnutá, zavření okna nechá aplikaci běžet v oznamovací oblasti.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Otevřít {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Ukončit</sys:String>
     <sys:String x:Key="Str_About_DbHint">Ze seznamu OUI projektu Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} záznamů</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">aktualizováno {0}</sys:String>

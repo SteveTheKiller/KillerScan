@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
     <sys:String x:Key="Str_About_Db">ӨНДІРУШІЛЕР ДЕРЕКҚОРЫ</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Соңғы тізілімдерден жаңарту</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Жүйелік науаға жабу</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Қосулы болса, терезені жапқанда қолданба хабарландыру аймағында жұмысын жалғастырады.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} ашу</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Шығу</sys:String>
     <sys:String x:Key="Str_About_DbHint">Wireshark OUI тізімінен.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">{0} жазба</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">{0} жаңартылды</sys:String>

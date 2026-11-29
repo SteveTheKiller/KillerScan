@@ -184,6 +184,10 @@
     <sys:String x:Key="Str_About_Sha">SHA-256 файлу EXE</sys:String>
     <sys:String x:Key="Str_About_Db">БАЗА ВИРОБНИКІВ</sys:String>
     <sys:String x:Key="Str_About_DbUpdate">Оновити з найновіших реєстрів</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Згортати в системний трей під час закриття</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Якщо ввімкнено, після закриття вікна застосунок продовжує працювати в області сповіщень.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Відкрити {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Вийти</sys:String>
     <sys:String x:Key="Str_About_DbHint">Зі списку OUI від Wireshark.</sys:String>
     <sys:String x:Key="Str_About_DbEntries">Записів: {0}</sys:String>
     <sys:String x:Key="Str_About_DbRefreshed">оновлено {0}</sys:String>
