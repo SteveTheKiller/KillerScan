@@ -93,7 +93,8 @@ namespace KillerScan.Shell
         {
             var card = ScanCards.Prepare(menu);
             card.Items.Add(ScanCards.Header(card, row.Name, row.Detail,
-                Loc("Str_Loc_Delete"), "Delete", () => _scanWorkspace?.DeleteLocation(row.Info)));
+                Loc("Str_Loc_Delete"), "Delete", () => _scanWorkspace?.DeleteLocation(row.Info),
+                icon: KillerFamily.Controls.CardBuilder.HeaderGlyph(row.Glyph, "PrimaryBrush")));
             card.Items.Add(ScanCards.Grid(card, new[]
             {
                 new KillerFamily.Controls.CardTile("", Loc("Str_Loc_Open"), "Enter", () => OpenLocation(row)) { Id = "Open", Shown = Loc("Str_Card_Open") },

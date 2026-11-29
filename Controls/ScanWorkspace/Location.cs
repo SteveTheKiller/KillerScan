@@ -265,7 +265,8 @@ namespace KillerScan.Controls
             // Read through the catalog, as LocationName does: the tab's Info is the copy taken when it was chosen.
             var current = _location.Info is { } held ? LocationService.Find(held.Id) ?? held : null;
             menu.Items.Add(ScanCards.Header(menu, current?.ToString() ?? Loc("Str_Loc_Title"),
-                savedHere.Count > 0 ? string.Format(Loc("Str_Loc_SavedCount"), savedHere.Count) : null));
+                savedHere.Count > 0 ? string.Format(Loc("Str_Loc_SavedCount"), savedHere.Count) : null,
+                icon: KillerFamily.Controls.CardBuilder.HeaderGlyph(LocationIcons.Glyph(current?.Icon), "PrimaryBrush")));
             // Unassigned is not a place, so it is never listed or switched to; scans run there
             // still keep their results in Scan history.
             foreach (var info in LocationService.Items.Where(item => item.Id != LocationCatalog.UnassignedId)
