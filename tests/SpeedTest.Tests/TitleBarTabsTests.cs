@@ -112,6 +112,17 @@ internal static class TitleBarTabsTests
         Save(window, shots, "title-tabs-dark-terminal");
         Invoke(window, "ShowScanView", "devices");
 
+        // Clicking the tab that is already active leaves you there, Services as much as any other.
+        var viewTabs = (System.Collections.IDictionary)window.GetType().GetField("_viewTabs", Any)!.GetValue(window)!;
+        var servicesTab = viewTabs["services"]!;
+        var activate = (Action)servicesTab.GetType().GetField("_activate", Any)!.GetValue(servicesTab)!;
+        var scanView = window.GetType().GetField("_scanWorkspace", Any)!.GetValue(window)!;
+        string View() => (string)scanView.GetType().GetProperty("View", Any)!.GetValue(scanView)!;
+        activate();
+        activate();
+        if (View() != "services") Failures.Add($"clicking the active Services tab moved to {View()}.");
+        Invoke(window, "ShowScanView", "devices");
+
         CheckTile(window, enabled: true, on: true, "tabs on top");
 
         // A wider view bar measured at a larger app size or in a longer language must not keep the tabs out of the

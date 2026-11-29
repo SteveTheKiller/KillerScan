@@ -91,7 +91,7 @@ namespace KillerScan.Shell
         {
             _tabsAtBottom = App.GetSetting("TabsAtBottom") != "0";
             AddViewTab("scan", "Str_View_Devices", "", "F6 / Ctrl+T", () => ShowScanView("devices"));
-            AddViewTab("services", "Str_Services_Title", "", "F7", () => ServicesButton_Click(this, new RoutedEventArgs()));
+            AddViewTab("services", "Str_Services_Title", "", "F7", () => ShowScanView("services"));
             AddViewTab("topology", "Str_View_Topology", "", "F8", () => ShowScanView("topology"));
             AddViewTab("watch", "Str_View_KeepAlive", "", "F9", () => Watch_Click(this, new RoutedEventArgs()));
             AddViewTab("terminal", "Str_Workspace_Terminal", "", "F10 / Ctrl+Shift+T", NewTerminalView);
