@@ -588,8 +588,10 @@ namespace KillerScan.Controls
                 bottom = Math.Max(bottom, top + (double.IsNaN(child.Height) ? child.ActualHeight : child.Height));
             }
             double margin = 22 * TopologyScale;
-            double viewportWidth = Math.Max(1, TopologyPane.ActualWidth - SystemParameters.VerticalScrollBarWidth) / _topologyZoom;
-            double viewportHeight = Math.Max(1, TopologyPane.ActualHeight - SystemParameters.HorizontalScrollBarHeight) / _topologyZoom;
+            // The scrollbars float over the map (ShadowScrollViewer), so the whole pane is the window onto it. Taking a
+            // bar's width off counted a card in that last strip as past the edge, and the margin made it scroll.
+            double viewportWidth = Math.Max(1, TopologyPane.ActualWidth) / _topologyZoom;
+            double viewportHeight = Math.Max(1, TopologyPane.ActualHeight) / _topologyZoom;
             // The margin past the last card only counts once a card is past the edge; cards that fit with too
             // little room for it left a strip of empty space to scroll into.
             TopologyCanvas.Width = Math.Min(_topologyLayoutSize.Width, right > viewportWidth ? right + margin : viewportWidth);
