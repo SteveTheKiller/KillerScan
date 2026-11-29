@@ -441,12 +441,13 @@ namespace KillerScan.Shell
         }
 
         // ── The bottom scroll shadow ─────────────────────────────────────────────────────────
-        // KillerShell's TabScrollShadow (Controls/FilePane.xaml, FilePane.xaml.cs): with the tabs
-        // below, the active tab continues the page, so the shade that says "more below" is ONE
-        // gradient, transparent 28px above the pane's foot and darkest at the active tab's foot,
-        // clipped to the list's foot plus the tab's face. It sits above the band so the tab's
-        // icon and title darken with the rows. The list's own bottom cue steps aside while it
-        // shows, so the two never stack. Hidden at the end of the list and with the tabs on top.
+        // After KillerShell's TabScrollShadow (Controls/FilePane.xaml, FilePane.xaml.cs): with the tabs
+        // below, the shade that says "more below" runs 28px up from the pane's foot, clear at the top and
+        // darkest at the foot, easing out over the active tab's column. The tab carries that darkness
+        // from 7px below the join, faded up into the rows and out at its sides, so it blends instead of
+        // reading as a darker rectangle (Steve 2026-11-28). The
+        // list's own bottom cue steps aside while it shows, so the two never stack. Hidden at the end
+        // of the list and with the tabs on top.
 
         private const double ScrollShadowReach = 28;
         private readonly Border _tabScrollShadow = new()
@@ -526,7 +527,7 @@ namespace KillerScan.Shell
                 + WorkspaceHost.RowDefinitions[2].ActualHeight);
             Rect pane = DevicesPane.TransformToAncestor(WorkspaceHost).TransformBounds(new Rect(DevicesPane.RenderSize));
             Rect tab = face!.TransformToAncestor(WorkspaceHost).TransformBounds(new Rect(face.RenderSize));
-            double top = pane.Bottom - ScrollShadowReach, bottom = Math.Max(pane.Bottom, tab.Bottom);
+            double top = pane.Bottom - ScrollShadowReach;
 
             // The list's part: an overlay over the pane's foot only.
             Thickness stroke = DevicesPane.BorderThickness;
@@ -536,14 +537,19 @@ namespace KillerScan.Shell
                 new Size(0, 0), new Size(0, 0),
                 new Size(Math.Max(0, radius.BottomRight - stroke.Right / 2), radius.BottomRight),
                 new Size(Math.Max(0, radius.BottomLeft - stroke.Left / 2), radius.BottomLeft));
-            // The strip rides 2px up under the pane (ApplyPaneCorners), so the overlay's foot would
-            // land on the active tab's face and draw the gradient's darkest rows there as a line
-            // across the tab, above the tab's own layer. The face is cut out of the overlay; the
-            // tab's layer paints that part of the gradient in place.
-            Geometry faceCut = new RectangleGeometry(new Rect(tab.X, tab.Top - top, tab.Width, ScrollShadowReach));
-            clip = new CombinedGeometry(GeometryCombineMode.Exclude, clip, faceCut);
             clip.Freeze();
-            double span = bottom - top;
+            // The fade ends at the pane's foot, and the active tab's column stays clear of it, easing out
+            // over ColumnEase px each side, so the rows run on into the tab as one sheet and the tab keeps
+            // the page's own colour. The cue still shows on the foot either side of the tab.
+            double span = ScrollShadowReach;
+            double width = Math.Max(1, WorkspaceHost.ActualWidth);
+            var mask = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
+                StartPoint = new Point(0, 0), EndPoint = new Point(width, 0) };
+            mask.GradientStops.Add(new GradientStop(Colors.Black, Math.Max(0, (tab.X - ColumnEase) / width)));
+            mask.GradientStops.Add(new GradientStop(Colors.Transparent, Math.Max(0, tab.X / width)));
+            mask.GradientStops.Add(new GradientStop(Colors.Transparent, Math.Min(1, tab.Right / width)));
+            mask.GradientStops.Add(new GradientStop(Colors.Black, Math.Min(1, (tab.Right + ColumnEase) / width)));
+            mask.Freeze();
             // Unchanged geometry keeps the brushes it already has instead of building new ones each pass.
             var shape = (top, span, pane.X, pane.Width, tab.Top, tab.Height, (Border?)face);
             if (shape.Equals(_shadowShape)) return;
@@ -554,19 +560,40 @@ namespace KillerScan.Shell
             // Always: the clip's bounds are the same whichever tab the hole is cut under, so a
             // bounds check kept the first tab's hole after a view switch.
             _tabScrollShadow.Clip = clip;
-            // The overlay covers only the first part of the one gradient, so its stops are scaled
-            // to end where the pane does; the tab's layer picks up from there.
+            _tabScrollShadow.OpacityMask = mask;
             _tabScrollShadow.Background = ShadowSlice(0, ScrollShadowReach, span);
 
-            // The tab's part: its own layer between the fill and the label, in screen orientation
-            // (it is flipped back like the label), painted with the same gradient in place.
+            // The tab's part (Steve 2026-11-28): the foot's darkness, starting TabShadeInset px below the
+            // pane's foot and fading up into the rows' own colour over that stretch, and easing out at both
+            // sides over ColumnEase px, so it reads as a soft patch rather than a rectangle. The layer is
+            // flipped back to screen orientation like the label, so its top is the side against the pane.
             if (((Grid)face.Child).Children[1] is Border shade)
             {
                 shade.Visibility = Visibility.Visible;
+                // Just shown, the layer has no size until the next pass; build its brushes then.
+                if (shade.RenderSize.Width <= 0) { _shadowShape = default; return; }
                 Rect layer = shade.TransformToAncestor(WorkspaceHost).TransformBounds(new Rect(shade.RenderSize));
-                shade.Background = ShadowSlice(layer.Top - top, layer.Height, span);
+                double join = pane.Bottom - layer.Top;
+                var down = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
+                    StartPoint = new Point(0, join), EndPoint = new Point(0, join + TabShadeInset) };
+                down.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0, 0, 0), 0));
+                down.GradientStops.Add(new GradientStop(Color.FromArgb(0x80, 0, 0, 0), 1));
+                down.Freeze();
+                double w = Math.Max(1, layer.Width), ease = Math.Min(ColumnEase, w / 2);
+                var sides = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
+                    StartPoint = new Point(0, 0), EndPoint = new Point(w, 0) };
+                sides.GradientStops.Add(new GradientStop(Colors.Transparent, 0));
+                sides.GradientStops.Add(new GradientStop(Colors.Black, ease / w));
+                sides.GradientStops.Add(new GradientStop(Colors.Black, 1 - ease / w));
+                sides.GradientStops.Add(new GradientStop(Colors.Transparent, 1));
+                sides.Freeze();
+                shade.Background = down;
+                shade.OpacityMask = sides;
             }
         }
+
+        private const double ColumnEase = 12;
+        private const double TabShadeInset = 7;
 
         /// <summary>
         /// One slice of the scroll shadow's single gradient (KillerShell's stops: clear, 0x38 at
