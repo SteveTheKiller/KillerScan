@@ -90,7 +90,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="8,6,8,10">
+                <StackPanel Grid.Row="1" Margin="8,6,8,8">
                     <TextBlock x:Name="HeadingText" Foreground="{DynamicResource TextBrush}" FontSize="13"
                                TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <TextBlock x:Name="DetailText" Foreground="{DynamicResource MutedTextBrush}"
@@ -133,7 +133,7 @@
                                FontFamily="{DynamicResource MonoFont}" FontSize="12" TextWrapping="Wrap"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,2,8,8">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="CancelButton" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="OkButton" Content="OK" Click="OK_Click" IsDefault="True"

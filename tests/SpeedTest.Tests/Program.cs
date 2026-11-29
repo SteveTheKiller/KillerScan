@@ -133,6 +133,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--tab-foot" })) { TabFootCurveTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--focus-ring-styles" })) { KeyboardFocusRingStyleTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--button-shadows" })) { ButtonShadowTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--dialog-spacing" })) { DialogEdgeSpacingTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--accent-outline" })) { AccentOutlineThemeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--caption-close-size" })) { CaptionCloseSizeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--title-block" })) { TitleBlockTests.Run(); return 0; }
@@ -171,6 +172,7 @@ internal static class Program
                 await Run("No test reaches the user's real data folder", () => { AppDataIsolationTests.Run(); return Task.CompletedTask; });
                 await Run("Menu dividers resolve declared palettes and preserve the fallback", MenuSeparatorThemeTests.Run);
                 await Run("No button style casts a shadow", () => { ButtonShadowTests.Run(); return Task.CompletedTask; });
+                await Run("Dialogs sit 8 px from their edges", () => { DialogEdgeSpacingTests.Run(); return Task.CompletedTask; });
                 await Run("Dialog caption closes take the band-derived size", () => { CaptionCloseSizeTests.Run(); return Task.CompletedTask; });
                 await Run("The title block is KillerPDF's on its 29px bar", () => { TitleBlockTests.Run(); return Task.CompletedTask; });
                 await Run("Startup content becomes visible when its animation stalls", StartupFadeTests.Run);

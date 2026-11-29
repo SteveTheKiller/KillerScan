@@ -95,7 +95,7 @@
                 </Border>
 
                 <!-- History retention: exactly one policy is active. -->
-                <Grid x:Name="RetentionRows" Grid.Row="1" Margin="8,6,8,12">
+                <Grid x:Name="RetentionRows" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <RadioButton x:Name="TimeMode" Grid.Row="0" GroupName="Retention" Style="{StaticResource ThemeRadio}"

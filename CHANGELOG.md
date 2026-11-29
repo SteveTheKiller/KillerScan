@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.9.8 adds Swedish and Korean and redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar.
 
 ### Fixed
+- The history settings, terminal font and name dialogs keep 8px between their fields and buttons, instead of 12px.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
