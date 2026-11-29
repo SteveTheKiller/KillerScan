@@ -151,17 +151,32 @@ namespace KillerScan.Shell
             };
         }
 
-        /// <summary>The saved-scan card: the run's name over its date and target, Delete in the header and Rename as a tile.</summary>
+        /// <summary>The saved-scan card: the run's name over its date and target, Delete in the header, then
+        /// Rename and the run's CSV and HTML exports as tiles. The exports write what the History pane shows for
+        /// that run, the same files its own card and Ctrl+E write.</summary>
         internal void PrepareHistoryRunCard(ScanHistoryEntry entry)
         {
             var card = ScanCards.Prepare(HistoryList.ContextMenu);
             string when = entry.ScannedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
             card.Items.Add(ScanCards.Header(card, entry.DisplayName, entry.DisplayName == entry.Target ? when : when + "  ·  " + entry.Target,
                 Loc("Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
+            bool devices = entry.Devices.Count > 0;
             card.Items.Add(ScanCards.Grid(card, new[]
             {
                 new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_Rename"), "F2", RenameSelectedHistoryEntry) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
+                new KillerFamily.Controls.CardTile("", Loc("Str_Export_Csv"), "Ctrl+E", () => ExportHistoryRun(entry, html: false), false, devices) { Id = "Csv" },
+                new KillerFamily.Controls.CardTile("", Loc("Str_Export_Html"), "Ctrl+Shift+E", () => ExportHistoryRun(entry, html: true), false, devices) { Id = "Html" },
             }));
+        }
+
+        // The card can open before the deferred selection change has shown the run, so the pane is pointed
+        // at it first; the export then writes that run and not the one shown before the right-click.
+        private void ExportHistoryRun(ScanHistoryEntry entry, bool html)
+        {
+            if (!ReferenceEquals(HistoryList.SelectedItem, entry)) return;
+            ShowHistoryEntry();
+            if (html) _historyWorkspace!.ExportHtml();
+            else _historyWorkspace!.ExportCsv();
         }
 
         // A scan is named so one Location can keep several networks apart; an empty name

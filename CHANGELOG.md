@@ -80,6 +80,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis, and scrolls to show the rest when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.
 - Clear manual name and Clear Override on the device card are dimmed unless the device has a name or type you set by hand.
+- Right-clicking a saved scan in History now offers Export as CSV and Export as HTML beside Rename, for that scan.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
