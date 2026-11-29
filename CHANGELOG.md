@@ -67,7 +67,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
 - KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
+- The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
+- App Settings is two columns, as in KillerPDF: Behavior and Startup on the left, the vendor database on the right with Close under it.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.

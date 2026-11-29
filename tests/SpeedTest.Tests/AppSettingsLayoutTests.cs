@@ -68,22 +68,28 @@ internal static class AppSettingsLayoutTests
             Require(wiring.Contains(line), "AppSettings.cs lacks: " + line);
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
-        // the content sits 8px in from the sides in one column with Behavior first and the vendor
-        // database last (three options do not need two columns), every box is a SettingsCheck row that
-        // lights up under the pointer, labels wrap, and the only button is Close, at the right under
-        // the settings.
+        // the content sits 8px in from the sides in two columns 4px apart, as KillerPDF's: Behavior and
+        // Startup on the left, the vendor database on the right. Every box is a SettingsCheck row that
+        // lights up under the pointer, labels wrap, and the only button is Close, at the right, docked
+        // to the foot of the vendor database's column.
         var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
         Require((string?)dialog.Root!.Attribute("Title") == "KillerScan - App Settings", "The window title is not \"KillerScan - App Settings\".");
         Require(Read("Controls", "AppSettingsDialog.xaml.cs").Contains("Title = \"KillerScan - \" + Loc(\"Str_Settings_Title\");"),
             "The window title is not built from Str_Settings_Title with a hyphen.");
         var body = Named(dialog, "SettingsBody");
-        Require(body.Name.LocalName == "StackPanel" && (string?)body.Attribute("Margin") == "8,6,8,8", "The settings are not one column 8px from the window's sides and bottom and 6px under the title.");
+        Require(body.Name.LocalName == "Grid" && (string?)body.Attribute("Margin") == "8,6,8,8", "The settings are not 8px from the window's sides and bottom and 6px under the title.");
+        var widths = body.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").Select(e => (string?)e.Attribute("Width")).ToList();
+        Require(widths.SequenceEqual(new[] { "*", "4", "*" }), "The settings are not two equal columns 4px apart.");
         Require(Named(dialog, "CloseButton").Attribute("IsDefault")?.Value == "True", "Close is not the default button.");
-        var headings = body.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}").ToList();
-        Require(headings.Count == 3 && (string?)headings[0].Attribute("Text") == "{DynamicResource Str_Settings_Behavior}",
-            "Behavior is not the first heading.");
-        Require((string?)headings[2].Attribute("Text") == "{DynamicResource Str_Settings_VendorDb}",
-            "The vendor database is not the last heading.");
+        string?[] HeadingsIn(XElement column) => column.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}")
+            .Select(e => (string?)e.Attribute("Text")).ToArray();
+        var left = Named(dialog, "SettingsLeft");
+        var right = Named(dialog, "SettingsRight");
+        Require((string?)left.Attribute("Grid.Column") == "0" && (string?)right.Attribute("Grid.Column") == "2", "The columns are not in place.");
+        Require(HeadingsIn(left).SequenceEqual(new[] { "{DynamicResource Str_Settings_Behavior}", "{DynamicResource Str_Settings_Startup}" }),
+            "The left column is not Behavior, then Startup.");
+        Require(HeadingsIn(right).SequenceEqual(new[] { "{DynamicResource Str_Settings_VendorDb}" }),
+            "The right column is not the vendor database.");
         foreach (string row in new[] { "DbInfoBlock", "DbUpdateLink", "DbStatusBlock" })
             Require(body.Descendants().Any(e => (string?)e.Attribute(X + "Name") == row), "App Settings lacks " + row + ".");
         Require(!body.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
@@ -104,8 +110,8 @@ internal static class AppSettingsLayoutTests
         }
         var footer = dialog.Descendants().Where(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Style") != "{StaticResource OverlayCloseButton}").ToList();
         Require(footer.Count == 1 && (string?)footer[0].Attribute("IsCancel") == "True" && (string?)footer[0].Attribute("HorizontalAlignment") == "Right"
-                && footer[0].Parent == body && footer[0].ElementsAfterSelf().FirstOrDefault() == null,
-            "The only button is not Close at the right under the settings, pressed by Escape.");
+                && footer[0].Parent == right && (string?)footer[0].Attribute("DockPanel.Dock") == "Bottom",
+            "The only button is not Close at the right, docked under the vendor database, pressed by Escape.");
 
         // Every language carries the window's title and its three headings.
         var strings = Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml");

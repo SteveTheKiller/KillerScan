@@ -6,7 +6,7 @@
         xmlns:icons="clr-namespace:KillerScan.Controls"
         xmlns:kui="clr-namespace:KillerScan.Controls"
         Title="KillerScan - App Settings"
-        Width="340" SizeToContent="Height"
+        Width="520" SizeToContent="Height"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="ClearType"
@@ -21,7 +21,7 @@
          card used to carry, in an ordinary dialog framed like History settings. The window only lays
          the settings out; Shell/AppSettings.cs binds each box to the value it shows and acts on every
          click. A plain window: headings with their settings under them, no boxes. The content sits
-         8px in from the window's sides in one column. -->
+         8px in from the window's sides in two columns. -->
     <Window.Resources>
         <Style x:Key="SettingsHeading" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -114,9 +114,17 @@
                     </Grid>
                 </Border>
 
-                <!-- Three options, so one narrow column: Behavior, Startup, the vendor database, then
-                     Close at the right. -->
-                <StackPanel x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
+                <!-- Two columns 4px apart, as KillerPDF's App Settings (Steve 2026-11-28): Behavior and
+                     Startup on the left, the vendor database on the right with Close docked at the foot
+                     of its column, so the button sits beside the settings instead of under all of them.
+                     Tab runs down the left column, then the right. -->
+                <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="4"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                <StackPanel x:Name="SettingsLeft" Grid.Column="0">
                     <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
                     <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
                               AutomationProperties.Name="{DynamicResource Str_About_ShowShortcutsInMenus}"
@@ -133,12 +141,14 @@
                               AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
                         <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                     </CheckBox>
+                </StackPanel>
 
-                    <!-- The vendor database: its size and origin, the refresh link, and the line that
-                         reports what a refresh did. AboutController fills all three through the main
-                         window (Shell/About.Extras.cs). The rows start where the heading starts. -->
-                    <TextBlock Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                    <StackPanel x:Name="VendorDbRows">
+                <!-- The vendor database: its size and origin, the refresh link, and the line that
+                     reports what a refresh did. AboutController fills all three through the main
+                     window (Shell/About.Extras.cs). The rows start where the heading starts. -->
+                <DockPanel x:Name="SettingsRight" Grid.Column="2" LastChildFill="False">
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}"/>
+                    <StackPanel x:Name="VendorDbRows" DockPanel.Dock="Top">
                         <TextBlock x:Name="DbInfoBlock" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
                         <TextBlock Margin="0,2,0,0" TextWrapping="Wrap">
                             <Hyperlink x:Name="DbUpdateLink" Foreground="{DynamicResource PrimaryBrush}"><Run Text="{DynamicResource Str_About_DbUpdate}"/></Hyperlink>
@@ -146,11 +156,14 @@
                         <TextBlock x:Name="DbStatusBlock" Foreground="{DynamicResource DimTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
                     </StackPanel>
 
-                    <!-- One Close at the right, the default button: Enter and Escape both close. -->
-                    <Button x:Name="CloseButton" Margin="0,8,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
+                    <!-- One Close at the right, the default button: Enter and Escape both close. Docked to
+                         the column's foot, so it lines up with the bottom of the left column; if the rows
+                         above ever outgrow that column, the window grows instead of overlapping them. -->
+                    <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,8,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
                             Style="{StaticResource OutlineButton}" IsDefault="True" IsCancel="True"
                             MinWidth="80" HorizontalAlignment="Right"/>
-                </StackPanel>
+                </DockPanel>
+                </Grid>
             </Grid>
         </Grid>
     </kui:PickerBorder>
