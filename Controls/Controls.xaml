@@ -96,16 +96,27 @@
                     </Border>
                     <!-- Raised bevel. Nothing on any theme but 98SE, where a default button is a
                          real raised control rather than a flat accent slab. -->
+                    <Grid x:Name="bevels">
                     <Border IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
-                            BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                    <!-- #dfdfdf under the #808080, so the gray takes the inner corners as Win32's DrawEdge does. -->
                     <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                            BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
                     <Border IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                     </Grid>
+                    <!-- Win98's default button: a 1px black frame all round, with the raised bevel one pixel in.
+                         BevelOuterDarkBrush is black on 98SE and transparent on every other theme. -->
+                    <Border x:Name="defaultRing" IsHitTestVisible="False" Visibility="Collapsed"
+                            BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="1"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsDefault" Value="True">
+                            <Setter TargetName="defaultRing" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="bevels" Property="Margin" Value="1"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="#2EFFFFFF"/>
                         </Trigger>
@@ -155,16 +166,27 @@
                                           VerticalAlignment="Center"/>
                     </Border>
                     <!-- Raised button bevel. Nothing on any theme but 98SE. -->
+                    <Grid x:Name="bevels">
                     <Border IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
-                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
-                            BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                    <!-- #dfdfdf under the #808080, so the gray takes the inner corners as Win32's DrawEdge does. -->
                     <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                    <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                            BorderBrush="{DynamicResource BevelDarkBrush}"  BorderThickness="{DynamicResource BevelDarkThickness}"/>
                     <Border IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                     </Grid>
+                    <!-- Win98's default button: a 1px black frame all round, with the raised bevel one pixel in.
+                         BevelOuterDarkBrush is black on 98SE and transparent on every other theme. -->
+                    <Border x:Name="defaultRing" IsHitTestVisible="False" Visibility="Collapsed"
+                            BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="1"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsDefault" Value="True">
+                            <Setter TargetName="defaultRing" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="bevels" Property="Margin" Value="1"/>
+                        </Trigger>
                         <!-- OnOutlineBtnBrush, NOT OnPrimaryBrush: the fill here is
                              OutlineBtnBrush, and the two tokens diverge. White on Sepulchre's
                              #4faaa8 measures 2.75:1 and on Black's #00ff66 just 1.36:1.
@@ -255,10 +277,12 @@
                          but 98SE. -->
                     <Border x:Name="rbLight" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
-                    <Border x:Name="rbDark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
-                            BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                    <!-- The inner light line under the inner dark one, so the bottom-right line takes the inner
+                         corners as Win32's DrawEdge does, raised or pressed. -->
                     <Border x:Name="rbInnerLight" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
                             BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                    <Border x:Name="rbDark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                            BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
                     <Border x:Name="rbOuterDark" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                     </Grid>

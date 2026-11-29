@@ -72,6 +72,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The version, PORTABLE and copyright links in the footer go a lighter gray under the pointer, with no underline, and turn red while clicked.
 - Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
 - Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them, and sink when pressed.
+- Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
 - Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
