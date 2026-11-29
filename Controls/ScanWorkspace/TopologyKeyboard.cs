@@ -17,17 +17,15 @@ namespace KillerScan.Controls
     /// <summary>
     /// A topology card drawn as a smoked rounded rectangle: corners as round as a view tab's
     /// (TabCornerRadius, 8px; Steve 2026-11-29, not fully round ends), a face of TopologyNodeBrush the
-    /// pane shows faintly through, with a soft sheen across its top half. The outline is a faint
-    /// TopologyNodeBorderBrush ring, and the top and bottom edges are lit in the device type's
-    /// colour, fading out toward both sides (Steve 2026-11-28). Selected cards light them in the
-    /// accent instead. A theme with square corners (TabCornerRadius 0, 98SE) gets a solid
-    /// square card with the same lit edges. BorderBrush holds the plain colour, which the SVG
-    /// export reads.
+    /// pane shows faintly through, with a soft sheen across its top half. The outline is one
+    /// PaneBorderBrush line all the way round, the same as a view tab's, with no type-colour
+    /// strip (Steve 2026-11-29). A selected card draws it 2px in the accent instead. A theme with
+    /// square corners (TabCornerRadius 0, 98SE) gets a solid square card with the same outline.
+    /// BorderBrush holds the outline colour, which the SVG export reads.
     /// </summary>
     internal sealed class TopologyNode : Border
     {
         internal ScanWorkspace Owner { get; }
-        internal string RingKey { get; set; } = "TopologyNodeBorderBrush";
         private bool _selected;
         private bool _round = true;
 
@@ -67,7 +65,7 @@ namespace KillerScan.Controls
 
         internal void RefreshRing()
         {
-            BorderBrush = TryFindResource(_selected ? "PrimaryBrush" : RingKey) as Brush;
+            BorderBrush = TryFindResource(_selected ? "PrimaryBrush" : "PaneBorderBrush") as Brush;
             InvalidateVisual();
         }
 
@@ -98,32 +96,21 @@ namespace KillerScan.Controls
             else if (Background != null)
                 dc.DrawRoundedRectangle(Background, null, outer, r, r);
 
-            double lr = Math.Max(0, r - 0.5);
-            if (TryFindResource("TopologyNodeBorderBrush") is Brush rim)
-                dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
-            // 2px, like the tabs' highlight (Steve 2026-11-28), centered on the second row in so it
-            // covers the rim's row and the one inside it on whole pixels. A selected card swaps
-            // the colour for the accent.
-            if (EndsBrush(BorderBrush) is Brush ends)
+            // One 1px outline all the way round, the pane border the view tabs wear. A selected card
+            // draws it in the accent instead, 2px so it reads at a glance.
+            if (BorderBrush is Brush rim)
             {
-                double sr = Math.Max(0, r - 1);
-                dc.DrawRoundedRectangle(null, new Pen(ends, 2), new Rect(1, 1, w - 2, h - 2), sr, sr);
+                if (_selected)
+                {
+                    double sr = Math.Max(0, r - 1);
+                    dc.DrawRoundedRectangle(null, new Pen(rim, 2), new Rect(1, 1, w - 2, h - 2), sr, sr);
+                }
+                else
+                {
+                    double lr = Math.Max(0, r - 0.5);
+                    dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
+                }
             }
-        }
-
-        /// <summary>The type colour, full along the top and bottom and fading out into both round ends.</summary>
-        internal static Brush? EndsBrush(Brush? brush)
-        {
-            if (brush is not SolidColorBrush solid) return brush;
-            var c = solid.Color;
-            var clear = Color.FromArgb(0, c.R, c.G, c.B);
-            var ends = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
-            ends.GradientStops.Add(new GradientStop(clear, 0));
-            ends.GradientStops.Add(new GradientStop(c, 0.3));
-            ends.GradientStops.Add(new GradientStop(c, 0.7));
-            ends.GradientStops.Add(new GradientStop(clear, 1));
-            ends.Freeze();
-            return ends;
         }
 
         protected override AutomationPeer OnCreateAutomationPeer() => new TopologyNodePeer(this);

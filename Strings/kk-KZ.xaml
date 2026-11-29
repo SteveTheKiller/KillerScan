@@ -673,6 +673,11 @@
     <sys:String x:Key="Str_Topology_Radial">Радиалды</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Жоғарыдан төмен</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Солдан оңға</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Төменнен жоғары</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Оңнан солға</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Сақина</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Тор</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Жолақтар</sys:String>
     <sys:String x:Key="Str_Topology_Default">Әдепкі</sys:String>
     <sys:String x:Key="Str_Topology_Links">Байланыстарды көрсету</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Топология параметрлерін қалпына келтіру</sys:String>

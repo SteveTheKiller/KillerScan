@@ -612,6 +612,11 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Tỏa tròn</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Từ trên xuống dưới</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Từ trái sang phải</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Từ dưới lên trên</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Từ phải sang trái</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Vòng</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Lưới</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Làn</sys:String>
     <sys:String x:Key="Str_Topology_Default">Mặc định</sys:String>
     <sys:String x:Key="Str_Topology_Links">Hiện kết nối</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Đặt lại cài đặt cấu trúc mạng</sys:String>

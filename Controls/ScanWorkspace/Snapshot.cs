@@ -145,7 +145,6 @@ namespace KillerScan.Controls
                    .Append(line.Opacity.ToString("0.##", ci)).Append("\"/>\n");
             }
 
-            int nodeIndex = 0;
             foreach (var node in TopologyCanvas.Children.OfType<Border>())
             {
                 double x = Canvas.GetLeft(node), y = Canvas.GetTop(node);
@@ -153,34 +152,26 @@ namespace KillerScan.Controls
                 double w = node.Width, h = node.Height;
                 if (double.IsNaN(w) || double.IsNaN(h)) continue;
 
-                // The same smoked card as on screen (TopologyNode): a view tab's corners, a faint rim,
-                // and the top and bottom lit in the device type's colour, fading out toward both sides.
+                // The same smoked card as on screen (TopologyNode): a view tab's corners and one pane
+                // border line all the way round, 2px in the accent on a selected card.
                 double corner = node is TopologyNode card ? card.Corner(h) : 0;
                 bool pill = corner > 0;
-                string rx = corner.ToString("0.##", ci);
-                string ends = Hex(node.BorderBrush, "#808080");
-                string id = "ends" + (++nodeIndex).ToString(ci);
-                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id).Append("\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">")
-                   .Append("<stop offset=\"0\" stop-color=\"").Append(ends).Append("\" stop-opacity=\"0\"/>")
-                   .Append("<stop offset=\"0.3\" stop-color=\"").Append(ends).Append("\"/>")
-                   .Append("<stop offset=\"0.7\" stop-color=\"").Append(ends).Append("\"/>")
-                   .Append("<stop offset=\"1\" stop-color=\"").Append(ends).Append("\" stop-opacity=\"0\"/>")
-                   .Append("</linearGradient></defs>\n");
+                bool selected = node is TopologyNode { Selected: true };
+                double inset = selected ? 1 : 0.5;
+                svg.Append("  <g>\n");
                 svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
                    .Append("\" y=\"").Append(y.ToString("0.##", ci))
                    .Append("\" width=\"").Append(w.ToString("0.##", ci))
                    .Append("\" height=\"").Append(h.ToString("0.##", ci))
-                   .Append("\" rx=\"").Append(rx).Append("\" fill=\"").Append(Hex(node.Background, "#101010"))
-                   .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1")
-                   .Append("\" stroke=\"").Append(Hex(TryFindResource("TopologyNodeBorderBrush") as Brush, "#404040"))
-                   .Append("\" stroke-width=\"1\"/>\n");
-                string innerRx = Math.Max(0, corner - 1).ToString("0.##", ci);
-                svg.Append("    <rect x=\"").Append((x + 0.5).ToString("0.##", ci))
-                   .Append("\" y=\"").Append((y + 0.5).ToString("0.##", ci))
-                   .Append("\" width=\"").Append((w - 1).ToString("0.##", ci))
-                   .Append("\" height=\"").Append((h - 1).ToString("0.##", ci))
-                   .Append("\" rx=\"").Append(innerRx).Append("\" fill=\"none\" stroke=\"url(#").Append(id)
-                   .Append(")\" stroke-width=\"2\"/>\n");
+                   .Append("\" rx=\"").Append(corner.ToString("0.##", ci)).Append("\" fill=\"").Append(Hex(node.Background, "#101010"))
+                   .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1").Append("\"/>\n");
+                svg.Append("    <rect x=\"").Append((x + inset).ToString("0.##", ci))
+                   .Append("\" y=\"").Append((y + inset).ToString("0.##", ci))
+                   .Append("\" width=\"").Append((w - 2 * inset).ToString("0.##", ci))
+                   .Append("\" height=\"").Append((h - 2 * inset).ToString("0.##", ci))
+                   .Append("\" rx=\"").Append(Math.Max(0, corner - inset).ToString("0.##", ci))
+                   .Append("\" fill=\"none\" stroke=\"").Append(Hex(node.BorderBrush, "#404040"))
+                   .Append("\" stroke-width=\"").Append(selected ? "2" : "1").Append("\"/>\n");
 
                 if (node.Child is StackPanel stack)
                 {

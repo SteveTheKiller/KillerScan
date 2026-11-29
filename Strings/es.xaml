@@ -631,6 +631,11 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radial</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">De arriba abajo</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">De izquierda a derecha</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">De abajo a arriba</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">De derecha a izquierda</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Anillo</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Cuadrícula</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Carriles</sys:String>
     <sys:String x:Key="Str_Topology_Default">Predeterminado</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostrar conexiones</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Restablecer ajustes de topología</sys:String>

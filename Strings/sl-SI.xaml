@@ -606,6 +606,11 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Krožno</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Od zgoraj navzdol</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Od leve proti desni</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Od spodaj navzgor</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Od desne proti levi</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Obroč</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Mreža</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Pasovi</sys:String>
     <sys:String x:Key="Str_Topology_Default">Privzeto</sys:String>
     <sys:String x:Key="Str_Topology_Links">Prikaži povezave</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Ponastavi nastavitve topologije</sys:String>

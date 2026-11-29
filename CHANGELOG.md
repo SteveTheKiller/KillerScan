@@ -51,6 +51,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - F5, Esc and Ctrl+F work on the scan bar in History and the terminal view, as they do on Devices. A focused terminal still keeps those keys for the shell.
 - A dialog's title bar icon sits as far from the top as from the left, so it reads square in the corner on every theme and app size.
 - Under 98SE, History settings and Terminal font show the app icon in their title bars, and their title bars sit inside the window frame instead of under its edge. Their titles read "KillerScan - History settings" and "KillerScan - Font and size".
+- Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
@@ -85,7 +86,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
-- Topology map devices are smoked cards with the view tabs' 8px corners, and their top and bottom edges are lit 2px in the device type's color, like the tabs, fading out toward both sides. The exported SVG matches, and 98SE keeps square cards.
+- Topology map devices are smoked cards with the view tabs' 8px corners and the tabs' pane border all the way round. A selected card's outline is 2px in the accent. The exported SVG matches, and 98SE keeps square cards.
+- Pattern and Orientation on the topology card open a small card of tiles, one per choice with its own icon, instead of a text list.
+- The device card has one Copy tile holding the IP address, MAC address, hostname and every service address, instead of three copy tiles plus a Copy Address list under Access.
 - The device card's header shows the detected type's icon in its color, with the address and MAC on one line and the vendor on its own line. A divider separates every card's header from its tiles.
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.
@@ -105,6 +108,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 - A right-click on the device table's header opens a column card with Hide column, Reset width, Reset columns and a Columns list to show hidden ones again. Hidden columns stay hidden after a restart.
+- The topology map has three new patterns. Ring sets the devices evenly round the network, Grid stacks them in rows of columns, and Lanes gives each group of the chosen order, such as each role or type, its own column.
+- The topology map can also run bottom to top or right to left, beside top to bottom and left to right.
 
 ## [1.9.7] - 2026-11-21
 

@@ -647,6 +647,11 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Sugárirányú</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Fentről lefelé</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Balról jobbra</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Alulról felfelé</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Jobbról balra</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Gyűrű</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Rács</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Sávok</sys:String>
     <sys:String x:Key="Str_Topology_Default">Alapértelmezett</sys:String>
     <sys:String x:Key="Str_Topology_Links">Kapcsolatok megjelenítése</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topológia beállításainak visszaállítása</sys:String>

@@ -631,6 +631,11 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radyal</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Yukarıdan aşağıya</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Soldan sağa</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Aşağıdan yukarıya</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Sağdan sola</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Halka</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Izgara</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Şeritler</sys:String>
     <sys:String x:Key="Str_Topology_Default">Varsayılan</sys:String>
     <sys:String x:Key="Str_Topology_Links">Bağlantıları göster</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topoloji ayarlarını sıfırla</sys:String>

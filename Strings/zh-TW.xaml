@@ -631,6 +631,11 @@
     <sys:String x:Key="Str_Topology_Radial">放射配置</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">由上到下</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">由左到右</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">由下到上</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">由右到左</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">環形</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">格線</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">分欄</sys:String>
     <sys:String x:Key="Str_Topology_Default">預設</sys:String>
     <sys:String x:Key="Str_Topology_Links">顯示連線</sys:String>
     <sys:String x:Key="Str_Topology_Reset">重設拓撲設定</sys:String>

@@ -47,6 +47,40 @@ namespace KillerScan.Controls
             return best;
         }
 
+        // Evenly round an oval about the network card. Measured in card units (a card plus its gap),
+        // two neighbours a step apart on a ring of radius R are at least sqrt(2) * R * sin(pi / n)
+        // units apart along x or y, so R = 1 / (sqrt(2) * sin(pi / n)) keeps every pair clear. R
+        // never drops below 2.6 units, which clears the gateway, local and DNS cards inside; the
+        // oval is twice as tall in units, which only adds room, so it reads rounder than the wide
+        // cards would make it. The gateway, local and DNS cards sit on the two axes through the
+        // network card, so the ring turns until every device is as far off those axes as it can
+        // be; a device on an axis would have its link run straight through one of them.
+        internal static Point[] Ring(int count, Size card, double gap, bool horizontal)
+        {
+            if (count <= 0) return [];
+            double unitX = card.Width + gap, unitY = card.Height + gap;
+            double radius = Math.Max(2.6, count > 2 ? 1 / (Math.Sqrt(2) * Math.Sin(Math.PI / count)) : 0);
+            double stride = 2 * Math.PI / count, quarter = Math.PI / 2, turn = 0, clearance = -1;
+            for (int trial = 0; trial < 64; trial++)
+            {
+                double offset = stride * trial / 64, worst = double.MaxValue;
+                for (int index = 0; index < count; index++)
+                {
+                    double off = (offset + stride * index) % quarter;
+                    worst = Math.Min(worst, Math.Min(off, quarter - off));
+                }
+                if (worst > clearance + 1e-9) { clearance = worst; turn = offset; }
+            }
+            double start = (horizontal ? 0 : quarter) + turn;
+            var points = new Point[count];
+            for (int index = 0; index < count; index++)
+            {
+                double angle = start + stride * index;
+                points[index] = new Point(Math.Round(radius * unitX * Math.Cos(angle), 2), Math.Round(radius * unitY * 2 * Math.Sin(angle), 2));
+            }
+            return points;
+        }
+
         private static Point[] PackRadial(IReadOnlyList<Size> sizes, IReadOnlyList<Rect> reserved,
             double aspect, double gap, bool horizontal)
         {

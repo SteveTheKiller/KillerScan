@@ -631,6 +631,11 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radiale</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">De haut en bas</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">De gauche à droite</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">De bas en haut</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">De droite à gauche</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Anneau</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Grille</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Couloirs</sys:String>
     <sys:String x:Key="Str_Topology_Default">Par défaut</sys:String>
     <sys:String x:Key="Str_Topology_Links">Afficher les connexions</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Réinitialiser les paramètres de topologie</sys:String>

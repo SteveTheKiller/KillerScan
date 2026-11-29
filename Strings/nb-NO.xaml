@@ -673,6 +673,11 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radial</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Ovenfra og ned</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Fra venstre mot høyre</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Fra bunn til topp</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Fra høyre mot venstre</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Rutenett</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Baner</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Vis forbindelser</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Tilbakestill topologiinnstillinger</sys:String>

@@ -673,6 +673,11 @@
     <sys:String x:Key="Str_Topology_Radial">Радіальна</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Згори вниз</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Зліва направо</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Знизу вгору</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Справа наліво</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Кільце</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Сітка</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Доріжки</sys:String>
     <sys:String x:Key="Str_Topology_Default">За замовчуванням</sys:String>
     <sys:String x:Key="Str_Topology_Links">Показувати з'єднання</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Скинути налаштування топології</sys:String>

@@ -672,6 +672,11 @@
     <sys:String x:Key="Str_Topology_Radial">방사형</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">위에서 아래로</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">왼쪽에서 오른쪽으로</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">아래에서 위로</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">오른쪽에서 왼쪽으로</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">링</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">격자</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">레인</sys:String>
     <sys:String x:Key="Str_Topology_Default">기본값</sys:String>
     <sys:String x:Key="Str_Topology_Links">연결 표시</sys:String>
     <sys:String x:Key="Str_Topology_Reset">토폴로지 설정 초기화</sys:String>

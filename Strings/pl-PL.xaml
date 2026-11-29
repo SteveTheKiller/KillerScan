@@ -616,6 +616,11 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Promienisty</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Od góry do dołu</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Od lewej do prawej</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Od dołu do góry</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Od prawej do lewej</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Pierścień</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Siatka</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Pasy</sys:String>
     <sys:String x:Key="Str_Topology_Default">Domyślne</sys:String>
     <sys:String x:Key="Str_Topology_Links">Pokaż połączenia</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Resetuj ustawienia topologii</sys:String>

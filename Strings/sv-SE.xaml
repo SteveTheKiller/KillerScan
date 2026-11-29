@@ -672,6 +672,11 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radiell</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Uppifrån och ned</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Vänster till höger</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Nedifrån och upp</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Höger till vänster</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Rutnät</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Banor</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Visa anslutningar</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Återställ topologiinställningar</sys:String>

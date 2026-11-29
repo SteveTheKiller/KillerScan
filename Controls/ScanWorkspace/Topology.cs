@@ -18,6 +18,8 @@ namespace KillerScan.Controls
         private bool _showTopology;
         private readonly Dictionary<string, Point> _topologyPositions = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Line> _topologyLinks = new(StringComparer.OrdinalIgnoreCase);
+        // On Lanes, the link that starts at a card and runs to the next card in its lane.
+        private readonly Dictionary<string, Line> _topologyTrails = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<Border, Point> _topologyDragStarts = [];
         private Point _topologyDragMouseStart;
 
@@ -140,7 +142,6 @@ namespace KillerScan.Controls
             double nodeDepth = TopologyHorizontal ? TopologyNodeWidth : TopologyNodeHeight;
             double cross = Math.Max(TopologyHorizontal ? viewportHeight : viewportWidth,
                 Math.Max(640 * scale, 3 * nodeCross + 154 * scale));
-            Point Orient(double across, double depth) => TopologyHorizontal ? new Point(depth, across) : new Point(across, depth);
             List<NetworkDevice> visible =
                 [.. (_filteredView?.Cast<object>().OfType<NetworkDevice>() ?? ActiveDevices)];
             string localIp = LocalIpLabel?.Text ?? string.Empty;
@@ -152,34 +153,102 @@ namespace KillerScan.Controls
                                           && !SameIp(d.IpAddress, dnsIp)).ToList();
             int columns = Math.Max(1, (int)((cross - 36 * scale) / (nodeCross + 22 * scale)));
             var deviceRows = BuildDeviceRows(regular, columns, _topologyOrder);
-            int groupGaps = Math.Max(0, deviceRows.Count(r => r.StartsGroup) - 1);
             double gatewayDepth = nodeDepth / 2 + 22 * scale;
             double centerDepth = gatewayDepth + nodeDepth + 56 * scale;
             double rowStart = centerDepth + nodeDepth + 40 * scale;
-            double depth = Math.Max(TopologyHorizontal ? viewportWidth : viewportHeight,
-                rowStart + deviceRows.Count * (nodeDepth + 16 * scale) + groupGaps * 10 * scale);
-            bool radial = _topologyOptions["Pattern"] == "Radial";
-            double width = TopologyHorizontal ? depth : cross;
-            double height = TopologyHorizontal ? cross : depth;
+            string pattern = _topologyOptions["Pattern"];
+            // Radial and Ring sit around the network card; Hierarchy, Grid and Lanes hang below it in
+            // rows or columns. Bottom to top and right to left mirror either kind along its depth.
+            bool radial = pattern is "Radial" or "Ring";
+            bool horizontal = TopologyHorizontal;
+            double mirror = TopologyReversed ? -1 : 1;
+            double step = nodeDepth + 16 * scale, pitch = nodeCross + 22 * scale;
+            var ordered = deviceRows.SelectMany(row => row.Devices).ToList();
+
+            // The layered patterns: each device's place across the diagram and down its depth.
+            var layered = new List<(NetworkDevice Device, double Across, double Depth)>();
+            double contentEnd = rowStart;
+            if (!radial && pattern == "Grid")
+            {
+                // One block as near square as the cards allow, in the chosen order with no group breaks.
+                // A short last row keeps to the columns above it, so each column links as one chain.
+                int gridColumns = Math.Max(1, Math.Min(columns, (int)Math.Ceiling(Math.Sqrt(ordered.Count * step / pitch))));
+                double left = (cross - (Math.Min(gridColumns, ordered.Count) * pitch - 22 * scale)) / 2 + nodeCross / 2;
+                for (int index = 0; index < ordered.Count; index++)
+                {
+                    int row = index / gridColumns, column = index % gridColumns;
+                    layered.Add((ordered[index], left + column * pitch, rowStart + row * step));
+                }
+                contentEnd = rowStart + Math.Ceiling(ordered.Count / (double)gridColumns) * step;
+            }
+            else if (!radial && pattern == "Lanes")
+            {
+                // One column per group of the chosen order. IP order has no groups, so it splits into
+                // even columns instead.
+                var lanes = BuildDeviceRows(regular, int.MaxValue, _topologyOrder).Select(row => row.Devices).ToList();
+                if (lanes.Count == 1 && lanes[0].Count > 1)
+                {
+                    var all = lanes[0];
+                    int count = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(all.Count * step / pitch)));
+                    int each = (int)Math.Ceiling(all.Count / (double)count);
+                    lanes = [.. Enumerable.Range(0, (all.Count + each - 1) / each).Select(lane => all.Skip(lane * each).Take(each).ToList())];
+                }
+                double lanePitch = nodeCross + 32 * scale;
+                cross = Math.Max(cross, lanes.Count * lanePitch + 36 * scale);
+                double left = (cross - (lanes.Count * lanePitch - 32 * scale)) / 2 + nodeCross / 2;
+                for (int lane = 0; lane < lanes.Count; lane++)
+                    for (int index = 0; index < lanes[lane].Count; index++)
+                        layered.Add((lanes[lane][index], left + lane * lanePitch, rowStart + index * step));
+                contentEnd = rowStart + (lanes.Count == 0 ? 0 : lanes.Max(lane => lane.Count)) * step;
+            }
+            else if (!radial)
+            {
+                double rowY = rowStart;
+                for (int rowIndex = 0; rowIndex < deviceRows.Count; rowIndex++)
+                {
+                    var (rowDevices, startsGroup) = deviceRows[rowIndex];
+                    if (rowIndex > 0 && startsGroup) rowY += 10 * scale;
+                    double left = (cross - (rowDevices.Count * pitch - 22 * scale)) / 2 + nodeCross / 2;
+                    for (int column = 0; column < rowDevices.Count; column++)
+                        layered.Add((rowDevices[column], left + column * pitch, rowY));
+                    rowY += step;
+                }
+                contentEnd = rowY;
+            }
+
+            double depth = Math.Max(horizontal ? viewportWidth : viewportHeight, contentEnd);
+            double width = horizontal ? depth : cross;
+            double height = horizontal ? cross : depth;
+            Point Orient(double across, double along)
+            {
+                double d = mirror < 0 ? depth - along : along;
+                return horizontal ? new Point(d, across) : new Point(across, d);
+            }
+
+            // The centered patterns work in offsets from the network card. Each offset is laid out
+            // top to bottom (or left to right) and then mirrored, so the reversed directions keep the
+            // same spacing.
+            Point Relative(double across, double along) => horizontal ? new Point(along, across) : new Point(across, along);
+            Point Mirror(Point p) => horizontal ? new Point(p.X * mirror, p.Y) : new Point(p.X, p.Y * mirror);
             Point[] radialPoints = [];
             var center = Orient(cross / 2, centerDepth);
             if (radial)
             {
-                Point RelativeRole(double across, double along) => TopologyHorizontal
-                    ? new Point(along, across) : new Point(across, along);
                 Rect Box(Point p) => new(p.X - TopologyNodeWidth / 2, p.Y - TopologyNodeHeight / 2,
                     TopologyNodeWidth, TopologyNodeHeight);
-                var reserved = new List<Rect>
+                var roles = new List<Point>
                 {
-                    Box(new Point()), Box(RelativeRole(0, -(nodeDepth + 56 * scale))),
-                    Box(RelativeRole(-(nodeCross + 64 * scale), 0))
+                    new(), Relative(0, -(nodeDepth + 56 * scale)), Relative(-(nodeCross + 64 * scale), 0)
                 };
                 if (!string.IsNullOrWhiteSpace(dnsIp) && dnsIp != "--" && !SameIp(dnsIp, gatewayIp))
-                    reserved.Add(Box(RelativeRole(nodeCross + 64 * scale, 0)));
-                radialPoints = TopologyGeometry.Radial([.. regular.Select(_ => new Size(TopologyNodeWidth, TopologyNodeHeight))],
-                    reserved, viewportWidth, viewportHeight, 12 * scale, TopologyHorizontal);
-                var bounds = reserved[0];
-                foreach (var box in reserved.Skip(1).Concat(radialPoints.Select(Box))) bounds.Union(box);
+                    roles.Add(Relative(nodeCross + 64 * scale, 0));
+                radialPoints = pattern == "Ring"
+                    ? TopologyGeometry.Ring(ordered.Count, new Size(TopologyNodeWidth, TopologyNodeHeight), 16 * scale, horizontal)
+                    : TopologyGeometry.Radial([.. ordered.Select(_ => new Size(TopologyNodeWidth, TopologyNodeHeight))],
+                        [.. roles.Select(Box)], viewportWidth, viewportHeight, 12 * scale, horizontal);
+                radialPoints = [.. radialPoints.Select(Mirror)];
+                var bounds = Box(roles[0]);
+                foreach (var box in roles.Skip(1).Select(Mirror).Concat(radialPoints).Select(Box)) bounds.Union(box);
                 width = Math.Max(viewportWidth, bounds.Width + 44 * scale);
                 height = Math.Max(viewportHeight, bounds.Height + 44 * scale);
                 center = new Point((width - bounds.Width) / 2 - bounds.Left, (height - bounds.Height) / 2 - bounds.Top);
@@ -188,10 +257,10 @@ namespace KillerScan.Controls
             TopologyCanvas.Height = height;
             TopologyCanvas.Children.Clear();
             _topologyLinks.Clear();
+            _topologyTrails.Clear();
 
             Point RolePoint(double across, double relativeDepth) => radial
-                ? new Point(center.X + (TopologyHorizontal ? relativeDepth : across),
-                    center.Y + (TopologyHorizontal ? across : relativeDepth))
+                ? (Point)(center + (Vector)Mirror(Relative(across, relativeDepth)))
                 : Orient(cross / 2 + across, centerDepth + relativeDepth);
             Point Positioned(NetworkDevice? device, Point point) =>
                 device != null && _topologyPositions.TryGetValue(device.IpAddress, out var saved)
@@ -207,10 +276,8 @@ namespace KillerScan.Controls
             local = Positioned(localDevice, local);
             var gatewayLink = DrawInferredLink(center, gateway);
             var localLink = DrawInferredLink(center, local);
-            AddRoleNode(gateway.X, gateway.Y, Loc("Str_Lbl_Gateway"), gatewayIp, "TypeRouter",
-                gatewayDevice, gatewayLink);
-            AddRoleNode(local.X, local.Y, Loc("Str_Lbl_Local"), localIp, "PrimaryBrush",
-                localDevice, localLink);
+            AddRoleNode(gateway.X, gateway.Y, Loc("Str_Lbl_Gateway"), gatewayIp, gatewayDevice, gatewayLink);
+            AddRoleNode(local.X, local.Y, Loc("Str_Lbl_Local"), localIp, localDevice, localLink);
 
             if (!string.IsNullOrWhiteSpace(dnsIp) && dnsIp != "--" && !SameIp(dnsIp, gatewayIp))
             {
@@ -218,8 +285,7 @@ namespace KillerScan.Controls
                 var dnsDevice = visible.FirstOrDefault(d => SameIp(d.IpAddress, dnsIp));
                 dns = Positioned(dnsDevice, dns);
                 var dnsLink = DrawInferredLink(center, dns);
-                AddRoleNode(dns.X, dns.Y, Loc("Str_Lbl_Dns"), dnsIp, "TypeDns",
-                    dnsDevice, dnsLink);
+                AddRoleNode(dns.X, dns.Y, Loc("Str_Lbl_Dns"), dnsIp, dnsDevice, dnsLink);
             }
 
             AddNetworkNode(center.X, center.Y);
@@ -242,7 +308,6 @@ namespace KillerScan.Controls
 
             if (radial)
             {
-                var ordered = deviceRows.SelectMany(row => row.Devices).ToList();
                 for (int index = 0; index < ordered.Count; index++)
                 {
                     var device = ordered[index];
@@ -253,23 +318,28 @@ namespace KillerScan.Controls
                 return;
             }
 
-            double rowY = rowStart;
-            for (int rowIndex = 0; rowIndex < deviceRows.Count; rowIndex++)
+            // Grid columns and lanes read as chains, hung off a bus like an org chart: a trunk from the
+            // network card to a rail in the gap before the first row, a straight drop from the rail to
+            // the head of each column, and every card after that linked to the one before it. A
+            // diagonal to a far column would cut through the heads beside it.
+            bool chain = pattern is "Grid" or "Lanes";
+            double rail = (centerDepth + rowStart) / 2;
+            if (chain && layered.Count > 0)
             {
-                var (rowDevices, startsGroup) = deviceRows[rowIndex];
-                if (rowIndex > 0 && startsGroup) rowY += 10 * scale;
-                int rowCount = rowDevices.Count;
-                double rowWidth = rowCount * nodeCross + (rowCount - 1) * 22 * scale;
-                double left = (cross - rowWidth) / 2 + nodeCross / 2;
-                for (int column = 0; column < rowCount; column++)
-                {
-                    var point = Orient(left + column * (nodeCross + 22 * scale), rowY);
-                    var device = rowDevices[column];
-                    point = Positioned(device, point);
-                    var link = DrawInferredLink(center, point);
-                    AddDeviceNode(point.X, point.Y, device, link);
-                }
-                rowY += nodeDepth + 16 * scale;
+                double first = Math.Min(cross / 2, layered.Min(entry => entry.Across));
+                double last = Math.Max(cross / 2, layered.Max(entry => entry.Across));
+                DrawInferredLink(center, Orient(cross / 2, rail));
+                DrawInferredLink(Orient(first, rail), Orient(last, rail));
+            }
+            var laneEnds = new Dictionary<double, (NetworkDevice Device, Point Point)>();
+            foreach (var (device, across, along) in layered)
+            {
+                var point = Positioned(device, Orient(across, along));
+                var link = chain && laneEnds.TryGetValue(across, out var previous)
+                    ? _topologyTrails[previous.Device.IpAddress] = DrawInferredLink(previous.Point, point)
+                    : DrawInferredLink(chain ? Orient(across, rail) : center, point);
+                if (chain) laneEnds[across] = (device, point);
+                AddDeviceNode(point.X, point.Y, device, link);
             }
         }
 
@@ -347,14 +417,14 @@ namespace KillerScan.Controls
         private void AddNetworkNode(double x, double y)
         {
             string subnet = string.IsNullOrWhiteSpace(ActiveSubnet) ? SubnetInput.Text : ActiveSubnet;
-            AddNode(x, y, Loc("Str_Topology_Network"), subnet, "PrimaryBrush", null);
+            AddNode(x, y, Loc("Str_Topology_Network"), subnet, null);
         }
 
-        private void AddRoleNode(double x, double y, string role, string value, string brushKey,
+        private void AddRoleNode(double x, double y, string role, string value,
                                  NetworkDevice? device, Line link)
         {
             if (string.IsNullOrWhiteSpace(value) || value == "--") value = Loc("Str_Dev_Unknown");
-            AddNode(x, y, role, value, brushKey, device);
+            AddNode(x, y, role, value, device);
             if (device != null)
                 _topologyLinks[device.IpAddress] = link;
         }
@@ -364,29 +434,25 @@ namespace KillerScan.Controls
             string title = string.IsNullOrWhiteSpace(device.Hostname)
                 ? Controls.DeviceTypeConverter.Display(device.DeviceType)
                 : device.Hostname;
-            string brush = DeviceBrush(device.DeviceType);
-            var node = AddNode(x, y, title, device.IpAddress, brush, device);
+            var node = AddNode(x, y, title, device.IpAddress, device);
             _topologyLinks[device.IpAddress] = link;
             node.ToolTip = string.Join(Environment.NewLine,
                 new[] { title, device.IpAddress, Controls.DeviceTypeConverter.Display(device.DeviceType), device.Vendor }
                     .Where(s => !string.IsNullOrWhiteSpace(s)));
         }
 
-        private Border AddNode(double x, double y, string title, string detail, string brushKey, NetworkDevice? device)
+        private Border AddNode(double x, double y, string title, string detail, NetworkDevice? device)
         {
-            // A hidden strip in the type colour. The pill's lit edges carry that colour on screen and
-            // in the SVG export (TopologyNode, Snapshot.cs); the strip stays so the stack keeps its
-            // shape for anything that walks it.
-            var accent = new Border { Height = 2, Visibility = Visibility.Collapsed };
-            accent.SetResourceReference(Border.BackgroundProperty, brushKey);
-
+            // Box size scales the card itself: its text and its side room grow together, so 200% is
+            // a card twice as wide and twice as tall, and the layout spaces by that real size.
+            double side = 6 * TopologyScale;
             var titleBlock = new TextBlock
             {
                 Text = title,
-                FontSize = TopologyFontSize,
+                FontSize = TopologyCardFontSize,
                 FontFamily = _topologyOptions["Font"] == "Default" ? FontFamily : new FontFamily(_topologyOptions["Font"]),
                 FontWeight = FontWeights.SemiBold,
-                Margin = new Thickness(6, 1, 6, 0),
+                Margin = new Thickness(side, TopologyScale, side, 0),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
             titleBlock.SetResourceReference(TextBlock.ForegroundProperty, "TopologyNodeTextBrush");
@@ -395,15 +461,14 @@ namespace KillerScan.Controls
             {
                 Text = detail,
                 FontFamily = new FontFamily(_topologyOptions["Font"] == "Default" ? "Consolas" : _topologyOptions["Font"]),
-                FontSize = TopologyFontSize,
-                Margin = new Thickness(6, 0, 6, 0),
+                FontSize = TopologyCardFontSize,
+                Margin = new Thickness(side, 0, side, 0),
                 HorizontalAlignment = HorizontalAlignment.Center
             };
             detailBlock.SetResourceReference(TextBlock.ForegroundProperty, "TopologyNodeTextBrush");
             detailBlock.Opacity = 0.78;
 
             var stack = new StackPanel();
-            stack.Children.Add(accent);
             stack.Children.Add(titleBlock);
             stack.Children.Add(detailBlock);
 
@@ -411,7 +476,7 @@ namespace KillerScan.Controls
             {
                 Child = stack,
                 Tag = device,
-                RingKey = brushKey
+                Padding = new Thickness(5 * TopologyScale, TopologyScale, 5 * TopologyScale, TopologyScale)
             };
             // Topology nodes have their own two keys rather than borrowing the menu surface. A
             // node has to separate from the pane behind it, which a menu never has to do, and on
@@ -507,6 +572,11 @@ namespace KillerScan.Controls
                 {
                     link.X2 = center.X;
                     link.Y2 = center.Y;
+                }
+                if (_topologyTrails.TryGetValue(device.IpAddress, out var trail))
+                {
+                    trail.X1 = center.X;
+                    trail.Y1 = center.Y;
                 }
             }
         }

@@ -632,6 +632,11 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Topology_Radial">Radial</sys:String>
     <sys:String x:Key="Str_Topology_Vertical">Von oben nach unten</sys:String>
     <sys:String x:Key="Str_Topology_Horizontal">Von links nach rechts</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Von unten nach oben</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Von rechts nach links</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Ring</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Raster</sys:String>
+    <sys:String x:Key="Str_Topology_Lanes">Spalten</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Verbindungen anzeigen</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topologieeinstellungen zurücksetzen</sys:String>
