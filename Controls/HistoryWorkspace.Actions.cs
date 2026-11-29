@@ -55,7 +55,9 @@ namespace KillerScan.Controls
                 : string.IsNullOrWhiteSpace(device.Hostname) ? device.IpAddress : device.Hostname;
             string meta = device == null ? "" : string.Join("  ·  ", new[] { device.IpAddress, device.MacAddress, device.Vendor }
                 .Where(part => !string.IsNullOrWhiteSpace(part) && part != title));
-            card.Items.Add(ScanCards.Header(card, title, meta));
+            // The icon is what was right-clicked: the saved device's type, as on the live device card, or the History view itself.
+            card.Items.Add(ScanCards.Header(card, title, meta,
+                icon: device == null ? KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush") : ScanWorkspace.DeviceHeaderIcon(device.DeviceType)));
             // Each tile's Id is the action it runs, the same name HandleShortcut dispatches.
             KillerFamily.Controls.CardTile Tile(string action, string glyph, string key, string keys, string _, bool enabled) =>
                 new(glyph, Loc(key), keys, () => ExecuteAction(action), false, enabled) { Id = action };

@@ -82,6 +82,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - The service card's header shows the service's address, then the device it runs on with that device's type icon.
 - The Location card's header shows the Location's icon at its left, both in the Locations list and from the scan bar's Location button.
+- A saved device's card in History shows its type's icon, as the live device card does. The History view, terminal and Keep Alive host cards show their tab's icon.
 - Clear manual name and Clear Override on the device card are dimmed unless the device has a name or type you set by hand.
 - Right-clicking a saved scan in History now offers Export as CSV and Export as HTML beside Rename, for that scan.
 
