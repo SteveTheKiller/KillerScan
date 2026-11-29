@@ -40,9 +40,8 @@ namespace KillerScan.Controls
         {
             if (_disposed || !ScanMenuButton.IsEnabled) return null;
             var menu = ScanCards.Menu();
-            menu.PlacementTarget = ScanMenuButton;
-            menu.Placement = PlacementMode.Bottom;
-            menu.VerticalOffset = 4;
+            // It hangs from the whole split button, Scan's left edge down.
+            ScanCards.DropFrom(menu, ScanBtn);
             bool deepRunning = _rescanCts != null;
             _scanMenuBuiltFor = ScanMenuState;
             // No heading: the card hangs off Scan, and its two tiles sit two across (Steve 2026-11-28).
@@ -72,7 +71,7 @@ namespace KillerScan.Controls
         {
             if (_disposed || IsScanning) return null;
             if (ScanMenuButton.ContextMenu is { IsOpen: true } open) open.IsOpen = false;
-            var menu = ScanOptionsMenu.Create(ScanMenuButton, () => !IsScanning && !_disposed, () => _active.Options,
+            var menu = ScanOptionsMenu.Create(ScanBtn,() => !IsScanning && !_disposed, () => _active.Options,
                 value => { if (!_disposed && !IsScanning) _active.Options = value; },
                 new ScanOptionsMenu.AdapterHooks(() => AdapterChoice,
                     value => { if (!_disposed && !IsScanning) AdapterChoice = value; },

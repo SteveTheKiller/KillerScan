@@ -326,10 +326,10 @@ namespace KillerScan.Shell
 
         private void BuildTabPlacementMenu(ContextMenu menu)
         {
-            // The tabs card: its title over a Top and a Bottom tile, the place in use checked. Rebuilt as it opens.
+            // The tabs card: a Top and a Bottom tile two across, no heading, the place in use checked
+            // (Steve 2026-11-28). Rebuilt as it opens.
             var card = ScanCards.Prepare(menu);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_Layout_TabsTitle"), Loc("Str_Layout_TabsPlace")));
-            card.Items.Add(ScanCards.Grid(card, new[] { false, true }.Select(bottom =>
+            card.Items.Add(ScanCards.Grid(card, 2, new[] { false, true }.Select(bottom =>
                 new KillerFamily.Controls.CardTile(bottom ? "" : "", Loc(bottom ? "Str_Layout_Bottom" : "Str_Layout_Top"),
                     bottom ? "Alt+Shift+Down" : "Alt+Shift+Up", () => SetTabPlacement(bottom))
                 { Id = bottom ? "TabsBottom" : "TabsTop", Checked = bottom == _tabsAtBottom }).ToList()));

@@ -31,7 +31,9 @@ internal static class ScanOptionsUiChecks
         Require(scanCard != null && scanCard.IsOpen
                 && CardMenuTestHelpers.TileIds(scanCard).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
             "The chevron opens a tile card with Deep scan and Scan settings.");
-        Require(scanCard!.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
+        Require(ReferenceEquals(scanCard!.PlacementTarget, scan) && scanCard.VerticalOffset == -16,
+            "The chevron's card hangs from the split button like a dropdown.");
+        Require(scanCard.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
             "The chevron's card has no heading and is two tiles wide.");
         var scanEdge = scan.Template.FindName("border", scan) as Border;
         var chevronEdge = button.Template.FindName("border", button) as Border;
@@ -41,8 +43,8 @@ internal static class ScanOptionsUiChecks
             "Scan and its chevron are square where they meet.");
         scanCard.IsOpen = false;
         var menu = Open(button);
-        Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, button),
-            "Scan settings opens from the chevron.");
+        Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, scan) && menu.HorizontalOffset == -22 && menu.VerticalOffset == -16,
+            "Scan settings drops from the split button, 2px under it with Scan's left edge.");
         var probes = Chips(menu).Where(chip => chip.Tag is string).ToList();
         Require(probes.Count == 13, "All thirteen probe choices are available.");
         Require(probes.All(chip => chip.IsChecked == true), "All probe choices start enabled.");

@@ -65,9 +65,7 @@ namespace KillerScan.Controls
         internal static ContextMenu Create(UIElement anchor, Func<bool> editable, Func<ScanOptions> read, Action<ScanOptions> write, AdapterHooks? adapters)
         {
             var menu = ScanCards.Menu();
-            menu.PlacementTarget = anchor;
-            menu.Placement = PlacementMode.Bottom;
-            menu.VerticalOffset = 4;
+            ScanCards.DropFrom(menu, anchor);
             menu.Items.Add(ScanCards.Header(menu, Loc("Str_Options_Title")));
             var detail = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 11, Margin = new Thickness(4, 0, 4, 2) };
             detail.SetResourceReference(TextBlock.TextProperty, "Str_Options_Detail");

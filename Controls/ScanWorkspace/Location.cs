@@ -260,9 +260,7 @@ namespace KillerScan.Controls
             // The Location card: where this tab is over the Locations to switch to, its saved
             // scans, and the Location verbs as tiles.
             var menu = ScanCards.Menu();
-            menu.PlacementTarget = LocationButton;
-            menu.Placement = PlacementMode.Bottom;
-            menu.VerticalOffset = 4;
+            ScanCards.DropFrom(menu, LocationButton);
             var savedHere = SavedScansHere();
             menu.Items.Add(ScanCards.Header(menu, _location.Info?.ToString() ?? Loc("Str_Loc_Title"),
                 savedHere.Count > 0 ? string.Format(Loc("Str_Loc_SavedCount"), savedHere.Count) : null));

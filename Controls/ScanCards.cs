@@ -50,6 +50,18 @@ internal static class ScanCards
     /// <summary>A new card at the three-across width.</summary>
     public static ContextMenu Menu() => CardBuilder.Menu(Width);
 
+    /// <summary>
+    /// Hangs a card 2px under a title-bar button with its left edge on the button's, like a dropdown.
+    /// The offsets cancel the menu template's shadow halo (22 at the sides, 18 above).
+    /// </summary>
+    public static void DropFrom(ContextMenu menu, UIElement target)
+    {
+        menu.PlacementTarget = target;
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        menu.HorizontalOffset = -22;
+        menu.VerticalOffset = -16;
+    }
+
     /// <summary>Gives a menu made elsewhere (XAML, or a control's own ContextMenu) the card look and width.</summary>
     public static ContextMenu Prepare(ContextMenu menu)
     {
