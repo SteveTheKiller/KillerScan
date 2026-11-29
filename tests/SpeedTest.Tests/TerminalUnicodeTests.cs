@@ -7,6 +7,10 @@ internal static class TerminalUnicodeTests
 {
     internal static void Run()
     {
+        // The prompt's arrow continues its accent block, so shape glyphs skip the contrast boost text gets.
+        Require(TerminalControl.IsShapeGlyph(0xE0B0) && TerminalControl.IsShapeGlyph(0x2588)
+                && !TerminalControl.IsShapeGlyph('a') && !TerminalControl.IsShapeGlyph(0x2500) && !TerminalControl.IsShapeGlyph(0xE0A0),
+            "Powerline separators and blocks keep their colour; text, box lines and the branch mark are boosted.");
         foreach (var item in new[] {
             (Text: "abc", Width: 3), (Text: "e\u0301X", Width: 2),
             (Text: "\u4e2dX", Width: 3), (Text: "\U0001f680X", Width: 3),
