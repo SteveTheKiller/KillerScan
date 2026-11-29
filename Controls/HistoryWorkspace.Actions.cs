@@ -55,7 +55,8 @@ namespace KillerScan.Controls
                 : string.IsNullOrWhiteSpace(device.Hostname) ? device.IpAddress : device.Hostname;
             string meta = device == null ? "" : string.Join("  ·  ", new[] { device.IpAddress, device.MacAddress, device.Vendor }
                 .Where(part => !string.IsNullOrWhiteSpace(part) && part != title));
-            card.Items.Add(ScanCards.Header(card, title, meta));
+            card.Items.Add(ScanCards.Header(card, title, meta,
+                icon: device == null ? ScanCards.Icon("") : ScanWorkspace.DeviceHeaderIcon(device.DeviceType)));
             // Each tile's Id is the action it runs, the same name HandleShortcut dispatches.
             KillerFamily.Controls.CardTile Tile(string action, string glyph, string key, string keys, string _, bool enabled) =>
                 new(glyph, Loc(key), keys, () => ExecuteAction(action), false, enabled) { Id = action };
@@ -153,7 +154,7 @@ namespace KillerScan.Controls
             var card = ScanCards.Menu();
             card.PlacementTarget = target;
             card.Placement = PlacementMode.Right;
-            card.Items.Add(ScanCards.Header(card, Loc("Str_Card_Export"), ""));
+            card.Items.Add(ScanCards.Header(card, Loc("Str_Card_Export"), "", icon: ScanCards.Icon("")));
             card.Items.Add(ScanCards.Grid(card, new[]
             {
                 new KillerFamily.Controls.CardTile("\uE9F9", Loc("Str_Export_Csv"), "Ctrl+E", ExportCsv, false,

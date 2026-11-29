@@ -29,7 +29,7 @@ namespace KillerScan.Terminal
         {
             string L(string key) => TryFindResource(key) as string ?? key;
             var card = KillerScan.Controls.ScanCards.Prepare(ContextMenu);
-            card.Items.Add(KillerScan.Controls.ScanCards.Header(card, L("Str_Workspace_Terminal")));
+            card.Items.Add(KillerScan.Controls.ScanCards.Header(card, L("Str_Workspace_Terminal"), icon: KillerScan.Controls.ScanCards.Icon("")));
             KillerFamily.Controls.CardTile Tile(string id, string glyph, string key, string? keys, Action run, bool enabled = true, string? shown = null) =>
                 new(glyph, L(key), keys, run, false, enabled) { Id = id, Shown = shown == null ? null : L(shown) };
             // Customizable: Copy and Paste always show; Select all, Copy all and Font start in the drawer.
