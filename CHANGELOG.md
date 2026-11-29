@@ -21,6 +21,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Under the Light theme, the wordmark's shadow in the title bar is faint instead of a gray smudge, and the words after the wordmark in a dialog title carry no shadow.
 - A checkbox shows the keyboard focus ring when Tab reaches it.
 - The card customize drawer opens on the card's left when the screen has no room on its right.
+- Chinese, Japanese and Korean text in headings and dialog titles draws at 90%, so it reads the same size as the Latin text beside it, as in KillerPDF (#490).
+- Under 98SE, Chinese, Japanese and Korean text in menus and dialogs uses the language's own face instead of the system default.
+- The file dialog's Open and Up buttons work as soon as the folder is read, instead of waiting for every row to be drawn.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
