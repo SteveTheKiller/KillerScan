@@ -134,14 +134,9 @@ namespace KillerScan.Shell
                 var scanToolbar = _scanWorkspace.DetachToolbar();
                 _viewToolbarTargets["scan"] = (FrameworkElement)_scanWorkspace.FindName("SubnetInput");
                 RegisterViewToolbar("scan", scanToolbar);
-                // Scan pressed, or Enter in the address box, from a view that is not the scan's own (History,
-                // the terminal) starts the scan and brings the live devices forward.
-                void BringDevicesForward() { if (ActiveScan == null) ShowScanView("devices"); }
-                ((System.Windows.Controls.Button)_scanWorkspace.FindName("ScanBtn")).Click += (_, _) => BringDevicesForward();
-                ((UIElement)_scanWorkspace.FindName("SubnetInput")).PreviewKeyDown += (_, e) =>
-                {
-                    if (e.Key == System.Windows.Input.Key.Enter) BringDevicesForward();
-                };
+                // A scan or deep scan started from a view that is not the scan's own (History, the terminal)
+                // brings the live devices forward. Stop, and a press a running refresh ignores, stay put.
+                _scanWorkspace.ScanStarting += () => { if (ActiveScan == null) ShowScanView("devices"); };
                 // After RegisterViewToolbar, whose FitToTitleBar writes a local margin: the inset
                 // after the wordmark is the theme's, and 98SE, where the bar sits in its own row
                 // under the caption, has none, so the Location button starts at the page's edge.

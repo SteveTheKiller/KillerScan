@@ -125,6 +125,9 @@ namespace KillerScan.Controls
             if (!_disposed) StateChanged?.Invoke(this, EventArgs.Empty);
         }
         public void Scan() { if (!_disposed) ScanBtn_Click(this, new RoutedEventArgs()); }
+
+        // Raised when Scan or Deep Scan starts a new run, never for Stop or a press the running work ignores.
+        internal event Action? ScanStarting;
         public void Stop() { _active.Cts?.Cancel(); _rescanCts?.Cancel(); }
         public void DeepScan() { if (!_disposed) DeepScanAll_Click(this, new RoutedEventArgs()); }
         private void FitToolbarInputs()

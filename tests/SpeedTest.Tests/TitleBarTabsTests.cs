@@ -123,6 +123,37 @@ internal static class TitleBarTabsTests
         if (View() != "services") Failures.Add($"clicking the active Services tab moved to {View()}.");
         Invoke(window, "ShowScanView", "devices");
 
+        // Only a run that starts brings Devices forward from the terminal: Stop and a Scan press that does
+        // nothing during a rescan leave the view alone, and Deep Scan from the arrow card counts as a start.
+        var scanType = scanView.GetType();
+        var session = scanType.GetField("_active", Any)!.GetValue(scanView)!;
+        var rescan = scanType.GetField("_rescanCts", Any)!;
+        var scanButton = (System.Windows.Controls.Button)scanType.GetMethod("FindName")!.Invoke(scanView, ["ScanBtn"])!;
+        string Shown() => (string)window.GetType().GetField("_workspaceView", Any)!.GetValue(window)!;
+        void PressScan() => scanButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Invoke(window, "NewTerminalView");
+        rescan.SetValue(scanView, new System.Threading.CancellationTokenSource());
+        PressScan();
+        rescan.SetValue(scanView, null);
+        if (Shown() != "terminal") Failures.Add($"a Scan press that did nothing during a rescan moved the terminal to {Shown()}.");
+        session.GetType().GetProperty("Cts")!.SetValue(session, new System.Threading.CancellationTokenSource());
+        PressScan();
+        session.GetType().GetProperty("Cts")!.SetValue(session, null);
+        if (Shown() != "terminal") Failures.Add($"Stop moved the terminal to {Shown()}.");
+        var devices = (System.Collections.IList)session.GetType().GetProperty("Devices")!.GetValue(session)!;
+        var parked = new KillerScan.Engine.NetworkDevice { IpAddress = "192.0.2.50" };
+        devices.Add(parked);
+        // The card's Deep Scan tile runs this handler. Its run resumes on the window's thread, as in the app.
+        var context = System.Threading.SynchronizationContext.Current;
+        System.Threading.SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(window.Dispatcher));
+        Invoke(scanView, "DeepScanAll_Click", scanView, new RoutedEventArgs());
+        System.Threading.SynchronizationContext.SetSynchronizationContext(context);
+        (rescan.GetValue(scanView) as System.Threading.CancellationTokenSource)?.Cancel();
+        if (Shown() != "scan") Failures.Add($"Deep Scan from the arrow card left the view on {Shown()} instead of Devices.");
+        for (int wait = 0; wait < 50 && rescan.GetValue(scanView) != null; wait++) Pump(100);
+        devices.Remove(parked);
+        Invoke(window, "ShowScanView", "devices");
+
         CheckTile(window, enabled: true, on: true, "tabs on top");
 
         // A wider view bar measured at a larger app size or in a longer language must not keep the tabs out of the

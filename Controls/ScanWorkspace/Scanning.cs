@@ -63,6 +63,7 @@ namespace KillerScan.Controls
             if (_disposed) return;
             if (_active.Cts != null) { Stop(); return; }
             if (_rescanCts != null) return;
+            ScanStarting?.Invoke();
             if (DemoMode) { GenerateDemoScan(); return; }
             var targets = ScanTargets.Parse(Targets);
             if (!targets.Ok)

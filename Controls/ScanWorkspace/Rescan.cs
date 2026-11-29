@@ -110,6 +110,8 @@ namespace KillerScan.Controls
                 return;
             }
             if (_disposed || _active.Cts != null || ActiveDevices.Count == 0) return;
+            // A run's own deep phase starts where its Scan press already put the view.
+            if (!recordProfile) ScanStarting?.Invoke();
 
             var s = _active;
             var scanner = s.Scanner;

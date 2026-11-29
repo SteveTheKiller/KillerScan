@@ -37,6 +37,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The NetBIOS name query no longer claims to be a broadcast, so NAS and Samba devices that ignored it now report their names.
 - A device whose web page is larger than 256 KB keeps its page title and server name, instead of losing both.
 - Clicking the Services tab while it is already open keeps you on Services, like every other tab, instead of switching to Devices.
+- Stop, or Scan during a device refresh, no longer jumps to Devices from History or the terminal.
+- Deep Scan from the Scan arrow card brings Devices forward from History or the terminal, like Scan.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
