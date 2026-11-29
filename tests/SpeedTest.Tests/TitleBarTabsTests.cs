@@ -15,8 +15,8 @@ using KillerScan.Services;
 /// <summary>
 /// The window card's "Tabs in title bar" (Shell/TitleBarTabs.cs): on a wide window with the tabs on top they sit in
 /// the title bar, narrow, right of a stretch of empty bar to drag by and left of the window buttons, with their feet
-/// tucked into the pane's top edge. A narrow window, tabs at the bottom, 98SE or the tile turned off puts them back
-/// in their own row. Runs the real main window off screen.
+/// tucked into the pane's top edge, and on 98SE in the scan bar's row under the caption. A narrow window, tabs at the
+/// bottom or the tile turned off puts them back in their own row. Runs the real main window off screen.
 /// </summary>
 internal static class TitleBarTabsTests
 {
@@ -282,14 +282,73 @@ internal static class TitleBarTabsTests
         // 98SE do the same here.
         ThemeManager.Apply(Theme.SE98);
         Invoke(window, "ApplyFlatChrome");
-        InRow("98SE", 2);
+        // 98SE's navy caption has no tabs in it, so they ride in the scan bar's row under it (Steve 2026-11-29).
+        var scaleHost = (FrameworkElement)window.FindName("ScaleHost");
+        void InScanRow(string when)
+        {
+            Pump(500);
+            if (!ReferenceEquals(band.Parent, scaleHost) || Grid.GetRow(band) != 0)
+            {
+                Failures.Add($"{when}: the tabs are not in the scan bar's row (in {(band.Parent as FrameworkElement)?.Name} row {Grid.GetRow(band)}).");
+                return;
+            }
+            var viewBar = (FrameworkElement)window.FindName("TitleToolbarHost");
+            var toolbar = (FrameworkElement)Field(window, "_workspaceToolbar")!;
+            Rect s = Bounds(strip, window), p = Bounds(pane, window), bar = Bounds(toolbar, window), t = Bounds(tools, window), cap = Bounds(title, window);
+            Console.WriteLine($"{when}: strip {s.Left:0.#}-{s.Right:0.#}, scan bar ends {bar.Right:0.#}, filter at {t.Left:0.#}, feet {s.Bottom - p.Top:0.##} into the page.");
+            if (!ReferenceEquals(viewBar.Parent, scaleHost)) Failures.Add($"{when}: the scan bar is not in its own row under the caption.");
+            // The selected Win98 tab stands RetroTabs.Overhang wider each side of its slot, scaled with the band.
+            double overhang = KillerScan.Shell.RetroTabs.Overhang * (band.LayoutTransform is ScaleTransform st ? st.ScaleX : 1);
+            if (s.Left - overhang < bar.Right + TitleTabGap - 0.5) Failures.Add($"{when}: the strip starts at {s.Left:0.#}, over the scan bar ending at {bar.Right:0.#}.");
+            if (tools.IsVisible && s.Right + overhang > t.Left - TitleTabGap + 0.5) Failures.Add($"{when}: the strip ends at {s.Right:0.#}, over the filter at {t.Left:0.#}.");
+            // The selected tab is the tallest and stands 2px clear of the caption, as a title-bar tab does of the bar's top.
+            double clear = strip.Children.OfType<FrameworkElement>().Min(tab => Bounds(tab, window).Top) - cap.Bottom;
+            if (clear < 1.5) Failures.Add($"{when}: the tallest tab stands {clear:0.##} under the caption, want 2.");
+            double feet = s.Bottom - p.Top;
+            if (Math.Abs(feet - 2) > 0.6) Failures.Add($"{when}: the tabs' feet sit {feet:0.##} into the page, want 98SE's 2px tuck.");
+            // Each tab's slot; the selected one draws past its slot by the overhang.
+            double slot = strip.ActualWidth / strip.Children.Count;
+            if (slot > TitleTabMax + 0.5 || slot < TitleTabMin - 0.5) Failures.Add($"{when}: each tab is {slot:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
+        }
+        InScanRow("98SE");
         ScanBarCentered(window, shots, "98SE");
-        Invoke(window, "ApplyAppScale", 1.25, false);
-        Pump(500);
-        double classic = Bounds(title, window).Height;
-        if (Math.Abs(classic - 18) > 0.01) Failures.Add($"98SE at 125%: the caption is {classic:0.##} tall, want its fixed 18.");
-        else Console.WriteLine("98SE at 125%: the caption stays 18 tall.");
+        BarFits98(window, "98SE");
+        CheckTile(window, enabled: true, on: true, "98SE");
+        Save(window, shots, "title-tabs-98se-1700");
+        foreach (var view in new[] { "topology", "devices" })
+        {
+            Invoke(window, "ShowScanView", view);
+            InScanRow("98SE, " + view);
+        }
+        foreach (double scale in new[] { 1.25, 1.1 })
+        {
+            Invoke(window, "ApplyAppScale", scale, false);
+            Pump(500);
+            double classic = Bounds(title, window).Height;
+            if (Math.Abs(classic - 18) > 0.01) Failures.Add($"98SE at {scale * 100:0}%: the caption is {classic:0.##} tall, want its fixed 18.");
+            else Console.WriteLine($"98SE at {scale * 100:0}%: the caption stays 18 tall.");
+            InScanRow($"98SE at {scale * 100:0}%");
+            ScanBarCentered(window, shots, $"98SE at {scale * 100:0}%");
+            BarFits98(window, $"98SE at {scale * 100:0}%");
+            Save(window, shots, $"title-tabs-98se-{scale * 100:0}");
+        }
         Invoke(window, "ApplyAppScale", 1.0, false);
+        window.Width = 1000;
+        InRow("98SE 1000 wide", 2);
+        Save(window, shots, "title-tabs-98se-1000");
+        foreach (double scale in new[] { 1.25, 1.1 })
+        {
+            Invoke(window, "ApplyAppScale", scale, false);
+            Pump(500);
+            Save(window, shots, $"title-tabs-98se-1000-{scale * 100:0}");
+        }
+        Invoke(window, "ApplyAppScale", 1.0, false);
+        window.Width = 1700;
+        InScanRow("98SE back to 1700 wide");
+        Invoke(window, "SetTabsInTitleBar", false);
+        InRow("98SE tile off", 2);
+        Invoke(window, "SetTabsInTitleBar", true);
+        InScanRow("98SE tile on again");
         ThemeManager.Apply(Theme.Dark);
         Invoke(window, "ApplyFlatChrome");
         InTitle("back to Dark");
@@ -297,7 +356,7 @@ internal static class TitleBarTabsTests
         window.Close();
         App.SetSetting("TabsInTitleBar", "0");
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
-        Console.WriteLine("PASS: tabs in the title bar at 1700px on Dark and Light, steady across views, back in their own row at 1000px, at the bottom, with the tile off and on 98SE.");
+        Console.WriteLine("PASS: tabs in the title bar at 1700px on Dark and Light, steady across views, back in their own row at 1000px, at the bottom and with the tile off, and in 98SE's scan bar row.");
     }
 
     private static void CheckTile(MainWindow window, bool enabled, bool on, string when)
@@ -414,8 +473,7 @@ internal static class TitleBarTabsTests
             for (int y = top + edge; y < bottom - edge; y++)
                 for (int x = left + (int)Math.Round(6 * scale); x < right - (int)Math.Round(6 * scale); x++)
                     if (Ink(x, y) > 150) { if (first < 0) first = y; last = y; break; }
-            if (first < 0) { Failures.Add($"{when}: {name} shows no ink to measure (test setup)."); continue; }
-            int over = first - top, under = bottom - 1 - last;
+            if (first < 0) { Failures.Add($"{when}: {name} shows no ink to measure (test setup)."); continue; }            int over = first - top, under = bottom - 1 - last;
             Console.WriteLine($"{when}: {name} ink rows {first - top}-{last - top} of {bottom - top}, {over}px over and {under}px under.");
             if (Math.Abs(over - under) > 1) Failures.Add($"{when}: {name}'s content sits {over}px under the top and {under}px over the bottom, not centered.");
         }
@@ -460,8 +518,23 @@ internal static class TitleBarTabsTests
             Failures.Add($"{when}: the address box has {boxOver:0.##} over and {boxUnder:0.##} under it in the title bar, want at least 1 each.");
     }
 
-    // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar.
-    private const double TitleTabMin = 120, TitleTabMax = 150;
+    /// <summary>
+    /// 98SE: the tabs make the scan bar's row as tall as they are, and the scan bar stays clear of both the caption above
+    /// it and the page's top edge below, by at least a pixel each.
+    /// </summary>
+    private static void BarFits98(MainWindow window, string when)
+    {
+        Pump(300);
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        Rect input = Bounds((FrameworkElement)scan.FindName("SubnetInput"), window), cap = Bounds((FrameworkElement)window.FindName("TitleBarGrid"), window);
+        Rect page = Bounds((FrameworkElement)window.FindName("DevicesPane"), window);
+        double over = input.Top - cap.Bottom, under = page.Top - input.Bottom;
+        Console.WriteLine($"{when}: address box {input.Height:0.##} tall with {over:0.##} under the caption and {under:0.##} over the page.");
+        if (over < 1 || under < 1) Failures.Add($"{when}: the address box has {over:0.##} under the caption and {under:0.##} over the page, want at least 1 each.");
+    }
+
+    // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar, and the gap before the device filter.
+    private const double TitleTabMin = 120, TitleTabMax = 150, TitleTabGap = 8;
 
     private static Grid Content(FrameworkElement tab) => (Grid)((Grid)((Border)tab).Child).Children[2];
     private static FrameworkElement Glyph(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[0];

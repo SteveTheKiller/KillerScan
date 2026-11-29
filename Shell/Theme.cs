@@ -109,6 +109,7 @@ namespace KillerScan.Shell
 
             SizeTitleBar();
             PlaceClassicToolbar(flat);
+            SnapScanBarButtons();
             UpdateCaptionGlyphs();
         }
 
@@ -151,6 +152,30 @@ namespace KillerScan.Shell
             else Resources["CaptionButtonHeight"] = h;
         }
 
+        /// <summary>
+        /// 98SE's push buttons draw their bevel on whole device pixels, so a button scaled to a fractional height (23px
+        /// at 110% is 25.3) shows 25 rows while its text centers on 25.3, and Scan and Location read a row low. On 98SE the
+        /// scan bar's buttons take the nearest whole height at the app size instead. Layout rounding works in the bar's own
+        /// units, under its scale, and would round that height straight back to 23, so those buttons go without it there.
+        /// The other themes have no bevel there and keep their 23px.
+        /// </summary>
+        private void SnapScanBarButtons()
+        {
+            if (_scanWorkspace == null) return;
+            bool flat = ThemeManager.Current == Theme.SE98;
+            double scale = _appScale > 0 ? _appScale : 1;
+            foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
+                if (_scanWorkspace.FindName(name) is FrameworkElement button)
+                {
+                    button.Height = flat ? Math.Round(ScanBarButtonHeight * scale) / scale : ScanBarButtonHeight;
+                    if (flat && scale != 1) button.UseLayoutRounding = false;
+                    else button.ClearValue(UseLayoutRoundingProperty);
+                }
+        }
+
+        // Controls/ScanWorkspace.xaml: the scan bar's buttons.
+        private const double ScanBarButtonHeight = 23;
+
         private Panel? _toolbarCaptionParent, _filterCaptionParent;
 
         private void PlaceClassicToolbar(bool classic)
@@ -173,7 +198,24 @@ namespace KillerScan.Shell
                 Grid.SetColumn(control, 0);
                 Grid.SetColumnSpan(control, 2);
                 control.HorizontalAlignment = classic && first ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
+                // ScaleHost turns text to Ideal and layout rounding off at a fractional app size (AppScale.cs). In the
+                // caption the bar keeps the window's Display text and rounding, which its buttons are centered for; under
+                // ScaleHost's, Location sat 1.5px high at 125% and Scan and Location 1px low at 110% on 98SE. So the bar
+                // keeps the window's text and rounding wherever it sits.
+                if (classic)
+                {
+                    TextOptions.SetTextFormattingMode(control, TextOptions.GetTextFormattingMode(this));
+                    TextOptions.SetTextRenderingMode(control, TextOptions.GetTextRenderingMode(this));
+                    control.UseLayoutRounding = UseLayoutRounding;
+                }
+                else
+                {
+                    control.ClearValue(TextOptions.TextFormattingModeProperty);
+                    control.ClearValue(TextOptions.TextRenderingModeProperty);
+                    control.ClearValue(UseLayoutRoundingProperty);
+                }
             }
+            AlignScanRowToolbar();
         }
 
         /// <summary>

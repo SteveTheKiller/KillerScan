@@ -105,7 +105,7 @@ namespace KillerScan.Shell
             BuildTabScrollShadow();
             BuildTitleBarTabs();
             ApplyTabPlacement();
-            // A theme can take the tabs out of the title bar (98SE) or let them back in (Shell/TitleBarTabs.cs).
+            // A theme moves the tabs between the title bar and 98SE's scan bar row (Shell/TitleBarTabs.cs).
             Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(
                 new Action(() => UpdateTitleTabs(force: true)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
@@ -222,7 +222,15 @@ namespace KillerScan.Shell
             // grows with the app size to whole pixels (Theme.cs SizeTitleBar) while the band scales exactly, so there the
             // tab's height is set in screen pixels from the bar's: 27 tall, 6 above the 16px title and 5 below at 100%.
             var inset = new Thickness(14, 7, 16, 6);
-            if (_tabsInTitle)
+            // 98SE: a Win98 tab is short. The family's 98SE tab padding (KillerUI TabPadding) sets its height, not the 29px
+            // row; at 29 they stood as tall as the scan bar's row and ran up into the caption (Steve 2026-11-29). In the
+            // scan bar's row and in their own row alike.
+            if (Services.ThemeManager.Current == Services.Theme.SE98)
+            {
+                var family = TryFindResource("TabPadding") is Thickness t ? t : new Thickness(8, 4, 5, 4);
+                inset = new Thickness(14, family.Top, 16, family.Bottom);
+            }
+            else if (_tabsInTitle)
             {
                 double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
                 double room = Math.Max(2, (_titleBarHeight - TitleTabClear) / scale - TabTitleHeight);
@@ -414,8 +422,11 @@ namespace KillerScan.Shell
                 double stroke = _tabsAtBottom ? DevicesPane.BorderThickness.Bottom : DevicesPane.BorderThickness.Top;
                 tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(_viewTabBand), stroke);
             }
-            // In the title bar the band sits at the bar's foot, its tabs tucked into the pane's top edge below.
-            var margin = _tabsInTitle ? new Thickness(_titleTabLeft, 0, 0, -tuck)
+            // In the title bar the band sits at the bar's foot, its tabs tucked into the pane's top edge below. In 98SE's
+            // scan bar row the selected tab, the tallest, stands TitleTabClear under the caption, as a title-bar tab stands
+            // under the bar's top; touching, the caption's navy ran straight into it.
+            var margin = TabsInScanRow ? new Thickness(_titleTabLeft, TitleTabClear, 0, -tuck)
+                : _tabsInTitle ? new Thickness(_titleTabLeft, 0, 0, -tuck)
                 : _tabsAtBottom ? new Thickness(0, -tuck, 0, 0) : new Thickness(0, 0, 0, -tuck);
             if (_viewTabBand.Margin != margin) _viewTabBand.Margin = margin;
         }

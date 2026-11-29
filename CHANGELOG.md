@@ -57,6 +57,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With the tabs on top or in the title bar, the scroll shade along the top of a scrolled page fades out under the active tab, as it does with the tabs below, instead of stopping at a hard edge.
 - The arrow beside Scan and the Location button's icon and name sit centered in their buttons, instead of 1px high and 1px low.
 - The title bar grows with the app size, so the scan bar and the tabs in it keep their room, instead of filling a fixed 29px bar edge to edge at larger sizes.
+- Under 98SE, the Devices page's left edge is one white line from the selected tab down past the column headers, as in Windows 98. The first column header no longer adds a second line beside it.
 - A device with no DNS, mDNS or NetBIOS name takes the host name from its own TLS certificate, such as a Proxmox node's, when that name is a single label or ends in a private suffix like .internal or .lan.
 
 ### Changed
@@ -75,6 +76,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The curves at the active view tab's foot land on the page's edge at every app size, and the tab's ink and grain run on inside them. They take on the tab strip's shadow where they land, and the tab's side ends where its curve starts, so no straight line runs on beside the curve.
 - A view tab title too long for its tab, such as a long translation, fades out instead of being cut off, and scrolls to its end while the pointer is on the tab.
 - Under 98SE, the selected view tab breaks the page's edge line, as Windows 98 tabs do, instead of standing on it.
+- Under 98SE, Tabs in title bar puts the view tabs in the scan bar's row under the caption, beside the device filter, and the view tabs take the family's shorter Windows 98 height. Scan and the Location button stay centered at 110% and 125%.
 - Checkbox and radio wells are a see-through tint of the page instead of a solid fill, and checkboxes no longer show grain under the pointer.
 - A confirmation that defaults to Cancel shows its action button in red, so the risky choice stands out.
 - App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.

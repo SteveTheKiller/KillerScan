@@ -381,9 +381,13 @@
                                     <ControlTemplate TargetType="DataGridColumnHeader">
                                         <Grid>
 
-                                        <Border IsHitTestVisible="False" Panel.ZIndex="2"
-                                                BorderBrush="{DynamicResource BevelLightBrush}"
-                                                BorderThickness="{DynamicResource BevelLightThickness}"/>
+                                        <!-- The first column's left light line would sit beside the page's own edge and
+                                             double it, so that column slides it out under the clip. -->
+                                        <Border IsHitTestVisible="False" Panel.ZIndex="2" ClipToBounds="True">
+                                            <Border x:Name="hdrLight"
+                                                    BorderBrush="{DynamicResource BevelLightBrush}"
+                                                    BorderThickness="{DynamicResource BevelLightThickness}"/>
+                                        </Border>
                                         <Border IsHitTestVisible="False" Panel.ZIndex="2"
                                                 BorderBrush="{DynamicResource BevelDarkBrush}"
                                                 BorderThickness="{DynamicResource BevelDarkThickness}"/>
@@ -430,6 +434,9 @@
                                         </Thumb>
                                         </Grid>
                                         <ControlTemplate.Triggers>
+                                            <Trigger Property="DisplayIndex" Value="0">
+                                                <Setter TargetName="hdrLight" Property="Margin" Value="-1,0,0,0"/>
+                                            </Trigger>
                                             <Trigger Property="SortDirection" Value="{x:Static cm:ListSortDirection.Ascending}">
                                                 <Setter TargetName="sortGlyph" Property="Visibility" Value="Visible"/>
                                                 <Setter TargetName="sortGlyph" Property="Text" Value="&#x25B2;"/>
