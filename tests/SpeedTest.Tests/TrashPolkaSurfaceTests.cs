@@ -359,15 +359,15 @@ internal static class TrashPolkaSurfaceTests
         // About's info panel stays plain, as KillerPDF's does, so its card is measured across the header band.
         if (name == "about")
         {
-            // The info panel sits the same 8px inside the card's border on the left, the right and the foot, as a
-            // dialog's content does: no chin.
+            // The info panel sits 8px inside the card's border on the left and the right, with an 18px chin
+            // under it, as KillerPDF's About (Steve 2026-11-29).
             var info = (FrameworkElement)window.FindName("AboutInfoGrid");
             var inside = (FrameworkElement)card.Child;
             var panel = info.TransformToAncestor(inside).TransformBounds(new Rect(info.RenderSize));
             double left = panel.Left, right = inside.ActualWidth - panel.Right, foot = inside.ActualHeight - panel.Bottom;
             Console.WriteLine($"about: info panel gaps left {left:F1}, right {right:F1}, foot {foot:F1}.");
-            foreach (var (side, gap) in new[] { ("left", left), ("right", right), ("foot", foot) })
-                if (Math.Abs(gap - 8) > 0.5) Failures.Add($"about: the info panel sits {gap:F1}px from the card's {side} edge, not 8px.");
+            foreach (var (side, gap, want) in new[] { ("left", left, 8.0), ("right", right, 8.0), ("foot", foot, 18.0) })
+                if (Math.Abs(gap - want) > 0.5) Failures.Add($"about: the info panel sits {gap:F1}px from the card's {side} edge, not {want}px.");
             bounds = new Rect(bounds.X, bounds.Y, bounds.Width, Math.Min(bounds.Height, 90));
         }
         var (mean, changed) = Difference(on, off, Inset(bounds, 8));
