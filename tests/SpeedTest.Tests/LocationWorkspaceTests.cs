@@ -233,6 +233,18 @@ internal static class LocationWorkspaceTests
         finally { NetworkPlatform.Current = platform; }
     }
 
+    // The card heading's title: its first semibold 14px text, found through the logical tree.
+    private static string HeadingText(object root)
+    {
+        if (root is System.Windows.Controls.TextBlock text && text.FontSize == 14 && text.FontWeight == FontWeights.SemiBold) return text.Text;
+        if (root is System.Windows.Controls.HeaderedItemsControl headered && headered.Header is { } header)
+        { string found = HeadingText(header); if (found.Length > 0) return found; }
+        if (root is DependencyObject node)
+            foreach (object child in LogicalTreeHelper.GetChildren(node))
+            { string found = HeadingText(child); if (found.Length > 0) return found; }
+        return string.Empty;
+    }
+
     private static HistoryStore Reread(string path)
     {
         var store = new HistoryStore(path);
@@ -718,6 +730,17 @@ internal static class LocationWorkspaceTests
             .GetMethod("BuildLocationMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(workspace, null)!;
         Require(CardMenuTestHelpers.Tile(locationMenu, "SaveResults") != null,
             "Save results to Location is offered for results that are in no run yet.");
+
+        // A rename while the tab holds the Location shows in the card's heading, as it does on the button.
+        Require(LocationService.Create("Before rename", out var renamedInfo), "A Location is created.");
+        Require(workspace.SetLocation(LocationService.Get(renamedInfo!)), "The tab moves to it.");
+        Require(LocationService.Rename(renamedInfo!, "After rename"), "The Location is renamed.");
+        var renamedMenu = (System.Windows.Controls.ContextMenu)typeof(ScanWorkspace)
+            .GetMethod("BuildLocationMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(workspace, null)!;
+        string heading = HeadingText(renamedMenu.Items[0]);
+        Require(heading == "After rename" && workspace.LocationName == "After rename",
+            "The Location card's heading shows the new name, not \"" + heading + "\".");
+        Require(workspace.SetLocation(stoppedFirst), "The tab goes back.");
 
         // A finished Temporary run and stopped results on screen both move.
         var temporary = LocationData.Temporary();

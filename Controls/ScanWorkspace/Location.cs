@@ -262,7 +262,9 @@ namespace KillerScan.Controls
             var menu = ScanCards.Menu();
             ScanCards.DropFrom(menu, LocationButton);
             var savedHere = SavedScansHere();
-            menu.Items.Add(ScanCards.Header(menu, _location.Info?.ToString() ?? Loc("Str_Loc_Title"),
+            // Read through the catalog, as LocationName does: the tab's Info is the copy taken when it was chosen.
+            var current = _location.Info is { } held ? LocationService.Find(held.Id) ?? held : null;
+            menu.Items.Add(ScanCards.Header(menu, current?.ToString() ?? Loc("Str_Loc_Title"),
                 savedHere.Count > 0 ? string.Format(Loc("Str_Loc_SavedCount"), savedHere.Count) : null));
             // Unassigned is not a place, so it is never listed or switched to; scans run there
             // still keep their results in Scan history.
