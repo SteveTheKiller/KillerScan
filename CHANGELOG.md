@@ -9,119 +9,66 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.9.8 adds Swedish and Korean and redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar.
 
 ### Security
-- A device flooding mDNS or SSDP replies during a scan can no longer grow the results without limit. Discovery keeps at most 4,096 devices and 64 services per device, and cuts an SSDP server string at 256 characters.
-- Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden newline or escape sequence into a shell. Copy details on the History card also keeps each field from running as a spreadsheet formula.
-- An elevated silent install copies the exact program image that is running, and only when it is signed by the publisher, so another user who swaps the file at its start path mid-install cannot get their program into Program Files.
-- The terminal speed test's display pipe talks only to the terminal's own shell. Another program that connects first is dropped, and the test carries on.
-- The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in the folder KillerScan runs from cannot become its shell.
+- An elevated silent install copies the exact program image that is running, and only when it is signed by the publisher, so another user who swaps the file mid-install cannot get their program into Program Files.
+- The terminal never picks up a pwsh.exe through a relative PATH entry, so a copy dropped in KillerScan's folder cannot become its shell.
+- The terminal speed test's display pipe talks only to the terminal's own shell and drops any other program that connects first.
+- A device flooding mDNS or SSDP replies can no longer grow the scan results without limit. Discovery keeps at most 4,096 devices and 64 services per device.
+- Copying a hostname, address or service drops control characters, so a device name cannot paste a hidden command into a shell. Copy details on the History card can't run as a spreadsheet formula.
 
 ### Fixed
-- In Light, text fields have a darker edge, so they stand out from the window.
-- Clicking a flyout tile on a card while another tile's flyout is open opens the new flyout, instead of snapping it shut.
-- The history settings, terminal font and name dialogs keep 8px between their fields and buttons, instead of 12px.
-- The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
-- Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
-- One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
-- A tab joins its page without a seam line at app sizes other than 100%.
-- With Windows scaling above 100%, such as a 4K monitor at 150%, the page's border no longer shows as a line under the active tab.
-- A Trash Polka tab keeps its ink after it moves, instead of turning gray.
-- The arrow on a card tile is as bright as its label.
-- Under the 98SE Yellow accent, a turned-on card tile shows dark text.
-- The Terminal font dialog shows the app icon in its title bar instead of an empty gap.
-- Under the Light theme, the wordmark's shadow in the title bar is faint instead of a gray smudge, and the words after the wordmark in a dialog title carry no shadow.
+- NAS and Samba devices that ignored KillerScan's NetBIOS name query now report their names.
+- A device whose web page is larger than 256 KB keeps its page title and server name.
+- Stop ends a deep scan's port checks at once, instead of waiting up to 1.6 seconds.
+- `killerscan /diagnose` gives up on reverse DNS after 3 seconds, so an unreachable DNS server no longer holds up the report.
+- A `killerscan scan /quick` run is no longer the baseline for a full scan run with `/skip ports,http,tls,ssh`.
+- A terminal scrolled back through a long session stays on the same line when old history is trimmed, instead of jumping or going blank.
+- The terminal ignores CSI commands marked with `>`, `=` or `<`, so vim no longer turns the text bold and underlined.
+- Deep Scan brings Devices forward from History or the terminal like Scan does, and Stop no longer jumps there. Clicking the open Services tab keeps you on Services.
+- F5, Esc and Ctrl+F work on the scan bar in History and the terminal view. A focused terminal still keeps those keys for the shell.
+- After a Location is renamed, its card shows the new name.
+- The view tabs move back into the title bar after the app size goes down or the language changes, and drop to their own row as soon as the scan bar needs the room.
+- The title bar grows with the app size, so the scan bar and the tabs keep their room at larger sizes.
+- The active tab joins its page at every app size and Windows scaling with no seam or border line under it, and the scroll shade runs evenly under it. A Trash Polka tab keeps its ink after it moves.
+- Scan, its arrow, the Location button, Start, Stop and dialog title icons sit centered at every app size and theme.
+- Box size on the topology card scales the cards and their text, and the map scrolls only when its cards reach past the window's edge.
+- The file dialog's Open and Up buttons work as soon as the folder is read, and Enter in its list opens a folder or accepts the files. One wheel notch scrolls the Windows default 120 pixels there and in the card customize drawer.
+- Clicking a flyout tile while another tile's flyout is open opens the new one, and the customize drawer opens on the card's left when the right has no room.
+- The keyboard shortcuts card fits its contents instead of stretching to its widest size.
+- Chinese, Japanese and Korean text in headings and titles draws at 90% to match the Latin text beside it, and uses the language's own face under 98SE.
+- Under Light, text fields have a darker edge and the wordmark's shadow is faint instead of a gray smudge. Switching to the Yellow or Orange accent outlines text already on screen.
 - A checkbox shows the keyboard focus ring when Tab reaches it.
-- The card customize drawer opens on the card's left when the screen has no room on its right.
-- Chinese, Japanese and Korean text in headings and dialog titles draws at 90%, so it reads the same size as the Latin text beside it, as in KillerPDF.
-- Under 98SE, Chinese, Japanese and Korean text in menus and dialogs uses the language's own face instead of the system default.
-- The file dialog's Open and Up buttons work as soon as the folder is read, instead of waiting for every row to be drawn.
-- Switching to Light with the Yellow or Orange accent outlines yellow text already on screen, not only text drawn afterward.
-- The arrow at the tip of a terminal prompt is the same color as the bar behind the path, instead of a lighter shade.
-- A terminal scrolled back through a long session stays on the same line when old history is trimmed, instead of jumping about 500 lines or going blank. A selection stays on the text it covered.
-- After a Location is renamed, its card shows the new name at the top, as the Location button does.
-- The view tabs come back up into the title bar after the app size goes down or the language changes, instead of staying in their own row until a restart. They also drop to their own row as soon as a wider scan bar needs the space, instead of covering it until the window is resized.
-- `killerscan /diagnose` gives up on reverse DNS after 3 seconds, so an unreachable DNS server no longer holds the whole report.
-- A `killerscan scan /quick` run is no longer the baseline for a full scan run with `/skip ports,http,tls,ssh`, which still checks SNMP and NetBIOS.
-- Switching the language reloads the open History run once instead of twice.
-- The terminal ignores CSI commands marked with `>`, `=` or `<`, so vim's key-mode request no longer turns the text bold and underlined.
-- Stop ends a deep scan's port checks at once, instead of waiting up to 1.6 seconds for the ones already sent.
-- The NetBIOS name query no longer claims to be a broadcast, so NAS and Samba devices that ignored it now report their names.
-- A device whose web page is larger than 256 KB keeps its page title and server name, instead of losing both.
-- Clicking the Services tab while it is already open keeps you on Services, like every other tab, instead of switching to Devices.
-- Stop, or Scan during a device refresh, no longer jumps to Devices from History or the terminal.
-- Deep Scan from the Scan arrow card brings Devices forward from History or the terminal, like Scan.
-- F5, Esc and Ctrl+F work on the scan bar in History and the terminal view, as they do on Devices. A focused terminal still keeps those keys for the shell.
-- A dialog's title bar icon sits as far from the top as from the left, so it reads square in the corner on every theme and app size.
-- Under 98SE, History settings and Terminal font show the app icon in their title bars, and their title bars sit inside the window frame instead of under its edge. Their titles read "KillerScan - History settings" and "KillerScan - Font and size".
-- Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
-- The topology map scrolls only when its cards reach past the window's edge, instead of showing scrollbars over empty space when zoomed in.
-- With the tabs on top or in the title bar, the scroll shade along the top of a scrolled page runs evenly under the active tab, which sits in the shadow down to its curved feet, instead of stopping at a hard edge.
-- Scan, its arrow, the Location button and Keep Alive's Start and Stop sit centered in their buttons at every app size and theme, instead of up to 2px high or low.
-- The title bar grows with the app size, so the scan bar and the tabs in it keep their room, instead of filling a fixed 29px bar edge to edge at larger sizes.
-- Under 98SE, the Devices page's left edge runs straight down from the selected tab past the column headers, as in Windows 98. The first column header no longer adds a second line beside it.
-- Under 98SE, the selected view tab's dark right edge stops at the page's top edge instead of running one pixel past it.
-- Under 98SE, the page's top and left edges are white over light gray, as in Windows 98, instead of two white lines along the top.
-- Under 98SE, the caption buttons are Windows 98's 16 by 14 with 2px of caption above and below, instead of filling the caption.
-- A device with no DNS, mDNS or NetBIOS name takes the host name from its own TLS certificate, such as a Proxmox node's, when that name is a single label or ends in a private suffix like .internal or .lan.
+- Under 98SE, the page edges, caption buttons and selected tab edge are drawn as Windows 98 draws them, and History settings and Terminal font have the app icon and a title bar inside the window frame.
 
 ### Changed
-- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
-- The scan bar starts with Scan, then the address box, then the Location button. Scan's label is bold Killer Sans instead of Lacquer.
-- Scan is a split button. Its arrow opens a card with Deep Scan and Scan settings, which replace the separate Deep Scan button and settings gear. Deep Scan turns into Stop while a deep scan runs.
-- Scan and the Location button are shorter, so they sit 3px clear of the title bar's top and bottom.
-- The scan bar stays in the title bar in the terminal view, and a scan started there switches to Devices.
-- The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
-- Dialog buttons, card toggles and segment buttons carry less padding at their sides.
-- The title bar is 29px, as in KillerPDF, with the wordmark and file name in KillerPDF's places. The devices pane, the About card and the What's new notes sit 4px in from the edge instead of 8.
-- Confirm dialogs have 16px around their text and buttons instead of 24.
-- In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background. Exported reports use the same colors.
-- View tabs take KillerPDF's shape. The active tab has 8px rounded top corners in the page's color, an outline that curves out into the page at its foot, and an accent line along its foot. The tab beside it drops its divider, since the outline already marks that edge.
-- The dividers between view tabs sit on each tab's own right edge, as in KillerPDF.
-- The curves at the active view tab's foot land on the page's edge at every app size, and the tab's ink and grain run on inside them. They take on the tab strip's shadow where they land, and the tab's side ends where its curve starts, so no straight line runs on beside the curve.
-- A view tab title too long for its tab, such as a long translation, fades out instead of being cut off, and scrolls to its end while the pointer is on the tab.
-- Under 98SE, the selected view tab breaks the page's edge line, as Windows 98 tabs do, instead of standing on it.
-- Under 98SE, view tabs have two-pixel edges and notched top corners, as in KillerNotes. The selected tab's right edge steps down into the page's top edge.
-- Under 98SE, Tabs in title bar puts the view tabs in the scan bar's row under the caption, beside the device filter, and the view tabs take the family's shorter Windows 98 height. Scan and the Location button stay centered at 110% and 125%.
-- Checkbox and radio wells are a see-through tint of the page instead of a solid fill, and checkboxes no longer show grain under the pointer.
-- A confirmation that defaults to Cancel shows its action button in red, so the risky choice stands out.
-- App Settings, History settings, Terminal font and the text prompts sit 8px from the window's sides and 6px under the title, as in KillerPDF. Enter closes App Settings as well as Escape.
-- Under 98SE, the Language menu's rows have a little more room between them, as in KillerPDF.
-- The About card's release date is bold, so its slant stays readable.
-- The view tabs stop at 200px each on a wide window instead of stretching into long empty bars.
-- KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Scrolling the What's new notes and other long views no longer stutters.
-- The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer take the theme's main text color under the pointer, with no underline, and turn red while clicked. Tab reaches each of them, and Enter or Space clicks it.
-- Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
-- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them, and sink when pressed.
-- Under 98SE, the main button is Windows 98 gray with black text instead of the accent color, and it sinks when pressed like the others. The button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
-- Card dividers and menu separators fade out toward their ends.
-- Every button fills with the selection color while pressed, including calendar days, card segments and toggles, check rows, column headings and the window's caption buttons.
-- The horizontal scrollbar floats over the topology map and other scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
-- A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
-- Topology map devices are smoked cards with the view tabs' 8px corners and the tabs' pane border all the way round. A 2px strip along each card's foot takes the device type's color and fades toward both ends, and turns to the accent on a selected card. The exported SVG matches, and 98SE keeps square cards.
-- Pattern and Orientation on the topology card open a small card of four tiles, two across, one per choice with its own icon, instead of a text list.
-- The topology card's order tiles read Arrange by role, Arrange by type, Arrange by IP and Arrange by vendor, and its export tiles read Export as Transparent PNG, Export to JPG and Export to HTML, instead of bare names like Role and PNG.
-- The device card has one Copy tile holding the IP address, MAC address, hostname and every service address, instead of three copy tiles plus a Copy Address list under Access.
-- The device card's header shows the detected type's icon in its color, with the address and MAC on one line and the vendor on its own line. A divider separates every card's header from its tiles.
-- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
-- The service card's header shows the service's address, then the device it runs on with that device's type icon.
-- The Location card's header shows the Location's icon at its left, both in the Locations list and from the scan bar's Location button.
-- A saved device's card in History shows its type's icon, as the live device card does. The History view, terminal and Keep Alive host cards show their tab's icon.
-- Clear manual name and Clear Override show on the device card only when the device has a name or type you set by hand.
-- Right-clicking a saved scan in History now offers Export as CSV and Export as HTML beside Rename, for that scan.
+- KillerScan draws on the graphics card again, and falls back to software drawing only when a remote-control tool such as ScreenConnect or TeamViewer is running. Long views no longer stutter while scrolling.
+- Scan is a split button whose arrow holds Deep Scan and Scan settings, replacing the separate Deep Scan button and gear. Deep Scan turns into Stop while it runs.
+- The scan bar starts with Scan in bold Killer Sans, then the address box and the Location button, and it stays in the title bar in the terminal view.
+- View tabs take KillerPDF's shape, with rounded top corners in the page's color, curved feet into the page and an accent line along the foot. They stop at 200px on a wide window, and a title too long for its tab fades out and scrolls while pointed at.
+- Under 98SE, view tabs have KillerNotes' two-pixel edges and notched corners, the selected tab breaks the page's edge line, and Tabs in title bar puts them in the scan bar's row.
+- The window menu (Alt+Space or a right-click on the title bar) is a card of tiles instead of a text menu.
+- The title bar follows KillerPDF's layout, 29px at 100% with the wordmark and file name in the same places.
+- The device card has one Copy tile for every address, and its header shows the type's icon, the address, MAC and vendor. Clear manual name and Clear Override show only when something was set by hand.
+- Card headers show the icon of what they describe, including service, Location, History and terminal cards. A line too long to fit fades and scrolls instead of ending in an ellipsis.
+- Topology devices are smoked cards with a strip in the device type's color, in the map and the exported SVG. Pattern and Orientation open tile cards, and the order and export tiles have full names such as Arrange by role and Export to JPG.
+- The Trash Polka Yellow accent is a bright yellow instead of a brownish gold, with dark text on selected rows and tiles.
+- In Blood, Greed and Cyanotic, panes are a shade lighter with brighter borders, in the app and in exported reports.
+- Dialogs sit 8px from the window's sides as in KillerPDF, with 16px around confirm text. A confirmation that defaults to Cancel shows its action in red, and Enter closes App Settings.
+- Buttons fill with the selection color while pressed, checkbox wells are a see-through tint, dividers fade toward their ends, and the horizontal scrollbar floats over the view like the vertical one.
+- Under 98SE, every button stands raised and sinks when pressed, and the main button is Windows 98 gray with the black default frame.
+- The PORTABLE link sits in the footer as text between the version and the copyright, and Tab reaches each footer link.
+- A card tile's caption wraps in full, and a card widens its tiles for a long word.
 
 ### Added
-- Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
-- After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
-- The view tabs sit in the title bar when they are on top, with their icons, and leave empty bar to drag the window by. They drop back to their own row on a narrower window, and the window menu's Tabs in title bar tile turns this off.
-- A view tab's icon and title stay put when it is selected.
-- App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. About now shows only the version and signature.
-- App Settings has two columns, as in KillerPDF. Behavior and Startup sit on the left, and the vendor database sits on the right with its own Update button.
-- Close to system tray, in App Settings, hides the window to the notification area instead of quitting, so scans and Keep Alive keep running. It is off by default.
-- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
-- The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
-- A right-click on the device table's header opens a column card with Hide column, Reset width, Reset columns and a Columns list to show hidden ones again. Hidden columns stay hidden after a restart.
-- The topology map has two new patterns. Ring sets the devices evenly on rings round the network, one inside the next, so a large network still fits the window. Grid stacks them in rows of columns.
-- The topology map can also run bottom to top or right to left, beside top to bottom and left to right.
+- Swedish and Korean interface languages, both starting as machine translations for native speakers to refine.
+- The view tabs can sit in the title bar with their icons, and drop back to their own row on a narrow window. The window menu's Tabs in title bar tile turns this off.
+- After an update, a What's new card shows that version's changelog once. App Settings can turn it off.
+- App Settings opens with Ctrl+, or a new gear at the bottom of the sidebar rail, and has two columns as in KillerPDF, with the vendor database and its Update button on the right. About now shows only the version and signature.
+- Close to system tray, in App Settings, hides the window to the notification area so scans and Keep Alive keep running. It is off by default.
+- A device with no DNS, mDNS or NetBIOS name takes its host name from its own TLS certificate, such as a Proxmox node's, when the name is a single label or ends in a private suffix like .internal or .lan.
+- A right-click on the device table's header opens a column card to hide, resize and restore columns. Hidden columns stay hidden after a restart.
+- The topology map adds Ring and Grid patterns, and can run bottom to top or right to left.
+- Right-clicking a saved scan in History offers Export as CSV and Export as HTML.
+- Alt+right-drag resizes a window from the nearest edge or corner, as on Linux, and the keyboard shortcuts card lists it.
 
 ## [1.9.7] - 2026-11-21
 
