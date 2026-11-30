@@ -197,6 +197,25 @@ namespace KillerScan.Shell
                 }
             QueueCenterLabels(labelled);
             if (_scanWorkspace == null) return;
+            // 98SE puts the filter at the scan bar's right end, so it takes the bar's 23px square. In the other themes it
+            // stays the caption's 26px button.
+            double filterHeight = flat ? Math.Round(ScanBarButtonHeight * scale) / scale : 26;
+            if (_scanWorkspace.FindName("FilterToggleButton") is FrameworkElement filter)
+            {
+                filter.Height = filterHeight;
+                filter.Width = filterHeight;
+                filter.Margin = flat ? new Thickness(0) : new Thickness(0, 2, 6, 2);
+                filter.VerticalAlignment = VerticalAlignment.Center;
+            }
+            if (_scanWorkspace.FindName("FilterBox") is FrameworkElement box)
+            {
+                box.Height = filterHeight;
+                box.Margin = flat ? new Thickness(4, 0, 0, 0) : new Thickness(0, 2, 6, 2);
+            }
+            // On 98SE the filter's right edge lines up with the page's, as Win98 lines a dialog's buttons up with its tab
+            // page, rather than standing on the frame, where its edge and the frame's read as one zebra stripe.
+            double pageInset = flat && ScaleHost.TryFindResource("DevicesPaneMargin") is Thickness inset ? inset.Right : 0;
+            TitleTools.Margin = flat ? new Thickness(0, 0, pageInset, 0) : new Thickness(0, 0, 6, 0);
         }
 
         // Controls/ScanWorkspace.xaml: the scan bar's buttons.

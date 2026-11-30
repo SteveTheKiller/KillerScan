@@ -5,6 +5,8 @@
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <SolidColorBrush x:Key="TableHoverTextBrush" Color="#ffffff" po:Freeze="True"/>
+    <!-- The fixed-strength grain under the Devices, Topology and History panes. -->
+    <sys:Double x:Key="ScanPaneGrainOpacity">0.20</sys:Double>
     <sys:Double x:Key="ScanFrameBandSize">0</sys:Double>
     <SolidColorBrush x:Key="ScanFrameTopBrush" Color="#00000000" po:Freeze="True"/>
     <SolidColorBrush x:Key="ScanFrameLeftBrush" Color="#00000000" po:Freeze="True"/>

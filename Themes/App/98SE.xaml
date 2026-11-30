@@ -12,15 +12,8 @@
     <CornerRadius x:Key="ScanSplitRightCorners">0</CornerRadius>
     <!-- Win98's caption buttons sit 2px in from the top and right of the caption (Shell/Theme.cs SizeTitleBar). -->
     <Thickness x:Key="ScanCaptionButtonsMargin">0,2,2,0</Thickness>
-    <DrawingBrush x:Key="ScanContentPaneBrush" Viewport="0,0,2,2"
-                  ViewportUnits="Absolute" TileMode="Tile" Stretch="None">
-        <DrawingBrush.Drawing>
-            <DrawingGroup>
-                <GeometryDrawing Brush="#ffffff" Geometry="M0,0 H2 V2 H0 Z"/>
-                <GeometryDrawing Brush="#f2f2f2" Geometry="M0,0 H1 V1 H0 Z M1,1 H2 V2 H1 Z"/>
-            </DrawingGroup>
-        </DrawingBrush.Drawing>
-    </DrawingBrush>
+    <!-- Flat white, as a Win98 list view; the old #f2f2f2 checker read as grain (Steve 2026-11-29). -->
+    <SolidColorBrush x:Key="ScanContentPaneBrush" Color="#ffffff" po:Freeze="True"/>
     <sys:Double x:Key="ScanFrameBandSize">0</sys:Double>
     <LinearGradientBrush x:Key="ScanFrameTopBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#dfdfdf" Offset="0"/><GradientStop Color="#ffffff" Offset="1"/>
@@ -54,7 +47,18 @@
     <GridLength x:Key="RailColumnWidth">20</GridLength>
     <sys:Double x:Key="RailWidth">20</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0</Thickness>
-    <Thickness x:Key="DevicesPaneMargin">0,0,2,0</Thickness>
+    <!-- Win98 leaves 7 face columns between a tab page's G K edge and the window frame's G K (Steve's
+         Windows 98 System Properties shot); at 2 the two edges read as one zebra stripe (Steve 2026-11-29). -->
+    <Thickness x:Key="DevicesPaneMargin">0,0,7,0</Thickness>
+    <!-- Theme and language menu rows: KillerShell's 98SE spacing (its Themes/98SE.xaml), 4 px above
+         and below each label with a 4 px gap, in place of the family's packed 1 px rows. The language
+         rows take the same 4 px (Shell/Theme.cs swaps LanguageRowPadding in for their top and bottom). -->
+    <Thickness x:Key="ThemeRadioMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="ThemeRadioPadding">4,4,10,4</Thickness>
+    <Thickness x:Key="LanguageRowMargin">0,0,0,4</Thickness>
+    <Thickness x:Key="LanguageRowPadding">0,4,0,4</Thickness>
+    <!-- Win98 panes are flat; the theme's GrainOpacity is 0, and the pane grain follows it. -->
+    <sys:Double x:Key="ScanPaneGrainOpacity">0</sys:Double>
     <Thickness x:Key="ScanAboutContentMargin">8,30,8,18</Thickness>
     <Thickness x:Key="ShortcutsScrollBleed">0,0,-22,-18</Thickness>
     <Thickness x:Key="ShortcutsScrollInset">0,0,22,10</Thickness>
