@@ -244,7 +244,9 @@ namespace KillerScan.Shell
             Thickness bleed = tab.FaceBleed;
             var reach = new Thickness(-pad.Left + bleed.Left, -pad.Top, -pad.Right + bleed.Right, -pad.Bottom);
             ((FrameworkElement)body.Children[0]).Margin = reach;
-            ((FrameworkElement)body.Children[1]).Margin = new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom);
+            // With the tabs on top the shade is the tab's whole colour in the shadow, so it reaches into the feet's curves
+            // like the grain and ink: stopping at the face left each foot light beside a dark tab, a square corner.
+            ((FrameworkElement)body.Children[1]).Margin = _tabsAtBottom ? new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom) : reach;
             ((FrameworkElement)body.Children[3]).Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
             ((FrameworkElement)body.Children[4]).Margin = reach;
         }
@@ -570,12 +572,11 @@ namespace KillerScan.Shell
             if (shape.Equals(_shadowShape)) return;
             _shadowShape = shape;
             if (below) ShadeBelowList(origin, pane, tab, top);
-            else if (topCue != null)
+            else if (topCue?.ReadLocalValue(UIElement.OpacityMaskProperty) != DependencyProperty.UnsetValue)
             {
-                // With the tabs on top, the list's own top cue stays and the active tab's column is cleared out of
-                // it, easing over ColumnEase px each side, the same as the foot's shade with the tabs below.
-                Rect column = face.TransformToVisual(topCue).TransformBounds(new Rect(face.RenderSize));
-                topCue.OpacityMask = ColumnHole(column, Math.Max(1, topCue.ActualWidth));
+                // With the tabs on top, the list's own top cue runs the pane's whole width, under the active tab too:
+                // the tab sits in the shadow and wears its darkest shade, so the cue fades down from the tab's colour.
+                topCue?.ClearValue(UIElement.OpacityMaskProperty);
             }
             ShadeActiveTab(face, _tabsAtBottom ? pane.Bottom : pane.Top);
         }
@@ -641,6 +642,13 @@ namespace KillerScan.Shell
                 shade.Visibility = Visibility.Visible;
                 // Just shown, the layer has no size until the next pass; build its brushes then.
                 if (shade.RenderSize.Width <= 0) { _shadowShape = default; return; }
+                if (!_tabsAtBottom)
+                {
+                    // Tabs on top: the whole tab is in the shadow, the top cue's darkest shade, flat.
+                    shade.Background = TabInShadow;
+                    shade.ClearValue(UIElement.OpacityMaskProperty);
+                    return;
+                }
                 Rect layer = shade.TransformToVisual(WorkspaceHost).TransformBounds(new Rect(shade.RenderSize));
                 double join = edge - layer.Top;
                 var down = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
@@ -660,6 +668,10 @@ namespace KillerScan.Shell
                 shade.OpacityMask = sides;
             }
         }
+
+        /// <summary>The top cue's darkest stop (ScrollTopCue in Controls.xaml), which the active tab wears under it.</summary>
+        private static readonly Brush TabInShadow = Frozen(new SolidColorBrush(Color.FromArgb(0x80, 0, 0, 0)));
+        private static Brush Frozen(Brush brush) { brush.Freeze(); return brush; }
 
         private const double ColumnEase = 12;
         private const double TabShadeInset = 7;
