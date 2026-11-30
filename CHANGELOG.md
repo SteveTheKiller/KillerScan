@@ -36,6 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Under 98SE, page edges, caption buttons and tabs are drawn as Windows 98 draws them, panes are flat white without grain, and the selected Terminal tab takes the terminal's colors.
 
 ### Changed
+- Refreshed the bundled MAC vendor database to 58,882 assignments.
 - KillerScan draws on the graphics card again, so long views no longer stutter. It falls back to software drawing only while a remote-control tool such as ScreenConnect or TeamViewer runs.
 - View tabs take KillerPDF's shape, with rounded tops, curved feet into the page and an accent line. A title too long for its tab fades and scrolls while pointed at.
 - Scan is a split button whose arrow holds Deep Scan and Scan settings, replacing the separate Deep Scan button and gear.
