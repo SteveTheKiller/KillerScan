@@ -319,6 +319,10 @@ internal static class TopologyTests
         string dashes = string.Join(" ", sample.StrokeDashArray.Select(dash => (dash * sample.StrokeThickness).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)));
         Require(dashes.Length > 0 && Svg().Contains("stroke-dasharray=\"" + dashes + "\""),
             "The SVG export draws connector dashes the way the canvas does (" + dashes + ").");
+        // A horizontal line has a zero-height box, so a box-unit gradient on its stroke paints nothing.
+        var gradients = System.Text.RegularExpressions.Regex.Matches(Svg(), "<linearGradient [^>]*>").Cast<System.Text.RegularExpressions.Match>().ToArray();
+        Require(gradients.Length >= devices.Count && gradients.All(g => g.Value.Contains("gradientUnits=\"userSpaceOnUse\"")),
+            "Every card's type strip in the SVG export uses a gradient a flat line can paint (" + gradients.Length + " gradients).");
         Save(RealAppHost.Capture(_window), "Topology");
     }
 

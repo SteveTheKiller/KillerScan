@@ -171,7 +171,11 @@ namespace KillerScan.Controls
                 const double inset = 0.5;
                 string id = "strip" + (++nodeIndex).ToString(ci);
                 string strip = Hex((node as TopologyNode)?.StripBrush, "#808080");
-                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id).Append("\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">")
+                // User-space units: the strip is a flat line, whose zero-height box would leave a
+                // box-unit gradient unpainted.
+                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id)
+                   .Append("\" gradientUnits=\"userSpaceOnUse\" x1=\"").Append(x.ToString("0.##", ci))
+                   .Append("\" y1=\"0\" x2=\"").Append((x + w).ToString("0.##", ci)).Append("\" y2=\"0\">")
                    .Append("<stop offset=\"0\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
                    .Append("<stop offset=\"0.3\" stop-color=\"").Append(strip).Append("\"/>")
                    .Append("<stop offset=\"0.7\" stop-color=\"").Append(strip).Append("\"/>")
