@@ -684,6 +684,9 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Arrange by vendor</sys:String>
     <sys:String x:Key="Str_Topology_Default">Default</sys:String>
     <sys:String x:Key="Str_Topology_Links">Show connections</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Line style</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Straight</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Curved</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Reset topology settings</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Column</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Hide column</sys:String>

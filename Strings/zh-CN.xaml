@@ -641,6 +641,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">按厂商排列</sys:String>
     <sys:String x:Key="Str_Topology_Default">默认</sys:String>
     <sys:String x:Key="Str_Topology_Links">显示连接</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">线条样式</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">直线</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">曲线</sys:String>
     <sys:String x:Key="Str_Topology_Reset">重置拓扑设置</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">列</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">隐藏列</sys:String>

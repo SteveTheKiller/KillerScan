@@ -683,6 +683,9 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Ordne etter produsent</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Vis forbindelser</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Linjestil</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Rette</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Buede</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Tilbakestill topologiinnstillinger</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Kolonne</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Skjul kolonne</sys:String>

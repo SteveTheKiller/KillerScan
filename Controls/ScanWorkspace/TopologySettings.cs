@@ -20,12 +20,14 @@ namespace KillerScan.Controls
             ["NodeScale"] = ["75", "100", "125", "150", "200"],
             ["Font"] = ["Default", "Segoe UI", "Arial", "Consolas", "Tahoma"],
             ["FontSize"] = ["10", "11", "12", "14", "16", "18"],
-            ["Links"] = ["On", "Off"]
+            ["Links"] = ["On", "Off"],
+            // Straight: dotted, card to card, under any card in the way. Curved: solid, bending around them.
+            ["LinkStyle"] = ["Straight", "Curved"]
         };
         private readonly Dictionary<string, string> _topologyOptions = new()
         {
             ["Pattern"] = "Hierarchy", ["Orientation"] = "Vertical", ["NodeScale"] = "100",
-            ["Font"] = "Default", ["FontSize"] = "11", ["Links"] = "On"
+            ["Font"] = "Default", ["FontSize"] = "11", ["Links"] = "On", ["LinkStyle"] = "Straight"
         };
 
         private double TopologyScale => double.Parse(_topologyOptions["NodeScale"], CultureInfo.InvariantCulture) / 100;
@@ -83,13 +85,14 @@ namespace KillerScan.Controls
             foreach (string name in TopologyChoices.Keys.Where(name => name != "Links"))
             {
                 // Pattern and Orientation open a small tile card, one tile per choice with its own picture.
-                if (name is "Pattern" or "Orientation")
+                if (name is "Pattern" or "Orientation" or "LinkStyle")
                 {
                     var tiles = TopologyChoices[name].Select(value => new KillerFamily.Controls.CardTile(
-                        TopologyChoiceGlyph(value), Loc("Str_Topology_" + value), null, () => SetTopologyOption(name, value))
+                        value switch { "Straight" => "", "Curved" => "", _ => TopologyChoiceGlyph(value) }, Loc("Str_Topology_" + value), null, () => SetTopologyOption(name, value))
                         { Id = name + value, Checked = _topologyOptions[name] == value }).ToList();
                     layout.Add(new KillerFamily.Controls.CardTile(name == "Pattern" ? "" : "", Loc("Str_Topology_" + name), null, null)
                         { Id = name, FlyoutTiles = [tiles] });
+                    if (name == "LinkStyle") layout[^1] = layout[^1] with { Glyph = "" };
                     continue;
                 }
                 int glyph = name switch { "NodeScale" => 0xE799, "FontSize" => 0xE8E9, _ => 0xE8D2 };
@@ -158,9 +161,8 @@ namespace KillerScan.Controls
             _topologyOptions["NodeScale"] = "100";
             _topologyOptions["FontSize"] = "11";
             SaveTopologySettings(true);
-            SetTopologyZoom(1, new Point());
-            TopologyScrollViewer.ScrollToHorizontalOffset(0);
-            TopologyScrollViewer.ScrollToVerticalOffset(0);
+            _topologyViewSet = false;
+            FitTopologyToView();
         }
 
         private void SaveTopologySettings(bool resetPositions)
@@ -184,10 +186,11 @@ namespace KillerScan.Controls
         private void TopologyBackground_RightClick(object sender, MouseButtonEventArgs e)
         {
             DependencyObject? source = e.OriginalSource as DependencyObject;
-            while (source != null && source != TopologyCanvas)
+            // On the pane, not only the canvas: a fitted or panned map leaves pane showing past the canvas's edge.
+            while (source != null && source != TopologyScrollViewer)
             {
-                if (source is Border { Tag: NetworkDevice }) return;
-                source = VisualTreeHelper.GetParent(source);
+                if (source is Border { Tag: NetworkDevice } or System.Windows.Controls.Primitives.ScrollBar) return;
+                source = source is Visual ? VisualTreeHelper.GetParent(source) : LogicalTreeHelper.GetParent(source);
             }
             ResultsGrid.UnselectAll();
             UpdateTopologySelectionVisuals();

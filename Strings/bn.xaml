@@ -641,6 +641,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">বিক্রেতা অনুযায়ী সাজান</sys:String>
     <sys:String x:Key="Str_Topology_Default">ডিফল্ট</sys:String>
     <sys:String x:Key="Str_Topology_Links">সংযোগ দেখান</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">রেখার ধরন</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">সোজা</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">বাঁকা</sys:String>
     <sys:String x:Key="Str_Topology_Reset">টপোলজি সেটিংস রিসেট করুন</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">কলাম</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">কলাম লুকান</sys:String>

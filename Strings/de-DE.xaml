@@ -642,6 +642,9 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Nach Hersteller anordnen</sys:String>
     <sys:String x:Key="Str_Topology_Default">Standard</sys:String>
     <sys:String x:Key="Str_Topology_Links">Verbindungen anzeigen</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Linienstil</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Gerade</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Geschwungen</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topologieeinstellungen zurücksetzen</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Spalte</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Spalte ausblenden</sys:String>

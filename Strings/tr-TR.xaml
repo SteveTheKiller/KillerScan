@@ -641,6 +641,9 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Üreticiye göre düzenle</sys:String>
     <sys:String x:Key="Str_Topology_Default">Varsayılan</sys:String>
     <sys:String x:Key="Str_Topology_Links">Bağlantıları göster</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Çizgi stili</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Düz</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Kavisli</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Topoloji ayarlarını sıfırla</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Sütun</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Sütunu gizle</sys:String>

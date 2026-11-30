@@ -683,6 +683,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">Өндіруші бойынша реттеу</sys:String>
     <sys:String x:Key="Str_Topology_Default">Әдепкі</sys:String>
     <sys:String x:Key="Str_Topology_Links">Байланыстарды көрсету</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Сызық мәнері</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Түзу</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Иілген</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Топология параметрлерін қалпына келтіру</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Баған</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Бағанды жасыру</sys:String>

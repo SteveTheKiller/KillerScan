@@ -571,11 +571,14 @@
 
                 <Grid Grid.Row="0" x:Name="TopologyPane" Visibility="Collapsed"
                       ClipToBounds="True" SizeChanged="TopologyPane_SizeChanged">
-                    <ScrollViewer x:Name="TopologyScrollViewer" Style="{StaticResource ShadowScrollViewer}" HorizontalScrollBarVisibility="Auto"
-                                  VerticalScrollBarVisibility="Auto" PreviewMouseWheel="TopologyScrollViewer_PreviewMouseWheel">
+                    <!-- Transparent so a press anywhere in the pane, past the map's edge too, starts a pan. -->
+                    <ScrollViewer x:Name="TopologyScrollViewer" Style="{StaticResource ShadowScrollViewer}" Background="Transparent" HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto" PreviewMouseWheel="TopologyScrollViewer_PreviewMouseWheel"
+                                  MouseRightButtonDown="TopologyBackground_RightClick">
                         <Grid x:Name="TopologyZoomHost">
-                            <Canvas x:Name="TopologyCanvas" Background="Transparent" Focusable="True"
-                                    MouseRightButtonDown="TopologyBackground_RightClick"/>
+                            <!-- The pan past the scroll range, in screen pixels (TopologyZoom.cs). -->
+                            <Grid.RenderTransform><TranslateTransform x:Name="TopologyPanShift"/></Grid.RenderTransform>
+                            <Canvas x:Name="TopologyCanvas" Background="Transparent" Focusable="True"/>
                         </Grid>
                     </ScrollViewer>
                     <!-- The topology's own settings, in the pane's bottom-right corner rather than in

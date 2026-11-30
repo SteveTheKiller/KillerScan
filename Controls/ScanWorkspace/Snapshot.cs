@@ -144,6 +144,15 @@ namespace KillerScan.Controls
                    .Append(string.Join(" ", line.StrokeDashArray.Select(dash => (dash * line.StrokeThickness).ToString("0.##", ci))))
                    .Append("\" opacity=\"")
                    .Append(line.Opacity.ToString("0.##", ci)).Append("\"/>\n");
+                // Curved links draw as a solid curve over their hidden straight line (TopologyLinks.cs).
+                if (_topologyCurves.TryGetValue(line, out var curve) && curve.Tag is ValueTuple<Point, Point> bend)
+                {
+                    string P(Point p) => p.X.ToString("0.##", ci) + "," + p.Y.ToString("0.##", ci);
+                    svg.Append("  <path d=\"M ").Append(P(new Point(line.X1, line.Y1)))
+                       .Append(" C ").Append(P(bend.Item1)).Append(' ').Append(P(bend.Item2)).Append(' ').Append(P(new Point(line.X2, line.Y2)))
+                       .Append("\" fill=\"none\" stroke=\"").Append(Hex(curve.Stroke, "#808080"))
+                       .Append("\" stroke-width=\"1\" opacity=\"").Append(curve.Opacity.ToString("0.##", ci)).Append("\"/>\n");
+                }
             }
 
             int nodeIndex = 0;

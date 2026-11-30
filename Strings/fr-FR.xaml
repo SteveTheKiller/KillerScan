@@ -641,6 +641,9 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Trier par fabricant</sys:String>
     <sys:String x:Key="Str_Topology_Default">Par défaut</sys:String>
     <sys:String x:Key="Str_Topology_Links">Afficher les connexions</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Style des lignes</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Droites</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Courbes</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Réinitialiser les paramètres de topologie</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Colonne</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Masquer la colonne</sys:String>

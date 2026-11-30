@@ -667,6 +667,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">Упорядочить по производителю</sys:String>
     <sys:String x:Key="Str_Topology_Default">По умолчанию</sys:String>
     <sys:String x:Key="Str_Topology_Links">Показывать соединения</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Стиль линий</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Прямые</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Изогнутые</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Сбросить настройки топологии</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Столбец</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Скрыть столбец</sys:String>

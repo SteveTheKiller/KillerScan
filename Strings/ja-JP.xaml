@@ -652,6 +652,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">ベンダーで並べる</sys:String>
     <sys:String x:Key="Str_Topology_Default">既定</sys:String>
     <sys:String x:Key="Str_Topology_Links">接続を表示</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">線のスタイル</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">直線</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">曲線</sys:String>
     <sys:String x:Key="Str_Topology_Reset">トポロジー設定をリセット</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">列</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">列を非表示</sys:String>

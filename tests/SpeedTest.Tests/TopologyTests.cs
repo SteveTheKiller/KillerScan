@@ -135,6 +135,7 @@ internal static class TopologyTests
         Choose("Reset");
         var clock = System.Diagnostics.Stopwatch.StartNew();
         void Section(string name, Action run) { clock.Restart(); run(); Console.WriteLine($"  {name}: {clock.Elapsed.TotalSeconds:0.0}s"); }
+        Section("fit and pan", CheckFitAndPan);
         Section("card", CheckCard);
         Section("map", CheckMap);
         Section("zoom and pointer", CheckZoomAndPointer);
@@ -143,9 +144,8 @@ internal static class TopologyTests
         Section("themes and sizes", CheckThemesAndSizes);
         Choose("Zoom", rowTag: 2.0);
         Choose("Reset");
-        var scroll = Scroll;
-        Require(Zoom == 1 && scroll.HorizontalOffset == 0 && scroll.VerticalOffset == 0 && Options["Pattern"] == "Hierarchy",
-            "Reset restores the layout, zoom and scroll position.");
+        Require(Options["Pattern"] == "Hierarchy", "Reset restores the layout.");
+        CheckFitted("after Reset from 200%");
         Console.WriteLine("PASS: " + _checks + " topology assertions on the real app's Topology tab.");
         Console.WriteLine("Topology shots: " + _output);
     }
@@ -210,6 +210,79 @@ internal static class TopologyTests
         CloseAll();
     }
 
+    /// <summary>Every card's box where the pane shows it, in the pane's coordinates.</summary>
+    private static Rect ShownCards()
+    {
+        Rect all = Rect.Empty;
+        foreach (var node in Canvas.Children.OfType<TopologyNode>())
+            all.Union(new Rect(node.TranslatePoint(new Point(), Scroll), node.TranslatePoint(new Point(node.Width, node.Height), Scroll)));
+        return all;
+    }
+
+    // The map opens at 100%, its cards centred in the pane, with nothing to scroll to when they all fit.
+    private static void CheckFitted(string when)
+    {
+        var pane = (FrameworkElement)_workspace.FindName("TopologyPane");
+        Rect cards = ShownCards();
+        double width = pane.ActualWidth, height = pane.ActualHeight;
+        Require(Zoom == 1, "The map opens at 100% " + when + ", not " + Zoom.ToString("P0") + ".");
+        Require((bool)Field("_topologyFits"), "The demo network fits the pane at 100% " + when + ": cards " + cards.Size + " in " + width + "x" + height + ".");
+        bool inside = cards.Left >= -0.5 && cards.Top >= -0.5 && cards.Right <= width + 0.5 && cards.Bottom <= height + 0.5;
+        bool centred = Math.Abs(cards.Left + cards.Width / 2 - width / 2) < 2 && Math.Abs(cards.Top + cards.Height / 2 - height / 2) < 2;
+        Require(Scroll.ScrollableWidth < 0.5 && Scroll.ScrollableHeight < 0.5,
+            "A map opened " + when + " with every card in view has nothing to scroll to: " + Scroll.ScrollableWidth + "x" + Scroll.ScrollableHeight + ".");
+        var shift = (TranslateTransform)_workspace.FindName("TopologyPanShift");
+        Require(inside && centred, "The map is centred in the pane " + when + ": cards at " + cards + " in a " + width + "x" + height
+            + " pane, shift " + shift.X + "," + shift.Y + ", scroll " + Scroll.HorizontalOffset + "," + Scroll.VerticalOffset
+            + ", canvas at " + Canvas.TranslatePoint(new Point(), Scroll) + " size " + Canvas.Width + "x" + Canvas.Height
+            + ", host at " + ((UIElement)_workspace.FindName("TopologyZoomHost")).TranslatePoint(new Point(), Scroll) + ".");
+    }
+
+    private static void Pointer(UIElement on, RoutedEvent routed, Point at)
+    {
+        ScanWorkspace.PointerOverride = at;
+        try
+        {
+            MouseEventArgs args = routed == Mouse.MouseMoveEvent
+                ? new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = routed }
+                : new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = routed };
+            on.RaiseEvent(args);
+        }
+        finally { ScanWorkspace.PointerOverride = null; }
+        RealAppHost.Pump(100);
+    }
+
+    // Opening the tab fits the map; a press on the background and a drag carry every card with the pointer, past the
+    // scroll range too; a press on a card never pans; and Reset fits it again.
+    private static void CheckFitAndPan()
+    {
+        CheckFitted("on opening the tab");
+        Save(RealAppHost.Capture(_window), "Topology-fitted");
+        var node = DeviceNodes.First();
+        var scroll = Scroll;
+        Point before = node.TranslatePoint(new Point(), scroll);
+        var start = new Point(6, 6);
+        Pointer(Canvas, Mouse.MouseDownEvent, start);
+        Pointer(scroll, Mouse.MouseMoveEvent, start + new Vector(60, 25));
+        Pointer(scroll, Mouse.MouseMoveEvent, start + new Vector(120, 50));
+        Point after = node.TranslatePoint(new Point(), scroll);
+        Require(Math.Abs(after.X - before.X - 120) < 1 && Math.Abs(after.Y - before.Y - 50) < 1,
+            "A drag on the background carries the cards with the pointer by 120,50: " + before + " to " + after + ".");
+        Pointer(scroll, Mouse.MouseUpEvent, start + new Vector(120, 50));
+        Pointer(scroll, Mouse.MouseMoveEvent, start + new Vector(300, 200));
+        Require((node.TranslatePoint(new Point(), scroll) - after).Length < 0.5, "Letting go ends the pan.");
+        Save(RealAppHost.Capture(_window), "Topology-panned");
+
+        Rect cardBox = new(node.TranslatePoint(new Point(), scroll), new Size(node.Width * Zoom, node.Height * Zoom));
+        Point onCard = new(cardBox.X + cardBox.Width / 2, cardBox.Y + cardBox.Height / 2);
+        Pointer(node, Mouse.MouseDownEvent, onCard);
+        Pointer(scroll, Mouse.MouseMoveEvent, onCard + new Vector(80, 40));
+        Require(!(bool)Field("_topologyPanning"), "A press on a card never starts a pan.");
+        Pointer(node, Mouse.MouseUpEvent, onCard + new Vector(80, 40));
+        Choose("Reset");
+        CheckFitted("after Reset from a pan");
+    }
+
     // The settings card: what it offers, where it opens, and its picture.
     private static void CheckCard()
     {
@@ -218,7 +291,7 @@ internal static class TopologyTests
             "The settings button opens its card on itself.");
         var ids = AppDoors.CardTiles(card).Where(t => t.Button.IsVisible).Select(t => t.Tile.Id).ToList();
         Require(new[] { "OrderRole", "OrderType", "OrderIp", "OrderVendor", "Pattern", "Orientation", "NodeScale", "Font", "FontSize",
-                "Zoom", "Links", "Reset", "Png", "Jpeg", "Svg" }.All(ids.Contains),
+                "Zoom", "Links", "LinkStyle", "Reset", "Png", "Jpeg", "Svg" }.All(ids.Contains),
             "Topology settings offer grouping, appearance, zoom, reset and export: " + string.Join(", ", ids) + ".");
         Require(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(Tile(card, "Zoom")) == "Ctrl+Wheel", "The Zoom tile shows its wheel shortcut.");
         Save(RealAppHost.Capture(card), "TopologySettings");
@@ -259,8 +332,9 @@ internal static class TopologyTests
         var nodes = DeviceNodes;
         var original = nodes.Select(Bounds).ToArray();
 
+        double fitted = Zoom;
         AppDoors.Wheel(scroll, -1);
-        Require(Zoom == 1, "An ordinary wheel scrolls the map and leaves the zoom alone.");
+        Require(Zoom == fitted, "An ordinary wheel scrolls the map and leaves the zoom alone.");
         Choose("Zoom", rowTag: 2.0);
         Require(Zoom == 2, "The Zoom card's 200% row zooms the map.");
         var bars = (IScrollProvider)UIElementAutomationPeer.CreatePeerForElement(scroll).GetPattern(PatternInterface.Scroll);
@@ -545,11 +619,17 @@ internal static class TopologyTests
 
     private static Rect[] CheckBoxes(string state)
     {
-        var canvas = Canvas;
-        var boxes = canvas.Children.OfType<Border>().Select(Bounds).ToArray();
+        var map = (Size)Field("_topologyLayoutSize");
+        var boxes = Canvas.Children.OfType<Border>().Select(Bounds).ToArray();
         foreach (var box in boxes)
-            Require(box.Left >= 0 && box.Top >= 0 && box.Right <= canvas.Width + 0.1 && box.Bottom <= canvas.Height + 0.1,
-                state + ": every card stays inside the canvas (" + box + " in " + canvas.Width + "x" + canvas.Height + ").");
+            Require(box.Left >= 0 && box.Top >= 0 && box.Right <= map.Width + 0.1 && box.Bottom <= map.Height + 0.1,
+                state + ": every card stays on the map (" + box + " in " + map.Width + "x" + map.Height + ").");
+        // A map nobody has zoomed or panned, whose cards fit at 100%, is centred with every card in view.
+        var pane = (FrameworkElement)_workspace.FindName("TopologyPane");
+        Rect shown = ShownCards();
+        if (!(bool)Field("_topologyViewSet") && (bool)Field("_topologyFits"))
+            Require(shown.Left >= -0.5 && shown.Top >= -0.5 && shown.Right <= pane.ActualWidth + 0.5 && shown.Bottom <= pane.ActualHeight + 0.5,
+                state + ": every card of the opened map is in view (" + shown + " in " + pane.ActualWidth + "x" + pane.ActualHeight + ").");
         for (int i = 0; i < boxes.Length; i++)
             for (int j = i + 1; j < boxes.Length; j++)
                 Require(!boxes[i].IntersectsWith(boxes[j]), state + ": automatic cards do not overlap (" + boxes[i] + " and " + boxes[j] + ").");

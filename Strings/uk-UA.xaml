@@ -683,6 +683,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">Упорядкувати за виробником</sys:String>
     <sys:String x:Key="Str_Topology_Default">За замовчуванням</sys:String>
     <sys:String x:Key="Str_Topology_Links">Показувати з'єднання</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Стиль ліній</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Прямі</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Вигнуті</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Скинути налаштування топології</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Стовпець</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Сховати стовпець</sys:String>

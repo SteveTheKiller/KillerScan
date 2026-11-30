@@ -683,6 +683,9 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Organizar por fabricante</sys:String>
     <sys:String x:Key="Str_Topology_Default">Padrão</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostrar conexões</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Estilo da linha</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Retas</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Curvas</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Redefinir configurações de topologia</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Coluna</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Ocultar coluna</sys:String>

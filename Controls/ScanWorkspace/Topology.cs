@@ -44,6 +44,10 @@ namespace KillerScan.Controls
             if (_showTopology)
             {
                 LoadTopologyOrder();
+                // The map opens fitted to the pane, measured first: a pane that was collapsed has no
+                // size yet, and the layout built against it sat small in the top-left corner.
+                _topologyViewSet = false;
+                TopologyPane.UpdateLayout();
                 RefreshTopology();
             }
         }
@@ -129,7 +133,9 @@ namespace KillerScan.Controls
                 _topologyCardSize = slot;
                 BuildTopology();
             }
+            RouteTopologyLinks();
             FitTopologyCanvas();
+            if (!_topologyViewSet) FitTopologyToView();
             RestoreTopologyFocus(hadFocus);
         }
 
@@ -540,6 +546,8 @@ namespace KillerScan.Controls
 
         private void MoveTopologyNodes(Vector delta)
         {
+            // A card moved by hand may leave the fitted view, so the map scrolls to it from here on.
+            _topologyViewSet = true;
             foreach (var item in _topologyDragStarts)
             {
                 double left = Math.Max(0, Math.Min(_topologyLayoutSize.Width - item.Key.Width,
@@ -563,6 +571,7 @@ namespace KillerScan.Controls
                     trail.Y1 = center.Y;
                 }
             }
+            if (TopologyCurved) RouteTopologyLinks();
             FitTopologyCanvas();
         }
 
@@ -592,6 +601,15 @@ namespace KillerScan.Controls
             // bar's width off counted a card in that last strip as past the edge, and the margin made it scroll.
             double viewportWidth = Math.Max(1, TopologyPane.ActualWidth) / _topologyZoom;
             double viewportHeight = Math.Max(1, TopologyPane.ActualHeight) / _topologyZoom;
+            // An opened map whose cards all fit the pane is centred by the pan shift, so it has nothing to scroll to.
+            if (!_topologyViewSet && _topologyFits)
+            {
+                // A pixel short of the pane, so layout rounding never leaves a one-pixel scroll range.
+                double slack = 1 / _topologyZoom;
+                TopologyCanvas.Width = Math.Min(_topologyLayoutSize.Width, viewportWidth - slack);
+                TopologyCanvas.Height = Math.Min(_topologyLayoutSize.Height, viewportHeight - slack);
+                return;
+            }
             // The margin past the last card only counts once a card is past the edge; cards that fit with too
             // little room for it left a strip of empty space to scroll into.
             TopologyCanvas.Width = Math.Min(_topologyLayoutSize.Width, right > viewportWidth ? right + margin : viewportWidth);

@@ -682,6 +682,9 @@
     <sys:String x:Key="Str_Topology_ByVendor">제조사별 정렬</sys:String>
     <sys:String x:Key="Str_Topology_Default">기본값</sys:String>
     <sys:String x:Key="Str_Topology_Links">연결 표시</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">선 스타일</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">직선</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">곡선</sys:String>
     <sys:String x:Key="Str_Topology_Reset">토폴로지 설정 초기화</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">열</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">열 숨기기</sys:String>

@@ -657,6 +657,9 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Topology_ByVendor">Ordina per produttore</sys:String>
     <sys:String x:Key="Str_Topology_Default">Predefinito</sys:String>
     <sys:String x:Key="Str_Topology_Links">Mostra connessioni</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Stile linee</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Dritte</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Curve</sys:String>
     <sys:String x:Key="Str_Topology_Reset">Ripristina impostazioni topologia</sys:String>
     <sys:String x:Key="Str_ColCard_Meta">Colonna</sys:String>
     <sys:String x:Key="Str_ColCard_Hide">Nascondi colonna</sys:String>
