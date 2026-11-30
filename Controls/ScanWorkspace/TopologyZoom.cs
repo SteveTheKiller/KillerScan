@@ -30,7 +30,7 @@ namespace KillerScan.Controls
         private void TopologyScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             var presenter = TopologyScrollViewer.Template?.FindName("PART_ScrollContentPresenter", TopologyScrollViewer) as UIElement;
-            e.Handled = HandleTopologyWheel(e.Delta, Keyboard.Modifiers, e.GetPosition(presenter ?? TopologyScrollViewer));
+            e.Handled = HandleTopologyWheel(e.Delta, CurrentModifiers, e.GetPosition(presenter ?? TopologyScrollViewer));
         }
 
         private bool HandleTopologyWheel(int delta, ModifierKeys modifiers, Point pointer)

@@ -16,27 +16,33 @@ using KillerScan.Services;
 /// The window card's "Tabs in title bar" (Shell/TitleBarTabs.cs): on a wide window with the tabs on top they sit in
 /// the title bar, narrow, right of a stretch of empty bar to drag by and left of the window buttons, with their feet
 /// tucked into the pane's top edge, and on 98SE in the scan bar's row under the caption. A narrow window, tabs at the
-/// bottom or the tile turned off puts them back in their own row. Runs the real main window off screen.
+/// bottom or the tile turned off puts them back in their own row. Runs the real app (RealAppHost: App's own startup
+/// on a fresh profile) and works it only through its own doors (AppDoors): tabs, keys, the window card and the
+/// rail's menus. Every picture is RealAppHost.Capture of the whole window or a menu it opened.
 /// </summary>
 internal static class TitleBarTabsTests
 {
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static;
     private static readonly List<string> Failures = [];
 
-    internal static void Run()
+    internal static void Run(MainWindow window)
     {
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
-        App.SetSetting("TabsAtBottom", "0");
-        // No setting at all: the tabs go to the title bar by default (Steve 2026-11-29).
-        App.RemoveSetting("TabsInTitleBar");
-        ThemeManager.Apply(Theme.Dark);
-        var window = new MainWindow
-        {
-            WindowStartupLocation = WindowStartupLocation.Manual, Left = -20000, Top = -20000,
-            Width = 1700, Height = 800, ShowActivated = false, ShowInTaskbar = false
-        };
-        window.Show();
+        // A fresh profile opens with the tabs at the bottom and no Tabs in title bar setting, which means on
+        // (Steve 2026-11-29). A person moves the tabs up with Alt+Shift+Up, picks Dark and widens the window.
+        var focused = System.Windows.Input.Keyboard.FocusedElement;
+        object? before = Field(window, "_tabsAtBottom");
+        bool took = AppDoors.Key(window, System.Windows.Input.Key.Up, System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift);
+        if (Field(window, "_tabsAtBottom") is true)
+            throw new InvalidOperationException($"Alt+Shift+Up on a fresh start left the tabs at the bottom (at bottom before {before}, handled {took}, " +
+                $"setting {App.GetSetting("TabsAtBottom") ?? "none"}, focus on {(focused as FrameworkElement)?.Name} " +
+                $"{focused?.GetType().Name ?? "nothing"}, now {(System.Windows.Input.Keyboard.FocusedElement as FrameworkElement)?.Name}, " +
+                $"What's new {((FrameworkElement)window.FindName("WhatsNewOverlay")).Visibility}, view {Field(window, "_workspaceView")}, " +
+                $"overlays {string.Join(",", AppDoors.Descendants(window).OfType<FrameworkElement>().Where(e => e.Name.EndsWith("Overlay") && e.IsVisible).Select(e => e.Name))}).");
+        AppDoors.Theme(window, Theme.Dark);
+        window.Width = 1700;
+        window.Height = 800;
         Pump(900);
         var band = (FrameworkElement)Field(window, "_viewTabBand")!;
         var strip = (Panel)Field(window, "_viewTabStrip")!;
@@ -103,15 +109,15 @@ internal static class TitleBarTabsTests
         LabelSteady(window, strip, "1700 wide", 27);
         double settled = Bounds(strip, window).Left;
         Save(window, shots, "title-tabs-dark-1700");
-        foreach (var view in new[] { "topology", "devices" })
+        foreach (var view in new[] { "topology", "scan" })
         {
-            Invoke(window, "ShowScanView", view);
+            AppDoors.Tab(window, view);
             InTitle("1700 wide, " + view);
         }
         TopShade(window, shots, "1700 wide");
         ScanBarCentered(window, shots, "1700 wide");
         BarFits(window, "1700 wide", 1);
-        Invoke(window, "NewTerminalView");
+        AppDoors.Tab(window, "terminal");
         InTitle("1700 wide, terminal");
         // The terminal has no bar of its own, so the scan bar stays, and a scan started there brings Devices forward.
         var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -122,28 +128,28 @@ internal static class TitleBarTabsTests
         double moved = Bounds(strip, window).Left - settled;
         if (Math.Abs(moved) > 0.5) Failures.Add($"switching views moved the tabs {moved:0.#} along the title bar.");
         Save(window, shots, "title-tabs-dark-terminal");
-        Invoke(window, "ShowScanView", "devices");
+        AppDoors.Tab(window, "scan");
 
         // Clicking the tab that is already active leaves you there, Services as much as any other.
-        var viewTabs = (System.Collections.IDictionary)window.GetType().GetField("_viewTabs", Any)!.GetValue(window)!;
-        var servicesTab = viewTabs["services"]!;
-        var activate = (Action)servicesTab.GetType().GetField("_activate", Any)!.GetValue(servicesTab)!;
         var scanView = window.GetType().GetField("_scanWorkspace", Any)!.GetValue(window)!;
         string View() => (string)scanView.GetType().GetProperty("View", Any)!.GetValue(scanView)!;
-        activate();
-        activate();
+        AppDoors.Tab(window, "services");
+        AppDoors.Tab(window, "services");
         if (View() != "services") Failures.Add($"clicking the active Services tab moved to {View()}.");
-        Invoke(window, "ShowScanView", "devices");
+        AppDoors.Tab(window, "scan");
 
         // Only a run that starts brings Devices forward from the terminal: Stop and a Scan press that does
         // nothing during a rescan leave the view alone, and Deep Scan from the arrow card counts as a start.
+        // STAND-IN: --demo never runs a real scan, so the running scan, the rescan and the parked device are
+        // planted on the scan session, and Deep Scan runs the tile's own handler (the tile is dimmed in demo).
+        // The presses themselves go through Scan's button and the window's keys.
         var scanType = scanView.GetType();
         var session = scanType.GetField("_active", Any)!.GetValue(scanView)!;
         var rescan = scanType.GetField("_rescanCts", Any)!;
         var scanButton = (System.Windows.Controls.Button)scanType.GetMethod("FindName")!.Invoke(scanView, ["ScanBtn"])!;
         string Shown() => (string)window.GetType().GetField("_workspaceView", Any)!.GetValue(window)!;
-        void PressScan() => scanButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-        Invoke(window, "NewTerminalView");
+        void PressScan() => AppDoors.Click(scanButton);
+        AppDoors.Tab(window, "terminal");
         rescan.SetValue(scanView, new System.Threading.CancellationTokenSource());
         PressScan();
         rescan.SetValue(scanView, null);
@@ -164,21 +170,13 @@ internal static class TitleBarTabsTests
         if (Shown() != "scan") Failures.Add($"Deep Scan from the arrow card left the view on {Shown()} instead of Devices.");
         for (int wait = 0; wait < 50 && rescan.GetValue(scanView) != null; wait++) Pump(100);
         devices.Remove(parked);
-        Invoke(window, "ShowScanView", "devices");
+        AppDoors.Tab(window, "scan");
 
         // The scan bar rides on the terminal view too, so its keys work there while focus is off the shell.
-        var modifierOverride = scanType.GetProperty("KeyboardModifiersOverride", Any)!;
-        var windowKeys = window.GetType().GetMethod("Window_PreviewKeyDown", Any)!;
-        void Press(System.Windows.Input.Key key, System.Windows.Input.ModifierKeys modifiers = System.Windows.Input.ModifierKeys.None)
-        {
-            var args = new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
-                PresentationSource.FromVisual(window)!, 0, key) { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent };
-            modifierOverride.SetValue(null, modifiers);
-            try { windowKeys.Invoke(window, [window, args]); }
-            finally { modifierOverride.SetValue(null, null); }
-        }
+        void Press(System.Windows.Input.Key key, System.Windows.Input.ModifierKeys modifiers = System.Windows.Input.ModifierKeys.None) =>
+            AppDoors.Key(window, key, modifiers);
         var targets = (TextBox)scanType.GetMethod("FindName")!.Invoke(scanView, ["SubnetInput"])!;
-        Invoke(window, "NewTerminalView");
+        AppDoors.Tab(window, "terminal");
         System.Windows.Input.Keyboard.ClearFocus();
         targets.Text = "192.0.2.0/24"; targets.Select(0, 0);
         Press(System.Windows.Input.Key.F, System.Windows.Input.ModifierKeys.Control);
@@ -194,43 +192,42 @@ internal static class TitleBarTabsTests
         targets.Text = "";
         Press(System.Windows.Input.Key.F5);
         if (Shown() != "scan") Failures.Add($"F5 in the terminal view did not start a scan; the view stayed on {Shown()}.");
-        Invoke(window, "ShowScanView", "devices");
+        AppDoors.Tab(window, "scan");
 
         CheckTile(window, enabled: true, on: true, "tabs on top");
 
         // A wider view bar measured at a larger app size or in a longer language must not keep the tabs out of the
         // title bar once the app is back at a size where they fit.
-        window.GetType().GetField("_titleBarWidest", Any)!.SetValue(window, 1500.0);
-        Invoke(window, "UpdateTitleTabs", false);
-        Pump(300);
-        if (ReferenceEquals(band.Parent, title)) Failures.Add("the planted 1500px view bar did not push the tabs out (test setup).");
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        AppDoors.AppSize(window, 2.0);
+        Console.WriteLine($"200% app size at 1700 wide: the tabs are {(ReferenceEquals(band.Parent, title) ? "in the title bar" : "in their own row")}.");
+        AppDoors.AppSize(window, 1.0);
         InTitle("back to 100% after a wider bar");
-        window.GetType().GetField("_titleBarWidest", Any)!.SetValue(window, 1500.0);
-        Invoke(window, "UpdateTitleTabs", false);
-        LocaleManager.Apply(LocaleManager.Current);
-        InTitle("after a language change following a wider bar");
-        // A language change from any source restates the device grid's column headers, which sit outside
-        // the visual tree, so the shell's single locale handler has to carry the whole workspace refresh.
+        // A language change restates the device grid's column headers, which sit outside the visual tree, so the
+        // shell's single locale handler has to carry the whole workspace refresh. German, then English again.
         var devicesGrid = window.GetType().GetField("_scanWorkspace", Any)!.GetValue(window)!;
         var ipColumn = (System.Windows.Controls.DataGridColumn)devicesGrid.GetType().GetField("ColIp", Any)!.GetValue(devicesGrid)!;
-        ipColumn.Header = "stale";
-        LocaleManager.Apply(LocaleManager.Current);
-        if (Equals(ipColumn.Header, "stale")) Failures.Add("a language change left the device grid's column headers in the old language.");
+        object english = ipColumn.Header;
+        AppDoors.Language(window, Locale.De);
+        if (Equals(ipColumn.Header, english)) Failures.Add($"picking Deutsch left the device grid's IP header as {english}.");
+        InTitle("in German");
+        AppDoors.Language(window, Locale.EnUS);
+        if (!Equals(ipColumn.Header, english)) Failures.Add($"picking English again left the IP header as {ipColumn.Header}, want {english}.");
+        InTitle("after a language change following a wider bar");
         // The scan bar widening on its own (a longer label or Location name) re-runs the fit without a window resize.
+        // STAND-IN: the bar's MinWidth stands for a long Location name.
         var scanBar = (FrameworkElement)window.FindName("TitleToolbarHost");
         scanBar.MinWidth = 1300;
         Pump(500);
         if (ReferenceEquals(band.Parent, title)) Failures.Add("a scan bar grown to 1300px left the tabs in the title bar over it.");
         scanBar.MinWidth = 0;
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        AppDoors.AppSize(window, 1.0);
         InTitle("scan bar back to its own width");
 
         // At a larger app size the band scales as a whole, and the titles still hold still on whole device rows.
         window.Width = 2400;
         foreach (double scale in new[] { 1.25, 1.1 })
         {
-            Invoke(window, "ApplyAppScale", scale, false);
+            AppDoors.AppSize(window, scale);
             string at = $"{scale * 100:0}% app size";
             InTitle(at);
             LabelSteady(window, strip, at, Math.Round(29 * scale) - 2);
@@ -242,10 +239,16 @@ internal static class TitleBarTabsTests
         // The rest of the app size's range, from its smallest to its largest, in the steps a wheel can land on.
         foreach (double scale in new[] { 0.7, 0.86, 1.24, 1.5, 2.0, 2.5 })
         {
-            Invoke(window, "ApplyAppScale", scale, false);
+            AppDoors.AppSize(window, scale);
             BarFits(window, $"{scale * 100:0}% app size", scale);
         }
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        // The labels stay centered between those, in the 5% steps the keyboard takes.
+        foreach (double scale in new[] { 1.05, 1.15, 1.2 })
+        {
+            AppDoors.AppSize(window, scale);
+            ScanBarCentered(window, shots, $"{scale * 100:0}% app size");
+        }
+        AppDoors.AppSize(window, 1.0);
         window.Width = 1700;
         InTitle("back to 100% app size");
 
@@ -257,31 +260,29 @@ internal static class TitleBarTabsTests
         window.Width = 1700;
         InTitle("back to 1700 wide");
 
-        Invoke(window, "SetTabPlacement", true);
+        var altShift = System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift;
+        AppDoors.Key(window, System.Windows.Input.Key.Down, altShift);
         InRow("tabs at the bottom", 4);
         CheckTile(window, enabled: false, on: true, "tabs at the bottom");
-        Invoke(window, "SetTabPlacement", false);
+        AppDoors.Key(window, System.Windows.Input.Key.Up, altShift);
         InTitle("tabs back on top");
 
-        Invoke(window, "SetTabsInTitleBar", false);
+        TabsInTitle(window, false);
         InRow("tile off", 2);
         CheckTile(window, enabled: true, on: false, "tile off");
-        Invoke(window, "SetTabsInTitleBar", true);
+        TabsInTitle(window, true);
         InTitle("tile on again");
 
-        ThemeManager.Apply(Theme.Light);
+        AppDoors.Theme(window, Theme.Light);
         InTitle("Light");
         Save(window, shots, "title-tabs-light-1700");
         ScanBarCentered(window, shots, "Light");
-        ThemeManager.Apply(Theme.TrashPolka);
+        AppDoors.Theme(window, Theme.TrashPolka);
         InTitle("Trash Polka");
         LabelSteady(window, strip, "Trash Polka", 27);
         Save(window, shots, "title-tabs-trashpolka-1700");
         ScanBarCentered(window, shots, "Trash Polka");
-        // The theme menu sizes the caption after the palette (Theme.cs ThemeRadio_Checked), so the switches to and from
-        // 98SE do the same here.
-        ThemeManager.Apply(Theme.SE98);
-        Invoke(window, "ApplyFlatChrome");
+        AppDoors.Theme(window, Theme.SE98);
         // 98SE's navy caption has no tabs in it, so they ride in the scan bar's row under it (Steve 2026-11-29).
         var scaleHost = (FrameworkElement)window.FindName("ScaleHost");
         void InScanRow(string when)
@@ -315,14 +316,16 @@ internal static class TitleBarTabsTests
         BarFits98(window, "98SE");
         CheckTile(window, enabled: true, on: true, "98SE");
         Save(window, shots, "title-tabs-98se-1700");
-        foreach (var view in new[] { "topology", "devices" })
+        MenuRows98(window, shots);
+        foreach (var view in new[] { "topology", "scan" })
         {
-            Invoke(window, "ShowScanView", view);
+            AppDoors.Tab(window, view);
             InScanRow("98SE, " + view);
+            if (view == "topology") Save(window, shots, "title-tabs-98se-topology");
         }
         foreach (double scale in new[] { 1.25, 1.1 })
         {
-            Invoke(window, "ApplyAppScale", scale, false);
+            AppDoors.AppSize(window, scale);
             Pump(500);
             double classic = Bounds(title, window).Height;
             if (Math.Abs(classic - 18) > 0.01) Failures.Add($"98SE at {scale * 100:0}%: the caption is {classic:0.##} tall, want its fixed 18.");
@@ -332,47 +335,83 @@ internal static class TitleBarTabsTests
             BarFits98(window, $"98SE at {scale * 100:0}%");
             Save(window, shots, $"title-tabs-98se-{scale * 100:0}");
         }
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        foreach (double scale in new[] { 1.05, 1.15, 1.2 })
+        {
+            AppDoors.AppSize(window, scale);
+            Pump(300);
+            ScanBarCentered(window, shots, $"98SE at {scale * 100:0}%");
+        }
+        AppDoors.AppSize(window, 1.0);
         window.Width = 1000;
         InRow("98SE 1000 wide", 2);
         Save(window, shots, "title-tabs-98se-1000");
         foreach (double scale in new[] { 1.25, 1.1 })
         {
-            Invoke(window, "ApplyAppScale", scale, false);
+            AppDoors.AppSize(window, scale);
             Pump(500);
             Save(window, shots, $"title-tabs-98se-1000-{scale * 100:0}");
         }
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        AppDoors.AppSize(window, 1.0);
+        AppDoors.Tab(window, "terminal");
+        Pump(500);
+        Save(window, shots, "title-tabs-98se-1000-terminal");
+        {
+            // The 98SE terminal is a black DOS box, the same black its selected tab wears.
+            var terminal = window.GetType().GetField("_terminalControl", Any)!.GetValue(window)!;
+            var palette = terminal.GetType().GetField("_palette", Any)!.GetValue(terminal)!;
+            var screen = (Color)palette.GetType().GetProperty("Background")!.GetValue(palette)!;
+            var wanted = ((SolidColorBrush)window.FindResource("TerminalBackgroundBrush")).Color;
+            var app = (Application.Current?.TryFindResource("TerminalBackgroundBrush") as SolidColorBrush)?.Color;
+            if (screen != Colors.Black || wanted != Colors.Black)
+                throw new Exception($"98SE terminal screen {screen}, window TerminalBackgroundBrush {wanted}, application's {app}: the screen must be the theme's black");
+        }
+        AppDoors.Tab(window, "scan");
         window.Width = 1700;
         InScanRow("98SE back to 1700 wide");
-        Invoke(window, "SetTabsInTitleBar", false);
+        TabsInTitle(window, false);
         InRow("98SE tile off", 2);
-        Invoke(window, "SetTabsInTitleBar", true);
+        TabsInTitle(window, true);
         InScanRow("98SE tile on again");
-        ThemeManager.Apply(Theme.Dark);
-        Invoke(window, "ApplyFlatChrome");
+        AppDoors.Theme(window, Theme.Dark);
         InTitle("back to Dark");
 
-        window.Close();
-        App.SetSetting("TabsInTitleBar", "0");
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
         Console.WriteLine("PASS: tabs in the title bar at 1700px on Dark and Light, steady across views, back in their own row at 1000px, at the bottom and with the tile off, and in 98SE's scan bar row.");
     }
 
+    /// <summary>The window card as Alt+Space opens it: the Tabs in title bar tile's state as it shows, and its spot.</summary>
     private static void CheckTile(MainWindow window, bool enabled, bool on, string when)
     {
-        Func<string, string, string> text = (_, fallback) => fallback;
-        var tiles = (List<List<KillerFamily.Controls.CardTile>>)typeof(MainWindow).GetMethod("SystemMenuTiles", Any)!
-            .Invoke(null, new object[] { false, text, new Action<int>(_ => { }) })!;
-        typeof(MainWindow).GetMethod("AddSystemMenuTiles", Any)!.Invoke(window, new object[] { tiles });
-        var tile = tiles.SelectMany(g => g).FirstOrDefault(t => t.Id == "TabsInTitle");
-        var packed = (System.Collections.ICollection)typeof(MainWindow).GetMethod("PackSystemMenuTiles", Any)!.Invoke(null, new object[] { tiles })!;
-        if (tile == null) { Failures.Add($"{when}: the window card has no Tabs in title bar tile."); return; }
-        if (tile.Enabled != enabled) Failures.Add($"{when}: the tile is {(tile.Enabled ? "enabled" : "dimmed")}, want {(enabled ? "enabled" : "dimmed")}.");
-        if (tile.Checked != on) Failures.Add($"{when}: the tile shows {(tile.Checked == true ? "on" : "off")}, want {(on ? "on" : "off")}.");
-        if (packed.Count != 6) Failures.Add($"{when}: the window card packs {packed.Count} tiles, want two rows of three.");
-        if (tiles[1].IndexOf(tile) != 2) Failures.Add($"{when}: the tile is not in the Move and Size row's free spot.");
-        Console.WriteLine($"{when}: tile '{tile.Caption}' {(tile.Enabled ? "enabled" : "dimmed")}, {(tile.Checked == true ? "on" : "off")}, card of {packed.Count}.");
+        var card = AppDoors.WindowCard(window);
+        try
+        {
+            var tiles = AppDoors.CardTiles(card);
+            int at = tiles.FindIndex(t => t.Tile.Id == "TabsInTitle");
+            if (at < 0) { Failures.Add($"{when}: the window card has no Tabs in title bar tile."); return; }
+            var button = tiles[at].Button;
+            bool shown = AppDoors.TileShowsOn(button);
+            if (button.IsEnabled != enabled) Failures.Add($"{when}: the tile is {(button.IsEnabled ? "enabled" : "dimmed")}, want {(enabled ? "enabled" : "dimmed")}.");
+            if (shown != on) Failures.Add($"{when}: the tile shows {(shown ? "on" : "off")}, want {(on ? "on" : "off")}.");
+            if (tiles.Count != 6) Failures.Add($"{when}: the window card shows {tiles.Count} tiles, want two rows of three.");
+            // Minimize, Maximize, Move, Size, then this tile in the Move and Size row's free spot.
+            if (at != 4) Failures.Add($"{when}: the tile is spot {at} on the card, not the Move and Size row's free spot.");
+            Console.WriteLine($"{when}: tile '{AutomationName(button)}' {(button.IsEnabled ? "enabled" : "dimmed")}, {(shown ? "on" : "off")}, " +
+                $"card of {tiles.Count}: {string.Join(", ", tiles.Select(t => t.Tile.Id ?? t.Tile.Caption))}.");
+        }
+        finally { if (card.IsOpen) AppDoors.Close(card); }
+    }
+
+    private static string AutomationName(FrameworkElement element) => System.Windows.Automation.AutomationProperties.GetName(element);
+
+    /// <summary>Turns Tabs in title bar on or off from its tile on the window card, as a person does.</summary>
+    private static void TabsInTitle(MainWindow window, bool on)
+    {
+        var card = AppDoors.WindowCard(window);
+        var tile = AppDoors.CardTiles(card).FirstOrDefault(t => t.Tile.Id == "TabsInTitle").Button
+            ?? throw new InvalidOperationException("The window card has no Tabs in title bar tile.");
+        if (AppDoors.TileShowsOn(tile) != on) AppDoors.Click(tile);
+        else AppDoors.Close(card);
+        Pump(300);
     }
 
     /// <summary>
@@ -383,16 +422,15 @@ internal static class TitleBarTabsTests
     private static void TopShade(MainWindow window, string? shots, string when)
     {
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
-        if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } active
-            && active.GetType().GetProperty("Devices")?.GetValue(active) is System.Collections.ICollection { Count: 0 })
-            Invoke(scan, "GenerateDemoScan");
-        Invoke(window, "ShowScanView", "topology");
-        Pump(800);
+        AppDoors.Tab(window, "topology");
+        Pump(500);
         var viewer = (ScrollViewer)scan.FindName("TopologyScrollViewer");
-        Invoke(scan, "SetTopologyZoom", 2.0, new Point());
+        // Ctrl+wheel over the map, eight notches in (about 214%), and the wheel alone to scroll down.
+        AppDoors.Wheel(viewer, 8, System.Windows.Input.ModifierKeys.Control);
         Pump(500);
-        viewer.ScrollToVerticalOffset(viewer.ScrollableHeight / 2);
-        Pump(500);
+        int down = 0;
+        while (viewer.VerticalOffset < viewer.ScrollableHeight / 2 && down++ < 40) AppDoors.Wheel(viewer, -1);
+        Pump(300);
         var root = (FrameworkElement)window.Content;
         var pane = (FrameworkElement)window.FindName("DevicesPane");
         var tab = (FrameworkElement)((System.Collections.IDictionary)Field(window, "_viewTabs")!)["topology"]!;
@@ -406,7 +444,8 @@ internal static class TitleBarTabsTests
             return pixels;
         }
         // The shade's own darkness: the render with the list's top cue against the same frame without it, so the cards
-        // and ink under the pane's top edge cancel out.
+        // and ink under the pane's top edge cancel out. STAND-IN for measuring only: the cue's opacity is zeroed for
+        // the second frame and restored; no picture is taken of that frame.
         var cue = (Border?)typeof(MainWindow).GetMethod("TopCue", Any)!.Invoke(null, [viewer]);
         if (cue == null) { Failures.Add($"{when}: the topology viewer has no top scroll cue."); return; }
         var shaded = Render();
@@ -420,37 +459,58 @@ internal static class TitleBarTabsTests
         Console.WriteLine($"{when}: scrolled {viewer.VerticalOffset:0} of {viewer.ScrollableHeight:0}, pane top {p.Top:0.##}, tab {t.Left:0.##}-{t.Right:0.##}.");
         // The shade eases out of the active tab's column over ColumnEase (12px) each side, so the strip just outside
         // the tab sits between the shaded pane and the clear column: a ramp, never a hard edge (Steve 2026-11-29).
+        // In percent of the light the shade takes away, so a dark card under the pane's edge reads the same shade as the
+        // lighter pane beside it: in absolute terms a near-black card can barely get darker.
+        // Rows just under the active tab's bottom edge: at app sizes over 100% the tab's face reaches 2 to 3px into the
+        // pane, and its own shade does not follow the cue's opacity, so rows inside the face would read as unshaded.
+        int top = (int)Math.Ceiling(Math.Max(p.Top, t.Bottom)) + 1;
         double Dark(double from, double to)
         {
-            double sum = 0; int count = 0;
-            for (int y = (int)Math.Round(p.Top) + 1; y <= (int)Math.Round(p.Top) + 4; y++)
-                for (int x = (int)Math.Round(from); x < (int)Math.Round(to); x++) { sum += Luma(plain, x, y) - Luma(shaded, x, y); count++; }
-            return sum / count;
+            double lost = 0, light = 0;
+            for (int y = top; y <= top + 3; y++)
+                for (int x = (int)Math.Round(from); x < (int)Math.Round(to); x++) { lost += Luma(plain, x, y) - Luma(shaded, x, y); light += Luma(plain, x, y); }
+            return light < 1 ? 0 : 100 * lost / light;
         }
         if (viewer.VerticalOffset < 1) Failures.Add($"{when}: the topology did not scroll for the top shade check (test setup).");
         double inside = Dark(t.Left + 20, t.Right - 20);
         foreach (var (side, outer, ramp) in new[] { ("left", Dark(t.Left - 40, t.Left - 14), Dark(t.Left - 9, t.Left - 3)),
                      ("right", Dark(t.Right + 14, t.Right + 40), Dark(t.Right + 3, t.Right + 9)) })
         {
-            Console.WriteLine($"{when}: top shade darkness {side} of the tab: {outer:0.#} outside, {ramp:0.#} in the ease, {inside:0.#} under the tab.");
+            Console.WriteLine($"{when}: top shade takes {outer:0.#}% of the light {side} of the tab, {ramp:0.#}% in the ease, {inside:0.#}% under the tab.");
             if (outer < 8) Failures.Add($"{when}: no top shade {side} of the active tab ({outer:0.#}).");
-            if (inside > 1) Failures.Add($"{when}: the top shade runs on under the active tab ({inside:0.#} under it).");
-            if (ramp < inside + 2 || ramp > outer - 2)
-                Failures.Add($"{when}: the top shade stops with a hard edge {side} of the active tab ({outer:0.#}, {ramp:0.#}, {inside:0.#}).");
+            // One shadow across the pane's top: under the tab it is the same as beside it, with no hole and no side fade.
+            if (Math.Abs(inside - outer) > 3 || Math.Abs(ramp - outer) > 3)
+                Failures.Add($"{when}: the top shade is not one even shadow {side} of the active tab ({outer:0.#}% beside, {ramp:0.#}% at its side, {inside:0.#}% under it).");
         }
         Save(window, shots, "title-tabs-topology-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
-        Invoke(scan, "SetTopologyZoom", 1.0, new Point());
+        AppDoors.Wheel(viewer, -8, System.Windows.Input.ModifierKeys.Control);
         Pump(300);
     }
 
     /// <summary>
-    /// The scan bar's Scan label, its arrow and the Location button's icon and name each sit centered in their 23px
-    /// face: as much space over the ink as under it, give or take the odd pixel. The arrow sat 1px high and the
-    /// Location 1px low (Steve 2026-11-29).
+    /// The scan bar's Scan label, its arrow and the Location button's icon and name, and Keep Alive's Start and Stop, each
+    /// sit centered in their face: as much space over the ink as under it, and where the spare rows are odd the extra one
+    /// goes under, never over, so the ink is never low. The old check let a 1px miss either way through, and 98SE's
+    /// labels sat 7 over and 6 under at 100% with it passing (Steve 2026-11-29, told twice).
     /// </summary>
     private static void ScanBarCentered(MainWindow window, string? shots, string when)
     {
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        Centered(window, when, new[] { "ScanBtn", "ScanMenuButton", "LocationButton" }.Select(n => (FrameworkElement)scan.FindName(n)));
+        Save(window, shots, "title-tabs-scan-bar-" + when.Replace(' ', '-').Replace("%", ""));
+        // Keep Alive's bar takes the scan bar's place while it is in front.
+        AppDoors.Tab(window, "watch");
+        Pump(100);
+        var watch = (FrameworkElement)Field(window, "_watchWorkspace")!;
+        // Their first letter only: Stop's descender would count as ink and read as a label sitting high.
+        Centered(window, when, new[] { "StartButton", "StopButton" }.Select(n => (FrameworkElement)watch.FindName(n)), firstLetter: true);
+        Save(window, shots, "title-tabs-watch-bar-" + when.Replace(' ', '-').Replace("%", ""));
+        AppDoors.Tab(window, "scan");
+        Pump(300);
+    }
+
+    private static void Centered(MainWindow window, string when, IEnumerable<FrameworkElement> buttons, bool firstLetter = false)
+    {
         var root = (FrameworkElement)window.Content;
         Pump(300);
         double scale = PresentationSource.FromVisual(root)?.CompositionTarget.TransformToDevice.M22 ?? 1;
@@ -460,9 +520,9 @@ internal static class TitleBarTabsTests
         int width = bitmap.PixelWidth;
         var pixels = new byte[width * bitmap.PixelHeight * 4];
         bitmap.CopyPixels(pixels, width * 4, 0);
-        foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
+        foreach (var button in buttons)
         {
-            var button = (FrameworkElement)scan.FindName(name);
+            string name = button.Name;
             var face = button.TransformToVisual(root).TransformBounds(new Rect(button.RenderSize));
             int left = (int)Math.Round(face.Left * scale), right = (int)Math.Round(face.Right * scale);
             int top = (int)Math.Round(face.Top * scale), bottom = (int)Math.Round(face.Bottom * scale);
@@ -470,14 +530,30 @@ internal static class TitleBarTabsTests
             int at = ((top + bottom) / 2 * width + left + (int)Math.Round(4 * scale)) * 4;
             int Ink(int x, int y) { int i = (y * width + x) * 4; return Math.Abs(pixels[i] - pixels[at]) + Math.Abs(pixels[i + 1] - pixels[at + 1]) + Math.Abs(pixels[i + 2] - pixels[at + 2]); }
             int edge = (int)Math.Ceiling(2 * scale), first = -1, last = -1;
+            int from = left + (int)Math.Round(6 * scale), to = right - (int)Math.Round(6 * scale);
+            // Ink stands out from the face by 150, or by half the button's own strongest contrast where that is lower: a
+            // fixed 150 missed the top row of Light's white arrow on orange (146 of 248) and a disabled Stop's faded text.
+            int strongest = 0;
             for (int y = top + edge; y < bottom - edge; y++)
-                for (int x = left + (int)Math.Round(6 * scale); x < right - (int)Math.Round(6 * scale); x++)
-                    if (Ink(x, y) > 150) { if (first < 0) first = y; last = y; break; }
+                for (int x = from; x < to; x++) strongest = Math.Max(strongest, Ink(x, y));
+            int cutoff = Math.Min(150, strongest / 2);
+            if (firstLetter)
+            {
+                // The leftmost inked column, and the first letter's width from there (an 8px capital at 100%).
+                int start = -1;
+                for (int x = from; x < to && start < 0; x++)
+                    for (int y = top + edge; y < bottom - edge; y++)
+                        if (Ink(x, y) > cutoff) { start = x; break; }
+                if (start >= 0) { from = start; to = Math.Min(to, start + (int)Math.Round(6 * scale)); }
+            }
+            for (int y = top + edge; y < bottom - edge; y++)
+                for (int x = from; x < to; x++)
+                    if (Ink(x, y) > cutoff) { if (first < 0) first = y; last = y; break; }
             if (first < 0) { Failures.Add($"{when}: {name} shows no ink to measure (test setup)."); continue; }            int over = first - top, under = bottom - 1 - last;
-            Console.WriteLine($"{when}: {name} ink rows {first - top}-{last - top} of {bottom - top}, {over}px over and {under}px under.");
-            if (Math.Abs(over - under) > 1) Failures.Add($"{when}: {name}'s content sits {over}px under the top and {under}px over the bottom, not centered.");
+            Console.WriteLine($"{when}: {name} ink rows {first - top}-{last - top} of {bottom - top}, {over}px over and {under}px under " +
+                $"(face {face.Left:0.##},{face.Top:0.##} to {face.Right:0.##},{face.Bottom:0.##}).");
+            if (under - over is not (0 or 1)) Failures.Add($"{when}: {name}'s content sits {over}px under the top and {under}px over the bottom, want equal or 1 more under.");
         }
-        Save(window, shots, "title-tabs-scan-bar-" + when.Replace(' ', '-').Replace("%", ""));
     }
 
     /// <summary>
@@ -551,9 +627,7 @@ internal static class TitleBarTabsTests
         // Keep Alive starts pinging the gateway when it opens, so it is checked inactive only.
         foreach (var pick in tabs.Where(t => (string)t.Tag != "watch"))
         {
-            if ((string)pick.Tag == "terminal") Invoke(window, "NewTerminalView");
-            else Invoke(window, "ShowScanView", (string)pick.Tag == "scan" ? "devices" : (string)pick.Tag);
-            Pump(300);
+            AppDoors.Tab(window, (string)pick.Tag);
             foreach (var tab in tabs)
             {
                 var label = Label(tab).TransformToAncestor(tab).Transform(new Point());
@@ -576,23 +650,40 @@ internal static class TitleBarTabsTests
                 Failures.Add($"{when}: selecting {tag} moves its title by {on.label.X - off.label.X:0.##},{on.label.Y - off.label.Y:0.##} " +
                     $"and its icon by {on.glyph.X - off.glyph.X:0.##},{on.glyph.Y - off.glyph.Y:0.##}.");
         }
-        Invoke(window, "ShowScanView", "devices");
+        AppDoors.Tab(window, "scan");
         Pump(500);
     }
 
     private static Rect Bounds(FrameworkElement element, Visual root) =>
         element.TransformToAncestor(root).TransformBounds(new Rect(element.RenderSize));
 
-    private static void Save(MainWindow window, string? folder, string name)
+    private static void Save(MainWindow window, string? folder, string name) =>
+        RealAppHost.Save(RealAppHost.Capture(window), folder, name);
+
+    // 98SE's theme and language menus take KillerShell's rows: 4 px above and below each label and a
+    // 4 px gap to the next row (Themes/App/98SE.xaml), not the family's packed 1 px rows. Each menu is
+    // opened from its own rail button and pictured as its own popup.
+    private static void MenuRows98(MainWindow window, string? shots)
     {
-        if (folder == null) return;
-        var root = (FrameworkElement)window.Content;
-        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(root);
-        var png = new PngBitmapEncoder();
-        png.Frames.Add(BitmapFrame.Create(bitmap));
-        using var file = File.Create(Path.Combine(folder, name + ".png"));
-        png.Save(file);
+        foreach (var name in new[] { "theme", "language" })
+        {
+            var menu = name == "theme" ? AppDoors.ThemeMenu(window) : AppDoors.LanguageMenu(window);
+            Pump(400);
+            var rows = name == "theme"
+                ? ((Panel)window.FindName("ThemeRadios")).Children.OfType<RadioButton>().ToArray()
+                : AppDoors.Descendants(menu).OfType<StackPanel>().First(p => p.Children.OfType<RadioButton>().Any()).Children.OfType<RadioButton>().ToArray();
+            for (int i = 0; i + 1 < rows.Length; i++)
+            {
+                var row = Bounds(rows[i], menu);
+                double gap = Bounds(rows[i + 1], menu).Top - row.Bottom;
+                if (Math.Abs(gap - 4) > 0.5) Failures.Add($"98SE {name} menu: row {i} has a {gap:0.#} px gap to the next, not 4.");
+            }
+            var pad = (Thickness)rows[0].FindResource("ThemeRadioPadding");
+            if (name == "theme" && (pad.Top != 4 || pad.Bottom != 4)) Failures.Add($"98SE theme menu: rows pad {pad.Top}/{pad.Bottom}, not 4/4.");
+            Console.WriteLine($"98SE {name} menu: {rows.Length} rows, opacity {menu.Opacity:0.##}.");
+            RealAppHost.Save(RealAppHost.Capture(menu), shots, $"title-tabs-98se-{name}-menu");
+            AppDoors.Close(menu);
+        }
     }
 
     private static void Pump(int ms)

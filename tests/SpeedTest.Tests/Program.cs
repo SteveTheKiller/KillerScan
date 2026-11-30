@@ -29,6 +29,10 @@ internal static class Program
 
     private static async Task<int> Main(string[] args)
     {
+        // The real app's idle Trash Polka prewarm starts its own exe as a windowless cache builder. Under RealAppHost
+        // that exe is this one, so it answers the same way App.OnStartup does instead of running a suite.
+        if (KillerScan.Controls.ThemeMotif.TryRunCacheBuilder(args, KillerScan.Services.AppInfo.DisplayName) is int builderExit)
+            return builderExit;
         // Before anything touches a store: the app's data folder is a scratch folder, shared with
         // the child processes some suites start, so no test reads or writes the user's real data.
         string? owned = null;
@@ -124,7 +128,14 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--trash-polka-surfaces" })) { HistoryUiTests.Isolated = TrashPolkaSurfaceTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--footer-links" })) { HistoryUiTests.Isolated = FooterLinkTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--whats-new-card" })) { HistoryUiTests.Isolated = WhatsNewCardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
-            if (args.SequenceEqual(new[] { "--title-tabs" })) { HistoryUiTests.Isolated = TitleBarTabsTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--real-app-smoke" }))
+            {
+                string? folder = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+                if (folder is { Length: > 0 }) Directory.CreateDirectory(folder); else folder = null;
+                RealAppHost.Run(w => { RealAppHost.Save(RealAppHost.Capture(w), folder, "real-app-smoke"); Console.WriteLine($"Opened {w.ActualWidth:0}x{w.ActualHeight:0}, theme {KillerScan.Services.ThemeManager.Current}."); });
+                return 0;
+            }
+            if (args.SequenceEqual(new[] { "--title-tabs", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--site-shots" })) { HistoryUiTests.Isolated = SiteShots.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--keyboard-focus" })) { HistoryUiTests.Isolated = KeyboardFocusTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--contrast-transitions" })) { await ContrastTransitionTests.Run(); return 0; }
