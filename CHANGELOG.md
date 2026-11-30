@@ -4,6 +4,13 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.9] - Unreleased
+
+1.9.9 lines the scan bar's address box up with the buttons beside it.
+
+### Fixed
+- The scan bar's address box is the same height as Scan and the Location button again.
+
 ## [1.9.8] - 2026-11-29
 
 1.9.8 redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar, adds Swedish and Korean, and gives the topology map curved links.

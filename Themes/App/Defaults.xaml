@@ -26,10 +26,10 @@
     <Thickness x:Key="RailSeparatorMargin">0,6,0,6</Thickness>
     <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
     <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>
-    <!-- The title-bar scan bar rides in the logo row, which TitleLogoTransform draws 3px low. A -7 top
-         margin lifts its center by half that, which layout rounding lands so Scan and Location (23 tall) sit 3px clear of the title bar's
-         29 above and below (Steve 2026-11-28). -->
-    <Thickness x:Key="ScanTitleToolbarMargin">16,-7,0,0</Thickness>
+    <!-- The title-bar scan bar rides in the logo row, which TitleLogoMargin and TitleLogoTransform push down. A -6 top
+         margin cancels that, so the scan bar is centered in the title bar at every app size: Scan, Location and the
+         address box (23 tall) sit 3px clear of the 29px bar above and below. At -7 it sat a pixel high (Steve 2026-11-29). -->
+    <Thickness x:Key="ScanTitleToolbarMargin">16,-6,0,0</Thickness>
     <!-- Scan and its chevron are one split button: square where they meet, ControlCornerRadius outside. -->
     <CornerRadius x:Key="ScanSplitLeftCorners">4,0,0,4</CornerRadius>
     <CornerRadius x:Key="ScanSplitRightCorners">0,4,4,0</CornerRadius>

@@ -134,7 +134,7 @@
         Margin="1,0,6,0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
     <TextBlock x:Name="ScanMenuArrow" Text="&#xE70D;" Height="21" Padding="0,5.5,0,0"/>
 </Button>
-<TextBox x:Name="SubnetInput" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" VerticalAlignment="Center" Margin="0,2,8,2"/>
+<TextBox x:Name="SubnetInput" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" Height="23" VerticalAlignment="Center" Margin="0,2,8,2"/>
 <!-- The Location picker: the site this scan belongs to, and a click lists the Locations, this
      Location's saved scans and the Location actions (ScanWorkspace/Location.cs). -->
 <Button x:Name="LocationButton" ToolTip="{DynamicResource Str_Loc_Title}" Style="{StaticResource OutlineButton}"
