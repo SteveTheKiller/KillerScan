@@ -1004,3 +1004,193 @@ if (I18N["pt"]) Object.assign(I18N["pt"], {
   "mcp_tool_9_title": "Executar o KillerSpeed",
   "mcp_tool_9_body": "Medir download, upload, latência e jitter por meio de speed.killerscan.net."
 });
+/* 1.9.8 MCP tools 10 to 15. Later blocks win. */
+if (I18N["ru"]) Object.assign(I18N["ru"], {
+  "mcp_tools_intro": "KillerMCP открывает доступ ко всем пятнадцати командам KillerScan без интерфейса.",
+  "mcp_tool_10_title": "Список расположений", "mcp_tool_10_body": "Выводит сохранённые расположения с их идентификаторами, клиентами и последними целями сканирования.",
+  "mcp_tool_11_title": "Список истории сканирований", "mcp_tool_11_body": "Выводит сканирования, сохранённые в истории, от новых к старым, по всем расположениям или по одному.",
+  "mcp_tool_12_title": "Чтение сохранённого сканирования", "mcp_tool_12_body": "Возвращает устройства одного сохранённого запуска или то, что изменилось с момента его базового списка.",
+  "mcp_tool_13_title": "Экспорт отчёта HTML", "mcp_tool_13_body": "Сканирует сеть и сохраняет собственный отчёт KillerScan в формате HTML.",
+  "mcp_tool_14_title": "Экспорт отчёта PDF", "mcp_tool_14_body": "Сканирует сеть и сохраняет отчёт PDF с таблицей устройств.",
+  "mcp_tool_15_title": "Сохранение отчёта в заметку", "mcp_tool_15_body": "Сканирует сеть и сохраняет отчёт об устройствах как новую заметку KillerNotes."
+});
+if (I18N["it"]) Object.assign(I18N["it"], {
+  "mcp_tools_intro": "KillerMCP espone tutti e quindici i comandi senza interfaccia di KillerScan.",
+  "mcp_tool_10_title": "Elencare le posizioni", "mcp_tool_10_body": "Elencare le posizioni salvate con i loro ID, clienti e ultimi obiettivi di scansione.",
+  "mcp_tool_11_title": "Elencare la cronologia delle scansioni", "mcp_tool_11_body": "Elencare le scansioni salvate nella Cronologia, dalla più recente, di tutte le posizioni o di una sola.",
+  "mcp_tool_12_title": "Leggere una scansione salvata", "mcp_tool_12_body": "Restituire i dispositivi di un'esecuzione salvata, oppure ciò che è cambiato rispetto alla sua base.",
+  "mcp_tool_13_title": "Esportare un report HTML", "mcp_tool_13_body": "Scansionare una rete e salvare il report HTML di KillerScan.",
+  "mcp_tool_14_title": "Esportare un report PDF", "mcp_tool_14_body": "Scansionare una rete e salvare un report PDF con una tabella dei dispositivi.",
+  "mcp_tool_15_title": "Salvare il report come nota", "mcp_tool_15_body": "Scansionare una rete e salvare il report dei dispositivi come nuova nota di KillerNotes."
+});
+if (I18N["hu"]) Object.assign(I18N["hu"], {
+  "mcp_tools_intro": "A KillerMCP mind a tizenöt felület nélküli KillerScan parancsot elérhetővé teszi.",
+  "mcp_tool_10_title": "Helyek listázása", "mcp_tool_10_body": "A mentett helyek listája azonosítóikkal, ügyfeleikkel és utolsó vizsgálati céljaikkal.",
+  "mcp_tool_11_title": "Vizsgálati előzmények listázása", "mcp_tool_11_body": "Az Előzményekben mentett vizsgálatok listája a legújabbtól kezdve, minden helyről vagy egyetlen helyről.",
+  "mcp_tool_12_title": "Mentett vizsgálat beolvasása", "mcp_tool_12_body": "Egy mentett futás eszközeinek visszaadása, vagy annak, ami az alapállapot óta megváltozott.",
+  "mcp_tool_13_title": "HTML-jelentés exportálása", "mcp_tool_13_body": "Hálózat vizsgálata és a KillerScan saját HTML-jelentésének mentése.",
+  "mcp_tool_14_title": "PDF-jelentés exportálása", "mcp_tool_14_body": "Hálózat vizsgálata és egy eszköztáblázatot tartalmazó PDF-jelentés mentése.",
+  "mcp_tool_15_title": "Jelentés mentése jegyzetként", "mcp_tool_15_body": "Hálózat vizsgálata és az eszközjelentés mentése új KillerNotes jegyzetként."
+});
+if (I18N["pl"]) Object.assign(I18N["pl"], {
+  "mcp_tools_intro": "KillerMCP udostępnia wszystkie piętnaście poleceń KillerScan działających bez interfejsu.",
+  "mcp_tool_10_title": "Lista lokalizacji", "mcp_tool_10_body": "Wyświetla zapisane lokalizacje z ich identyfikatorami, klientami i ostatnimi celami skanowania.",
+  "mcp_tool_11_title": "Lista historii skanowań", "mcp_tool_11_body": "Wyświetla skanowania zapisane w Historii, od najnowszych, ze wszystkich lokalizacji lub z jednej.",
+  "mcp_tool_12_title": "Odczyt zapisanego skanowania", "mcp_tool_12_body": "Zwraca urządzenia z jednego zapisanego przebiegu albo to, co zmieniło się od jego punktu odniesienia.",
+  "mcp_tool_13_title": "Eksport raportu HTML", "mcp_tool_13_body": "Skanuje sieć i zapisuje własny raport HTML programu KillerScan.",
+  "mcp_tool_14_title": "Eksport raportu PDF", "mcp_tool_14_body": "Skanuje sieć i zapisuje raport PDF z tabelą urządzeń.",
+  "mcp_tool_15_title": "Zapis raportu jako notatki", "mcp_tool_15_body": "Skanuje sieć i zapisuje raport urządzeń jako nową notatkę KillerNotes."
+});
+if (I18N["cs"]) Object.assign(I18N["cs"], {
+  "mcp_tools_intro": "KillerMCP zpřístupňuje všech patnáct příkazů KillerScan bez rozhraní.",
+  "mcp_tool_10_title": "Seznam umístění", "mcp_tool_10_body": "Vypíše uložená umístění s jejich ID, zákazníky a posledními cíli skenování.",
+  "mcp_tool_11_title": "Seznam historie skenování", "mcp_tool_11_body": "Vypíše skenování uložená v Historii od nejnovějšího, ze všech umístění nebo z jednoho.",
+  "mcp_tool_12_title": "Čtení uloženého skenování", "mcp_tool_12_body": "Vrátí zařízení jednoho uloženého běhu nebo to, co se změnilo od jeho výchozího stavu.",
+  "mcp_tool_13_title": "Export zprávy HTML", "mcp_tool_13_body": "Prohledá síť a uloží vlastní zprávu HTML aplikace KillerScan.",
+  "mcp_tool_14_title": "Export zprávy PDF", "mcp_tool_14_body": "Prohledá síť a uloží zprávu PDF s tabulkou zařízení.",
+  "mcp_tool_15_title": "Uložení zprávy jako poznámky", "mcp_tool_15_body": "Prohledá síť a uloží zprávu o zařízeních jako novou poznámku KillerNotes."
+});
+if (I18N["es"]) Object.assign(I18N["es"], {
+  "mcp_tools_intro": "KillerMCP ofrece los quince comandos sin interfaz de KillerScan.",
+  "mcp_tool_10_title": "Listar ubicaciones", "mcp_tool_10_body": "Listar las ubicaciones guardadas con sus ID, clientes y últimos destinos de escaneo.",
+  "mcp_tool_11_title": "Listar el historial de escaneos", "mcp_tool_11_body": "Listar los escaneos guardados en el Historial, del más reciente al más antiguo, de todas las ubicaciones o de una.",
+  "mcp_tool_12_title": "Leer un escaneo guardado", "mcp_tool_12_body": "Devolver los dispositivos de una ejecución guardada, o lo que cambió desde su referencia.",
+  "mcp_tool_13_title": "Exportar un informe HTML", "mcp_tool_13_body": "Escanear una red y guardar el informe HTML propio de KillerScan.",
+  "mcp_tool_14_title": "Exportar un informe PDF", "mcp_tool_14_body": "Escanear una red y guardar un informe PDF con una tabla de dispositivos.",
+  "mcp_tool_15_title": "Guardar el informe como nota", "mcp_tool_15_body": "Escanear una red y guardar el informe de dispositivos como una nueva nota de KillerNotes."
+});
+if (I18N["de"]) Object.assign(I18N["de"], {
+  "mcp_tools_intro": "KillerMCP stellt alle fünfzehn KillerScan-Befehle ohne Oberfläche bereit.",
+  "mcp_tool_10_title": "Standorte auflisten", "mcp_tool_10_body": "Die gespeicherten Standorte mit ihren IDs, Kunden und letzten Scanzielen auflisten.",
+  "mcp_tool_11_title": "Scanverlauf auflisten", "mcp_tool_11_body": "Die im Verlauf gespeicherten Scans auflisten, neueste zuerst, für alle Standorte oder für einen.",
+  "mcp_tool_12_title": "Gespeicherten Scan lesen", "mcp_tool_12_body": "Die Geräte eines gespeicherten Laufs zurückgeben, oder was sich seit seiner Basislinie geändert hat.",
+  "mcp_tool_13_title": "HTML-Bericht exportieren", "mcp_tool_13_body": "Ein Netzwerk scannen und den eigenen HTML-Bericht von KillerScan speichern.",
+  "mcp_tool_14_title": "PDF-Bericht exportieren", "mcp_tool_14_body": "Ein Netzwerk scannen und einen PDF-Bericht mit einer Gerätetabelle speichern.",
+  "mcp_tool_15_title": "Bericht als Notiz speichern", "mcp_tool_15_body": "Ein Netzwerk scannen und den Gerätebericht als neue KillerNotes-Notiz speichern."
+});
+if (I18N["fr"]) Object.assign(I18N["fr"], {
+  "mcp_tools_intro": "KillerMCP expose les quinze commandes sans interface de KillerScan.",
+  "mcp_tool_10_title": "Lister les emplacements", "mcp_tool_10_body": "Lister les emplacements enregistrés avec leurs identifiants, leurs clients et leurs dernières cibles d'analyse.",
+  "mcp_tool_11_title": "Lister l'historique des analyses", "mcp_tool_11_body": "Lister les analyses enregistrées dans l'Historique, de la plus récente à la plus ancienne, pour tous les emplacements ou pour un seul.",
+  "mcp_tool_12_title": "Lire une analyse enregistrée", "mcp_tool_12_body": "Renvoyer les appareils d'une exécution enregistrée, ou ce qui a changé depuis sa référence.",
+  "mcp_tool_13_title": "Exporter un rapport HTML", "mcp_tool_13_body": "Analyser un réseau et enregistrer le rapport HTML propre à KillerScan.",
+  "mcp_tool_14_title": "Exporter un rapport PDF", "mcp_tool_14_body": "Analyser un réseau et enregistrer un rapport PDF avec un tableau des appareils.",
+  "mcp_tool_15_title": "Enregistrer le rapport en note", "mcp_tool_15_body": "Analyser un réseau et enregistrer le rapport des appareils comme nouvelle note KillerNotes."
+});
+if (I18N["tr"]) Object.assign(I18N["tr"], {
+  "mcp_tools_intro": "KillerMCP, arayüzsüz on beş KillerScan komutunun tamamını sunar.",
+  "mcp_tool_10_title": "Konumları listeleme", "mcp_tool_10_body": "Kayıtlı konumları kimlikleri, müşterileri ve son tarama hedefleriyle listeler.",
+  "mcp_tool_11_title": "Tarama geçmişini listeleme", "mcp_tool_11_body": "Geçmiş'e kaydedilen taramaları en yeniden başlayarak, tüm konumlardan veya tek bir konumdan listeler.",
+  "mcp_tool_12_title": "Kayıtlı taramayı okuma", "mcp_tool_12_body": "Kayıtlı bir çalıştırmanın cihazlarını ya da temel çizgisinden bu yana nelerin değiştiğini döndürür.",
+  "mcp_tool_13_title": "HTML raporu dışa aktarma", "mcp_tool_13_body": "Bir ağı tarar ve KillerScan'in kendi HTML raporunu kaydeder.",
+  "mcp_tool_14_title": "PDF raporu dışa aktarma", "mcp_tool_14_body": "Bir ağı tarar ve cihaz tablosu içeren bir PDF raporu kaydeder.",
+  "mcp_tool_15_title": "Raporu not olarak kaydetme", "mcp_tool_15_body": "Bir ağı tarar ve cihaz raporunu yeni bir KillerNotes notu olarak kaydeder."
+});
+if (I18N["zh"]) Object.assign(I18N["zh"], {
+  "mcp_tools_intro": "KillerMCP 提供 KillerScan 全部十五個無介面命令。",
+  "mcp_tool_10_title": "列出位置", "mcp_tool_10_body": "列出已儲存的位置，以及其 ID、客戶和上次掃描目標。",
+  "mcp_tool_11_title": "列出掃描歷史記錄", "mcp_tool_11_body": "列出儲存在歷史記錄中的掃描，最新的在前，可涵蓋所有位置或單一位置。",
+  "mcp_tool_12_title": "讀取已儲存的掃描", "mcp_tool_12_body": "傳回某次已儲存執行的裝置，或自其基準以來的變更。",
+  "mcp_tool_13_title": "匯出 HTML 報告", "mcp_tool_13_body": "掃描網路並儲存 KillerScan 本身的 HTML 報告。",
+  "mcp_tool_14_title": "匯出 PDF 報告", "mcp_tool_14_body": "掃描網路並儲存含裝置表格的 PDF 報告。",
+  "mcp_tool_15_title": "將報告儲存為筆記", "mcp_tool_15_body": "掃描網路並將裝置報告儲存為新的 KillerNotes 筆記。"
+});
+if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {
+  "mcp_tools_intro": "KillerMCP 提供 KillerScan 全部十五个无界面命令。",
+  "mcp_tool_10_title": "列出位置", "mcp_tool_10_body": "列出已保存的位置，以及其 ID、客户和上次扫描目标。",
+  "mcp_tool_11_title": "列出扫描历史记录", "mcp_tool_11_body": "列出保存在历史记录中的扫描，最新的在前，可涵盖所有位置或单个位置。",
+  "mcp_tool_12_title": "读取已保存的扫描", "mcp_tool_12_body": "返回某次已保存运行的设备，或自其基线以来的变化。",
+  "mcp_tool_13_title": "导出 HTML 报告", "mcp_tool_13_body": "扫描网络并保存 KillerScan 自己的 HTML 报告。",
+  "mcp_tool_14_title": "导出 PDF 报告", "mcp_tool_14_body": "扫描网络并保存带设备表格的 PDF 报告。",
+  "mcp_tool_15_title": "将报告保存为笔记", "mcp_tool_15_body": "扫描网络并将设备报告保存为新的 KillerNotes 笔记。"
+});
+if (I18N["bn"]) Object.assign(I18N["bn"], {
+  "mcp_tools_intro": "KillerMCP, KillerScan-এর ইন্টারফেসবিহীন পনেরোটি কমান্ডের সবগুলো দেয়।",
+  "mcp_tool_10_title": "অবস্থানের তালিকা", "mcp_tool_10_body": "সংরক্ষিত অবস্থানগুলো তাদের আইডি, গ্রাহক ও সর্বশেষ স্ক্যান লক্ষ্যসহ তালিকাভুক্ত করে।",
+  "mcp_tool_11_title": "স্ক্যান ইতিহাসের তালিকা", "mcp_tool_11_body": "ইতিহাসে সংরক্ষিত স্ক্যানগুলো, নতুনগুলো আগে, সব অবস্থান থেকে বা একটি থেকে তালিকাভুক্ত করে।",
+  "mcp_tool_12_title": "সংরক্ষিত স্ক্যান পড়া", "mcp_tool_12_body": "একটি সংরক্ষিত রানের ডিভাইস, অথবা তার বেসলাইনের পর থেকে কী বদলেছে, তা ফেরত দেয়।",
+  "mcp_tool_13_title": "HTML রিপোর্ট এক্সপোর্ট", "mcp_tool_13_body": "একটি নেটওয়ার্ক স্ক্যান করে KillerScan-এর নিজস্ব HTML রিপোর্ট সংরক্ষণ করে।",
+  "mcp_tool_14_title": "PDF রিপোর্ট এক্সপোর্ট", "mcp_tool_14_body": "একটি নেটওয়ার্ক স্ক্যান করে ডিভাইস টেবিলসহ একটি PDF রিপোর্ট সংরক্ষণ করে।",
+  "mcp_tool_15_title": "রিপোর্ট নোট হিসেবে সংরক্ষণ", "mcp_tool_15_body": "একটি নেটওয়ার্ক স্ক্যান করে ডিভাইস রিপোর্টটি নতুন KillerNotes নোট হিসেবে সংরক্ষণ করে।"
+});
+if (I18N["ja"]) Object.assign(I18N["ja"], {
+  "mcp_tools_intro": "KillerMCP は、画面なしで動く KillerScan の 15 のコマンドすべてを提供します。",
+  "mcp_tool_10_title": "場所の一覧", "mcp_tool_10_body": "保存済みの場所を、ID、顧客、最後のスキャン対象とともに一覧表示します。",
+  "mcp_tool_11_title": "スキャン履歴の一覧", "mcp_tool_11_body": "履歴に保存されたスキャンを新しい順に、すべての場所または 1 つの場所について一覧表示します。",
+  "mcp_tool_12_title": "保存済みスキャンの読み取り", "mcp_tool_12_body": "保存済みの 1 回分の実行のデバイス、またはその基準からの変化を返します。",
+  "mcp_tool_13_title": "HTML レポートのエクスポート", "mcp_tool_13_body": "ネットワークをスキャンし、KillerScan 独自の HTML レポートを保存します。",
+  "mcp_tool_14_title": "PDF レポートのエクスポート", "mcp_tool_14_body": "ネットワークをスキャンし、デバイス表を含む PDF レポートを保存します。",
+  "mcp_tool_15_title": "レポートをノートとして保存", "mcp_tool_15_body": "ネットワークをスキャンし、デバイス レポートを新しい KillerNotes のノートとして保存します。"
+});
+if (I18N["kk"]) Object.assign(I18N["kk"], {
+  "mcp_tools_intro": "KillerMCP интерфейссіз он бес KillerScan пәрменінің бәрін ұсынады.",
+  "mcp_tool_10_title": "Орындар тізімі", "mcp_tool_10_body": "Сақталған орындарды олардың ID-лерімен, клиенттерімен және соңғы сканерлеу мақсаттарымен тізімдейді.",
+  "mcp_tool_11_title": "Сканерлеу тарихының тізімі", "mcp_tool_11_body": "Тарихта сақталған сканерлеулерді ең жаңасынан бастап, барлық орыннан немесе біреуінен тізімдейді.",
+  "mcp_tool_12_title": "Сақталған сканерлеуді оқу", "mcp_tool_12_body": "Бір сақталған іске қосудың құрылғыларын немесе оның базалық тізімінен бері не өзгергенін қайтарады.",
+  "mcp_tool_13_title": "HTML есебін экспорттау", "mcp_tool_13_body": "Желіні сканерлеп, KillerScan-ның өз HTML есебін сақтайды.",
+  "mcp_tool_14_title": "PDF есебін экспорттау", "mcp_tool_14_body": "Желіні сканерлеп, құрылғылар кестесі бар PDF есебін сақтайды.",
+  "mcp_tool_15_title": "Есепті жазба ретінде сақтау", "mcp_tool_15_body": "Желіні сканерлеп, құрылғылар есебін жаңа KillerNotes жазбасы ретінде сақтайды."
+});
+if (I18N["vi"]) Object.assign(I18N["vi"], {
+  "mcp_tools_intro": "KillerMCP cung cấp cả mười lăm lệnh không giao diện của KillerScan.",
+  "mcp_tool_10_title": "Liệt kê vị trí", "mcp_tool_10_body": "Liệt kê các vị trí đã lưu cùng ID, khách hàng và mục tiêu quét gần nhất của chúng.",
+  "mcp_tool_11_title": "Liệt kê lịch sử quét", "mcp_tool_11_body": "Liệt kê các lần quét đã lưu trong Lịch sử, mới nhất trước, từ mọi vị trí hoặc từ một vị trí.",
+  "mcp_tool_12_title": "Đọc một lần quét đã lưu", "mcp_tool_12_body": "Trả về các thiết bị của một lần chạy đã lưu, hoặc những gì đã thay đổi kể từ danh sách cơ sở của nó.",
+  "mcp_tool_13_title": "Xuất báo cáo HTML", "mcp_tool_13_body": "Quét một mạng và lưu báo cáo HTML riêng của KillerScan.",
+  "mcp_tool_14_title": "Xuất báo cáo PDF", "mcp_tool_14_body": "Quét một mạng và lưu một báo cáo PDF có bảng thiết bị.",
+  "mcp_tool_15_title": "Lưu báo cáo thành ghi chú", "mcp_tool_15_body": "Quét một mạng và lưu báo cáo thiết bị thành một ghi chú KillerNotes mới."
+});
+if (I18N["uk"]) Object.assign(I18N["uk"], {
+  "mcp_tools_intro": "KillerMCP відкриває доступ до всіх п’ятнадцяти команд KillerScan без інтерфейсу.",
+  "mcp_tool_10_title": "Список розташувань", "mcp_tool_10_body": "Показує збережені розташування з їхніми ідентифікаторами, клієнтами та останніми цілями сканування.",
+  "mcp_tool_11_title": "Список історії сканувань", "mcp_tool_11_body": "Показує сканування, збережені в історії, від новіших до старіших, з усіх розташувань або з одного.",
+  "mcp_tool_12_title": "Читання збереженого сканування", "mcp_tool_12_body": "Повертає пристрої одного збереженого запуску або те, що змінилося від його базового списку.",
+  "mcp_tool_13_title": "Експорт звіту HTML", "mcp_tool_13_body": "Сканує мережу й зберігає власний звіт KillerScan у форматі HTML.",
+  "mcp_tool_14_title": "Експорт звіту PDF", "mcp_tool_14_body": "Сканує мережу й зберігає звіт PDF із таблицею пристроїв.",
+  "mcp_tool_15_title": "Збереження звіту як нотатки", "mcp_tool_15_body": "Сканує мережу й зберігає звіт про пристрої як нову нотатку KillerNotes."
+});
+if (I18N["nb"]) Object.assign(I18N["nb"], {
+  "mcp_tools_intro": "KillerMCP gir tilgang til alle de femten KillerScan-kommandoene uten grensesnitt.",
+  "mcp_tool_10_title": "List steder", "mcp_tool_10_body": "List de lagrede stedene med ID-er, kunder og siste skannemål.",
+  "mcp_tool_11_title": "List skanneloggen", "mcp_tool_11_body": "List skanningene som er lagret i loggen, nyeste først, fra alle steder eller fra ett.",
+  "mcp_tool_12_title": "Les en lagret skanning", "mcp_tool_12_body": "Returner enhetene fra én lagret kjøring, eller det som har endret seg siden grunnlinjen.",
+  "mcp_tool_13_title": "Eksporter en HTML-rapport", "mcp_tool_13_body": "Skann et nettverk og lagre KillerScans egen HTML-rapport.",
+  "mcp_tool_14_title": "Eksporter en PDF-rapport", "mcp_tool_14_body": "Skann et nettverk og lagre en PDF-rapport med en enhetstabell.",
+  "mcp_tool_15_title": "Lagre rapporten som notat", "mcp_tool_15_body": "Skann et nettverk og lagre enhetsrapporten som et nytt KillerNotes-notat."
+});
+if (I18N["pt"]) Object.assign(I18N["pt"], {
+  "mcp_tools_intro": "O KillerMCP disponibiliza os quinze comandos sem interface do KillerScan.",
+  "mcp_tool_10_title": "Listar locais", "mcp_tool_10_body": "Listar os locais salvos com seus IDs, clientes e últimos destinos de varredura.",
+  "mcp_tool_11_title": "Listar o histórico de varreduras", "mcp_tool_11_body": "Listar as varreduras salvas no Histórico, da mais recente para a mais antiga, de todos os locais ou de um só.",
+  "mcp_tool_12_title": "Ler uma varredura salva", "mcp_tool_12_body": "Retornar os dispositivos de uma execução salva, ou o que mudou desde a sua base.",
+  "mcp_tool_13_title": "Exportar um relatório HTML", "mcp_tool_13_body": "Escanear uma rede e salvar o relatório HTML próprio do KillerScan.",
+  "mcp_tool_14_title": "Exportar um relatório PDF", "mcp_tool_14_body": "Escanear uma rede e salvar um relatório PDF com uma tabela de dispositivos.",
+  "mcp_tool_15_title": "Salvar o relatório como nota", "mcp_tool_15_body": "Escanear uma rede e salvar o relatório de dispositivos como uma nova nota do KillerNotes."
+});
+if (I18N["sl"]) Object.assign(I18N["sl"], {
+  "mcp_tools_intro": "KillerMCP ponuja vseh petnajst ukazov KillerScan brez grafičnega vmesnika.",
+  "mcp_tool_10_title": "Izpiši lokacije", "mcp_tool_10_body": "Izpiši shranjene lokacije z njihovimi ID-ji, strankami in zadnjimi cilji pregleda.",
+  "mcp_tool_11_title": "Izpiši zgodovino pregledov", "mcp_tool_11_body": "Izpiši preglede, shranjene v Zgodovini, od najnovejšega naprej, za vse lokacije ali za eno.",
+  "mcp_tool_12_title": "Preberi shranjeni pregled", "mcp_tool_12_body": "Vrni naprave enega shranjenega zagona ali to, kar se je spremenilo od njegovega osnovnega stanja.",
+  "mcp_tool_13_title": "Izvozi poročilo HTML", "mcp_tool_13_body": "Preglej omrežje in shrani lastno poročilo HTML programa KillerScan.",
+  "mcp_tool_14_title": "Izvozi poročilo PDF", "mcp_tool_14_body": "Preglej omrežje in shrani poročilo PDF s tabelo naprav.",
+  "mcp_tool_15_title": "Shrani poročilo kot zapisek", "mcp_tool_15_body": "Preglej omrežje in shrani poročilo o napravah kot nov zapisek KillerNotes."
+});
+if (I18N["sv"]) Object.assign(I18N["sv"], {
+  "mcp_tools_intro": "KillerMCP erbjuder alla femton huvudlösa KillerScan-kommandon.",
+  "mcp_tool_10_title": "Lista platser", "mcp_tool_10_body": "Lista de sparade platserna med deras ID, kunder och senaste skanningsmål.",
+  "mcp_tool_11_title": "Lista skanningshistorik", "mcp_tool_11_body": "Lista skanningarna som sparats i Historik, nyaste först, från alla platser eller från en.",
+  "mcp_tool_12_title": "Läs en sparad skanning", "mcp_tool_12_body": "Returnera enheterna från en sparad körning, eller vad som har ändrats sedan dess baslinje.",
+  "mcp_tool_13_title": "Exportera en HTML-rapport", "mcp_tool_13_body": "Skanna ett nätverk och spara KillerScans egen HTML-rapport.",
+  "mcp_tool_14_title": "Exportera en PDF-rapport", "mcp_tool_14_body": "Skanna ett nätverk och spara en PDF-rapport med en enhetstabell.",
+  "mcp_tool_15_title": "Spara rapporten som anteckning", "mcp_tool_15_body": "Skanna ett nätverk och spara enhetsrapporten som en ny KillerNotes-anteckning."
+});
+if (I18N["ko"]) Object.assign(I18N["ko"], {
+  "mcp_tools_intro": "KillerMCP는 화면 없이 실행되는 KillerScan 명령 15개를 모두 제공합니다.",
+  "mcp_tool_10_title": "위치 목록", "mcp_tool_10_body": "저장된 위치를 ID, 고객, 마지막 스캔 대상과 함께 나열합니다.",
+  "mcp_tool_11_title": "스캔 기록 목록", "mcp_tool_11_body": "기록에 저장된 스캔을 최신순으로, 모든 위치 또는 한 위치에 대해 나열합니다.",
+  "mcp_tool_12_title": "저장된 스캔 읽기", "mcp_tool_12_body": "저장된 실행 하나의 장치 또는 그 기준선 이후 바뀐 내용을 반환합니다.",
+  "mcp_tool_13_title": "HTML 보고서 내보내기", "mcp_tool_13_body": "네트워크를 스캔하고 KillerScan 자체 HTML 보고서를 저장합니다.",
+  "mcp_tool_14_title": "PDF 보고서 내보내기", "mcp_tool_14_body": "네트워크를 스캔하고 장치 표가 포함된 PDF 보고서를 저장합니다.",
+  "mcp_tool_15_title": "보고서를 메모로 저장", "mcp_tool_15_body": "네트워크를 스캔하고 장치 보고서를 새 KillerNotes 메모로 저장합니다."
+});

@@ -152,9 +152,9 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 
 <h2 class="help-cat" id="getting-started" data-i18n="help_start">Getting started</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="help_scan_title">Run your first scan</span><span class="kbd">F5</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="help_scan_steps">Run KillerScan, review the detected subnet in the target box, then click Scan or press F5. Enter in the target box also starts or stops a scan. Use Deep Scan after discovery for more port and fingerprint checks, or select devices and press Ctrl+R.</p>
+<p data-i18n="help_scan_steps">Run KillerScan, review the detected subnet in the target box, then click Scan or press F5. Enter in the target box also starts or stops a scan. After discovery, choose Deep Scan from the arrow beside Scan for more port and fingerprint checks, or select devices and press Ctrl+R.</p>
 <p data-i18n="help_scan_targets">Targets accept IPv4 addresses, CIDR subnets and ranges, such as <code>192.168.1.10</code>, <code>192.168.1.0/24</code> or <code>192.168.1.10-50</code>. Separate targets with commas, semicolons or new lines. The combined limit is 65,536 addresses before deduplication. Hostnames and IPv6 are not accepted as scan targets.</p>
-<p data-i18n="help_filter">Ctrl+Shift+F opens the results filter. Ctrl+F returns to targets. Click a column heading to sort. Device types are estimates; a device's right-click menu lets you set its type, name or trust state. Sleeping devices, firewalls and isolated networks can hide hosts or their MAC addresses.</p>
+<p data-i18n="help_filter">Ctrl+Shift+F opens the results filter. Ctrl+F returns to targets. Click a column heading to sort. Device types are estimates; a device's right-click menu lets you set its type, name or approval. Sleeping devices, firewalls and isolated networks can hide hosts or their MAC addresses.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="help_cards_title">Cards and right-click menus</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="help_cards">Right-click a device, a service, a Location, a saved scan, a History row or the terminal, and a card opens. It names what you clicked over a grid of tiles, one per action, with the action's keyboard shortcut on the tile and in its tooltip. Lists such as Access, Set Device Type and the zoom steps open beside their tile.</p>
@@ -169,13 +169,13 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <p data-i18n="help_themes_trash_p2">The ink is fainter behind the Devices and Services tables and the terminal, so every row stays readable, and a selected row shows light text in every accent. Under a Windows high contrast theme, the ink steps aside for the system colors.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="help_install_title">Installation and vendor updates</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="help_install">Run portable or click Install. Per-user installation is the default; all-users installation requires administrator permission. Windows must provide .NET Framework 4.8. Remove an installed copy through Windows Installed apps. Standalone setup dialogs use black/orange; dialogs inside the app follow its active theme.</p>
-<p data-i18n="help_vendor">Open About with F12 to check for app updates or refresh the vendor database. Vendor lookups work offline; refreshing the database requires internet access. The app uses the larger of its bundled and locally refreshed lists.</p>
+<p data-i18n="help_install">Run the .exe directly, or click PORTABLE on the status bar to install. Per-user installation is the default; all-users installation requires administrator permission. Windows must provide .NET Framework 4.8. Remove an installed copy through Windows Installed apps. Standalone setup dialogs use black/orange; dialogs inside the app follow its active theme.</p>
+<p data-i18n="help_vendor">Open About with F12 to check for app updates. Refresh the vendor database from App Settings (Ctrl+,). Vendor lookups work offline; refreshing the database requires internet access. The app uses the larger of its bundled and locally refreshed lists.</p>
 </div></div></div>
 <h2 class="help-cat" id="views" data-i18n="tk_views_nav">The five views</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_views_title">The five views</span><span class="kbd">F6-F10</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_views_intro">The buttons on the right of the toolbar are permanent views rather than windows that come and go. Each one keeps its own state while you work in the others, so moving from a scan to a topology picture and back does not throw anything away.</p>
-<p data-i18n="tk_views_intro_p2">Right-click the view buttons to change their icon size or move their captions. When the window is too narrow for all of them, the view buttons overflow into a menu instead of the input bar being squeezed.</p>
+<p data-i18n="tk_views_intro">The five tabs along the page are permanent views, not windows that come and go. Each one keeps its own state while you work in the others, so moving from a scan to a topology picture and back does not throw anything away.</p>
+<p data-i18n="tk_views_intro_p2">Right-click the tabs to put them on top or at the bottom (Alt+Shift+Up and Alt+Shift+Down). With the tabs on top and a wide enough window, they move into the title bar; Tabs in title bar on the window menu (Alt+Space) turns that off. Under 98SE they sit in the scan bar's row. On a narrow window they keep their own row.</p>
 <table class="spec-table"><tr><th data-i18n="tk_views_col_view">View</th><th data-i18n="tk_views_col_for">What it is for</th></tr>
 <tr><td data-i18n="tk_views_scan">Devices</td><td data-i18n="tk_views_scan_d">The results table: every device found, with its address, name, hardware ID, maker, type, and open ports.</td></tr>
 <tr><td data-i18n="tk_svc_title">Services view</td><td data-i18n="f_services_d">F7 shows one row per open port rather than per device. Find which devices offer a service, sort or filter the list, and export it as CSV.</td></tr>
@@ -183,7 +183,7 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <tr><td data-i18n="tk_views_ka">Keep Alive</td><td data-i18n="tk_views_ka_d">A continuous watch on up to sixteen addresses, each with its own latency graph, checks, and event log.</td></tr>
 <tr><td data-i18n="tk_views_term">Terminal</td><td data-i18n="tk_views_term_d">A real terminal running PowerShell, ping, or SSH inside the app, using the Windows console engine.</td></tr>
 </table>
-<p data-i18n="tk_views_sidebar">Scan history and scan profiles are not views. They share a sidebar that slides out from the icon rail on the left, resizes by dragging its edge, and cross-fades between the two sections.</p>
+<p data-i18n="tk_views_sidebar">Scan history and Locations are not views. They share a sidebar that slides out from the icon rail on the left, resizes by dragging its edge, and cross-fades between the two sections.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_svc_title">Services view</span><span class="kbd">F7</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="tk_svc_body"><b>F7</b> turns the results inside out. Instead of one row per device listing its ports, you get one row per open port: the service, the port number, and the device it belongs to, with its name, address and type.</p>
@@ -220,32 +220,33 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <h2 class="help-cat" id="topology" data-i18n="tk_topo_nav">Topology</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_topo_title">Topology</span><span class="kbd">F8</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="tk_topo_intro"><b>F8</b> draws the scan as a picture. It is worth being straight about what that picture is: KillerScan does not interrogate your switches, so it is not a cable map.</p>
-<p data-i18n="tk_topo_intro_p2">Nothing here depends on CDP, LLDP, or a managed switch admitting anything. It takes what the scan already knows, works out which device is your gateway, which is you, and which is your DNS server, and draws every other device as a spoke off the local network in the middle.</p>
+<p data-i18n="tk_topo_intro_p2">Nothing here depends on CDP, LLDP, or a managed switch admitting anything. It takes what the scan already knows, works out which device is your gateway, which is you, and which is your DNS server, and draws every other device around the local network card in the pattern you choose.</p>
 <p data-i18n="tk_topo_intro_p3">Where the DNS server is the gateway, it is drawn once rather than twice.</p>
+<p data-i18n="tk_topo_settings">Topology settings set the Pattern (Hierarchy, Radial, Ring or Grid), the Orientation (top to bottom, bottom to top, left to right or right to left), Box size, font and font size, and Line style. Straight lines are dotted and run card to card; Curved lines are solid and bend around cards. Show connections turns the lines off, and Reset restores the defaults. The map opens at 100%, centered; drag the background to pan.</p>
 <p data-i18n="tk_topo_boxes">Every device is a box you can pick up and move. Click to select, Ctrl+click to add to the selection, and drag any selected box to move the whole selection together.</p>
-<p data-i18n="tk_topo_boxes_p2">Boxes are held inside the canvas, and the dashed connector to the middle is redrawn as you drag rather than after you let go, so it stays attached. Selection is shared with the results table, so a box you select in the picture is the row that is selected when you switch back.</p>
+<p data-i18n="tk_topo_boxes_p2">Boxes are held inside the canvas, and their lines are redrawn as you drag rather than after you let go, so they stay attached. Selection is shared with the results table, so a box you select in the picture is the row that is selected when you switch back.</p>
 <p data-i18n="tk_topo_boxes_p3">Right-click a box for the same device menu the table gives you. Typing in the toolbar filter filters the picture too, so you can draw only the printers, or only one vendor.</p>
 <p data-i18n="tk_topo_positions">Positions you set are remembered by address for as long as the app is open, so changing the filter or refreshing the view does not shuffle your layout back. Starting a new scan or switching arrangement clears them, because both make the old positions meaningless.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_topo_modes_title">The four arrangements</span><span class="kbd">Ctrl+G</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_topo_modes_intro">Cycle them with <b>Ctrl+G</b> or pick one directly with <b>Ctrl+1</b> through <b>Ctrl+4</b>. Your choice is remembered between runs. The button is icon-only and stays where it is once used.</p>
+<p data-i18n="tk_topo_modes_intro">Pick the order (Role, Type, IP or Vendor) on the Topology settings card, with <b>Ctrl+1</b> to <b>Ctrl+4</b>, or cycle through them with <b>Ctrl+G</b>. Your choice is remembered between runs.</p>
 <table class="spec-table"><tr><th data-i18n="tk_topo_modes_col">Arrangement</th><th data-i18n="tk_topo_modes_col2">How it groups</th></tr>
 <tr><td data-i18n="tk_topo_role">Role</td><td data-i18n="tk_topo_role_d">The default. Five bands in order of how much they matter on a strange network: network gear first, then servers, hypervisors and NAS, then workstations and phones, then printers, cameras, IoT and media devices, then everything else. Inside a band, devices sit by type and then by address.</td></tr>
 <tr><td data-i18n="tk_topo_type">Type</td><td data-i18n="tk_topo_type_d">One group per device type, alphabetically, then by address.</td></tr>
 <tr><td data-i18n="tk_topo_ip">IP</td><td data-i18n="tk_topo_ip_d">No grouping at all. A plain grid in address order, which is the fastest way to spot a gap or a device sitting somewhere it should not be.</td></tr>
 <tr><td data-i18n="tk_topo_vendor">Vendor</td><td data-i18n="tk_topo_vendor_d">One group per maker, alphabetically, with devices whose maker could not be resolved collected at the end.</td></tr>
 </table>
-<p data-i18n="tk_topo_columns">The number of columns follows the width of the window, so the picture reflows instead of scrolling sideways, and each new group starts on its own row with a small gap in front of it.</p>
+<p data-i18n="tk_topo_columns">The map scrolls only when its cards reach past the window's edge; a map that fits sits centered.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_topo_png_title">Exporting the picture</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_topo_png_body">In Topology, use the rail's Export button to choose transparent PNG, themed JPG, or an HTML page containing SVG. Each export includes the full arrangement, including devices outside the visible area.</p>
+<p data-i18n="tk_topo_png_body">In Topology, use the rail's Export button to choose Export as Transparent PNG (Ctrl+Shift+G), Export to JPG (Ctrl+Shift+J) or Export to HTML (Ctrl+Alt+H), a page containing SVG. Each export includes the full arrangement, including devices outside the visible area.</p>
 <p data-i18n="tk_topo_png_body_p2">PNG keeps a transparent background. JPG uses the current theme's surface and grain. The HTML export contains scalable shapes and text.</p>
 </div></div></div>
 <h2 class="help-cat" id="terminal" data-i18n="tk_term_nav">Terminal</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_term_title">Terminal</span><span class="kbd">F10</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="tk_term_intro">The Terminal view is a real terminal, not a box that shows the output of a command after it finishes. It is built on the Windows pseudoconsole, the same mechanism Windows Terminal uses, so full-screen programs, colors, and interactive prompts behave the way they do anywhere else.</p>
 <p data-i18n="tk_term_intro_p2">The escape sequences are parsed by hand and the text is drawn directly rather than through a text box, which is what keeps a busy screen smooth.</p>
-<p data-i18n="tk_term_detail">It keeps five thousand lines of scrollback, resizes the running program properly when you resize the pane rather than just reflowing what is already there, and reads output as UTF-8. Select with the mouse, and copy and paste with Ctrl+Shift+C and Ctrl+Shift+V, Ctrl+V, Shift+Insert, or the middle button.</p>
+<p data-i18n="tk_term_detail">It keeps ten thousand lines of scrollback, resizes the running program properly when you resize the pane rather than just reflowing what is already there, and reads output as UTF-8. Select with the mouse, and copy and paste with Ctrl+Shift+C and Ctrl+Shift+V, Ctrl+V, Shift+Insert, or the middle button.</p>
 <p data-i18n="tk_term_detail_p2">Ctrl+plus, Ctrl+minus and Ctrl+0 change the font size, as does Ctrl and the wheel. If ProFont IIx Nerd Font is installed it is used, otherwise it falls back through Cascadia, Consolas, Lucida Console, and Courier New.</p>
 <p data-i18n="tk_term_shell">For a shell it prefers <b>PowerShell 7</b>, looking for <code>pwsh.exe</code> on your PATH first and then in the usual Program Files locations, and falls back to Windows PowerShell 5.1 when 7 is not installed. Device actions open here too: ping runs a continuous ping with replies in green and timeouts, unreachable and failure lines in red, and <b>Escape</b> stops it, which the status line tells you at the time.</p>
 <p data-i18n="tk_term_shell_p2">SSH runs the Windows SSH client with the username you gave for that device, passed as an argument rather than through a shell, so nothing you typed is ever interpreted as a command. Closing a terminal ends its process, and a program that exits on its own reports its exit code rather than leaving a dead pane.</p>
@@ -301,18 +302,18 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <p data-i18n="tk_hist_export">A saved run exports as CSV or HTML. Use the Export card, with Ctrl+E for CSV and Ctrl+Shift+E for HTML, or right-click the run in the History list and use its card.</p>
 <p data-i18n="tk_hist_identity">Devices are matched between scans by <b>hardware ID</b> where one is known, and only by address where it is not. That is what makes the comparison worth reading: a device that picked up a new address from DHCP is reported as changed rather than as one device disappearing and another appearing.</p>
 <p data-i18n="tk_hist_identity_p2">A device counts as changed when its address, name, maker, type, or set of open ports is different from last time. A newly opened port on a device that was there yesterday is the interesting case, and it shows up here.</p>
-<p data-i18n="tk_hist_storage">History is kept in <code>%LocalAppData%\KillerScan\history.json</code> as plain readable JSON. Each entry holds the time, the target, and the devices with their names, hardware IDs, makers, types, and open ports.</p>
+<p data-i18n="tk_hist_storage">History is kept per Location, in <code>locations\&lt;id&gt;\history.json</code> under the KillerScan data folder, as plain readable JSON. Each entry holds the time, the target, and the devices with their names, hardware IDs, makers, types, and open ports.</p>
 <p data-i18n="tk_hist_retention"><b>History settings</b> (<b>Ctrl+Alt+R</b>, or right-click the history button on the icon rail) choose what is kept: <b>Keep the latest</b> scans up to a count you pick, <b>Keep scans for</b> a number of days, or <b>Save all scans</b>. New installations keep the latest <b>100</b>, and history from an earlier version is kept in full until you choose a setting. When a change would remove saved scans, KillerScan shows how many and asks before deleting them. With a day limit, older scans are removed automatically.</p>
 </div></div></div>
-<div class="acc-item"><button class="acc-head"><span data-i18n="tk_trust_title">Trusted devices</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_trust_body">The first full scan that finds anything, on a machine that has never trusted a device, becomes your <b>baseline</b>: everything found is marked trusted and the status bar tells you how many. There is no setup step to forget.</p>
-<p data-i18n="tk_trust_body_p2">From then on, every scan counts the devices that are not trusted, and the status bar reports how many unknown devices turned up. Toggle trust for any device from its right-click menu.</p>
-<p data-i18n="tk_trust_body_p3">Trust is stored against the same hardware ID used by history, in <code>%LocalAppData%\KillerScan\devices.json</code>, alongside the names you have given devices by hand, so renaming a device does not affect whether it is trusted and reconnecting it on a different address does not make it a stranger.</p>
+<div class="acc-item"><button class="acc-head"><span data-i18n="tk_trust_title">Known and approved devices</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="tk_trust_body">The first completed scan in a Location sets its <b>Known</b> baseline and flags nothing. Later scans report devices that are not yet Known.</p>
+<p data-i18n="tk_trust_body_p2">Approval is separate: mark a device with <b>Approved device</b> (Ctrl+Shift+B) on its card, and its gray or amber light turns green.</p>
+<p data-i18n="tk_trust_body_p3">Each Location keeps its own <code>devices.json</code>.</p>
 </div></div></div>
-<div class="acc-item"><button class="acc-head"><span data-i18n="tk_prof_title">Scan profiles</span><span class="kbd">Ctrl+Shift+P</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_prof_body"><b>Ctrl+Shift+P</b> opens saved profiles. A profile is deliberately small: a name, the targets, and whether to follow the scan with Deep Scan.</p>
-<p data-i18n="tk_prof_body_p2">Save the current target under a name, and saving again with the same name replaces it. <b>Load</b> puts the target in place without scanning, for when you want to change something first.</p>
-<p data-i18n="tk_prof_body_p3"><b>Run</b> starts the profile immediately. Its optional Deep Scan follows the normal scan, checking ports 1-1024 plus additional service ports. Profiles are stored in <code>%LocalAppData%\KillerScan\profiles.json</code>.</p>
+<div class="acc-item"><button class="acc-head"><span data-i18n="tk_prof_title">Saved scans</span><span class="kbd">Ctrl+Shift+P</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="tk_prof_body"><b>Save scan</b> in the Location picker keeps the current targets, settings and adapter in this Location.</p>
+<p data-i18n="tk_prof_body_p2">Click a saved scan to load it into the scan bar, then press Scan; a saved scan can follow with Deep Scan.</p>
+<p data-i18n="tk_prof_body_p3"><b>Ctrl+Shift+P</b> opens Locations in the sidebar.</p>
 </div></div></div>
 <h2 class="help-cat" id="export" data-i18n="tk_exp_nav">Export</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_exp_title">Export</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
@@ -443,7 +444,7 @@ html[data-theme="light"] .kbmap { --kc-scan:#d1105a; --kc-view:#a316b5; --kc-dev
 <button data-kblayer="shift">SHIFT</button>
 <button data-kblayer="ctrlalt">CTRL+ALT</button>
 <button data-kblayer="altshift">ALT+SHIFT</button>
-<span class="kbmap-hint" data-i18n="hp_kb_hint">Hold Ctrl, Shift or Alt to preview that layer - hover a lit key for its action</span>
+<span class="kbmap-hint" data-i18n="hp_kb_hint">Hold Ctrl, Shift or Alt to preview that layer, then hover a lit key for its action</span>
 </div>
 <div class="kbmap-scroll"><div class="kbmap-board" id="kbmapBoard"></div></div>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
@@ -579,7 +580,7 @@ window.addEventListener('resize', fit);
 })();
 </script>
 
-<p data-i18n="tk_kb_layers">Choose Base, Ctrl, Ctrl+Shift, Shift, or Ctrl+Alt to preview a layer, or hold those modifiers on your keyboard. Terminal-specific shortcuts are listed separately below.</p>
+<p data-i18n="tk_kb_layers">Choose Base, Ctrl, Ctrl+Shift, Shift, Ctrl+Alt, or Alt+Shift to preview a layer, or hold those modifiers on your keyboard. Terminal-specific shortcuts are listed separately below.</p>
 <p data-i18n="tk_kb_layers_p2">A key with nothing bound in the layer you are looking at is dimmed, so what is available reads at a glance rather than needing to be searched for.</p>
 <p data-i18n="tk_184">Press <b>F1</b> to open or close the shortcut overlay. Use its List and Keyboard map buttons to choose a view; the app remembers that choice.</p>
 <p data-i18n="tk_184_p2">Shortcuts depend on focus. In scan views, Ctrl+F focuses targets and Ctrl+Shift+F focuses the filter. Text boxes keep normal selection and copy behavior. A focused terminal receives most keys itself; click outside it before using the app's F-key shortcuts.</p>
@@ -589,6 +590,8 @@ window.addEventListener('resize', fit);
 <tr><td>Ctrl + Shift + C</td><td data-i18n="help_term_copy">Copy selected terminal text</td></tr>
 <tr><td>Ctrl + Shift + V / Ctrl + V / Shift + Insert</td><td data-i18n="help_term_paste">Paste into the terminal</td></tr>
 <tr><td>Ctrl + Shift + A</td><td data-i18n="help_term_select">Select all terminal text</td></tr>
+<tr><td>Ctrl + Shift + Y</td><td data-i18n="help_term_copyall">Copy all terminal text</td></tr>
+<tr><td>Ctrl + Shift + L</td><td data-i18n="help_term_clear">Clear the terminal</td></tr>
 <tr><td>Ctrl + Shift + Up / Down</td><td data-i18n="help_term_line">Scroll terminal output one line</td></tr>
 <tr><td>Ctrl + Shift + PageUp / PageDown</td><td data-i18n="help_term_page">Scroll terminal output one page</td></tr>
 <tr><td>Ctrl + Shift + Home / End</td><td data-i18n="help_term_ends">Jump to oldest output or the live bottom</td></tr>
@@ -607,8 +610,7 @@ window.addEventListener('resize', fit);
 <a class="reddit-community" href="https://www.reddit.com/r/KillerTools/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c2.648 0 5.028 .826 6.675 2.14a2.5 2.5 0 0 1 2.326 4.36c0 3.59 -4.03 6.5 -9 6.5c-4.875 0 -8.845 -2.8 -9 -6.294l-1 -.206a2.5 2.5 0 0 1 2.326 -4.36c1.646 -1.313 4.026 -2.14 6.674 -2.14l.999 0"/><path d="M12 8l1 -5l6 1"/><path d="M18 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M14.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M10 17c.667 .333 1.333 .5 2 .5s1.333 -.167 2 -.5"/></svg><span>r/KillerTools</span></a>
 </footer>
 <div class="egg-toast" id="eggToast"></div>
-<div class="egg-toast" id="eggToast"></div>
-<script src="ks-i18n.js?v=20261123-svko"></script>
+<script src="ks-i18n.js?v=20261129-198"></script>
 <script src="cli-help-i18n.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261124-tp"></script>

@@ -209,7 +209,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <li>ARP cache plus a parallel ping sweep, then a second ARP read to catch ICMP-blockers</li>
 <li>TCP fingerprinting across 30+ service ports</li>
 <li>mDNS (Bonjour) and SSDP (UPnP) discovery</li>
-<li>IEEE OUI vendor ID - MA-L, MA-M and MA-S</li>
+<li>IEEE OUI vendor ID across MA-L, MA-M and MA-S</li>
 <li>Weighted classifier: routers, NAS, printers, cameras, IoT, phones and more</li>
 <li>Topology, Keep Alive and an embedded terminal beside the device list</li>
 <li>Scan history with known-device baselines and explicit device approvals</li>
@@ -217,6 +217,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <li>KillerSpeed, device diagnostics and traceroute without leaving the app</li>
 <li>Headless command line for scripts, scheduled tasks and RMM</li>
 <li>Fourteen themes with live accent colors and remembered appearance settings</li>
+<li>22 interface languages, including Swedish and Korean</li>
 </ul></div>
 </div>
 </section>
@@ -228,21 +229,21 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_classify_t">Device classification</h3><p data-i18n="f_classify_d">A weighted scorer combines hostname, vendor, open ports, banners, mDNS and SSDP into a best-guess type:<br>Router, switch/AP, NAS, printer, camera, hypervisor, phone, IoT and more.</p></div>
 <div class="feature-card"><h3 data-i18n="f_ports_t">Port fingerprinting</h3><p data-i18n="f_ports_d">A throttled TCP connect scan across 30+ service ports (SSH, RDP, SMB, HTTP, printing, RTSP, MQTT, hypervisor, NAS, and more), with banner, HTTP, TLS, NetBIOS and SNMP probes for stronger identification.</p></div>
 <div class="feature-card"><h3 data-i18n="f_mdns_t">mDNS &amp; SSDP</h3><p data-i18n="f_mdns_d">A network-wide multicast pass runs alongside the sweep.<br>Bonjour service types and UPnP SERVER strings reveal Chromecasts, printers, Sonos, AirPlay, HomeKit, Roku, Plex and Synology boxes.</p></div>
-<div class="feature-card"><h3 data-i18n="f_vendor_t">Vendor identification</h3><p data-i18n="f_vendor_d">Longest-prefix MAC OUI lookup across the full IEEE registries - MA-L, MA-M and MA-S - with brand overrides for blocks IEEE hides as "Private", and a clear label for randomized privacy MACs.</p></div>
-<div class="feature-card"><h3 data-i18n="f_gateway_t">Gateway &amp; DNS aware</h3><p data-i18n="f_gateway_d">The gateway is labeled Router, DNS Server, or Router/DNS - and only Router/DNS when the gateway really is your configured DNS, so a dedicated DNS server is never mislabeled.</p></div>
+<div class="feature-card"><h3 data-i18n="f_vendor_t">Vendor identification</h3><p data-i18n="f_vendor_d">Longest-prefix MAC OUI lookup across the full IEEE registries (MA-L, MA-M and MA-S), with brand overrides for blocks IEEE hides as "Private", and a clear label for randomized privacy MACs.</p></div>
+<div class="feature-card"><h3 data-i18n="f_gateway_t">Gateway &amp; DNS aware</h3><p data-i18n="f_gateway_d">The gateway is labeled Router, DNS Server, or Router/DNS, and it is labeled Router/DNS only when the gateway really is your configured DNS, so a dedicated DNS server is never mislabeled.</p></div>
 <div class="feature-card"><h3 data-i18n="f_topology_t">Network topology</h3><p data-i18n="f_topology_d">F8 draws devices as movable boxes, grouped by role, type, address or vendor. The map is inferred from scan results, not switch cabling. Export the full arrangement as transparent PNG, themed JPG, or HTML containing scalable SVG.</p></div>
 <div class="feature-card"><h3 data-i18n="f_keepalive_t">Keep Alive</h3><p data-i18n="f_keepalive_d">Watch up to sixteen devices at once, each as a card with a latency graph, packet loss, and its own event log of exactly when it dropped and came back. Every card carries its own checks: route, forward and reverse DNS, ping, ports and traceroute. Copy the lot straight into a ticket.</p></div>
 <div class="feature-card"><h3 data-i18n="f_terminal_t">Terminal built in</h3><p data-i18n="f_terminal_d">A real terminal inside the app, running PowerShell 7 where it exists, with KillerShell's prompt and a KillerScan module that turns a scan into objects you can filter and pipe. Device actions open here: ping in color, SSH with the account you gave for that device.</p></div>
-<div class="feature-card"><h3 data-i18n="f_history_t">History &amp; trusted devices</h3><p data-i18n="f_history_d">Saved Locations keep their own scan history. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.</p></div>
+<div class="feature-card"><h3 data-i18n="f_history_t">History &amp; approved devices</h3><p data-i18n="f_history_d">Saved Locations keep their own scan history. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.</p></div>
 <div class="feature-card"><h3 data-i18n="f_services_t">Services view</h3><p data-i18n="f_services_d">F7 shows one row per open port rather than per device. Find which devices offer a service, sort or filter the list, and export it as CSV.</p></div>
 <div class="feature-card"><h3 data-i18n="f_profiles_t">Locations &amp; deep scan</h3><p data-i18n="f_profiles_d">Keep each customer site in its own Location, with separate saved scans, device names, approvals and history. Load saved targets from the Location picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.</p></div>
 <div class="feature-card"><h3 data-i18n="f_actions_t">Quick actions</h3><p data-i18n="f_actions_d">Right-click any device to copy its IP, MAC or hostname, or jump straight to it.<br>Open its web UI, or launch RDP or SSH directly, and set a manual device type that sticks.</p></div>
 <div class="feature-card cli-feature"><h3 data-i18n="f_cli_t">Command line ready</h3><p data-i18n="f_cli_d">Scan several networks, deep-probe one host, inspect the active network, resolve a MAC vendor offline, read and compare saved scans, ping, trace, diagnose and watch hosts, or run KillerSpeed. Filter and sort the results, select ports and device types, set limits and timeouts, show progress, and emit table, CSV, JSON or themed HTML output with dependable automation exit codes. <a href="help.html#command-line">See every command.</a></p></div>
 <div class="feature-card"><h3 data-i18n="f_export_t">Export</h3><p data-i18n="f_export_d">Use Export for device CSV or interactive HTML, service CSV, topology PNG/JPG or HTML with SVG, Keep Alive CSV/HTML/PNG, and terminal text including scrollback.</p></div>
-<div class="feature-card"><h3 data-i18n="f_oui_t">Vendor database</h3><p data-i18n="f_oui_d">The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Refresh vendor database in About to download a newer list; an older local copy cannot replace a larger bundle.</p></div>
+<div class="feature-card"><h3 data-i18n="f_oui_t">Vendor database</h3><p data-i18n="f_oui_d">The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Update from the latest registries in App Settings (Ctrl+,) to download a newer list; an older local copy never replaces a larger bundle.</p></div>
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">Vendor identification and device classification run locally, with no usage analytics or automatic scan-result uploads. Updates and other network features make external connections. Speed tests transfer generated data through speed.killerscan.net. <a href="technical.html#privacy">See what connects and what is sent.</a></p></div>
-<div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">Run the .exe directly or use its Install button. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Fourteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE and Trash Polka - 49 looks in all - plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
+<div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">Run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Fourteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE and Trash Polka (49 looks in all), plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
 </div>
 </section>
 
@@ -273,7 +274,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 </div>
 <div class="egg-toast" id="eggToast"></div>
 
-<script src="ks-i18n.js?v=20261123-svko"></script>
+<script src="ks-i18n.js?v=20261129-198"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261124-tp"></script>
 <script src="feature-carousel.js?v=5"></script>
@@ -285,23 +286,23 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
   // these are alt/title/aria-label text rather than DOM nodes, so applyLang cannot reach them and
   // the kscan-languagechange event re-applies them instead.
   var descriptionsEn = [
-    'The new Trash Polka theme behind the device list, in its Blood red accent, with tabs at the bottom.',
-    'Keep Alive in Trash Polka with an Orange accent, its host cards sitting as dark inked bars over the ink.',
+    'The view tabs in the title bar on a wide window, over the device list in Trash Polka with a Red accent.',
     'Network topology in the Cyanotic theme, at 90% app size with the sidebar on the right.',
-    'The Services view in the Black theme with a Teal accent, at 110% app size.',
+    'The built-in terminal in the Dark theme, with the sidebar on the right.',
+    'The device list in the classic 98SE theme.',
+    'The terminal in 98SE, with Windows 98 tabs along the bottom.',
+    'The Services view in the Light theme at 90% app size, with the tabs in the title bar.',
+    'Keep Alive in Trash Polka with an Orange accent, its host cards sitting as dark inked bars over the ink.',
     'A saved History scan showing all its devices in the Blood theme, with the sidebar on the right.',
     'Keyboard shortcuts over the device list in the Ectoplasm theme.',
     'An HTML report of the same scan, opening in its Trash Polka theme.',
-    'The built-in terminal in the Dark theme, with the sidebar on the right.',
-    'The device list in the Light theme with a Blue accent, at 90% app size.',
-    'The device list in the classic 98SE theme.',
     'killerscan /scan /demo in a Command Prompt, printing the device table.'
   ];
   var screenshotFiles = [
-    '1.9.6-01-trash-polka-devices.png', '1.9.6-02-trash-polka-keep-alive.png', '1.9.6-03-cyanotic-topology.png',
-    '1.9.6-04-black-services.png', '1.9.6-05-blood-history.png', '1.9.6-06-ectoplasm-shortcuts.png',
-    '1.9.6-11-html-report.png', '1.9.6-07-dark-terminal.png', '1.9.6-08-light-devices.png', '1.9.6-09-98se-devices.png',
-    '1.9.6-10-command-line.png'
+    '1.9.8-01-trash-polka-devices.png', '1.9.8-02-cyanotic-topology.png', '1.9.8-03-dark-terminal.png',
+    '1.9.8-04-98se-devices.png', '1.9.8-05-98se-terminal.png', '1.9.8-06-light-services.png',
+    '1.9.8-07-trash-polka-keep-alive.png', '1.9.8-08-blood-history.png', '1.9.8-09-ectoplasm-shortcuts.png',
+    '1.9.6-11-html-report.png', '1.9.6-10-command-line.png'
   ];
   var MAX = descriptionsEn.length;
 

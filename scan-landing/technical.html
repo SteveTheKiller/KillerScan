@@ -180,8 +180,8 @@
 <div class="tech-sec" id="install">
 <h2 data-i18n="tk_19">Install &amp; data</h2>
 <p data-i18n="tk_20">KillerScan is a single .exe. Put it anywhere and run it as is, or use the built-in installer.</p>
-<p data-i18n="tk_20_p2">Run the .exe directly or use its Install button. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p>
-<p data-i18n="tk_20_p3">Installation also adds KillerScan to PATH, so a newly opened terminal can run <code>killerscan</code> from any folder. When you run it from outside its installed location, a <b>PORTABLE</b> badge and an <b>Install KillerScan...</b> button appear in the status bar.</p>
+<p data-i18n="tk_20_p2">Run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p>
+<p data-i18n="tk_20_p3">Installation also adds KillerScan to PATH, so a newly opened terminal can run <code>killerscan</code> from any folder. When you run it from outside its installed location, a <b>PORTABLE</b> link appears in the status bar; click it to install.</p>
 </div>
 
 <div class="tech-sec" id="pipeline">
@@ -401,7 +401,7 @@
 
 <h3 id="database" data-i18n="tk_78">The database itself</h3>
 <p data-i18n="tk_79">The full IEEE manufacturer list, roughly 58,000 entries across all three registries (MA-L, MA-M, and MA-S), ships inside the .exe, so manufacturer names appear instantly and without any internet connection.</p>
-<p data-i18n="tk_80">You can update it to the latest data from inside the app. The <b>About</b> screen shows how many entries you have and when they were last refreshed, with a one-click update that downloads the newest list.</p>
+<p data-i18n="tk_80">You can update it to the latest data from inside the app. <b>App Settings</b> (Ctrl+,) shows how many vendor entries you have and when they were last refreshed, with an <b>Update from the latest registries</b> button.</p>
 <p data-i18n="tk_80_p2">The update is built so it can never leave you worse off: if a download is blocked or incomplete, a safety check refuses to replace your list with a smaller one, so an update can never wipe out or shrink what you already have.</p>
 </div>
 
@@ -448,7 +448,7 @@
 
 <div class="tech-sec" id="deepscan">
 <h2 data-i18n="tk_173">Deep rescan: one host, in depth</h2>
-<p data-i18n="tk_174">The normal scan is tuned to sweep a whole network quickly, so it checks each device with a short list of common ports and only gives each one a brief moment to answer. When you want everything about one machine instead, select it in the results (hold Shift or Ctrl to pick several) and right-click to choose Rescan.</p>
+<p data-i18n="tk_174">The normal scan is tuned to sweep a whole network quickly, so it checks each device with a short list of common ports and only gives each one a brief moment to answer. When you want everything about one machine instead, select it in the results (hold Shift or Ctrl to pick several) and choose Rescan IP on the device card, or press Ctrl+R.</p>
 <p data-i18n="tk_174_p2">That runs a much more thorough probe against just the hosts you picked, and drops the refreshed result straight back into its row.</p>
 <p data-i18n="tk_175">On a deep rescan, KillerScan:</p>
 <ul class="blurb-list">
@@ -461,16 +461,16 @@
 <p data-i18n="tk_181">Because it favors thoroughness over speed, a deep rescan takes a few seconds per host, so it is meant for spot-checking specific devices rather than re-running the whole network.</p>
 
 <h3 id="deepscanall" data-i18n="tk_deep_all_title">Deep Scan All</h3>
-<p data-i18n="tk_deep_all_body">The <b>Deep Scan</b> button beside Scan runs that same thorough probe against every device the scan found, which is the pass worth leaving running while you do something else. It works through eight hosts at a time, and probes fewer ports simultaneously per host than a single right-click rescan does, so a whole network's worth of deep probing does not swamp the machine you are standing at or the network you are a guest on.</p>
+<p data-i18n="tk_deep_all_body"><b>Deep Scan</b>, on the arrow beside Scan, runs that same thorough probe against every device the scan found, which is the pass worth leaving running while you do something else. It works through eight hosts at a time, and probes fewer ports simultaneously per host than a single right-click rescan does, so a whole network's worth of deep probing does not swamp the machine you are standing at or the network you are a guest on.</p>
 <p data-i18n="tk_deep_all_body_p2">The local DNS cache is cleared once before it starts rather than for every host.</p>
-<p data-i18n="tk_deep_all_cancel">The button becomes Stop while it runs, and stopping is immediate: the hosts already refreshed keep their new results, the rest keep the ones they had. Nothing is cleared first and no device is ever dropped because its probe failed, so an interrupted deep pass leaves you with more than you started with rather than less.</p>
+<p data-i18n="tk_deep_all_cancel">Deep Scan becomes Stop while it runs, and stopping is immediate: the hosts already refreshed keep their new results, the rest keep the ones they had. Nothing is cleared first and no device is ever dropped because its probe failed, so an interrupted deep pass leaves you with more than you started with rather than less.</p>
 <p data-i18n="tk_deep_all_cancel_p2">That is also why a device that stops answering partway through keeps its earlier result instead of going blank.</p>
 </div>
 
 <div class="tech-sec" id="privacy">
 <h2 data-i18n="tk_101">Privacy &amp; footprint</h2>
 <p data-i18n="tk_102">KillerScan has no account requirement, usage analytics, or automatic scan-result uploads. Vendor identification and device classification run locally. Scans and diagnostics contact selected targets and configured DNS services, which can be outside your local network.</p>
-<p data-i18n="tk_102_p2">Opening About checks GitHub for updates. Installing an update downloads release files after confirmation. Refreshing the vendor database downloads full lists from Wireshark and GitHub without sending scanned MAC addresses. Terminal commands and links you open may also contact external services.</p>
+<p data-i18n="tk_102_p2">KillerScan checks GitHub for updates at startup unless Check for updates on startup is off in App Settings, and again when About opens. Installing an update downloads release files after confirmation. Refreshing the vendor database downloads full lists from Wireshark and GitHub without sending scanned MAC addresses. Terminal commands and links you open may also contact external services.</p>
 <p data-i18n="tk_privacy_reports">HTML reports include their logo and can be viewed offline. This website loads its own analytics script. The desktop app sends no usage analytics.</p>
 <details id="speedtest-network" open>
 <summary data-i18n="tk_speed_network_title">KillerSpeed: connections and data</summary>
@@ -498,7 +498,7 @@
 </footer>
 <div class="egg-toast" id="eggToast"></div>
 <div class="dlightbox" id="diagram-lightbox" hidden><div class="dlb-inner"></div></div>
-<script src="ks-i18n.js?v=20261123-svko"></script>
+<script src="ks-i18n.js?v=20261129-198"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261124-tp"></script>
 <script>
