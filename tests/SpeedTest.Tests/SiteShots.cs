@@ -41,9 +41,10 @@ internal static class SiteShots
         window.Show();
         Pump(800);
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
-        if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } active
-            && active.GetType().GetProperty("Devices")?.GetValue(active) is System.Collections.ICollection { Count: 0 })
-            Invoke(scan, "GenerateDemoScan");
+        // The demo network is random per run; a fixed seed with 20 devices keeps every window sized to its content.
+        int seed = Enumerable.Range(1, 500).First(s => DemoData.Generate(new Random(s)).Devices.Count == 20);
+        scan.GetType().GetField("_demoRng", Any)!.SetValue(scan, new Random(seed));
+        Invoke(scan, "GenerateDemoScan");
         Pump(600);
         var root = (FrameworkElement)window.Content;
 
@@ -73,21 +74,18 @@ internal static class SiteShots
             if (grid is { Items.Count: > 0 }) { grid.SelectedIndex = Math.Min(index, grid.Items.Count - 1); grid.ScrollIntoView(grid.SelectedItem); }
         }
 
-        Shot("01-trash-polka-devices", Theme.TrashPolka, Accent.Red, true, () => { Devices(); Pump(300); SelectRow(4); },
-            width: 1180, height: 760);
-        Shot("02-cyanotic-topology", Theme.Cyanotic, Accent.Purple, false, () => Invoke(window, "ShowScanView", "topology"),
-            width: 1000, height: 700, scale: 0.9, sidebarRight: true);
-        Shot("03-trash-polka-keep-alive", Theme.TrashPolka, Accent.Orange, true, () => Invoke(window, "Watch_Click", window, new RoutedEventArgs()), 6000,
-            width: 1120, height: 680);
-        Shot("04-black-services", Theme.Black, Accent.Teal, false, () => Invoke(window, "ServicesButton_Click", window, new RoutedEventArgs()),
-            width: 960, height: 640, scale: 1.1);
-        Shot("05-dark-terminal", Theme.Dark, Accent.Green, true, () => Invoke(window, "NewTerminalView"), 1500,
-            width: 800, height: 500, scale: 1.1, sidebarRight: true);
-        Shot("06-light-devices", Theme.Light, Accent.Blue, false, () => { Devices(); Pump(300); SelectRow(9); },
-            width: 1060, height: 660, scale: 0.9);
-        Shot("07-98se-devices", Theme.SE98, Accent.Blue, true, () => { Devices(); Pump(300); SelectRow(2); },
-            width: 980, height: 640);
-        Shot("08-blood-history", Theme.Blood, Accent.Yellow, true, () =>
+        // Every shot is a different mix of tab placement, theme, accent, app size, sidebar side and view (Steve
+        // 2026-11-29). Tabs on top with room to spare go in the title bar (TitleBarTabs.cs), on 98SE in the scan
+        // bar's row; a narrower window keeps them in their own row. Each window is sized to what it shows.
+        App.SetSetting("TabsInTitleBar", "1");
+        void Topology(string style)
+        {
+            ((Dictionary<string, string>)Field(scan, "_topologyOptions")!)["LinkStyle"] = style;
+            Invoke(window, "ShowScanView", "topology");
+            Pump(300);
+            Invoke(scan, "RefreshTopology");
+        }
+        void History()
         {
             var list = (ListBox)window.FindName("HistoryList");
             if (list.Items.Count == 0) Invoke(window, "RefreshHistoryList");
@@ -96,9 +94,37 @@ internal static class SiteShots
             Pump(300);
             // All Devices fills the table; the Changes view of a demo run is only a row or two.
             if (Descendants(root).OfType<HistoryWorkspace>().FirstOrDefault() is { } history) Invoke(history, "SetView", true);
-        }, width: 1040, height: 680, sidebarRight: true);
+        }
+        void Services() => Invoke(window, "ServicesButton_Click", window, new RoutedEventArgs());
+        void KeepAlive() => Invoke(window, "Watch_Click", window, new RoutedEventArgs());
+        void Terminal()
+        {
+            Invoke(window, "NewTerminalView");
+            Pump(600);
+            // A resize between shots drops the scripted session's scrollback, so each terminal shot clears the screen
+            // and replays the demo session at its own size.
+            if (Field(window, "_terminalControl") is KillerScan.Terminal.TerminalControl terminal && DemoData.Current is { } demo)
+                terminal.ShowScript("\u001b[3J\u001b[2J\u001b[H" + DemoData.TerminalTranscript(demo));
+        }
+
+        Shot("01-trash-polka-devices", Theme.TrashPolka, Accent.Red, false, () => { Devices(); Pump(300); SelectRow(4); },
+            width: 1600, height: 660);
+        Shot("02-cyanotic-topology", Theme.Cyanotic, Accent.Purple, false, () => Topology("Curved"),
+            width: 1000, height: 640, scale: 0.9, sidebarRight: true);
+        Shot("03-dark-terminal", Theme.Dark, Accent.Green, true, Terminal, 1500,
+            width: 800, height: 480, scale: 1.1, sidebarRight: true);
+        Shot("04-98se-devices", Theme.SE98, Accent.Blue, false, () => { Devices(); Pump(300); SelectRow(2); },
+            width: 1500, height: 672);
+        Shot("05-98se-terminal", Theme.SE98, Accent.Blue, true, Terminal, 1500,
+            width: 800, height: 480, sidebarRight: true);
+        Shot("06-light-services", Theme.Light, Accent.Blue, false, Services,
+            width: 1500, height: 600, scale: 0.9);
+        Shot("07-trash-polka-keep-alive", Theme.TrashPolka, Accent.Orange, true, KeepAlive, 6000,
+            width: 1170, height: 620);
+        Shot("08-blood-history", Theme.Blood, Accent.Yellow, false, History,
+            width: 1180, height: 760, scale: 1.25, sidebarRight: true);
         Shot("09-ectoplasm-shortcuts", Theme.Ectoplasm, Accent.Magenta, false, () => { Devices(); Pump(300); Invoke(window, "ShowShortcuts"); },
-            width: 1240, height: 800);
+            width: 1600, height: 800);
         ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Collapsed;
         // The HTML report of the same demo scan, opening in Trash Polka; a headless browser captures it afterwards.
         if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } run
