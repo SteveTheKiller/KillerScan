@@ -117,15 +117,15 @@
      PrimaryButton in bold Killer Sans, split like KillerNotes' New button. Its chevron opens a tile
      card with Deep scan and Scan settings (ScanWorkspace/ScanMenu.cs). Then what it scans, then
      the Location the scan belongs to. Scan and Location are 23 tall so they sit 3px clear of the
-     29px title bar above and below. FitScanLabel (ScanWorkspace/ScanMenu.cs) gives it 2px of bottom
-     padding off 98SE, which centers the bold Killer Sans label instead of leaving it 1px low.
+     29px title bar above and below. Centered by layout, the labels of Scan and Location sit 1px low,
+     so the shell places them from the font's own metrics at every theme and app size, with Keep
+     Alive's Start and Stop (Shell/Theme.cs CenterLabel); their padding no longer decides that.
      The arrow sits in its own 21px box, 5.5 down, rather than centered by the button: centered, its
      five rows landed on a half pixel and rounded 1px high at 100%. In the box it is 9 over and 9
-     under at 100%, 10 and 10 at 110%. The Location button's 1px of bottom padding lifts its icon and
-     name, which sat 1px low (Steve 2026-11-29; TitleBarTabsTests.ScanBarCentered). -->
+     under at 100%, 10 and 10 at 110% (Steve 2026-11-29; TitleBarTabsTests.ScanBarCentered). -->
 <Button x:Name="ScanBtn" Content="{DynamicResource Str_Btn_Scan}" Style="{StaticResource PrimaryButton}" Click="ScanBtn_Click"
         FontFamily="{DynamicResource ChromeFontFamily}" FontSize="14" FontWeight="Bold"
-        Height="23" Padding="12,0" Margin="0" VerticalAlignment="Center" VerticalContentAlignment="Center">
+        Height="23" Padding="12,0,12,2" Margin="0" VerticalAlignment="Center" VerticalContentAlignment="Center">
 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Btn_Scan}"/><Run Text=" (F5)"/></TextBlock></Button.ToolTip>
 </Button>
 <Button x:Name="ScanMenuButton" AutomationProperties.Name="{DynamicResource Str_Btn_ScanMenu}"

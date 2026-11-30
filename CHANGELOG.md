@@ -55,7 +55,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Box size on the topology card makes the cards and their text larger or smaller, instead of only changing the space between them.
 - The topology map scrolls only when its cards reach past the window's edge, instead of showing scrollbars over empty space when zoomed in.
 - With the tabs on top or in the title bar, the scroll shade along the top of a scrolled page runs evenly under the active tab, which sits in the shadow down to its curved feet, instead of stopping at a hard edge.
-- The arrow beside Scan and the Location button's icon and name sit centered in their buttons, instead of 1px high and 1px low.
+- Scan, its arrow, the Location button and Keep Alive's Start and Stop sit centered in their buttons at every app size and theme, instead of up to 2px high or low.
 - The title bar grows with the app size, so the scan bar and the tabs in it keep their room, instead of filling a fixed 29px bar edge to edge at larger sizes.
 - Under 98SE, the Devices page's left edge runs straight down from the selected tab past the column headers, as in Windows 98. The first column header no longer adds a second line beside it.
 - Under 98SE, the selected view tab's dark right edge stops at the page's top edge instead of running one pixel past it.

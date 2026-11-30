@@ -19,11 +19,6 @@ namespace KillerScan.Controls
 
         private void ScanMenuButton_Click(object sender, RoutedEventArgs e) => OpenScanMenu();
 
-        /// <summary>Centered in Scan's 23px face, bold Killer Sans sits 1px low: 8px over its capitals and
-        /// 6px under. 2px of bottom padding lifts it to 7 and 7. 98SE's face already centers its label.</summary>
-        private void FitScanLabel() =>
-            ScanBtn.Padding = new Thickness(12, 0, 12, Services.ThemeManager.Current == Services.Theme.SE98 ? 0 : 2);
-
         /// <summary>
         /// Squares the inner corners of the split pair: Scan keeps its rounded left side, the
         /// chevron its rounded right side. The keys follow the theme, so 98SE stays square all round.
