@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.9] - Unreleased
 
-1.9.9 lines the scan bar's address box up with the buttons beside it.
+1.9.9 fixes the machine-wide silent install that winget runs, and lines the scan bar's address box up with the buttons beside it.
 
 ### Fixed
+- `KillerScan.exe /silent` installs for all users again when it was first started through a short 8.3 path, as winget does from a temp folder. 1.9.8 refused with "The running image changed while it was being opened."
 - The scan bar's address box is the same height as Scan and the Location button again.
 
 ## [1.9.8] - 2026-11-29

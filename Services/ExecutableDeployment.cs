@@ -115,10 +115,10 @@ namespace KillerScan.Services
             if (handle.IsInvalid) { int code = Marshal.GetLastWin32Error(); handle.Dispose(); throw new Win32Exception(code); }
             try
             {
-                var final = new char[32768];
-                uint length = GetFinalPathNameByHandleW(handle, final, (uint)final.Length, 2 /* VOLUME_NAME_NT */);
-                if (length == 0 || length >= final.Length) throw new Win32Exception(Marshal.GetLastWin32Error());
-                if (!string.Equals(new string(final, 0, (int)length), MappedName(module), StringComparison.OrdinalIgnoreCase))
+                // Compare file identities, never path strings. The mapped name keeps the form the exe
+                // was started through, 8.3 short names included (winget runs installers from a short
+                // TEMP such as C:\Users\ADMINI~1\...), while a final path is always the long one.
+                if (!SameFile(handle, @"\\?\GLOBALROOT" + MappedName(module)))
                     throw new SecurityException("The running image changed while it was being opened.");
                 return new FileStream(handle, FileAccess.Read);
             }
@@ -141,6 +141,27 @@ namespace KillerScan.Services
             using var handle = CreateFileW(path, 0x80 /* FILE_READ_ATTRIBUTES */, 7 /* share read, write, delete */,
                 IntPtr.Zero, 3 /* OPEN_EXISTING */, 0, IntPtr.Zero);
             return handle.IsInvalid ? null : FinalNtPath(handle);
+        }
+
+        /// <summary>True when <paramref name="path"/> names the file <paramref name="held"/> has open,
+        /// matched by volume serial and file id, so short names, case and links never matter. The
+        /// path is opened for attributes only, which never conflicts with the held handle.</summary>
+        private static bool SameFile(SafeFileHandle held, string path)
+        {
+            using var other = CreateFileW(path, 0x80 /* FILE_READ_ATTRIBUTES */, 7 /* share read, write, delete */,
+                IntPtr.Zero, 3 /* OPEN_EXISTING */, 0, IntPtr.Zero);
+            if (other.IsInvalid) return false;
+            byte[] a = FileId(held), b = FileId(other);
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+            return true;
+        }
+
+        private static byte[] FileId(SafeFileHandle handle)
+        {
+            var info = new byte[24]; // FILE_ID_INFO: 8-byte volume serial number, then the 16-byte file id
+            if (!GetFileInformationByHandleEx(handle, 18 /* FileIdInfo */, info, (uint)info.Length))
+                throw new Win32Exception(Marshal.GetLastWin32Error());
+            return info;
         }
 
         private static string MappedName(IntPtr module)
@@ -171,6 +192,11 @@ namespace KillerScan.Services
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern uint GetFinalPathNameByHandleW(SafeFileHandle file, [Out] char[] path, uint size, uint flags);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetFileInformationByHandleEx(SafeFileHandle file, int infoClass, [Out] byte[] info, uint size);
 
         /// <summary>
         /// Deletes the backups earlier publications left beside <paramref name="destination"/>. Replacing
