@@ -1,5 +1,5 @@
 # Invoke-HiddenDesktop.ps1 - runs one test exe on a private Windows desktop, so the real app's window never
-# reaches the screen. test.ps1 uses it for the window suites (RealAppHost refuses the visible desktop).
+# reaches the screen. test-windows.ps1 uses it for the window suites (RealAppHost refuses the visible desktop).
 #
 #   .\tests\Invoke-HiddenDesktop.ps1 -Exe <path> -Arguments '--release-ui --demo' -TimeoutSeconds 600
 #
