@@ -312,6 +312,14 @@ internal static class TitleBarTabsTests
             if (slot > TitleTabMax + 0.5 || slot < TitleTabMin - 0.5) Failures.Add($"{when}: each tab is {slot:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
         }
         InScanRow("98SE");
+        {
+            // A theme measures the scan bar and filter afresh; Trash Polka's widths must not hold 98SE's fit.
+            var viewBar = (FrameworkElement)window.FindName("TitleToolbarHost");
+            double barWidest = (double)Field(window, "_titleBarWidest")!, toolsWidest = (double)Field(window, "_titleToolsWidest")!;
+            double bar = viewBar.DesiredSize.Width - viewBar.Margin.Right, filter = tools.IsVisible ? tools.ActualWidth + tools.Margin.Right : 0;
+            if (Math.Abs(barWidest - bar) > 0.5 || Math.Abs(toolsWidest - filter) > 0.5)
+                Failures.Add($"98SE: the fit remembers a scan bar {barWidest:0.#} and filter {toolsWidest:0.#} wide, 98SE's are {bar:0.#} and {filter:0.#}.");
+        }
         ScanBarCentered(window, shots, "98SE");
         BarFits98(window, "98SE");
         CheckTile(window, enabled: true, on: true, "98SE");
@@ -374,6 +382,15 @@ internal static class TitleBarTabsTests
         InScanRow("98SE tile on again");
         AppDoors.Theme(window, Theme.Dark);
         InTitle("back to Dark");
+        {
+            // A theme measures the view bar and filter afresh; 98SE's widths must not hold the fit after it.
+            Pump(300);
+            var viewBar = (FrameworkElement)window.FindName("TitleToolbarHost");
+            double barWidest = (double)Field(window, "_titleBarWidest")!, toolsWidest = (double)Field(window, "_titleToolsWidest")!;
+            double bar = viewBar.ActualWidth, filter = tools.IsVisible ? tools.ActualWidth + tools.Margin.Right : 0;
+            if (Math.Abs(barWidest - bar) > 0.5 || Math.Abs(toolsWidest - filter) > 0.5)
+                Failures.Add($"back to Dark: the fit remembers a view bar {barWidest:0.#} and filter {toolsWidest:0.#} wide, Dark's are {bar:0.#} and {filter:0.#}.");
+        }
 
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
         Console.WriteLine("PASS: tabs in the title bar at 1700px on Dark and Light, steady across views, back in their own row at 1000px, at the bottom and with the tile off, and in 98SE's scan bar row.");

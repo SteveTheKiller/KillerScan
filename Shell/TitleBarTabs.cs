@@ -49,7 +49,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// Forgets the widest view bar and filter. They are kept so switching views never bounces the tabs, but an app
-        /// size or a language sets every width again, and a wider bar from before would keep them out until a restart.
+        /// size, a language or a theme sets every width again, and a wider bar from before would keep them out until a restart.
         /// </summary>
         private void ResetTitleTabWidths()
         {

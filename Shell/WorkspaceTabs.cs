@@ -106,9 +106,10 @@ namespace KillerScan.Shell
             BuildTabScrollShadow();
             BuildTitleBarTabs();
             ApplyTabPlacement();
-            // A theme moves the tabs between the title bar and 98SE's scan bar row (Shell/TitleBarTabs.cs).
+            // A theme moves the tabs between the title bar and 98SE's scan bar row (Shell/TitleBarTabs.cs), and
+            // sets every width again, so the widest bar and filter from the old theme are forgotten.
             Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(
-                new Action(() => UpdateTitleTabs(force: true)), System.Windows.Threading.DispatcherPriority.Loaded);
+                new Action(() => { ResetTitleTabWidths(); UpdateTitleTabs(force: true); }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void AddViewTab(string view, string key, string glyph, string shortcut, Action action)
