@@ -102,13 +102,13 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--terminal" })) { await View(); return 0; }
             if (args.SequenceEqual(new[] { "--menu-separators" })) { await MenuSeparatorThemeTests.Run(); Console.WriteLine("PASS: menu separator regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--startup-fade" })) { await StartupFadeTests.Run(); Console.WriteLine("PASS: startup fade regression suite (1 selected)."); return 0; }
-            if (args.SequenceEqual(new[] { "--release-ui" })) { await ReleaseUiTests.Run(); return 0; }
-            if (args.SequenceEqual(new[] { "--scan-options-ui" })) { await ReleaseUiTests.Run(scanOptionsOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--release-ui", "--demo" })) { RealAppHost.Run(ReleaseUiTests.Run, minutes: 9); return 0; }
+            if (args.SequenceEqual(new[] { "--scan-options-ui", "--demo" })) { RealAppHost.Run(ReleaseUiTests.RunScanOptions, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--history-ui" })) { await HistoryUiTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--history-settings-ui" })) { await HistoryUiTests.Run(true); return 0; }
             if (args.SequenceEqual(new[] { "--history-table-ui" })) { await HistoryUiTests.Run(tableOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--menu-icons-ui" })) { await HistoryUiTests.Run(menusOnly: true); return 0; }
-            if (args.SequenceEqual(new[] { "--topology" })) { await TopologyTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--topology", "--demo" })) { RealAppHost.Run(TopologyTests.Run, minutes: 15); return 0; }
             if (args.SequenceEqual(new[] { "--report-language" })) { HistoryUiTests.Isolated = ReportLanguageTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--column-card" })) { HistoryUiTests.Isolated = ColumnCardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--device-table" })) { HistoryUiTests.Isolated = DeviceTableTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
@@ -125,7 +125,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--running-image" })) { RunningImageTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--locations-sidebar" })) { HistoryUiTests.Isolated = LocationsSidebarTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
-            if (args.SequenceEqual(new[] { "--trash-polka-surfaces" })) { HistoryUiTests.Isolated = TrashPolkaSurfaceTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--trash-polka-surfaces", "--demo" })) { RealAppHost.Run(TrashPolkaSurfaceTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--footer-links" })) { HistoryUiTests.Isolated = FooterLinkTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--whats-new-card" })) { HistoryUiTests.Isolated = WhatsNewCardTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--real-app-smoke" }))
@@ -189,7 +189,7 @@ internal static class Program
                 await Run("Dialog caption closes take the band-derived size", () => { CaptionCloseSizeTests.Run(); return Task.CompletedTask; });
                 await Run("The title block is KillerPDF's on its 29px bar", () => { TitleBlockTests.Run(); return Task.CompletedTask; });
                 await Run("Startup content becomes visible when its animation stalls", StartupFadeTests.Run);
-                await Run("Topology radial geometry, zoom and rendered interactions", TopologyTests.RunIsolated);
+                await Run("Topology layout, zoom and anchoring geometry", TopologyTests.RunGeometry);
                 await Run("History identity, saved-data menus and contextual shortcuts", HistoryUiTests.RunIsolated);
                 await Run("CSV exports keep spreadsheet formulas inert", CsvExportTests.Run);
                 await Run("Clipboard copies strip controls and keep formulas inert", ClipboardTextTests.Run);

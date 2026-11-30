@@ -5,9 +5,9 @@ using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using KillerScan;
 using KillerScan.Controls;
 using KillerScan.Shell;
@@ -15,62 +15,65 @@ using KillerScan.Services;
 
 /// <summary>
 /// Trash Polka paints its ink on every surface it reaches: each workspace view, the active tab joined to the page,
-/// the About and shortcut cards, and the dialogs. Each surface is rendered twice, with the ink on and with the
-/// ThemeMotif resource switched off, and the two renders must differ across the surface; a view that covers the
-/// pane with a flat fill renders the same both ways. The bottom tab must also run into the page with no seam: the
-/// page rows just above the join and the tab rows just below it average within 10 levels of luma, the KillerShell
-/// seam rule. Set KS_SURFACE_SHOTS to a folder to keep every render.
+/// the About and shortcut cards, and the dialogs. The app starts for real (RealAppHost, --demo on a fresh profile)
+/// and is worked only through its own doors (AppDoors): the theme menu and its accent pills, the view tabs, the tab
+/// row keys, the app size keys and wheel, F1, F12, Ctrl+H and the keys that open each dialog. Every picture is
+/// RealAppHost.Capture of the main window or a dialog it opened.
+///
+/// Each surface is measured twice, with the ink on and with the ThemeMotif resource switched off. The second frame
+/// is a STAND-IN for measuring only: no setting turns the motif off, so the resource is overridden for that one
+/// frame, restored at once, and no picture is kept of it. The two frames must differ across the surface; a view
+/// that covers the pane with a flat fill renders the same both ways. The active tab must carry the page's own ink at
+/// the same pixels (compared against the other tab row's capture, where that spot is open page), and the bottom tab
+/// must meet the page with no seam: the page rows just above the join and the tab rows just below it average within
+/// 10 levels of luma, the KillerShell seam rule. Set KS_SURFACE_SHOTS to a folder to keep every inked capture.
 /// </summary>
 internal static class TrashPolkaSurfaceTests
 {
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
-    private const int Width = 1200, Height = 800;
     private static string? _shots;
     private static readonly List<string> Failures = [];
+    private static MainWindow _window = null!;
+    private static double _dpi = 1;
 
-    internal static void Run()
+    internal static void Run(MainWindow window)
     {
+        _window = window;
         _shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (_shots is { Length: > 0 }) Directory.CreateDirectory(_shots); else _shots = null;
-        App.SetSetting("TabsAtBottom", "1");
-        ThemeManager.Apply(Theme.TrashPolka);
-        ThemeManager.ApplyAccent(Theme.TrashPolka, Accent.Teal);
+        AppDoors.Theme(window, Theme.TrashPolka);
+        AppDoors.Accent(window, Accent.Teal);
         Require(Application.Current.TryFindResource("ThemeMotif") is true, "Trash Polka turns the motif on.");
-
-        var window = new MainWindow
-        {
-            WindowStartupLocation = WindowStartupLocation.Manual, Left = -20000, Top = -20000,
-            Width = Width, Height = Height, ShowActivated = false, ShowInTaskbar = false
-        };
-        window.Show();
+        window.Width = 1200;
+        window.Height = 800;
         Pump(800);
-        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
-        if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } active
-            && active.GetType().GetProperty("Devices")?.GetValue(active) is System.Collections.ICollection { Count: 0 })
-            Invoke(scan, "GenerateDemoScan");
-        Pump(400);
+        _dpi = VisualTreeHelper.GetDpi(window).DpiScaleX;
+        // The tabs above the page sit in their own row here, under the title bar: the title bar's own tabs are the
+        // title-tabs suite's. The window card's tile turns them off, as a person does; it only applies to tabs on top.
+        TabRow(window, bottom: false);
+        TabsInTitle(window, on: false);
 
-        var root = (FrameworkElement)window.Content;
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        var grid = (DataGrid)scan.FindName("ResultsGrid");
+        AppDoors.Tab(window, "scan");
+        Pump(400);
+        Require(grid.Items.Count >= 2, $"The demo scan shows {grid.Items.Count} devices; --demo opens on its sample network.");
+
         var pane = (FrameworkElement)window.FindName("DevicesPane");
         var tabs = (System.Collections.IDictionary)Field(window, "_viewTabs")!;
-        var views = new (string Name, string Tab, Action Show)[]
-        {
-            ("devices", "scan", () => Invoke(window, "ShowScanView", "devices")),
-            ("services", "services", () => Invoke(window, "ServicesButton_Click", window, new RoutedEventArgs())),
-            ("topology", "topology", () => Invoke(window, "ShowScanView", "topology")),
-            ("watch", "watch", () => Invoke(window, "Watch_Click", window, new RoutedEventArgs())),
-            ("terminal", "terminal", () => Invoke(window, "NewTerminalView")),
-        };
+        var views = new (string Name, string Tab)[] { ("devices", "scan"), ("services", "services"), ("topology", "topology"), ("watch", "watch"), ("terminal", "terminal") };
         // Both tab rows, at 100% and at a fractional app size: the active tab's ink has to run into the page above it and
         // below it however big the app is.
         foreach (var (bottom, scale) in new[] { (true, 1.0), (false, 1.0), (true, 1.24), (false, 1.24) })
         {
-            Invoke(window, "SetTabPlacement", bottom);
-            Invoke(window, "ApplyAppScale", scale, false);
+            TabRow(window, bottom);
+            // A focused terminal keeps Ctrl+Shift+0 and its neighbors for the shell, so the size is set from the Scan tab.
+            AppDoors.Tab(window, "scan");
+            AppDoors.AppSize(window, scale);
             Pump(400);
             string place = (bottom ? "bottom" : "top") + (scale == 1.0 ? "" : "-" + (int)Math.Round(scale * 100));
             // The strip tucks 1px under the pane on whole device rows and one stroke more off them, so the pane's border
-            // can't show as a line under the active tab (KillerUI TabTuck). This desktop runs at 100% Windows scaling.
+            // can't show as a line under the active tab (KillerUI TabTuck).
             var band = (FrameworkElement)Field(window, "_viewTabBand")!;
             var stroke = ((Border)pane).BorderThickness;
             double tuck = bottom ? -band.Margin.Top : -band.Margin.Bottom;
@@ -85,14 +88,16 @@ internal static class TrashPolkaSurfaceTests
             }
             foreach (var view in views)
             {
-                view.Show();
+                AppDoors.Tab(window, view.Tab);
                 Pump(700);
                 var tab = (FrameworkElement)tabs[view.Tab]!;
-                CheckPane(window, root, pane, tab, view.Name + "-" + place);
+                CheckPane(pane, tab, view.Name + "-" + place);
             }
         }
-        Invoke(window, "ApplyAppScale", 1.0, false);
+        AppDoors.Tab(window, "scan");
+        AppDoors.AppSize(window, 1.0);
         Pump(400);
+        CheckTabsCarryThePage();
 
         // The tables and the terminal are working screens: their ink sits at screen strength (ScreenOpacity, about half
         // the pane's), well under the topology page's, so every row stays readable. The same stretch of the same pinned
@@ -107,59 +112,110 @@ internal static class TrashPolkaSurfaceTests
                     if (ink > page * 0.75) Failures.Add($"{screen}: the screen carries the page's full ink ({ink:F2} against {page:F2}), so its rows are hard to read.");
                 }
 
-        CheckWatchCards(window, root, views[3].Show, views[2].Show);
-        CheckSelectedRow(window, root, scan);
+        CheckWatchCards(window);
+        CheckSelectedRow(window, grid);
 
-        // History: the first saved run from the demo scan, shown in its own workspace.
+        // History: Ctrl+H opens the panel on the newest saved run from the demo scan, shown in its own workspace.
+        AppDoors.Key(window, Key.H, ModifierKeys.Control);
+        Pump(500);
         var list = (ListBox)window.FindName("HistoryList");
-        if (list.Items.Count == 0) Invoke(window, "RefreshHistoryList");
-        Pump(200);
         if (list.Items.Count > 0)
         {
-            list.SelectedIndex = 0;
-            Invoke(window, "ShowHistoryEntry");
+            if (list.SelectedItem == null) AppDoors.SelectRow(list, 0);
             Pump(700);
-            CheckPane(window, root, pane, null, "history");
+            CheckPane(pane, null, "history");
         }
         else Failures.Add("history: the demo scan left no saved run to show.");
+        AppDoors.Key(window, Key.H, ModifierKeys.Control);
+        Pump(400);
 
-        CheckOverlay(window, root, "AboutOverlay", "ShowAboutOverlay", "about");
-        CheckOverlay(window, root, "ShortcutsOverlay", "ShowShortcuts", "shortcuts");
-        CheckDialog(new InputDialog("Heading", "Detail text for the dialog.", "Field", "Value", "OK", "Cancel"), "input-dialog");
-        CheckDialog(new ConfirmDialog("Heading", "Detail text for the dialog.", "OK"), "confirm-dialog");
-        CheckDialog(new TerminalFontDialog("Consolas", 13), "terminal-font-dialog");
-        CheckDialog(new FileDialog(), "file-dialog");
-        CheckDialog(new AppSettingsDialog(), "app-settings-dialog");
-        window.Close();
+        CheckOverlay(window, "AboutOverlay", Key.F12, "about");
+        CheckOverlay(window, "ShortcutsOverlay", Key.F1, "shortcuts");
+
+        // The dialogs, each from the door a person uses: F2 on a device renames it, Ctrl+E exports the table,
+        // Delete on a Location asks first, the terminal card's Font row and Ctrl+, for App Settings.
+        AppDoors.Tab(window, "scan");
+        AppDoors.SelectRow(grid, 0);
+        AppDoors.Focus(grid);
+        AppDoors.Dialog<InputDialog>(() => AppDoors.Key(window, Key.F2), d => CheckDialog(d, "input-dialog"));
+        AppDoors.Focus(grid);
+        AppDoors.Dialog<FileDialog>(() => AppDoors.Key(window, Key.E, ModifierKeys.Control), d => CheckDialog(d, "file-dialog"));
+        AppDoors.Key(window, Key.P, ModifierKeys.Control | ModifierKeys.Shift);
+        var locations = (ListBox)window.FindName("LocationsList");
+        if (locations.Items.Count == 0) Failures.Add("confirm-dialog: the Locations list is empty, so Delete has nothing to ask about.");
+        else
+        {
+            if (locations.SelectedItem == null) AppDoors.SelectRow(locations, 0);
+            AppDoors.Focus(locations);
+            AppDoors.Dialog<ConfirmDialog>(() => AppDoors.Key(window, Key.Delete), d => CheckDialog(d, "confirm-dialog"));
+        }
+        AppDoors.Tab(window, "terminal");
+        Pump(500);
+        var terminal = AppDoors.Descendants(window).OfType<KillerScan.Terminal.TerminalControl>().First(t => t.IsVisible);
+        AppDoors.Focus(terminal);
+        AppDoors.Key(window, Key.Apps);
+        var card = AppDoors.OpenMenus().LastOrDefault() ?? throw new InvalidOperationException("The Menu key opened no terminal card.");
+        // Font starts in the card's Hidden drawer, so it comes out onto the card first.
+        string L(string key) => window.TryFindResource(key) as string ?? key;
+        var font = AppDoors.TileFromDrawer(card, "Font", L("Str_Term_Font"), L("Str_Card_EditDone"), L("Str_Card_Customize"));
+        AppDoors.Dialog<TerminalFontDialog>(() => AppDoors.Click(font), d => CheckDialog(d, "terminal-font-dialog"));
+        if (card.IsOpen) AppDoors.Close(card);
+        AppDoors.Tab(window, "scan");
+        AppDoors.Dialog<AppSettingsDialog>(() => AppDoors.Key(window, Key.OemComma, ModifierKeys.Control), d => CheckDialog(d, "app-settings-dialog"));
 
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
         Console.WriteLine("PASS: Trash Polka ink on five views with both tab rows at 100% and 124%, screen-strength tables and terminal, Keep Alive cards, selected rows in every accent, History, About, shortcuts and five dialogs.");
     }
 
-    private static void CheckPane(Window window, FrameworkElement root, FrameworkElement pane, FrameworkElement? tab, string name)
+    /// <summary>Alt+Shift+Down puts the tabs under the page and Alt+Shift+Up above it, as the shortcut list says.</summary>
+    private static void TabRow(MainWindow window, bool bottom)
     {
-        var (on, off) = RenderBoth(root, name);
-        var bounds = pane.TransformToAncestor(root).TransformBounds(new Rect(pane.RenderSize));
+        AppDoors.Key(window, bottom ? Key.Down : Key.Up, ModifierKeys.Alt | ModifierKeys.Shift);
+        Pump(300);
+        if (Field(window, "_tabsAtBottom") is bool at && at != bottom)
+            throw new InvalidOperationException($"Alt+Shift+{(bottom ? "Down" : "Up")} left the tabs {(at ? "at the bottom" : "on top")}.");
+    }
+
+    /// <summary>Turns Tabs in title bar on or off from its tile on the window card, as a person does.</summary>
+    private static void TabsInTitle(MainWindow window, bool on)
+    {
+        var card = AppDoors.WindowCard(window);
+        var tile = AppDoors.CardTiles(card).FirstOrDefault(t => t.Tile.Id == "TabsInTitle").Button
+            ?? throw new InvalidOperationException("The window card has no Tabs in title bar tile.");
+        if (AppDoors.TileShowsOn(tile) != on) AppDoors.Click(tile);
+        else AppDoors.Close(card);
+        Pump(300);
+    }
+
+    private static void CheckPane(FrameworkElement pane, FrameworkElement? tab, string name)
+    {
+        var (on, off) = RenderBoth(_window, name);
+        var bounds = Bounds(pane);
         var inner = Inset(bounds, 16);
         var (mean, changed) = Difference(on, off, inner);
         Console.WriteLine($"{name}: pane mean diff {mean:F2}, {changed:P0} of pixels changed.");
         if (mean < 1.0 || changed < 0.25) Failures.Add($"{name}: the pane renders flat, mean diff {mean:F2}, {changed:P0} changed.");
         // A fixed stretch in the lower middle of the pane, clear of headers and toolbars, for the strength comparison.
+        // The demo network is random per launch, so the topology's device cards (dark faces without ink) land in that
+        // stretch in different numbers each run; only the open page between them is the page's ink.
+        var nodes = AppDoors.Descendants(pane).OfType<KillerScan.Controls.TopologyNode>().Where(n => n.IsVisible)
+            .Select(n => { var r = Bounds(n); r.Inflate(2, 2); return r; }).ToList();
         InkMeans[name] = Difference(on, off, new Rect(bounds.X + bounds.Width * 0.3, bounds.Y + bounds.Height * 0.45,
-            bounds.Width * 0.4, bounds.Height * 0.3)).Mean;
+            bounds.Width * 0.4, bounds.Height * 0.3), nodes).Mean;
         if (tab is null) return;
-        var tabBounds = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
+        var tabBounds = Bounds(tab);
         bool top = tabBounds.Bottom < bounds.Top + bounds.Height / 2;
         // Keep Alive cards are dark bars of their own over the page, so the join is only measured where the page runs.
-        Cards = !name.StartsWith("watch") ? [] : Descendants(root).OfType<Border>()
+        Cards = !name.StartsWith("watch") ? [] : AppDoors.Descendants(_window).OfType<Border>()
             .Where(b => b.IsVisible && b.Width == 264 && ThemeMotif.GetPart(b) == MotifPart.Popup)
-            .Select(b => b.TransformToAncestor(root).TransformBounds(new Rect(b.RenderSize))).ToList();
+            .Select(Bounds).ToList();
+        Frames[name] = new Frame(Pixels(on), Pixels(off), on.PixelWidth, tabBounds, AccentBounds(tab), Cards.ToList(),
+            OnHeader: top && (string)tab.Tag is "scan" or "services");
         if (top)
         {
             CheckTopJoin(on, off, tab, tabBounds, name);
             return;
         }
-        CheckContinuity(on, off, tabBounds, (int)Math.Round(tabBounds.Top), pageAbove: true, name);
         // The ink is faint in places, so the tab only has to carry some; the seam rule below checks it matches the page.
         var (tabMean, tabChanged) = Difference(on, off, Inset(tabBounds, 6));
         Console.WriteLine($"{name}: tab mean diff {tabMean:F2}, {tabChanged:P0} changed.");
@@ -172,14 +228,21 @@ internal static class TrashPolkaSurfaceTests
         // KillerPDF's accent line crosses the tab's foot as a solid 2px bar (WorkspaceTabs.cs). It carries no ink by
         // design, so over a heavily inked page it read as a seam; the tab's rows are taken from just past it.
         int below = seam + 2;
-        var accent = Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7);
-        if (accent != null)
-            below = Math.Max(below, (int)Math.Ceiling(accent.TransformToAncestor(root).TransformBounds(new Rect(accent.RenderSize)).Bottom));
+        var accent = AppDoors.Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7);
+        if (accent != null) below = Math.Max(below, (int)Math.Ceiling(Bounds(accent).Bottom));
+        // A Keep Alive card standing on the seam is its own dark bar, not the page, so its columns are left out of both
+        // sides, as the continuity check leaves them out.
+        bool OnCard(int x) => Cards.Any(c => x >= c.Left - 1 && x <= c.Right + 1 && seam - 3 <= c.Bottom + 1 && seam - 2 >= c.Top - 1);
+        if (Enumerable.Range(left, Math.Max(0, right - left)).All(OnCard))
+        {
+            Console.WriteLine($"{name}: a Keep Alive card covers the whole seam, no page to step from.");
+            return;
+        }
         double Step(BitmapSource image) =>
-            (RowLuma(image, seam - 3, left, right) + RowLuma(image, seam - 2, left, right)) / 2
-            - (RowLuma(image, below, left, right) + RowLuma(image, below + 1, left, right)) / 2;
+            (RowLuma(image, seam - 3, left, right, OnCard) + RowLuma(image, seam - 2, left, right, OnCard)) / 2
+            - (RowLuma(image, below, left, right, OnCard) + RowLuma(image, below + 1, left, right, OnCard)) / 2;
         double inked = Step(on), plain = Step(off), inkStep = inked - plain;
-        var profile = Enumerable.Range(seam - 5, 11).Select(y => $"{y - seam:+0;-0;0}:{RowLuma(on, y, left, right) - RowLuma(off, y, left, right):F1}");
+        var profile = Enumerable.Range(seam - 5, 11).Select(y => $"{y - seam:+0;-0;0}:{RowLuma(on, y, left, right, OnCard) - RowLuma(off, y, left, right, OnCard):F1}");
         Console.WriteLine($"{name}: seam step inked {inked:F2} plain {plain:F2} ink {inkStep:F2}; ink rows {string.Join(" ", profile)}");
         if (Math.Abs(inkStep) >= 10) Failures.Add($"{name}: seam between tab and page, the ink steps {inkStep:F1} luma at the join.");
     }
@@ -195,84 +258,85 @@ internal static class TrashPolkaSurfaceTests
         Console.WriteLine($"{name}: tab mean diff {tabMean:F2}.");
         if (tabMean < 0.3 && (string)tab.Tag is "scan" or "services") { Console.WriteLine($"{name}: tab without ink on the column header."); return; }
         if (tabMean < 0.3) Failures.Add($"{name}: the active tab renders flat against an inked page.");
-        // The accent line crosses the foot with no ink by design (WorkspaceTabs.cs), as on the bottom join below. Landing
-        // on it left only the columns at its faded ends, where one ink stroke decided the result, so the tab's row is
-        // taken from just above it.
-        int seam = (int)Math.Round(tabBounds.Bottom), tabRow = seam - 2;
-        var accent = Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7);
-        if (accent != null)
-            tabRow = Math.Min(tabRow, (int)Math.Floor(accent.TransformToAncestor((Visual)Window.GetWindow(tab).Content)
-                .TransformBounds(new Rect(accent.RenderSize)).Top) - 1);
-        CheckContinuity(on, off, tabBounds, seam, pageAbove: false, name, tabRow);
     }
+
+    private sealed class Frame(byte[] on, byte[] off, int width, Rect tab, Rect? accent, List<Rect> cards, bool OnHeader)
+    {
+        public byte[] On { get; } = on;
+        public byte[] Off { get; } = off;
+        public int Width { get; } = width;
+        public Rect Tab { get; } = tab;
+        public Rect? Accent { get; } = accent;
+        public List<Rect> Cards { get; } = cards;
+        public bool OnHeader { get; } = OnHeader;
+    }
+    private static readonly Dictionary<string, Frame> Frames = [];
 
     /// <summary>
-    /// The ink has to be ONE image through the join. Only the ink is compared (the inked render minus the plain one), so
-    /// stripes and text cancel out. The change from two rows inside the tab to two rows inside the page, column by
-    /// column, has to look like any other four-row step inside the page; a tab painting its own copy or a shifted one
-    /// breaks every hex and dot at the join, and that step is far larger.
+    /// The ink has to be ONE image through the join: the tab paints the page's own pinned piece, so the tab's ink is the
+    /// ink the page shows at those same pixels. The piece is pinned to the window and every view is captured with the
+    /// tabs below and above it at the same size, so the spot a bottom tab covers is open page in the top-tab capture and
+    /// the other way round. Only the ink is compared (each capture minus its plain render), so text, stripes and faces
+    /// cancel. A tab painting its own copy, a shifted one or a weaker one differs everywhere; a step measured across the
+    /// join could not tell that from a strong stroke in the art that happens to cross it.
     /// </summary>
-    private static void CheckContinuity(BitmapSource on, BitmapSource off, Rect tabBounds, int seam, bool pageAbove, string name, int? tabRow = null)
+    private static void CheckTabsCarryThePage()
     {
-        int left = (int)Math.Ceiling(tabBounds.Left) + 8, right = (int)Math.Floor(tabBounds.Right) - 8;
-        int into = pageAbove ? -1 : 1;
-        var a = Pixels(on); var b = Pixels(off);
-        // Two rows either side: the Keep Alive cards start three rows under a top tab, and their border is a layout edge,
-        // not the page.
-        double join = ColumnStep(a, b, on.PixelWidth, tabRow ?? seam - into * 2, seam + into * 2, left, right);
-        double baseline = 0; int n = 0;
-        for (int k = 10; k <= 34; k += 2, n++)
-            baseline += ColumnStep(a, b, on.PixelWidth, seam + into * k, seam + into * (k + 4), left, right);
-        baseline /= n;
-        if (double.IsNaN(join) || double.IsNaN(baseline)) { Console.WriteLine($"{name}: the tab sits over a Keep Alive card, no page at the join."); return; }
-        Console.WriteLine($"{name}: ink step across the join {join:F2}, inside the page {baseline:F2}.");
-        if (join > baseline * 1.8 + 2) Failures.Add($"{name}: the ink breaks at the join between tab and page ({join:F2} against {baseline:F2} inside the page).");
+        foreach (var pair in Frames)
+        {
+            string name = pair.Key;
+            string other = name.Contains("-bottom") ? name.Replace("-bottom", "-top") : name.Replace("-top", "-bottom");
+            if (pair.Value.OnHeader || !Frames.TryGetValue(other, out var page)) continue;
+            var tab = pair.Value;
+            var area = Inset(tab.Tab, 6);
+            double Luma(byte[] on, byte[] off, int i) =>
+                0.0722 * (on[i] - off[i]) + 0.7152 * (on[i + 1] - off[i + 1]) + 0.2126 * (on[i + 2] - off[i + 2]);
+            // The accent line carries no ink by design, and a Keep Alive card is its own dark bar, not the page.
+            bool Skip(int x, int y) =>
+                tab.Accent is { } line && y >= Math.Floor(line.Top) - 1 && y <= Math.Ceiling(line.Bottom) + 1
+                || tab.Cards.Concat(page.Cards).Any(c => c.Contains(x, y));
+            double apart = 0, ink = 0; int count = 0;
+            for (int y = (int)Math.Ceiling(area.Top); y < (int)Math.Floor(area.Bottom); y++)
+                for (int x = (int)Math.Ceiling(area.Left); x < (int)Math.Floor(area.Right); x++)
+                {
+                    if (Skip(x, y)) continue;
+                    int i = (y * tab.Width + x) * 4;
+                    double mine = Luma(tab.On, tab.Off, i), theirs = Luma(page.On, page.Off, i);
+                    apart += Math.Abs(mine - theirs);
+                    ink += Math.Abs(theirs);
+                    count++;
+                }
+            if (count < 500) { Console.WriteLine($"{name}: too little open page under the tab to compare ({count} pixels)."); continue; }
+            apart /= count; ink /= count;
+            Console.WriteLine($"{name}: the tab's ink is {apart:F2} from the page's at the same pixels, the page's ink {ink:F2}.");
+            if (ink >= 1 && apart > ink * 0.35 + 1)
+                Failures.Add($"{name}: the tab does not carry the page's ink ({apart:F2} apart against the page's {ink:F2}).");
+        }
     }
 
-    private static double ColumnStep(byte[] on, byte[] off, int width, int y1, int y2, int left, int right)
-    {
-        double Ink(int x, int y)
-        {
-            int i = (y * width + x) * 4;
-            return 0.0722 * (on[i] - off[i]) + 0.7152 * (on[i + 1] - off[i + 1]) + 0.2126 * (on[i + 2] - off[i + 2]);
-        }
-        double Plain(int x, int y)
-        {
-            int i = (y * width + x) * 4;
-            return 0.0722 * off[i] + 0.7152 * off[i + 1] + 0.2126 * off[i + 2];
-        }
-        int height = on.Length / 4 / width;
-        if (y1 < 0 || y2 < 0 || y1 >= height || y2 >= height) return double.NaN;
-        double sum = 0; int count = 0;
-        // A column whose plain render already steps here crosses an edge of the layout (a Keep Alive card's top, a
-        // node), where a different face rightly starts; only columns where the page simply continues are compared.
-        for (int x = Math.Max(0, left); x < Math.Min(width, right); x++)
-        {
-            if (Math.Abs(Plain(x, y1) - Plain(x, y2)) > 6) continue;
-            if (Cards.Any(c => x >= c.Left - 1 && x <= c.Right + 1 && Math.Max(y1, y2) >= c.Top - 1 && Math.Min(y1, y2) <= c.Bottom + 1)) continue;
-            sum += Math.Abs(Ink(x, y1) - Ink(x, y2));
-            count++;
-        }
-        return count == 0 ? double.NaN : sum / count;
-    }
+    /// <summary>The active tab's accent line (WorkspaceTabs.cs: 2px, ZIndex 7), which hangs past the seam over the page's
+    /// first rows. It carries no ink by design, so the join's sample rows have to stay clear of it.</summary>
+    private static Rect? AccentBounds(FrameworkElement tab) =>
+        AppDoors.Descendants(tab).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Height == 2 && Panel.GetZIndex(b) == 7) is { } line
+            ? Bounds(line) : null;
 
     // The Keep Alive cards are dark bars over the page, like KillerPDF's annotation bars: the menu face carrying the popup
     // piece. Inside a card the typical pixel is well darker than the Topology page's at the same spot, and the face is
     // inked, not a flat fill.
-    private static void CheckWatchCards(Window window, FrameworkElement root, Action showWatch, Action showTopology)
+    private static void CheckWatchCards(MainWindow window)
     {
-        Invoke(window, "SetTabPlacement", false);
-        showWatch();
+        TabRow(window, bottom: false);
+        AppDoors.Tab(window, "watch");
         Pump(900);
-        var card = Descendants(root).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Width == 264 && ThemeMotif.GetPart(b) == MotifPart.Popup);
+        var card = AppDoors.Descendants(window).OfType<Border>().FirstOrDefault(b => b.IsVisible && b.Width == 264 && ThemeMotif.GetPart(b) == MotifPart.Popup);
         if (card is null) { Failures.Add("watch cards: no Keep Alive card on screen."); return; }
-        var area = Inset(card.TransformToAncestor(root).TransformBounds(new Rect(card.RenderSize)), 10);
-        var (watchOn, _) = RenderBoth(root, "watch-cards");
+        var area = Inset(Bounds(card), 10);
+        var (watchOn, _) = RenderBoth(window, "watch-cards");
         double inCard = MedianLuma(watchOn, area);
         bool inked = card.Background is DrawingBrush;
-        showTopology();
+        AppDoors.Tab(window, "topology");
         Pump(900);
-        var (pageOn, _) = RenderBoth(root, "watch-cards-page");
+        var (pageOn, _) = RenderBoth(window, "watch-cards-page");
         double page = MedianLuma(pageOn, area);
         Console.WriteLine($"watch cards: card median luma {inCard:F1} against the page's {page:F1} at the same spot, inked {inked}.");
         if (inCard > page * 0.6) Failures.Add($"watch cards: the cards are not darker than the page ({inCard:F1} against {page:F1}).");
@@ -293,40 +357,37 @@ internal static class TrashPolkaSurfaceTests
         return values.Count == 0 ? double.NaN : values[values.Count / 2];
     }
 
-    // A selected Devices row: every cell's text against the row behind it, read off the render, at 4.5:1 or better.
-    private static void CheckSelectedRow(Window window, FrameworkElement root, FrameworkElement scan)
+    // A selected Devices row: every cell's text against the row behind it, read off the capture, at 4.5:1 or better,
+    // in every accent picked from the theme menu's strip.
+    private static void CheckSelectedRow(MainWindow window, DataGrid grid)
     {
-        Invoke(window, "SetTabPlacement", false);
-        Invoke(window, "ShowScanView", "devices");
+        TabRow(window, bottom: false);
+        AppDoors.Tab(window, "scan");
         Pump(500);
-        var grid = (DataGrid)scan.FindName("ResultsGrid");
         if (grid.Items.Count < 2) { Failures.Add("selected row: the demo scan left fewer than two rows."); return; }
-        grid.SelectedIndex = 1;
-        Pump(500);
         foreach (Accent accent in Enum.GetValues(typeof(Accent)))
         {
-            ThemeManager.ApplyAccent(Theme.TrashPolka, accent);
+            AppDoors.Accent(window, accent);
             Pump(400);
-            grid.SelectedIndex = 1;
+            AppDoors.SelectRow(grid, 1);
             Pump(200);
             if (grid.ItemContainerGenerator.ContainerFromIndex(1) is not DataGridRow row) { Failures.Add($"selected row {accent}: no row container."); continue; }
-            CheckSelectedCells(root, row, accent.ToString());
+            CheckSelectedCells(row, accent.ToString());
         }
-        ThemeManager.ApplyAccent(Theme.TrashPolka, Accent.Teal);
-        grid.SelectedIndex = -1;
+        AppDoors.Accent(window, Accent.Teal);
         Pump(300);
     }
 
-    private static void CheckSelectedCells(FrameworkElement root, DataGridRow row, string accent)
+    private static void CheckSelectedCells(DataGridRow row, string accent)
     {
-        var image = Render(root);
-        if (_shots != null) Save(image, Path.Combine(_shots, "selected-row-" + accent + ".png"));
+        var image = RealAppHost.Capture(_window);
+        RealAppHost.Save(image, _shots, "selected-row-" + accent);
         var pixels = Pixels(image);
         int column = 0;
-        foreach (var cell in Descendants(row).OfType<DataGridCell>())
+        foreach (var cell in AppDoors.Descendants(row).OfType<DataGridCell>())
         {
             column++;
-            var r = cell.TransformToAncestor(root).TransformBounds(new Rect(cell.RenderSize));
+            var r = Bounds(cell);
             if (r.Width < 12 || r.Height < 8) continue;
             var colors = new List<(int R, int G, int B)>();
             for (int y = (int)r.Top + 1; y < (int)r.Bottom - 1; y++)
@@ -355,82 +416,76 @@ internal static class TrashPolkaSurfaceTests
         return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
     }
 
-    private static void CheckOverlay(Window window, FrameworkElement root, string overlayName, string show, string name)
+    // F12 and F1 open the About card and the shortcut list; the same key puts each away again.
+    private static void CheckOverlay(MainWindow window, string overlayName, Key key, string name)
     {
         var overlay = (FrameworkElement)window.FindName(overlayName);
-        Invoke(window, show);
+        AppDoors.Key(window, key);
         Pump(900);
-        var card = Descendants(overlay).OfType<Border>().FirstOrDefault(b => ThemeMotif.GetPart(b) == MotifPart.Split);
-        if (card is null) { Failures.Add($"{name}: no inked card under {overlayName}."); return; }
-        var (on, off) = RenderBoth(root, name);
-        var bounds = card.TransformToAncestor(root).TransformBounds(new Rect(card.RenderSize));
-        // About's info panel stays plain, as KillerPDF's does, so its card is measured across the header band.
-        if (name == "about")
+        try
         {
-            // The info panel sits 8px inside the card's border on the left and the right, with an 18px chin
-            // under it, as KillerPDF's About (Steve 2026-11-29).
-            var info = (FrameworkElement)window.FindName("AboutInfoGrid");
-            var inside = (FrameworkElement)card.Child;
-            var panel = info.TransformToAncestor(inside).TransformBounds(new Rect(info.RenderSize));
-            double left = panel.Left, right = inside.ActualWidth - panel.Right, foot = inside.ActualHeight - panel.Bottom;
-            Console.WriteLine($"about: info panel gaps left {left:F1}, right {right:F1}, foot {foot:F1}.");
-            foreach (var (side, gap, want) in new[] { ("left", left, 8.0), ("right", right, 8.0), ("foot", foot, 18.0) })
-                if (Math.Abs(gap - want) > 0.5) Failures.Add($"about: the info panel sits {gap:F1}px from the card's {side} edge, not {want}px.");
-            bounds = new Rect(bounds.X, bounds.Y, bounds.Width, Math.Min(bounds.Height, 90));
+            if (overlay.Visibility != Visibility.Visible) { Failures.Add($"{name}: {key} did not open {overlayName}."); return; }
+            var card = AppDoors.Descendants(overlay).OfType<Border>().FirstOrDefault(b => ThemeMotif.GetPart(b) == MotifPart.Split);
+            if (card is null) { Failures.Add($"{name}: no inked card under {overlayName}."); return; }
+            var (on, off) = RenderBoth(window, name);
+            var bounds = Bounds(card);
+            // About's info panel stays plain, as KillerPDF's does, so its card is measured across the header band.
+            if (name == "about")
+            {
+                // The info panel sits 8px inside the card's border on the left and the right, with an 18px chin
+                // under it, as KillerPDF's About (Steve 2026-11-29).
+                var info = (FrameworkElement)window.FindName("AboutInfoGrid");
+                var inside = (FrameworkElement)card.Child;
+                var panel = info.TransformToAncestor(inside).TransformBounds(new Rect(info.RenderSize));
+                double left = panel.Left, right = inside.ActualWidth - panel.Right, foot = inside.ActualHeight - panel.Bottom;
+                Console.WriteLine($"about: info panel gaps left {left:F1}, right {right:F1}, foot {foot:F1}.");
+                foreach (var (side, gap, want) in new[] { ("left", left, 8.0), ("right", right, 8.0), ("foot", foot, 18.0) })
+                    if (Math.Abs(gap - want) > 0.5) Failures.Add($"about: the info panel sits {gap:F1}px from the card's {side} edge, not {want}px.");
+                bounds = new Rect(bounds.X, bounds.Y, bounds.Width, Math.Min(bounds.Height, 90 * _dpi));
+            }
+            var (mean, changed) = Difference(on, off, Inset(bounds, 8));
+            Console.WriteLine($"{name}: card mean diff {mean:F2}, {changed:P0} changed.");
+            if (mean < 1.0 || changed < 0.25) Failures.Add($"{name}: the card renders flat, mean diff {mean:F2}.");
         }
-        var (mean, changed) = Difference(on, off, Inset(bounds, 8));
-        Console.WriteLine($"{name}: card mean diff {mean:F2}, {changed:P0} changed.");
-        if (mean < 1.0 || changed < 0.25) Failures.Add($"{name}: the card renders flat, mean diff {mean:F2}.");
-        overlay.Visibility = Visibility.Collapsed;
-        Pump(200);
+        finally
+        {
+            if (overlay.Visibility == Visibility.Visible) AppDoors.Key(window, key);
+            Pump(600);
+        }
     }
 
     private static void CheckDialog(Window dialog, string name)
     {
-        dialog.WindowStartupLocation = WindowStartupLocation.Manual;
-        dialog.Left = -20000; dialog.Top = -20000;
-        dialog.ShowActivated = false; dialog.ShowInTaskbar = false;
-        // Display-mode glyph metrics fail on a desktop with no display (DirectWrite NotSupported); the ink is the same
-        // either way, so the dialog lays its text out in Ideal mode here.
-        TextOptions.SetTextFormattingMode(dialog, TextFormattingMode.Ideal);
-        dialog.Show();
-        Pump(700);
-        // A layered dialog parked off screen can skip its layout pass, so its content is laid out at the dialog's width.
-        var root = (FrameworkElement)dialog.Content;
-        if (root.ActualWidth <= 0)
-        {
-            double width = double.IsNaN(dialog.Width) ? 420 : dialog.Width;
-            root.Measure(new Size(width, double.PositiveInfinity));
-            root.Arrange(new Rect(new Size(width, root.DesiredSize.Height)));
-            Pump(300);
-        }
-        var (on, off) = RenderBoth(root, name);
-        var (mean, changed) = Difference(on, off, Inset(new Rect(root.RenderSize), 4));
+        Pump(400);
+        var (on, off) = RenderBoth(dialog, name);
+        var (mean, changed) = Difference(on, off, Inset(new Rect(0, 0, on.PixelWidth, on.PixelHeight), 4));
         Console.WriteLine($"{name}: mean diff {mean:F2}, {changed:P0} changed.");
         if (mean < 0.5 || changed < 0.25) Failures.Add($"{name}: the dialog renders flat, mean diff {mean:F2}.");
-        dialog.Close();
     }
 
-    // The same surface with the ink and without it: the app-level override switches the motif off for every
-    // element, Retune repaints them, and the terminal's own fill is redrawn.
-    private static (BitmapSource On, BitmapSource Off) RenderBoth(FrameworkElement root, string name)
+    // The same surface with the ink and without it. The ink frame is the real capture. The plain frame is the
+    // STAND-IN described above: the app-level override switches the motif off, Retune repaints, the frame is
+    // measured and the override comes straight back off. No picture is kept of that frame.
+    private static (BitmapSource On, BitmapSource Off) RenderBoth(Window shown, string name)
     {
-        var on = Render(root);
+        var on = RealAppHost.Capture(shown);
         Application.Current.Resources["ThemeMotif"] = false;
-        ThemeMotif.Retune();
-        Invalidate(root);
-        Pump(300);
-        var off = Render(root);
-        Application.Current.Resources.Remove("ThemeMotif");
-        ThemeMotif.Retune();
-        Invalidate(root);
-        Pump(500);
-        if (_shots != null)
+        try
         {
-            Save(on, Path.Combine(_shots, name + "-ink.png"));
-            Save(off, Path.Combine(_shots, name + "-plain.png"));
+            ThemeMotif.Retune();
+            Invalidate(shown);
+            Pump(300);
+            var off = RealAppHost.Capture(shown);
+            RealAppHost.Save(on, _shots, name + "-ink");
+            return (on, off);
         }
-        return (on, off);
+        finally
+        {
+            Application.Current.Resources.Remove("ThemeMotif");
+            ThemeMotif.Retune();
+            Invalidate(shown);
+            Pump(500);
+        }
     }
 
     private static void Invalidate(DependencyObject node)
@@ -440,25 +495,11 @@ internal static class TrashPolkaSurfaceTests
         for (int i = 0; i < count; i++) Invalidate(VisualTreeHelper.GetChild(node, i));
     }
 
-    private static IEnumerable<DependencyObject> Descendants(DependencyObject node)
+    /// <summary>An element's box in the main window's capture, in its pixels.</summary>
+    private static Rect Bounds(FrameworkElement element)
     {
-        int count = VisualTreeHelper.GetChildrenCount(node);
-        for (int i = 0; i < count; i++)
-        {
-            var child = VisualTreeHelper.GetChild(node, i);
-            yield return child;
-            foreach (var deeper in Descendants(child)) yield return deeper;
-        }
-    }
-
-    private static BitmapSource Render(FrameworkElement root)
-    {
-        root.UpdateLayout();
-        int w = (int)Math.Ceiling(root.ActualWidth), h = (int)Math.Ceiling(root.ActualHeight);
-        var image = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-        image.Render(root);
-        image.Freeze();
-        return image;
+        var r = element.TransformToAncestor(_window).TransformBounds(new Rect(element.RenderSize));
+        return new Rect(r.X * _dpi, r.Y * _dpi, r.Width * _dpi, r.Height * _dpi);
     }
 
     private static byte[] Pixels(BitmapSource image)
@@ -469,7 +510,7 @@ internal static class TrashPolkaSurfaceTests
     }
 
     // Mean absolute channel difference and the share of pixels that moved more than two levels, inside the rect.
-    private static (double Mean, double Changed) Difference(BitmapSource a, BitmapSource b, Rect area)
+    private static (double Mean, double Changed) Difference(BitmapSource a, BitmapSource b, Rect area, IReadOnlyList<Rect>? skip = null)
     {
         var pa = Pixels(a); var pb = Pixels(b);
         int x0 = Math.Max(0, (int)area.Left), y0 = Math.Max(0, (int)area.Top);
@@ -478,6 +519,7 @@ internal static class TrashPolkaSurfaceTests
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++)
             {
+                if (skip != null && skip.Any(r => r.Contains(x, y))) continue;
                 int i = (y * a.PixelWidth + x) * 4;
                 int d = Math.Abs(pa[i] - pb[i]) + Math.Abs(pa[i + 1] - pb[i + 1]) + Math.Abs(pa[i + 2] - pb[i + 2]);
                 total += d; count++;
@@ -486,46 +528,32 @@ internal static class TrashPolkaSurfaceTests
         return count == 0 ? (0, 0) : (total / (3.0 * count), moved / (double)count);
     }
 
-    private static double RowLuma(BitmapSource image, int y, int left, int right)
+    private static double RowLuma(BitmapSource image, int y, int left, int right, Func<int, bool>? skip = null)
     {
         if (y < 0 || y >= image.PixelHeight) return double.NaN;
         var row = new byte[image.PixelWidth * 4];
         image.CopyPixels(new Int32Rect(0, y, image.PixelWidth, 1), row, row.Length, 0);
         double sum = 0; int n = 0;
-        for (int x = Math.Max(0, left); x < Math.Min(image.PixelWidth, right); x++, n++)
+        for (int x = Math.Max(0, left); x < Math.Min(image.PixelWidth, right); x++)
+        {
+            if (skip?.Invoke(x) == true) continue;
             sum += 0.0722 * row[x * 4] + 0.7152 * row[x * 4 + 1] + 0.2126 * row[x * 4 + 2];
+            n++;
+        }
         return n == 0 ? double.NaN : sum / n;
     }
 
     private static Rect Inset(Rect r, double by) =>
         r.Width > by * 2 && r.Height > by * 2 ? new Rect(r.X + by, r.Y + by, r.Width - by * 2, r.Height - by * 2) : r;
 
-    private static void Save(BitmapSource image, string path)
-    {
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(image));
-        using var stream = File.Create(path);
-        encoder.Save(stream);
-    }
-
     private static void Pump(int ms)
     {
-        var frame = new DispatcherFrame();
-        var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(ms) };
-        timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
-        timer.Start();
-        Dispatcher.PushFrame(frame);
+        RealAppHost.Pump(ms);
         ThemeMotif.FinishComposes();
     }
 
     private static object? Field(object target, string name) =>
         target.GetType().GetField(name, Any)?.GetValue(target);
-
-    private static void Invoke(object target, string name, params object[] args)
-    {
-        var method = target.GetType().GetMethods(Any).First(m => m.Name == name && m.GetParameters().Length == args.Length);
-        method.Invoke(target, args);
-    }
 
     private static void Require(bool condition, string message)
     {

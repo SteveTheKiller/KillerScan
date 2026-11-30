@@ -43,9 +43,126 @@ internal static class AppDoors
         RealAppHost.Pump(300);
     }
 
+    /// <summary>
+    /// Clicks a check chip with Space, as a keyboard user does: ButtonBase's own Space down and up, which flip it and
+    /// raise its Click. (Its toggle peer flips it without a Click, and the scan settings chips act on Click.)
+    /// </summary>
+    internal static void Toggle(ToggleButton chip)
+    {
+        if (!chip.IsVisible || !chip.IsEnabled) throw new InvalidOperationException($"{chip.Content} cannot be toggled.");
+        bool? before = chip.IsChecked;
+        var source = PresentationSource.FromVisual(chip) ?? PresentationSource.FromVisual(Application.Current.MainWindow)!;
+        foreach (var routed in new[] { Keyboard.KeyDownEvent, Keyboard.KeyUpEvent })
+            chip.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, System.Windows.Input.Key.Space) { RoutedEvent = routed });
+        RealAppHost.Pump(300);
+        if (chip.IsChecked == before) throw new InvalidOperationException($"Space did not toggle {chip.Content}.");
+    }
+
+    /// <summary>Clicks a menu row through its peer, as a click or Enter on it does.</summary>
+    internal static void Click(MenuItem row)
+    {
+        if (!row.IsEnabled) throw new InvalidOperationException($"{row.Header} cannot be clicked.");
+        var peer = UIElementAutomationPeer.CreatePeerForElement(row);
+        ((IInvokeProvider)peer.GetPattern(PatternInterface.Invoke)).Invoke();
+        RealAppHost.Pump(300);
+    }
+
+    /// <summary>The Menu key on the focused element: the card a right-click opens there. Returns the open card.</summary>
+    internal static ContextMenu MenuKey(MainWindow window, UIElement on)
+    {
+        Focus(on);
+        if (!Key(window, System.Windows.Input.Key.Apps)) throw new InvalidOperationException("The Menu key opened nothing.");
+        RealAppHost.Pump(300);
+        return OpenMenus().LastOrDefault() ?? throw new InvalidOperationException("The Menu key opened no card.");
+    }
+
+    /// <summary>
+    /// Presses the right mouse button on a table row's first cell, as a right-click does before its card opens on the
+    /// release (the Menu key opens that card). The grid's own press handlers pick the row.
+    /// A real press is Mouse.PreviewMouseDown tunneling in and Mouse.MouseDown bubbling out; every element on the way
+    /// turns those into its own (direct) right-button events, which is where the grid's handler listens.
+    /// </summary>
+    internal static void RightPress(DataGrid grid, object item)
+    {
+        grid.ScrollIntoView(item);
+        RealAppHost.Pump(200);
+        var row = grid.ItemContainerGenerator.ContainerFromItem(item) as DataGridRow
+            ?? throw new InvalidOperationException($"{grid.Name} has no row on screen for that item.");
+        Press((UIElement?)Descendants(row).OfType<DataGridCell>().FirstOrDefault() ?? row, MouseButton.Right);
+    }
+
+    /// <summary>
+    /// A mouse button pressed on an element, through WPF's own route: Mouse.PreviewMouseDown tunneling in and
+    /// Mouse.MouseDown bubbling out, which every element on the way turns into its own button events. The left
+    /// button is let go again (a click); the right one stays a press, the moment a card opens. Returns the last
+    /// press raised, the one a handler marked handled when one did.
+    /// </summary>
+    internal static MouseButtonEventArgs Press(UIElement on, MouseButton button)
+    {
+        MouseButtonEventArgs? press = null;
+        foreach (var routed in new[] { Mouse.PreviewMouseDownEvent, Mouse.MouseDownEvent })
+        {
+            var args = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, button) { RoutedEvent = routed };
+            press = args;
+            on.RaiseEvent(args);
+            if (args.Handled) break;
+        }
+        if (button == MouseButton.Left)
+            foreach (var routed in new[] { Mouse.PreviewMouseUpEvent, Mouse.MouseUpEvent })
+            {
+                var args = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, button) { RoutedEvent = routed };
+                on.RaiseEvent(args);
+                if (args.Handled) break;
+            }
+        RealAppHost.Pump(300);
+        return press!;
+    }
+
+    /// <summary>Clears a list's selection through each selected row's peer, as Ctrl+click on a selected row does.</summary>
+    internal static void ClearSelection(ItemsControl list)
+    {
+        var peer = (ItemsControlAutomationPeer)UIElementAutomationPeer.CreatePeerForElement(list);
+        foreach (var row in peer.GetChildren()?.OfType<ItemAutomationPeer>().ToList() ?? [])
+            if (row.GetPattern(PatternInterface.SelectionItem) is ISelectionItemProvider { IsSelected: true } item) item.RemoveFromSelection();
+        RealAppHost.Pump(300);
+    }
+
+    /// <summary>Adds a row to a list's selection through its peer, as Ctrl+click does.</summary>
+    internal static void AddToSelection(ItemsControl list, int index)
+    {
+        var peer = (ItemsControlAutomationPeer)UIElementAutomationPeer.CreatePeerForElement(list);
+        var rows = peer.GetChildren()?.OfType<ItemAutomationPeer>().ToList() ?? [];
+        if (index >= rows.Count) throw new InvalidOperationException($"{list.Name} shows {rows.Count} rows, no row {index}.");
+        ((ISelectionItemProvider)rows[index].GetPattern(PatternInterface.SelectionItem)).AddToSelection();
+        RealAppHost.Pump(300);
+    }
+
+    /// <summary>
+    /// STAND-IN for the launch only. A device or service action the card raises (Browser, RDP, SSH, Ping and the
+    /// rest) would start a browser, mstsc or a terminal command against a demo address, and a browser hands the
+    /// address to the instance already open on the visible desktop. While the returned scope is open the shell's
+    /// handler is set aside and each raised action is recorded instead, so a test checks which device, action
+    /// and port the card raised. Dispose puts the shell's handler back.
+    /// </summary>
+    internal static IDisposable CatchDeviceActions(KillerScan.Controls.ScanWorkspace workspace, List<KillerScan.Controls.ScanDeviceActionEventArgs> raised)
+    {
+        var field = typeof(KillerScan.Controls.ScanWorkspace).GetField("DeviceAction",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        object? shell = field.GetValue(workspace);
+        EventHandler<KillerScan.Controls.ScanDeviceActionEventArgs> record = (_, e) => raised.Add(e);
+        field.SetValue(workspace, record);
+        return new Restore(() => field.SetValue(workspace, shell));
+    }
+
+    private sealed class Restore(Action undo) : IDisposable
+    {
+        public void Dispose() => undo();
+    }
+
     /// <summary>Presses a key on the focused element (or the window), through WPF's own input route.</summary>
     /// <returns>Whether a handler took the press.</returns>
-    internal static bool Key(MainWindow window, Key key, ModifierKeys modifiers = ModifierKeys.None)
+    /// <param name="settle">How long the app runs after the press; held keys repeat faster than the default.</param>
+    internal static bool Key(MainWindow window, Key key, ModifierKeys modifiers = ModifierKeys.None, int settle = 300)
     {
         var target = Keyboard.FocusedElement as IInputElement ?? window;
         var source = PresentationSource.FromVisual(window)!;
@@ -62,7 +179,7 @@ internal static class AppDoors
             }
         }
         finally { KillerScan.Controls.ScanWorkspace.KeyboardModifiersOverride = null; }
-        RealAppHost.Pump(300);
+        RealAppHost.Pump(settle);
         return handled;
     }
 
@@ -111,9 +228,15 @@ internal static class AppDoors
     {
         var property = (DependencyProperty)typeof(KillerFamily.Controls.CardBuilder)
             .GetField("TileProperty", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.GetValue(null)!;
-        return Descendants(card).OfType<Button>()
-            .Select(b => (b, b.GetValue(property) as KillerFamily.Controls.CardTile))
-            .Where(p => p.Item2 != null).Select(p => (p.b, p.Item2!)).ToList();
+        // A flyout tile (Copy, Set type) carries its tile on the cell that wraps its button and chevron (WithFlyoutChevron).
+        var found = new List<(Button Button, KillerFamily.Controls.CardTile Tile)>();
+        foreach (var element in Descendants(card).OfType<FrameworkElement>())
+        {
+            if (element.GetValue(property) is not KillerFamily.Controls.CardTile tile) continue;
+            var button = element as Button ?? Descendants(element).OfType<Button>().FirstOrDefault();
+            if (button != null) found.Add((button, tile));
+        }
+        return found;
     }
 
     /// <summary>Turns the mouse wheel over an element, notches up (positive) or down, with the given modifier keys held.</summary>
@@ -155,6 +278,158 @@ internal static class AppDoors
         ((ISelectionItemProvider)peer.GetPattern(PatternInterface.SelectionItem)).Select();
         RealAppHost.Pump(400);
         Close(menu);
+    }
+
+    /// <summary>Clicks an accent pill on the theme menu's strip, opened from its button, then closes the menu with Esc.</summary>
+    internal static void Accent(MainWindow window, KillerScan.Services.Accent accent)
+    {
+        var menu = ThemeMenu(window);
+        RealAppHost.Pump(300);
+        var dot = Descendants((DependencyObject)window.FindName("AccentStrip")).OfType<Border>()
+            .FirstOrDefault(b => (string?)b.Tag == accent.ToString())
+            ?? throw new InvalidOperationException($"The theme menu's accent strip has no {accent} pill.");
+        // The pill takes a left click on its release, as the mouse delivers it.
+        foreach (var routed in new[] { UIElement.PreviewMouseLeftButtonUpEvent, UIElement.MouseLeftButtonUpEvent })
+        {
+            var args = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = routed };
+            dot.RaiseEvent(args);
+            if (args.Handled) break;
+        }
+        RealAppHost.Pump(400);
+        if (menu.IsOpen) Close(menu);
+    }
+
+    /// <summary>Selects a list or table row through its item peer, as a click or a screen reader does.</summary>
+    internal static void SelectRow(ItemsControl list, int index)
+    {
+        var peer = (ItemsControlAutomationPeer)UIElementAutomationPeer.CreatePeerForElement(list);
+        var rows = peer.GetChildren()?.OfType<ItemAutomationPeer>().ToList() ?? [];
+        if (index >= rows.Count) throw new InvalidOperationException($"{list.Name} shows {rows.Count} rows, no row {index}.");
+        ((ISelectionItemProvider)rows[index].GetPattern(PatternInterface.SelectionItem)).Select();
+        RealAppHost.Pump(300);
+    }
+
+    /// <summary>
+    /// Puts a tile that starts in a customizable card's Hidden drawer on the card, as a person does with the mouse:
+    /// the pencil opens editing, a click on the tile in the drawer brings it out, and the X ends editing. The click goes
+    /// through the card's own pointer path (CardBuilder's EditDriver, press and release at the tile's screen point),
+    /// because the card holds the mouse while editing and hit-tests the drawer by position. Returns the tile's button.
+    /// </summary>
+    internal static Button TileFromDrawer(ContextMenu card, string id, string caption, string doneTip, string editTip)
+    {
+        var tile = CardTiles(card).FirstOrDefault(t => t.Tile.Id == id).Button;
+        if (tile is { IsVisible: true }) return tile;
+        var pencil = Descendants(card).OfType<Button>().FirstOrDefault(b => b.IsVisible && Equals(b.ToolTip, editTip))
+            ?? throw new InvalidOperationException("The card has no pencil to customize it.");
+        Click(pencil);
+        if (!KillerFamily.Controls.CardBuilder.IsEditing(card)) throw new InvalidOperationException("The pencil did not open editing.");
+        var driver = new[] { (DependencyObject)card }.Concat(Descendants(card))
+            .Select(d => d.GetValue(KillerFamily.Controls.CardBuilder.EditDriverProperty) as KillerFamily.Controls.CardBuilder.EditDriver)
+            .FirstOrDefault(d => d != null) ?? throw new InvalidOperationException("The card's grid has no pointer path.");
+        // The drawer is its own popup beside the card, so its tiles are looked up in every window the app has open.
+        static string Bare(string? s) => (s ?? "").TrimEnd('.', '…').Trim();
+        IEnumerable<FrameworkElement> Shown() => PresentationSource.CurrentSources.OfType<PresentationSource>()
+            .Where(s => s.RootVisual != null).SelectMany(s => new[] { s.RootVisual }.Concat(Descendants(s.RootVisual)))
+            .OfType<FrameworkElement>().Where(e => e.IsVisible);
+        var inDrawer = Shown().OfType<Button>().FirstOrDefault(b => Bare(AutomationProperties.GetName(b)) == Bare(caption)
+                && !CardTiles(card).Any(t => ReferenceEquals(t.Button, b)))
+            ?? throw new InvalidOperationException($"The {caption} tile is not in the open drawer.");
+        var at = inDrawer.PointToScreen(new Point(inDrawer.ActualWidth / 2, inDrawer.ActualHeight / 2));
+        if (!driver.Press(at)) throw new InvalidOperationException($"Pressing {caption} in the drawer picked up no tile.");
+        driver.Release(at);
+        RealAppHost.Pump(400);
+        var done = Shown().OfType<Button>().FirstOrDefault(b => Equals(b.ToolTip, doneTip))
+            ?? throw new InvalidOperationException("The drawer has no X to end editing.");
+        Click(done);
+        if (KillerFamily.Controls.CardBuilder.IsEditing(card)) throw new InvalidOperationException("The X did not end editing.");
+        return CardTiles(card).FirstOrDefault(t => t.Tile.Id == id && t.Button.IsVisible).Button
+            ?? throw new InvalidOperationException($"{caption} did not come out of the drawer onto the card.");
+    }
+
+    /// <summary>A key press while focus is inside an open menu or card, which is where its handler listens.</summary>
+    internal static void KeyOn(UIElement within, Key key)
+    {
+        var target = Keyboard.FocusedElement is DependencyObject focused && (ReferenceEquals(focused, within) || within.IsAncestorOf(focused))
+            ? (IInputElement)focused : within;
+        var source = PresentationSource.FromVisual(within) ?? PresentationSource.FromVisual(Application.Current.MainWindow)!;
+        foreach (var routed in new[] { Keyboard.PreviewKeyDownEvent, Keyboard.KeyDownEvent })
+        {
+            var args = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key) { RoutedEvent = routed };
+            target.RaiseEvent(args);
+            if (args.Handled) break;
+        }
+        RealAppHost.Pump(250);
+    }
+
+    /// <summary>Gives an element keyboard focus through its peer, as Tab or a click does. Fails when focus does not land.</summary>
+    internal static void Focus(UIElement element)
+    {
+        UIElementAutomationPeer.CreatePeerForElement(element).SetFocus();
+        RealAppHost.Pump(200);
+        if (!element.IsKeyboardFocusWithin) throw new InvalidOperationException($"{(element as FrameworkElement)?.Name ?? element.GetType().Name} did not take focus.");
+    }
+
+    /// <summary>
+    /// Opens a modal dialog with the app's own door, checks it while it is up and closes it with Esc (or its
+    /// Cancel button when Esc is not wired). A modal dialog runs its own loop until it closes, so the check runs
+    /// from that loop the moment the dialog shows.
+    /// </summary>
+    internal static void Dialog<T>(Action open, Action<T> check) where T : Window
+    {
+        Exception? failure = null;
+        bool seen = false, done = false;
+        var started = DateTime.UtcNow;
+        var timer = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
+        timer.Tick += (_, _) =>
+        {
+            var dialog = Application.Current.Windows.OfType<T>().FirstOrDefault(w => w.IsVisible && w.IsLoaded);
+            if (dialog == null)
+            {
+                if ((DateTime.UtcNow - started).TotalSeconds > 10) { timer.Stop(); done = true; }
+                return;
+            }
+            timer.Stop();
+            seen = true;
+            try { RealAppHost.Pump(600); check(dialog); }
+            catch (Exception ex) { failure = ex; }
+            finally
+            {
+                try { CloseDialog(dialog); } catch (Exception ex) { failure ??= ex; }
+                done = true;
+            }
+        };
+        timer.Start();
+        open();
+        var until = DateTime.UtcNow.AddSeconds(30);
+        while (!done && DateTime.UtcNow < until) RealAppHost.Pump(100);
+        timer.Stop();
+        if (failure != null) throw new InvalidOperationException($"{typeof(T).Name}: {failure.Message}", failure);
+        if (!seen) throw new InvalidOperationException($"The door opened no {typeof(T).Name}.");
+    }
+
+    private static void CloseDialog(Window dialog)
+    {
+        var source = PresentationSource.FromVisual(dialog);
+        if (source != null)
+        {
+            var target = Keyboard.FocusedElement is DependencyObject focused && Window.GetWindow(focused) == dialog ? (IInputElement)focused : dialog;
+            foreach (var routed in new[] { Keyboard.PreviewKeyDownEvent, Keyboard.KeyDownEvent })
+            {
+                var args = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, System.Windows.Input.Key.Escape) { RoutedEvent = routed };
+                target.RaiseEvent(args);
+                if (args.Handled) break;
+            }
+            RealAppHost.Pump(300);
+        }
+        if (!dialog.IsVisible) return;
+        // Esc on a Cancel button is WPF's access-key route, which a raised key does not take; the button itself is the door.
+        var cancel = Descendants(dialog).OfType<Button>().FirstOrDefault(b => b.IsCancel && b.IsVisible);
+        if (cancel != null) { Click(cancel); RealAppHost.Pump(300); }
+        if (dialog.IsVisible)
+        {
+            dialog.Close();
+            throw new InvalidOperationException("Neither Esc nor a Cancel button closed the dialog.");
+        }
     }
 
     /// <summary>Opens the rail's language menu with its button. Returns the open menu.</summary>
@@ -200,6 +475,20 @@ internal static class AppDoors
     }
 
     /// <summary>The app's open menus: each one's own popup window, the way they show on screen.</summary>
+    /// <summary>
+    /// Waits until every closed card's popup window is gone. A popup closes a beat after IsOpen drops, and its Closed
+    /// handlers run then; a card opened inside that beat would be shut by them, as a person is never fast enough to see.
+    /// </summary>
+    internal static void SettleMenus(int timeoutMs = 3000)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (clock.ElapsedMilliseconds < timeoutMs && PresentationSource.CurrentSources.OfType<HwndSource>()
+                   .Any(s => !s.IsDisposed && s.RootVisual is FrameworkElement r && r.GetType().Name == "PopupRoot"
+                       && Descendants(r).OfType<ContextMenu>().Take(1).Any(m => !m.IsOpen)))
+            RealAppHost.Pump(50);
+        RealAppHost.Pump(50);
+    }
+
     internal static IEnumerable<ContextMenu> OpenMenus() =>
         PresentationSource.CurrentSources.OfType<HwndSource>()
             .Select(s => s.RootVisual).OfType<FrameworkElement>()

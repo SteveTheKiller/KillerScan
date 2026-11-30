@@ -8,10 +8,16 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using KillerScan.Controls;
 using KillerScan.Services;
+using KillerScan.Shell;
 
 internal static class ScanOptionsUiChecks
 {
-    internal static void Run(ScanWorkspace workspace)
+    /// <summary>
+    /// The scan chevron, its card and the scan settings card in the real app (RealAppHost), worked through the chevron,
+    /// the card's tiles and Space on the chips. Saved scans load through the workspace's LoadSavedScan, a STAND-IN for
+    /// the picker row that calls it: a demo Location keeps no saved scans, so the picker has no row to click.
+    /// </summary>
+    internal static void Run(MainWindow window, ScanWorkspace workspace)
     {
         var button = workspace.FindName("ScanMenuButton") as Button;
         Require(button != null, "Scan has its split chevron.");
@@ -23,16 +29,15 @@ internal static class ScanOptionsUiChecks
         Require(!string.IsNullOrWhiteSpace(AutomationProperties.GetName(button!)) && button!.ToolTip != null,
             "The chevron has an accessible name and a tooltip.");
         // The arrow is a TextBlock in its own box, so it can sit centered (ScanWorkspace.xaml).
-        Require(button!.Content is TextBlock { Text: "" } && Math.Abs(button.Height - scan.Height) < 0.01,
-            "The chevron shows its down arrow at Scan's height.");
+        Require(button!.Content is TextBlock { Text: "" } && Math.Abs(button.ActualHeight - scan.ActualHeight) < 0.01,
+            "The chevron shows its down arrow at Scan's height: '" + (button.Content as TextBlock)?.Text + "', "
+                + button.ActualHeight + " against " + scan.ActualHeight + ".");
         Require(workspace.FindName("ScanOptionsButton") == null && workspace.FindName("DeepScanAllButton") == null,
             "The separate gear and Deep Scan buttons are gone; their home is the chevron's card.");
-        button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        var scanCard = button.ContextMenu;
-        Require(scanCard != null && scanCard.IsOpen
-                && CardMenuTestHelpers.TileIds(scanCard).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
+        var scanCard = OpenScanCard(button);
+        Require(AppDoors.CardTiles(scanCard).Where(t => t.Button.IsVisible).Select(t => t.Tile.Id).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
             "The chevron opens a tile card with Deep scan and Scan settings.");
-        Require(ReferenceEquals(scanCard!.PlacementTarget, scan) && scanCard.VerticalOffset == -16,
+        Require(ReferenceEquals(scanCard.PlacementTarget, scan) && scanCard.VerticalOffset == -16,
             "The chevron's card hangs from the split button like a dropdown.");
         Require(scanCard.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
             "The chevron's card has no heading and is two tiles wide.");
@@ -42,8 +47,8 @@ internal static class ScanOptionsUiChecks
                 && scanEdge.CornerRadius.TopRight == 0 && scanEdge.CornerRadius.BottomRight == 0
                 && chevronEdge.CornerRadius.TopLeft == 0 && chevronEdge.CornerRadius.BottomLeft == 0,
             "Scan and its chevron are square where they meet.");
-        scanCard.IsOpen = false;
-        var menu = Open(button);
+        AppDoors.Close(scanCard);
+        var menu = OpenRealSettings(button);
         Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, scan) && menu.HorizontalOffset == -22 && menu.VerticalOffset == -16,
             "Scan settings drops from the split button, 2px under it with Scan's left edge.");
         var probes = Chips(menu).Where(chip => chip.Tag is string).ToList();
@@ -54,7 +59,7 @@ internal static class ScanOptionsUiChecks
         var unknownPorts = Chips(menu).Where(chip => chip.Tag is null).ToList();
         Require(unknownPorts.Count == 1 && unknownPorts[0].IsChecked != true,
             "Fingerprinting unknown ports is one separate choice that starts off.");
-        menu.IsOpen = false;
+        AppDoors.Close(menu);
 
         var profile = JsonSerializer.Deserialize<ScanProfile>(
             "{\"Name\":\"Settings fixture\",\"Target\":\"127.0.0.1\",\"Options\":{\"Http\":false}}")!;
@@ -62,36 +67,58 @@ internal static class ScanOptionsUiChecks
         Require(ScanProfiles.Save(profile), "A profile can be saved with its probe choices.");
         var saved = JsonSerializer.Deserialize<ScanProfile>(JsonSerializer.Serialize(
             ScanProfiles.Items.Single(item => item.Name == profile.Name)))!;
-        workspace.RunProfile(saved);
-        menu = Open(button);
+        // STAND-IN for the saved-scan picker row (see the summary), then Scan as a person presses it.
+        workspace.LoadSavedScan(saved);
+        AppDoors.Click(scan);
+        menu = OpenRealSettings(button);
         Require(Chips(menu).Single(chip => Equals(chip.Tag, "http")).IsChecked != true,
-            "Running a saved profile restores its disabled HTTP check.");
+            "Scanning with a saved profile keeps its disabled HTTP check.");
         var choices = Chips(menu).Where(chip => chip.Tag is string).ToDictionary(chip => (string)chip.Tag);
         var unknown = Chips(menu).Single(chip => chip.Tag is null);
-        Toggle(unknown, true);
+        AppDoors.Toggle(unknown);
         Require(unknown.IsChecked == true && unknown.IsEnabled && menu.IsOpen,
             "Fingerprinting unknown ports can be turned on, and the card stays open.");
-        Toggle(choices["ports"], false);
-        Require(!choices["http"].IsEnabled && !choices["tls"].IsEnabled && !choices["ssh"].IsEnabled
+        AppDoors.Toggle(choices["ports"]);
+        Require(choices["ports"].IsChecked != true && !choices["http"].IsEnabled && !choices["tls"].IsEnabled && !choices["ssh"].IsEnabled
             && choices["snmp"].IsEnabled && choices["netbios"].IsEnabled && !unknown.IsEnabled,
             "Disabling ports makes only port-dependent checks unavailable.");
-        string reset = (string)Application.Current.FindResource("Str_Card_Reset");
-        var resetButton = Descendants(menu).OfType<Button>().Single(b => Equals(b.Tag, reset));
-        resetButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        menu.IsOpen = false;
-        menu = Open(button);
+        var reset = AppDoors.CardTiles(menu).FirstOrDefault(t => t.Tile.Id == "Defaults").Button
+            ?? throw new InvalidOperationException("Scan settings has no Reset tile.");
+        AppDoors.Click(reset);
+        if (menu.IsOpen) AppDoors.Close(menu);
+        menu = OpenRealSettings(button);
         Require(Chips(menu).Where(chip => chip.Tag is string).All(chip => chip.IsChecked == true && chip.IsEnabled)
                 && Chips(menu).Single(chip => chip.Tag is null) is { IsEnabled: true } off && off.IsChecked != true,
             "Reset turns every check back on and turns unknown-port fingerprinting off.");
-        menu.IsOpen = false;
-        workspace.LoadProfile(JsonSerializer.Deserialize<ScanProfile>("{\"Target\":\"127.0.0.1\",\"Options\":null}")!);
-        menu = Open(button);
+        AppDoors.Close(menu);
+        workspace.LoadSavedScan(JsonSerializer.Deserialize<ScanProfile>("{\"Target\":\"127.0.0.1\",\"Options\":null}")!);
+        menu = OpenRealSettings(button);
         Require(Chips(menu).Where(chip => chip.Tag is string).All(chip => chip.IsChecked == true),
             "A legacy or null-options profile retains enabled defaults.");
-        menu.IsOpen = false;
+        AppDoors.Close(menu);
+        Console.WriteLine("PASS: scan chevron, its card, scan settings chips, saved profile, reset and null-options defaults.");
     }
 
-    private static ContextMenu Open(Button button) => OpenSettings(button);
+    /// <summary>Clicks the chevron beside Scan in the real app. Returns the card it opened.</summary>
+    internal static ContextMenu OpenScanCard(Button chevron)
+    {
+        AppDoors.Click(chevron);
+        var card = AppDoors.OpenMenus().LastOrDefault();
+        Require(card != null && ReferenceEquals(card, chevron.ContextMenu), "The chevron opened its card.");
+        return card!;
+    }
+
+    /// <summary>The chevron, then its Scan settings tile, in the real app. Returns the open settings card.</summary>
+    internal static ContextMenu OpenRealSettings(Button chevron)
+    {
+        var card = OpenScanCard(chevron);
+        var tile = AppDoors.CardTiles(card).FirstOrDefault(t => t.Tile.Id == "ScanSettings").Button;
+        Require(tile != null && tile.IsEnabled, "The chevron's card offers Scan settings.");
+        AppDoors.Click(tile!);
+        var menu = AppDoors.OpenMenus().LastOrDefault();
+        Require(menu != null && !ReferenceEquals(menu, card) && ReferenceEquals(menu, chevron.ContextMenu), "Scan settings opened its card.");
+        return menu!;
+    }
 
     /// <summary>
     /// Opens the scan settings card the way a person does: the chevron beside Scan, then its Scan
@@ -113,14 +140,7 @@ internal static class ScanOptionsUiChecks
         return menu;
     }
 
-    // A real click flips IsChecked before the Click event, so do the same.
-    private static void Toggle(ToggleButton chip, bool on)
-    {
-        chip.IsChecked = on;
-        chip.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-    }
-
-    private static List<ToggleButton> Chips(ContextMenu menu) =>
+    internal static List<ToggleButton> Chips(ContextMenu menu) =>
         Descendants(menu).OfType<ToggleButton>().Where(t => t is not RadioButton).ToList();
 
     private static List<DependencyObject> Descendants(DependencyObject root)

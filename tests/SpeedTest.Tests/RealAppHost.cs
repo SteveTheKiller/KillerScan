@@ -36,7 +36,8 @@ internal static class RealAppHost
     /// <summary>The window App startup opened. Nothing else can be captured.</summary>
     internal static MainWindow Window { get; private set; } = null!;
 
-    internal static void Run(Action<MainWindow> check)
+    /// <param name="minutes">How long the whole run may take before it counts as hung.</param>
+    internal static void Run(Action<MainWindow> check, int minutes = 5)
     {
         Exception? failure = null;
         var thread = new Thread(() =>
@@ -90,7 +91,7 @@ internal static class RealAppHost
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
-        if (!thread.Join(TimeSpan.FromMinutes(5))) throw new TimeoutException("The real app checks did not finish within five minutes.");
+        if (!thread.Join(TimeSpan.FromMinutes(minutes))) throw new TimeoutException($"The real app checks did not finish within {minutes} minutes.");
         if (failure != null) throw new InvalidOperationException("Real app check failed.", failure);
     }
 
@@ -115,8 +116,10 @@ internal static class RealAppHost
         bool main = ReferenceEquals(source.RootVisual, Window);
         bool popup = !main && source.RootVisual is FrameworkElement root
             && root.GetType().Name == "PopupRoot" && IsOwnedByWindow(source.Handle);
-        if (!main && !popup)
-            throw new InvalidOperationException("Only the app's own main window or a popup it opened can be captured.");
+        // A dialog the app opened from its own door: a window it owns, shown by the app's thread.
+        bool dialog = !main && source.RootVisual is System.Windows.Window owned && OwnedByMain(owned) && IsOwnedByWindow(source.Handle);
+        if (!main && !popup && !dialog)
+            throw new InvalidOperationException("Only the app's own main window, a popup it opened or a dialog it owns can be captured.");
         Pump(100);
         // The whole window or popup, never a piece lifted out of it: what the real app drew, as it drew it.
         var whole = (FrameworkElement)source.RootVisual;
@@ -145,6 +148,13 @@ internal static class RealAppHost
     [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr hwnd, out int processId);
     private static bool IsOwnedByWindow(IntPtr popup) =>
         GetWindowThreadProcessId(popup, out _) == GetWindowThreadProcessId(new WindowInteropHelper(Window).Handle, out _);
+
+    private static bool OwnedByMain(System.Windows.Window window)
+    {
+        for (var owner = window.Owner; owner != null; owner = owner.Owner)
+            if (ReferenceEquals(owner, Window)) return true;
+        return false;
+    }
 
     private static string DesktopName()
     {
