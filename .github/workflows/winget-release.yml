@@ -187,6 +187,13 @@ jobs:
               $text = ($lines -join "`n") + "`n"
           }
 
+          # The machine install needs admin rights, and winget validation runs the installer without
+          # them unless the manifest asks for elevation, so every submission carries the line.
+          if ($text -notmatch '(?m)^ElevationRequirement:') {
+              if ($text -notmatch '(?m)^Scope:\s*machine\s*$') { Write-Error "komac's installer manifest has no 'Scope: machine' line"; exit 1 }
+              $text = $text -replace '(?m)^(Scope:\s*machine\s*)$', "`$1`nElevationRequirement: elevationRequired"
+          }
+
           # komac cannot read the version an exe installer registers, so it copies DisplayVersion
           # from the previous manifest, and winget validation rejects the PR. Set it to this
           # release's version before submitting.
