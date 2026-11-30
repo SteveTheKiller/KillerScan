@@ -146,6 +146,7 @@ $dirty = git status --porcelain
 if ($dirty) { Fail "Working tree is not clean. Commit or stash first:`n$($dirty -join "`n")" }
 
 git fetch origin $defaultBranch --quiet
+if ($LASTEXITCODE -ne 0) { Fail 'Could not fetch the default branch from origin.' }
 $local = (git rev-parse HEAD).Trim()
 $remote = (git rev-parse "origin/$defaultBranch").Trim()
 if ($local -ne $remote) { Fail "Local $defaultBranch and origin/$defaultBranch differ. Push or pull first." }
@@ -215,6 +216,7 @@ try {
         $ouiDirty = git status --porcelain -- Resources/oui.txt CHANGELOG.md
         if ($ouiDirty) {
             git add -- Resources/oui.txt CHANGELOG.md
+            if ($LASTEXITCODE -ne 0) { Fail 'Could not stage the OUI database refresh.' }
             git commit --only Resources/oui.txt CHANGELOG.md -m "v${Version} - chore: refresh OUI vendor database" --quiet
             if ($LASTEXITCODE -ne 0) { Fail 'OUI database release commit failed' }
             git push origin $defaultBranch --quiet
@@ -518,7 +520,8 @@ if ($DryRun) {
 } else {
     $siteDirty = git status --porcelain scan-landing README.md
     if ($siteDirty) {
-        git add scan-landing README.md
+        git add -- @docFiles
+        if ($LASTEXITCODE -ne 0) { Fail 'Could not stage the landing page and README release info.' }
         git commit --only @docFiles -m "v${Version} - docs: update site and README release info" --quiet
         if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README release commit failed' }
         git push origin $defaultBranch --quiet
@@ -583,6 +586,7 @@ if ($DryRun) {
 # --- 9. Tag and push ---
 Step "Tagging $Tag"
 git tag -a $Tag -m "KillerScan $Tag"
+if ($LASTEXITCODE -ne 0) { Fail 'Tag creation failed. Nothing was pushed or published.' }
 git push origin $Tag
 if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 
