@@ -82,7 +82,7 @@ namespace KillerScan.Shell
         /// on 98SE), where their 2px margins and 3px padding clipped the address box's text top
         /// and bottom. Vertical margins go and vertical padding drops to 1px, so every control
         /// fits whatever height the caption has. A control with its own Height keeps its padding: its
-        /// size is already set, and Scan's 2px bottom padding is what centers its label.
+        /// size is already set.
         /// </summary>
         private static void FitToTitleBar(FrameworkElement element)
         {

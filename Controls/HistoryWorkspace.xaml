@@ -38,7 +38,7 @@
         </Style>
     </UserControl.Resources>
     <Grid>
-        <Border IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="0.20"
+        <Border IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource ScanPaneGrainOpacity}"
                 Visibility="{DynamicResource FilmGrainVisibility}"
                 CornerRadius="{DynamicResource PaneGrainCornerRadius}" Panel.ZIndex="-1"/>
         <Grid>

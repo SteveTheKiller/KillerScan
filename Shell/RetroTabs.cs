@@ -106,7 +106,7 @@ namespace KillerScan.Shell
             return clip;
         }
 
-        internal static void DrawTopEdges(DrawingContext dc, FrameworkElement tab, bool active)
+        internal static void DrawTopEdges(DrawingContext dc, FrameworkElement tab, bool active, bool last = false)
         {
             int w = (int)Math.Round(tab.RenderSize.Width), h = (int)Math.Round(tab.RenderSize.Height);
             if (w < 6 || h < 4) return;
@@ -125,7 +125,7 @@ namespace KillerScan.Shell
             Px(dark, w - 2, 1);                   // right corner
             Px(light, 0, 2, 1, h - 2);            // left, outer
             Px(inner, 1, 2, 1, h - 2);            // left, inner
-            if (!active)
+            if (!active || last)
             {
                 Px(shadow, w - 2, 2, 1, h - 2);   // right, inner
                 Px(dark, w - 1, 2, 1, h - 2);     // right, outer

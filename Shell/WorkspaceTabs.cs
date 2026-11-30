@@ -1,3 +1,4 @@
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -305,7 +306,11 @@ namespace KillerScan.Shell
             // header's colour and the two read as one band.
             bool onHeader = !bottom && (string)tab.Tag is "scan" or "services";
             string face = onHeader ? "TableHeaderBrush" : "ScanContentPaneBrush";
-            RetroTabs.StyleTab((ViewTab)tab, retro, active, bottom, face);
+            // 98SE: the selected Terminal tab opens into the terminal's screen, so it wears the screen and its text,
+            // with the tabs above the page or below it.
+            bool retroTerminal = retro && active && (string)tab.Tag == "terminal";
+            RetroTabs.StyleTab((ViewTab)tab, retro, active, bottom, retroTerminal ? "TerminalBackgroundBrush" : face);
+            if (retroTerminal) tab.SetResourceReference(TextElement.ForegroundProperty, "TerminalForegroundBrush");
             if (retro) { ApplyTabInsets(tab); return; }
             if (active)
             {
@@ -735,7 +740,11 @@ namespace KillerScan.Shell
             if (clip != null) dc.PushClip(clip);
             base.OnRender(dc);
             if (clip != null) dc.Pop();
-            RetroTabs.DrawTopEdges(dc, this, _isActive());
+            // A selected tab that reaches the band's right end stands on the page's right edge, so its right side runs
+            // straight down into the page's instead of stepping into a top edge that is not there.
+            bool flush = Parent is FrameworkElement strip && VisualTreeHelper.GetParent(strip) is FrameworkElement band
+                && Math.Abs(TranslatePoint(new Point(RenderSize.Width, 0), band).X - band.ActualWidth) < 1;
+            RetroTabs.DrawTopEdges(dc, this, _isActive(), flush);
         }
 
         protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new ViewTabPeer(this);

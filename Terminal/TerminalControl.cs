@@ -117,7 +117,13 @@ namespace KillerScan.Terminal
             LoadFontPreference();
             LoadFont();
             Loaded += (_, _) => Focus();
+            // The palette is read once, so the screen follows every theme change itself: a switch made anywhere but
+            // the Theme menu left it in the old theme's colors, Dark's gray under 98SE's black tab.
+            Loaded += (_, _) => { Services.ThemeManager.ThemeChanged -= OnThemeChanged; Services.ThemeManager.ThemeChanged += OnThemeChanged; RefreshTheme(); };
+            Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= OnThemeChanged;
         }
+
+        private void OnThemeChanged() => Dispatcher.BeginInvoke(new Action(RefreshTheme), DispatcherPriority.Render);
 
         public double WidthForColumns(int cols) => LeftInset + cols * _cellW;
 

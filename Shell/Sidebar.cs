@@ -167,6 +167,7 @@ namespace KillerScan.Shell
             ScaleHost.Resources.Remove("DevicesPaneMargin");
             if (_sidebarRight && Application.Current.TryFindResource("DevicesPaneMargin") is Thickness inset)
                 ScaleHost.Resources["DevicesPaneMargin"] = new Thickness(inset.Right, inset.Top, inset.Left, inset.Bottom);
+            SnapScanBarButtons();   // 98SE's filter lines up with the page's right edge, which just moved
             ApplySidebarState();
         }
 
