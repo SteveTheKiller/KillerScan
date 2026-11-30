@@ -77,8 +77,8 @@ function Get-OuiChangelogText {
         $newBody = [regex]::Replace($body, $existingPattern, $entry, 1)
     } elseif ($body -match '(?m)^### Changed\r?$') {
         $newBody = [regex]::Replace($body, '(?m)^(### Changed\r?\n)', ('$1' + $entry + $nl), 1)
-    } elseif ($body -match '(?m)^### Fixed\r?$') {
-        $newBody = [regex]::Replace($body, '(?m)^### Fixed\r?$', ("### Changed$nl" + $entry + "$nl$nl### Fixed"), 1)
+    } elseif ($body -match '(?m)^### Added\r?$') {
+        $newBody = [regex]::Replace($body, '(?m)^### Added\r?$', ("### Changed$nl" + $entry + "$nl$nl### Added"), 1)
     } else {
         $newBody = $body.TrimEnd() + "$nl$nl### Changed$nl$entry$nl$nl"
     }
@@ -215,7 +215,7 @@ try {
         $ouiDirty = git status --porcelain -- Resources/oui.txt CHANGELOG.md
         if ($ouiDirty) {
             git add -- Resources/oui.txt CHANGELOG.md
-            git commit -m "v${Version}: refresh OUI vendor database" --quiet
+            git commit --only Resources/oui.txt CHANGELOG.md -m "v${Version} - chore: refresh OUI vendor database" --quiet
             if ($LASTEXITCODE -ne 0) { Fail 'OUI database release commit failed' }
             git push origin $defaultBranch --quiet
             if ($LASTEXITCODE -ne 0) { Fail 'OUI database release commit failed to push' }
@@ -519,7 +519,8 @@ if ($DryRun) {
     $siteDirty = git status --porcelain scan-landing README.md
     if ($siteDirty) {
         git add scan-landing README.md
-        git commit -m "v${Version}: site and README release info" --quiet
+        git commit --only @docFiles -m "v${Version} - docs: update site and README release info" --quiet
+        if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README release commit failed' }
         git push origin $defaultBranch --quiet
         if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README commit failed to push' }
         Write-Host "scan-landing and README updated to v$Version and pushed"

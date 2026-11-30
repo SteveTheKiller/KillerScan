@@ -12,6 +12,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - `KillerScan.exe /silent` installs for all users again when it was first started through a short 8.3 path, as winget does from a temp folder. 1.9.8 refused with "The running image changed while it was being opened."
 - The scan bar's address box is the same height as Scan and the Location button again.
 
+### Changed
+- Refreshed the bundled MAC vendor database to 58,930 assignments.
+
 ## [1.9.8] - 2026-11-29
 
 1.9.8 redesigns the view tabs, which take KillerPDF's shape and can move up into the title bar, adds Swedish and Korean, and gives the topology map curved links.
