@@ -61,6 +61,7 @@ namespace KillerScan.Controls
             // Clear tiles only light when there is something to clear: a name set here, or a type picked by hand.
             bool named = device != null && _location.Devices.GetName(device) != null;
             bool overridden = device != null && !string.IsNullOrEmpty(device.MacAddress) && _location.Overrides.Get(device.MacAddress) != null;
+            bool trusted = device != null && _location.Devices.IsTrusted(device);
 
             CardTile Tile(string id, string glyph, string caption, string? keys, Action run, bool enabled, string? shown = null) =>
                 new(glyph, caption, keys, run, false, enabled) { Id = id, Shown = shown };
@@ -80,8 +81,9 @@ namespace KillerScan.Controls
                 Tile("SshAs", "", Loc("Str_Ctx_SshAs"), "Ctrl+Shift+S", () => Run(SshAsDevice_Click), one),
                 ScanCards.LazyFlyout("", Loc("Str_Access_Menu"), Loc("Str_Access_None"),
                     host => { host.Items.Clear(); foreach (var row in AccessRows()) host.Items.Add(row); }, one, "Access"),
-                // One Copy tile holds everything the device has to copy, so nothing nests a third level deep.
-                ScanCards.Flyout("", Loc("Str_Ctx_Copy"), null, CopyRows(), one) with { Id = "Copy" },
+                // One Copy tile holds everything the device has to copy, so nothing nests a third level deep: the
+                // service addresses as a list, over one row of tiles for the address, MAC and hostname.
+                ScanCards.Flyout("", Loc("Str_Ctx_Copy"), null, CopyRows(), one) with { Id = "Copy", FlyoutTiles = [CopyTiles()] },
             };
             if (_externalDeviceActions)
                 reach.Add(ScanCards.Flyout("", Loc("Str_Workspace_OpenExternal"), null, ExternalRows(), one) with { Id = "External", Mirror = true });
@@ -95,8 +97,10 @@ namespace KillerScan.Controls
             var type = new List<CardTile>
             {
                 Tile("Trust", "", Loc("Str_Trust_Device"), "Ctrl+Shift+B", () => Run(TrustDevice_Click), one)
-                    with { Checked = device != null && _location.Devices.IsTrusted(device) },
-                ScanCards.Flyout("", Loc("Str_Ctx_SetType"), null, TypeRows(), one) with { Id = "SetType", Mirror = true },
+                    // A status light: a filled dot, yellow until the device is approved and green once it is.
+                    with { Glyph = "", Checked = trusted, GlyphColor = trusted ? ApprovedLight : UnapprovedLight },
+                ScanCards.Flyout("", Loc("Str_Ctx_SetType"), null, [], one)
+                    with { Id = "SetType", Mirror = true, Enabled = one, Flyout = null, FlyoutTiles = [TypeTiles(device)] },
                 Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Mirror = true },
             };
             var why = new List<CardTile> { Tile("WhyType", "", Loc("Str_Rec_Menu"), "Ctrl+I", () => Run(WhyType_Click), one) };
@@ -133,12 +137,40 @@ namespace KillerScan.Controls
             return CardBuilder.HeaderGlyph(glyph, brush == "MutedTextBrush" ? "DimTextBrush" : brush);
         }
 
-        private List<object> TypeRows() => DeviceTypes.Select(t =>
+        // The Approved tile's light: the device row gutter's green, and a true yellow for not approved yet.
+        private static readonly System.Windows.Media.Brush ApprovedLight = FrozenBrush(0x3F, 0xA9, 0x5F);
+        private static readonly System.Windows.Media.Brush UnapprovedLight = FrozenBrush(0xFF, 0xD6, 0x00);
+
+        private static System.Windows.Media.Brush FrozenBrush(byte r, byte g, byte b)
         {
-            var row = new MenuItem { Header = Loc(t.Key), Tag = t.Type, Icon = MenuGlyph.Create(char.ConvertToUtf32(t.Glyph, 0)) };
-            row.Click += SetType_Click;
-            return (object)row;
-        }).ToList();
+            var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b));
+            brush.Freeze();
+            return brush;
+        }
+
+        /// <summary>Set Device Type's tiles: every type, three across, the device's current type checked.</summary>
+        private List<CardTile> TypeTiles(NetworkDevice? device) => DeviceTypes.Select(t =>
+            new CardTile(t.Glyph, Loc(t.Key), null, () => SetType_Click(new MenuItem { Tag = t.Type }, new RoutedEventArgs()))
+            {
+                Id = "Type" + t.Type,
+                Checked = device != null && string.Equals(device.DeviceType, t.Type, StringComparison.OrdinalIgnoreCase),
+            }).ToList();
+
+        /// <summary>The Copy flyout's row of tiles: the IP address, MAC address and hostname. A value the device
+        /// doesn't have keeps its tile, dimmed, so the row never shifts.</summary>
+        private List<CardTile> CopyTiles()
+        {
+            var d = GetSelectedDevice();
+            void Run(RoutedEventHandler handler) => handler(this, new RoutedEventArgs());
+            return
+            [
+                new("", Loc("Str_Ctx_CopyIp"), "Ctrl+C", () => Run(CopyIp_Click), false, d != null) { Id = "CopyIp" },
+                new("", Loc("Str_Ctx_CopyMac"), "Ctrl+Shift+C", () => Run(CopyMac_Click), false,
+                    !string.IsNullOrWhiteSpace(d?.MacAddress)) { Id = "CopyMac" },
+                new("", Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", () => Run(CopyHostname_Click), false,
+                    !string.IsNullOrWhiteSpace(d?.Hostname)) { Id = "CopyHost" },
+            ];
+        }
 
         private List<object> ExternalRows() => new[]
         {
@@ -151,31 +183,20 @@ namespace KillerScan.Controls
         }).ToList();
 
         /// <summary>
-        /// The Copy tile's rows: the IP address, then the MAC address and hostname when the device has them,
-        /// then each service address the scan found. A value the device doesn't have gets no row.
+        /// The Copy flyout's list, above its tiles: each service address the scan found, ready to copy.
         /// </summary>
         private List<object> CopyRows()
         {
             var rows = new List<object>();
             var d = GetSelectedDevice();
             if (d == null) return rows;
-            MenuItem Row(string header, string? keys, int glyph, Action copy)
-            {
-                var row = new MenuItem { Header = header, InputGestureText = keys ?? "", Icon = MenuGlyph.Create(glyph) };
-                row.Click += (_, _) => copy();
-                return row;
-            }
-            void Run(RoutedEventHandler handler) => handler(this, new RoutedEventArgs());
-            rows.Add(Row(Loc("Str_Ctx_CopyIp"), "Ctrl+C", 0xE8C8, () => Run(CopyIp_Click)));
-            if (!string.IsNullOrWhiteSpace(d.MacAddress))
-                rows.Add(Row(Loc("Str_Ctx_CopyMac"), "Ctrl+Shift+C", 0xE8C8, () => Run(CopyMac_Click)));
-            if (!string.IsNullOrWhiteSpace(d.Hostname))
-                rows.Add(Row(Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", 0xE8C8, () => Run(CopyHostname_Click)));
             foreach (var endpoint in DeviceAccess.ForDevice(d))
             {
                 string? address = DeviceAccess.Address(d.IpAddress, endpoint);
                 if (address == null) continue;
-                rows.Add(Row(address, null, AccessGlyph(endpoint), () => CopyDeviceText(address)));
+                var row = new MenuItem { Header = address, Icon = MenuGlyph.Create(AccessGlyph(endpoint)) };
+                row.Click += (_, _) => CopyDeviceText(address);
+                rows.Add(row);
             }
             return rows;
         }

@@ -52,8 +52,10 @@ namespace KillerFamily.Controls
     /// Keys is the shortcut as it reads ("Ctrl+C"), drawn on the tile's second line while shortcuts show in menus.
     /// Mirror flips the glyph left to right. Flyout: the tile opens these rows beside itself instead of acting.
     /// FlyoutTiles: the tile opens these groups of tiles beside itself instead, as a small card on the family grid
-    /// (three across, one group per row), for a set of related actions too long for rows.
+    /// (three across, one group per row), for a set of related actions too long for rows. A tile with both opens
+    /// one flyout: the rows as a list above the tiles.
     /// Checked: an on/off command, filled while on. KeepsOpen: the tile flips in place and the card stays open.
+    /// GlyphColor: the glyph drawn in this color instead of the theme's, for a tile whose icon is a status light.
     /// </summary>
     public sealed record CardTile(string Glyph, string Caption, string? Keys, Action? Run, bool Mirror = false, bool Enabled = true)
     {
@@ -64,6 +66,7 @@ namespace KillerFamily.Controls
         public IReadOnlyList<IReadOnlyList<CardTile>>? FlyoutTiles { get; init; }
         public bool? Checked { get; init; }
         public bool KeepsOpen { get; init; }
+        public Brush? GlyphColor { get; init; }
         /// <summary>The tile's stable name for a customized card (CardEdit). Defaults to the glyph, plus "~" when
         /// mirrored, which is unique on a card because two tiles never share a glyph unless one is mirrored.</summary>
         public string? Id { get; init; }
@@ -1458,6 +1461,12 @@ namespace KillerFamily.Controls
                 button.SetResourceReference(FrameworkElement.StyleProperty, "CardQuickButton");
                 bool on = tile.Checked == true;
                 if (tile.Checked is not null) ShowTileState(button, on);
+                if (tile.GlyphColor is { } glyphColor)
+                    // After ShowTileState's own Loaded paint, which would otherwise put the theme's color back.
+                    button.Loaded += (_, _) =>
+                    {
+                        if (button.Template?.FindName("Glyph", button) is TextBlock g) g.Foreground = glyphColor;
+                    };
                 if (tile.Flyout is not null || tile.FlyoutTiles is not null)
                 {
                     ContextMenu? flyout = null;
@@ -1465,7 +1474,7 @@ namespace KillerFamily.Controls
                     var groups = tile.FlyoutTiles;
                     button.Click += (_, _) =>
                     {
-                        flyout ??= groups is not null ? TileGridFlyout(card, button, caption, groups) : TileFlyout(card, button, rows!);
+                        flyout ??= groups is not null ? TileGridFlyout(card, button, caption, groups, rows) : TileFlyout(card, button, rows!);
                         flyout.IsOpen = true;
                     };
                     var cell = WithFlyoutChevron(button);
@@ -1617,7 +1626,8 @@ namespace KillerFamily.Controls
         // The tiles a FlyoutTiles tile opens: a small card beside the tile, on the card's own style and width, so its
         // tiles are the card's size. A tile there closes the card it came from, which closes this flyout with it, and
         // then acts. Escape, Left or a click back on the card returns to the card; a click anywhere else closes both.
-        private static ContextMenu TileGridFlyout(ContextMenu card, Button tile, string name, IReadOnlyList<IReadOnlyList<CardTile>> groups)
+        private static ContextMenu TileGridFlyout(ContextMenu card, Button tile, string name, IReadOnlyList<IReadOnlyList<CardTile>> groups,
+            IList<object>? rows = null)
         {
             var flyout = new ContextMenu();
             if (card.Style is { } style) flyout.Style = style;
@@ -1629,6 +1639,16 @@ namespace KillerFamily.Controls
             // two, never three and a lone one beside two empty spots (Steve 2026-11-29).
             int columns = lists.Sum(l => l.Count) == RowOfFour ? 2 : CardColumns;
             var strip = GroupGrid(card, name, lists, columns);
+            // Rows the tile carries as well sit above the tiles as a plain list; picking one ends the menu like a tile.
+            foreach (object row in rows?.ToList() ?? [])
+            {
+                if (row is FrameworkElement { Parent: ItemsControl owner } fe) owner.Items.Remove(fe);
+                flyout.Items.Add(row);
+            }
+            flyout.AddHandler(MenuItem.ClickEvent, new RoutedEventHandler((_, e) =>
+            {
+                if (e.OriginalSource is MenuItem { HasItems: false, StaysOpenOnClick: false } and not CardSlotItem) card.IsOpen = false;
+            }));
             flyout.Items.Add(Slot(strip, new Thickness(0)));
             AutomationProperties.SetName(flyout, name);
             flyout.PlacementTarget = tile;
@@ -1645,7 +1665,12 @@ namespace KillerFamily.Controls
                 byKeyboard = false;
                 // Tiles exactly as wide as the card's: three across is the card's width, two across is two tiles of it.
                 if (card.ActualWidth > 0)
-                    flyout.Width = columns == CardColumns ? card.ActualWidth : (card.ActualWidth - 44) / CardColumns * columns + 44;
+                {
+                    double width = columns == CardColumns ? card.ActualWidth : (card.ActualWidth - 44) / CardColumns * columns + 44;
+                    // A long row (a URL) widens the flyout instead of being cut off.
+                    if (rows is { Count: > 0 }) flyout.MinWidth = width;
+                    else flyout.Width = width;
+                }
                 if (InputManager.Current.MostRecentInputDevice is KeyboardDevice)
                     flyout.Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
                         Descendants(strip).OfType<Button>().FirstOrDefault(b => b.IsEnabled)?.Focus());

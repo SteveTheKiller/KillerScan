@@ -89,7 +89,7 @@ internal static class CardMenuTestHelpers
         var owner = Owner(tile);
         object result = owner.FlyoutTiles is { } groups
             ? builder.GetMethod("TileGridFlyout", Private)!.Invoke(null,
-                new object[] { card, tile, System.Windows.Automation.AutomationProperties.GetName(tile), groups })!
+                new object?[] { card, tile, System.Windows.Automation.AutomationProperties.GetName(tile), groups, owner.Flyout })!
             : builder.GetMethod("TileFlyout", Private)!.Invoke(null, new object[] { card, tile, owner.Flyout! })!;
         return (ContextMenu)result;
     }

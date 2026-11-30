@@ -48,12 +48,12 @@ internal static class AccessUiTests
                     Item("SSH", 22, Res("Str_Access_Banner")), Item("HTTP", 80, Res("Str_Access_PortOpen")),
                     Item("HTTPS", 8443, Res("Str_Access_LoginForm")), Item("TCP", 9100, Res("Str_Access_PortOpen")),
                 ]), "Access lists every endpoint by port and nothing else: " + string.Join(" | ", headers));
-            // Copying an address lives on the device card's Copy tile, after the IP address.
+            // Copying an address lives on the device card's Copy flyout, as the list above its tiles.
             var copyRows = (List<object>)typeof(ScanWorkspace).GetMethod("CopyRows",
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(workspace, null)!;
             Require(copyRows.OfType<MenuItem>().Select(i => (string)i.Header).SequenceEqual(
-                    [Res("Str_Ctx_CopyIp"), "192.0.2.10:22", "http://192.0.2.10:80/", "https://192.0.2.10:8443/", "192.0.2.10:9100"]),
-                "The Copy tile offers the IP address, then each endpoint's address.");
+                    ["192.0.2.10:22", "http://192.0.2.10:80/", "https://192.0.2.10:8443/", "192.0.2.10:9100"]),
+                "The Copy flyout lists each endpoint's address.");
             string tip = (string)items[2].ToolTip;
             Require(tip.Contains(Res("Str_Access_Tip_LoginForm")) && tip.Contains(string.Format(Res("Str_Access_Tip_Seen"), seen.ToLocalTime().ToString("g"))),
                 "A recorded response explains itself and says when it was seen: " + tip);

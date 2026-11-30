@@ -219,7 +219,7 @@ internal static class ReleaseUiTests
     }
 
     private static readonly string[] TopologyKeys = ["Settings", "Pattern", "Orientation", "NodeScale", "Font", "FontSize", "Hierarchy",
-        "Radial", "Ring", "Grid", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "Reset",
+        "Radial", "Ring", "Grid", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "LinkStyle", "Straight", "Curved", "Reset",
         "ByRole", "ByType", "ByIp", "ByVendor"];
 
     private static void Locales()
@@ -397,6 +397,10 @@ internal static class ReleaseUiTests
             Require(!tiles.ContainsKey("ClearName") && !tiles.ContainsKey("ClearOverride"), "A device with no hand-set name or type has no clear tiles.");
             Require(CopyGestures(tiles["Copy"]).SequenceEqual(new[] { "Ctrl+C", "Ctrl+Shift+C", "Ctrl+Alt+C" }),
                 "The Copy tile offers the IP address, MAC address and hostname with their shortcuts.");
+            var trust = AppDoors.CardTiles(card).First(t => t.Tile.Id == "Trust").Tile;
+            string Light() => ((System.Windows.Media.SolidColorBrush)trust.GlyphColor!).Color.ToString();
+            bool approved = trust.Checked == true;
+            Require(Light() == (approved ? "#FF3FA95F" : "#FFFFD600"), "The Approved tile's dot is yellow until approval and green after: " + Light() + ".");
             AppDoors.Close(card);
             foreach (var (scale, suffix) in new[] { (1.0, ""), (1.25, "-125"), (1.1, "-110") })
             {
@@ -417,7 +421,7 @@ internal static class ReleaseUiTests
                 AppDoors.SelectRow(grid, bareAt);
                 card = AppDoors.MenuKey(_window, grid);
                 Require(CopyGestures(VisibleTiles(card)["Copy"]).SequenceEqual(new[] { "Ctrl+C", "Ctrl+Shift+C" }),
-                    "A device with no hostname offers its IP and MAC addresses to copy, and no hostname.");
+                    "A device with no hostname offers its IP and MAC addresses to copy, and its hostname tile is dimmed.");
                 AppDoors.Close(card);
             }
 
@@ -434,7 +438,11 @@ internal static class ReleaseUiTests
             AppDoors.Click(VisibleTiles(card)["SetType"]);
             var types = AppDoors.OpenMenus().LastOrDefault(menu => !ReferenceEquals(menu, card))
                 ?? throw new InvalidOperationException("Set Device Type opened no card.");
-            AppDoors.Click(AppDoors.Descendants(types).OfType<MenuItem>().First(row => Equals(row.Tag, "Printer")));
+            var typeTiles = AppDoors.CardTiles(types).ToList();
+            Require(typeTiles.Count == 21 && typeTiles.Max(t => Grid.GetRow(t.Button)) == 6,
+                "Set Device Type is 21 tiles, seven rows of three: " + typeTiles.Count + ".");
+            Save(RealAppHost.Capture(types), "DeviceCardTypes");
+            AppDoors.Click(typeTiles.First(t => t.Tile.Id == "TypePrinter").Button);
             foreach (var open in AppDoors.OpenMenus().Reverse().ToList()) AppDoors.Close(open);
             card = AppDoors.MenuKey(_window, grid);
             tiles = VisibleTiles(card);
@@ -500,8 +508,9 @@ internal static class ReleaseUiTests
         AppDoors.CardTiles(card).Where(t => t.Button.IsVisible && t.Tile.Id is { Length: > 0 })
             .GroupBy(t => t.Tile.Id!).ToDictionary(g => g.Key, g => g.First().Button);
 
+    // The Copy flyout's live tiles, by shortcut; the service addresses are its list above them.
     private static string[] CopyGestures(Button copy) =>
-        CardMenuTestHelpers.FlyoutRows(copy).Select(row => row.InputGestureText).Where(keys => keys.Length > 0).ToArray();
+        CardMenuTestHelpers.FlyoutTiles(copy).Where(tile => tile.Enabled).Select(tile => tile.Keys ?? "").ToArray();
 
     /// <summary>The title on a tile card's header (ScanCards.Header: the first TextBlock in the header slot after its icon).</summary>
     private static string HeaderText(ContextMenu menu)
