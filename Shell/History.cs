@@ -22,7 +22,9 @@ namespace KillerScan.Shell
         {
             bool canShowAll = LocationService.Loaded && !DemoData.Enabled && LocationService.Items.Count > 0;
             var card = ScanCards.Prepare(HistoryButton.ContextMenu);
-            card.Items.Add(ScanCards.Header(card, Loc("Str_History_Title"), Loc("Str_History_Show")));
+            // The History rail button's own icon, as on the History view's card.
+            card.Items.Add(ScanCards.Header(card, Loc("Str_History_Title"), Loc("Str_History_Show"),
+                icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush")));
             card.Items.Add(ScanCards.Grid(card,
                 new[]
                 {
