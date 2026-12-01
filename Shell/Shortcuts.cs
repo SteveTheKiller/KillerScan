@@ -18,8 +18,9 @@ namespace KillerScan.Shell
             ("F6",              "Str_View_Devices",         "Views"),
             ("F7",              "Str_Services_Title",       "Views"),
             ("F8",              "Str_TT_Topology",          "Views"),
-            ("F9",              "Str_View_KeepAlive",       "Views"),
+            ("F11",             "Str_View_KeepAlive",       "Views"),
             ("F10",             "Str_Workspace_Terminal",   "Views"),
+            ("F9",              "Str_Sidebar_Title",        "Views"),
             ("Ctrl + T",        "Str_Sc_Devices",          "Views"),
             ("Ctrl + Shift + T", "Str_Sc_Terminal",        "Views"),
             ("Ctrl + H",        "Str_History_Title",        "Views"),
@@ -229,11 +230,15 @@ namespace KillerScan.Shell
                     case Key.F1: ToggleShortcuts(); e.Handled = true; return;
                     case Key.F3: Diagnose_Click(this, new RoutedEventArgs()); e.Handled = true; return;
                     case Key.F4: SpeedTestButton_Click(this, new RoutedEventArgs()); e.Handled = true; return;
-                    // F6 to F10 in the order the view buttons sit on the toolbar.
+                    // F6, F7, F8, F10 and F11 open the views. F9 is the family's sidebar key, so
+                    // Keep Alive moved from it to F11.
                     case Key.F6: ShowScanView("devices"); e.Handled = true; return;
                     case Key.F7: ServicesButton_Click(this, new RoutedEventArgs()); e.Handled = true; return;
                     case Key.F8: TopologyButton_Click(this, new RoutedEventArgs()); e.Handled = true; return;
                     case Key.F9:
+                        if (!e.IsRepeat) ToggleSidebar();
+                        e.Handled = true; return;
+                    case Key.F11:
                         if (ActiveScan?.SelectedDevice != null) ActiveScan.WatchSelected(); else Watch_Click(this, new RoutedEventArgs());
                         e.Handled = true; return;
                     case Key.F10: NewTerminal(); e.Handled = true; return;

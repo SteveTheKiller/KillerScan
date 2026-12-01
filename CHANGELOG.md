@@ -6,8 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.10] - Unreleased
 
-### Fixed
-- Release automation stops immediately when Git cannot stage files, fetch source or create the release tag.
+### Changed
+- F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.
 
 ## [1.9.9] - 2026-11-30
 

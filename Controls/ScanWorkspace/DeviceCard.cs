@@ -72,7 +72,7 @@ namespace KillerScan.Controls
                 Tile("Browser", "", Loc("Str_Ctx_OpenBrowser"), "Enter", () => Run(OpenBrowser_Click), one, Loc("Str_Card_Browser")),
                 Tile("Ping", "", Loc("Str_Ctx_Ping"), "Ctrl+P", () => Run(PingDevice_Click), one),
                 Tile("Diagnose", "", Loc("Str_Sc_Diagnostics"), "F3", () => Run(Diagnose_Click), one, Loc("Str_Card_Diagnose")),
-                Tile("Watch", "", Loc("Str_View_KeepAlive"), "F9", () => Run(Watch_Click), one),
+                Tile("Watch", "", Loc("Str_View_KeepAlive"), "F11", () => Run(Watch_Click), one),
                 Tile("Rdp", "", Loc("Str_Ctx_Rdp"), "Ctrl+D", () => Run(RdpDevice_Click), one),
                 Tile("Ssh", "", Loc("Str_Ctx_Ssh"), "Ctrl+S", () => Run(SshDevice_Click), one),
             };
