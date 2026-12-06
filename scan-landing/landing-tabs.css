@@ -48,18 +48,28 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 /* A wide wordmark shrinks to its column instead of running into the screenshots. */
 .hero2 .wm-logo { height: clamp(64px, 6.6vw, 92px); width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin: 0; filter: drop-shadow(0 4px 7px rgba(0,0,0,0.5)); }
 .hero2 .tagline { margin: 18px 0 24px; max-width: 520px; font-size: 16.5px; color: var(--text2); text-align: left; }
-.hero2 .cta-row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; width: auto; }
+/* The pitch column below the tagline is one width: buttons, package commands, links and facts all
+   start and end on the same edges. The first button takes the full row; the rest pair up, and a lone
+   second button takes the full row too. */
+.hero2 { --cta-w: 400px; }
+.hero2 .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; width: 100%; max-width: var(--cta-w); }
+.hero2 .cta-row > :first-child, .hero2 .cta-row > :nth-child(2):last-child { grid-column: 1 / -1; }
 /* Flat buttons: no shadow and no lift. */
-.hero2 .download-btn { display: inline-flex; width: auto; max-width: none; padding: 13px 24px; border: 0; box-shadow: none; transform: none; transition: filter .15s; }
+.hero2 .cta-row .download-btn, .hero2 .cta-row .gh-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: none; min-width: 0; min-height: 48px; margin: 0; padding: 10px 14px; text-align: center; box-shadow: none; transform: none; }
+.hero2 .download-btn { border: 0; transition: filter .15s; }
 .hero2 .download-btn:hover, .hero2 .download-btn:active { filter: brightness(1.25); box-shadow: none; transform: none; }
-.hero2 .gh-btn { display: inline-flex; width: auto; max-width: none; padding: 11.5px 18px; font-size: 14px; box-shadow: none; transform: none; }
+.hero2 .gh-btn { font-size: 15px; }
 .hero2 .gh-btn:hover { box-shadow: none; transform: none; }
-.hero2 .package-commands { justify-content: start; margin: 18px 0 0; max-width: none; text-align: left; }
-.hero2 .package-commands pre { margin: 0; }
+.hero2 .package-commands { display: grid; grid-template-columns: 56px minmax(0, 1fr); justify-content: stretch; align-items: center; gap: 4px 12px; width: 100%; max-width: var(--cta-w); margin: 16px 0 0; text-align: left; }
+.hero2 .package-commands .terminal-icon { grid-row: 1 / span 2; }
+.hero2 .package-commands pre { box-sizing: border-box; width: 100%; margin: 0; }
+/* Facts split on the same line as the paired buttons, so the right column starts under the second one. */
+.hero2 .b-facts { width: 100%; max-width: var(--cta-w); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
 .b-links { display: flex; flex-wrap: wrap; margin-top: 16px; font-size: 13px; }
 .b-links a { display: inline; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; width: auto; max-width: none; box-shadow: none; transform: none; }
 .b-links a svg, .b-links a img { display: none; }
-.b-links a + a::before { content: "\00B7"; display: inline-block; margin: 0 9px; color: var(--muted); }
+/* The dot trails each link but the last, so a wrapped row still starts flush left. */
+.b-links a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 9px; color: var(--muted); }
 .b-facts { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 30px; margin-top: 14px; font: 12.5px/1.75 Consolas, monospace; }
 .b-facts .row { display: flex; gap: 8px; white-space: nowrap; }
 .b-facts .k { color: var(--accent); }
@@ -161,6 +171,7 @@ html[data-theme] body.kp-tabbed .content #maker.on { display: grid; grid-templat
   html[data-theme] body.kp-tabbed .content .feature-stage > [data-panel] { padding: 18px 16px 20px; }
 }
 @media (max-width: 560px) {
+  .hero2 .cta-row, .hero2 .b-facts { grid-template-columns: minmax(0, 1fr); }
   .hero2 .hero-lockup { gap: 10px; min-width: 0; }
   .hero2 .hero-icon { height: 76px; }
   .hero2 .wm-logo { width: min(100%, 240px); height: auto; }
