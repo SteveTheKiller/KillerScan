@@ -17180,3 +17180,33 @@ if (I18N["ko"]) Object.assign(I18N["ko"], {
   };
   Object.keys(t).forEach(function (l) { if (I18N[l]) { I18N[l]["help_install"] = t[l][0]; I18N[l]["f_history_t"] = t[l][1]; } });
 })(); /* end 1.9.8 help_install f_history_t */
+
+/* Landing feature tabs: the group labels over the front page's feature cards. */
+(function () {
+  var k = ["grp_discover", "grp_monitor", "grp_sites", "grp_cli", "grp_setup"];
+  var t = {
+    "en": ["Discover &amp; identify", "Map &amp; monitor", "History &amp; sites", "Command line &amp; export", "Privacy &amp; setup"],
+    "ru": ["Поиск &amp; определение", "Карта &amp; мониторинг", "История &amp; площадки", "Командная строка &amp; экспорт", "Приватность &amp; настройка"],
+    "it": ["Scopri &amp; identifica", "Mappa &amp; monitoraggio", "Cronologia &amp; sedi", "Riga di comando &amp; esportazione", "Privacy &amp; configurazione"],
+    "hu": ["Felderítés &amp; azonosítás", "Térkép &amp; figyelés", "Előzmények &amp; helyszínek", "Parancssor &amp; exportálás", "Adatvédelem &amp; beállítás"],
+    "pl": ["Wykrywanie &amp; identyfikacja", "Mapa &amp; monitorowanie", "Historia &amp; lokalizacje", "Wiersz poleceń &amp; eksport", "Prywatność &amp; konfiguracja"],
+    "cs": ["Zjišťování &amp; identifikace", "Mapa &amp; sledování", "Historie &amp; lokality", "Příkazový řádek &amp; export", "Soukromí &amp; nastavení"],
+    "es": ["Descubrir &amp; identificar", "Mapa &amp; supervisión", "Historial &amp; sitios", "Línea de comandos &amp; exportación", "Privacidad &amp; configuración"],
+    "de": ["Erkennen &amp; identifizieren", "Karte &amp; Überwachung", "Verlauf &amp; Standorte", "Befehlszeile &amp; Export", "Datenschutz &amp; Einrichtung"],
+    "fr": ["Découvrir &amp; identifier", "Carte &amp; surveillance", "Historique &amp; sites", "Ligne de commande &amp; export", "Confidentialité &amp; configuration"],
+    "tr": ["Keşfet &amp; tanımla", "Harita &amp; izleme", "Geçmiş &amp; konumlar", "Komut satırı &amp; dışa aktarma", "Gizlilik &amp; kurulum"],
+    "zh": ["探索與識別", "拓撲與監控", "歷史與地點", "命令列與匯出", "隱私與設定"],
+    "zh-cn": ["发现与识别", "拓扑与监控", "历史与地点", "命令行与导出", "隐私与设置"],
+    "bn": ["খোঁজা ও শনাক্তকরণ", "মানচিত্র ও নজরদারি", "ইতিহাস ও লোকেশন", "কমান্ড লাইন ও এক্সপোর্ট", "গোপনীয়তা ও সেটআপ"],
+    "ja": ["検出と識別", "マップと監視", "履歴と拠点", "コマンドラインとエクスポート", "プライバシーと設定"],
+    "kk": ["Табу &amp; анықтау", "Карта &amp; бақылау", "Тарих &amp; орындар", "Пәрмен жолы &amp; экспорт", "Құпиялық &amp; баптау"],
+    "vi": ["Khám phá &amp; nhận diện", "Bản đồ &amp; giám sát", "Lịch sử &amp; địa điểm", "Dòng lệnh &amp; xuất", "Riêng tư &amp; thiết lập"],
+    "uk": ["Виявлення &amp; визначення", "Карта &amp; моніторинг", "Історія &amp; локації", "Командний рядок &amp; експорт", "Приватність &amp; налаштування"],
+    "nb": ["Oppdag &amp; identifiser", "Kart &amp; overvåking", "Historikk &amp; steder", "Kommandolinje &amp; eksport", "Personvern &amp; oppsett"],
+    "pt": ["Descobrir &amp; identificar", "Mapa &amp; monitoramento", "Histórico &amp; locais", "Linha de comando &amp; exportação", "Privacidade &amp; configuração"],
+    "sl": ["Odkrivanje &amp; prepoznavanje", "Zemljevid &amp; nadzor", "Zgodovina &amp; lokacije", "Ukazna vrstica &amp; izvoz", "Zasebnost &amp; nastavitev"],
+    "sv": ["Upptäck &amp; identifiera", "Karta &amp; övervakning", "Historik &amp; platser", "Kommandorad &amp; export", "Integritet &amp; inställning"],
+    "ko": ["검색과 식별", "맵과 모니터링", "기록과 위치", "명령줄과 내보내기", "개인정보와 설정"]
+  };
+  Object.keys(t).forEach(function (l) { if (I18N[l]) { for (var i = 0; i < k.length; i++) I18N[l][k[i]] = t[l][i]; } });
+})(); /* end landing feature tabs */
