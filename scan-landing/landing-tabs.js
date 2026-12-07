@@ -72,7 +72,7 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
       stop();
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* Reduced motion still rotates; the CSS drops the fade so the swap is instant. */
       timer = setInterval(function () { show((at + 1) % imgs.length); }, 5000);
     }
     if (imgs.length && imgs.length === pills.length) {
