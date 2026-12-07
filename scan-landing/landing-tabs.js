@@ -15,8 +15,26 @@
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function kids(parent) { return [].slice.call(parent.children); }
 
+  /* A strip wider than the page gets more-left / more-right while tabs sit past that edge, so the
+     CSS can fade it and a phone shows there is more to scroll to. */
+  function fadeEdges() {
+    [].forEach.call(document.querySelectorAll('.features2 .tabs'), function (s) {
+      function update() {
+        var rest = s.scrollWidth - s.clientWidth - s.scrollLeft;
+        s.classList.toggle('more-left', s.scrollLeft > 2);
+        s.classList.toggle('more-right', rest > 2);
+      }
+      s.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('load', update);
+      /* A language change rewrites the labels and so the strip's width. */
+      if (window.MutationObserver) new MutationObserver(update).observe(s, { childList: true, subtree: true, characterData: true });
+      update();
+    });
+  }
+
   if (mode === 'home') {
-    try { home(); } finally { done(); }
+    try { home(); fadeEdges(); } finally { done(); }
     return;
   }
 
@@ -215,6 +233,7 @@
     var wrap = setups[mode] && setups[mode]();
     if (!wrap) return;
     dropSidebar();
+    fadeEdges();
     var tabs = [].slice.call(wrap.querySelectorAll('.tabs .tab'));
     var panels = [].slice.call(wrap.querySelectorAll('.feature-stage > [data-panel]'));
     var stage = wrap.querySelector('.feature-stage'), strip = wrap.querySelector('.tabs');
