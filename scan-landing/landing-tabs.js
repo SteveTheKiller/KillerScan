@@ -1,7 +1,7 @@
 /* App-style tabs for the Killer Tools landing sites (family copy, keep every site's file identical).
    Front page (body data-tabs="home"): the hero screenshots crossfade and the feature groups are
    document tabs; both are static markup, this only switches them.
-   Subpages (data-tabs="help" | "technical" | "about"): the page markup stays one long column with
+   Subpages (data-tabs="help" | "technical" | "about" | "mcp"): the page markup stays one long column with
    an outline sidebar. This turns the outline's own links into the tab strip, moves each section
    into a panel and drops the sidebar, so a page without JavaScript still reads top to bottom.
    Load it synchronously at the end of body, before the site's i18n script, so tab labels copied
@@ -219,6 +219,19 @@
       if (!cards.length) return null;
       cards.forEach(function (c) { c.setAttribute('data-panel', c.id); });
       return build(outlineItems(false), cards, cards[0]);
+    },
+
+    /* KillerMCP: every card of the two-column grid becomes a tab, in the outline's order, and the
+       grid goes. */
+    mcp: function () {
+      var gridEl = document.querySelector('.mcp-page-grid');
+      if (!gridEl) return null;
+      var cards = [].slice.call(gridEl.querySelectorAll('.about-card'));
+      if (!cards.length) return null;
+      cards.forEach(function (c) { c.setAttribute('data-panel', c.id); });
+      var wrap = build(outlineItems(false), cards, gridEl);
+      gridEl.parentNode.removeChild(gridEl);
+      return wrap;
     }
   };
 
