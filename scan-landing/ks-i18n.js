@@ -17210,3 +17210,24 @@ if (I18N["ko"]) Object.assign(I18N["ko"], {
   };
   Object.keys(t).forEach(function (l) { if (I18N[l]) { for (var i = 0; i < k.length; i++) I18N[l][k[i]] = t[l][i]; } });
 })(); /* end landing feature tabs */
+if (I18N["ru"]) Object.assign(I18N["ru"], {"legend_topics":"Выберите тему, чтобы прочитать её. Сочетание клавиш показано справа. О том, как работает само сканирование, читайте на странице <a href=\"technical.html\">Технические детали</a>."});
+if (I18N["it"]) Object.assign(I18N["it"], {"legend_topics":"Scegli un argomento per leggerlo. La sua scorciatoia da tastiera appare a destra. Per sapere come funziona la scansione stessa, vedi la pagina <a href=\"technical.html\">Tecnica</a>."});
+if (I18N["hu"]) Object.assign(I18N["hu"], {"legend_topics":"Válasszon egy témát az elolvasásához. A billentyűparancsa a jobb oldalon látható. Hogy maga a vizsgálat hogyan működik, azt a <a href=\"technical.html\">Műszaki</a> oldalon találja."});
+if (I18N["pl"]) Object.assign(I18N["pl"], {"legend_topics":"Wybierz temat, aby go przeczytać. Jego skrót klawiszowy jest widoczny po prawej. Jak działa samo skanowanie, zobacz na stronie <a href=\"technical.html\">Szczegóły techniczne</a>."});
+if (I18N["cs"]) Object.assign(I18N["cs"], {"legend_topics":"Vyberte téma, které si chcete přečíst. Jeho klávesová zkratka je zobrazena vpravo. Jak funguje samotné skenování, zjistíte na stránce <a href=\"technical.html\">Technické info</a>."});
+if (I18N["es"]) Object.assign(I18N["es"], {"legend_topics":"Elige un tema para leerlo. Su atajo de teclado aparece a la derecha. Para saber cómo funciona el escaneo en sí, consulta la página <a href=\"technical.html\">Técnica</a>."});
+if (I18N["de"]) Object.assign(I18N["de"], {"legend_topics":"Wählen Sie ein Thema, um es zu lesen. Sein Tastenkürzel steht rechts. Wie der Scan selbst funktioniert, erfahren Sie auf der Seite <a href=\"technical.html\">Technisch</a>."});
+if (I18N["fr"]) Object.assign(I18N["fr"], {"legend_topics":"Choisissez un sujet pour le lire. Son raccourci clavier s'affiche à droite. Pour savoir comment fonctionne le scan lui-même, consultez la page <a href=\"technical.html\">Technique</a>."});
+if (I18N["tr"]) Object.assign(I18N["tr"], {"legend_topics":"Okumak için bir konu seçin. Klavye kısayolu sağda görünür. Taramanın kendisinin nasıl çalıştığını görmek için <a href=\"technical.html\">Teknik</a> sayfasına bakın."});
+if (I18N["zh"]) Object.assign(I18N["zh"], {"legend_topics":"選擇一個主題即可閱讀，其鍵盤快速鍵顯示在右側。若想了解掃描本身如何運作，請參閱<a href=\"technical.html\">技術</a>頁面。"});
+if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {"legend_topics":"选择一个主题即可阅读，其键盘快捷键显示在右侧。若想了解扫描本身如何运作，请参阅<a href=\"technical.html\">技术</a>页面。"});
+if (I18N["bn"]) Object.assign(I18N["bn"], {"legend_topics":"পড়তে একটি বিষয় বেছে নিন। এর কীবোর্ড শর্টকাট ডানদিকে দেখায়। স্ক্যান নিজে কীভাবে কাজ করে তা জানতে <a href=\"technical.html\">কারিগরি</a> পৃষ্ঠাটি দেখুন।"});
+if (I18N["ja"]) Object.assign(I18N["ja"], {"legend_topics":"トピックを選ぶと内容が表示され、キーボード ショートカットは右側に表示されます。スキャン自体の仕組みについては、<a href=\"technical.html\">技術情報</a>ページをご覧ください。"});
+if (I18N["kk"]) Object.assign(I18N["kk"], {"legend_topics":"Оқу үшін тақырыпты таңдаңыз. Оның перне тіркесімі оң жақта көрсетіледі. Сканерлеудің өзі қалай жұмыс істейтінін <a href=\"technical.html\">Техникалық</a> бетінен қараңыз."});
+if (I18N["vi"]) Object.assign(I18N["vi"], {"legend_topics":"Chọn một chủ đề để đọc. Phím tắt của nó hiển thị ở bên phải. Về cách quét hoạt động, xem trang <a href=\"technical.html\">Kỹ thuật</a>."});
+if (I18N["uk"]) Object.assign(I18N["uk"], {"legend_topics":"Виберіть тему, щоб прочитати її. Сполучення клавіш показано праворуч. Про те, як працює саме сканування, читайте на сторінці <a href=\"technical.html\">Технічні деталі</a>."});
+if (I18N["nb"]) Object.assign(I18N["nb"], {"legend_topics":"Velg et emne for å lese det. Hurtigtasten vises til høyre. For hvordan selve skanningen fungerer, se siden <a href=\"technical.html\">Teknisk</a>."});
+if (I18N["pt"]) Object.assign(I18N["pt"], {"legend_topics":"Escolha um tópico para lê-lo. Seu atalho de teclado aparece à direita. Para saber como a varredura funciona, veja a página <a href=\"technical.html\">Técnico</a>."});
+if (I18N["sl"]) Object.assign(I18N["sl"], {"legend_topics":"Izberite temo, da jo preberete. Njena bližnjica na tipkovnici je prikazana na desni. Delovanje pregledovanja je opisano na strani <a href=\"technical.html\">Tehnične podrobnosti</a>."});
+if (I18N["sv"]) Object.assign(I18N["sv"], {"legend_topics":"Välj ett ämne för att läsa det. Kortkommandot visas till höger. Hur själva skanningen fungerar beskrivs på sidan <a href=\"technical.html\">Teknik</a>."});
+if (I18N["ko"]) Object.assign(I18N["ko"], {"legend_topics":"주제를 고르면 내용을 읽을 수 있고, 바로 가기 키는 오른쪽에 표시됩니다. 스캔이 실제로 작동하는 방식은 <a href=\"technical.html\">기술 정보</a> 페이지를 참고하세요."});
