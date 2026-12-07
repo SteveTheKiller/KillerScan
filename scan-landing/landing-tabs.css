@@ -98,14 +98,16 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 @media (prefers-reduced-motion: reduce) { .shotfade img { transition: none; } }
 
 /* Front page features: one group per tab. The screenshot floats left and the cards run beside it,
-   then wrap underneath, so a long group leaves no empty column under the picture. */
+   then wrap underneath, so a long group leaves no empty column under the picture. Each card is its
+   own block formatting context, so a card sits wholly beside the picture or wholly under it and a
+   paragraph never changes width halfway through. */
 .sec-h { margin: 30px 0 14px; font: 24px var(--kt-font-card-title); letter-spacing: .5px; color: var(--text); font-weight: normal; }
 html[data-theme] body.kp-tabbed .content .feature-stage > .tabpanel.on { display: flow-root; padding: 28px; }
 .fx-shot { float: left; display: block; width: 54%; margin: 0 30px 16px 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .fx-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--pane-border); border-radius: 6px; }
 .fx-list { display: block; }
 html .features2 .fx-list .feature-card,
-html .features2 .fx-list .feature-card:hover { display: block; min-height: 0; padding: 0; margin: 0; animation: none; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+html .features2 .fx-list .feature-card:hover { display: flow-root; min-height: 0; padding: 0; margin: 0; animation: none; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; }
 html .features2 .fx-list .feature-card + .feature-card { margin-top: 16px; }
 .fx-list .feature-card h3 { margin: 0 0 4px; font-family: var(--kt-font-card-title); font-weight: normal; font-size: 17px; letter-spacing: .4px; color: var(--accent); text-shadow: none; }
 .fx-list .feature-card p { max-width: none; font-size: 13.5px; line-height: 1.6; color: var(--text2); }
