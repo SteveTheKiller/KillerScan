@@ -1,5 +1,5 @@
 Object.assign(I18N.vi, {
-  mcp_hero: "Kiểm tra mạng bằng trợ lý AI của bạn.",
+  mcp_hero: "Kiểm tra mạng bằng trợ lý AI bạn chọn.",
   mcp_install_intro: "KillerMCP bao gồm toàn bộ 81 tiện ích KillerTools cùng các công cụ từ những ứng dụng Killer được hỗ trợ trong một kết nối cục bộ. Trình cài đặt phát hiện KillerScan và đăng ký kết nối dùng chung đó với các ứng dụng trợ lý AI được hỗ trợ.",
   mcp_step_2: "<strong>Cho phép trình cài đặt kết nối trợ lý AI của bạn.</strong> Trình cài đặt đăng ký KillerMCP với Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI và Windsurf khi tìm thấy. Không cần mã nguồn, Node hay danh sách lệnh thủ công.",
   mcp_step_3: "<strong>Mở một cuộc trò chuyện mới với trợ lý AI và đặt câu hỏi.</strong> Các công cụ có sẵn được tự động phát hiện.",
@@ -7,7 +7,7 @@ Object.assign(I18N.vi, {
   mcp_tools_intro: "KillerMCP cung cấp toàn bộ chín lệnh dòng lệnh của KillerScan."
 });
 if (I18N.uk) Object.assign(I18N.uk, {
- "mcp_hero": "Перевірте мережу за допомогою вашого ШІ-агента.",
+ "mcp_hero": "Перевірте мережу за допомогою обраного вами ШІ-агента.",
  "mcp_install_intro": "KillerMCP включає всі 81 утиліту KillerTools, а також інструменти з підтримуваних застосунків Killer в одному локальному підключенні. Програма встановлення виявляє KillerScan і реєструє це спільне з'єднання з підтримуваними застосунками ШІ-агентів.",
  "mcp_step_2": "<strong>Дозвольте програмі встановлення підключити вашого ШІ-агента.</strong> Вона реєструє KillerMCP у Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI і Windsurf, коли знаходить їх. Вихідний код, Node чи ручний список команд не потрібні.",
  "mcp_step_3": "<strong>Відкрийте нову розмову з ШІ-агентом і поставте запитання.</strong> Доступні інструменти виявляються автоматично.",
@@ -15,7 +15,7 @@ if (I18N.uk) Object.assign(I18N.uk, {
  "mcp_tools_intro": "KillerMCP надає всі дев'ять безвіконних команд командного рядка KillerScan."
 });
 if (I18N.nb) Object.assign(I18N.nb, {
- "mcp_hero": "Undersøk nettverket fra agenten din.",
+ "mcp_hero": "Undersøk nettverket fra agenten du foretrekker.",
  "mcp_install_intro": "KillerMCP inneholder alle 81 KillerTools-verktøy pluss verktøy fra støttede Killer-apper i én lokal tilkobling. Installasjonsprogrammet oppdager KillerScan og registrerer den delte tilkoblingen hos støttede agentklienter.",
  "mcp_step_2": "<strong>La oppsettet koble til agenten din.</strong>",
  "mcp_step_3": "<strong>Åpne en ny agentsamtale og spør.</strong> Tilgjengelige verktøy oppdages automatisk.",
@@ -23,7 +23,7 @@ if (I18N.nb) Object.assign(I18N.nb, {
  "mcp_tools_intro": "KillerMCP eksponerer alle ni hodeløse KillerScan-kommandoer."
 });
 if (I18N.pt) Object.assign(I18N.pt, {
- "mcp_hero": "Inspecione a rede com o seu agente de IA.",
+ "mcp_hero": "Inspecione a rede com o agente de IA de sua preferência.",
  "mcp_install_intro": "O KillerMCP inclui todas as 81 utilidades do KillerTools, além das ferramentas dos aplicativos Killer compatíveis, em uma única conexão local. O instalador detecta o KillerScan e registra essa conexão compartilhada com os aplicativos de agentes de IA compatíveis.",
  "mcp_step_2": "<strong>Deixe o instalador conectar o seu agente de IA.</strong> Ele registra o KillerMCP no Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI e Windsurf quando os encontra. Não é preciso clonar código-fonte, instalar o Node nem seguir uma lista manual de comandos.",
  "mcp_step_3": "<strong>Abra uma nova conversa com o agente de IA e faça uma pergunta.</strong> As ferramentas disponíveis são descobertas automaticamente.",
@@ -33,7 +33,7 @@ if (I18N.pt) Object.assign(I18N.pt, {
 
 /* MCP page retranslation, including the example prompts. Later blocks win. */
 if (I18N["it"]) Object.assign(I18N["it"], {
-  "mcp_hero": "Ispeziona la rete dal tuo agente.",
+  "mcp_hero": "Ispeziona la rete dall'agente che preferisci.",
   "mcp_install_intro": "KillerMCP include tutte le 81 utility di KillerTools e gli strumenti delle app Killer supportate in un'unica connessione locale. Il programma di installazione rileva KillerScan e registra questa connessione condivisa nei client di agenti supportati.",
   "mcp_install_title": "Installa <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Scarica per Windows",
@@ -87,7 +87,7 @@ if (I18N["it"]) Object.assign(I18N["it"], {
   "mcp_tool_9_body": "Misurare download, upload, latenza e jitter tramite speed.killerscan.net."
 });
 if (I18N["hu"]) Object.assign(I18N["hu"], {
-  "mcp_hero": "Vizsgálja a hálózatot közvetlenül az ügynökből.",
+  "mcp_hero": "Vizsgálja a hálózatot közvetlenül a választott ügynökből.",
   "mcp_install_intro": "A KillerMCP mind a 81 KillerTools segédprogramot és a támogatott Killer alkalmazások eszközeit egyetlen helyi kapcsolatban kínálja. A telepítő felismeri a(z) KillerScan alkalmazást, és ezt a közös kapcsolatot regisztrálja a támogatott ügynökkliensekben.",
   "mcp_install_title": "A <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> telepítése",
   "mcp_download": "Letöltés Windowsra",
@@ -141,7 +141,7 @@ if (I18N["hu"]) Object.assign(I18N["hu"], {
   "mcp_tool_9_body": "Letöltés, feltöltés, késleltetés és jitter mérése a speed.killerscan.net segítségével."
 });
 if (I18N["pl"]) Object.assign(I18N["pl"], {
-  "mcp_hero": "Sprawdzaj sieć z poziomu agenta.",
+  "mcp_hero": "Sprawdzaj sieć z poziomu wybranego agenta.",
   "mcp_install_intro": "KillerMCP zawiera wszystkie 81 narzędzi KillerTools oraz narzędzia obsługiwanych aplikacji Killer w jednym lokalnym połączeniu. Instalator wykrywa KillerScan i rejestruje to wspólne połączenie w obsługiwanych klientach agentów.",
   "mcp_install_title": "Zainstaluj <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Pobierz dla Windows",
@@ -195,7 +195,7 @@ if (I18N["pl"]) Object.assign(I18N["pl"], {
   "mcp_tool_9_body": "Mierzy pobieranie, wysyłanie, opóźnienie i jitter przez speed.killerscan.net."
 });
 if (I18N["cs"]) Object.assign(I18N["cs"], {
-  "mcp_hero": "Prozkoumejte síť přímo z agenta.",
+  "mcp_hero": "Prozkoumejte síť přímo z agenta, kterého si vyberete.",
   "mcp_install_intro": "KillerMCP obsahuje všech 81 nástrojů KillerTools a k tomu nástroje podporovaných aplikací Killer v jednom místním připojení. Instalátor rozpozná KillerScan a zaregistruje toto sdílené připojení v podporovaných klientech agentů.",
   "mcp_install_title": "Instalace <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Stáhnout pro Windows",
@@ -249,7 +249,7 @@ if (I18N["cs"]) Object.assign(I18N["cs"], {
   "mcp_tool_9_body": "Změří stahování, odesílání, latenci a jitter přes speed.killerscan.net."
 });
 if (I18N["es"]) Object.assign(I18N["es"], {
-  "mcp_hero": "Inspecciona la red desde tu agente.",
+  "mcp_hero": "Inspecciona la red desde el agente que elijas.",
   "mcp_install_intro": "KillerMCP incluye las 81 utilidades de KillerTools y las herramientas de las aplicaciones Killer compatibles en una sola conexión local. El instalador detecta KillerScan y registra esa conexión compartida en los clientes de agentes compatibles.",
   "mcp_install_title": "Instalar <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Descargar para Windows",
@@ -303,7 +303,7 @@ if (I18N["es"]) Object.assign(I18N["es"], {
   "mcp_tool_9_body": "Medir descarga, subida, latencia y jitter a través de speed.killerscan.net."
 });
 if (I18N["de"]) Object.assign(I18N["de"], {
-  "mcp_hero": "Untersuchen Sie das Netzwerk direkt aus Ihrem Agenten.",
+  "mcp_hero": "Untersuchen Sie das Netzwerk direkt aus dem Agenten Ihrer Wahl.",
   "mcp_install_intro": "KillerMCP enthält alle 81 KillerTools-Werkzeuge und dazu die Werkzeuge unterstützter Killer-Apps in einer einzigen lokalen Verbindung. Das Installationsprogramm erkennt KillerScan und registriert diese gemeinsame Verbindung bei unterstützten Agenten-Clients.",
   "mcp_install_title": "<span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> installieren",
   "mcp_download": "Für Windows herunterladen",
@@ -357,7 +357,7 @@ if (I18N["de"]) Object.assign(I18N["de"], {
   "mcp_tool_9_body": "Download, Upload, Latenz und Jitter über speed.killerscan.net messen."
 });
 if (I18N["fr"]) Object.assign(I18N["fr"], {
-  "mcp_hero": "Inspectez le réseau depuis votre agent.",
+  "mcp_hero": "Inspectez le réseau depuis l'agent de votre choix.",
   "mcp_install_intro": "KillerMCP regroupe les 81 utilitaires de KillerTools et les outils des applications Killer prises en charge dans une seule connexion locale. Le programme d'installation détecte KillerScan et enregistre cette connexion partagée auprès des clients d'agents pris en charge.",
   "mcp_install_title": "Installer <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Télécharger pour Windows",
@@ -411,7 +411,7 @@ if (I18N["fr"]) Object.assign(I18N["fr"], {
   "mcp_tool_9_body": "Mesurer le débit descendant, le débit montant, la latence et la gigue via speed.killerscan.net."
 });
 if (I18N["ja"]) Object.assign(I18N["ja"], {
-  "mcp_hero": "エージェントからネットワークを調べられます。",
+  "mcp_hero": "お好みのエージェントからネットワークを調べられます。",
   "mcp_install_intro": "KillerMCP は、KillerTools の 81 個のユーティリティすべてと、対応する Killer アプリのツールを 1 つのローカル接続にまとめます。インストーラーは KillerScan を検出し、この共有接続を対応するエージェント クライアントに登録します。",
   "mcp_install_title": "<span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> をインストール",
   "mcp_download": "Windows 版をダウンロード",
@@ -465,7 +465,7 @@ if (I18N["ja"]) Object.assign(I18N["ja"], {
   "mcp_tool_9_body": "speed.killerscan.net を使い、ダウンロード、アップロード、遅延、ジッターを測ります。"
 });
 if (I18N["tr"]) Object.assign(I18N["tr"], {
-  "mcp_hero": "Ağı doğrudan ajanınızdan inceleyin.",
+  "mcp_hero": "Ağı doğrudan seçtiğiniz ajandan inceleyin.",
   "mcp_install_intro": "KillerMCP, 81 KillerTools aracının tümünü ve desteklenen Killer uygulamalarının araçlarını tek bir yerel bağlantıda toplar. Yükleyici KillerScan uygulamasını algılar ve bu ortak bağlantıyı desteklenen ajan istemcilerine kaydeder.",
   "mcp_install_title": "<span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> kurulumu",
   "mcp_download": "Windows için indir",
@@ -519,7 +519,7 @@ if (I18N["tr"]) Object.assign(I18N["tr"], {
   "mcp_tool_9_body": "speed.killerscan.net üzerinden indirme, yükleme, gecikme ve titreşimi ölçer."
 });
 if (I18N["zh"]) Object.assign(I18N["zh"], {
-  "mcp_hero": "直接在代理中檢查網路。",
+  "mcp_hero": "直接在您選擇的代理中檢查網路。",
   "mcp_install_intro": "KillerMCP 在一個本機連線中提供全部 81 個 KillerTools 公用程式，以及所支援 Killer 應用程式的工具。安裝程式會偵測 KillerScan，並把這個共用連線註冊到受支援的代理程式用戶端。",
   "mcp_install_title": "安裝 <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "下載 Windows 版",
@@ -573,7 +573,7 @@ if (I18N["zh"]) Object.assign(I18N["zh"], {
   "mcp_tool_9_body": "執行 KillerSpeed 並回報下載、上傳、延遲和抖動。"
 });
 if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {
-  "mcp_hero": "直接在代理中检查网络。",
+  "mcp_hero": "直接在你选择的代理中检查网络。",
   "mcp_install_intro": "KillerMCP 在一个本地连接中提供全部 81 个 KillerTools 实用工具，以及所支持 Killer 应用的工具。安装程序会检测 KillerScan，并把这个共享连接注册到受支持的代理客户端。",
   "mcp_install_title": "安装 <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "下载 Windows 版",
@@ -627,7 +627,7 @@ if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {
   "mcp_tool_9_body": "运行 KillerSpeed 并报告下载、上传、延迟和抖动。"
 });
 if (I18N["bn"]) Object.assign(I18N["bn"], {
-  "mcp_hero": "আপনার এজেন্ট থেকেই নেটওয়ার্ক পরীক্ষা করুন।",
+  "mcp_hero": "আপনার পছন্দের এজেন্ট থেকেই নেটওয়ার্ক পরীক্ষা করুন।",
   "mcp_install_intro": "KillerMCP একটি স্থানীয় সংযোগে KillerTools-এর 81টি ইউটিলিটি এবং সমর্থিত Killer অ্যাপগুলোর টুল একসঙ্গে দেয়। ইনস্টলার KillerScan শনাক্ত করে এবং এই ভাগ করা সংযোগটি সমর্থিত এজেন্ট ক্লায়েন্টে নিবন্ধন করে।",
   "mcp_install_title": "<span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> ইনস্টল করুন",
   "mcp_download": "Windows-এর জন্য ডাউনলোড",
@@ -681,7 +681,7 @@ if (I18N["bn"]) Object.assign(I18N["bn"], {
   "mcp_tool_9_body": "speed.killerscan.net দিয়ে ডাউনলোড, আপলোড, ল্যাটেন্সি ও জিটার মাপে।"
 });
 if (I18N["ru"]) Object.assign(I18N["ru"], {
-  "mcp_hero": "Изучайте сеть прямо из агента.",
+  "mcp_hero": "Изучайте сеть прямо из выбранного вами агента.",
   "mcp_install_intro": "KillerMCP объединяет все 81 утилиту KillerTools и инструменты поддерживаемых приложений Killer в одном локальном подключении. Установщик находит KillerScan и регистрирует это общее подключение в поддерживаемых клиентах агентов.",
   "mcp_install_title": "Установка <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Скачать для Windows",
@@ -735,7 +735,7 @@ if (I18N["ru"]) Object.assign(I18N["ru"], {
   "mcp_tool_9_body": "Измеряет загрузку, отдачу, задержку и джиттер через speed.killerscan.net."
 });
 if (I18N["kk"]) Object.assign(I18N["kk"], {
-  "mcp_hero": "Желіні агенттен тікелей зерттеңіз.",
+  "mcp_hero": "Желіні өзіңіз таңдаған агенттен тікелей зерттеңіз.",
   "mcp_install_intro": "KillerMCP барлық 81 KillerTools утилитасын және қолдау көрсетілетін Killer қолданбаларының құралдарын бір жергілікті қосылымға жинайды. Орнатқыш KillerScan қолданбасын тауып, осы ортақ қосылымды қолдау көрсетілетін агент клиенттеріне тіркейді.",
   "mcp_install_title": "<span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span> орнату",
   "mcp_download": "Windows үшін жүктеу",
@@ -789,7 +789,7 @@ if (I18N["kk"]) Object.assign(I18N["kk"], {
   "mcp_tool_9_body": "speed.killerscan.net арқылы жүктеу, жіберу, кідіріс және дірілді өлшейді."
 });
 if (I18N["vi"]) Object.assign(I18N["vi"], {
-  "mcp_hero": "Kiểm tra mạng ngay từ tác tử của bạn.",
+  "mcp_hero": "Kiểm tra mạng ngay từ tác tử bạn chọn.",
   "mcp_install_intro": "KillerMCP gồm toàn bộ 81 tiện ích KillerTools cùng các công cụ của những ứng dụng Killer được hỗ trợ trong một kết nối cục bộ duy nhất. Trình cài đặt phát hiện KillerScan và đăng ký kết nối dùng chung này với các ứng dụng tác nhân được hỗ trợ.",
   "mcp_install_title": "Cài đặt <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Tải xuống cho Windows",
@@ -843,7 +843,7 @@ if (I18N["vi"]) Object.assign(I18N["vi"], {
   "mcp_tool_9_body": "Đo tốc độ tải xuống, tải lên, độ trễ và jitter qua speed.killerscan.net."
 });
 if (I18N["uk"]) Object.assign(I18N["uk"], {
-  "mcp_hero": "Досліджуйте мережу просто з агента.",
+  "mcp_hero": "Досліджуйте мережу просто з обраного вами агента.",
   "mcp_install_intro": "KillerMCP об’єднує всі 81 утиліту KillerTools та інструменти підтримуваних застосунків Killer в одному локальному підключенні. Інсталятор знаходить KillerScan і реєструє це спільне підключення в підтримуваних клієнтах агентів.",
   "mcp_install_title": "Встановлення <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Завантажити для Windows",
@@ -897,7 +897,7 @@ if (I18N["uk"]) Object.assign(I18N["uk"], {
   "mcp_tool_9_body": "Вимірює завантаження, вивантаження, затримку й джитер через speed.killerscan.net."
 });
 if (I18N["nb"]) Object.assign(I18N["nb"], {
-  "mcp_hero": "Undersøk nettverket fra agenten din.",
+  "mcp_hero": "Undersøk nettverket fra agenten du foretrekker.",
   "mcp_install_intro": "KillerMCP samler alle de 81 KillerTools-verktøyene og verktøyene fra støttede Killer-apper i én lokal tilkobling. Installasjonsprogrammet finner KillerScan og registrerer denne felles tilkoblingen hos støttede agentklienter.",
   "mcp_install_title": "Installer <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Last ned for Windows",
@@ -951,7 +951,7 @@ if (I18N["nb"]) Object.assign(I18N["nb"], {
   "mcp_tool_9_body": "Mål nedlasting, opplasting, ventetid og jitter gjennom speed.killerscan.net."
 });
 if (I18N["pt"]) Object.assign(I18N["pt"], {
-  "mcp_hero": "Inspecione a rede pelo seu agente.",
+  "mcp_hero": "Inspecione a rede pelo agente de sua preferência.",
   "mcp_install_intro": "O KillerMCP reúne os 81 utilitários do KillerTools e as ferramentas dos apps Killer compatíveis em uma única conexão local. O instalador detecta o KillerScan e registra essa conexão compartilhada nos clientes de agentes compatíveis.",
   "mcp_install_title": "Instalar o <span class=\"killermcp-wordmark\">Killer<span class=\"killermcp-accent\" style=\"color:var(--accent)\">MCP</span></span>",
   "mcp_download": "Baixar para Windows",

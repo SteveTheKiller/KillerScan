@@ -222,14 +222,35 @@
     },
 
     /* KillerMCP: every card of the two-column grid becomes a tab, in the outline's order, and the
-       grid goes. */
+       grid goes. The one-paragraph cards would leave tabs nearly empty, so How it works and One
+       connection introduce the page above the tabs, and the KillerBench requirement and the
+       two-processes note join the Install card beside its steps. Install sits left of the tabs, so
+       the download stays in view whichever tab is picked. */
     mcp: function () {
       var gridEl = document.querySelector('.mcp-page-grid');
       if (!gridEl) return null;
-      var cards = [].slice.call(gridEl.querySelectorAll('.about-card'));
+      function card(id) { return gridEl.querySelector('.about-card#' + id); }
+      var lead = el('div', 'mcp-lead');
+      ['architecture', 'connection'].forEach(function (id) { var c = card(id); if (c) lead.appendChild(c); });
+      if (lead.children.length) gridEl.parentNode.insertBefore(lead, gridEl);
+      var install = card('install'), steps = install && install.querySelector('.install-steps');
+      if (steps) {
+        var side = el('div', 'mcp-install-side'), need = card('bench-required'), twice = card('processes');
+        steps.parentNode.insertBefore(side, steps);
+        if (need) side.appendChild(need);
+        side.appendChild(steps);
+        if (twice) side.appendChild(twice);
+      }
+      var cards = [].slice.call(gridEl.querySelectorAll('.about-card')).filter(function (c) { return c !== install && !c.parentNode.closest('.about-card'); });
       if (!cards.length) return null;
       cards.forEach(function (c) { c.setAttribute('data-panel', c.id); });
       var wrap = build(outlineItems(false), cards, gridEl);
+      if (install) {
+        var body = el('div', 'mcp-body');
+        wrap.parentNode.insertBefore(body, wrap);
+        body.appendChild(install);
+        body.appendChild(wrap);
+      }
       gridEl.parentNode.removeChild(gridEl);
       return wrap;
     }
