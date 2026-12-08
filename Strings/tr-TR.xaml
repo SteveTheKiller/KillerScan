@@ -741,6 +741,9 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">Klasör adı nokta veya boşlukla bitemez.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Bu ad çok uzun. En fazla 255 karakter kullanın.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Burada bu adda bir klasör veya dosya zaten var.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sırala</sys:String>
+    <sys:String x:Key="Str_FD_Location">Konum</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dosyalar</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Klasör oluşturulamadı:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Hızlı eylemler</sys:String>
     <sys:String x:Key="Str_Card_Customize">Bu kartı özelleştir</sys:String>

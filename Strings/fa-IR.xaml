@@ -785,6 +785,9 @@
     <sys:String x:Key="Str_FD_FolderTrailing">نام پوشه نمی‌تواند به نقطه یا فاصله ختم شود.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">این نام بسیار طولانی است. حداکثر 255 نویسه استفاده کنید.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">از قبل یک پوشه یا فایل با این نام اینجا وجود دارد.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">مرتب‌سازی</sys:String>
+    <sys:String x:Key="Str_FD_Location">مکان</sys:String>
+    <sys:String x:Key="Str_FD_Files">فایل‌ها</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">پوشه ایجاد نشد:</sys:String>
     <sys:String x:Key="Str_Card_Quick">اقدام‌های سریع</sys:String>
     <sys:String x:Key="Str_Card_Customize">سفارشی‌سازی این کارت</sys:String>

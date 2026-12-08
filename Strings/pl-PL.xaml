@@ -726,6 +726,9 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">Nazwa folderu nie może kończyć się kropką ani spacją.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Ta nazwa jest zbyt długa. Użyj najwyżej 255 znaków.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Folder lub plik o takiej nazwie już tu istnieje.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sortuj</sys:String>
+    <sys:String x:Key="Str_FD_Location">Lokalizacja</sys:String>
+    <sys:String x:Key="Str_FD_Files">Pliki</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Nie udało się utworzyć folderu:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Szybkie akcje</sys:String>
     <sys:String x:Key="Str_Card_Customize">Dostosuj tę kartę</sys:String>

@@ -767,6 +767,9 @@
     <sys:String x:Key="Str_FD_FolderTrailing">Имя папки не может заканчиваться точкой или пробелом.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Это имя слишком длинное. Используйте не более 255 символов.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Здесь уже есть папка или файл с таким именем.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Сортировка</sys:String>
+    <sys:String x:Key="Str_FD_Location">Расположение</sys:String>
+    <sys:String x:Key="Str_FD_Files">Файлы</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Не удалось создать папку:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Быстрые действия</sys:String>
     <sys:String x:Key="Str_Card_Customize">Настроить эту карточку</sys:String>

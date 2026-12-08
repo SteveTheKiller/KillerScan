@@ -88,6 +88,15 @@ internal static class NewFolderTests
             Require(ticks >= 8, $"The window kept working while the share hung ({ticks} timer ticks).");
             Require(!Directory.Exists(Path.Combine(root, "Hung")), "Nothing was created on the hung share.");
             Require(!picker.ShowNewFolderOutcome(hung) && error.Text.Contains(timedOut), "The timeout is shown: " + error.Text);
+
+            // The share wakes up after the timeout and makes the folder after all: the dialog hears about it.
+            string? late = null;
+            var slow = Await(picker.CreateNewFolderAsync(root, "Late", created => late = created));
+            Require(slow.Failure == timedOut, "A slow share reports the timeout first.");
+            gate.Set();
+            var until = DateTime.UtcNow.AddSeconds(10);
+            while (late == null && DateTime.UtcNow < until) Await(Task.Delay(20).ContinueWith(_ => 0));
+            Require(late == Path.Combine(root, "Late") && Directory.Exists(late), "A folder the share makes after the timeout is handed back: " + late);
             picker.Close();
         }
         catch (Exception problem) { failure = problem; }

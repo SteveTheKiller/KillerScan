@@ -783,6 +783,9 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">Ett mappnamn får inte sluta med en punkt eller ett blanksteg.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Namnet är för långt. Använd högst 255 tecken.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Det finns redan en mapp eller fil med det namnet här.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sortera</sys:String>
+    <sys:String x:Key="Str_FD_Location">Plats</sys:String>
+    <sys:String x:Key="Str_FD_Files">Filer</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Det gick inte att skapa mappen:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Snabbåtgärder</sys:String>
     <sys:String x:Key="Str_Card_Customize">Anpassa det här kortet</sys:String>

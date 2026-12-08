@@ -722,6 +722,9 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">Tên thư mục không được kết thúc bằng dấu chấm hoặc dấu cách.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Tên này quá dài. Hãy dùng tối đa 255 ký tự.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Ở đây đã có thư mục hoặc tệp với tên này.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sắp xếp</sys:String>
+    <sys:String x:Key="Str_FD_Location">Vị trí</sys:String>
+    <sys:String x:Key="Str_FD_Files">Tệp</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Không thể tạo thư mục:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Thao tác nhanh</sys:String>
     <sys:String x:Key="Str_Card_Customize">Tùy chỉnh thẻ này</sys:String>

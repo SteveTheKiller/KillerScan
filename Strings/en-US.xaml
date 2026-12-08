@@ -785,6 +785,9 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">A folder name can't end with a period or a space.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">That name is too long. Use 255 characters or fewer.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">There's already a folder or file with that name here.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sort</sys:String>
+    <sys:String x:Key="Str_FD_Location">Location</sys:String>
+    <sys:String x:Key="Str_FD_Files">Files</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">The folder couldn't be created:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Quick actions</sys:String>
     <sys:String x:Key="Str_Card_Customize">Customize this card</sys:String>

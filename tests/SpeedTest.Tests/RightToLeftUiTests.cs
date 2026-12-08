@@ -63,6 +63,15 @@ internal static class RightToLeftUiTests
         Save(RealAppHost.Capture(window), "ar-topology");
         AppDoors.Tab(window, "scan");
 
+        // The export picker turns around too, but its path box keeps a folder path left to right.
+        AppDoors.Dialog<KillerScan.Controls.FileDialog>(() => AppDoors.Key(window, Key.E, ModifierKeys.Control), d =>
+        {
+            Require(d.FlowDirection == FlowDirection.RightToLeft, "The file dialog opens right to left.");
+            Require(((FrameworkElement)d.FindName("PathBox")).Parent is Grid { FlowDirection: FlowDirection.LeftToRight },
+                "The file dialog's path box stays left to right.");
+            Save(RealAppHost.Capture(d), "ar-file-dialog");
+        });
+
         foreach (var (locale, name) in new[] { (Locale.HeIL, "he-IL"), (Locale.FaIR, "fa-IR"), (Locale.UrPK, "ur-PK") })
         {
             AppDoors.Language(window, locale);
@@ -92,6 +101,12 @@ internal static class RightToLeftUiTests
         AppDoors.Language(window, Locale.EnUS);
         Require(window.FlowDirection == FlowDirection.LeftToRight, "English turns the window back.");
         Require(grip.TranslatePoint(new Point(), window).X > window.ActualWidth / 2, "The grip returns to the bottom-right corner.");
+
+        // 98SE's caption band has no spare room under it, so the picker's path row sits below it.
+        AppDoors.Theme(window, Theme.SE98);
+        AppDoors.Dialog<KillerScan.Controls.FileDialog>(() => AppDoors.Key(window, Key.E, ModifierKeys.Control),
+            d => Save(RealAppHost.Capture(d), "98se-file-dialog"));
+        AppDoors.Theme(window, Theme.Black);
         Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app, plus Hindi and Indonesian left to right (1 selected).");
         Console.WriteLine("Right-to-left shots: " + _output);
     }

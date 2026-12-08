@@ -785,6 +785,9 @@
     <sys:String x:Key="Str_FD_FolderTrailing">فولڈر کا نام نقطے یا خالی جگہ پر ختم نہیں ہو سکتا۔</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">یہ نام بہت لمبا ہے۔ 255 یا اس سے کم حروف استعمال کریں۔</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">یہاں اس نام کا فولڈر یا فائل پہلے سے موجود ہے۔</sys:String>
+    <sys:String x:Key="Str_FD_Sort">ترتیب دیں</sys:String>
+    <sys:String x:Key="Str_FD_Location">مقام</sys:String>
+    <sys:String x:Key="Str_FD_Files">فائلیں</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">فولڈر نہیں بنایا جا سکا:</sys:String>
     <sys:String x:Key="Str_Card_Quick">فوری اعمال</sys:String>
     <sys:String x:Key="Str_Card_Customize">اس کارڈ کو حسبِ ضرورت بنائیں</sys:String>

@@ -783,6 +783,9 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">O nome de uma pasta não pode terminar com ponto ou espaço.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Esse nome é muito longo. Use no máximo 255 caracteres.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Já existe uma pasta ou um arquivo com esse nome aqui.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Classificar</sys:String>
+    <sys:String x:Key="Str_FD_Location">Local</sys:String>
+    <sys:String x:Key="Str_FD_Files">Arquivos</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Não foi possível criar a pasta:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Ações rápidas</sys:String>
     <sys:String x:Key="Str_Card_Customize">Personalizar este cartão</sys:String>

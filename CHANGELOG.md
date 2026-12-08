@@ -9,6 +9,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, cards, dialogs, tooltips and HTML reports read right to left, while IP and MAC addresses, host names, ports, the terminal and the topology map keep their left-to-right order. The resize grip moves to the bottom-left corner, and Alt+Shift+Left and Right move the sidebar to the side the arrow points at.
 - Hindi and Indonesian, bringing KillerScan to 28 languages.
+- The file dialog lists OneDrive below Pictures with Explorer's icon, while Explorer shows the account.
+- In the file dialog, F4 or Alt+Down opens the recent locations and the arrow keys walk them.
+
+### Fixed
+- In the file dialog, a folder that a slow network share makes after New folder times out now opens, and the name box is freed when the folder list changes under it.
+- The file dialog's path box, sort button and file list have screen reader names, and the path box stays left to right in right-to-left languages.
+- In 98SE the file dialog's path row sits under the caption band instead of climbing into it.
+- A picture the file dialog cannot preview is no longer kept locked, so it can be renamed or deleted.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.

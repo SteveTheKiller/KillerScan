@@ -359,8 +359,20 @@
 
             <!-- Path row: up one level + current path + view modes -->
             <!-- 16 at the sides like every other dialog body; only the two panes below keep the 4 px
-                 window gutter. -4 above takes the 12 spare under the title bar. -->
-            <Grid Grid.Row="2" Margin="16,-4,16,4">
+                 window gutter. -4 above takes the 12 spare under the title bar, which leaves 8. A Win98
+                 caption band (98SE) has no spare under its text, so the row takes those 8 itself instead
+                 of climbing into the caption. -->
+            <Grid Grid.Row="2">
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Margin" Value="16,-4,16,4"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
+                                <Setter Property="Margin" Value="16,8,16,4"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
@@ -393,14 +405,20 @@
                 </StackPanel>
                 <!-- Explicit style: an unstyled TextBox falls back to WPF's white fill and blue
                      focus border. The chevron overlays the box's right edge (the box pads 28 to
-                     clear it) and drops the recent-locations list, like Explorer's address bar. -->
-                <Grid Grid.Column="1">
+                     clear it) and drops the recent-locations list, like Explorer's address bar.
+                     A folder path reads left to right in every language, so the box and its
+                     chevron stay left to right in a right-to-left window. -->
+                <Grid Grid.Column="1" FlowDirection="LeftToRight">
+                    <!-- Named for what it is; the path is the box's value, which a screen reader reads after it. -->
                     <TextBox x:Name="PathBox" Style="{StaticResource DialogPickerTextBox}"
-                             AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"
+                             AutomationProperties.Name="{DynamicResource Str_FD_Location}"
+                             AutomationProperties.HelpText="{DynamicResource Str_TT_RecentLocations}"
+                             AutomationProperties.AcceleratorKey="F4"
                              FontFamily="{DynamicResource UiFont}" FontSize="12" Padding="8,0,28,0"
                              VerticalContentAlignment="Center" KeyDown="PathBox_KeyDown"/>
                     <Button x:Name="RecentsBtn" Content="{DynamicResource ComboChevGlyph}" Click="RecentsBtn_Click"
                             ToolTip="{DynamicResource Str_TT_RecentLocations}"
+                            AutomationProperties.Name="{DynamicResource Str_TT_RecentLocations}"
                             Style="{StaticResource PickerComboArrowBtn}"
                             HorizontalAlignment="Right"/>
                     <!-- Recent locations: the family dropdown list, built exactly like the implicit
@@ -421,6 +439,7 @@
                                          AutomationProperties.Name="{DynamicResource Str_TT_RecentLocations}"
                                          ItemContainerStyle="{StaticResource RecentsRow}"
                                          SelectionChanged="RecentsList_SelectionChanged"
+                                         PreviewKeyDown="RecentsList_PreviewKeyDown"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
@@ -436,7 +455,9 @@
                     </Popup>
                 </Grid>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <!-- Its tooltip is a panel, which a screen reader would read as a type name. -->
                     <Button x:Name="SortButton" Style="{StaticResource PickerViewBtn}" Content="&#xE8CB;"
+                            AutomationProperties.Name="{DynamicResource Str_FD_Sort}"
                             Click="SortButton_Click" Margin="0,0,6,0">
                         <Button.ToolTip>
                             <StackPanel Orientation="Horizontal">
@@ -685,7 +706,7 @@
                         </Grid>
                         <Grid>
                             <ListBox x:Name="FileList" Background="Transparent" BorderThickness="0" Style="{StaticResource PickerPaneList}"
-                                     AutomationProperties.Name="{DynamicResource Str_Col_Name}"
+                                     AutomationProperties.Name="{DynamicResource Str_FD_Files}"
                                      ItemContainerStyle="{StaticResource PickerRow}"
                                      ItemTemplate="{StaticResource RowTemplate}"
                                      ItemsPanel="{StaticResource PanelStack}"

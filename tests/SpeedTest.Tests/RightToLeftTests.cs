@@ -39,6 +39,7 @@ internal static class RightToLeftTests
             CheckWindow();
             CheckWorkspace();
             CheckTerminal();
+            CheckFileDialog();
         }
         finally { Apply(Locale.EnUS); }
         Console.WriteLine($"PASS: right-to-left languages, window direction and left-to-right islands ({_checks} checks).");
@@ -152,6 +153,38 @@ internal static class RightToLeftTests
     {
         var terminal = new KillerScan.Terminal.TerminalControl();
         Require(terminal.FlowDirection == FlowDirection.LeftToRight, "The terminal draws left to right in every language.");
+    }
+
+    // A folder path reads left to right in every language, and the path box, sort button and file
+    // list carry their own screen reader names in each of the 28 languages.
+    private static void CheckFileDialog()
+    {
+        var names = new[] { "Str_FD_Location", "Str_FD_Sort", "Str_FD_Files" };
+        Apply(Locale.EnUS);
+        var english = names.Select(n => Application.Current.TryFindResource(n) as string).ToArray();
+        foreach (var locale in Enum.GetValues(typeof(Locale)).Cast<Locale>())
+        {
+            Apply(locale);
+            foreach (var name in names)
+                Require(Application.Current.TryFindResource(name) is string { Length: > 0 }, $"{locale} names {name}.");
+        }
+
+        Apply(Locale.Ar);
+        var dialog = new FileDialog(FileDialogMode.Open);
+        try
+        {
+            var path = (TextBox)dialog.FindName("PathBox");
+            Require(LogicalTreeHelper.GetParent(path) is Grid { FlowDirection: FlowDirection.LeftToRight },
+                "The file dialog's path box and its chevron stay left to right.");
+            string location = (string)Application.Current.FindResource("Str_FD_Location");
+            Require(System.Windows.Automation.AutomationProperties.GetName(path) == location && location != english[0],
+                "The path box is named Location in Arabic, not by the path in it.");
+            Require(System.Windows.Automation.AutomationProperties.GetName((Button)dialog.FindName("SortButton")) == (string)Application.Current.FindResource("Str_FD_Sort"),
+                "The sort button has a screen reader name.");
+            Require(System.Windows.Automation.AutomationProperties.GetName((ListBox)dialog.FindName("FileList")) == (string)Application.Current.FindResource("Str_FD_Files"),
+                "The file list is named Files.");
+        }
+        finally { dialog.Close(); }
     }
 
     private static IEnumerable<Setter> Setters(Style? style)

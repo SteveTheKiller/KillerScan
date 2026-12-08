@@ -742,6 +742,9 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_FD_FolderTrailing">Ein Ordnername darf nicht mit einem Punkt oder einem Leerzeichen enden.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">Dieser Name ist zu lang. Verwenden Sie höchstens 255 Zeichen.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Hier gibt es bereits einen Ordner oder eine Datei mit diesem Namen.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sortieren</sys:String>
+    <sys:String x:Key="Str_FD_Location">Speicherort</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dateien</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Der Ordner konnte nicht erstellt werden:</sys:String>
     <sys:String x:Key="Str_Card_Quick">Schnellaktionen</sys:String>
     <sys:String x:Key="Str_Card_Customize">Diese Karte anpassen</sys:String>

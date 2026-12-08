@@ -785,6 +785,9 @@
     <sys:String x:Key="Str_FD_FolderTrailing">फ़ोल्डर का नाम बिंदु या रिक्त स्थान पर समाप्त नहीं हो सकता।</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">वह नाम बहुत लंबा है। 255 या उससे कम वर्णों का इस्तेमाल करें।</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">यहाँ उस नाम का फ़ोल्डर या फ़ाइल पहले से मौजूद है।</sys:String>
+    <sys:String x:Key="Str_FD_Sort">क्रमबद्ध करें</sys:String>
+    <sys:String x:Key="Str_FD_Location">स्थान</sys:String>
+    <sys:String x:Key="Str_FD_Files">फ़ाइलें</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">फ़ोल्डर नहीं बनाया जा सका:</sys:String>
     <sys:String x:Key="Str_Card_Quick">त्वरित क्रियाएँ</sys:String>
     <sys:String x:Key="Str_Card_Customize">इस कार्ड को कस्टमाइज़ करें</sys:String>

@@ -785,6 +785,9 @@
     <sys:String x:Key="Str_FD_FolderTrailing">שם תיקייה אינו יכול להסתיים בנקודה או ברווח.</sys:String>
     <sys:String x:Key="Str_FD_FolderTooLong">השם ארוך מדי. יש להשתמש ב-255 תווים לכל היותר.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">כבר קיימת כאן תיקייה או קובץ בשם הזה.</sys:String>
+    <sys:String x:Key="Str_FD_Sort">מיון</sys:String>
+    <sys:String x:Key="Str_FD_Location">מיקום</sys:String>
+    <sys:String x:Key="Str_FD_Files">קבצים</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">לא ניתן היה ליצור את התיקייה:</sys:String>
     <sys:String x:Key="Str_Card_Quick">פעולות מהירות</sys:String>
     <sys:String x:Key="Str_Card_Customize">התאמה אישית של הכרטיס הזה</sys:String>
