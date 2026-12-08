@@ -1,0 +1,811 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Indonesian (id-ID) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">Pemindai Jaringan</sys:String>
+    <sys:String x:Key="Str_TT_Language">Bahasa</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">Gulir di atas logo kata untuk mengubah ukuran aplikasi</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">Tampilkan atau sembunyikan adaptor dan kecepatan tautan</sys:String>
+    <sys:String x:Key="Str_Light_Idle">Belum ada yang dipindai</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">Pemindaian</sys:String>
+    <sys:String x:Key="Str_Light_Deep">Pemindaian mendalam berjalan</sys:String>
+    <sys:String x:Key="Str_Light_Done">Pemindaian selesai</sys:String>
+    <sys:String x:Key="Str_TT_Export">Ekspor</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">TEMA</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">AKSEN</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">Subnet</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">Pindai</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">Pindai Mendalam</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">Lokal</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">Gateway</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">Berhenti</sys:String>
+    <sys:String x:Key="Str_Status_Ready">Siap - {0} vendor OUI dimuat</sys:String>
+    <sys:String x:Key="Str_Count_Found">{0} perangkat ditemukan</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">{0} perangkat ditemukan</sys:String>
+    <sys:String x:Key="Str_Count_Shown">{0} dari {1} ditampilkan</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">Perangkat yang Ditemukan</sys:String>
+    <sys:String x:Key="Str_Topology_Title">Topologi Jaringan</sys:String>
+    <sys:String x:Key="Str_Topology_Role">Peran</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">Susun topologi menurut</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">Ganti susunan topologi bergantian</sys:String>
+    <sys:String x:Key="Str_History_Title">Riwayat Pemindaian</sys:String>
+    <sys:String x:Key="Str_History_Empty">Belum ada pemindaian yang selesai.</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">Riwayat pemindaian tidak dapat dibaca. File dibiarkan apa adanya.</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">Riwayat pemindaian tidak dapat dibaca, jadi tidak ditampilkan dan pemindaian baru tidak ditambahkan ke dalamnya.&#10;&#10;{0}&#10;&#10;File dibiarkan apa adanya: {1}&#10;Tutup jendela KillerScan lainnya, atau pindahkan file itu untuk memulai riwayat baru. Coba lagi?</sys:String>
+    <sys:String x:Key="Str_History_Change">Perubahan</sys:String>
+    <sys:String x:Key="Str_History_Added">Ditambahkan</sys:String>
+    <sys:String x:Key="Str_History_Removed">Hilang</sys:String>
+    <sys:String x:Key="Str_History_Changed">Diubah</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">Pemindaian pertama untuk target ini. Semua perangkat baru.</sys:String>
+    <sys:String x:Key="Str_History_Summary">{0} ditambahkan, {1} hilang, {2} diubah</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">Perubahan</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">Semua Perangkat</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">{0} perangkat dalam pemindaian ini</sys:String>
+    <sys:String x:Key="Str_TT_Topology">Alihkan topologi jaringan</sys:String>
+    <sys:String x:Key="Str_Topology_Network">Jaringan lokal</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">Koneksi yang disimpulkan</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">Pindai jaringan untuk menambahkan perangkat yang ditemukan.</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">Filter perangkat...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">Ekspor sebagai CSV</sys:String>
+    <sys:String x:Key="Str_Export_Html">Ekspor sebagai HTML</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">Ekspor topologi sebagai PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">Ekspor sebagai PNG Transparan</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">Ekspor ke JPG</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">Ekspor ke HTML</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">Ekspor kartu sebagai PNG</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">Ekspor sesi ke TXT</sys:String>
+    <sys:String x:Key="Str_Filter_Text">File Teks</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">Gambar JPEG</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">Ekspor layanan sebagai CSV</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">Alamat IP</sys:String>
+    <sys:String x:Key="Str_Col_Host">Nama Host</sys:String>
+    <sys:String x:Key="Str_Col_Mac">Alamat MAC</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">Vendor</sys:String>
+    <sys:String x:Key="Str_Col_Type">Jenis</sys:String>
+    <sys:String x:Key="Str_Col_Ports">Port Terbuka</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">Pindai Ulang IP</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">Pindai Ulang IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">Salin Alamat IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">Salin Alamat MAC</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">Salin Nama Host</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">Buka di Browser</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">SSH sebagai...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">Atur Jenis Perangkat</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">Hapus Penggantian</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">Akses</sys:String>
+    <sys:String x:Key="Str_Access_None">Tidak ada port terbuka yang tercatat</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">Salin Alamat</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">menjawab {0}</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">meminta login</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">meminta login ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">halaman masuk</sys:String>
+    <sys:String x:Key="Str_Access_Banner">banner diterima</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">port terbuka</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">Server web menjawab HTTP {0} di alamat ini.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">Server meminta kredensial. KillerScan tidak mengirim apa pun.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">Halaman ini memiliki kolom kata sandi, jadi ini adalah halaman masuk. Belum diketahui apakah login akan berhasil.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">Belum diketahui apakah perlu login.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">Server SSH mengirim banner-nya. Tidak ada upaya login.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">Port menerima koneksi. Protokol ditebak dari nomor port.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">Terlihat {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">Tidak ada aplikasi yang membuka protokol ini, jadi mengeklik akan menyalin alamat.</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">Mengapa Jenis Ini?</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">Keyakinan rendah</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">Keyakinan sedang</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">Keyakinan tinggi</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">Diatur manual</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">tidak ada bukti yang tercatat</sys:String>
+    <sys:String x:Key="Str_Rec_None">Tidak ada bukti yang tercatat untuk perangkat ini.</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">Bukti</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">Kemungkinan lain</sys:String>
+    <sys:String x:Key="Str_Rec_More">dan {0} lagi</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">Jenis lain mendapat skor yang hampir sama, jadi tingkat keyakinan diturunkan.</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">Hasil otomatis: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">Keyakinan menunjukkan seberapa cocok bukti dengan jenis tersebut. Ini bukan probabilitas, dan perangkat bisa melaporkan apa saja tentang dirinya.</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">Nama</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">Vendor MAC</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">Port terbuka</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">Halaman web</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">Sertifikat TLS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">Banner SSH</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">Nama NetBIOS</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">Layanan mDNS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">Server UPnP</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows menggunakannya sebagai gateway default</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows menggunakannya sebagai gateway default dan server DNS</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">Alamat MAC privat (acak) dan sedikit port terbuka, umum pada ponsel dan tablet</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">Port 22 (SSH) terbuka</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">Port berbagi file Windows atau Remote Desktop terbuka</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">Port web terbuka</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">Alamat MAC dari pembuat PC dan tidak ada port terbuka, umum pada komputer yang sedang tidur</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">Menjawab di jaringan tetapi tidak memiliki port terbuka, umum pada perangkat rumah pintar</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">Tidak ditemukan apa pun yang dapat mengidentifikasi</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">Memiliki port terbuka, tetapi tidak ada yang cocok dengan jenis yang dikenal</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">Hubungkan ke {0} melalui SSH</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">Akun yang digunakan untuk masuk. KillerScan mengingatnya untuk perangkat ini, jadi Anda hanya ditanya sekali. Biarkan kosong agar klien SSH yang menentukan.</sys:String>
+    <sys:String x:Key="Str_Ssh_User">NAMA PENGGUNA</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">Hubungkan</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">Batal</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">Gelap</sys:String>
+    <sys:String x:Key="Str_Theme_Light">Terang</sys:String>
+    <sys:String x:Key="Str_Theme_Black">Hitam</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">Darah</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">Keserakahan</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">Sianotik</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplasma</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">Pembusukan</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">Makam</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">Berkabung</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">Butiran Film</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">VERSI</sys:String>
+    <sys:String x:Key="Str_About_Publisher">PENERBIT</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">SIDIK JARI</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 EXE</sys:String>
+    <sys:String x:Key="Str_About_Db">DATABASE VENDOR</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">Perbarui dari registri terbaru</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">Tutup ke baki sistem</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">Saat ini aktif, menutup jendela membuat aplikasi tetap berjalan di area notifikasi.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">Buka {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">Keluar</sys:String>
+    <sys:String x:Key="Str_About_DbHint">Dari daftar OUI Wireshark.</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} entri</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">disegarkan {0}</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">disertakan dalam aplikasi</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Pemindaian ARP + IP dengan pencarian vendor, klasifikasi perangkat, dan ekspor HTML yang dapat ditema dan diurutkan. Utilitas </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">Menemukan host di {0}...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">Menyelesaikan {0} alamat MAC...</sys:String>
+    <sys:String x:Key="Str_St_Probing">Memeriksa {0} host aktif...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">Menyelesaikan {0} host...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">Pemindaian selesai - {0} perangkat ditemukan</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">Pemindaian selesai - {0} perangkat ditemukan</sys:String>
+    <sys:String x:Key="Str_St_Ready">Siap</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">Pemindaian dibatalkan</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">Memindai mendalam {0} ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">Pindai ulang selesai - {0} host disegarkan</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">Pindai ulang selesai - {0} dari {1} host disegarkan, {2} tidak merespons</sys:String>
+    <sys:String x:Key="Str_St_Exported">Diekspor ke {0}</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">Penggantian diatur: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">Penggantian dihapus untuk {0}</sys:String>
+    <sys:String x:Key="Str_St_AppSize">Ukuran aplikasi {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">Target tidak valid: "{0}" - gunakan 192.168.1.0/24, 192.168.1.7, atau 192.168.1.10-50, dipisahkan dengan koma</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">Itu {0} alamat - terlalu banyak untuk satu pemindaian (batas {1}). Persempit rentang, atau pindai secara bertahap.</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">Masukkan subnet, alamat, atau rentang untuk dipindai</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">PORTABEL</sys:String>
+    <sys:String x:Key="Str_TT_Portable">Mode portabel - instal KillerScan</sys:String>
+    <sys:String x:Key="Str_InstallBtn">Instal KillerScan</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">Instal untuk semua pengguna (perlu Admin)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">Diinstal ke Program Files untuk setiap akun di PC ini. Windows akan meminta izin.</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">Instal KillerScan ke profil pengguna Anda?</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">Instal KillerScan untuk semua pengguna di PC ini?</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan sudah diinstal untuk semua pengguna di PC ini, jadi salinan tersebut akan diperbarui. Windows akan meminta izin.</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">Penginstalan dibatalkan</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">Pulihkan</sys:String>
+    <sys:String x:Key="Str_Sys_Move">Pindahkan</sys:String>
+    <sys:String x:Key="Str_Sys_Size">Ukuran</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Tab di bilah judul</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">Minimalkan</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">Maksimalkan</sys:String>
+    <sys:String x:Key="Str_Sys_Close">Tutup</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">Pintasan keyboard (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">Tampilkan riwayat pemindaian</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Sembunyikan riwayat pemindaian</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">Pintasan Keyboard</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">DAFTAR</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">KEYBOARD</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">Panduan lengkap &amp; cara penggunaan online</sys:String>
+    <sys:String x:Key="Str_KS_Views">TAMPILAN</sys:String>
+    <sys:String x:Key="Str_KS_Scan">PEMINDAIAN</sys:String>
+    <sys:String x:Key="Str_KS_Device">PERANGKAT</sys:String>
+    <sys:String x:Key="Str_KS_Topology">TOPOLOGI</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">BILAH ALAT</sys:String>
+    <sys:String x:Key="Str_KS_App">APLIKASI</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">Mulai atau hentikan pemindaian</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">Batalkan pemindaian, atau tutup ini</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">Pindai ulang mendalam host yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">Lompat ke kotak subnet</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">Pilih semua perangkat</sys:String>
+    <sys:String x:Key="Str_Sc_Export">Simpan perangkat sebagai CSV</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">Buka perangkat yang dipilih di browser</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">Ping perangkat yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">Buka Remote Desktop ke perangkat yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">Hubungkan ke perangkat yang dipilih melalui SSH</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">Pilih akun SSH lalu hubungkan</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">Salin alamat IP yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">Salin alamat MAC yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">Salin nama host yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">Buka semua tindakan untuk perangkat yang dipilih</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">Perbesar aplikasi</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">Perkecil aplikasi</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">Atur ulang ukuran aplikasi</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">Pindahkan jendela</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">Ubah ukuran jendela dari tepi atau sudut terdekat</sys:String>
+    <sys:String x:Key="Str_Sc_Help">Tampilkan atau sembunyikan pintasan keyboard</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">Tampilkan Perangkat</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">Tampilkan Terminal</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">Tampilkan perangkat yang dipilih di Keep Alive</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">Potong</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">Salin</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">Tempel</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">Pilih semua</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">Tindakan</sys:String>
+    <sys:String x:Key="Str_Card_Browser">Browser</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">Diagnosis</sys:String>
+    <sys:String x:Key="Str_Card_Devices">{0} perangkat</sys:String>
+    <sys:String x:Key="Str_Card_Services">{0} layanan</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">Endpoint</sys:String>
+    <sys:String x:Key="Str_Card_Port">Port</sys:String>
+    <sys:String x:Key="Str_Card_Open">Buka</sys:String>
+    <sys:String x:Key="Str_Card_Edit">Edit</sys:String>
+    <sys:String x:Key="Str_Card_Export">Ekspor</sys:String>
+    <sys:String x:Key="Str_Card_Details">Detail</sys:String>
+    <sys:String x:Key="Str_Card_Rename">Ganti nama</sys:String>
+    <sys:String x:Key="Str_Card_Check">Periksa</sys:String>
+    <sys:String x:Key="Str_Card_Reset">Atur ulang</sys:String>
+    <sys:String x:Key="Str_Card_Remove">Hapus</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">Salin semua</sys:String>
+    <sys:String x:Key="Str_Card_Clear">Hapus</sys:String>
+    <sys:String x:Key="Str_Sc_About">Buka jendela Tentang</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">Ukuran aplikasi juga mengikuti roda mouse di atas logo kata.</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">Tahan Ctrl / Shift / Alt untuk melihat pratinjau lapisan</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">Tentang KillerScan</sys:String>
+    <sys:String x:Key="Str_TT_About">Tentang KillerScan</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">AKA </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(tidak bertanda tangan atau rantai gagal)</sys:String>
+    <sys:String x:Key="Str_About_Computing">Menghitung...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">Akun SSH</sys:String>
+    <sys:String x:Key="Str_Btn_Install">Instal</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- Pintasan Start Menu</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- Muncul di Add/Remove Programs</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">Memeriksa data vendor yang lebih baru...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">Mengunduh data vendor...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">Mencoba sumber cadangan...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">Pembaruan gagal - unduhan diblokir atau kosong. Daftar Anda tidak berubah.</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">Data terbaru memiliki {0} entri, lebih sedikit dari {1} yang Anda miliki. Daftar Anda dipertahankan.</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">Database sudah yang terbaru ({0} entri).</sys:String>
+    <sys:String x:Key="Str_Db_Updated">Diperbarui menjadi {0} entri.</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">Tidak dapat menyimpan database: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">Pembaruan gagal: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">Pembaruan tersedia: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Pembaruan yang diunduh tidak dapat diverifikasi dan dibuang. Tidak ada yang diinstal.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Pembaruan tidak dapat dimulai.&#10;{0}&#10;&#10;Buka halaman rilis untuk mengunduhnya sendiri?</sys:String>
+    <sys:String x:Key="Str_About_Downloading">Mengunduh...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">Unduh dan instal {0} {1}?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">Aplikasi akan menutup dan terbuka kembali secara otomatis.</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">Periksa pembaruan saat startup</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">Tampilkan Pintasan di Menu</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} tersedia</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">Apakah Anda ingin mengunduh dan menginstalnya sekarang? Aplikasi akan menutup dan terbuka kembali secara otomatis.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">Perbarui</sys:String>
+    <sys:String x:Key="Str_About_NotNow">Nanti saja</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Selalu periksa saat startup</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">konflik penginstalan</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan terinstal dua kali. Hapus salinan per pengguna yang lain sekarang?
+
+Pengaturan Anda tidak akan dihapus.</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan terinstal dua kali. Hapus salinan semua pengguna yang lain sekarang?
+
+Pengaturan Anda tidak akan dihapus.</sys:String>
+    <sys:String x:Key="Str_Install_Failed">Penginstalan gagal:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">Copot</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">Copot KillerScan dari komputer ini?</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">Pencopotan tidak dapat meminta akses administrator:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan telah dicopot.</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan masih terbuka. Tutup semua jendela KillerScan, lalu pilih Coba lagi.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Coba lagi</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">Salinan KillerScan untuk semua pengguna sedang terbuka di jendela atau sesi lain, jadi tidak dihapus. Tutup salinan itu lalu mulai KillerScan lagi.</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">Salinan KillerScan untuk semua pengguna tidak dapat dihapus (kesalahan {0}).</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">Kesalahan ekspor: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">Kesalahan pemindaian: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">File CSV</sys:String>
+    <sys:String x:Key="Str_Filter_Html">Laporan HTML</sys:String>
+    <sys:String x:Key="Str_Filter_Png">Gambar PNG</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">Ethernet</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(Acak)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Rep_Title">Laporan KillerScan</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">Aksen</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">Subnet</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">Pindaian</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">perangkat</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">Disegarkan kemudian</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">Penyegaran sebagian</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">Dibuat oleh</sys:String>
+    <sys:String x:Key="Str_Accent_Red">Merah</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">Oranye</sys:String>
+    <sys:String x:Key="Str_Accent_Green">Hijau</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">Hijau kebiruan</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">Biru</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">Ungu</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">Kuning</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">Magenta</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">Router</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">Router/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">Switch/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">Jaringan</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">Server</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">Printer</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">Smart TV</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">Media Streamer</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">Perangkat Apple</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">Seluler</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">Kamera</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">Hypervisor</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">Server DNS</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">Perangkat Web</sys:String>
+    <sys:String x:Key="Str_Dev_Other">Lainnya</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">Tidak Dikenal</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">Buka</sys:String>
+    <sys:String x:Key="Str_Btn_Save">Simpan</sys:String>
+    <sys:String x:Key="Str_Btn_Select">Pilih</sys:String>
+    <sys:String x:Key="Str_Col_Modified">diubah</sys:String>
+    <sys:String x:Key="Str_Col_Name">nama</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">Nama</sys:String>
+    <sys:String x:Key="Str_Col_Size">ukuran</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">Semua file</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">Nama file:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">Jenis file:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">Lokasi</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">Tidak ada yang cocok dengan jenis file saat ini.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">Pratinjau tidak tersedia</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">File itu tidak ada.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">Folder itu tidak ada.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">Masukkan nama file atau jalur yang valid.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">Ganti {0}?</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">Ganti</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">Pratinjau</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">Sematkan ke lokasi</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">Hapus dari lokasi</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">Desktop</sys:String>
+    <sys:String x:Key="Str_QA_Documents">Dokumen</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">Unduhan</sys:String>
+    <sys:String x:Key="Str_QA_Home">Beranda</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">Gambar</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} folder, {1} file</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">Lokasi terbaru</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">Tampilkan item tersembunyi dan sistem</sys:String>
+    <sys:String x:Key="Str_TT_Up">Naik satu folder</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">Tampilan detail</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">Tampilan ikon</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">Tampilan daftar</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">Ganti nama perangkat</sys:String>
+    <sys:String x:Key="Str_Rename_Label">Nama:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">Simpan</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">Hapus nama manual</sys:String>
+    <sys:String x:Key="Str_Trust_Device">Perangkat yang disetujui</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">Hijau: disetujui. Kuning tua: baru sejak baseline Lokasi ini. Abu-abu: dikenal, belum disetujui.</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">Baseline tepercaya dibuat dengan {0} perangkat.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">Baseline diatur: {0} perangkat kini dikenal. Belum ada yang disetujui.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">Baseline diatur: {0} perangkat kini dikenal. Belum disetujui.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">Peringatan: {0} perangkat tidak dikenal ditemukan.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">Peringatan: {0} perangkat tidak dikenal ditemukan.</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">Baru sejak baseline Lokasi ini:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">dan {0} lagi</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">Klik kanan perangkat untuk menyetujuinya.</sys:String>
+    <sys:String x:Key="Str_Loc_Title">Lokasi</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">Pemindaian sementara</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">Belum ditetapkan</sys:String>
+    <sys:String x:Key="Str_Loc_New">Lokasi Baru...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">Lokasi Baru</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ Baru</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">Pemindaian tersimpan</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">Simpan pemindaian</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">Pin</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">Rumah</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">Kantor</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">Toko</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">Sekolah</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">Ruang server</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">Cloud</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">Titik Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">Edit Lokasi...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">Kelola Lokasi...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">Lokasi</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (saat ini)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">Beralih ke Lokasi ini</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">Hapus Lokasi...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">Hapus Lokasi</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">Hapus {0}? Pemindaian tersimpan, nama perangkat, persetujuan, dan riwayatnya akan hilang dari KillerScan. File disimpan di folder "deleted" milik Lokasi, sehingga dapat dipulihkan.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">Hapus</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">Hapus pemindaian</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">Pemindaian tersimpan bernama {0} sudah ada. Pilih nama lain.</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">Hentikan pemindaian sebelum mengganti Lokasi.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} dihapus di jendela lain. Untuk menyimpan hasil ini, pilih Simpan hasil ke Lokasi.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">File Lokasi ini lebih besar dari {0} MB, melebihi batas impor KillerScan.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">Buang hasil ini?</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">Hasil Pemindaian sementara ini tidak disimpan di mana pun. Mengganti Lokasi akan menghapusnya. Untuk menyimpannya, pilih Simpan hasil ke Lokasi.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">Buang</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">Lokasi tidak dapat disiapkan, jadi KillerScan menggunakan perangkat, pemindaian tersimpan, dan riwayat Anda yang ada seperti sebelumnya.&#10;&#10;{0}&#10;&#10;Tidak ada yang diubah atau dihapus. KillerScan akan mencoba lagi saat dimulai berikutnya.</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">Catatan (Ctrl+Enter untuk menyimpan)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC gateway):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">Belum ada. Menyimpan pemindaian di sini akan mengingat router-nya.</sys:String>
+    <sys:String x:Key="Str_Loc_Export">Ekspor Lokasi...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">Menyimpan nama, catatan, pemindaian tersimpan, nama perangkat, persetujuan, perangkat yang dikenal, jenis perangkat, dan riwayat Lokasi ini ke satu file yang dapat diimpor di PC lain.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">Ekspor</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">Sertakan nama pengguna SSH yang diingat (kata sandi tidak pernah disimpan)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">Impor Lokasi...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">Lokasi {0} diimpor.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">Lokasi tidak dapat diimpor. Tidak ada yang ditambahkan.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">Lokasi KillerScan</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">Gateway jaringan ini pernah terlihat di {0}. Beralih ke Lokasi itu?</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">Gateway jaringan ini pernah terlihat di lebih dari satu Lokasi: {0}. Pilih salah satu dari tombol Lokasi.</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">Beralih</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">Tutup</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">Adaptor jaringan tidak terhubung</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">Pemindaian ini diatur untuk menggunakan {0}, yang tidak terhubung. Pindai menggunakan adaptor pilihan Windows?</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0} tidak berada di jaringan {1} ({2}), dan Windows tidak merutekannya melalui {1}. Pilih Otomatis di bawah Adaptor jaringan untuk memindainya.</sys:String>
+    <sys:String x:Key="Str_Rep_Location">Lokasi</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">Adaptor</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">Simpan hasil ke Lokasi</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">Pemindaian sementara, tidak disimpan. Pilih Simpan pemindaian untuk menyimpannya.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} dihapus di jendela lain, jadi tidak ada yang dipindahkan. Pilih Lokasi lain.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">Tidak ada yang dipindahkan, karena batas riwayat {0} akan langsung menghapus pemindaian ini. Naikkan batas itu atau simpan ke Lokasi lain.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">Tidak semuanya dapat disimpan ke {0}, jadi hasil tetap di sini. Simpan lagi untuk menyelesaikannya.</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">{0} perangkat, {1} dengan port terbuka</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">Memantau {0} target, {1} tidak membalas</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} pada {1}, {2} perangkat tercatat</sys:String>
+    <sys:String x:Key="Str_Services_Title">Layanan</sys:String>
+    <sys:String x:Key="Str_Services_Service">Layanan</sys:String>
+    <sys:String x:Key="Str_Watch_Title">Pemantauan koneksi</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">Alamat IP (hingga 16, dipisahkan dengan koma)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">Mulai</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">Berhenti</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">Memeriksa ICMP setiap dua detik. Tidak ada balasan bisa berarti difilter, bukan gangguan.</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">Masukkan 1 sampai 16 alamat IP yang valid.</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">Balas</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">Tidak ada balasan</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">Menunggu</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">Terkirim</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">Hilang</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">Terbaru / rata-rata (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">Perubahan terakhir</sys:String>
+    <sys:String x:Key="Str_Watch_Events">Perubahan terbaru</sys:String>
+    <sys:String x:Key="Str_Export_Txt">Ekspor sebagai TXT</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">Hapus log</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">Salin alamat</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">Atur ulang statistik</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">Berhenti memantau target ini</sys:String>
+    <sys:String x:Key="Str_Trace_Run">Lacak rute</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">Hop {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">Tidak ada balasan</sys:String>
+    <sys:String x:Key="Str_Diag_Working">Memeriksa</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">Periksa lagi</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">Pilih kartu untuk menjalankan pemeriksaan terhadap target itu.</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">Dihentikan</sys:String>
+    <sys:String x:Key="Str_Diag_Title">Diagnostik perangkat</sys:String>
+    <sys:String x:Key="Str_Diag_Run">Jalankan pemeriksaan</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">Memeriksa DNS, ICMP, rute lokal, serta port TCP umum atau yang sebelumnya ditemukan. Pemeriksaan yang gagal tidak membuktikan perangkat sedang offline.</sys:String>
+    <sys:String x:Key="Str_Diag_Check">Periksa</sys:String>
+    <sys:String x:Key="Str_Diag_Result">Hasil</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">DNS terbalik</sys:String>
+    <sys:String x:Key="Str_Diag_Match">DNS maju cocok</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">DNS maju tidak cocok</sys:String>
+    <sys:String x:Key="Str_Diag_Route">Rute lokal</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">Antarmuka: {0}; hop berikutnya: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">On-link</sys:String>
+    <sys:String x:Key="Str_Diag_Open">Terhubung</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">Tidak ada respons atau koneksi ditolak</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">Tidak tersedia</sys:String>
+    <sys:String x:Key="Str_Diag_Select">Pilih perangkat terlebih dahulu.</sys:String>
+    <sys:String x:Key="Str_Diag_Error">Pemeriksaan tidak dapat diselesaikan.</sys:String>
+    <sys:String x:Key="Str_Diag_Time">Diperiksa pada</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">Memulai lagi akan menghapus hasil sebelumnya.</sys:String>
+    <sys:String x:Key="Str_Watch_Add">Pantau perangkat</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">Pemindaian baru</sys:String>
+    <sys:String x:Key="Str_View_Devices">Perangkat</sys:String>
+    <sys:String x:Key="Str_View_Topology">Topologi</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">Pemantauan koneksi</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">Terminal</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">Tab di atas</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">Tab di bawah</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">Terminal tidak dapat menerima input sebanyak itu sekaligus, jadi tidak dikirim.</sys:String>
+    <sys:String x:Key="Str_Term_Copy">Salin</sys:String>
+    <sys:String x:Key="Str_Term_Paste">Tempel</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">Pilih semua</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">Salin Semua</sys:String>
+    <sys:String x:Key="Str_Term_Clear">Hapus</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">Ada yang sedang berjalan di terminal. Hentikan dan mulai {0} sebagai gantinya?</sys:String>
+    <sys:String x:Key="Str_Term_Replace">Hentikan dan mulai</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">Tempel beberapa baris?</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">Teks ini memiliki {0} baris. Jika ditempel di sini, setiap baris langsung dijalankan begitu tiba.</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">Esc untuk berhenti</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">Pisahkan panel</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">Pindahkan ke panel lain</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">Tutup tab</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">Tab berikutnya</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">Buka di tab</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">Buka di sebelahnya</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">Buka di jendela terpisah</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">Proses berakhir ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">Tidak dapat memulai terminal: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">Tidak dapat menyalin ke clipboard. Coba lagi.</sys:String>
+    <sys:String x:Key="Str_KS_Base">Dasar</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">Ukur unduhan, unggahan, dan latensi saat dibebani.</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">Tekan Enter untuk memulai atau Esc untuk membatalkan.</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">CLI speedtest Ookla belum diinstal.</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan dapat mengunduhnya dari install.speedtest.net (sekitar 4 MB), atau menjalankan tes throughput HTTP bawaannya sendiri, yang tidak menginstal apa pun.</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">Unduh CLI Ookla? (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">Unduhan gagal: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">Server</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ISP</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">Latensi</sys:String>
+    <sys:String x:Key="Str_Speed_Download">Unduh</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">Unggah</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">jitter</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">Menjalankan tes throughput HTTP bawaan. Angka ini bersifat perkiraan, bukan hasil resmi speedtest.net.</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">tidak ada balasan</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">Tes tidak dapat diselesaikan: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">URL server tes</sys:String>
+    <sys:String x:Key="Str_Speed_Start">Mulai tes</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">Hentikan tes</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">Latensi saat idle</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">Latensi saat dibebani</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">Masukkan URL server tes, lalu mulai tes. Tes dapat mentransfer hingga 6 GiB.</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">Pemanasan</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">Tes selesai</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">Tes dibatalkan</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">Batas data tercapai; durasi pengukuran dipersingkat.</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">Salin hasil</sys:String>
+    <sys:String x:Key="Str_Speed_Error">Tes gagal: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">Masukkan URL server tes HTTPS.</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">Koneksi</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">Ditransfer</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">Tidak diukur</sys:String>
+    <sys:String x:Key="Str_Speed_Run">Menguji</sys:String>
+    <sys:String x:Key="Str_Speed_Native">Mengukur throughput dan latensi bolak-balik HTTP ke server yang dipilih. Hasil bergantung pada rute dan server tersebut.</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">Server tes tidak merespons tepat waktu.</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">Tidak dapat terhubung ke server tes.</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">Server tes tidak dapat membuat koneksi aman.</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">Server tes sedang sibuk. Coba lagi nanti.</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">Server tes mengembalikan respons yang tidak valid.</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare memblokir tes dengan tantangan keamanan.</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">Detail: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">Transfer gagal. Periksa koneksi Anda dan coba lagi.</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">Tidak dapat menyalin hasil. Coba lagi.</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">Ada yang sedang berjalan di terminal. Hentikan dan jalankan tes kecepatan sebagai gantinya?</sys:String>
+    <sys:String x:Key="Str_Term_Font">Font dan ukuran</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">Pengaturan topologi</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">Pola</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">Orientasi</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">Ukuran kotak</sys:String>
+    <sys:String x:Key="Str_Topology_Font">Font</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">Ukuran font</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">Hierarki</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">Radial</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">Atas ke bawah</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">Kiri ke kanan</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">Bawah ke atas</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">Kanan ke kiri</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">Cincin</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">Kisi</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">Susun menurut peran</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">Susun menurut jenis</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">Susun menurut IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">Susun menurut vendor</sys:String>
+    <sys:String x:Key="Str_Topology_Default">Bawaan</sys:String>
+    <sys:String x:Key="Str_Topology_Links">Tampilkan koneksi</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">Gaya garis</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">Lurus</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">Melengkung</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">Atur ulang pengaturan topologi</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">Kolom</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">Sembunyikan kolom</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">Atur ulang lebar</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">Atur ulang kolom</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">Kolom</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">Salin endpoint</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">Salin nama layanan</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">Salin port</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">Dibandingkan dengan {0}</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">Salin detail perangkat yang tersimpan</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">Ganti tampilan riwayat</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">Menu konteks</sys:String>
+    <sys:String x:Key="Str_History_Settings">Pengaturan riwayat</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">Tampilkan semua Lokasi</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">Simpan pemindaian selama</sys:String>
+    <sys:String x:Key="Str_History_Days">hari</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">Simpan yang terbaru</sys:String>
+    <sys:String x:Key="Str_History_Scans">pemindaian</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">Simpan semua pemindaian</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">Masukkan 1-36500 hari atau jumlah pemindaian positif.</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">Ini akan menghapus permanen {0} pemindaian tersimpan. Terapkan pengaturan ini?</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">Tidak dapat menyimpan pengaturan riwayat: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">Perbandingan pemindaian: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">Hapus pemindaian</sys:String>
+    <sys:String x:Key="Str_History_Rename">Ganti nama pemindaian...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">Gulir ke atas</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Bulan sebelumnya</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Bulan berikutnya</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">Gulir ke bawah</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">Gulir ke kiri</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">Gulir ke kanan</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">Halaman ke atas</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">Halaman ke bawah</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">Halaman ke kiri</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">Halaman ke kanan</sys:String>
+    <sys:String x:Key="Str_SaveFailed">Tidak dapat menyimpan perubahan. Perubahan masih tersedia selama sesi ini. Coba simpan lagi?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">Pemindaian sebagian</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">Pengaturan pemindaian</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">Opsi pemindaian</sys:String>
+    <sys:String x:Key="Str_Options_Detail">Berlaku untuk tab ini; disimpan bersama profil. Pemeriksaan yang lebih sedikit dapat mengurangi hasil. HTTP, TLS, dan SSH memerlukan pemindaian port; SNMP dan NetBIOS tidak.</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">Pulihkan default (semua aktif)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">Baca cache tetangga</sys:String>
+    <sys:String x:Key="Str_Options_arp">Selesaikan MAC melalui ARP</sys:String>
+    <sys:String x:Key="Str_Options_icmp">Penemuan ICMP dan TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">Penemuan cadangan TCP</sys:String>
+    <sys:String x:Key="Str_Options_dns">DNS terbalik terverifikasi (dan bersihkan cache DNS lokal)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">Pengayaan mDNS</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">Pengayaan SSDP</sys:String>
+    <sys:String x:Key="Str_Options_ports">Pemindaian port TCP</sys:String>
+    <sys:String x:Key="Str_Options_http">Judul dan server HTTP/HTTPS</sys:String>
+    <sys:String x:Key="Str_Options_tls">Detail sertifikat TLS</sys:String>
+    <sys:String x:Key="Str_Options_ssh">Banner SSH</sys:String>
+    <sys:String x:Key="Str_Options_snmp">Deskripsi SNMP</sys:String>
+    <sys:String x:Key="Str_Options_netbios">Nama NetBIOS</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">Pemindaian mendalam: kenali sidik jari port yang tidak dikenal (tidak pernah port printer)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">Adaptor jaringan</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">Otomatis (dipilih Windows)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">Gunakan tombol panah untuk bernavigasi di tabel.</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">Kiri</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">Kanan</sys:String>
+    <sys:String x:Key="Str_Sidebar">BILAH SAMPING</sys:String>
+    <sys:String x:Key="Str_Card_Delete">Hapus</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">Hapus pemindaian</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">Cache</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">Port TCP</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">Port tak dikenal</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">Cari</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">Port</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">Nama</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">Mendalam</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">Semua aktif</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">Aktifkan semua pemeriksaan, termasuk port yang tidak dikenal</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">Penemuan</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">Hanya penemuan: temukan perangkat tanpa memeriksanya</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">{0} pemindaian tersimpan</sys:String>
+    <sys:String x:Key="Str_Card_New">Baru</sys:String>
+    <sys:String x:Key="Str_Card_Import">Impor</sys:String>
+    <sys:String x:Key="Str_Topology_Order">Urutan</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">Bilah samping</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">Sisi</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">Tab ruang kerja</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">Tempatkan</sys:String>
+    <sys:String x:Key="Str_Layout_Top">Atas</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">Bawah</sys:String>
+    <sys:String x:Key="Str_History_Show">Tampilkan</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">Lokasi Ini</sys:String>
+    <sys:String x:Key="Str_History_AllShort">Semua Lokasi</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">Folder baru (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">Folder baru</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">Ketikkan nama untuk folder.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">Nama folder tidak boleh berisi karakter berikut: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Nama itu dicadangkan oleh Windows. Pilih nama lain.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">Nama folder tidak boleh diakhiri dengan titik atau spasi.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">Nama itu terlalu panjang. Gunakan maksimal 255 karakter.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">Sudah ada folder atau file dengan nama itu di sini.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">Folder tidak dapat dibuat:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">Tindakan cepat</sys:String>
+    <sys:String x:Key="Str_Card_Customize">Sesuaikan kartu ini</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">Selesai</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">Kembalikan ke default</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">Atur ulang</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">Tersembunyi</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">Seret ubin ke sini untuk menyembunyikannya</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">Selalu ditampilkan</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, posisi {1} dari {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Yang baru di {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Mengerti</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Keamanan</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Diperbaiki</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Diubah</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Ditambahkan</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Dihapus</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Tidak digunakan lagi</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Tampilkan catatan perubahan setelah pembaruan</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Pengaturan Aplikasi</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">Database vendor</sys:String>
+</ResourceDictionary>

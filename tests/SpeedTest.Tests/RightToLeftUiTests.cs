@@ -70,10 +70,29 @@ internal static class RightToLeftUiTests
             Save(RealAppHost.Capture(window), name + "-scan");
         }
 
+        // Hindi and Indonesian stay left to right. Devanagari falls back to Nirmala UI, so the shots are
+        // checked for vowel marks clipped above the line in the grid, tabs and device card tiles.
+        foreach (var (locale, name) in new[] { (Locale.HiIN, "hi-IN"), (Locale.IdID, "id-ID") })
+        {
+            AppDoors.Language(window, locale);
+            Require(window.FlowDirection == FlowDirection.LeftToRight, name + " keeps the main window left to right.");
+            Save(RealAppHost.Capture(window), name + "-scan");
+            AppDoors.Focus(grid);
+            AppDoors.SelectRow(grid, 1);
+            Require(AppDoors.Key(window, Key.Apps), name + ": the Menu key opened the device card.");
+            var ltrCard = AppDoors.OpenMenus().Last();
+            Require(ltrCard.FlowDirection == FlowDirection.LeftToRight, name + ": the device card opens left to right.");
+            Save(RealAppHost.Capture(ltrCard), name + "-device-card");
+            AppDoors.Close(ltrCard);
+        }
+        var ltrMenu = AppDoors.LanguageMenu(window);
+        Save(RealAppHost.Capture(ltrMenu), "id-ID-language-menu");
+        AppDoors.Close(ltrMenu);
+
         AppDoors.Language(window, Locale.EnUS);
         Require(window.FlowDirection == FlowDirection.LeftToRight, "English turns the window back.");
         Require(grip.TranslatePoint(new Point(), window).X > window.ActualWidth / 2, "The grip returns to the bottom-right corner.");
-        Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app (1 selected).");
+        Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app, plus Hindi and Indonesian left to right (1 selected).");
         Console.WriteLine("Right-to-left shots: " + _output);
     }
 

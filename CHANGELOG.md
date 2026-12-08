@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, cards, dialogs, tooltips and HTML reports read right to left, while IP and MAC addresses, host names, ports, the terminal and the topology map keep their left-to-right order. The resize grip moves to the bottom-left corner, and Alt+Shift+Left and Right move the sidebar to the side the arrow points at.
+- Hindi and Indonesian, bringing KillerScan to 28 languages.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.

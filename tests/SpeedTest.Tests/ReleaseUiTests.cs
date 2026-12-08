@@ -47,7 +47,7 @@ internal static class ReleaseUiTests
         Section("services", Services);
         Section("devices", Devices);
         Section("topology", Topology);
-        Console.WriteLine("PASS: every theme and accent, Film Grain off, 26 locales, the language menu, scan options, service and device cards, and topology on the real app.");
+        Console.WriteLine("PASS: every theme and accent, Film Grain off, 28 locales, the language menu, scan options, service and device cards, and topology on the real app.");
         Console.WriteLine("Release UI shots: " + _output);
     }
 
@@ -237,7 +237,7 @@ internal static class ReleaseUiTests
             Require(AutomationProperties.GetName(chevron) == Loc("Str_Btn_ScanMenu"), locale + ": the scan chevron's accessible label follows the language.");
             foreach (string key in TopologyKeys)
                 Require(Application.Current.TryFindResource("Str_Topology_" + key) is string { Length: > 0 }, locale + ": topology label " + key + " resolves.");
-            if (locale is Locale.UkUA or Locale.NbNO or Locale.PtBR or Locale.SlSI)
+            if (locale is Locale.UkUA or Locale.NbNO or Locale.PtBR or Locale.SlSI or Locale.HiIN or Locale.IdID)
                 foreach (double scale in new[] { 1.0, 1.5 })
                 {
                     AppDoors.AppSize(_window, scale);
@@ -253,9 +253,9 @@ internal static class ReleaseUiTests
         var menu = AppDoors.LanguageMenu(_window);
         var radios = AppDoors.Descendants(menu).OfType<RadioButton>().ToList();
         var columns = radios.GroupBy(radio => radio.Parent ?? VisualTreeHelper.GetParent(radio)).ToList();
-        Require(columns.Count == 2 && columns.All(column => column.Count() == 13),
-            "The language menu has two balanced columns of 13: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
-        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR", "Ar", "HeIL", "FaIR", "UrPK" })
+        Require(columns.Count == 2 && columns.All(column => column.Count() == 14),
+            "The language menu has two balanced columns of 14: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
+        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR", "Ar", "HeIL", "FaIR", "UrPK", "HiIN", "IdID" })
             Require(radios.Any(radio => Equals(radio.Tag, locale)), locale + ": the language is selectable in the menu.");
         Require(radios.Count(radio => radio.IsChecked == true) == 1 && Equals(radios.Single(r => r.IsChecked == true).Tag, LocaleManager.Current.ToString()),
             "The language menu marks exactly the current language.");

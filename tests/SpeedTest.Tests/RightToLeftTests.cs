@@ -58,9 +58,15 @@ internal static class RightToLeftTests
 
         var locales = Enum.GetValues(typeof(Locale)).Cast<Locale>().ToArray();
         Require(locales.Length == 28, $"The family's 28 languages are in the enum (found {locales.Length}).");
-        foreach (var locale in new[] { Locale.Ar, Locale.HeIL, Locale.FaIR, Locale.UrPK })
+        foreach (var locale in locales)
             Require(ShippedLanguages.Ships(LocaleManager.FileFor(locale)), $"KillerScan builds in {locale}'s strings file.");
-        Require(locales.Count(l => ShippedLanguages.Ships(LocaleManager.FileFor(l))) == 26, "KillerScan ships 26 languages.");
+
+        // Hindi and Indonesian read left to right and match on first run, including Indonesian's old "in" code.
+        Require(LocaleManager.LocaleForCulture(new CultureInfo("hi")) == Locale.HiIN, "Neutral Hindi maps to hi-IN.");
+        Require(LocaleManager.LocaleForCulture(new CultureInfo("id")) == Locale.IdID, "Neutral Indonesian maps to id-ID.");
+        Require(LocaleManager.LocaleForCulture(new CultureInfo("in")) == Locale.IdID, "Indonesian's old code maps to id-ID.");
+        foreach (var locale in new[] { Locale.HiIN, Locale.IdID })
+            Require(LayoutDirection.For(LocaleManager.CultureFor(locale)) == FlowDirection.LeftToRight, $"{locale} stays left to right.");
     }
 
     private static void CheckGrip()
@@ -95,13 +101,13 @@ internal static class RightToLeftTests
         Apply(Locale.Ar);
         Require(window.FlowDirection == FlowDirection.RightToLeft, "Switching to Arabic turns the open window around.");
 
-        // The language menu lists the 26 KillerScan ships and reads each name in its own direction.
+        // The language menu lists all 28 and reads each name in its own direction.
         var button = (Button)window.FindName("LangButton");
         button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var radios = Descendants(button.ContextMenu.Items.OfType<MenuItem>().Single().Header as DependencyObject).OfType<RadioButton>().ToList();
         button.ContextMenu.IsOpen = false;
-        Require(radios.Count == 26, $"The language menu lists 26 languages (found {radios.Count}).");
-        foreach (var (tag, expected) in new[] { ("Ar", FlowDirection.RightToLeft), ("UrPK", FlowDirection.RightToLeft), ("PtBR", FlowDirection.LeftToRight) })
+        Require(radios.Count == 28, $"The language menu lists 28 languages (found {radios.Count}).");
+        foreach (var (tag, expected) in new[] { ("Ar", FlowDirection.RightToLeft), ("UrPK", FlowDirection.RightToLeft), ("PtBR", FlowDirection.LeftToRight), ("HiIN", FlowDirection.LeftToRight), ("IdID", FlowDirection.LeftToRight) })
         {
             var name = ((Grid)radios.Single(r => (string)r.Tag == tag).Content).Children.OfType<TextBlock>().First();
             Require(name.FlowDirection == expected, $"The {tag} name reads {expected} in the menu.");

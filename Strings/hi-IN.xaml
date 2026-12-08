@@ -1,0 +1,811 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Hindi (hi-IN) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">नेटवर्क स्कैनर</sys:String>
+    <sys:String x:Key="Str_TT_Language">भाषा</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">ऐप का आकार बदलने के लिए वर्डमार्क पर स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_TT_Theme">थीम</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">एडेप्टर और लिंक की गति दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Light_Idle">अभी तक कुछ स्कैन नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">स्कैनिंग</sys:String>
+    <sys:String x:Key="Str_Light_Deep">डीप स्कैन चल रहा है</sys:String>
+    <sys:String x:Key="Str_Light_Done">स्कैन पूरा हुआ</sys:String>
+    <sys:String x:Key="Str_TT_Export">निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">थीम</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">एक्सेंट</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">सबनेट</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">डीप स्कैन</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">लोकल</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">गेटवे</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">बंद करें</sys:String>
+    <sys:String x:Key="Str_Status_Ready">तैयार - {0} OUI विक्रेता लोड हुए</sys:String>
+    <sys:String x:Key="Str_Count_Found">{0} डिवाइस मिले</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">{0} डिवाइस मिला</sys:String>
+    <sys:String x:Key="Str_Count_Shown">{1} में से {0} दिखाए गए</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">मिले हुए डिवाइस</sys:String>
+    <sys:String x:Key="Str_Topology_Title">नेटवर्क टोपोलॉजी</sys:String>
+    <sys:String x:Key="Str_Topology_Role">भूमिका</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">टोपोलॉजी को इस आधार पर जमाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">टोपोलॉजी का क्रम बदलें</sys:String>
+    <sys:String x:Key="Str_History_Title">स्कैन इतिहास</sys:String>
+    <sys:String x:Key="Str_History_Empty">अभी तक कोई स्कैन पूरा नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">स्कैन इतिहास पढ़ा नहीं जा सका। फ़ाइल को जैसा था वैसा ही छोड़ दिया गया।</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">स्कैन इतिहास पढ़ा नहीं जा सका, इसलिए वह दिखाया नहीं जा रहा और नए स्कैन उसमें जोड़े नहीं जा रहे।&#10;&#10;{0}&#10;&#10;फ़ाइल को जैसा था वैसा ही छोड़ दिया गया: {1}&#10;KillerScan की दूसरी विंडो बंद करें, या नया इतिहास शुरू करने के लिए फ़ाइल को दूसरी जगह रख दें। दोबारा कोशिश करें?</sys:String>
+    <sys:String x:Key="Str_History_Change">बदलाव</sys:String>
+    <sys:String x:Key="Str_History_Added">जोड़ा गया</sys:String>
+    <sys:String x:Key="Str_History_Removed">गायब</sys:String>
+    <sys:String x:Key="Str_History_Changed">बदला गया</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">इस लक्ष्य का यह पहला स्कैन है। सभी डिवाइस नए हैं।</sys:String>
+    <sys:String x:Key="Str_History_Summary">{0} जोड़े गए, {1} गायब, {2} बदले गए</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">बदलाव</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">सभी डिवाइस</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">इस स्कैन में {0} डिवाइस</sys:String>
+    <sys:String x:Key="Str_TT_Topology">नेटवर्क टोपोलॉजी चालू या बंद करें</sys:String>
+    <sys:String x:Key="Str_Topology_Network">लोकल नेटवर्क</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">अनुमानित कनेक्शन</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">मिले हुए डिवाइस जोड़ने के लिए नेटवर्क स्कैन करें।</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">डिवाइस फ़िल्टर करें...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">CSV के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_Html">HTML के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">टोपोलॉजी को PNG के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">पारदर्शी PNG के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">JPG में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">HTML में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">कार्ड PNG के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">सत्र को TXT में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Filter_Text">टेक्स्ट फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">JPEG छवि</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">सेवाओं को CSV के रूप में निर्यात करें</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">IP पता</sys:String>
+    <sys:String x:Key="Str_Col_Host">होस्टनाम</sys:String>
+    <sys:String x:Key="Str_Col_Mac">MAC पता</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">विक्रेता</sys:String>
+    <sys:String x:Key="Str_Col_Type">प्रकार</sys:String>
+    <sys:String x:Key="Str_Col_Ports">खुले पोर्ट</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">IP को दोबारा स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">IP को दोबारा स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">IP पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">MAC पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">होस्टनाम कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">ब्राउज़र में खोलें</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">इस खाते से SSH...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">डिवाइस का प्रकार सेट करें</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">ओवरराइड हटाएँ</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">एक्सेस</sys:String>
+    <sys:String x:Key="Str_Access_None">कोई खुला पोर्ट दर्ज नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">{0} से उत्तर मिला</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">लॉगिन माँगता है</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">लॉगिन माँगता है ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">साइन-इन पेज</sys:String>
+    <sys:String x:Key="Str_Access_Banner">बैनर मिला</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">पोर्ट खुला है</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">वेब सर्वर ने इस पते पर HTTP {0} से उत्तर दिया।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">उसने क्रेडेंशियल माँगे। KillerScan ने कोई नहीं भेजा।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">पेज में पासवर्ड फ़ील्ड है, इसलिए यह साइन-इन पेज है। लॉगिन काम करेगा या नहीं, यह पता नहीं है।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">लॉगिन की ज़रूरत है या नहीं, यह पता नहीं है।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">SSH सर्वर ने अपना बैनर भेजा। लॉगिन की कोशिश नहीं की गई।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">पोर्ट ने कनेक्शन स्वीकार किया। प्रोटोकॉल का अनुमान पोर्ट नंबर से लगाया गया है।</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">{0} देखा गया</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">कोई ऐप इस प्रोटोकॉल को नहीं खोलता, इसलिए क्लिक करने पर पता कॉपी होता है।</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">यह प्रकार क्यों?</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">कम भरोसा</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">मध्यम भरोसा</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">अधिक भरोसा</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">हाथ से सेट किया गया</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">कोई प्रमाण दर्ज नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_Rec_None">इस डिवाइस के लिए कोई प्रमाण दर्ज नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">प्रमाण</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">ये भी संभव हैं</sys:String>
+    <sys:String x:Key="Str_Rec_More">और {0} अन्य</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">एक और प्रकार का स्कोर इसके करीब रहा, इसलिए भरोसा कम किया गया।</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">स्वचालित परिणाम: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">भरोसा बताता है कि प्रमाण उस प्रकार से कितना मेल खाता है। यह संभावना नहीं है, और कोई डिवाइस अपने बारे में कुछ भी बता सकता है।</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">नाम</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">MAC विक्रेता</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">खुले पोर्ट</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">वेब पेज</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">TLS प्रमाणपत्र</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">SSH बैनर</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">NetBIOS नाम</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">mDNS सेवा</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">UPnP सर्वर</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows इसे डिफ़ॉल्ट गेटवे के रूप में इस्तेमाल करता है</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows इसे डिफ़ॉल्ट गेटवे और DNS सर्वर के रूप में इस्तेमाल करता है</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">निजी (रैंडम) MAC पता और कम खुले पोर्ट, जो फ़ोन और टैबलेट में आम है</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">पोर्ट 22 (SSH) खुला है</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">Windows फ़ाइल शेयरिंग या रिमोट डेस्कटॉप के पोर्ट खुले हैं</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">एक वेब पोर्ट खुला है</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">PC निर्माता का MAC पता और कोई खुला पोर्ट नहीं, जो सोए हुए कंप्यूटर में आम है</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">नेटवर्क पर उत्तर देता है लेकिन कोई खुला पोर्ट नहीं है, जो स्मार्ट-होम डिवाइस में आम है</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">पहचान कराने वाली कोई चीज़ नहीं मिली</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">खुले पोर्ट हैं, लेकिन कोई भी किसी जाने-पहचाने प्रकार से मेल नहीं खाता</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">SSH से {0} से कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">साइन इन करने का खाता। KillerScan इसे इस डिवाइस के लिए याद रखता है, इसलिए आपसे सिर्फ़ एक बार पूछा जाता है। SSH क्लाइंट को तय करने देने के लिए इसे खाली छोड़ें।</sys:String>
+    <sys:String x:Key="Str_Ssh_User">उपयोगकर्ता नाम</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">रद्द करें</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">गहरा</sys:String>
+    <sys:String x:Key="Str_Theme_Light">हल्का</sys:String>
+    <sys:String x:Key="Str_Theme_Black">काला</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">रक्त</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">लालच</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">नीलाभ</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">एक्टोप्लाज़्म</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">क्षय</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">बेचैनी</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">समाधि</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">प्रलाप</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">शोक</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">फ़िल्म ग्रेन</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">संस्करण</sys:String>
+    <sys:String x:Key="Str_About_Publisher">प्रकाशक</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">थंबप्रिंट</sys:String>
+    <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
+    <sys:String x:Key="Str_About_Db">विक्रेता डेटाबेस</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">नवीनतम रजिस्ट्री से अपडेट करें</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">सिस्टम ट्रे में बंद करें</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">इसके चालू होने पर विंडो बंद करने से ऐप सूचना क्षेत्र में चलता रहता है।</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} खोलें</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">बाहर निकलें</sys:String>
+    <sys:String x:Key="Str_About_DbHint">Wireshark OUI सूची से।</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} प्रविष्टियाँ</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">{0} को ताज़ा किया गया</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">ऐप के साथ शामिल</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">विक्रेता खोज, डिवाइस वर्गीकरण और थीम वाले, क्रमबद्ध HTML निर्यात के साथ ARP + IP स्वीप करने वाली एक </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> यूटिलिटी।</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">{0} पर होस्ट खोजे जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">{0} MAC पते पहचाने जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_St_Probing">{0} सक्रिय होस्ट जाँचे जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">{0} होस्ट के नाम पहचाने जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">स्कैन पूरा हुआ - {0} डिवाइस मिले</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">स्कैन पूरा हुआ - {0} डिवाइस मिला</sys:String>
+    <sys:String x:Key="Str_St_Ready">तैयार</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">स्कैन रद्द किया गया</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">{0} का डीप स्कैन हो रहा है ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">दोबारा स्कैन पूरा हुआ - {0} होस्ट ताज़ा किए गए</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">दोबारा स्कैन समाप्त - {1} में से {0} होस्ट ताज़ा किए गए, {2} ने उत्तर नहीं दिया</sys:String>
+    <sys:String x:Key="Str_St_Exported">{0} में निर्यात किया गया</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">ओवरराइड सेट: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">{0} के लिए ओवरराइड हटाया गया</sys:String>
+    <sys:String x:Key="Str_St_AppSize">ऐप का आकार {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">मान्य लक्ष्य नहीं: "{0}" - 192.168.1.0/24, 192.168.1.7 या 192.168.1.10-50 का इस्तेमाल करें, कॉमा से अलग करके</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">यह {0} पते हैं - एक स्कैन के लिए बहुत ज़्यादा (सीमा {1})। रेंज छोटी करें, या उसे हिस्सों में स्कैन करें।</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">स्कैन करने के लिए सबनेट, पता या रेंज दर्ज करें</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">पोर्टेबल</sys:String>
+    <sys:String x:Key="Str_TT_Portable">पोर्टेबल मोड - KillerScan इंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_InstallBtn">KillerScan इंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">सभी उपयोगकर्ताओं के लिए इंस्टॉल करें (व्यवस्थापक ज़रूरी)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">इस PC के हर खाते के लिए Program Files में इंस्टॉल करता है। Windows अनुमति माँगेगा।</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">KillerScan को आपकी उपयोगकर्ता प्रोफ़ाइल में इंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">KillerScan को इस PC के सभी उपयोगकर्ताओं के लिए इंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan इस PC पर सभी उपयोगकर्ताओं के लिए पहले से इंस्टॉल है, इसलिए यह उसी प्रति को अपडेट करेगा। Windows अनुमति माँगेगा।</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">इंस्टॉल रद्द किया गया</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">पुनर्स्थापित करें</sys:String>
+    <sys:String x:Key="Str_Sys_Move">ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Sys_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">शीर्षक पट्टी में टैब</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">छोटा करें</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">बड़ा करें</sys:String>
+    <sys:String x:Key="Str_Sys_Close">बंद करें</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">कीबोर्ड शॉर्टकट (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">स्कैन इतिहास दिखाएँ</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">स्कैन इतिहास छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">कीबोर्ड शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">सूची</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">कीबोर्ड</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">पूरी गाइड और ऑनलाइन निर्देश</sys:String>
+    <sys:String x:Key="Str_KS_Views">दृश्य</sys:String>
+    <sys:String x:Key="Str_KS_Scan">स्कैनिंग</sys:String>
+    <sys:String x:Key="Str_KS_Device">डिवाइस</sys:String>
+    <sys:String x:Key="Str_KS_Topology">टोपोलॉजी</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">टूलबार</sys:String>
+    <sys:String x:Key="Str_KS_App">ऐप</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">स्कैन शुरू या बंद करें</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">स्कैन रद्द करें, या इसे बंद करें</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">चुने हुए होस्ट का डीप रीस्कैन करें</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">सबनेट बॉक्स पर जाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">हर डिवाइस चुनें</sys:String>
+    <sys:String x:Key="Str_Sc_Export">डिवाइस को CSV के रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">चुने हुए डिवाइस को ब्राउज़र में खोलें</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">चुने हुए डिवाइस को Ping करें</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">चुने हुए डिवाइस पर रिमोट डेस्कटॉप खोलें</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">चुने हुए डिवाइस से SSH द्वारा कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">SSH खाता चुनें और कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">चुना हुआ IP पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">चुना हुआ MAC पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">चुना हुआ होस्टनाम कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">चुने हुए डिवाइस की सभी क्रियाएँ खोलें</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">ऐप को बड़ा करें</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">ऐप को छोटा करें</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">ऐप का आकार रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">विंडो को ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">सबसे पास के किनारे या कोने से विंडो का आकार बदलें</sys:String>
+    <sys:String x:Key="Str_Sc_Help">कीबोर्ड शॉर्टकट दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">डिवाइस दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">टर्मिनल दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">चुने हुए डिवाइस को Keep Alive में दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">काटें</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">सभी चुनें</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">क्रियाएँ</sys:String>
+    <sys:String x:Key="Str_Card_Browser">ब्राउज़र</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">जाँचें</sys:String>
+    <sys:String x:Key="Str_Card_Devices">{0} डिवाइस</sys:String>
+    <sys:String x:Key="Str_Card_Services">{0} सेवाएँ</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">एंडपॉइंट</sys:String>
+    <sys:String x:Key="Str_Card_Port">पोर्ट</sys:String>
+    <sys:String x:Key="Str_Card_Open">खोलें</sys:String>
+    <sys:String x:Key="Str_Card_Edit">संपादित करें</sys:String>
+    <sys:String x:Key="Str_Card_Export">निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Card_Details">विवरण</sys:String>
+    <sys:String x:Key="Str_Card_Rename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Card_Check">जाँचें</sys:String>
+    <sys:String x:Key="Str_Card_Reset">रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Card_Remove">हटाएँ</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">सब कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Card_Clear">साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Sc_About">परिचय विंडो खोलें</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">ऐप का आकार वर्डमार्क पर माउस व्हील से भी बदलता है।</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">किसी लेयर का पूर्वावलोकन देखने के लिए Ctrl / Shift / Alt दबाए रखें</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">KillerScan के बारे में</sys:String>
+    <sys:String x:Key="Str_TT_About">KillerScan के बारे में</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">उर्फ़ </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(हस्ताक्षरित नहीं है या श्रृंखला विफल रही)</sys:String>
+    <sys:String x:Key="Str_About_Computing">गणना हो रही है...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">SSH खाता</sys:String>
+    <sys:String x:Key="Str_Btn_Install">इंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- स्टार्ट मेनू शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- ऐड/रिमूव प्रोग्राम्स में दिखता है</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">नए विक्रेता डेटा की जाँच हो रही है...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">विक्रेता डेटा डाउनलोड हो रहा है...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">वैकल्पिक स्रोत आज़माया जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">अपडेट विफल रहा - डाउनलोड रोका गया या खाली था। आपकी सूची जैसी थी वैसी ही है।</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">नए डेटा में {0} प्रविष्टियाँ थीं, जो आपकी मौजूदा {1} से कम हैं। आपकी सूची रखी गई।</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">डेटाबेस पहले से अप टू डेट है ({0} प्रविष्टियाँ)।</sys:String>
+    <sys:String x:Key="Str_Db_Updated">{0} प्रविष्टियों तक अपडेट किया गया।</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">डेटाबेस सहेजा नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">अपडेट विफल रहा: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">अपडेट उपलब्ध है: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">डाउनलोड किए गए अपडेट की पुष्टि नहीं हो सकी और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">अपडेट शुरू नहीं हो सका।&#10;{0}&#10;&#10;उसे खुद डाउनलोड करने के लिए रिलीज़ पेज खोलें?</sys:String>
+    <sys:String x:Key="Str_About_Downloading">डाउनलोड हो रहा है...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">{0} {1} डाउनलोड करके इंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">ऐप बंद होकर अपने आप दोबारा खुलेगा।</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">शुरू होने पर अपडेट जाँचें</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">मेनू में शॉर्टकट दिखाएँ</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} उपलब्ध है</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">क्या आप इसे अभी डाउनलोड करके इंस्टॉल करना चाहेंगे? ऐप बंद होकर अपने आप दोबारा खुलेगा।</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">अपडेट करें</sys:String>
+    <sys:String x:Key="Str_About_NotNow">अभी नहीं</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">शुरू होने पर हमेशा जाँचें</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">इंस्टॉलेशन टकराव</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (केवल इस उपयोगकर्ता की) अभी हटाएँ?
+
+आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (सभी उपयोगकर्ताओं की) अभी हटाएँ?
+
+आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Install_Failed">इंस्टॉलेशन विफल रहा:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">अनइंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">KillerScan को इस कंप्यूटर से अनइंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">अनइंस्टॉल व्यवस्थापक पहुँच का अनुरोध नहीं कर सका:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan अनइंस्टॉल हो गया है।</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan अभी खुला है। KillerScan की हर विंडो बंद करें, फिर दोबारा कोशिश करें चुनें।</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">दोबारा कोशिश करें</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">KillerScan की सभी उपयोगकर्ताओं वाली प्रति किसी दूसरी विंडो या सत्र में खुली है, इसलिए उसे हटाया नहीं गया। उसे बंद करें और KillerScan दोबारा शुरू करें।</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">KillerScan की सभी उपयोगकर्ताओं वाली प्रति हटाई नहीं जा सकी (त्रुटि {0})।</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">निर्यात त्रुटि: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">स्कैन त्रुटि: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">CSV फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Filter_Html">HTML रिपोर्ट</sys:String>
+    <sys:String x:Key="Str_Filter_Png">PNG छवि</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">ईथरनेट</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(रैंडम)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">थीम</sys:String>
+    <sys:String x:Key="Str_Rep_Title">KillerScan रिपोर्ट</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">एक्सेंट</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">सबनेट</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">स्कैन किया हुआ</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">डिवाइस</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">बाद में ताज़ा किया गया</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">आंशिक रूप से ताज़ा किया गया</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">बनाने वाला</sys:String>
+    <sys:String x:Key="Str_Accent_Red">लाल</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">नारंगी</sys:String>
+    <sys:String x:Key="Str_Accent_Green">हरा</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">टील</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">नीला</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">बैंगनी</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">पीला</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">मैजेंटा</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">राउटर</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">राउटर/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">स्विच/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">नेटवर्क</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows सर्वर</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">सर्वर</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">प्रिंटर</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">स्मार्ट टीवी</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">मीडिया स्ट्रीमर</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">Apple डिवाइस</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">मोबाइल</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">कैमरा</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">हाइपरवाइज़र</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">DNS सर्वर</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">वेब डिवाइस</sys:String>
+    <sys:String x:Key="Str_Dev_Other">अन्य</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">अज्ञात</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">खोलें</sys:String>
+    <sys:String x:Key="Str_Btn_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_Btn_Select">चुनें</sys:String>
+    <sys:String x:Key="Str_Col_Modified">संशोधित</sys:String>
+    <sys:String x:Key="Str_Col_Name">नाम</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">नाम</sys:String>
+    <sys:String x:Key="Str_Col_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">सभी फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">फ़ाइल का नाम:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">फ़ाइल का प्रकार:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">स्थान</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">यहाँ कुछ भी मौजूदा फ़ाइल प्रकार से मेल नहीं खाता।</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">पूर्वावलोकन उपलब्ध नहीं है</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">वह फ़ाइल मौजूद नहीं है।</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">वह फ़ोल्डर मौजूद नहीं है।</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">एक मान्य फ़ाइल नाम या पथ दर्ज करें।</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">{0} को बदलें?</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">बदलें</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">पूर्वावलोकन</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">स्थानों में पिन करें</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">स्थानों से हटाएँ</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">डेस्कटॉप</sys:String>
+    <sys:String x:Key="Str_QA_Documents">दस्तावेज़</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">डाउनलोड</sys:String>
+    <sys:String x:Key="Str_QA_Home">होम</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">चित्र</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} फ़ोल्डर, {1} फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">हाल के स्थान</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ</sys:String>
+    <sys:String x:Key="Str_TT_Up">एक फ़ोल्डर ऊपर</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">विवरण दृश्य</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">आइकन दृश्य</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">सूची दृश्य</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">डिवाइस का नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Rename_Label">नाम:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">हाथ से दिया नाम हटाएँ</sys:String>
+    <sys:String x:Key="Str_Trust_Device">स्वीकृत डिवाइस</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">हरा: स्वीकृत। पीला-नारंगी: इस स्थान की बेसलाइन के बाद नया। स्लेटी: जाना-पहचाना, स्वीकृत नहीं।</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">{0} डिवाइस के साथ भरोसेमंद बेसलाइन बनाई गई।</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">बेसलाइन सेट हुई: अब {0} डिवाइस जाने-पहचाने हैं। अभी कोई स्वीकृत नहीं है।</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">बेसलाइन सेट हुई: अब {0} डिवाइस जाना-पहचाना है। वह अभी स्वीकृत नहीं है।</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">चेतावनी: {0} अज्ञात डिवाइस मिले।</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">चेतावनी: {0} अज्ञात डिवाइस मिला।</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">इस स्थान की बेसलाइन के बाद नए:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">और {0} अन्य</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">किसी डिवाइस को स्वीकृत करने के लिए उस पर राइट-क्लिक करें।</sys:String>
+    <sys:String x:Key="Str_Loc_Title">स्थान</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">अस्थायी स्कैन</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">असाइन नहीं किया गया</sys:String>
+    <sys:String x:Key="Str_Loc_New">नया स्थान...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">नया स्थान</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ नया</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">सहेजे गए स्कैन</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">स्कैन सहेजें</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">पिन</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">घर</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">दफ़्तर</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">दुकान</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">स्कूल</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">सर्वर रूम</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">क्लाउड</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">Wi-Fi स्पॉट</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">स्थान संपादित करें...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">स्थान प्रबंधित करें...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">स्थान</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (वर्तमान)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">इस स्थान पर जाएँ</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">स्थान हटाएँ...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">स्थान हटाएँ</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">{0} को हटाएँ? इसके सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ और इतिहास KillerScan से हट जाएँगे। फ़ाइलें स्थान के "deleted" फ़ोल्डर में रखी जाती हैं, इसलिए उन्हें वापस पाया जा सकता है।</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">हटाएँ</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">स्कैन हटाएँ</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">{0} नाम का सहेजा हुआ स्कैन पहले से मौजूद है। कोई दूसरा नाम चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">स्थान बदलने से पहले स्कैन रोकें।</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} को दूसरी विंडो में हटा दिया गया। ये नतीजे रखने के लिए स्थान में नतीजे सहेजें चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">यह स्थान फ़ाइल {0} MB से बड़ी है, जो KillerScan के आयात की सीमा से ज़्यादा है।</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">ये नतीजे छोड़ दें?</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">अस्थायी स्कैन के ये नतीजे कहीं सहेजे नहीं गए हैं। स्थान बदलने पर ये साफ़ हो जाते हैं। इन्हें रखने के लिए इसके बजाय स्थान में नतीजे सहेजें चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">छोड़ें</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">स्थान सेट नहीं हो सके, इसलिए KillerScan पहले की तरह आपके मौजूदा डिवाइस, सहेजे गए स्कैन और इतिहास इस्तेमाल कर रहा है।&#10;&#10;{0}&#10;&#10;कुछ भी बदला या हटाया नहीं गया। KillerScan अगली बार शुरू होने पर फिर कोशिश करेगा।</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">नोट्स (Ctrl+Enter से सहेजें)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">राउटर (गेटवे MAC):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">अभी कोई नहीं। यहाँ स्कैन सहेजने पर उसका राउटर याद रखा जाता है।</sys:String>
+    <sys:String x:Key="Str_Loc_Export">स्थान निर्यात करें...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">इस स्थान का नाम, नोट्स, सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ, जाने-पहचाने डिवाइस, डिवाइस के प्रकार और इतिहास एक फ़ाइल में सहेजता है, जिसे आप दूसरे PC पर आयात कर सकते हैं।</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">याद रखे गए SSH उपयोगकर्ता नाम शामिल करें (पासवर्ड कभी सहेजे नहीं जाते)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">स्थान आयात करें...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">स्थान {0} आयात किया गया।</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">स्थान आयात नहीं हो सका। कुछ भी जोड़ा नहीं गया।&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">KillerScan स्थान</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">इस नेटवर्क का गेटवे {0} में देखा गया था। उस स्थान पर जाएँ?</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">इस नेटवर्क का गेटवे एक से ज़्यादा स्थानों में देखा गया: {0}। स्थान बटन से एक चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">बदलें</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">बंद करें</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">नेटवर्क एडेप्टर कनेक्ट नहीं है</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">यह स्कैन {0} इस्तेमाल करने के लिए सेट है, जो कनेक्ट नहीं है। इसके बजाय Windows जो एडेप्टर चुनता है, उससे स्कैन करें?</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0}, {1} के नेटवर्क ({2}) पर नहीं है, और Windows उसे {1} के रास्ते नहीं भेजता। इसे स्कैन करने के लिए नेटवर्क एडेप्टर में स्वचालित चुनें।</sys:String>
+    <sys:String x:Key="Str_Rep_Location">स्थान</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">एडेप्टर</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">स्थान में नतीजे सहेजें</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">अस्थायी स्कैन, सहेजा नहीं गया। इसे रखने के लिए स्कैन सहेजें चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} को दूसरी विंडो में हटा दिया गया, इसलिए कुछ भी नहीं ले जाया गया। कोई दूसरा स्थान चुनें।</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">कुछ भी नहीं ले जाया गया, क्योंकि {0} की इतिहास सीमा इस स्कैन को तुरंत हटा देती। वह सीमा बढ़ाएँ या किसी दूसरे स्थान में सहेजें।</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">{0} में सब कुछ सहेजा नहीं जा सका, इसलिए नतीजे यहीं रहेंगे। पूरा करने के लिए उन्हें फिर से सहेजें।</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">{0} डिवाइस, {1} में खुले पोर्ट</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">{0} लक्ष्य देखे जा रहे हैं, {1} उत्तर नहीं दे रहे</sys:String>
+    <sys:String x:Key="Str_Tip_History">{1} पर {0}, {2} डिवाइस दर्ज</sys:String>
+    <sys:String x:Key="Str_Services_Title">सेवाएँ</sys:String>
+    <sys:String x:Key="Str_Services_Service">सेवा</sys:String>
+    <sys:String x:Key="Str_Watch_Title">कनेक्शन निगरानी</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">IP पते (16 तक, कॉमा से अलग करें)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">शुरू करें</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">बंद करें</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">हर दो सेकंड में ICMP जाँचता है। उत्तर न आने का मतलब फ़िल्टरिंग हो सकता है, आउटेज नहीं।</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">1 से 16 मान्य IP पते दर्ज करें।</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">उत्तर मिला</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">उत्तर नहीं</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">प्रतीक्षा में</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">भेजे गए</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">हानि</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">ताज़ा / औसत (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">आखिरी बदलाव</sys:String>
+    <sys:String x:Key="Str_Watch_Events">हाल के बदलाव</sys:String>
+    <sys:String x:Key="Str_Export_Txt">TXT के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">लॉग साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">पता कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">आँकड़े रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">इस लक्ष्य की निगरानी बंद करें</sys:String>
+    <sys:String x:Key="Str_Trace_Run">ट्रेस रूट</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">हॉप {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">उत्तर नहीं</sys:String>
+    <sys:String x:Key="Str_Diag_Working">जाँच हो रही है</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">फिर से जाँचें</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">उस लक्ष्य पर जाँच चलाने के लिए कोई कार्ड चुनें।</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">रोका गया</sys:String>
+    <sys:String x:Key="Str_Diag_Title">डिवाइस डायग्नोस्टिक्स</sys:String>
+    <sys:String x:Key="Str_Diag_Run">जाँच चलाएँ</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">DNS, ICMP, लोकल रूट और आम या पहले मिले TCP पोर्ट जाँचता है। जाँच विफल होने का मतलब यह नहीं कि डिवाइस ऑफ़लाइन है।</sys:String>
+    <sys:String x:Key="Str_Diag_Check">जाँच</sys:String>
+    <sys:String x:Key="Str_Diag_Result">परिणाम</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">रिवर्स DNS</sys:String>
+    <sys:String x:Key="Str_Diag_Match">फ़ॉरवर्ड DNS मेल खाता है</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">फ़ॉरवर्ड DNS मेल नहीं खाता</sys:String>
+    <sys:String x:Key="Str_Diag_Route">लोकल रूट</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">इंटरफ़ेस: {0}; अगला हॉप: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">ऑन-लिंक</sys:String>
+    <sys:String x:Key="Str_Diag_Open">कनेक्ट हुआ</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">उत्तर नहीं मिला या कनेक्शन अस्वीकार हुआ</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">अनुपलब्ध</sys:String>
+    <sys:String x:Key="Str_Diag_Select">पहले कोई डिवाइस चुनें।</sys:String>
+    <sys:String x:Key="Str_Diag_Error">जाँच पूरी नहीं हो सकी।</sys:String>
+    <sys:String x:Key="Str_Diag_Time">जाँच का समय</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">दोबारा शुरू करने पर पिछले नतीजे साफ़ हो जाते हैं।</sys:String>
+    <sys:String x:Key="Str_Watch_Add">डिवाइस की निगरानी करें</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">नया स्कैन</sys:String>
+    <sys:String x:Key="Str_View_Devices">डिवाइस</sys:String>
+    <sys:String x:Key="Str_View_Topology">टोपोलॉजी</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">कनेक्शन निगरानी</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">टैब ऊपर</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">टैब नीचे</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">टर्मिनल एक साथ इतना इनपुट नहीं ले सका, इसलिए उसे भेजा नहीं गया।</sys:String>
+    <sys:String x:Key="Str_Term_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Term_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">सभी चुनें</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">सब कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Term_Clear">साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">टर्मिनल में कुछ चल रहा है। उसे रोककर इसके बजाय {0} शुरू करें?</sys:String>
+    <sys:String x:Key="Str_Term_Replace">रोकें और शुरू करें</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">कई लाइनें पेस्ट करें?</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">इस टेक्स्ट में {0} लाइनें हैं। यहाँ पेस्ट करने पर हर लाइन पहुँचते ही चल जाती है।</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">रोकने के लिए Esc</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">पेन बाँटें</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">दूसरे पेन में ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">टैब बंद करें</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">अगला टैब</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">टैब में खोलें</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">बगल में खोलें</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">अलग विंडो में खोलें</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">प्रक्रिया समाप्त हुई ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">टर्मिनल शुरू नहीं हो सका: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">क्लिपबोर्ड पर कॉपी नहीं हो सका। दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_KS_Base">आधार</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">लोड के दौरान डाउनलोड, अपलोड और लेटेंसी मापें।</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">शुरू करने के लिए Enter या रद्द करने के लिए Esc दबाएँ।</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">Ookla speedtest CLI इंस्टॉल नहीं है।</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan इसे install.speedtest.net से डाउनलोड कर सकता है (लगभग 4 MB), या इसके बजाय अपना HTTP थ्रूपुट टेस्ट चला सकता है, जिसमें कुछ इंस्टॉल नहीं होता।</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">Ookla CLI डाउनलोड करें? (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">डाउनलोड विफल रहा: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">सर्वर</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ISP</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">लेटेंसी</sys:String>
+    <sys:String x:Key="Str_Speed_Download">डाउनलोड</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">अपलोड</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">जिटर</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">अंतर्निहित HTTP थ्रूपुट टेस्ट चल रहा है। ये आँकड़े सांकेतिक हैं, speedtest.net का आधिकारिक नतीजा नहीं।</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">उत्तर नहीं</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">टेस्ट पूरा नहीं हो सका: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">टेस्ट सर्वर URL</sys:String>
+    <sys:String x:Key="Str_Speed_Start">टेस्ट शुरू करें</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">टेस्ट रोकें</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">निष्क्रिय लेटेंसी</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">लोड में लेटेंसी</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">टेस्ट सर्वर का URL दर्ज करें, फिर टेस्ट शुरू करें। इसमें 6 GiB तक डेटा ट्रांसफ़र हो सकता है।</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">वार्म-अप हो रहा है</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">टेस्ट पूरा हुआ</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">टेस्ट रद्द किया गया</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">डेटा सीमा पूरी हो गई; मापने की अवधि घटा दी गई।</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">नतीजे कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Speed_Error">टेस्ट विफल रहा: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">HTTPS टेस्ट सर्वर का URL दर्ज करें।</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">कनेक्शन</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">ट्रांसफ़र किया गया</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">मापा नहीं गया</sys:String>
+    <sys:String x:Key="Str_Speed_Run">टेस्ट हो रहा है</sys:String>
+    <sys:String x:Key="Str_Speed_Native">चुने हुए सर्वर तक थ्रूपुट और HTTP राउंड-ट्रिप लेटेंसी मापता है। नतीजे उस रूट और सर्वर पर निर्भर करते हैं।</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">टेस्ट सर्वर ने समय पर उत्तर नहीं दिया।</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">टेस्ट सर्वर से कनेक्ट नहीं हो सका।</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">टेस्ट सर्वर सुरक्षित कनेक्शन नहीं बना सका।</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">टेस्ट सर्वर व्यस्त है। बाद में दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">टेस्ट सर्वर ने अमान्य उत्तर लौटाया।</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare ने सुरक्षा चुनौती देकर टेस्ट रोक दिया।</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">विवरण: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">ट्रांसफ़र विफल रहा। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">नतीजे कॉपी नहीं हो सके। दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">टर्मिनल में कुछ चल रहा है। उसे रोककर इसके बजाय स्पीड टेस्ट चलाएँ?</sys:String>
+    <sys:String x:Key="Str_Term_Font">फ़ॉन्ट और आकार</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">टोपोलॉजी सेटिंग</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">पैटर्न</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">अभिविन्यास</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">बॉक्स का आकार</sys:String>
+    <sys:String x:Key="Str_Topology_Font">फ़ॉन्ट</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">फ़ॉन्ट का आकार</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">पदानुक्रम</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">रेडियल</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">ऊपर से नीचे</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">बाएँ से दाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">नीचे से ऊपर</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">दाएँ से बाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">रिंग</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">ग्रिड</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">भूमिका के अनुसार जमाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">प्रकार के अनुसार जमाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">IP के अनुसार जमाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">विक्रेता के अनुसार जमाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_Default">डिफ़ॉल्ट</sys:String>
+    <sys:String x:Key="Str_Topology_Links">कनेक्शन दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">रेखा की शैली</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">सीधी</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">घुमावदार</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">टोपोलॉजी सेटिंग रीसेट करें</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">स्तंभ</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">स्तंभ छिपाएँ</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">चौड़ाई रीसेट करें</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">स्तंभ रीसेट करें</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">स्तंभ</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">एंडपॉइंट कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">सेवा का नाम कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">पोर्ट कॉपी करें</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">{0} से तुलना की गई</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">सहेजे गए डिवाइस का विवरण कॉपी करें</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">इतिहास का दृश्य बदलें</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">संदर्भ मेनू</sys:String>
+    <sys:String x:Key="Str_History_Settings">इतिहास सेटिंग</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">सभी स्थान दिखाएँ</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">स्कैन रखें</sys:String>
+    <sys:String x:Key="Str_History_Days">दिन</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">नवीनतम रखें</sys:String>
+    <sys:String x:Key="Str_History_Scans">स्कैन</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">सभी स्कैन सहेजें</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">1-36500 दिन या स्कैन की कोई धनात्मक संख्या दर्ज करें।</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">इससे {0} सहेजे गए स्कैन हमेशा के लिए हट जाएँगे। ये सेटिंग लागू करें?</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">इतिहास की सेटिंग सहेजी नहीं जा सकीं: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">स्कैन तुलना: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">स्कैन हटाएँ</sys:String>
+    <sys:String x:Key="Str_History_Rename">स्कैन का नाम बदलें...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">ऊपर स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">पिछला महीना</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">अगला महीना</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">नीचे स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">बाएँ स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">दाएँ स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">पृष्ठ ऊपर</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">पृष्ठ नीचे</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">पृष्ठ बाएँ</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">पृष्ठ दाएँ</sys:String>
+    <sys:String x:Key="Str_SaveFailed">बदलाव सहेजे नहीं जा सके। वे इस सत्र के लिए अभी भी उपलब्ध हैं। दोबारा सहेजने की कोशिश करें?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">आंशिक स्कैन</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">स्कैन सेटिंग</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">स्कैन विकल्प</sys:String>
+    <sys:String x:Key="Str_Options_Detail">इस टैब पर लागू होता है; प्रोफ़ाइल के साथ सहेजा जाता है। कम जाँचों से नतीजे कम हो सकते हैं। HTTP, TLS और SSH के लिए पोर्ट स्कैनिंग ज़रूरी है; SNMP और NetBIOS के लिए नहीं।</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">डिफ़ॉल्ट बहाल करें (सभी चालू)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">नेबर कैश पढ़ें</sys:String>
+    <sys:String x:Key="Str_Options_arp">ARP से MAC पहचानें</sys:String>
+    <sys:String x:Key="Str_Options_icmp">ICMP खोज और TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">TCP खोज (वैकल्पिक तरीका)</sys:String>
+    <sys:String x:Key="Str_Options_dns">सत्यापित रिवर्स DNS (और लोकल DNS कैश साफ़ करें)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">mDNS से जानकारी बढ़ाएँ</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">SSDP से जानकारी बढ़ाएँ</sys:String>
+    <sys:String x:Key="Str_Options_ports">TCP पोर्ट स्कैनिंग</sys:String>
+    <sys:String x:Key="Str_Options_http">HTTP/HTTPS शीर्षक और सर्वर</sys:String>
+    <sys:String x:Key="Str_Options_tls">TLS प्रमाणपत्र का विवरण</sys:String>
+    <sys:String x:Key="Str_Options_ssh">SSH बैनर</sys:String>
+    <sys:String x:Key="Str_Options_snmp">SNMP विवरण</sys:String>
+    <sys:String x:Key="Str_Options_netbios">NetBIOS नाम</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">डीप स्कैन: अज्ञात पोर्ट की फ़िंगरप्रिंटिंग (प्रिंटर पोर्ट की कभी नहीं)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">नेटवर्क एडेप्टर</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">स्वचालित (Windows चुनता है)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">तालिका में घूमने के लिए तीर कुंजियों का इस्तेमाल करें।</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">बाएँ</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">दाएँ</sys:String>
+    <sys:String x:Key="Str_Sidebar">साइडबार</sys:String>
+    <sys:String x:Key="Str_Card_Delete">हटाएँ</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">स्कैन हटाएँ</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">कैश</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">TCP पोर्ट</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">अज्ञात पोर्ट</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">ढूँढें</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">पोर्ट</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">नाम</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">डीप</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">सब चालू</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">अज्ञात पोर्ट समेत हर जाँच चालू करें</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">खोज</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">सिर्फ़ खोज: डिवाइस को जाँचे बिना उन्हें ढूँढें</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">{0} सहेजे गए स्कैन</sys:String>
+    <sys:String x:Key="Str_Card_New">नया</sys:String>
+    <sys:String x:Key="Str_Card_Import">आयात करें</sys:String>
+    <sys:String x:Key="Str_Topology_Order">क्रम</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">साइडबार</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">ओर</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">वर्कस्पेस टैब</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">स्थिति</sys:String>
+    <sys:String x:Key="Str_Layout_Top">ऊपर</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">नीचे</sys:String>
+    <sys:String x:Key="Str_History_Show">दिखाएँ</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">यह स्थान</sys:String>
+    <sys:String x:Key="Str_History_AllShort">सभी स्थान</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">नया फ़ोल्डर (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">नया फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">फ़ोल्डर के लिए एक नाम लिखें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">फ़ोल्डर के नाम में इनमें से कोई भी वर्ण नहीं हो सकता: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows ने वह नाम आरक्षित कर रखा है। कोई दूसरा नाम चुनें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">फ़ोल्डर का नाम बिंदु या रिक्त स्थान पर समाप्त नहीं हो सकता।</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">वह नाम बहुत लंबा है। 255 या उससे कम वर्णों का इस्तेमाल करें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">यहाँ उस नाम का फ़ोल्डर या फ़ाइल पहले से मौजूद है।</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">फ़ोल्डर नहीं बनाया जा सका:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">त्वरित क्रियाएँ</sys:String>
+    <sys:String x:Key="Str_Card_Customize">इस कार्ड को कस्टमाइज़ करें</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">हो गया</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">डिफ़ॉल्ट पर रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">छिपा हुआ</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">किसी टाइल को छिपाने के लिए उसे यहाँ खींचें</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">हमेशा दिखता है</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, {2} में से स्थिति {1}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0} में नया क्या है</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">ठीक है</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">सुरक्षा</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">ठीक किया गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">बदला गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">जोड़ा गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">हटाया गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">अप्रचलित</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">अपडेट के बाद चेंजलॉग दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">विक्रेता डेटाबेस</sys:String>
+</ResourceDictionary>
