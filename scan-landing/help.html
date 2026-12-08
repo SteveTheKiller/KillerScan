@@ -12,7 +12,7 @@
 <link rel="icon" type="image/x-icon" href="brand/ks-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="4589e763-30f4-42b8-a31d-3af4cc9a2882"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="ks.css?v=20261207-wm">
+<link rel="stylesheet" href="ks.css?v=20261208-langs">
 <style>
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
 .help-hero { text-align: center; padding: 44px 16px 6px; }
@@ -120,7 +120,7 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <button class="lang-item" data-lang="tr">Türkçe</button>
 <button class="lang-item" data-lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</button><button class="lang-item" data-lang="vi">Ti&#7871;ng Vi&#7879;t</button>
 <button class="lang-item" data-lang="zh-cn">&#20013;&#25991; (&#31616;&#20307;)</button>
-<button class="lang-item" data-lang="zh">&#20013;&#25991; (&#32321;&#39636;)</button>
+<button class="lang-item" data-lang="zh">&#20013;&#25991; (&#32321;&#39636;)</button><button class="lang-item" data-lang="ar">العربية</button><button class="lang-item" data-lang="he">עברית</button><button class="lang-item" data-lang="fa">فارسی</button><button class="lang-item" data-lang="ur">اردو</button><button class="lang-item" data-lang="hi">हिन्दी</button><button class="lang-item" data-lang="id">Bahasa Indonesia</button>
 </div>
 </div>
 </div>
@@ -451,7 +451,7 @@ html[data-theme="light"] .kbmap { --kc-scan:#d1105a; --kc-view:#a316b5; --kc-dev
 <div class="kbmap-scroll"><div class="kbmap-board" id="kbmapBoard"></div></div>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
 </div>
-<script src="shortcuts.generated.js?v=6"></script>
+<script src="shortcuts.generated.js?v=7"></script>
 <script>
 (function(){
 var KBL = {base:{},ctrl:{},ctrlshift:{},shift:{},ctrlalt:{},altshift:{}};
@@ -479,7 +479,7 @@ function kbText(fallback, key){
 }
 function shortcutLocale(){
   var lang=document.documentElement.getAttribute('lang')||'en';
-  var aliases={en:'en-US',pt:'pt-BR',sl:'sl-SI',fr:'fr-FR',de:'de-DE',no:'nb-NO',nb:'nb-NO',uk:'uk-UA',ru:'ru-RU',it:'it-IT',cs:'cs-CZ',pl:'pl-PL',hu:'hu-HU',tr:'tr-TR',kk:'kk-KZ',ja:'ja-JP',vi:'vi-VN',sv:'sv-SE',ko:'ko-KR'};
+  var aliases={en:'en-US',pt:'pt-BR',sl:'sl-SI',fr:'fr-FR',de:'de-DE',no:'nb-NO',nb:'nb-NO',uk:'uk-UA',ru:'ru-RU',it:'it-IT',cs:'cs-CZ',pl:'pl-PL',hu:'hu-HU',tr:'tr-TR',kk:'kk-KZ',ja:'ja-JP',vi:'vi-VN',sv:'sv-SE',ko:'ko-KR',ar:'ar',he:'he-IL',fa:'fa-IR',ur:'ur-PK',hi:'hi-IN',id:'id-ID'};
   if(/^zh-Hant/i.test(lang)||lang==='zh'||lang==='zh-TW') return 'zh-TW';
   if(/^zh-Hans/i.test(lang)||/^zh-CN/i.test(lang)) return 'zh-CN';
   return aliases[lang.split('-')[0]]||lang.split('-')[0];
@@ -614,9 +614,15 @@ window.addEventListener('resize', fit);
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-tabs.js?v=5"></script>
 <script src="ks-i18n.js?v=20261206-tabs"></script>
+<script src="ks-i18n-ar.js?v=1"></script>
+<script src="ks-i18n-he.js?v=1"></script>
+<script src="ks-i18n-fa.js?v=1"></script>
+<script src="ks-i18n-ur.js?v=1"></script>
+<script src="ks-i18n-hi.js?v=1"></script>
+<script src="ks-i18n-id.js?v=1"></script>
 <script src="cli-help-i18n.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
-<script src="ks.js?v=20261124-tp"></script>
+<script src="ks.js?v=20261208-langs"></script>
 <script>
 (function(){
   var items=[].slice.call(document.querySelectorAll('.acc-item'));

@@ -971,3 +971,37 @@ html[data-theme="trashpolka"][data-theme] .accent-bar .pill {
   background-position: 0 0, 0 0;
   background-attachment: local, local;
 }
+
+/* Arabic, Persian, Urdu, Hebrew and Hindi: the brand faces have no glyphs for these scripts, so each
+   heading and label falls through to a face that draws them instead of Courier New. Latin words such
+   as KillerScan still take the brand face first. Tracking is off, because spacing letters apart breaks
+   Arabic joining and Devanagari headstrokes. */
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he) {
+  --kt-font-killer: 'KtKiller', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
+  --kt-font-accent: 'KtAccent', 'KtKiller', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
+}
+html:lang(hi) {
+  --kt-font-killer: 'KtKiller', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  --kt-font-accent: 'KtAccent', 'KtKiller', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+}
+html:lang(hi) body { font-family: 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', Mangal, sans-serif; }
+html:lang(ar) *, html:lang(fa) *, html:lang(ur) *, html:lang(he) *, html:lang(hi) * { letter-spacing: 0 !important; }
+/* Consolas has no Arabic, Hebrew or Devanagari glyphs, so labels set in Consolas fell through to a wide
+   generic monospace face. These two faces keep real Consolas for everything it draws and send only
+   those three scripts to the system UI faces, wherever a Consolas stack is used. */
+@font-face { font-family: 'Consolas'; src: local('Consolas'); }
+@font-face {
+  font-family: 'Consolas';
+  src: local('Segoe UI'), local('Tahoma'), local('Noto Sans Arabic');
+  unicode-range: U+0590-05FF, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB1D-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Consolas';
+  src: local('Nirmala UI'), local('Noto Sans Devanagari'), local('Mangal');
+  unicode-range: U+0900-097F, U+A8E0-A8FF;
+}
+/* Code, commands, paths, release facts and the brand lockups read left to right inside a right-to-left page. */
+html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] pre, html[dir="rtl"] .mono, html[dir="rtl"] .row .v,
+html[dir="rtl"] .tb-mcp-wordmark, html[dir="rtl"] .killermcp-wordmark,
+html[dir="rtl"] .hero-lockup, html[dir="rtl"] .mcp-brand { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] pre { text-align: left; }
