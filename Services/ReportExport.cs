@@ -135,7 +135,9 @@ namespace KillerScan.Services
             sb.AppendLine("<!DOCTYPE html>");
             // The report is written in the app's language, so it says so for screen readers,
             // spell checkers and translation tools.
-            sb.AppendLine($"<html lang='{Esc(LocaleManager.LanguageTag)}' class='theme-{current}'><head><meta charset='utf-8'/>");
+            // Arabic, Hebrew, Persian and Urdu reports read right to left, like the window that wrote them.
+            string dir = LayoutDirection.Current == System.Windows.FlowDirection.RightToLeft ? "rtl" : "ltr";
+            sb.AppendLine($"<html lang='{Esc(LocaleManager.LanguageTag)}' dir='{dir}' class='theme-{current}'><head><meta charset='utf-8'/>");
             sb.AppendLine("<meta name='viewport' content='width=device-width, initial-scale=1'/>");
             sb.AppendLine($"<title>{Esc(L("Str_Rep_Title", "KillerScan Report"))}</title>");
             sb.AppendLine("<style>");
@@ -186,7 +188,9 @@ namespace KillerScan.Services
             sb.AppendLine(".sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}");
             sb.AppendLine("td{border-top:1px solid var(--border);padding:9px 14px;font-size:13px;white-space:nowrap}");
             sb.AppendLine("td.vendor{white-space:normal}tbody tr:hover td{background:var(--hover)}");
-            sb.AppendLine(".mono{font-family:Consolas,monospace}");
+            // Addresses and port lists keep their left-to-right order inside a right-to-left table.
+            sb.AppendLine(".mono{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}");
+            sb.AppendLine("[dir=rtl] th,[dir=rtl] .sortbtn,[dir=rtl] .mono{text-align:right}");
             sb.AppendLine(".type{font-weight:600;color:var(--accent)}");
             foreach (var slug in TypeSlugs)
                 sb.AppendLine($".type.t-{slug}{{color:var(--t-{slug})}}");

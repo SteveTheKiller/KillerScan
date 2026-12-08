@@ -134,7 +134,8 @@
         Margin="1,0,6,0" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
     <TextBlock x:Name="ScanMenuArrow" Text="&#xE70D;" Height="21" Padding="0,5.5,0,0"/>
 </Button>
-<TextBox x:Name="SubnetInput" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" Height="23" VerticalAlignment="Center" Margin="0,2,8,2"/>
+<!-- Addresses read left to right in every language, as Windows' own network settings show them. -->
+<TextBox x:Name="SubnetInput" FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Str_Lbl_Subnet}" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0" FontSize="12" Width="220" MaxWidth="220" Height="23" VerticalAlignment="Center" Margin="0,2,8,2"/>
 <!-- The Location picker: the site this scan belongs to, and a click lists the Locations, this
      Location's saved scans and the Location actions (ScanWorkspace/Location.cs). -->
 <Button x:Name="LocationButton" ToolTip="{DynamicResource Str_Loc_Title}" Style="{StaticResource OutlineButton}"
@@ -147,15 +148,15 @@
 </Button>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,8,2">
 <TextBlock Text="{DynamicResource Str_Lbl_Local}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,5,0"/>
-<TextBlock x:Name="LocalIpLabel" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
+<TextBlock x:Name="LocalIpLabel" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
 </StackPanel>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,8,2">
 <TextBlock Text="{DynamicResource Str_Lbl_Gateway}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,5,0"/>
-<TextBlock x:Name="GatewayLabel" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
+<TextBlock x:Name="GatewayLabel" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
 </StackPanel>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2,8,2">
 <TextBlock Text="{DynamicResource Str_Lbl_Dns}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,5,0"/>
-<TextBlock x:Name="DnsLabel" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
+<TextBlock x:Name="DnsLabel" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
 </StackPanel>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,2,12,2">
 <TextBlock x:Name="InterfaceIcon" Foreground="{DynamicResource PrimaryBrush}" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0"/>
@@ -487,7 +488,7 @@
                                                 </MultiBinding>
                                             </Ellipse.Fill>
                                         </Ellipse>
-                                        <TextBlock Grid.Column="1" Text="{Binding IpAddress}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding IpAddress}" FlowDirection="LeftToRight" VerticalAlignment="Center"/>
                                     </Grid>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -497,18 +498,34 @@
                         <DataGridTextColumn x:Name="ColHost" Header="{DynamicResource Str_Col_Host}" Binding="{Binding Hostname}" Width="Auto" MinWidth="142" MaxWidth="220" CellStyle="{StaticResource HostCellStyle}">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                    <!-- Host names, MAC addresses and port lists read left to right in every language. -->
+                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                    <!-- Left of a mirrored cell is its right: the value sits at the reading edge under its header. -->
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
                                     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                     <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                     <EventSetter Event="ToolTipOpening" Handler="TrimmedCell_ToolTipOpening"/>
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
-                        <DataGridTextColumn x:Name="ColMac" Header="{DynamicResource Str_Col_Mac}" Binding="{Binding MacAddress}" Width="Auto" MinWidth="110" CellStyle="{StaticResource MacCellStyle}"/>
+                        <DataGridTextColumn x:Name="ColMac" Header="{DynamicResource Str_Col_Mac}" Binding="{Binding MacAddress}" Width="Auto" MinWidth="110" CellStyle="{StaticResource MacCellStyle}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                    <!-- Left of a mirrored cell is its right: the value sits at the reading edge under its header. -->
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
                         <!-- Vendor and Open Ports share the leftover width equally. At 2* a long
                              vendor name took the room the port list needed. -->
                         <DataGridTextColumn x:Name="ColVendor" Header="{DynamicResource Str_Col_Vendor}" Binding="{Binding Vendor, Converter={StaticResource VendorLoc}}" Width="*" MinWidth="150" CellStyle="{StaticResource VendorCellStyle}">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock" BasedOn="{x:Static DataGridTextColumn.DefaultElementStyle}">
+                                    <!-- Vendor names are the IEEE registry's, in Latin script: "Ubiquiti Inc." keeps its period. -->
+                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                    <!-- Left of a mirrored cell is its right: the value sits at the reading edge under its header. -->
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
                                     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                     <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                                     <EventSetter Event="ToolTipOpening" Handler="TrimmedCell_ToolTipOpening"/>
@@ -520,6 +537,9 @@
                         <DataGridTextColumn x:Name="ColPorts" Header="{DynamicResource Str_Col_Ports}" Binding="{Binding OpenPortsDisplay}" Width="*" MinWidth="130">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
+                                    <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                    <!-- Left of a mirrored cell is its right: the value sits at the reading edge under its header. -->
+                                    <Setter Property="HorizontalAlignment" Value="Left"/>
                                     <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
                                     <Setter Property="ToolTipService.InitialShowDelay" Value="300"/>
                                     <Setter Property="ToolTipService.ShowDuration" Value="60000"/>
@@ -572,7 +592,9 @@
                 <Grid Grid.Row="0" x:Name="TopologyPane" Visibility="Collapsed"
                       ClipToBounds="True" SizeChanged="TopologyPane_SizeChanged">
                     <!-- Transparent so a press anywhere in the pane, past the map's edge too, starts a pan. -->
-                    <ScrollViewer x:Name="TopologyScrollViewer" Style="{StaticResource ShadowScrollViewer}" Background="Transparent" HorizontalScrollBarVisibility="Auto"
+                    <!-- The map is a drawing whose nodes, links, pan and arrow-key moves are laid out in place,
+                         so a right-to-left language does not mirror it (Services/LayoutDirection.cs). -->
+                    <ScrollViewer x:Name="TopologyScrollViewer" FlowDirection="LeftToRight" Style="{StaticResource ShadowScrollViewer}" Background="Transparent" HorizontalScrollBarVisibility="Auto"
                                   VerticalScrollBarVisibility="Auto" PreviewMouseWheel="TopologyScrollViewer_PreviewMouseWheel"
                                   MouseRightButtonDown="TopologyBackground_RightClick">
                         <Grid x:Name="TopologyZoomHost">

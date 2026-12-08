@@ -150,9 +150,13 @@ namespace KillerScan.Shell
             if (_sidebarCard == null) return;
             var card = ScanCards.Prepare(_sidebarCard);
             card.Items.Add(ScanCards.Header(card, Loc("Str_Sidebar_Title"), Loc("Str_Sidebar_Side")));
+            // A right-to-left interface mirrors the window, so the logical left column shows on the right.
+            // The icon and the key go by the side you see; the right-to-left strings files already name
+            // Str_Sidebar_Left as the right.
+            bool mirrored = FlowDirection == FlowDirection.RightToLeft;
             card.Items.Add(ScanCards.Grid(card, new[] { SidebarSide.Left, SidebarSide.Right }.Select(side =>
-                new KillerFamily.Controls.CardTile(side == SidebarSide.Right ? "" : "", Loc(side.StringKey()),
-                    side == SidebarSide.Right ? "Alt+Shift+Right" : "Alt+Shift+Left",
+                new KillerFamily.Controls.CardTile((side == SidebarSide.Right) != mirrored ? "" : "", Loc(side.StringKey()),
+                    (side == SidebarSide.Right) != mirrored ? "Alt+Shift+Right" : "Alt+Shift+Left",
                     () => SelectSidebarSide(side == SidebarSide.Right))
                 { Id = "Side" + side, Checked = side == (_sidebarRight ? SidebarSide.Right : SidebarSide.Left) }).ToList()));
         }

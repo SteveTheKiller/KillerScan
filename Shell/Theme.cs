@@ -808,11 +808,14 @@ namespace KillerScan.Shell
         private static readonly (Services.Locale Loc, string Name, string Code)[] Languages =
         [
             (Services.Locale.EnUS, "English",    "en-US"),
+            (Services.Locale.Ar,   "العربية",    "ar"),
             (Services.Locale.Bn,   "বাংলা",       "bn"),
             (Services.Locale.CsCZ, "Čeština",    "cs-CZ"),
             (Services.Locale.De,   "Deutsch",    "de-DE"),
             (Services.Locale.Es,   "Español",    "es"),
+            (Services.Locale.FaIR, "فارسی",      "fa-IR"),
             (Services.Locale.Fr,   "Français",   "fr-FR"),
+            (Services.Locale.HeIL, "עברית",      "he-IL"),
             (Services.Locale.HuHU, "Magyar",      "hu-HU"),
             (Services.Locale.ItIT, "Italiano",    "it-IT"),
             (Services.Locale.JaJP, "日本語",      "ja-JP"),
@@ -826,6 +829,7 @@ namespace KillerScan.Shell
             (Services.Locale.SvSE, "Svenska",    "sv-SE"),
             (Services.Locale.TrTR, "Türkçe",     "tr-TR"),
             (Services.Locale.UkUA, "Українська", "uk-UA"),
+            (Services.Locale.UrPK, "اردو",       "ur-PK"),
             (Services.Locale.ViVN, "Tiếng Việt", "vi-VN"),
             (Services.Locale.ZhCN, "中文 (简体)", "zh-CN"),
             (Services.Locale.ZhTW, "中文 (繁體)", "zh-TW"),
@@ -874,11 +878,13 @@ namespace KillerScan.Shell
             var rowPad = (Thickness)Application.Current.FindResource("LanguageRowPadding");
             columns.Resources["ThemeRadioMargin"] = (Thickness)Application.Current.FindResource("LanguageRowMargin");
             columns.Resources["ThemeRadioPadding"] = new Thickness(radioPad.Left, rowPad.Top, radioPad.Right, rowPad.Bottom);
-            int half = (Languages.Length + 1) / 2;
+            // Only the languages this app builds in, so no row leaves it on English (ShippedLanguages.cs).
+            var shipped = Array.FindAll(Languages, l => Services.ShippedLanguages.Ships(Services.LocaleManager.FileFor(l.Loc)));
+            int half = (shipped.Length + 1) / 2;
             int index = 0;
             var current = Services.LocaleManager.Current;
 
-            foreach (var (loc, name, code) in Languages)
+            foreach (var (loc, name, code) in shipped)
             {
                 var grid = new Grid();
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -889,6 +895,9 @@ namespace KillerScan.Shell
                 flag.Margin = new Thickness(0, 0, 8, 0);
                 // The row's own font (UiFont already falls back for other scripts), so the ring centers on the capitals.
                 var nameBlock = new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center };
+                // Each name reads in its own language's direction, so the Brazilian Portuguese name keeps
+                // its parentheses in a right-to-left menu and the Arabic name keeps its order in a left-to-right one.
+                nameBlock.FlowDirection = Services.LayoutDirection.For(new System.Globalization.CultureInfo(code));
                 Grid.SetColumn(nameBlock, 1);
                 var codeBlock = new TextBlock
                 {

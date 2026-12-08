@@ -1,0 +1,811 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Persian (fa-IR) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">اسکنر شبکه</sys:String>
+    <sys:String x:Key="Str_TT_Language">زبان</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">برای تغییر اندازه برنامه، چرخ ماوس را روی نام برنامه بچرخانید</sys:String>
+    <sys:String x:Key="Str_TT_Theme">طرح زمینه</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">نمایش یا پنهان کردن مبدل و سرعت پیوند</sys:String>
+    <sys:String x:Key="Str_Light_Idle">هنوز چیزی اسکن نشده</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">اسکن</sys:String>
+    <sys:String x:Key="Str_Light_Deep">اسکن عمیق در حال اجرا</sys:String>
+    <sys:String x:Key="Str_Light_Done">اسکن کامل شد</sys:String>
+    <sys:String x:Key="Str_TT_Export">صادر کردن</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">طرح زمینه</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">رنگ تأکید</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">زیرشبکه</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">اسکن</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">اسکن عمیق</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">محلی</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">دروازه</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">توقف</sys:String>
+    <sys:String x:Key="Str_Status_Ready">آماده - {0} سازنده OUI بارگذاری شد</sys:String>
+    <sys:String x:Key="Str_Count_Found">{0} دستگاه پیدا شد</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">{0} دستگاه پیدا شد</sys:String>
+    <sys:String x:Key="Str_Count_Shown">{0} از {1} نمایش داده شده</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">دستگاه‌های کشف‌شده</sys:String>
+    <sys:String x:Key="Str_Topology_Title">توپولوژی شبکه</sys:String>
+    <sys:String x:Key="Str_Topology_Role">نقش</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">چیدمان توپولوژی بر اساس</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">تغییر چرخشی چیدمان توپولوژی</sys:String>
+    <sys:String x:Key="Str_History_Title">تاریخچه اسکن</sys:String>
+    <sys:String x:Key="Str_History_Empty">هنوز اسکن کاملی انجام نشده است.</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">تاریخچه اسکن خوانده نشد. فایل دست‌نخورده ماند.</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">تاریخچه اسکن خوانده نشد، بنابراین نمایش داده نمی‌شود و اسکن‌های جدید به آن افزوده نمی‌شوند.&#10;&#10;{0}&#10;&#10;فایل دست‌نخورده ماند: {1}&#10;پنجره‌های دیگر KillerScan را ببندید یا فایل را جابه‌جا کنید تا تاریخچه جدیدی شروع شود. دوباره تلاش شود؟</sys:String>
+    <sys:String x:Key="Str_History_Change">تغییر</sys:String>
+    <sys:String x:Key="Str_History_Added">افزوده‌شده</sys:String>
+    <sys:String x:Key="Str_History_Removed">موجود نیست</sys:String>
+    <sys:String x:Key="Str_History_Changed">تغییریافته</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">این اولین اسکن این هدف است. همه دستگاه‌ها جدید هستند.</sys:String>
+    <sys:String x:Key="Str_History_Summary">{0} افزوده، {1} موجود نیست، {2} تغییریافته</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">تغییرات</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">همه دستگاه‌ها</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">{0} دستگاه در این اسکن</sys:String>
+    <sys:String x:Key="Str_TT_Topology">تغییر وضعیت نمایش توپولوژی شبکه</sys:String>
+    <sys:String x:Key="Str_Topology_Network">شبکه محلی</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">اتصال استنباطی</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">برای افزودن دستگاه‌های کشف‌شده، شبکه را اسکن کنید.</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">فیلتر دستگاه‌ها...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">صادر کردن به‌صورت CSV</sys:String>
+    <sys:String x:Key="Str_Export_Html">صادر کردن به‌صورت HTML</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">صادر کردن توپولوژی به‌صورت PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">صادر کردن به‌صورت PNG شفاف</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">صادر کردن به JPG</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">صادر کردن به HTML</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">صادر کردن کارت‌ها به‌صورت PNG</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">صادر کردن نشست به TXT</sys:String>
+    <sys:String x:Key="Str_Filter_Text">فایل متنی</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">تصویر JPEG</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">صادر کردن سرویس‌ها به‌صورت CSV</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">نشانی IP</sys:String>
+    <sys:String x:Key="Str_Col_Host">نام میزبان</sys:String>
+    <sys:String x:Key="Str_Col_Mac">نشانی MAC</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">سازنده</sys:String>
+    <sys:String x:Key="Str_Col_Type">نوع</sys:String>
+    <sys:String x:Key="Str_Col_Ports">پورت‌های باز</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">اسکن دوباره IP</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">اسکن دوباره IPها</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">کپی نشانی IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">کپی نشانی MAC</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">کپی نام میزبان</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">باز کردن در مرورگر</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">SSH با حساب...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">تعیین نوع دستگاه</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">حذف تعیین دستی</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">دسترسی</sys:String>
+    <sys:String x:Key="Str_Access_None">هیچ پورت بازی ثبت نشده است</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">کپی نشانی</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">پاسخ داد: {0}</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">ورود می‌خواهد</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">ورود می‌خواهد ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">صفحه ورود</sys:String>
+    <sys:String x:Key="Str_Access_Banner">بنر دریافت شد</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">پورت باز است</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">وب‌سرور در این نشانی با HTTP {0} پاسخ داد.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">اطلاعات ورود خواست. KillerScan چیزی ارسال نکرد.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">این صفحه فیلد گذرواژه دارد، پس صفحه ورود است. معلوم نیست ورود موفق شود یا نه.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">معلوم نیست ورود لازم باشد یا نه.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">سرور SSH بنر خود را فرستاد. هیچ ورودی امتحان نشد.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">پورت اتصال را پذیرفت. پروتکل از روی شماره پورت حدس زده می‌شود.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">دیده شده: {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">هیچ برنامه‌ای این پروتکل را باز نمی‌کند، بنابراین کلیک کردن نشانی را کپی می‌کند.</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">چرا این نوع؟</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">اطمینان کم</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">اطمینان متوسط</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">اطمینان زیاد</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">تعیین دستی</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">مدرکی ثبت نشده</sys:String>
+    <sys:String x:Key="Str_Rec_None">برای این دستگاه هیچ مدرکی ثبت نشده است.</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">مدارک</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">گزینه‌های محتمل دیگر</sys:String>
+    <sys:String x:Key="Str_Rec_More">و {0} مورد دیگر</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">نوع دیگری امتیازی نزدیک به این نوع گرفت، بنابراین اطمینان کاهش یافت.</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">نتیجه خودکار: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">اطمینان نشان می‌دهد مدارک تا چه حد با نوع تطابق دارند. این یک احتمال نیست و هر دستگاهی می‌تواند درباره خودش هر چیزی گزارش کند.</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">نام</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">سازنده MAC</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">پورت‌های باز</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">صفحه وب</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">گواهی TLS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">بنر SSH</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">نام NetBIOS</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">سرویس mDNS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">سرور UPnP</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows از آن به‌عنوان دروازه پیش‌فرض استفاده می‌کند</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows از آن به‌عنوان دروازه پیش‌فرض و سرور DNS استفاده می‌کند</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">نشانی MAC خصوصی (تصادفی) و تعداد کمی پورت باز، که معمولاً مربوط به تلفن‌ها و تبلت‌هاست</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">پورت 22 (SSH) باز است</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">پورت‌های اشتراک فایل Windows یا دسکتاپ راه دور باز هستند</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">یک پورت وب باز است</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">نشانی MAC یک سازنده رایانه و بدون پورت باز، که معمولاً مربوط به رایانه در حالت خواب است</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">در شبکه پاسخ می‌دهد اما پورت بازی ندارد، که معمولاً مربوط به دستگاه‌های خانه هوشمند است</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">چیزی برای شناسایی پیدا نشد</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">پورت باز دارد اما هیچ‌کدام با نوع شناخته‌شده‌ای مطابقت ندارد</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">اتصال به {0} از طریق SSH</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">حسابی که با آن وارد می‌شوید. KillerScan آن را برای این دستگاه به خاطر می‌سپارد، بنابراین فقط یک بار پرسیده می‌شود. برای اینکه کلاینت SSH تصمیم بگیرد، آن را خالی بگذارید.</sys:String>
+    <sys:String x:Key="Str_Ssh_User">نام کاربری</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">اتصال</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">لغو</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">تیره</sys:String>
+    <sys:String x:Key="Str_Theme_Light">روشن</sys:String>
+    <sys:String x:Key="Str_Theme_Black">سیاه</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">Blood</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">Greed</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotic</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasm</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">Decay</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">Sepulchre</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">Mourning</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">Film Grain</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">نسخه</sys:String>
+    <sys:String x:Key="Str_About_Publisher">ناشر</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">اثر انگشت</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 فایل EXE</sys:String>
+    <sys:String x:Key="Str_About_Db">پایگاه داده سازندگان</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">به‌روزرسانی از آخرین رجیستری‌ها</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">بستن به سینی سیستم</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">وقتی این گزینه روشن باشد، با بستن پنجره، برنامه در ناحیه اعلان‌ها در حال اجرا می‌ماند.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">باز کردن {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">خروج</sys:String>
+    <sys:String x:Key="Str_About_DbHint">از فهرست OUI در Wireshark.</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} مورد</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">به‌روزرسانی در {0}</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">همراه برنامه</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">پیمایش ARP + IP همراه با جست‌وجوی سازنده، دسته‌بندی دستگاه و خروجی HTML با طرح زمینه و قابل مرتب‌سازی. </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> ابزار.</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">در حال کشف میزبان‌ها در {0}...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">در حال تعیین {0} نشانی MAC...</sys:String>
+    <sys:String x:Key="Str_St_Probing">در حال بررسی {0} میزبان فعال...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">در حال تعیین نام {0} میزبان...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">اسکن کامل شد - {0} دستگاه پیدا شد</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">اسکن کامل شد - {0} دستگاه پیدا شد</sys:String>
+    <sys:String x:Key="Str_St_Ready">آماده</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">اسکن لغو شد</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">در حال اسکن عمیق {0} ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">اسکن دوباره کامل شد - {0} میزبان به‌روز شد</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">اسکن دوباره پایان یافت - {0} از {1} میزبان به‌روز شد، {2} پاسخ ندادند</sys:String>
+    <sys:String x:Key="Str_St_Exported">صادر شد به {0}</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">تعیین دستی انجام شد: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">تعیین دستی برای {0} حذف شد</sys:String>
+    <sys:String x:Key="Str_St_AppSize">اندازه برنامه {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">هدف معتبر نیست: "{0}" - از 192.168.1.0/24، 192.168.1.7 یا 192.168.1.10-50 استفاده کنید و موارد را با ویرگول جدا کنید</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">این {0} نشانی است - برای یک اسکن بیش از حد زیاد است (حداکثر {1}). محدوده را کوچک‌تر کنید یا آن را در چند بخش اسکن کنید.</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">یک زیرشبکه، نشانی یا محدوده برای اسکن وارد کنید</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">قابل حمل</sys:String>
+    <sys:String x:Key="Str_TT_Portable">حالت قابل حمل - نصب KillerScan</sys:String>
+    <sys:String x:Key="Str_InstallBtn">نصب KillerScan</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">نصب برای همه کاربران (نیازمند مدیر)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">در Program Files برای همه حساب‌های این رایانه نصب می‌شود. Windows اجازه می‌خواهد.</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">KillerScan در نمایه کاربری شما نصب شود؟</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">KillerScan برای همه کاربران این رایانه نصب شود؟</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan از قبل برای همه کاربران این رایانه نصب شده است، بنابراین این کار همان نسخه را به‌روز می‌کند. Windows اجازه می‌خواهد.</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">نصب لغو شد</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">بازیابی</sys:String>
+    <sys:String x:Key="Str_Sys_Move">انتقال</sys:String>
+    <sys:String x:Key="Str_Sys_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">زبانه‌ها در نوار عنوان</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">کوچک کردن</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">بزرگ کردن</sys:String>
+    <sys:String x:Key="Str_Sys_Close">بستن</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">میان‌برهای صفحه‌کلید (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">نمایش تاریخچه اسکن</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">پنهان کردن تاریخچه اسکن</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">میان‌برهای صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">فهرست</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">راهنمای کامل و آموزش‌ها به‌صورت آنلاین</sys:String>
+    <sys:String x:Key="Str_KS_Views">نماها</sys:String>
+    <sys:String x:Key="Str_KS_Scan">اسکن</sys:String>
+    <sys:String x:Key="Str_KS_Device">دستگاه‌ها</sys:String>
+    <sys:String x:Key="Str_KS_Topology">توپولوژی</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">نوار ابزار</sys:String>
+    <sys:String x:Key="Str_KS_App">برنامه</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">شروع یا توقف اسکن</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">لغو اسکن یا بستن این پنجره</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">اسکن عمیق دوباره میزبان‌های انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">رفتن به کادر زیرشبکه</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">انتخاب همه دستگاه‌ها</sys:String>
+    <sys:String x:Key="Str_Sc_Export">ذخیره دستگاه‌ها به‌صورت CSV</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">باز کردن دستگاه انتخاب‌شده در مرورگر</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">Ping دستگاه انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">باز کردن دسکتاپ راه دور به دستگاه انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">اتصال به دستگاه انتخاب‌شده از طریق SSH</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">انتخاب حساب SSH و اتصال</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">کپی نشانی IP انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">کپی نشانی MAC انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">کپی نام میزبان انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">باز کردن همه کنش‌ها برای دستگاه انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">بزرگ‌تر کردن برنامه</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">کوچک‌تر کردن برنامه</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">بازنشانی اندازه برنامه</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">جابه‌جایی پنجره</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">تغییر اندازه پنجره از نزدیک‌ترین لبه یا گوشه</sys:String>
+    <sys:String x:Key="Str_Sc_Help">نمایش یا پنهان کردن میان‌برهای صفحه‌کلید</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">نمایش دستگاه‌ها</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">نمایش ترمینال</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">نمایش دستگاه انتخاب‌شده در Keep Alive</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">برش</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">کپی</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">چسباندن</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">انتخاب همه</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">کنش‌ها</sys:String>
+    <sys:String x:Key="Str_Card_Browser">مرورگر</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">عیب‌یابی</sys:String>
+    <sys:String x:Key="Str_Card_Devices">{0} دستگاه</sys:String>
+    <sys:String x:Key="Str_Card_Services">{0} سرویس</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">نقطه پایانی</sys:String>
+    <sys:String x:Key="Str_Card_Port">پورت</sys:String>
+    <sys:String x:Key="Str_Card_Open">باز کردن</sys:String>
+    <sys:String x:Key="Str_Card_Edit">ویرایش</sys:String>
+    <sys:String x:Key="Str_Card_Export">صادر کردن</sys:String>
+    <sys:String x:Key="Str_Card_Details">جزئیات</sys:String>
+    <sys:String x:Key="Str_Card_Rename">تغییر نام</sys:String>
+    <sys:String x:Key="Str_Card_Check">بررسی</sys:String>
+    <sys:String x:Key="Str_Card_Reset">بازنشانی</sys:String>
+    <sys:String x:Key="Str_Card_Remove">حذف</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">کپی همه</sys:String>
+    <sys:String x:Key="Str_Card_Clear">پاک کردن</sys:String>
+    <sys:String x:Key="Str_Sc_About">باز کردن پنجره درباره</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">اندازه برنامه با چرخ ماوس روی نام برنامه هم تغییر می‌کند.</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">برای پیش‌نمایش یک لایه، Ctrl / Shift / Alt را نگه دارید</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">درباره KillerScan</sys:String>
+    <sys:String x:Key="Str_TT_About">درباره KillerScan</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">معروف به </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(امضا نشده یا زنجیره ناموفق بود)</sys:String>
+    <sys:String x:Key="Str_About_Computing">در حال محاسبه...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">حساب SSH</sys:String>
+    <sys:String x:Key="Str_Btn_Install">نصب</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- میان‌بر منوی Start</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- در Add/Remove Programs نمایش داده می‌شود</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">در حال بررسی داده‌های جدیدتر سازندگان...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">در حال دانلود داده‌های سازندگان...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">در حال امتحان منبع جایگزین...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">به‌روزرسانی ناموفق بود - دانلود مسدود یا خالی بود. فهرست شما تغییری نکرد.</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">جدیدترین داده {0} مورد داشت، کمتر از {1} مورد فعلی شما. فهرست شما نگه داشته شد.</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">پایگاه داده از قبل به‌روز است ({0} مورد).</sys:String>
+    <sys:String x:Key="Str_Db_Updated">به {0} مورد به‌روز شد.</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">ذخیره پایگاه داده ممکن نشد: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">به‌روزرسانی ناموفق بود: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">به‌روزرسانی دانلودشده تأیید نشد و کنار گذاشته شد. چیزی نصب نشد.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">به‌روزرسانی شروع نشد.&#10;{0}&#10;&#10;صفحه نسخه‌ها باز شود تا خودتان آن را دانلود کنید؟</sys:String>
+    <sys:String x:Key="Str_About_Downloading">در حال دانلود...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">{0} {1} دانلود و نصب شود؟</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">برنامه بسته می‌شود و به‌طور خودکار دوباره باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">بررسی به‌روزرسانی هنگام شروع</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">نمایش میان‌برها در منوها</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} در دسترس است</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">می‌خواهید اکنون آن را دانلود و نصب کنید؟ برنامه بسته می‌شود و به‌طور خودکار دوباره باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">به‌روزرسانی</sys:String>
+    <sys:String x:Key="Str_About_NotNow">فعلاً نه</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">همیشه هنگام شروع بررسی شود</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">تداخل نصب</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan دو بار نصب شده است. نسخه کاربری دیگر اکنون حذف شود؟
+
+تنظیمات شما حذف نخواهد شد.</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan دو بار نصب شده است. نسخه همه‌کاربران دیگر اکنون حذف شود؟
+
+تنظیمات شما حذف نخواهد شد.</sys:String>
+    <sys:String x:Key="Str_Install_Failed">نصب ناموفق بود:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">حذف نصب</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">KillerScan از این رایانه حذف نصب شود؟</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">حذف نصب نتوانست دسترسی مدیر را درخواست کند:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan حذف نصب شد.</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan هنوز باز است. همه پنجره‌های KillerScan را ببندید، سپس «تلاش دوباره» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">تلاش دوباره</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">نسخه همه‌کاربران KillerScan در پنجره یا نشست دیگری باز است، بنابراین حذف نشد. آن را ببندید و KillerScan را دوباره اجرا کنید.</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">نسخه همه‌کاربران KillerScan حذف نشد (خطای {0}).</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">خطای صادر کردن: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">خطای اسکن: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">فایل CSV</sys:String>
+    <sys:String x:Key="Str_Filter_Html">گزارش HTML</sys:String>
+    <sys:String x:Key="Str_Filter_Png">تصویر PNG</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">Ethernet</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(تصادفی)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">طرح زمینه</sys:String>
+    <sys:String x:Key="Str_Rep_Title">گزارش KillerScan</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">رنگ تأکید</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">زیرشبکه</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">اسکن‌شده</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">دستگاه</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">به‌روزرسانی بعدی</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">به‌روزرسانی ناقص</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">تولیدشده توسط</sys:String>
+    <sys:String x:Key="Str_Accent_Red">قرمز</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">نارنجی</sys:String>
+    <sys:String x:Key="Str_Accent_Green">سبز</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">سبز‌آبی</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">آبی</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">بنفش</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">زرد</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">سرخابی</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">روتر</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">روتر/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">سوئیچ/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">شبکه</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">سرور</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">چاپگر</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">تلویزیون هوشمند</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">پخش‌کننده رسانه</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">دستگاه Apple</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">موبایل</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">دوربین</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">هایپروایزر</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">سرور DNS</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">دستگاه وب</sys:String>
+    <sys:String x:Key="Str_Dev_Other">سایر</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">ناشناخته</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">باز کردن</sys:String>
+    <sys:String x:Key="Str_Btn_Save">ذخیره</sys:String>
+    <sys:String x:Key="Str_Btn_Select">انتخاب</sys:String>
+    <sys:String x:Key="Str_Col_Modified">تاریخ تغییر</sys:String>
+    <sys:String x:Key="Str_Col_Name">نام</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">نام</sys:String>
+    <sys:String x:Key="Str_Col_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">همه فایل‌ها</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">نام فایل:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">نوع فایل:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">هیچ مورد منطبق با نوع فایل فعلی اینجا نیست.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">پیش‌نمایشی در دسترس نیست</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">این فایل وجود ندارد.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">این پوشه وجود ندارد.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">یک نام فایل یا مسیر معتبر وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">{0} جایگزین شود؟</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">جایگزینی</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">پیش‌نمایش</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">سنجاق کردن به مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">حذف از مکان‌ها</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">میز کار</sys:String>
+    <sys:String x:Key="Str_QA_Documents">اسناد</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">بارگیری‌ها</sys:String>
+    <sys:String x:Key="Str_QA_Home">خانه</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">تصاویر</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} پوشه، {1} فایل</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">مکان‌های اخیر</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">نمایش موارد پنهان و سیستمی</sys:String>
+    <sys:String x:Key="Str_TT_Up">یک پوشه بالاتر</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">نمای جزئیات</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">نمای نمادها</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">نمای فهرست</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">تغییر نام دستگاه</sys:String>
+    <sys:String x:Key="Str_Rename_Label">نام:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">ذخیره</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">پاک کردن نام دستی</sys:String>
+    <sys:String x:Key="Str_Trust_Device">دستگاه تأییدشده</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">سبز: تأییدشده. کهربایی: جدید نسبت به خط پایه این مکان. خاکستری: شناخته‌شده، تأییدنشده.</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">خط پایه قابل اعتماد با {0} دستگاه ایجاد شد.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">خط پایه تنظیم شد: اکنون {0} دستگاه شناخته‌شده است. هنوز هیچ‌کدام تأیید نشده‌اند.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">خط پایه تنظیم شد: اکنون {0} دستگاه شناخته‌شده است. هنوز تأیید نشده است.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">هشدار: {0} دستگاه ناشناس پیدا شد.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">هشدار: {0} دستگاه ناشناس پیدا شد.</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">جدید نسبت به خط پایه این مکان:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">و {0} مورد دیگر</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">برای تأیید یک دستگاه، روی آن راست‌کلیک کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_Title">مکان</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">اسکن موقت</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">تخصیص‌نیافته</sys:String>
+    <sys:String x:Key="Str_Loc_New">مکان جدید...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">مکان جدید</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ جدید</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">اسکن‌های ذخیره‌شده</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">ذخیره اسکن</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">سنجاق</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">خانه</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">دفتر</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">فروشگاه</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">مدرسه</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">اتاق سرور</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">ابر</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">نقطه Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">ویرایش مکان...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">مدیریت مکان‌ها...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">مکان‌ها</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (فعلی)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">رفتن به این مکان</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">حذف مکان...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">حذف مکان</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">{0} حذف شود؟ اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه آن از KillerScan خارج می‌شوند. فایل‌ها در پوشه «deleted» مکان‌ها نگه داشته می‌شوند، بنابراین قابل بازیابی‌اند.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">حذف</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">حذف اسکن</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">اسکن ذخیره‌شده‌ای با نام {0} از قبل وجود دارد. نام دیگری انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">پیش از تغییر مکان، اسکن را متوقف کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} در پنجره دیگری حذف شد. برای نگه داشتن این نتایج، «ذخیره نتایج در مکان» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">این فایل مکان بزرگ‌تر از {0} مگابایت است، که بیش از حد مجاز KillerScan برای درون‌ریزی است.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">این نتایج دور انداخته شوند؟</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">نتایج این اسکن موقت در هیچ جا ذخیره نشده‌اند. تغییر مکان آن‌ها را پاک می‌کند. برای نگه داشتن آن‌ها، به‌جای آن «ذخیره نتایج در مکان» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">دور انداختن</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">مکان‌ها راه‌اندازی نشدند، بنابراین KillerScan مانند قبل از دستگاه‌ها، اسکن‌های ذخیره‌شده و تاریخچه موجود شما استفاده می‌کند.&#10;&#10;{0}&#10;&#10;چیزی تغییر نکرد یا حذف نشد. KillerScan دفعه بعد که شروع شود دوباره تلاش می‌کند.</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">یادداشت‌ها (Ctrl+Enter ذخیره می‌کند)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">روتر (MAC دروازه):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">هنوز هیچ. با ذخیره یک اسکن در اینجا، روتر آن به خاطر سپرده می‌شود.</sys:String>
+    <sys:String x:Key="Str_Loc_Export">صادر کردن مکان...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">نام، یادداشت‌ها، اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها، دستگاه‌های شناخته‌شده، نوع دستگاه‌ها و تاریخچه این مکان را در یک فایل ذخیره می‌کند که می‌توانید آن را در رایانه دیگری درون‌ریزی کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">صادر کردن</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">شامل نام‌های کاربری SSH به‌خاطرسپرده‌شده (گذرواژه‌ها هرگز ذخیره نمی‌شوند)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">درون‌ریزی مکان...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">مکان {0} درون‌ریزی شد.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">مکان درون‌ریزی نشد. چیزی افزوده نشد.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">مکان KillerScan</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">دروازه این شبکه در {0} دیده شده بود. به آن مکان بروید؟</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">دروازه این شبکه در بیش از یک مکان دیده شده بود: {0}. یکی را از دکمه مکان انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">رفتن</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">بستن</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">مبدل شبکه متصل نیست</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">این اسکن برای استفاده از {0} تنظیم شده است که متصل نیست. به‌جای آن با مبدلی که Windows انتخاب می‌کند اسکن شود؟</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0} در شبکه {1} ({2}) نیست و Windows آن را از طریق {1} مسیریابی نمی‌کند. برای اسکن آن، در «مبدل شبکه» گزینه «خودکار» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Rep_Location">مکان</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">مبدل</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">ذخیره نتایج در مکان</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">اسکن موقت، ذخیره نشده. برای نگه داشتن آن «ذخیره اسکن» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} در پنجره دیگری حذف شد، بنابراین چیزی منتقل نشد. مکان دیگری انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">چیزی منتقل نشد، زیرا حد تاریخچه ({0}) این اسکن را بلافاصله حذف می‌کرد. آن حد را بالا ببرید یا در مکان دیگری ذخیره کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">همه چیز در {0} ذخیره نشد، بنابراین نتایج همین‌جا می‌مانند. برای تکمیل، دوباره ذخیره کنید.</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">{0} دستگاه، {1} با پورت باز</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">در حال پایش {0} هدف، {1} بدون پاسخ</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} در {1}، {2} دستگاه ثبت شده</sys:String>
+    <sys:String x:Key="Str_Services_Title">سرویس‌ها</sys:String>
+    <sys:String x:Key="Str_Services_Service">سرویس</sys:String>
+    <sys:String x:Key="Str_Watch_Title">پایش اتصال</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">نشانی‌های IP (تا 16 مورد، با ویرگول جدا شوند)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">شروع</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">توقف</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">هر دو ثانیه ICMP را بررسی می‌کند. نبود پاسخ ممکن است به معنای فیلتر شدن باشد، نه قطعی.</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">1 تا 16 نشانی IP معتبر وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">پاسخ</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">بدون پاسخ</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">در انتظار</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">ارسال‌شده</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">اتلاف</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">آخرین / میانگین (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">آخرین تغییر</sys:String>
+    <sys:String x:Key="Str_Watch_Events">تغییرات اخیر</sys:String>
+    <sys:String x:Key="Str_Export_Txt">صادر کردن به‌صورت TXT</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">پاک کردن گزارش</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">کپی نشانی</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">بازنشانی آمار</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">توقف پایش این هدف</sys:String>
+    <sys:String x:Key="Str_Trace_Run">ردیابی مسیر</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">گام {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">بدون پاسخ</sys:String>
+    <sys:String x:Key="Str_Diag_Working">در حال بررسی</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">بررسی دوباره</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">برای اجرای بررسی‌ها روی آن هدف، یک کارت را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">متوقف شد</sys:String>
+    <sys:String x:Key="Str_Diag_Title">عیب‌یابی دستگاه</sys:String>
+    <sys:String x:Key="Str_Diag_Run">اجرای بررسی‌ها</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">DNS، ICMP، مسیر محلی و پورت‌های TCP رایج یا کشف‌شده قبلی را بررسی می‌کند. شکست یک بررسی ثابت نمی‌کند که دستگاه آفلاین است.</sys:String>
+    <sys:String x:Key="Str_Diag_Check">بررسی</sys:String>
+    <sys:String x:Key="Str_Diag_Result">نتیجه</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">DNS معکوس</sys:String>
+    <sys:String x:Key="Str_Diag_Match">DNS مستقیم مطابقت دارد</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">DNS مستقیم مطابقت ندارد</sys:String>
+    <sys:String x:Key="Str_Diag_Route">مسیر محلی</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">رابط: {0}؛ گام بعدی: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">در همان پیوند</sys:String>
+    <sys:String x:Key="Str_Diag_Open">متصل</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">بدون پاسخ یا اتصال رد شد</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">در دسترس نیست</sys:String>
+    <sys:String x:Key="Str_Diag_Select">ابتدا یک دستگاه را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Diag_Error">بررسی‌ها نتوانستند کامل شوند.</sys:String>
+    <sys:String x:Key="Str_Diag_Time">زمان بررسی</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">شروع دوباره نتایج قبلی را پاک می‌کند.</sys:String>
+    <sys:String x:Key="Str_Watch_Add">پایش دستگاه</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">اسکن جدید</sys:String>
+    <sys:String x:Key="Str_View_Devices">دستگاه‌ها</sys:String>
+    <sys:String x:Key="Str_View_Topology">توپولوژی</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">پایش اتصال</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">ترمینال</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">زبانه‌ها در بالا</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">زبانه‌ها در پایین</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">ترمینال نتوانست این مقدار ورودی را یک‌جا بپذیرد، بنابراین ارسال نشد.</sys:String>
+    <sys:String x:Key="Str_Term_Copy">کپی</sys:String>
+    <sys:String x:Key="Str_Term_Paste">چسباندن</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">انتخاب همه</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">کپی همه</sys:String>
+    <sys:String x:Key="Str_Term_Clear">پاک کردن</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">چیزی در ترمینال در حال اجراست. متوقف شود و به‌جای آن {0} شروع شود؟</sys:String>
+    <sys:String x:Key="Str_Term_Replace">توقف و شروع</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">چند خط چسبانده شود؟</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">این متن {0} خط دارد. اگر اینجا چسبانده شود، هر خط به‌محض رسیدن اجرا می‌شود.</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">برای توقف Esc بزنید</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">تقسیم پنجره‌ها</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">انتقال به پنجره دیگر</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">بستن زبانه</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">زبانه بعدی</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">باز کردن در زبانه</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">باز کردن در کنار</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">باز کردن در پنجره جداگانه</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">فرایند پایان یافت ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">ترمینال شروع نشد: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">کپی در کلیپ‌بورد ممکن نشد. دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_KS_Base">پایه</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">سرعت دانلود، آپلود و تأخیر را در حالت بار اندازه‌گیری کنید.</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">برای شروع Enter و برای لغو Esc بزنید.</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">CLI آزمون سرعت Ookla نصب نشده است.</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan می‌تواند آن را از install.speedtest.net دانلود کند (حدود 4 مگابایت)، یا به‌جای آن آزمون توان عملیاتی HTTP خودش را اجرا کند که چیزی نصب نمی‌کند.</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">CLI اوکلا دانلود شود؟ (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">دانلود ناموفق بود: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">سرور</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ISP</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">تأخیر</sys:String>
+    <sys:String x:Key="Str_Speed_Download">دانلود</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">آپلود</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">لرزش تأخیر</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">آزمون توان عملیاتی HTTP داخلی در حال اجراست. این اعداد تقریبی‌اند و نتیجه رسمی speedtest.net نیستند.</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">بدون پاسخ</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">آزمون نتوانست کامل شود: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">نشانی URL سرور آزمون</sys:String>
+    <sys:String x:Key="Str_Speed_Start">شروع آزمون</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">توقف آزمون</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">تأخیر بی‌بار</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">تأخیر در حالت بار</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">نشانی URL یک سرور آزمون وارد کنید، سپس آزمون را شروع کنید. ممکن است تا 6 GiB انتقال دهد.</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">در حال گرم شدن</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">آزمون کامل شد</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">آزمون لغو شد</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">به سقف داده رسید؛ مدت اندازه‌گیری کوتاه شد.</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">کپی نتایج</sys:String>
+    <sys:String x:Key="Str_Speed_Error">آزمون ناموفق بود: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">نشانی URL یک سرور آزمون HTTPS وارد کنید.</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">اتصال‌ها</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">منتقل‌شده</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">اندازه‌گیری نشد</sys:String>
+    <sys:String x:Key="Str_Speed_Run">در حال آزمون</sys:String>
+    <sys:String x:Key="Str_Speed_Native">توان عملیاتی و تأخیر رفت‌وبرگشت HTTP تا سرور انتخاب‌شده را اندازه می‌گیرد. نتایج به آن مسیر و سرور بستگی دارند.</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">سرور آزمون به‌موقع پاسخ نداد.</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">اتصال به سرور آزمون ممکن نشد.</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">سرور آزمون نتوانست اتصال امن برقرار کند.</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">سرور آزمون مشغول است. بعداً دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">سرور آزمون پاسخ نامعتبری برگرداند.</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare آزمون را با یک چالش امنیتی مسدود کرد.</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">جزئیات: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">انتقال ناموفق بود. اتصال خود را بررسی کنید و دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">کپی نتایج ممکن نشد. دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">چیزی در ترمینال در حال اجراست. متوقف شود و به‌جای آن آزمون سرعت اجرا شود؟</sys:String>
+    <sys:String x:Key="Str_Term_Font">قلم و اندازه</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">تنظیمات توپولوژی</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">الگو</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">جهت</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">اندازه جعبه</sys:String>
+    <sys:String x:Key="Str_Topology_Font">قلم</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">اندازه قلم</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">سلسله‌مراتبی</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">شعاعی</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">از بالا به پایین</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">از چپ به راست</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">از پایین به بالا</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">از راست به چپ</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">حلقه‌ای</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">شبکه‌ای</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">چیدمان بر اساس نقش</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">چیدمان بر اساس نوع</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">چیدمان بر اساس IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">چیدمان بر اساس سازنده</sys:String>
+    <sys:String x:Key="Str_Topology_Default">پیش‌فرض</sys:String>
+    <sys:String x:Key="Str_Topology_Links">نمایش اتصال‌ها</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">سبک خط</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">مستقیم</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">خمیده</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">بازنشانی تنظیمات توپولوژی</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">ستون</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">پنهان کردن ستون</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">بازنشانی عرض</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">بازنشانی ستون‌ها</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">ستون‌ها</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">کپی نقطه پایانی</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">کپی نام سرویس</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">کپی پورت</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">مقایسه با {0}</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">کپی جزئیات ذخیره‌شده دستگاه</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">تغییر نمای تاریخچه</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">منوی زمینه</sys:String>
+    <sys:String x:Key="Str_History_Settings">تنظیمات تاریخچه</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">نمایش همه مکان‌ها</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">نگه داشتن اسکن‌ها به مدت</sys:String>
+    <sys:String x:Key="Str_History_Days">روز</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">نگه داشتن آخرین</sys:String>
+    <sys:String x:Key="Str_History_Scans">اسکن</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">ذخیره همه اسکن‌ها</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">1 تا 36500 روز یا یک تعداد مثبت اسکن وارد کنید.</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">این کار {0} اسکن ذخیره‌شده را برای همیشه حذف می‌کند. این تنظیمات اعمال شوند؟</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">ذخیره تنظیمات تاریخچه ممکن نشد: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">مقایسه اسکن: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">حذف اسکن‌ها</sys:String>
+    <sys:String x:Key="Str_History_Rename">تغییر نام اسکن...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">پیمایش به بالا</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">ماه قبل</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">ماه بعد</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">پیمایش به پایین</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">پیمایش به چپ</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">پیمایش به راست</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">صفحه بالا</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">صفحه پایین</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">صفحه چپ</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">صفحه راست</sys:String>
+    <sys:String x:Key="Str_SaveFailed">ذخیره تغییرات ممکن نشد. آن‌ها همچنان برای این نشست در دسترس‌اند. دوباره ذخیره شود؟&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">اسکن ناقص</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">تنظیمات اسکن</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">گزینه‌های اسکن</sys:String>
+    <sys:String x:Key="Str_Options_Detail">برای این زبانه اعمال می‌شود؛ همراه نمایه‌ها ذخیره می‌شود. بررسی‌های کمتر ممکن است نتایج را کم کند. HTTP، TLS و SSH به اسکن پورت نیاز دارند؛ SNMP و NetBIOS نیاز ندارند.</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">بازگرداندن پیش‌فرض‌ها (همه فعال)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">خواندن حافظه نهان همسایه‌ها</sys:String>
+    <sys:String x:Key="Str_Options_arp">تعیین MAC از طریق ARP</sys:String>
+    <sys:String x:Key="Str_Options_icmp">کشف ICMP و TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">کشف جایگزین TCP</sys:String>
+    <sys:String x:Key="Str_Options_dns">DNS معکوس تأییدشده (و پاک کردن حافظه نهان DNS محلی)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">غنی‌سازی با mDNS</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">غنی‌سازی با SSDP</sys:String>
+    <sys:String x:Key="Str_Options_ports">اسکن پورت TCP</sys:String>
+    <sys:String x:Key="Str_Options_http">عنوان و سرور HTTP/HTTPS</sys:String>
+    <sys:String x:Key="Str_Options_tls">جزئیات گواهی TLS</sys:String>
+    <sys:String x:Key="Str_Options_ssh">بنر SSH</sys:String>
+    <sys:String x:Key="Str_Options_snmp">توضیحات SNMP</sys:String>
+    <sys:String x:Key="Str_Options_netbios">نام NetBIOS</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">اسکن عمیق: اثر انگشت پورت‌های ناشناخته (هرگز پورت‌های چاپگر)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">مبدل شبکه</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">خودکار (Windows انتخاب می‌کند)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">برای حرکت در جدول از کلیدهای جهت‌نما استفاده کنید.</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">راست</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">چپ</sys:String>
+    <sys:String x:Key="Str_Sidebar">نوار کناری</sys:String>
+    <sys:String x:Key="Str_Card_Delete">حذف</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">حذف اسکن</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">حافظه نهان</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">پورت‌های TCP</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">پورت‌های ناشناخته</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">یافتن</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">پورت‌ها</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">نام‌ها</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">عمیق</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">همه روشن</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">روشن کردن همه بررسی‌ها، از جمله پورت‌های ناشناخته</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">کشف</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">فقط کشف: یافتن دستگاه‌ها بدون بررسی آن‌ها</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">{0} اسکن ذخیره‌شده</sys:String>
+    <sys:String x:Key="Str_Card_New">جدید</sys:String>
+    <sys:String x:Key="Str_Card_Import">درون‌ریزی</sys:String>
+    <sys:String x:Key="Str_Topology_Order">ترتیب</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">نوار کناری</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">سمت</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">زبانه‌های فضای کار</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">قرار دادن</sys:String>
+    <sys:String x:Key="Str_Layout_Top">بالا</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">پایین</sys:String>
+    <sys:String x:Key="Str_History_Show">نمایش</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">این مکان</sys:String>
+    <sys:String x:Key="Str_History_AllShort">همه مکان‌ها</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">پوشه جدید (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">پوشه جدید</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">یک نام برای پوشه تایپ کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">نام پوشه نمی‌تواند شامل هیچ‌یک از این نویسه‌ها باشد: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows این نام را رزرو کرده است. نام دیگری انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">نام پوشه نمی‌تواند به نقطه یا فاصله ختم شود.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">این نام بسیار طولانی است. حداکثر 255 نویسه استفاده کنید.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">از قبل یک پوشه یا فایل با این نام اینجا وجود دارد.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">پوشه ایجاد نشد:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">اقدام‌های سریع</sys:String>
+    <sys:String x:Key="Str_Card_Customize">سفارشی‌سازی این کارت</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">انجام شد</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">بازنشانی به پیش‌فرض</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">بازنشانی</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">پنهان</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">برای پنهان کردن، یک کاشی را به اینجا بکشید</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">همیشه نمایان</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}، جایگاه {1} از {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">تازه‌های {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">متوجه شدم</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">امنیت</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">رفع‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">تغییریافته</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">افزوده‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">حذف‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">منسوخ‌شده</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">نمایش فهرست تغییرات پس از به‌روزرسانی</sys:String>
+    <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">پایگاه داده سازندگان</sys:String>
+</ResourceDictionary>

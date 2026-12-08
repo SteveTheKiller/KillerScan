@@ -90,6 +90,9 @@ namespace KillerScan.Terminal
 
         public TerminalControl()
         {
+            // A console grid draws its cells left to right; a right-to-left interface must not mirror it
+            // (Services/LayoutDirection.cs).
+            FlowDirection = FlowDirection.LeftToRight;
             _palette = TerminalPalette.For(TerminalSkin.Default);
             _buf = new TerminalBuffer(80, 25);
             _parser = new VtParser(_buf);

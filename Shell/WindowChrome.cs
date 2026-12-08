@@ -295,18 +295,29 @@ namespace KillerScan.Shell
         // transparent shadow margin, so we draw our own at the content corner and forward the
         // resize to Windows). Ported from KillerPDF. ----
         private const int WM_NCLBUTTONDOWN = 0x00A1;
-        private const int HTBOTTOMRIGHT = 17;
         private const int HTCAPTION = 2;
 
         [DllImport("user32.dll")]
         private static extern IntPtr SendMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
 
+        // In a right-to-left window the grip mirrors into the bottom-left corner and drags that one
+        // (Services/LayoutDirection.GripHitTest), as Windows' own right-to-left windows do.
         private void ResizeGrip_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (WindowState != WindowState.Normal) return;
             e.Handled = true;
+            var grip = sender as FrameworkElement ?? this;
             var hwnd = new WindowInteropHelper(this).Handle;
-            SendMessage(hwnd, WM_NCLBUTTONDOWN, new IntPtr(HTBOTTOMRIGHT), IntPtr.Zero);
+            SendMessage(hwnd, WM_NCLBUTTONDOWN, new IntPtr(Services.LayoutDirection.GripHitTest(grip.FlowDirection)), IntPtr.Zero);
+        }
+
+        /// <summary>The grip's diagonal cursor follows its corner. Read on every hover, so it follows a
+        /// language switch without the window reopening.</summary>
+        private void ResizeGrip_QueryCursor(object sender, System.Windows.Input.QueryCursorEventArgs e)
+        {
+            if (sender is not FrameworkElement grip) return;
+            e.Cursor = Services.LayoutDirection.GripCursor(grip.FlowDirection);
+            e.Handled = true;
         }
 
         // Lets the scan toolbar act like the title bar for dragging: interactive controls

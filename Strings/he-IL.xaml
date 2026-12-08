@@ -1,0 +1,811 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Hebrew (he-IL) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">סורק רשת</sys:String>
+    <sys:String x:Key="Str_TT_Language">שפה</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">גללו מעל הלוגו כדי לשנות את גודל היישום</sys:String>
+    <sys:String x:Key="Str_TT_Theme">ערכת נושא</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">הצגה או הסתרה של המתאם ומהירות הקישור</sys:String>
+    <sys:String x:Key="Str_Light_Idle">עדיין לא נסרק דבר</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">סורק</sys:String>
+    <sys:String x:Key="Str_Light_Deep">סריקה מעמיקה פועלת</sys:String>
+    <sys:String x:Key="Str_Light_Done">הסריקה הסתיימה</sys:String>
+    <sys:String x:Key="Str_TT_Export">ייצוא</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">ערכת נושא</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">הדגשה</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">רשת משנה</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">סריקה</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">סריקה מעמיקה</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">מקומי</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">שער</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">עצירה</sys:String>
+    <sys:String x:Key="Str_Status_Ready">מוכן - נטענו {0} יצרני OUI</sys:String>
+    <sys:String x:Key="Str_Count_Found">נמצאו {0} מכשירים</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">נמצא מכשיר אחד ({0})</sys:String>
+    <sys:String x:Key="Str_Count_Shown">מוצגים {0} מתוך {1}</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">מכשירים שהתגלו</sys:String>
+    <sys:String x:Key="Str_Topology_Title">טופולוגיית רשת</sys:String>
+    <sys:String x:Key="Str_Topology_Role">תפקיד</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">סידור הטופולוגיה לפי</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">מעבר בין סידורי הטופולוגיה</sys:String>
+    <sys:String x:Key="Str_History_Title">היסטוריית סריקות</sys:String>
+    <sys:String x:Key="Str_History_Empty">עדיין אין סריקות שהסתיימו.</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">לא ניתן היה לקרוא את היסטוריית הסריקות. הקובץ לא שונה.</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed">לא ניתן היה לקרוא את היסטוריית הסריקות, ולכן היא לא מוצגת וסריקות חדשות לא נוספות אליה.&#10;&#10;{0}&#10;&#10;הקובץ לא שונה: {1}&#10;סגרו חלונות KillerScan אחרים, או העבירו את הקובץ הצידה כדי להתחיל היסטוריה חדשה. לנסות שוב?</sys:String>
+    <sys:String x:Key="Str_History_Change">שינוי</sys:String>
+    <sys:String x:Key="Str_History_Added">נוסף</sys:String>
+    <sys:String x:Key="Str_History_Removed">חסר</sys:String>
+    <sys:String x:Key="Str_History_Changed">שונה</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">זו הסריקה הראשונה של היעד הזה. כל המכשירים חדשים.</sys:String>
+    <sys:String x:Key="Str_History_Summary">נוספו {0}, חסרים {1}, שונו {2}</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">שינויים</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">כל המכשירים</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">{0} מכשירים בסריקה הזו</sys:String>
+    <sys:String x:Key="Str_TT_Topology">החלפת תצוגת טופולוגיית הרשת</sys:String>
+    <sys:String x:Key="Str_Topology_Network">רשת מקומית</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">חיבור משוער</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">סרקו את הרשת כדי להוסיף מכשירים שהתגלו.</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">סינון מכשירים...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">ייצוא כ-CSV</sys:String>
+    <sys:String x:Key="Str_Export_Html">ייצוא כ-HTML</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">ייצוא הטופולוגיה כ-PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">ייצוא כ-PNG שקוף</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">ייצוא כ-JPG</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">ייצוא כ-HTML</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">ייצוא הכרטיסים כ-PNG</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">ייצוא ההפעלה כ-TXT</sys:String>
+    <sys:String x:Key="Str_Filter_Text">קובץ טקסט</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">תמונת JPEG</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">ייצוא השירותים כ-CSV</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">כתובת IP</sys:String>
+    <sys:String x:Key="Str_Col_Host">שם מארח</sys:String>
+    <sys:String x:Key="Str_Col_Mac">כתובת MAC</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">יצרן</sys:String>
+    <sys:String x:Key="Str_Col_Type">סוג</sys:String>
+    <sys:String x:Key="Str_Col_Ports">יציאות פתוחות</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">סריקה חוזרת של ה-IP</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">סריקה חוזרת של כתובות ה-IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">העתקת כתובת IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">העתקת כתובת MAC</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">העתקת שם מארח</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">פתיחה בדפדפן</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">SSH בתור...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">קביעת סוג מכשיר</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">ניקוי העקיפה</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">גישה</sys:String>
+    <sys:String x:Key="Str_Access_None">לא תועדו יציאות פתוחות</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">העתקת כתובת</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">ענה {0}</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">מבקש כניסה</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">מבקש כניסה ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">דף כניסה</sys:String>
+    <sys:String x:Key="Str_Access_Banner">התקבל באנר</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">היציאה פתוחה</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">שרת האינטרנט ענה HTTP {0} בכתובת הזו.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">הוא ביקש פרטי כניסה. KillerScan לא שלח כלום.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">בדף יש שדה סיסמה, ולכן זה דף כניסה. לא ידוע אם כניסה תצליח.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">לא ידוע אם נדרשת כניסה.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">שרת ה-SSH שלח את הבאנר שלו. לא בוצע ניסיון כניסה.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">היציאה קיבלה חיבור. הפרוטוקול נקבע בהשערה לפי מספר היציאה.</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">נראה {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">אין יישום שפותח את הפרוטוקול הזה, ולכן לחיצה מעתיקה את הכתובת.</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">למה הסוג הזה?</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">ביטחון נמוך</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">ביטחון בינוני</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">ביטחון גבוה</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">נקבע ידנית</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">לא תועדו ראיות</sys:String>
+    <sys:String x:Key="Str_Rec_None">לא תועדו ראיות למכשיר הזה.</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">ראיות</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">אפשרי גם</sys:String>
+    <sys:String x:Key="Str_Rec_More">ועוד {0}</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">סוג אחר קיבל ניקוד קרוב לזה, ולכן רמת הביטחון הורדה.</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">תוצאה אוטומטית: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">רמת הביטחון מציינת עד כמה הראיות מתאימות לסוג. היא אינה הסתברות, ומכשיר יכול לדווח על עצמו כל דבר.</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">שם</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">יצרן MAC</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">יציאות פתוחות</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">דף אינטרנט</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">תעודת TLS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">באנר SSH</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">שם NetBIOS</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">שירות mDNS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">שרת UPnP</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows משתמשת בו כשער ברירת המחדל</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows משתמשת בו כשער ברירת המחדל וכשרת DNS</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">כתובת MAC פרטית (אקראית) ומעט יציאות פתוחות, אופייני לטלפונים וטאבלטים</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">יציאה 22 (SSH) פתוחה</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">יציאות שיתוף קבצים או שולחן עבודה מרוחק של Windows פתוחות</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">יציאת אינטרנט פתוחה</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">כתובת MAC של יצרן מחשבים וללא יציאות פתוחות, אופייני למחשב במצב שינה</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">עונה ברשת אך אין לו יציאות פתוחות, אופייני למכשירי בית חכם</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">לא נמצא דבר שמזהה אותו</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">יש לו יציאות פתוחות, אך אף אחת מהן לא תואמת לסוג מוכר</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">התחברות אל {0} באמצעות SSH</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">החשבון שאיתו נכנסים. KillerScan זוכר אותו עבור המכשיר הזה, כך ששואלים רק פעם אחת. השאירו ריק כדי שלקוח ה-SSH יחליט.</sys:String>
+    <sys:String x:Key="Str_Ssh_User">שם משתמש</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">התחברות</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">ביטול</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">כהה</sys:String>
+    <sys:String x:Key="Str_Theme_Light">בהיר</sys:String>
+    <sys:String x:Key="Str_Theme_Black">שחור</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">דם</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">חמדנות</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">כחלון</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">אקטופלזמה</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">ריקבון</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">חוסר נוחות</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">קבר</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">הזיה</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">אבל</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">גרגר פילם</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">גרסה</sys:String>
+    <sys:String x:Key="Str_About_Publisher">מפרסם</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">טביעת אצבע</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 של ה-EXE</sys:String>
+    <sys:String x:Key="Str_About_Db">מסד נתוני יצרנים</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">עדכון מהרישומים העדכניים</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">סגירה למגש המערכת</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">כשהאפשרות פעילה, סגירת החלון משאירה את האפליקציה פועלת באזור ההודעות.</sys:String>
+    <sys:String x:Key="Str_Tray_Open">פתיחת {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">יציאה</sys:String>
+    <sys:String x:Key="Str_About_DbHint">מרשימת ה-OUI של Wireshark.</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} רשומות</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">רוענן {0}</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">מצורף ליישום</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">סריקת ARP + IP עם חיפוש יצרן, סיווג מכשירים וייצוא HTML ממוין שניתן להתאמה לערכת נושא. כלי עזר מבית </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">מגלה מארחים ב-{0}...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">מפענח {0} כתובות MAC...</sys:String>
+    <sys:String x:Key="Str_St_Probing">בודק {0} מארחים פעילים...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">מפענח {0} מארחים...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">הסריקה הסתיימה - נמצאו {0} מכשירים</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">הסריקה הסתיימה - נמצא מכשיר אחד ({0})</sys:String>
+    <sys:String x:Key="Str_St_Ready">מוכן</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">הסריקה בוטלה</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">סורק לעומק את {0} ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">הסריקה החוזרת הסתיימה - רועננו {0} מארחים</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">הסריקה החוזרת הסתיימה - רועננו {0} מתוך {1} מארחים, {2} לא הגיבו</sys:String>
+    <sys:String x:Key="Str_St_Exported">יוצא אל {0}</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">נקבעה עקיפה: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">העקיפה נוקתה עבור {0}</sys:String>
+    <sys:String x:Key="Str_St_AppSize">גודל היישום {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">יעד לא תקין: "{0}" - השתמשו ב-192.168.1.0/24, ב-192.168.1.7 או ב-192.168.1.10-50, מופרדים בפסיקים</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">זה {0} כתובות, יותר מדי לסריקה אחת (המגבלה {1}). צמצמו את הטווח, או סרקו אותו בחלקים.</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">הזינו רשת משנה, כתובת או טווח לסריקה</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">נייד</sys:String>
+    <sys:String x:Key="Str_TT_Portable">מצב נייד - התקנת KillerScan</sys:String>
+    <sys:String x:Key="Str_InstallBtn">התקנת KillerScan</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">התקנה לכל המשתמשים (נדרשת הרשאת מנהל)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">מתקין ב-Program Files עבור כל חשבון במחשב הזה. Windows תבקש הרשאה.</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">להתקין את KillerScan בפרופיל המשתמש שלך?</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">להתקין את KillerScan לכל המשתמשים במחשב הזה?</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">KillerScan כבר מותקן לכל המשתמשים במחשב הזה, ולכן הפעולה תעדכן את העותק הזה. Windows תבקש הרשאה.</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">ההתקנה בוטלה</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">שחזור</sys:String>
+    <sys:String x:Key="Str_Sys_Move">הזזה</sys:String>
+    <sys:String x:Key="Str_Sys_Size">גודל</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">לשוניות בשורת הכותרת</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">מזעור</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">הגדלה</sys:String>
+    <sys:String x:Key="Str_Sys_Close">סגירה</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">קיצורי מקלדת (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">הצגת היסטוריית הסריקות</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">הסתרת היסטוריית הסריקות</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">קיצורי מקלדת</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">רשימה</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">מקלדת</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">מדריך מלא והוראות באינטרנט</sys:String>
+    <sys:String x:Key="Str_KS_Views">תצוגות</sys:String>
+    <sys:String x:Key="Str_KS_Scan">סריקה</sys:String>
+    <sys:String x:Key="Str_KS_Device">מכשירים</sys:String>
+    <sys:String x:Key="Str_KS_Topology">טופולוגיה</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">סרגל כלים</sys:String>
+    <sys:String x:Key="Str_KS_App">יישום</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">התחלה או עצירה של סריקה</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">ביטול הסריקה, או סגירת החלון הזה</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">סריקה מעמיקה חוזרת של המארחים הנבחרים</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">מעבר לתיבת רשת המשנה</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">בחירת כל המכשירים</sys:String>
+    <sys:String x:Key="Str_Sc_Export">שמירת המכשירים כ-CSV</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">פתיחת המכשיר הנבחר בדפדפן</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">Ping למכשיר הנבחר</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">פתיחת שולחן עבודה מרוחק למכשיר הנבחר</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">התחברות למכשיר הנבחר באמצעות SSH</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">בחירת חשבון SSH והתחברות</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">העתקת כתובת ה-IP הנבחרת</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">העתקת כתובת ה-MAC הנבחרת</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">העתקת שם המארח הנבחר</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">פתיחת כל הפעולות עבור המכשיר הנבחר</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">הגדלת היישום</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">הקטנת היישום</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">איפוס גודל היישום</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">הזזת החלון</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">שינוי גודל החלון מהקצה או מהפינה הקרובים ביותר</sys:String>
+    <sys:String x:Key="Str_Sc_Help">הצגה או הסתרה של קיצורי המקלדת</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">הצגת מכשירים</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">הצגת הטרמינל</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">הצגת המכשיר הנבחר ב-Keep Alive</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">גזירה</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">העתקה</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">הדבקה</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">בחירת הכול</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">פעולות</sys:String>
+    <sys:String x:Key="Str_Card_Browser">דפדפן</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">אבחון</sys:String>
+    <sys:String x:Key="Str_Card_Devices">{0} מכשירים</sys:String>
+    <sys:String x:Key="Str_Card_Services">{0} שירותים</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">נקודת קצה</sys:String>
+    <sys:String x:Key="Str_Card_Port">יציאה</sys:String>
+    <sys:String x:Key="Str_Card_Open">פתיחה</sys:String>
+    <sys:String x:Key="Str_Card_Edit">עריכה</sys:String>
+    <sys:String x:Key="Str_Card_Export">ייצוא</sys:String>
+    <sys:String x:Key="Str_Card_Details">פרטים</sys:String>
+    <sys:String x:Key="Str_Card_Rename">שינוי שם</sys:String>
+    <sys:String x:Key="Str_Card_Check">בדיקה</sys:String>
+    <sys:String x:Key="Str_Card_Reset">איפוס</sys:String>
+    <sys:String x:Key="Str_Card_Remove">הסרה</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">העתקת הכול</sys:String>
+    <sys:String x:Key="Str_Card_Clear">ניקוי</sys:String>
+    <sys:String x:Key="Str_Sc_About">פתיחת חלון אודות</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">גודל היישום משתנה גם לפי גלגלת העכבר מעל הלוגו.</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">החזיקו Ctrl / Shift / Alt כדי להציג שכבה</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">אודות KillerScan</sys:String>
+    <sys:String x:Key="Str_TT_About">אודות KillerScan</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">AKA </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(לא חתום או שרשרת האימות נכשלה)</sys:String>
+    <sys:String x:Key="Str_About_Computing">מחשב...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">חשבון SSH</sys:String>
+    <sys:String x:Key="Str_Btn_Install">התקנה</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- קיצור דרך בתפריט התחל</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- מופיע בתוכניות והתכונות</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">בודק אם יש נתוני יצרנים חדשים יותר...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">מוריד נתוני יצרנים...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">מנסה מקור חלופי...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">העדכון נכשל - ההורדה נחסמה או שהייתה ריקה. הרשימה שלך לא השתנתה.</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">בנתונים החדשים יש {0} רשומות, פחות מ-{1} הנוכחיות שלך. הרשימה שלך נשמרה.</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">מסד הנתונים כבר מעודכן ({0} רשומות).</sys:String>
+    <sys:String x:Key="Str_Db_Updated">עודכן ל-{0} רשומות.</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">לא ניתן היה לשמור את מסד הנתונים: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">העדכון נכשל: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_UpdateAvailable">עדכון זמין: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}&#10;&#10;לפתוח את דף הגרסאות כדי להוריד אותו בעצמך?</sys:String>
+    <sys:String x:Key="Str_About_Downloading">מוריד...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">להוריד ולהתקין את {0} {1}?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">היישום ייסגר ויופעל מחדש באופן אוטומטי.</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">בדיקת עדכונים בעת ההפעלה</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">הצגת קיצורי דרך בתפריטים</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} זמין</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">האם להוריד ולהתקין אותו כעת? היישום ייסגר ויופעל מחדש באופן אוטומטי.</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">עדכון</sys:String>
+    <sys:String x:Key="Str_About_NotNow">לא עכשיו</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">בדיקה תמיד בעת ההפעלה</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">התנגשות התקנות</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן למשתמש יחיד?
+
+ההגדרות שלך לא יימחקו.</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן לכל המשתמשים?
+
+ההגדרות שלך לא יימחקו.</sys:String>
+    <sys:String x:Key="Str_Install_Failed">ההתקנה נכשלה:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">הסרת התקנה</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">להסיר את KillerScan מהמחשב הזה?</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin">הסרת ההתקנה לא הצליחה לבקש הרשאת מנהל:
+{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">KillerScan הוסר.</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan עדיין פתוח. סגרו את כל חלונות KillerScan ואז בחרו בנסיון חוזר.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">נסיון חוזר</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">העותק של KillerScan שמותקן לכל המשתמשים פתוח בחלון או בהפעלה אחרים, ולכן לא הוסר. סגרו אותו והפעילו את KillerScan שוב.</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">לא ניתן היה להסיר את העותק של KillerScan שמותקן לכל המשתמשים (שגיאה {0}).</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">שגיאת ייצוא: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">שגיאת סריקה: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">קובץ CSV</sys:String>
+    <sys:String x:Key="Str_Filter_Html">דוח HTML</sys:String>
+    <sys:String x:Key="Str_Filter_Png">תמונת PNG</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">Ethernet</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(אקראי)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">ערכת נושא</sys:String>
+    <sys:String x:Key="Str_Rep_Title">דוח KillerScan</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">הדגשה</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">רשת משנה</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">נסרק</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">מכשירים</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">רוענן מאוחר יותר</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">רענון חלקי</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">הופק על ידי</sys:String>
+    <sys:String x:Key="Str_Accent_Red">אדום</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">כתום</sys:String>
+    <sys:String x:Key="Str_Accent_Green">ירוק</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">טורקיז</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">כחול</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">סגול</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">צהוב</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">מגנטה</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">נתב</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">נתב/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">מתג/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">רשת</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">שרת</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">מדפסת</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">טלוויזיה חכמה</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">סטרימר מדיה</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">מכשיר Apple</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">נייד</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">מצלמה</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">Hypervisor</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">שרת DNS</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">מכשיר אינטרנט</sys:String>
+    <sys:String x:Key="Str_Dev_Other">אחר</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">לא ידוע</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">פתיחה</sys:String>
+    <sys:String x:Key="Str_Btn_Save">שמירה</sys:String>
+    <sys:String x:Key="Str_Btn_Select">בחירה</sys:String>
+    <sys:String x:Key="Str_Col_Modified">תאריך שינוי</sys:String>
+    <sys:String x:Key="Str_Col_Name">שם</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">שם</sys:String>
+    <sys:String x:Key="Str_Col_Size">גודל</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">כל הקבצים</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">שם הקובץ:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">סוג הקובץ:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">מיקומים</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">אין כאן פריטים שמתאימים לסוג הקובץ הנוכחי.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">אין תצוגה מקדימה זמינה</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">הקובץ הזה אינו קיים.</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">התיקייה הזו אינה קיימת.</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">יש להזין שם קובץ או נתיב תקין.</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">להחליף את {0}?</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">החלפה</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">תצוגה מקדימה</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">הצמדה למיקומים</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">הסרה מהמיקומים</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">שולחן העבודה</sys:String>
+    <sys:String x:Key="Str_QA_Documents">מסמכים</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">הורדות</sys:String>
+    <sys:String x:Key="Str_QA_Home">בית</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">תמונות</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} תיקיות, {1} קבצים</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">מיקומים אחרונים</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">הצגת פריטים מוסתרים ופריטי מערכת</sys:String>
+    <sys:String x:Key="Str_TT_Up">תיקייה אחת למעלה</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">תצוגת פרטים</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">תצוגת סמלים</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">תצוגת רשימה</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">שינוי שם מכשיר</sys:String>
+    <sys:String x:Key="Str_Rename_Label">שם:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">שמירה</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">ניקוי השם הידני</sys:String>
+    <sys:String x:Key="Str_Trust_Device">מכשיר מאושר</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">ירוק: מאושר. כתום: חדש מאז בסיס המיקום הזה. אפור: מוכר, לא מאושר.</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">נוצר בסיס מהימן עם {0} מכשירים.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">הבסיס נקבע: {0} מכשירים מוכרים כעת. אף אחד מהם עדיין לא מאושר.</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">הבסיס נקבע: מכשיר אחד ({0}) מוכר כעת. הוא עדיין לא מאושר.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">התראה: נמצאו {0} מכשירים לא מוכרים.</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">התראה: נמצא מכשיר לא מוכר אחד ({0}).</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">חדשים מאז בסיס המיקום הזה:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">ועוד {0}</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">לחצו לחיצה ימנית על מכשיר כדי לאשר אותו.</sys:String>
+    <sys:String x:Key="Str_Loc_Title">מיקום</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">סריקה זמנית</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">לא משויך</sys:String>
+    <sys:String x:Key="Str_Loc_New">מיקום חדש...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">מיקום חדש</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ חדש</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">סריקות שמורות</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">שמירת סריקה</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">נעץ</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">בית</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">משרד</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">חנות</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">בית ספר</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">חדר שרתים</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">ענן</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">נקודת Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">עריכת מיקום...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">ניהול מיקומים...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">מיקומים</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (נוכחי)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">מעבר למיקום הזה</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">מחיקת מיקום...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">מחיקת מיקום</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">למחוק את {0}? הסריקות השמורות, שמות המכשירים, האישורים וההיסטוריה שלו יוסרו מ-KillerScan. הקבצים נשמרים בתיקיית "deleted" של המיקומים, כך שאפשר לשחזר אותם.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">מחיקה</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">מחיקת סריקה</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">כבר קיימת סריקה שמורה בשם {0}. בחרו שם אחר.</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">עצרו את הסריקה לפני החלפת מיקום.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} נמחק בחלון אחר. כדי לשמור את התוצאות האלה, בחרו בשמירת תוצאות במיקום.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">קובץ המיקום הזה גדול מ-{0} MB, יותר ממה ש-KillerScan מייבא.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">להשליך את התוצאות האלה?</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">תוצאות הסריקה הזמנית האלה לא נשמרות בשום מקום. החלפת מיקום תנקה אותן. כדי לשמור אותן, בחרו במקום זאת בשמירת תוצאות במיקום.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">השלכה</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed">לא ניתן היה להגדיר מיקומים, ולכן KillerScan משתמש במכשירים, בסריקות השמורות ובהיסטוריה הקיימים שלך כמו קודם.&#10;&#10;{0}&#10;&#10;דבר לא שונה ולא הוסר. KillerScan ינסה שוב בהפעלה הבאה.</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">הערות (Ctrl+Enter שומר)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">נתב (MAC של השער):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">עדיין אין. שמירת סריקה כאן תזכור את הנתב שלה.</sys:String>
+    <sys:String x:Key="Str_Loc_Export">ייצוא מיקום...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">שומר את שם המיקום הזה, ההערות, הסריקות השמורות, שמות המכשירים, האישורים, המכשירים המוכרים, סוגי המכשירים וההיסטוריה בקובץ אחד שאפשר לייבא במחשב אחר.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">ייצוא</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">לכלול שמות משתמש SSH שנשמרו (סיסמאות אינן נשמרות לעולם)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">ייבוא מיקום...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">המיקום {0} יובא.</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed">לא ניתן היה לייבא את המיקום. דבר לא נוסף.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">מיקום KillerScan</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">השער של הרשת הזו נראה ב-{0}. לעבור למיקום הזה?</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">השער של הרשת הזו נראה ביותר ממיקום אחד: {0}. בחרו אחד מכפתור המיקום.</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">מעבר</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">סגירה</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">מתאם הרשת לא מחובר</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">הסריקה הזו מוגדרת להשתמש ב-{0}, שאינו מחובר. לסרוק במקום זאת באמצעות המתאם ש-Windows בוחרת?</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0} אינו ברשת של {1} ({2}), ו-Windows אינה מנתבת אליו דרך {1}. בחרו אוטומטי תחת מתאם רשת כדי לסרוק אותו.</sys:String>
+    <sys:String x:Key="Str_Rep_Location">מיקום</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">מתאם</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">שמירת תוצאות במיקום</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">סריקה זמנית, לא נשמרה. בחרו בשמירת סריקה כדי לשמור אותה.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} נמחק בחלון אחר, ולכן דבר לא הועבר. בחרו מיקום אחר.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">דבר לא הועבר, כי מגבלת ההיסטוריה של {0} הייתה מוחקת את הסריקה הזו מיד. הגדילו את המגבלה או שמרו במיקום אחר.</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">לא ניתן היה לשמור הכול ב-{0}, ולכן התוצאות נשארות כאן. שמרו אותן שוב כדי להשלים.</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">{0} מכשירים, ל-{1} יש יציאות פתוחות</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">עוקב אחרי {0} יעדים, {1} לא עונים</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} ב-{1}, תועדו {2} מכשירים</sys:String>
+    <sys:String x:Key="Str_Services_Title">שירותים</sys:String>
+    <sys:String x:Key="Str_Services_Service">שירות</sys:String>
+    <sys:String x:Key="Str_Watch_Title">מעקב חיבור</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">כתובות IP (עד 16, מופרדות בפסיקים)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">התחלה</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">עצירה</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">בודק ICMP כל שתי שניות. היעדר מענה יכול להצביע על סינון ולא על תקלה.</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">הזינו בין 1 ל-16 כתובות IP תקינות.</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">מענה</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">אין מענה</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">ממתין</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">נשלחו</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">אובדן</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">אחרון / ממוצע (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">שינוי אחרון</sys:String>
+    <sys:String x:Key="Str_Watch_Events">שינויים אחרונים</sys:String>
+    <sys:String x:Key="Str_Export_Txt">ייצוא כ-TXT</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">ניקוי היומן</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">העתקת כתובת</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">איפוס סטטיסטיקה</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">הפסקת מעקב אחרי היעד הזה</sys:String>
+    <sys:String x:Key="Str_Trace_Run">מעקב נתיב</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">קפיצה {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">אין מענה</sys:String>
+    <sys:String x:Key="Str_Diag_Working">בודק</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">בדיקה חוזרת</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">בחרו כרטיס כדי להריץ בדיקות מול היעד הזה.</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">נעצר</sys:String>
+    <sys:String x:Key="Str_Diag_Title">אבחון מכשיר</sys:String>
+    <sys:String x:Key="Str_Diag_Run">הרצת בדיקות</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">בודק DNS, ICMP, את הנתיב המקומי ויציאות TCP נפוצות או כאלה שהתגלו קודם. בדיקה שנכשלה אינה מוכיחה שהמכשיר כבוי.</sys:String>
+    <sys:String x:Key="Str_Diag_Check">בדיקה</sys:String>
+    <sys:String x:Key="Str_Diag_Result">תוצאה</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">DNS הפוך</sys:String>
+    <sys:String x:Key="Str_Diag_Match">DNS קדימה תואם</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">DNS קדימה אינו תואם</sys:String>
+    <sys:String x:Key="Str_Diag_Route">נתיב מקומי</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">ממשק: {0}; הקפיצה הבאה: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">On-link</sys:String>
+    <sys:String x:Key="Str_Diag_Open">מחובר</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">אין תגובה או שהחיבור נדחה</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">לא זמין</sys:String>
+    <sys:String x:Key="Str_Diag_Select">בחרו מכשיר תחילה.</sys:String>
+    <sys:String x:Key="Str_Diag_Error">לא ניתן היה להשלים את הבדיקות.</sys:String>
+    <sys:String x:Key="Str_Diag_Time">נבדק ב-</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">התחלה מחדש מנקה את התוצאות הקודמות.</sys:String>
+    <sys:String x:Key="Str_Watch_Add">מעקב אחרי מכשיר</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">סריקה חדשה</sys:String>
+    <sys:String x:Key="Str_View_Devices">מכשירים</sys:String>
+    <sys:String x:Key="Str_View_Topology">טופולוגיה</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">ניטור חיבור</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">טרמינל</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">כרטיסיות למעלה</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">כרטיסיות למטה</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">הטרמינל לא הצליח לקבל כל כך הרבה קלט בבת אחת, ולכן הוא לא נשלח.</sys:String>
+    <sys:String x:Key="Str_Term_Copy">העתקה</sys:String>
+    <sys:String x:Key="Str_Term_Paste">הדבקה</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">בחירת הכול</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">העתקת הכול</sys:String>
+    <sys:String x:Key="Str_Term_Clear">ניקוי</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">משהו פועל בטרמינל. לעצור אותו ולהפעיל במקומו את {0}?</sys:String>
+    <sys:String x:Key="Str_Term_Replace">עצירה והפעלה</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">להדביק כמה שורות?</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">בטקסט הזה יש {0} שורות. כשמדביקים אותו כאן, כל שורה רצה ברגע שהיא מגיעה.</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">Esc לעצירה</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">פיצול חלוניות</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">העברה לחלונית האחרת</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">סגירת הכרטיסייה</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">הכרטיסייה הבאה</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">פתיחה בכרטיסייה</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">פתיחה לצד</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">פתיחה בחלון נפרד</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">התהליך הסתיים ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">לא ניתן היה להפעיל את הטרמינל: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">לא ניתן היה להעתיק ללוח. נסו שוב.</sys:String>
+    <sys:String x:Key="Str_KS_Base">בסיס</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">מדידת הורדה, העלאה והשהיה תחת עומס.</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">הקישו Enter להתחלה או Esc לביטול.</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">שורת הפקודה speedtest של Ookla אינה מותקנת.</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan יכול להוריד אותה מ-install.speedtest.net (כ-4 MB), או להריץ במקום זאת בדיקת תפוקת HTTP משלו, שאינה מתקינה דבר.</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">להוריד את שורת הפקודה של Ookla? (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">ההורדה נכשלה: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">שרת</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ספק אינטרנט</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">השהיה</sys:String>
+    <sys:String x:Key="Str_Speed_Download">הורדה</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">העלאה</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">ג'יטר</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">מריץ את בדיקת תפוקת ה-HTTP המובנית. הנתונים האלה מצביעים על מגמה ואינם תוצאה רשמית של speedtest.net.</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">אין מענה</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">לא ניתן היה להשלים את הבדיקה: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">כתובת שרת הבדיקה</sys:String>
+    <sys:String x:Key="Str_Speed_Start">התחלת בדיקה</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">עצירת בדיקה</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">השהיה במצב סרק</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">השהיה תחת עומס</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">הזינו כתובת של שרת בדיקה, ואז התחילו את הבדיקה. היא יכולה להעביר עד 6 GiB.</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">מתחמם</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">הבדיקה הסתיימה</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">הבדיקה בוטלה</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">מגבלת הנתונים הושגה; משך המדידה קוצר.</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">העתקת התוצאות</sys:String>
+    <sys:String x:Key="Str_Speed_Error">הבדיקה נכשלה: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">הזינו כתובת HTTPS של שרת בדיקה.</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">חיבורים</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">הועבר</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">לא נמדד</sys:String>
+    <sys:String x:Key="Str_Speed_Run">בודק</sys:String>
+    <sys:String x:Key="Str_Speed_Native">מודד תפוקה והשהיית הלוך ושוב של HTTP אל השרת שנבחר. התוצאות תלויות בנתיב ובשרת הזה.</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">שרת הבדיקה לא הגיב בזמן.</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">לא ניתן היה להתחבר לשרת הבדיקה.</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">שרת הבדיקה לא הצליח ליצור חיבור מאובטח.</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">שרת הבדיקה עמוס. נסו שוב מאוחר יותר.</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">שרת הבדיקה החזיר תגובה לא תקינה.</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare חסם את הבדיקה באמצעות אתגר אבטחה.</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">פרטים: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">ההעברה נכשלה. בדקו את החיבור ונסו שוב.</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">לא ניתן היה להעתיק את התוצאות. נסו שוב.</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">משהו פועל בטרמינל. לעצור אותו ולהריץ במקומו את בדיקת המהירות?</sys:String>
+    <sys:String x:Key="Str_Term_Font">גופן וגודל</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">הגדרות טופולוגיה</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">תבנית</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">כיוון</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">גודל תיבה</sys:String>
+    <sys:String x:Key="Str_Topology_Font">גופן</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">גודל גופן</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">היררכיה</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">רדיאלי</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">מלמעלה למטה</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">משמאל לימין</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">מלמטה למעלה</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">מימין לשמאל</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">טבעת</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">רשת</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">סידור לפי תפקיד</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">סידור לפי סוג</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">סידור לפי IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">סידור לפי יצרן</sys:String>
+    <sys:String x:Key="Str_Topology_Default">ברירת מחדל</sys:String>
+    <sys:String x:Key="Str_Topology_Links">הצגת חיבורים</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">סגנון קו</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">ישר</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">מעוגל</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">איפוס הגדרות הטופולוגיה</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">עמודה</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">הסתרת העמודה</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">איפוס הרוחב</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">איפוס העמודות</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">עמודות</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">העתקת נקודת הקצה</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">העתקת שם השירות</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">העתקת היציאה</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">הושוואה אל {0}</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">העתקת פרטי המכשיר השמורים</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">החלפת תצוגת ההיסטוריה</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">תפריט הקשר</sys:String>
+    <sys:String x:Key="Str_History_Settings">הגדרות היסטוריה</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">הצגת כל המיקומים</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">שמירת סריקות למשך</sys:String>
+    <sys:String x:Key="Str_History_Days">ימים</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">שמירת האחרונות</sys:String>
+    <sys:String x:Key="Str_History_Scans">סריקות</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">שמירת כל הסריקות</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">הזינו 1-36500 ימים או מספר סריקות חיובי.</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">הפעולה תמחק לצמיתות {0} סריקות שמורות. להחיל את ההגדרות האלה?</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">לא ניתן היה לשמור את הגדרות ההיסטוריה: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">השוואת סריקות: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">מחיקת סריקות</sys:String>
+    <sys:String x:Key="Str_History_Rename">שינוי שם סריקה...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">גלילה למעלה</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">החודש הקודם</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">החודש הבא</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">גלילה למטה</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">גלילה שמאלה</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">גלילה ימינה</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">עמוד למעלה</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">עמוד למטה</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">עמוד שמאלה</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">עמוד ימינה</sys:String>
+    <sys:String x:Key="Str_SaveFailed">לא ניתן היה לשמור את השינויים. הם עדיין זמינים בהפעלה הזו. לנסות לשמור שוב?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">סריקה חלקית</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">הגדרות סריקה</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">אפשרויות סריקה</sys:String>
+    <sys:String x:Key="Str_Options_Detail">חל על הכרטיסייה הזו; נשמר עם הפרופילים. פחות בדיקות עלולות להקטין את התוצאות. HTTP, TLS ו-SSH דורשים סריקת יציאות; SNMP ו-NetBIOS לא.</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">שחזור ברירות מחדל (הכול פעיל)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">קריאת מטמון השכנים</sys:String>
+    <sys:String x:Key="Str_Options_arp">פענוח MAC באמצעות ARP</sys:String>
+    <sys:String x:Key="Str_Options_icmp">גילוי ICMP ו-TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">גילוי חלופי באמצעות TCP</sys:String>
+    <sys:String x:Key="Str_Options_dns">DNS הפוך מאומת (וניקוי מטמון ה-DNS המקומי)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">העשרה באמצעות mDNS</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">העשרה באמצעות SSDP</sys:String>
+    <sys:String x:Key="Str_Options_ports">סריקת יציאות TCP</sys:String>
+    <sys:String x:Key="Str_Options_http">כותרת ושרת של HTTP/HTTPS</sys:String>
+    <sys:String x:Key="Str_Options_tls">פרטי תעודת TLS</sys:String>
+    <sys:String x:Key="Str_Options_ssh">באנר SSH</sys:String>
+    <sys:String x:Key="Str_Options_snmp">תיאור SNMP</sys:String>
+    <sys:String x:Key="Str_Options_netbios">שם NetBIOS</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">סריקה מעמיקה: טביעת אצבע ליציאות לא מוכרות (אף פעם לא ליציאות מדפסת)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">מתאם רשת</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">אוטומטי (Windows בוחרת)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">השתמשו במקשי החצים כדי לנווט בטבלה.</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">ימין</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">שמאל</sys:String>
+    <sys:String x:Key="Str_Sidebar">סרגל צד</sys:String>
+    <sys:String x:Key="Str_Card_Delete">מחיקה</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">מחיקת סריקה</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">מטמון</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">יציאות TCP</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">יציאות לא מוכרות</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">חיפוש</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">יציאות</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">שמות</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">מעמיק</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">הכול פעיל</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">הפעלת כל הבדיקות, כולל יציאות לא מוכרות</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">גילוי</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">גילוי בלבד: איתור מכשירים בלי לבדוק אותם לעומק</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">{0} סריקות שמורות</sys:String>
+    <sys:String x:Key="Str_Card_New">חדש</sys:String>
+    <sys:String x:Key="Str_Card_Import">ייבוא</sys:String>
+    <sys:String x:Key="Str_Topology_Order">סדר</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">סרגל צד</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">צד</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">כרטיסיות סביבת העבודה</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">הצבה</sys:String>
+    <sys:String x:Key="Str_Layout_Top">למעלה</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">למטה</sys:String>
+    <sys:String x:Key="Str_History_Show">הצגה</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">המיקום הזה</sys:String>
+    <sys:String x:Key="Str_History_AllShort">כל המיקומים</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">תיקייה חדשה (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">תיקייה חדשה</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">יש להקליד שם לתיקייה.</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">שם תיקייה אינו יכול להכיל אף אחד מהתווים האלה: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">השם הזה שמור על ידי Windows. יש לבחור שם אחר.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">שם תיקייה אינו יכול להסתיים בנקודה או ברווח.</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">השם ארוך מדי. יש להשתמש ב-255 תווים לכל היותר.</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">כבר קיימת כאן תיקייה או קובץ בשם הזה.</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">לא ניתן היה ליצור את התיקייה:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">פעולות מהירות</sys:String>
+    <sys:String x:Key="Str_Card_Customize">התאמה אישית של הכרטיס הזה</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">סיום</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">איפוס לברירת מחדל</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">איפוס</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">מוסתר</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">גרור לכאן אריח כדי להסתיר אותו</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">מוצג תמיד</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0}, מיקום {1} מתוך {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">מה חדש ב-{0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">הבנתי</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">אבטחה</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">תוקן</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">שונה</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">נוסף</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">הוסר</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">הוצא משימוש</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">הצגת יומן שינויים לאחר עדכונים</sys:String>
+    <sys:String x:Key="Str_Settings_Title">הגדרות היישום</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">מסד נתוני יצרנים</sys:String>
+</ResourceDictionary>

@@ -5,12 +5,14 @@ using System.Windows;
 
 namespace KillerScan.Services
 {
-    // The family's 22 UI languages, KillerPDF's set and names. en-US is always the base layer, so a
-    // locale that omits a key falls back to English; the chosen locale's file layers on top.
+    // The family's 28 UI languages, KillerPDF's set and names. Arabic, Hebrew, Persian and Urdu read
+    // right to left (LayoutDirection.cs). An app lists only the ones it ships (ShippedLanguages.cs).
+    // en-US is always the base layer, so a locale that omits a key falls back to English; the chosen
+    // locale's file layers on top.
     //
     // The choice is saved by NAME, not ordinal, so members can be reordered freely - but keep these
     // names, because they are the "Locale" setting every app already has stored.
-    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR }
+    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR, Ar, HeIL, FaIR, UrPK, HiIN, IdID }
 
     /// <summary>
     /// Hot-swaps the string dictionaries at runtime. Persistence goes through the same
@@ -131,12 +133,18 @@ namespace KillerScan.Services
 
             return language switch
             {
+                "ar" => Locale.Ar,
                 "bn" => Locale.Bn,
                 "cs" => Locale.CsCZ,
                 "de" => Locale.De,
                 "es" => Locale.Es,
+                "fa" => Locale.FaIR,
                 "fr" => Locale.Fr,
+                "he" or "iw" => Locale.HeIL,
+                "hi" => Locale.HiIN,
                 "hu" => Locale.HuHU,
+                // "in" is Indonesian's old ISO code, which some systems still report.
+                "id" or "in" => Locale.IdID,
                 "it" => Locale.ItIT,
                 "ja" => Locale.JaJP,
                 "kk" => Locale.KkKZ,
@@ -148,6 +156,7 @@ namespace KillerScan.Services
                 "tr" => Locale.TrTR,
                 "vi" => Locale.ViVN,
                 "uk" => Locale.UkUA,
+                "ur" => Locale.UrPK,
                 "nb" or "no" or "nn" => Locale.NbNO,
                 "pt" => Locale.PtBR,
                 _ => Locale.EnUS,
@@ -166,12 +175,17 @@ namespace KillerScan.Services
         /// <summary>The Strings/ file for a locale, or null for English (base only).</summary>
         internal static string? FileFor(Locale locale) => locale switch
         {
+            Locale.Ar   => "ar",
             Locale.Bn   => "bn",
             Locale.CsCZ => "cs-CZ",
             Locale.De   => "de-DE",
             Locale.Es   => "es",
+            Locale.FaIR => "fa-IR",
             Locale.Fr   => "fr-FR",
+            Locale.HeIL => "he-IL",
+            Locale.HiIN => "hi-IN",
             Locale.HuHU => "hu-HU",
+            Locale.IdID => "id-ID",
             Locale.ItIT => "it-IT",
             Locale.JaJP => "ja-JP",
             Locale.KkKZ => "kk-KZ",
@@ -184,6 +198,7 @@ namespace KillerScan.Services
             Locale.PtBR => "pt-BR",
             Locale.TrTR => "tr-TR",
             Locale.UkUA => "uk-UA",
+            Locale.UrPK => "ur-PK",
             Locale.ViVN => "vi-VN",
             Locale.ZhCN => "zh-CN",
             Locale.ZhTW => "zh-TW",
@@ -196,7 +211,15 @@ namespace KillerScan.Services
         /// dates and numbers follow the Windows region instead.</summary>
         internal static CultureInfo CultureFor(Locale locale) => new(locale switch
         {
+            // The neutral Arabic culture dates in the Gregorian calendar; ar-SA would switch to Hijri.
+            Locale.Ar   => "ar",
             Locale.Bn   => "bn-BD",
+            Locale.HeIL => "he-IL",
+            // fa-IR dates in the Persian solar calendar, which is what Iran uses day to day.
+            Locale.FaIR => "fa-IR",
+            Locale.UrPK => "ur-PK",
+            Locale.HiIN => "hi-IN",
+            Locale.IdID => "id-ID",
             Locale.Es   => "es-ES",
             Locale.CsCZ => "cs-CZ",
             Locale.De   => "de-DE",

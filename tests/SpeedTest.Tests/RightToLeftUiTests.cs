@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using KillerScan.Services;
+using KillerScan.Shell;
+
+/// <summary>
+/// The real app, switched to Arabic, Hebrew, Persian and Urdu through its own language menu: the window turns
+/// right to left, the grip moves to the bottom-left corner, and the scan view, its cards, the rail's flyouts and
+/// the topology are pictured for inspection. Set KS_SURFACE_SHOTS to keep the pictures.
+/// </summary>
+internal static class RightToLeftUiTests
+{
+    private static string _output = "";
+
+    internal static void Run(MainWindow window)
+    {
+        string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        _output = shots is { Length: > 0 } ? shots : Path.Combine(Path.GetTempPath(), "KillerScan-rtl-ui-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_output);
+        window.Width = 1200;
+        window.Height = 780;
+        RealAppHost.Pump(600);
+        AppDoors.Theme(window, Theme.Black);
+        AppDoors.Accent(window, Accent.Orange);
+        AppDoors.Tab(window, "scan");
+
+        AppDoors.Language(window, Locale.Ar);
+        Require(window.FlowDirection == FlowDirection.RightToLeft, "Arabic turns the main window right to left.");
+        var grip = (FrameworkElement)window.FindName("ResizeGripDots");
+        Require(grip.TranslatePoint(new Point(), window).X < window.ActualWidth / 2, "The resize grip sits in the bottom-left corner.");
+        var grid = (DataGrid)Workspace(window).FindName("ResultsGrid");
+        Require(grid.Items.Count >= 2, "--demo opens on its sample network.");
+        Save(RealAppHost.Capture(window), "ar-scan");
+
+        var language = AppDoors.LanguageMenu(window);
+        Require(language.FlowDirection == FlowDirection.RightToLeft, "The language menu opens right to left.");
+        Save(RealAppHost.Capture(language), "ar-language-menu");
+        AppDoors.Close(language);
+
+        var theme = AppDoors.ThemeMenu(window);
+        Save(RealAppHost.Capture(theme), "ar-theme-menu");
+        AppDoors.Close(theme);
+
+        AppDoors.Focus(grid);
+        AppDoors.SelectRow(grid, 1);
+        Require(AppDoors.Key(window, Key.Apps), "The Menu key opened the device card.");
+        var card = AppDoors.OpenMenus().Last();
+        Require(card.FlowDirection == FlowDirection.RightToLeft, "The device card opens right to left.");
+        Save(RealAppHost.Capture(card), "ar-device-card");
+        AppDoors.Close(card);
+
+        var windowCard = AppDoors.WindowCard(window);
+        Save(RealAppHost.Capture(windowCard), "ar-window-card");
+        AppDoors.Close(windowCard);
+
+        AppDoors.Tab(window, "topology");
+        Require(((FrameworkElement)Workspace(window).FindName("TopologyScrollViewer")).FlowDirection == FlowDirection.LeftToRight,
+            "The topology map keeps its left-to-right layout.");
+        Save(RealAppHost.Capture(window), "ar-topology");
+        AppDoors.Tab(window, "scan");
+
+        foreach (var (locale, name) in new[] { (Locale.HeIL, "he-IL"), (Locale.FaIR, "fa-IR"), (Locale.UrPK, "ur-PK") })
+        {
+            AppDoors.Language(window, locale);
+            Require(window.FlowDirection == FlowDirection.RightToLeft, name + " turns the main window right to left.");
+            Save(RealAppHost.Capture(window), name + "-scan");
+        }
+
+        AppDoors.Language(window, Locale.EnUS);
+        Require(window.FlowDirection == FlowDirection.LeftToRight, "English turns the window back.");
+        Require(grip.TranslatePoint(new Point(), window).X > window.ActualWidth / 2, "The grip returns to the bottom-right corner.");
+        Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app (1 selected).");
+        Console.WriteLine("Right-to-left shots: " + _output);
+    }
+
+    private static KillerScan.Controls.ScanWorkspace Workspace(MainWindow window) =>
+        (KillerScan.Controls.ScanWorkspace)typeof(MainWindow).GetField("_scanWorkspace",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window)!;
+
+    private static void Save(System.Windows.Media.Imaging.BitmapSource image, string name) => RealAppHost.Save(image, _output, name);
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+}

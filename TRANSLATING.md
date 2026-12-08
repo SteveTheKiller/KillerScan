@@ -7,11 +7,14 @@ The translatable strings live in `Strings/` - one XAML `ResourceDictionary` per 
 Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, named with the BCP 47 tag:
 
 - `Strings/en-US.xaml` - English (US) - the base; every other file layers over it
+- `Strings/ar.xaml` - Arabic (right to left)
 - `Strings/bn.xaml` - Bengali
 - `Strings/cs-CZ.xaml` - Czech
 - `Strings/de-DE.xaml` - German
 - `Strings/es.xaml` - Spanish
+- `Strings/fa-IR.xaml` - Persian (right to left)
 - `Strings/fr-FR.xaml` - French
+- `Strings/he-IL.xaml` - Hebrew (right to left)
 - `Strings/hu-HU.xaml` - Hungarian
 - `Strings/it-IT.xaml` - Italian
 - `Strings/ja-JP.xaml` - Japanese
@@ -25,6 +28,7 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - `Strings/nb-NO.xaml` - Norwegian (Bokmål)
 - `Strings/pt-BR.xaml` - Portuguese (Brazil)
 - `Strings/uk-UA.xaml` - Ukrainian
+- `Strings/ur-PK.xaml` - Urdu (right to left)
 - `Strings/vi-VN.xaml` - Vietnamese
 - `Strings/zh-CN.xaml` - Simplified Chinese
 - `Strings/zh-TW.xaml` - Traditional Chinese
@@ -56,7 +60,8 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 ## Notes
 
 - Missing keys always fall back to `Strings/en-US.xaml`, so you never have to keep a file fully in sync.
-- The Chinese, Bengali, Swedish and Korean files are a machine-assisted first pass - native corrections are very welcome.
+- The Chinese, Bengali, Swedish, Korean, Arabic, Hebrew, Persian and Urdu files are a machine-assisted first pass - native corrections are very welcome.
+- Arabic, Hebrew, Persian and Urdu turn the whole interface right to left. IP and MAC addresses, host names, ports, paths and the terminal stay left to right. In those files `Str_Sidebar_Left` names the side you see, which is the right.
 
 ## Questions
 

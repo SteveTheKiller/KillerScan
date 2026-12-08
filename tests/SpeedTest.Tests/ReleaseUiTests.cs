@@ -47,7 +47,7 @@ internal static class ReleaseUiTests
         Section("services", Services);
         Section("devices", Devices);
         Section("topology", Topology);
-        Console.WriteLine("PASS: every theme and accent, Film Grain off, 22 locales, the language menu, scan options, service and device cards, and topology on the real app.");
+        Console.WriteLine("PASS: every theme and accent, Film Grain off, 26 locales, the language menu, scan options, service and device cards, and topology on the real app.");
         Console.WriteLine("Release UI shots: " + _output);
     }
 
@@ -67,7 +67,7 @@ internal static class ReleaseUiTests
         });
         Section("locales", () =>
         {
-            foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+            foreach (Locale locale in ShippedLocales())
             {
                 AppDoors.Language(_window, locale);
                 Require(AutomationProperties.GetName(chevron) == Loc("Str_Btn_ScanMenu"),
@@ -222,10 +222,14 @@ internal static class ReleaseUiTests
         "Radial", "Ring", "Grid", "Vertical", "VerticalUp", "Horizontal", "HorizontalLeft", "Default", "Links", "LinkStyle", "Straight", "Curved", "Reset",
         "ByRole", "ByType", "ByIp", "ByVendor"];
 
+    // The kit's enum can name a language before KillerScan has its strings file; the menu lists only shipped ones.
+    private static IEnumerable<Locale> ShippedLocales() =>
+        Enum.GetValues(typeof(Locale)).Cast<Locale>().Where(l => ShippedLanguages.Ships(LocaleManager.FileFor(l)));
+
     private static void Locales()
     {
         var chevron = (Button)_workspace.FindName("ScanMenuButton");
-        foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+        foreach (Locale locale in ShippedLocales())
         {
             AppDoors.Language(_window, locale);
             Require(LocaleManager.Current == locale, "The language menu switched to " + locale + ".");
@@ -249,9 +253,9 @@ internal static class ReleaseUiTests
         var menu = AppDoors.LanguageMenu(_window);
         var radios = AppDoors.Descendants(menu).OfType<RadioButton>().ToList();
         var columns = radios.GroupBy(radio => radio.Parent ?? VisualTreeHelper.GetParent(radio)).ToList();
-        Require(columns.Count == 2 && columns.All(column => column.Count() == 11),
-            "The language menu has two balanced columns of 11: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
-        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR" })
+        Require(columns.Count == 2 && columns.All(column => column.Count() == 13),
+            "The language menu has two balanced columns of 13: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
+        foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR", "Ar", "HeIL", "FaIR", "UrPK" })
             Require(radios.Any(radio => Equals(radio.Tag, locale)), locale + ": the language is selectable in the menu.");
         Require(radios.Count(radio => radio.IsChecked == true) == 1 && Equals(radios.Single(r => r.IsChecked == true).Tag, LocaleManager.Current.ToString()),
             "The language menu marks exactly the current language.");

@@ -199,7 +199,8 @@ namespace KillerScan.Shell
             }
             if (alt && shift && !ctrl && key is Key.Left or Key.Right)
             {
-                if (!e.IsRepeat) SidebarSideShortcut(key == Key.Right);
+                // The arrow of the side you see: mirrored, the logical right column shows on the left.
+                if (!e.IsRepeat) SidebarSideShortcut(Services.MirroredKeys.Logical(key, FlowDirection) == Key.Right);
                 e.Handled = true; return;
             }
             if (alt && shift && !ctrl && key == Key.G)
@@ -403,6 +404,10 @@ namespace KillerScan.Shell
 
         private string ShortcutDescription(string keys, string descriptionKey)
         {
+            // Mirrored, Alt+Shift+Left puts the sidebar in the logical right column, which shows on the
+            // left; the right-to-left strings files name that column by the side you see.
+            if (FlowDirection == FlowDirection.RightToLeft && descriptionKey is "Str_Sidebar_Left" or "Str_Sidebar_Right")
+                descriptionKey = descriptionKey == "Str_Sidebar_Left" ? "Str_Sidebar_Right" : "Str_Sidebar_Left";
             if (keys.StartsWith("Ctrl + ", StringComparison.Ordinal) &&
                 keys.Length == 8 && keys[^1] is >= '1' and <= '4')
                 return $"{Loc("Str_TT_TopologyOrder")} {Loc(descriptionKey)}";

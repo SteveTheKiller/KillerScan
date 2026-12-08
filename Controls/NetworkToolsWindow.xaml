@@ -89,7 +89,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="&#x25CF;" FontSize="13" Margin="0,0,6,0"
                                    VerticalAlignment="Center" Foreground="{Binding StateBrush}"/>
-                        <TextBlock Grid.Column="1" Text="{Binding Address}" FontWeight="Bold" FontSize="14"
+                        <TextBlock Grid.Column="1" Text="{Binding Address}" FlowDirection="LeftToRight" FontWeight="Bold" FontSize="14"
                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource TextBrush}"/>
                         <TextBlock Grid.Column="2" FontSize="14" VerticalAlignment="Center"
@@ -211,7 +211,7 @@
                             <TextBlock x:Name="Heading" FontSize="12" FontWeight="Bold" Margin="0,0,8,0"
                                        Visibility="Collapsed"
                                        Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
-                            <TextBox x:Name="Targets" KeyDown="Targets_KeyDown" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0"
+                            <TextBox x:Name="Targets" FlowDirection="LeftToRight" KeyDown="Targets_KeyDown" Style="{StaticResource DarkTextBox}" Padding="5,0,9,0"
                                      FontSize="12" Width="280" MaxWidth="360" HorizontalAlignment="Left" VerticalAlignment="Center"
                                      ToolTip="{DynamicResource Str_Watch_Targets}" Margin="0,2,8,2"/>
                             <Button x:Name="StartButton" Style="{StaticResource OutlineButton}" Click="Start_Click" FontSize="12" Padding="8,3" Margin="0,2,6,2"/>

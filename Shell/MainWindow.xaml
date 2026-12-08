@@ -118,7 +118,9 @@
                          restored by hand in AppScale.cs. The website link lives in About. -->
                     <!-- Negative margins keep Lacquer's deep descent out of the layout so the bar never
                          clips the drips; the 2px imbalance and the lift match KillerPDF. -->
-                    <Grid x:Name="LogoBar" VerticalAlignment="Center" Background="Transparent" Margin="0,-18,0,-22"
+                    <!-- The wordmark is a brand mark, laid out the same in every language: mirrored, its shadow
+                         copies slide the wrong way and Lacquer's drips run into the icon. -->
+                    <Grid x:Name="LogoBar" FlowDirection="LeftToRight" VerticalAlignment="Center" Background="Transparent" Margin="0,-18,0,-22"
                           WindowChrome.IsHitTestVisibleInChrome="True"
                           MouseWheel="LogoBar_MouseWheel"
                           MouseLeftButtonDown="LogoBar_MouseLeftButtonDown"
@@ -808,7 +810,8 @@
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->
-                    <TextBlock Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                    <!-- The English copyright line keeps its own reading order, so its sign stays in front. -->
+                    <TextBlock x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>
@@ -829,7 +832,7 @@
              KillerNotes' three continuous beveled diagonal ridges. -->
         <Canvas x:Name="ResizeGripDots" Grid.Row="3" Width="13" Height="13" Panel.ZIndex="50"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
-                Background="Transparent" Cursor="SizeNWSE"
+                Background="Transparent" QueryCursor="ResizeGrip_QueryCursor"
                 MouseLeftButtonDown="ResizeGrip_MouseDown">
             <Canvas Visibility="{DynamicResource GripDotsVisibility}">
                 <Rectangle Canvas.Left="10" Canvas.Top="2"  Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
@@ -1033,7 +1036,7 @@
                                     </icons:AppIcon.Effect>
                                 </icons:AppIcon>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <Grid Margin="0,0,0,4" HorizontalAlignment="Left">
+                                    <Grid Margin="0,0,0,4" HorizontalAlignment="Left" FlowDirection="LeftToRight">
                                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False"
                                                    Opacity="{DynamicResource WordmarkShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="2"/></TextBlock.Effect><Run Text="Killer" FontSize="17.21" Foreground="#C0000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Scan" FontSize="25.85" Foreground="#C0000000"/></TextBlock>
                                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False"
