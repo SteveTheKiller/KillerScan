@@ -640,7 +640,7 @@ I18N["hi"] = {
  "app_p3": "यह जो कुछ करता है उसका बड़ा हिस्सा उन डिवाइस से तय हुआ जिनसे इसका वास्तविक दुनिया में सामना हुआ। <a href=\"https://github.com/SteveTheKiller/KillerScan/issues\" target=\"_blank\" rel=\"noopener\">GitHub issues</a> पेज हर किसी के लिए खुला रहता है, और आपके सुझाव सच में तय करते हैं कि यह आगे कहाँ जाएगा। KillerScan <b>GPL-3.0</b> लाइसेंस के तहत मुफ़्त सॉफ़्टवेयर है। गहरी तकनीकी जानकारी के लिए <a href=\"technical.html\">तकनीकी</a> पेज देखें।",
  "contact_p": "मुझे ढूँढें, बग दर्ज करें, या बस नमस्ते कहें:",
  "contact_src_card": "GitHub पर सोर्स<span class=\"sub\">github.com/<wbr>SteveTheKiller</span>",
- "contact_issue_card": "समस्या की रिपोर्ट करें<span class=\"sub\">github issues</span>",
+ "contact_issue_card": "समस्या की रिपोर्ट करें<span class=\"sub\">GitHub पर समस्याएँ</span>",
  "ak_3": "Windows के लिए ओपन-सोर्स PDF एडिटर",
  "ak_kf": "पावर यूज़र के लिए ओपन-सोर्स Windows शेल",
  "ak_kn": "Windows के लिए ओपन-सोर्स एन्क्रिप्टेड नोटपैड",

@@ -1005,3 +1005,8 @@ html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] pre, html[dir="rtl"] 
 html[dir="rtl"] .tb-mcp-wordmark, html[dir="rtl"] .killermcp-wordmark,
 html[dir="rtl"] .hero-lockup, html[dir="rtl"] .mcp-brand { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] pre { text-align: left; }
+/* The topbar mirrors, so its toggles sit at the left edge: drop the menus from their left side or they open off screen. */
+html[dir="rtl"] .lang-menu, html[dir="rtl"] .acc-pop { right: auto; left: 0; }
+@media (max-height: 860px) and (max-width: 420px) {
+  html[dir="rtl"] #langMenu { right: auto; left: 0; }
+}
