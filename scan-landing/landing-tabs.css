@@ -229,8 +229,10 @@ html[data-theme] body.kp-tabbed .content .mcp-install-side > .about-card:first-c
   .kp-tabbed .tech-sec table:has(tr > :nth-child(3)) { display: block; overflow-x: auto; }
   .kp-tabbed .tech-sec table:has(tr > :nth-child(3)) :is(th, td) { min-width: 130px; }
   .hero2 .hero-lockup { gap: 10px; min-width: 0; }
-  .hero2 .hero-icon { height: 76px; }
-  .hero2 .wm-logo { width: min(100%, 240px); height: auto; }
+  /* Both shrink with the screen. The wordmark's width is in vw: a percentage of its own flex item
+     resolved to zero in Firefox and the wordmark vanished. */
+  .hero2 .hero-icon { height: min(76px, 18vw); }
+  .hero2 .wm-logo { width: min(240px, 58vw); height: auto; max-width: none; }
   .hero2 .tagline { font-size: 15px; }
   .b-facts { grid-template-columns: minmax(0, 1fr); }
   .hero2 .package-commands { grid-template-columns: 56px minmax(0, 1fr); }
