@@ -175,7 +175,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Mourning</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
-    <sys:String x:Key="Str_Theme_FilmGrain">Film Grain</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">دانه فیلم</sys:String>
 
     <!-- About overlay -->
     <sys:String x:Key="Str_About_Version">نسخه</sys:String>
