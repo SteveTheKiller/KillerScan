@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Runtime.InteropServices;
 using KillerScan.Controls;
+using KillerScan.Services;
 
 /// <summary>
 /// The KillerUI kit runs on net48 with plain framework calls. The motif cache builder is started with five
@@ -22,6 +23,18 @@ internal static class KitNet48Tests
         Require(FolderNameRule.Check("name.", _ => false) == FolderNameProblem.TrailingDotOrSpace, "A trailing dot is refused.");
         Require(FolderNameRule.Check("name ", _ => false) == FolderNameProblem.None, "A trailing space is trimmed first.");
         Require(FolderNameRule.Check("name", _ => false) == FolderNameProblem.None, "A plain name passes.");
+
+        // OneDriveFolders trims one trailing separator the way Path.TrimEndingDirectorySeparator does on
+        // newer .NET, so the file dialog matches an account folder however Explorer or OneDrive spells it.
+        Require(OneDriveFolders.SameFolder(@"C:\Users\Me\OneDrive\", @"c:\users\me\onedrive"), "A trailing separator and case do not split a folder.");
+        Require(OneDriveFolders.SameFolder(@"C:\Users\Me\OneDrive/", @"C:\Users\Me\OneDrive"), "A trailing forward slash is trimmed too.");
+        Require(OneDriveFolders.SameFolder(@"C:\", @"C:\") && !OneDriveFolders.SameFolder(@"C:\", "C:"), "A drive root keeps its separator.");
+        Require(!OneDriveFolders.SameFolder(@"C:\Users\Me\OneDrive", @"C:\Users\Me\OneDrive - Work"), "A different account folder is not the same folder.");
+        var shown = OneDriveFolders.Shown(
+            new[] { @"C:\Users\Me\OneDrive", @"c:\users\me\onedrive\", @"C:\Users\Me\OneDrive - Old", @"C:\Users\Me\OneDrive - Work" },
+            new[] { (@"C:\Users\Me\OneDrive", true), (@"C:\Users\Me\OneDrive - Old", false), (@"C:\Users\Me\OneDrive - Work\", true) });
+        Require(shown.SequenceEqual(new[] { @"C:\Users\Me\OneDrive", @"C:\Users\Me\OneDrive - Work" }),
+            "Only pinned accounts are shown, once each, in account order: " + string.Join(" | ", shown));
         Console.WriteLine("PASS: kit on net48.");
     }
 
