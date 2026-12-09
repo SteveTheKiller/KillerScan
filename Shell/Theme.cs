@@ -950,31 +950,20 @@ namespace KillerScan.Shell
                 // LocaleChanged relocalizes the code-built UI; see OnShellLocaleChanged.
                 Services.LocaleManager.Apply(loc);
                 // The window turns with the language, but the open menu is a popup of its own that keeps its old
-                // direction and corner. Reopen it on the rail's new side, still open, once this click is done.
+                // direction and corner. Turn it and place it again on the rail's new side, still open, once this
+                // click is done. It is never closed and reopened for this: reopened under the click that picked,
+                // it came back on screen with IsOpen already false, so nothing could close it.
                 if (Services.LayoutDirection.Current != before && LangButton.ContextMenu is { IsOpen: true } menu)
-                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
                     {
                         if (!menu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
-                        menu.IsOpen = false;
-                        BuildLanguageMenu(menu);
+                        menu.FlowDirection = Services.LayoutDirection.Current;
                         FlyoutPlacement.Attach(menu, null);
-                        menu.IsOpen = true;
-                        // Keyboard users keep their place on the language they just picked.
-                        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
-                            FindDescendant<RadioButton>(menu, r => r.IsChecked == true)?.Focus());
+                        // A popup works out its place again whenever an offset changes.
+                        menu.HorizontalOffset = 1;
+                        menu.HorizontalOffset = 0;
                     });
             }
-        }
-
-        private static T? FindDescendant<T>(DependencyObject root, Func<T, bool> match) where T : DependencyObject
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T hit && match(hit)) return hit;
-                if (FindDescendant(child, match) is T deeper) return deeper;
-            }
-            return null;
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>
