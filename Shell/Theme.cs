@@ -954,6 +954,7 @@ namespace KillerScan.Shell
                 if (Services.LayoutDirection.Current != before && LangButton.ContextMenu is { IsOpen: true } menu)
                     Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
                     {
+                        if (!menu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
                         menu.IsOpen = false;
                         BuildLanguageMenu(menu);
                         FlyoutPlacement.Attach(menu, null);
