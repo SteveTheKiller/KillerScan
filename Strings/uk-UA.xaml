@@ -809,4 +809,8 @@
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">База виробників</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Виявлення комутаторів</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Спільнота SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Повне сканування читає таблиці портів комутаторів із цією спільнотою лише для читання, щоб карта топології показувала, до якого комутатора під’єднано кожен пристрій.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Під’єднано до {0}, {1}</sys:String>
 </ResourceDictionary>

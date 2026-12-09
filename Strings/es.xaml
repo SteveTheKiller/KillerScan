@@ -767,4 +767,8 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicio</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamiento</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Base de datos de fabricantes</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Detección de switches</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Comunidad SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Los análisis completos leen las tablas de puertos de los switches con esta comunidad de solo lectura, para que el mapa de topología muestre a qué switch está conectado cada dispositivo.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Conectado a {0}, {1}</sys:String>
 </ResourceDictionary>

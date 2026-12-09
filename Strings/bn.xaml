@@ -767,4 +767,8 @@
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">প্রস্তুতকারক ডেটাবেস</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">সুইচ শনাক্তকরণ</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP কমিউনিটি</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">পূর্ণ স্ক্যান এই রিড-অনলি কমিউনিটি দিয়ে সুইচের পোর্ট টেবিল পড়ে, তাই টপোলজি মানচিত্রে দেখা যায় প্রতিটি ডিভাইস কোন সুইচে যুক্ত।</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">{0}-এ যুক্ত, {1}</sys:String>
 </ResourceDictionary>

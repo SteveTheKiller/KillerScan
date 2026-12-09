@@ -242,6 +242,9 @@ namespace KillerScan.Engine
         /// <summary>This scanner's own completion hook. When set it replaces <see cref="DeviceCompleted"/>.</summary>
         public Action<NetworkDevice>? Completed { get; set; }
 
+        /// <summary>The read-only SNMP community switch discovery asks with (SwitchMap); "public" unless the host sets it.</summary>
+        public string SnmpCommunity { get; set; } = "public";
+
         private void Finish(NetworkDevice device)
         {
             Assess(device);
@@ -802,6 +805,11 @@ namespace KillerScan.Engine
                 var quickResults = await Task.WhenAll(quickTasks);
                 devices.AddRange(quickResults.OrderBy(d => d.IpSortKey));
             }
+
+            // Which switch port each device is on, read from the switches that answer SNMP. A full scan only:
+            // it asks every host once, and a quick scan is meant to stay quiet.
+            if (fullScan && options.Snmp && devices.Count > 0)
+                await SwitchMap.DiscoverAsync(devices, GatewayIp, SnmpCommunity, ct);
 
             StatusChanged?.Invoke(new ScanStatus(ScanStage.Complete, devices.Count));
             ProgressChanged?.Invoke(100);

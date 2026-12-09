@@ -811,4 +811,8 @@
     <sys:String x:Key="Str_Settings_Startup">آغاز</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">برتاؤ</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">وینڈر ڈیٹا بیس</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">سوئچ کی دریافت</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP کمیونٹی</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">مکمل اسکین اس صرف پڑھنے والی کمیونٹی سے سوئچز کے پورٹ ٹیبل پڑھتے ہیں، تاکہ ٹوپولوجی نقشہ دکھائے کہ ہر ڈیوائس کس سوئچ سے جڑی ہے۔</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">{0} سے جڑا، {1}</sys:String>
 </ResourceDictionary>

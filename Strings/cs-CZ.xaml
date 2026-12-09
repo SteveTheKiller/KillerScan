@@ -765,4 +765,8 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Databáze výrobců</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Zjišťování switchů</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Komunita SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Úplné skenování čte touto komunitou jen pro čtení tabulky portů switchů, takže mapa topologie ukazuje, ke kterému switchi je každé zařízení připojeno.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Připojeno k {0}, {1}</sys:String>
 </ResourceDictionary>

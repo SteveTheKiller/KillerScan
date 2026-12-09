@@ -109,8 +109,46 @@ namespace KillerScan.Services
                 do { host = rng.Next(2, 255); } while (!used.Add(host));
                 scan.Devices.Add(MakeDevice(net, host, Pool[rng.Next(Pool.Length)], rng));
             }
+            Wire(scan, used, rng);
             Current = scan;
             return scan;
+        }
+
+        // The demo's two managed switches, so the topology map has a wired tree to draw: a core switch on the router
+        // and an office switch on the core's last port.
+        private static readonly (string Vendor, string[] Ouis, string Type, int[] Ports, string[] Names) CoreSwitch =
+            ("Zyxel Communications Corporation", new[] { "BC:CF:4F", "5C:F4:AB" }, "Network", new[] { 22, 80, 443, 161 }, new[] { "core-switch" });
+        private static readonly (string Vendor, string[] Ouis, string Type, int[] Ports, string[] Names) OfficeSwitch =
+            ("D-Link International", new[] { "1C:7E:E5", "B0:C5:54" }, "Network", new[] { 80, 443, 161 }, new[] { "office-switch" });
+
+        /// <summary>
+        /// Adds the two switches and says where every device is plugged in, as a full scan's switch discovery would:
+        /// the core switch on the router, the office switch on the core's port 24, and each other device on a free
+        /// port of one of them. Drawn after the rest, so the devices rolled before it are the same as ever.
+        /// </summary>
+        private static void Wire(DemoScan scan, HashSet<int> used, Random rng)
+        {
+            string gateway = scan.Devices[0].IpAddress;
+            NetworkDevice Add((string Vendor, string[] Ouis, string Type, int[] Ports, string[] Names) kind)
+            {
+                int host;
+                do { host = rng.Next(2, 255); } while (!used.Add(host));
+                var device = MakeDevice(scan.Network, host, kind, rng);
+                device.Hostname = kind.Names[0] + ".lan";
+                scan.Devices.Insert(1, device);
+                return device;
+            }
+            var core = Add(CoreSwitch);
+            var office = Add(OfficeSwitch);
+            core.SwitchIp = gateway; core.SwitchPort = "Port 1";
+            office.SwitchIp = core.IpAddress; office.SwitchPort = "Port 24";
+            int corePort = 2, officePort = 2;
+            foreach (var device in scan.Devices.Where(d => d != core && d != office && d.IpAddress != gateway))
+            {
+                if (rng.Next(5) < 2 && corePort < 24) { device.SwitchIp = core.IpAddress; device.SwitchPort = "Port " + corePort++; }
+                else if (officePort <= 16) { device.SwitchIp = office.IpAddress; device.SwitchPort = "Port " + officePort++; }
+                else { device.SwitchIp = core.IpAddress; device.SwitchPort = "Port " + corePort++; }
+            }
         }
 
         /// <summary>

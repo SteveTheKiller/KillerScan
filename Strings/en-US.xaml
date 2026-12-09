@@ -811,4 +811,8 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Vendor database</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Switch discovery</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP community</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Full scans read the switches' port tables with this read-only community, so the topology map shows which switch each device is plugged into.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Plugged into {0}, {1}</sys:String>
 </ResourceDictionary>

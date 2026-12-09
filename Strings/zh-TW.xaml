@@ -767,4 +767,8 @@
     <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">廠商資料庫</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">交換器探索</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 社群字串</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">完整掃描會以此唯讀社群字串讀取交換器的連接埠表，讓拓撲圖顯示每台裝置連接在哪台交換器上。</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">連接到 {0}，{1}</sys:String>
 </ResourceDictionary>

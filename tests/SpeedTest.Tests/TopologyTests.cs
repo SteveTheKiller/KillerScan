@@ -527,16 +527,20 @@ internal static class TopologyTests
             "Box size scales the cards: 75% " + small + ", 100% " + normal + ", 200% " + doubled + ".");
         Choose("NodeScale", rowTag: "NodeScale=100");
 
-        // Each direction puts the gateway on its own side of the network card.
+        // Each direction puts the gateway on its own side of the network card. The wired tree (the demo network
+        // knows its switch ports) has no network card: the router is its root, so it is measured against the
+        // middle of the device cards hanging under it.
         double GatewayOffset(string orientation)
         {
             Choose("Orientation", choice: "Orientation" + orientation);
             var cards = Canvas.Children.OfType<Border>().ToList();
             Point Middle(Border b) => new(Canvas.GetLeft(b) + b.Width / 2, Canvas.GetTop(b) + b.Height / 2);
             string Title(Border b) => ((TextBlock)((StackPanel)b.Child).Children[0]).Text;
-            var network = cards.Single(b => b.Tag == null && Title(b) == (string)Application.Current.FindResource("Str_Topology_Network"));
+            var network = cards.SingleOrDefault(b => b.Tag == null && Title(b) == (string)Application.Current.FindResource("Str_Topology_Network"));
             var gateway = cards.First(b => Title(b) == (string)Application.Current.FindResource("Str_Lbl_Gateway"));
-            var delta = Middle(gateway) - Middle(network);
+            Point anchor = network != null ? Middle(network)
+                : new Point(DeviceNodes.Average(d => Middle(d).X), DeviceNodes.Average(d => Middle(d).Y));
+            var delta = Middle(gateway) - anchor;
             return orientation.StartsWith("Horizontal") ? delta.X : delta.Y;
         }
         foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring" })

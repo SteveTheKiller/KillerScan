@@ -768,4 +768,8 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Herstellerdatenbank</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Switch-Erkennung</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-Community</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Vollständige Scans lesen mit dieser schreibgeschützten Community die Porttabellen der Switches, damit die Topologiekarte zeigt, an welchem Switch jedes Gerät hängt.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Angeschlossen an {0}, {1}</sys:String>
 </ResourceDictionary>

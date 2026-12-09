@@ -811,4 +811,8 @@
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">پایگاه داده سازندگان</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">شناسایی سوئیچ‌ها</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">کامیونیتی SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">اسکن‌های کامل جدول‌های درگاه سوئیچ‌ها را با این کامیونیتی فقط‌خواندنی می‌خوانند تا نقشه توپولوژی نشان دهد هر دستگاه به کدام سوئیچ وصل است.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">وصل به {0}، {1}</sys:String>
 </ResourceDictionary>

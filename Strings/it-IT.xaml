@@ -783,4 +783,8 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Database dei produttori</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Rilevamento degli switch</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Community SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Le scansioni complete leggono le tabelle delle porte degli switch con questa community di sola lettura, così la mappa della topologia mostra a quale switch è collegato ogni dispositivo.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Collegato a {0}, {1}</sys:String>
 </ResourceDictionary>

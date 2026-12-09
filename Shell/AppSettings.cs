@@ -45,6 +45,10 @@ namespace KillerScan.Shell
                 dialog.CloseToTrayBox.IsChecked = App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1";
                 dialog.CloseToTrayBox.Click += (_, _) => App.SetSetting(KillerFamily.Shell.CloseToTray.SettingName,
                     dialog.CloseToTrayBox.IsChecked == true ? "1" : "0");
+                // Read when the next scan starts (ScanWorkspace Scanning.cs); blank means "public".
+                dialog.SnmpCommunityBox.Text = App.GetSetting(ScanWorkspace.SnmpCommunitySetting) is { Length: > 0 } community ? community : "public";
+                dialog.SnmpCommunityBox.TextChanged += (_, _) =>
+                    App.SetSetting(ScanWorkspace.SnmpCommunitySetting, dialog.SnmpCommunityBox.Text.Trim());
                 _openSettings = dialog;
                 _about.ShowVendorDb();
                 ShowVendorDbRows();

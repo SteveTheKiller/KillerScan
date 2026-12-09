@@ -809,4 +809,8 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Banco de dados de fabricantes</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Descoberta de switches</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Comunidade SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">As verificações completas leem as tabelas de portas dos switches com esta comunidade somente leitura, para que o mapa de topologia mostre a qual switch cada dispositivo está conectado.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Conectado a {0}, {1}</sys:String>
 </ResourceDictionary>

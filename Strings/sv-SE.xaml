@@ -809,4 +809,8 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Tillverkardatabas</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Switchidentifiering</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-community</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Fullständiga genomsökningar läser switcharnas porttabeller med denna skrivskyddade community, så att topologikartan visar vilken switch varje enhet är ansluten till.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Ansluten till {0}, {1}</sys:String>
 </ResourceDictionary>

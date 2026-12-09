@@ -752,4 +752,8 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Baza producentów</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Wykrywanie przełączników</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Społeczność SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Pełne skanowanie odczytuje tabele portów przełączników przy użyciu tej społeczności tylko do odczytu, dzięki czemu mapa topologii pokazuje, do którego przełącznika podłączone jest każde urządzenie.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Podłączone do {0}, {1}</sys:String>
 </ResourceDictionary>

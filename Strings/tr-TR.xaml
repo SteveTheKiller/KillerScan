@@ -767,4 +767,8 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Üretici veritabanı</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Anahtar keşfi</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP topluluğu</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Tam taramalar, anahtarların port tablolarını bu salt okunur toplulukla okur; böylece topoloji haritası her cihazın hangi anahtara bağlı olduğunu gösterir.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Bağlı: {0}, {1}</sys:String>
 </ResourceDictionary>

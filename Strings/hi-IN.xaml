@@ -811,4 +811,8 @@
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">विक्रेता डेटाबेस</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">स्विच खोज</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP कम्युनिटी</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">पूर्ण स्कैन इस केवल-पठन कम्युनिटी से स्विचों की पोर्ट तालिकाएँ पढ़ते हैं, ताकि टोपोलॉजी मानचित्र दिखाए कि हर डिवाइस किस स्विच से जुड़ा है।</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">{0} से जुड़ा, {1}</sys:String>
 </ResourceDictionary>

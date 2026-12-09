@@ -112,9 +112,13 @@ namespace KillerScan.Controls
             if (location.Info != null) LocationService.SetLastUsed(location.Info, _active.SubnetText, options, _adapterChoice);
             try
             {
+                // Switch discovery asks with the community set in App Settings, "public" until one is set.
+                _active.Scanner.SnmpCommunity = App.GetSetting(SnmpCommunitySetting) is { Length: > 0 } community ? community : "public";
                 await _active.Scanner.ScanSubnetAsync(_active.SubnetText, cts.Token, options, fullScan: true);
                 // Before anything records the run, so a bare row never reaches history.
                 if (!_disposed) DropPendingRows(_active);
+                // The switch ports arrive at the very end, on devices already on the map, so it is drawn again with them.
+                if (!_disposed && _showTopology) RefreshTopology();
                 completed = !cts.IsCancellationRequested && !_disposed;
                 if (completed)
                 {

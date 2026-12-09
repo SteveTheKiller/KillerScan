@@ -155,6 +155,10 @@ namespace KillerScan.Controls
             string gatewayIp = GatewayLabel?.Text ?? string.Empty;
             string dnsIp = DnsLabel?.Text ?? string.Empty;
 
+            // With switch data, Hierarchy is the wired tree (TopologyTree.cs).
+            if (_topologyOptions["Pattern"] == "Hierarchy"
+                && BuildSwitchTree(visible, localIp, gatewayIp, dnsIp, viewportWidth, viewportHeight)) return;
+
             var regular = visible.Where(d => !SameIp(d.IpAddress, localIp)
                                           && !SameIp(d.IpAddress, gatewayIp)
                                           && !SameIp(d.IpAddress, dnsIp)).ToList();
@@ -247,6 +251,7 @@ namespace KillerScan.Controls
             TopologyCanvas.Children.Clear();
             _topologyLinks.Clear();
             _topologyTrails.Clear();
+            _topologyChildLinks.Clear();
 
             Point RolePoint(double across, double relativeDepth) => radial
                 ? (Point)(center + (Vector)Mirror(Relative(across, relativeDepth)))
@@ -297,12 +302,23 @@ namespace KillerScan.Controls
 
             if (radial)
             {
+                // A device whose switch is known links to that switch instead of the network card in the middle.
+                var spots = new Dictionary<string, Point>(StringComparer.OrdinalIgnoreCase) { [gatewayIp] = gateway };
+                var points = new Point[ordered.Count];
+                for (int index = 0; index < ordered.Count; index++)
+                    spots[ordered[index].IpAddress] = points[index] =
+                        Positioned(ordered[index], new Point(center.X + radialPoints[index].X, center.Y + radialPoints[index].Y));
                 for (int index = 0; index < ordered.Count; index++)
                 {
                     var device = ordered[index];
-                    var point = Positioned(device, new Point(center.X + radialPoints[index].X, center.Y + radialPoints[index].Y));
-                    var link = DrawInferredLink(center, point);
-                    AddDeviceNode(point.X, point.Y, device, link);
+                    bool wired = device.SwitchIp.Length > 0 && spots.ContainsKey(device.SwitchIp);
+                    var link = DrawInferredLink(wired ? spots[device.SwitchIp] : center, points[index]);
+                    if (wired)
+                    {
+                        if (!_topologyChildLinks.TryGetValue(device.SwitchIp, out var list)) _topologyChildLinks[device.SwitchIp] = list = [];
+                        list.Add(link);
+                    }
+                    AddDeviceNode(points[index].X, points[index].Y, device, link);
                 }
                 return;
             }
@@ -570,6 +586,7 @@ namespace KillerScan.Controls
                     trail.X1 = center.X;
                     trail.Y1 = center.Y;
                 }
+                MoveTopologyChildLinks(device.IpAddress, center);
             }
             if (TopologyCurved) RouteTopologyLinks();
             FitTopologyCanvas();

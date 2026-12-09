@@ -149,6 +149,15 @@
                               AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
                         <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                     </CheckBox>
+
+                    <!-- The read-only SNMP community a full scan reads switch port tables with, for the topology map
+                         (Engine SwitchMap). Shell/AppSettings.cs saves each change. -->
+                    <TextBlock Text="{DynamicResource Str_Settings_Switches}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                    <TextBlock Text="{DynamicResource Str_Settings_SnmpCommunity}" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
+                    <TextBox x:Name="SnmpCommunityBox" Style="{StaticResource DarkTextBox}" Padding="9,0" Margin="0,4,0,0" FontSize="12"
+                             AutomationProperties.Name="{DynamicResource Str_Settings_SnmpCommunity}"
+                             AutomationProperties.HelpText="{DynamicResource Str_Settings_SnmpCommunityHint}"
+                             ToolTip="{DynamicResource Str_Settings_SnmpCommunityHint}"/>
                 </StackPanel>
 
                 <!-- The vendor database: its size and origin, the line that reports what a refresh did,

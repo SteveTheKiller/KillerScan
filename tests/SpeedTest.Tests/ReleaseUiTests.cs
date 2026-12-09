@@ -507,8 +507,14 @@ internal static class ReleaseUiTests
             typeof(ScanWorkspace).GetMethod("WriteTopologyRaster", Any)!.Invoke(_workspace, new object[] { path, Enum.Parse(format, kind) });
             using var stream = File.OpenRead(path);
             var image = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0];
-            Require(image.PixelWidth == (int)Math.Ceiling(canvas.Width) && image.PixelHeight == (int)Math.Ceiling(canvas.Height),
-                kind + ": the export covers the entire topology canvas.");
+            // The export draws the whole laid-out map. A map that fits the pane has its canvas trimmed a pixel short
+            // of the pane, so the picture can be a little larger than the canvas, never smaller, and holds every card.
+            double right = canvas.Children.OfType<TopologyNode>().Max(n => Canvas.GetLeft(n) + n.Width);
+            double bottom = canvas.Children.OfType<TopologyNode>().Max(n => Canvas.GetTop(n) + n.Height);
+            Require(image.PixelWidth >= Math.Floor(canvas.Width) && image.PixelHeight >= Math.Floor(canvas.Height)
+                    && image.PixelWidth >= right && image.PixelHeight >= bottom,
+                kind + ": the export covers the entire topology canvas: " + image.PixelWidth + "x" + image.PixelHeight
+                + " for a " + canvas.Width + "x" + canvas.Height + " canvas with cards to " + right + "," + bottom + ".");
         }
         var node = canvas.Children.OfType<TopologyNode>().First(n => n.Tag is NetworkDevice);
         AppDoors.Focus(node);

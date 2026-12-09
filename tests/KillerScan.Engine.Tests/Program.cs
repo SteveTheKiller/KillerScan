@@ -20,6 +20,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--arp-sweep" })) { await ArpSweepTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--discovery-recovery" })) { await DiscoveryRecoveryTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--snmp" })) { await SnmpTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--switch-map" })) { await SwitchMapTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--upload-accounting" })) { await UploadAccountingTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--scan-options" })) { await ScanOptionsTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--safe-probes" })) { await SafeProbeTests.Run(); return 0; }
@@ -40,6 +41,7 @@ internal static class Program
             await Run("Classifier honors manual types, the gateway, DNS and hostname rules", Classifier);
             await Run("Recognition grades a labeled corpus and records its evidence", RecognitionTests.Run);
             await Run("Access records what each endpoint answered", AccessTests.Run);
+            await Run("Switch discovery walks SNMP tables and places each device on its switch port", SwitchMapTests.Run);
             await Run("Bundled vendor database loads from the engine assembly", Vendors);
             await Run("Status text is English, numeric and free of double hyphens", StatusText);
             await Run("Quick scan reports stages, devices and host hooks through a fake platform", QuickScan);

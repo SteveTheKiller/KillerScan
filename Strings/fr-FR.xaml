@@ -767,4 +767,8 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportement</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Base de données des fabricants</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Détection des commutateurs</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Communauté SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Les analyses complètes lisent les tables de ports des commutateurs avec cette communauté en lecture seule, pour que la carte de topologie montre à quel commutateur chaque appareil est branché.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Branché sur {0}, {1}</sys:String>
 </ResourceDictionary>

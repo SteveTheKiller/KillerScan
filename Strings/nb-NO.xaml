@@ -809,4 +809,8 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Produsentdatabase</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Svitsjoppdagelse</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-community</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Fullstendige skanninger leser svitsjenes porttabeller med denne skrivebeskyttede communityen, slik at topologikartet viser hvilken svitsj hver enhet er koblet til.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Koblet til {0}, {1}</sys:String>
 </ResourceDictionary>

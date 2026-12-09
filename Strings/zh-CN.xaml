@@ -767,4 +767,8 @@
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">厂商数据库</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">交换机发现</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 团体名</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">完整扫描使用此只读团体名读取交换机的端口表，让拓扑图显示每台设备连接在哪台交换机上。</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">连接到 {0}，{1}</sys:String>
 </ResourceDictionary>

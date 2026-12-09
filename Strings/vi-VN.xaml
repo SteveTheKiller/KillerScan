@@ -748,4 +748,8 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Cơ sở dữ liệu nhà sản xuất</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Phát hiện bộ chuyển mạch</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Cộng đồng SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Quét đầy đủ đọc bảng cổng của các bộ chuyển mạch bằng cộng đồng chỉ đọc này, để bản đồ cấu trúc mạng cho thấy mỗi thiết bị cắm vào bộ chuyển mạch nào.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Cắm vào {0}, {1}</sys:String>
 </ResourceDictionary>

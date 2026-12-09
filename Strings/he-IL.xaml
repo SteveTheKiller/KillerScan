@@ -811,4 +811,8 @@
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">מסד נתוני יצרנים</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">גילוי מתגים</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">קהילת SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">סריקות מלאות קוראות את טבלאות היציאות של המתגים עם קהילה זו לקריאה בלבד, כך שמפת הטופולוגיה מראה לאיזה מתג מחובר כל מכשיר.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">מחובר אל {0}, {1}</sys:String>
 </ResourceDictionary>

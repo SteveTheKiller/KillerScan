@@ -809,4 +809,8 @@
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Өндірушілер дерекқоры</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Коммутаторларды анықтау</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP қауымдастығы</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Толық сканерлеу коммутаторлардың порт кестелерін осы тек оқуға арналған қауымдастықпен оқиды, сондықтан топология картасы әр құрылғының қай коммутаторға қосылғанын көрсетеді.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Қосылған: {0}, {1}</sys:String>
 </ResourceDictionary>

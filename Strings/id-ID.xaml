@@ -811,4 +811,8 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Database vendor</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">Penemuan switch</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">Komunitas SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Pemindaian penuh membaca tabel port switch dengan komunitas baca-saja ini, sehingga peta topologi menunjukkan switch tempat setiap perangkat terhubung.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">Terhubung ke {0}, {1}</sys:String>
 </ResourceDictionary>

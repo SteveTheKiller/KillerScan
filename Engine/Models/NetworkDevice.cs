@@ -59,6 +59,13 @@ namespace KillerScan.Engine
         public List<string> MdnsServices { get => _mdnsServices; set => _mdnsServices = value ?? []; }
         public string SsdpServer { get => _ssdpServer; set => _ssdpServer = DeviceText.Clean(value, DeviceText.TextLength); }
 
+        // -- Where the device is plugged in (SwitchMap, from the switches' own SNMP tables) --
+        private string _switchIp = string.Empty, _switchPort = string.Empty;
+        /// <summary>The switch (or, for the top switch, the router) this device hangs off; empty when unknown.</summary>
+        public string SwitchIp { get => _switchIp; set => _switchIp = DeviceText.Clean(value, DeviceText.NameLength); }
+        /// <summary>The port name between this device and SwitchIp, as the switch names it; empty when unknown.</summary>
+        public string SwitchPort { get => _switchPort; set => _switchPort = DeviceText.Clean(value, DeviceText.NameLength); }
+
         public string OpenPortsDisplay =>
             OpenPorts.Count > 0 ? string.Join(", ", OpenPorts) : "-";
 

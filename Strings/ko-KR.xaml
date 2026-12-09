@@ -809,4 +809,8 @@
     <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">제조업체 데이터베이스</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">스위치 검색</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 커뮤니티</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">전체 스캔은 이 읽기 전용 커뮤니티로 스위치의 포트 표를 읽어, 토폴로지 맵에 각 장치가 연결된 스위치를 표시합니다.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">연결 위치: {0}, {1}</sys:String>
 </ResourceDictionary>

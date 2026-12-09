@@ -811,4 +811,8 @@
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">قاعدة بيانات الشركات المصنّعة</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">اكتشاف المحوّلات</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">مجتمع SNMP</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">تقرأ عمليات الفحص الكامل جداول منافذ المحوّلات بهذا المجتمع للقراءة فقط، فتُظهر خريطة الطوبولوجيا المحوّل الموصول به كل جهاز.</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">موصول بـ {0}، {1}</sys:String>
 </ResourceDictionary>
