@@ -50,7 +50,7 @@ namespace KillerScan.Engine
         /// <summary>GET one value; null when the agent stays silent, refuses, or has no such object.</summary>
         public async Task<Binding?> GetAsync(uint[] oid, CancellationToken ct)
         {
-            var reply = await ExchangeAsync(0xa0, oid, 0, ct);
+            var reply = await ExchangeAsync(0xa0, oid, 0, ct).ConfigureAwait(false);
             return reply is [{ Missing: false } only] && Same(only.Oid, oid) ? only : null;
         }
 
@@ -61,7 +61,7 @@ namespace KillerScan.Engine
             uint[] next = root;
             while (rows.Count < limit)
             {
-                var reply = await ExchangeAsync(0xa5, next, 24, ct);
+                var reply = await ExchangeAsync(0xa5, next, 24, ct).ConfigureAwait(false);
                 if (reply == null || reply.Count == 0) break;
                 foreach (var row in reply)
                 {
@@ -85,15 +85,15 @@ namespace KillerScan.Engine
                 udp.Client.SendTimeout = Timeout;
                 // Connected, so only the queried address and port can answer.
                 udp.Connect(_address, _port);
-                await udp.SendAsync(request, request.Length);
+                await udp.SendAsync(request, request.Length).ConfigureAwait(false);
                 var deadline = Task.Delay(Timeout, ct);
                 while (true)
                 {
                     var receive = udp.ReceiveAsync().ObserveFault();
-                    if (await Task.WhenAny(receive, deadline) != receive) { ct.ThrowIfCancellationRequested(); return null; }
+                    if (await Task.WhenAny(receive, deadline).ConfigureAwait(false) != receive) { ct.ThrowIfCancellationRequested(); return null; }
                     // Awaited, not .Result: a host with nothing on the port answers "unreachable", which arrives here
                     // as a SocketException and means "not a switch".
-                    if (TryReadResponse((await receive).Buffer, _community, id, out var bindings)) return bindings;
+                    if (TryReadResponse((await receive.ConfigureAwait(false)).Buffer, _community, id, out var bindings)) return bindings;
                 }
             }
             catch (OperationCanceledException) { throw; }
@@ -130,7 +130,7 @@ namespace KillerScan.Engine
             Message(community, 0xa2, id, 0, 0, oid, tag, value);
 
         private static byte[] Message(string community, byte pdu, int id, int second, int third, uint[] oid, byte tag, byte[] value) =>
-            Pack(0x30, Pack(0x02, Integer(1)), Pack(0x04, Encoding.ASCII.GetBytes(community)),
+            Pack(0x30, Pack(0x02, Integer(1)), Pack(0x04, Encoding.UTF8.GetBytes(community)),
                 Pack(pdu, Pack(0x02, Integer(id)), Pack(0x02, Integer(second)), Pack(0x02, Integer(third)),
                     Pack(0x30, Pack(0x30, Pack(0x06, EncodeOid(oid)), Pack(tag, value)))));
 
@@ -181,6 +181,8 @@ namespace KillerScan.Engine
                 if (++digits > 5) return false;
                 value = (value << 7) | (uint)(b & 0x7f);
                 if ((b & 0x80) != 0) continue;
+                // Five digits hold 35 bits; a part past 32 would be cut down to some other OID, so the packet is refused.
+                if (value > uint.MaxValue + (parts.Count == 0 ? 80UL : 0UL)) return false;
                 if (parts.Count == 0)
                 {
                     uint first = value < 80 ? (uint)(value / 40) : 2;
@@ -221,7 +223,8 @@ namespace KillerScan.Engine
             if (!packet.Read(0x30, out var message) || !packet.Empty) return false;
             if (!message.Integer(out long version) || version != 1) return false;
             if (!message.Read(0x04, out var name)) return false;
-            community = Encoding.ASCII.GetString(bytes, name.Position, name.End - name.Position);
+            // UTF-8 both ways, so a community typed outside ASCII goes out as its own bytes instead of "?".
+            community = Encoding.UTF8.GetString(bytes, name.Position, name.End - name.Position);
             if (message.Empty) return false;
             pdu = message.Peek();
             if (pdu is not (0xa0 or 0xa1 or 0xa2 or 0xa5) || !message.Read(pdu, out var body) || !message.Empty) return false;

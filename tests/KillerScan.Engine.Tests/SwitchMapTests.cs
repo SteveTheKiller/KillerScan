@@ -17,6 +17,7 @@ internal static class SwitchMapTests
         NoData();
         UnmanagedSwitch();
         LldpOnly();
+        Codec();
         await Walk();
         Console.WriteLine("PASS: switch discovery walks SNMP tables and puts each device on its own switch port.");
     }
@@ -96,6 +97,24 @@ internal static class SwitchMapTests
         var map = SwitchMap.Place(bridges, Devices(), Router);
         Expect(map, Core, Router, "Gi1");
         Expect(map, Edge, Core, "Gi24");
+    }
+
+    // The packet layer: a community outside ASCII goes out byte for byte, and an OID part too big for 32 bits is
+    // refused rather than cut down to some other, valid-looking OID.
+    private static void Codec()
+    {
+        byte[] request = Snmp.Request("réseau", 0x41000001, 0xa0, SwitchMap.BridgeAddress, 0);
+        Require(Snmp.TryReadRequest(request, out string community, out _, out _, out _) && community == "réseau",
+            $"A non-ASCII community survives the trip, not \"{community}\".");
+
+        uint[] oid = [1, 3, 6, 1, 4, 1, uint.MaxValue];
+        byte[] reply = Snmp.Response("public", 0x41000002, oid, 0x02, [1]);
+        Require(Snmp.TryReadResponse(reply, "public", 0x41000002, out var rows) && rows[0].Oid.Last() == uint.MaxValue,
+            "The largest 32-bit OID part reads back whole.");
+        // uint.MaxValue is 8F FF FF FF 7F; a first digit of 9F makes the same five bytes hold 33 bits.
+        int at = Enumerable.Range(0, reply.Length - 4).First(i => reply[i] == 0x8f && reply[i + 1] == 0xff && reply[i + 4] == 0x7f);
+        reply[at] = 0x9f;
+        Require(!Snmp.TryReadResponse(reply, "public", 0x41000002, out _), "An OID part past 32 bits drops the reply.");
     }
 
     private static void Expect(Dictionary<string, SwitchMap.Link> map, string ip, string parent, string port) =>

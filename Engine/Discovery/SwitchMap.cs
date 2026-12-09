@@ -64,19 +64,21 @@ namespace KillerScan.Engine
             var reads = devices.Where(d => IPAddress.TryParse(d.IpAddress, out var a) && a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
                 .Select(async device =>
                 {
-                    await gate.WaitAsync(limit.Token);
+                    await gate.WaitAsync(limit.Token).ConfigureAwait(false);
                     try
                     {
                         var client = new Snmp(IPAddress.Parse(device.IpAddress), community) { Timeout = 800 };
-                        if (await ReadBridgeAsync(client, device.IpAddress, limit.Token) is { } bridge) bridges.Add(bridge);
+                        if (await ReadBridgeAsync(client, device.IpAddress, limit.Token).ConfigureAwait(false) is { } bridge) bridges.Add(bridge);
                     }
                     finally { gate.Release(); }
                 });
-            try { await Task.WhenAll(reads); }
+            try { await Task.WhenAll(reads).ConfigureAwait(false); }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested) { }
             ct.ThrowIfCancellationRequested();
 
-            var map = Place([.. bridges], devices, gatewayIp);
+            // The scan is awaited from the window, so the placement runs on the pool, not the UI thread.
+            var found = bridges.ToList();
+            var map = await Task.Run(() => Place(found, devices, gatewayIp), ct).ConfigureAwait(false);
             foreach (var device in devices)
             {
                 if (map.TryGetValue(device.IpAddress, out var link)) { device.SwitchIp = link.ParentIp; device.SwitchPort = link.Port; }
@@ -87,22 +89,23 @@ namespace KillerScan.Engine
         /// <summary>One switch's tables, or null when the address is not a switch (or the community is wrong).</summary>
         internal static async Task<Bridge?> ReadBridgeAsync(Snmp client, string ip, CancellationToken ct)
         {
-            var own = await client.GetAsync(BridgeAddress, ct);
+            var own = await client.GetAsync(BridgeAddress, ct).ConfigureAwait(false);
             string ownMac = own == null ? string.Empty : MacText(own.Value);
             if (ownMac.Length == 0) return null;
 
             var ifIndex = new Dictionary<uint, long>();
-            foreach (var row in await client.WalkAsync(BasePortIfIndex, ct)) ifIndex[Last(row.Oid)] = row.Number;
+            foreach (var row in await client.WalkAsync(BasePortIfIndex, ct).ConfigureAwait(false)) ifIndex[Last(row.Oid)] = row.Number;
             var names = new Dictionary<long, string>();
-            foreach (var row in await client.WalkAsync(IfName, ct)) if (row.Text.Length > 0) names[Last(row.Oid)] = row.Text;
+            foreach (var row in await client.WalkAsync(IfName, ct).ConfigureAwait(false)) if (row.Text.Length > 0) names[Last(row.Oid)] = row.Text;
             if (names.Count == 0)
-                foreach (var row in await client.WalkAsync(IfDescr, ct)) if (row.Text.Length > 0) names[Last(row.Oid)] = row.Text;
+                foreach (var row in await client.WalkAsync(IfDescr, ct).ConfigureAwait(false)) if (row.Text.Length > 0) names[Last(row.Oid)] = row.Text;
             string PortName(long port) =>
                 ifIndex.TryGetValue((uint)port, out long index) && names.TryGetValue(index, out string? name) ? name : "port " + port;
 
             var macPorts = new Dictionary<string, string>();
-            var fdb = await client.WalkAsync(QFdbPort, ct);
-            if (fdb.Count == 0) fdb = await client.WalkAsync(FdbPort, ct);
+            // Q-BRIDGE lists a MAC once per VLAN, so a big switch's table runs well past the walk's usual cap.
+            var fdb = await client.WalkAsync(QFdbPort, ct, FdbLimit).ConfigureAwait(false);
+            if (fdb.Count == 0) fdb = await client.WalkAsync(FdbPort, ct, FdbLimit).ConfigureAwait(false);
             foreach (var row in fdb)
             {
                 // The index ends in the MAC's six octets (Q-BRIDGE puts the VLAN's filtering database id before it).
@@ -115,10 +118,10 @@ namespace KillerScan.Engine
             }
 
             var neighbors = new List<Neighbor>();
-            var subtypes = (await client.WalkAsync(LldpRemChassisSubtype, ct)).ToDictionary(r => Index(r.Oid, LldpRemChassisSubtype), r => r.Number);
-            var chassis = await client.WalkAsync(LldpRemChassisId, ct);
+            var subtypes = (await client.WalkAsync(LldpRemChassisSubtype, ct).ConfigureAwait(false)).ToDictionary(r => Index(r.Oid, LldpRemChassisSubtype), r => r.Number);
+            var chassis = await client.WalkAsync(LldpRemChassisId, ct).ConfigureAwait(false);
             var addresses = new Dictionary<string, string>();
-            foreach (var row in await client.WalkAsync(LldpRemManAddr, ct))
+            foreach (var row in await client.WalkAsync(LldpRemManAddr, ct).ConfigureAwait(false))
             {
                 // timeMark.localPort.remIndex.addrSubtype(1 = IPv4).length(4).a.b.c.d
                 var parts = row.Oid.Skip(LldpRemManAddr.Length).ToArray();
@@ -126,7 +129,7 @@ namespace KillerScan.Engine
                     addresses[string.Join(".", parts.Take(3))] = string.Join(".", parts.Skip(5));
             }
             var portDesc = new Dictionary<uint, string>();
-            foreach (var row in await client.WalkAsync(LldpLocPortDesc, ct)) if (row.Text.Length > 0) portDesc[Last(row.Oid)] = row.Text;
+            foreach (var row in await client.WalkAsync(LldpLocPortDesc, ct).ConfigureAwait(false)) if (row.Text.Length > 0) portDesc[Last(row.Oid)] = row.Text;
             foreach (var row in chassis)
             {
                 string index = Index(row.Oid, LldpRemChassisId);
@@ -143,6 +146,9 @@ namespace KillerScan.Engine
             }
             return new Bridge(ip, [ownMac], macPorts, neighbors);
         }
+
+        // A forwarding table's row cap: 64k rows is every MAC on 16 VLANs of a 4k-entry switch.
+        private const int FdbLimit = 65536;
 
         private static string Index(uint[] oid, uint[] root) => string.Join(".", oid.Skip(root.Length));
 
@@ -185,16 +191,23 @@ namespace KillerScan.Engine
                 return table;
             });
 
+            // How many MACs each port learned, and the switches each port leads to, worked out once: the placement
+            // asks these for every device and every switch pair, and a big table rescanned each time adds up.
+            var load = ports.ToDictionary(p => p.Key, p => p.Value.GroupBy(e => e.Value).ToDictionary(g => g.Key, g => g.Count()));
+            var toward = new Dictionary<(string, string), HashSet<string>>();
+
             string? PortOf(string bridge, string mac) => ports[bridge].TryGetValue(mac, out string? port) ? port : null;
 
             // The other switches a port leads to: one whose MAC was learned there, or LLDP's neighbor on it.
             HashSet<string> Toward(string bridge, string port)
             {
+                if (toward.TryGetValue((bridge, port), out var known)) return known;
                 var found = new HashSet<string>();
-                foreach (var entry in ports[bridge])
-                    if (entry.Value == port && macOwner.TryGetValue(entry.Key, out string? owner) && owner != bridge) found.Add(owner);
+                foreach (string mac in bridgeMacs.Where(b => b.Key != bridge).SelectMany(b => b.Value))
+                    if (PortOf(bridge, mac) == port && macOwner.TryGetValue(mac, out string? owner) && owner != bridge) found.Add(owner);
                 foreach (var neighbor in byIp[bridge].Neighbors.Where(n => n.LocalPort == port))
                     if (Resolve(neighbor) is { } other && other != bridge) found.Add(other);
+                toward[(bridge, port)] = found;
                 return found;
             }
 
@@ -217,7 +230,7 @@ namespace KillerScan.Engine
                 return null;
             }
 
-            int Load(string bridge, string port) => ports[bridge].Count(p => p.Value == port);
+            int Load(string bridge, string port) => load[bridge].TryGetValue(port, out int count) ? count : 0;
 
             (string Bridge, string Port)? Nearest(string node, IReadOnlyCollection<string> macs) =>
                 byIp.Keys.Where(b => b != node)
@@ -268,8 +281,9 @@ namespace KillerScan.Engine
 
             foreach (var pair in deviceMac)
             {
-                if (byIp.ContainsKey(pair.Key) || pair.Key == gatewayIp && roots.Count > 0 && result.ContainsKey(roots[0])) continue;
-                if (pair.Key == gatewayIp && byIp.ContainsKey(gatewayIp)) continue;
+                // Switches are placed above; the router stays the top once a switch hangs off it.
+                if (byIp.ContainsKey(pair.Key)) continue;
+                if (pair.Key == gatewayIp && roots.Count > 0 && result.ContainsKey(roots[0])) continue;
                 if (Nearest(pair.Key, [pair.Value]) is { } spot) result[pair.Key] = new Link(spot.Bridge, spot.Port);
             }
             return result;
