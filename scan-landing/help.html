@@ -162,7 +162,7 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <p data-i18n="help_cards">Right-click a device, a service, a Location, a saved scan, a History row or the terminal, and a card opens. It names what you clicked over a grid of tiles, one per action, with the action's keyboard shortcut on the tile and in its tooltip. Lists such as Access, Set Device Type and the zoom steps open beside their tile.</p>
 <p data-i18n="help_cards_p2">With several devices or services selected, the card's title says how many. On a service, the ways in that the service does not offer stay on the card dimmed, so a DNS port shows its browser, SSH and RDP tiles grayed out and every tile keeps its place.</p>
 <p data-i18n="help_cards_settings">Scan settings, Location, Export, Topology settings, the History, sidebar and tab-placement menus and the tray menu are cards too. Scan checks are chips grouped by what they find. Where a card offers a choice, such as the Topology order or the tab placement, the current one is checked.</p>
-<p data-i18n="help_cards_custom">The device, service, History row and terminal cards can be customized. The pencil in the card's corner starts customizing. Drag a tile into the Hidden drawer to hide it, drag it back to show it again, or press Reset to return the card to its default tiles. The layout is kept for next time, and a few rarely used tiles start in the Hidden drawer, such as SSH as, Copy details and Font.</p>
+<p data-i18n="help_cards_custom">The device, service, topology settings, History row, location and terminal cards can be customized. The pencil in the card's corner starts customizing. Drag a tile into the Hidden drawer to hide it, drag it back to show it again, or press Reset to return the card to its default tiles. The layout is kept for next time. The device, service, topology settings, History row and location cards open on six tiles, with the rest waiting in the Hidden drawer.</p>
 <p data-i18n="help_cards_keys">While customizing, Alt+arrow keys move the focused tile, and a screen reader hears its new place. Tab reaches the Hidden drawer, Reset and the close X, and Enter moves a tile between the card and the drawer, so a tile hidden from the keyboard comes back from the keyboard.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="help_themes_title">Themes</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
@@ -221,8 +221,8 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 </div></div></div>
 <h2 class="help-cat" id="topology" data-i18n="tk_topo_nav">Topology</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="tk_topo_title">Topology</span><span class="kbd">F8</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="tk_topo_intro"><b>F8</b> draws the scan as a picture. It is worth being straight about what that picture is: KillerScan does not interrogate your switches, so it is not a cable map.</p>
-<p data-i18n="tk_topo_intro_p2">Nothing here depends on CDP, LLDP, or a managed switch admitting anything. It takes what the scan already knows, works out which device is your gateway, which is you, and which is your DNS server, and draws every other device around the local network card in the pattern you choose.</p>
+<p data-i18n="tk_topo_intro"><b>F8</b> draws the scan as a picture. The network card sits on top, the router sits under it, and every device hangs off the router.</p>
+<p data-i18n="tk_topo_intro_p2">A full scan also reads the port tables of managed switches over SNMP, with the read-only community set under App Settings, Switch discovery, which defaults to <b>public</b>. Where a switch answers, Hierarchy puts it under the router and each device under the switch it is plugged into, with the port in the card's tooltip. Unmanaged switches cannot answer, so the devices behind them stay on the router.</p>
 <p data-i18n="tk_topo_intro_p3">Where the DNS server is the gateway, it is drawn once rather than twice.</p>
 <p data-i18n="tk_topo_settings">Topology settings set the Pattern (Hierarchy, Radial, Ring or Grid), the Orientation (top to bottom, bottom to top, left to right or right to left), Box size, font and font size, and Line style. Straight lines are dotted and run card to card; Curved lines are solid and bend around cards. Show connections turns the lines off, and Reset restores the defaults. The map opens at 100%, centered; drag the background to pan.</p>
 <p data-i18n="tk_topo_boxes">Every device is a box you can pick up and move. Click to select, Ctrl+click to add to the selection, and drag any selected box to move the whole selection together.</p>
@@ -613,14 +613,15 @@ window.addEventListener('resize', fit);
 </footer>
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-tabs.js?v=5"></script>
-<script src="ks-i18n.js?v=20261208-dns"></script>
+<script src="ks-i18n.js?v=20261208-f11"></script>
 <script src="ks-i18n-fill.js?v=1"></script>
-<script src="ks-i18n-ar.js?v=1"></script>
-<script src="ks-i18n-he.js?v=1"></script>
-<script src="ks-i18n-fa.js?v=2"></script>
-<script src="ks-i18n-ur.js?v=2"></script>
-<script src="ks-i18n-hi.js?v=2"></script>
-<script src="ks-i18n-id.js?v=1"></script>
+<script src="ks-i18n-ar.js?v=2"></script>
+<script src="ks-i18n-he.js?v=2"></script>
+<script src="ks-i18n-fa.js?v=3"></script>
+<script src="ks-i18n-ur.js?v=3"></script>
+<script src="ks-i18n-hi.js?v=3"></script>
+<script src="ks-i18n-id.js?v=2"></script>
+<script src="ks-i18n-topology.js?v=1"></script>
 <script src="cli-help-i18n.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261208-langs2"></script>
