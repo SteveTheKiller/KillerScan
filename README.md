@@ -26,8 +26,8 @@ KillerScan 1.9.8.
 
 <table>
 <tr>
-<td width="50%"><img src="scan-landing/screenshots/1.9.8-01-trash-polka-devices.png" alt="KillerScan's device list in the Trash Polka theme, with the view tabs in the title bar"><br><sub>The device list in Trash Polka, with the view tabs up in the title bar.</sub></td>
-<td width="50%"><img src="scan-landing/screenshots/1.9.8-02-cyanotic-topology.png" alt="KillerScan network topology in the Cyanotic theme with curved links"><br><sub>Topology in the Cyanotic theme, with curved links that bend around the cards.</sub></td>
+<td width="50%"><img src="scan-landing/screenshots/1.9.10-01-trash-polka-devices.png" alt="KillerScan's device list in the Trash Polka theme, with the view tabs in the title bar"><br><sub>The device list in Trash Polka, with the view tabs up in the title bar.</sub></td>
+<td width="50%"><img src="scan-landing/screenshots/1.9.10-02-cyanotic-topology.png" alt="KillerScan network topology in the Cyanotic theme with curved links"><br><sub>Topology in the Cyanotic theme, with curved links that bend around the cards.</sub></td>
 </tr>
 </table>
 
