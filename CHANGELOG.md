@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - History lists a run's devices in address order, so .22 comes before .130 and .6 is no longer last.
 
 ### Changed
+- Refreshed the bundled MAC vendor database to 59,042 assignments.
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.
 - The device, service, topology settings, history row and location cards open on six tiles. The pencil in each card's corner opens a drawer for the rest, so tiles can be added, hidden and rearranged.
 
