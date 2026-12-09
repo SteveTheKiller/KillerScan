@@ -12,8 +12,8 @@ namespace KillerScan.Controls
     /// router on top, the switch it is plugged into under it, further switches under that one, and every device under
     /// the switch it is plugged into. A switch's devices sit in a block of rows under it, beside the switches that
     /// hang off it, so a big switch never stretches into one long row. Devices nothing could place hang straight
-    /// off the router at the end, where they were before. Hierarchy draws this tree; the other patterns keep
-    /// their own shapes and only draw each link to the device's switch (TopologyParentPoint).
+    /// off the router at the end, where they were before. Hierarchy draws this tree; Radial keeps its
+    /// shape and links each device to its switch's spot, and Ring and Grid link everything from the router.
     /// </summary>
     public partial class ScanWorkspace
     {
@@ -186,6 +186,8 @@ namespace KillerScan.Controls
 
             void Card(NetworkDevice device, Point point, Line link)
             {
+                // Only what this call adds is searched for the card, not the whole canvas once per device.
+                int before = TopologyCanvas.Children.Count;
                 if (SameIp(device.IpAddress, localIp))
                     AddRoleNode(point.X, point.Y, Loc("Str_Lbl_Local"), localIp, "PrimaryBrush", device, link);
                 else if (SameIp(device.IpAddress, dnsIp))
@@ -193,7 +195,9 @@ namespace KillerScan.Controls
                 else AddDeviceNode(point.X, point.Y, device, link);
                 // The port goes on the card's tooltip, under what the card already says.
                 if (device.SwitchPort.Length > 0 && names.TryGetValue(device.SwitchIp, out string? above)
-                    && TopologyCanvas.Children.OfType<TopologyNode>().LastOrDefault() is { } card && ReferenceEquals(card.Tag, device))
+                    && Enumerable.Range(before, TopologyCanvas.Children.Count - before).Reverse()
+                        .Select(i => TopologyCanvas.Children[i]).OfType<TopologyNode>().FirstOrDefault() is { } card
+                    && ReferenceEquals(card.Tag, device))
                     card.ToolTip = (card.ToolTip is string tip ? tip + Environment.NewLine : "")
                         + string.Format(Loc("Str_Topology_PluggedInto"), above, device.SwitchPort);
             }
