@@ -214,7 +214,7 @@ namespace KillerFamily.Controls
             return clip;
         }
 
-        /// <summary>A header icon: an MDL2 glyph in a 32px box, in the colour behind <paramref name="brushKey"/>.</summary>
+        /// <summary>A header icon: an MDL2 glyph in a 32px box, in the color behind <paramref name="brushKey"/>.</summary>
         public static FrameworkElement HeaderGlyph(string glyph, string brushKey)
         {
             var mark = new TextBlock
@@ -245,7 +245,7 @@ namespace KillerFamily.Controls
             return fade;
         }
 
-        /// <summary>A 1px card divider in the colour behind <paramref name="brushKey"/>, faded at both ends.</summary>
+        /// <summary>A 1px card divider in the color behind <paramref name="brushKey"/>, faded at both ends.</summary>
         public static Border Rule(string brushKey, Thickness margin)
         {
             var rule = new Border { Height = 1, Margin = margin, SnapsToDevicePixels = true, OpacityMask = DividerFade };
@@ -1505,7 +1505,12 @@ namespace KillerFamily.Controls
                 UniformGrid u when u.Columns > 0 => u.Columns,
                 _ => list.Count(t => t is not null),
             };
-            FitLongestWord(card, list.Where(t => t is not null).Select(t => (t!.Shown ?? t.Caption).TrimEnd('.', '…').TrimEnd()), across);
+            // A tile grid flyout's tiles take the card's caption width, so their words count too: the card is sized
+            // for them as it opens, rather than jumping wider when the flyout is first built.
+            var captions = list.Where(t => t is not null)
+                .SelectMany(t => new[] { t! }.Concat(t!.FlyoutTiles?.SelectMany(group => group) ?? []))
+                .Select(t => (t.Shown ?? t.Caption).TrimEnd('.', '…').TrimEnd());
+            FitLongestWord(card, captions, across);
             var strip = new Border { Padding = new Thickness(0), Child = grid };
             strip.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
             AutomationProperties.SetName(strip, name);
@@ -1636,8 +1641,10 @@ namespace KillerFamily.Controls
             TextOptions.SetTextRenderingMode(flyout, TextRenderingMode.Grayscale);
             var lists = groups.Select(g => g.ToList()).Where(g => g.Count > 0).ToList();
             // The tiles close the card, not the flyout, so picking one ends the whole menu. Four tiles are two rows of
-            // two, never three and a lone one beside two empty spots (Steve 2026-11-29).
-            int columns = lists.Sum(l => l.Count) == RowOfFour ? 2 : CardColumns;
+            // two, never three and a lone one beside two empty spots (Steve 2026-11-29). One or two tiles narrow the flyout
+            // to their own width instead of leaving empty cells beside them.
+            int count = lists.Sum(l => l.Count);
+            int columns = count == RowOfFour ? 2 : Math.Max(1, Math.Min(count, CardColumns));
             var strip = GroupGrid(card, name, lists, columns);
             // Rows the tile carries as well sit above the tiles as a plain list; picking one ends the menu like a tile.
             foreach (object row in rows?.ToList() ?? [])
@@ -1668,8 +1675,10 @@ namespace KillerFamily.Controls
                 {
                     double width = columns == CardColumns ? card.ActualWidth : (card.ActualWidth - 44) / CardColumns * columns + 44;
                     // A long row (a URL) widens the flyout instead of being cut off.
+                    // The CardMenu style's 280px floor would hold a two-across flyout at the card's width, so the floor
+                    // drops to the flyout's own width too.
                     if (rows is { Count: > 0 }) flyout.MinWidth = width;
-                    else flyout.Width = width;
+                    else flyout.MinWidth = flyout.Width = width;
                 }
                 if (InputManager.Current.MostRecentInputDevice is KeyboardDevice)
                     flyout.Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
