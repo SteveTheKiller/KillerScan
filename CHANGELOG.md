@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With the tabs on top and the device or service table scrolled down, the active tab keeps the column header's color instead of going dark.
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 - The shortcut list no longer shows an empty Toolbar heading.
+- History lists a run's devices in address order, so .22 comes before .130 and .6 is no longer last.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.

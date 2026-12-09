@@ -170,7 +170,7 @@ namespace KillerScan.Services
                 {
                     ScannedAt = DateTimeOffset.Now.AddHours(-hoursAgo),
                     Target    = target,
-                    Devices   = [.. devices.OrderBy(d => d.IpAddress)]
+                    Devices   = ScanHistory.InAddressOrder(devices)
                 });
 
             var strayIot = new HistoricalDevice

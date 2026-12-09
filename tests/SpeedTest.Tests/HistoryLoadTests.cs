@@ -9,6 +9,13 @@ internal static class HistoryLoadTests
 {
     internal static void Run()
     {
+        // A saved run lists its devices by address as numbers, the way the scan table does, not as text
+        // (which put .130 before .22 and .6 last).
+        string[] order = ScanHistory.InAddressOrder(new[] { "192.0.2.22", "192.0.2.130", "192.0.2.6", "192.0.2.13", "fe80::1" }
+            .Select(ip => new HistoricalDevice { IpAddress = ip })).Select(d => d.IpAddress).ToArray();
+        Require(order.SequenceEqual(new[] { "192.0.2.6", "192.0.2.13", "192.0.2.22", "192.0.2.130", "fe80::1" }),
+            "History lists devices in address order, not " + string.Join(", ", order) + ".");
+
         string directory = Path.Combine(Path.GetTempPath(), "KillerScan-history-load-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         var now = DateTimeOffset.Now;

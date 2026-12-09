@@ -113,7 +113,7 @@ namespace KillerScan.Controls
             }
             if (_showAll)
             {
-                foreach (var device in _entry.Devices)
+                foreach (var device in ScanHistory.InAddressOrder(_entry.Devices))
                     _devices.Add(HistoryDeviceRow.From(device));
                 HistorySummary.Text = string.Format(Loc("Str_History_AllSummary"), _entry.Devices.Count);
                 return;

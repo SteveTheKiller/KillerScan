@@ -125,6 +125,22 @@ namespace KillerScan.Services
         private static string FilePath => AppDataFolder.File("history.json");
         internal static HistoryStore Store { get; private set; } = new(FilePath);
 
+        /// <summary>
+        /// Devices by address as numbers, the scan table's order: IPv4 first by value, then anything else as text.
+        /// Sorting the text put .130 before .22, and runs saved that way still load, so History sorts on display too.
+        /// </summary>
+        internal static List<HistoricalDevice> InAddressOrder(IEnumerable<HistoricalDevice> devices) =>
+            [.. devices.OrderBy(d => Ipv4Key(d.IpAddress).HasValue ? 0 : 1).ThenBy(d => Ipv4Key(d.IpAddress) ?? 0)
+                .ThenBy(d => d.IpAddress, StringComparer.OrdinalIgnoreCase)];
+
+        private static uint? Ipv4Key(string ip)
+        {
+            if (!System.Net.IPAddress.TryParse(ip, out var address) || address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork)
+                return null;
+            byte[] b = address.GetAddressBytes();
+            return (uint)(b[0] << 24 | b[1] << 16 | b[2] << 8 | b[3]);
+        }
+
         public static IReadOnlyList<ScanHistoryEntry> Entries => Store.Entries;
         public static string? SaveError => Store.SaveError;
         public static string? LoadError => Store.LoadError;
@@ -294,7 +310,7 @@ namespace KillerScan.Services
             Options = options,
             Deep = deep,
             Completion = completion,
-            Devices = [.. devices.Select(ToHistorical).OrderBy(device => device.IpAddress)]
+            Devices = ScanHistory.InAddressOrder(devices.Select(ToHistorical))
         };
 
         /// <summary>
@@ -323,21 +339,21 @@ namespace KillerScan.Services
         private static ScanComparison Compare(ScanHistoryEntry current, ScanHistoryEntry? previous)
         {
             if (previous == null)
-                return new ScanComparison(current, null, current.Devices, [], []);
+                return new ScanComparison(current, null, ScanHistory.InAddressOrder(current.Devices), [], []);
 
             var before = previous.Devices.GroupBy(device => device.Identity, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.Last(), StringComparer.OrdinalIgnoreCase);
             var after = current.Devices.GroupBy(device => device.Identity, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.Last(), StringComparer.OrdinalIgnoreCase);
-            var added = after.Where(pair => !before.ContainsKey(pair.Key)).Select(pair => pair.Value).ToList();
+            var added = ScanHistory.InAddressOrder(after.Where(pair => !before.ContainsKey(pair.Key)).Select(pair => pair.Value));
             // A canceled or partial run did not check everything, so a missing device or port is
             // "not checked", never "removed". Only what it did see can count as new or changed.
             bool complete = current.Completion == ScanCompletion.Complete;
             var removed = complete
-                ? before.Where(pair => !after.ContainsKey(pair.Key)).Select(pair => pair.Value).ToList()
+                ? ScanHistory.InAddressOrder(before.Where(pair => !after.ContainsKey(pair.Key)).Select(pair => pair.Value))
                 : [];
-            var changed = after.Where(pair => before.TryGetValue(pair.Key, out var old) && HasChanged(old, pair.Value, complete))
-                .Select(pair => pair.Value).ToList();
+            var changed = ScanHistory.InAddressOrder(after.Where(pair => before.TryGetValue(pair.Key, out var old) && HasChanged(old, pair.Value, complete))
+                .Select(pair => pair.Value));
             return new ScanComparison(current, previous, added, removed, changed);
         }
 
