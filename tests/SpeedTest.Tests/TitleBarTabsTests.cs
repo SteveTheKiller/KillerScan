@@ -115,6 +115,7 @@ internal static class TitleBarTabsTests
             InTitle("1700 wide, " + view);
         }
         TopShade(window, shots, "1700 wide");
+        HeaderTabUnshaded(window, shots, "1700 wide");
         ScanBarCentered(window, shots, "1700 wide");
         BarFits(window, "1700 wide", 1);
         AppDoors.Tab(window, "terminal");
@@ -256,6 +257,7 @@ internal static class TitleBarTabsTests
         InRow("1000 wide", 2);
         // The tab row keeps its 29px.
         LabelSteady(window, strip, "1000 wide", 29);
+        HeaderTabUnshaded(window, shots, "1000 wide");
         Save(window, shots, "title-tabs-dark-1000");
         window.Width = 1700;
         InTitle("back to 1700 wide");
@@ -669,6 +671,67 @@ internal static class TitleBarTabsTests
         }
         AppDoors.Tab(window, "scan");
         Pump(500);
+    }
+
+    /// <summary>
+    /// The device table scrolled down with the tabs on top: the active Devices tab joins the column header, which the
+    /// list's top scroll cue never reaches, so the tab keeps the header's own colour instead of taking the cue's shade
+    /// (it read as a near-black tab on a gray header). Its face, a few rows under its top edge clear of the title, and
+    /// the header's first rows under the join average within 4 levels of luma.
+    /// </summary>
+    private static void HeaderTabUnshaded(MainWindow window, string? shots, string when)
+    {
+        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+        AppDoors.Tab(window, "scan");
+        // A short window, so the demo's twenty devices overflow the table.
+        double height = window.Height;
+        window.Height = 450;
+        Pump(500);
+        try { HeaderTabUnshadedAt(window, scan, shots, when); }
+        finally { window.Height = height; Pump(400); }
+    }
+
+    private static void HeaderTabUnshadedAt(MainWindow window, FrameworkElement scan, string? shots, string when)
+    {
+        var grid = (DataGrid)scan.FindName("ResultsGrid");
+        var viewer = AppDoors.Descendants(grid).OfType<ScrollViewer>().First();
+        int down = 0;
+        while (viewer.VerticalOffset < 1 && down++ < 10) AppDoors.Wheel(viewer, -1);
+        Pump(400);
+        if (viewer.VerticalOffset < 1)
+        {
+            Failures.Add($"{when}: the device table did not scroll for the header tab check (test setup, {grid.Items.Count} rows, {viewer.ScrollableHeight:0} to scroll).");
+            return;
+        }
+        var root = (FrameworkElement)window.Content;
+        var tab = (FrameworkElement)((System.Collections.IDictionary)Field(window, "_viewTabs")!)["scan"]!;
+        var pane = (FrameworkElement)window.FindName("DevicesPane");
+        Rect t = Bounds(tab, root), p = Bounds(pane, root);
+        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        int width = bitmap.PixelWidth;
+        var pixels = new byte[width * bitmap.PixelHeight * 4];
+        bitmap.CopyPixels(pixels, width * 4, 0);
+        double Mean(int top, int bottom)
+        {
+            double sum = 0; int n = 0;
+            for (int y = top; y < bottom; y++)
+                for (int x = (int)Math.Ceiling(t.Left + 30); x < (int)Math.Floor(t.Right - 30); x++)
+                {
+                    int i = (y * width + x) * 4;
+                    sum += 0.0722 * pixels[i] + 0.7152 * pixels[i + 1] + 0.2126 * pixels[i + 2]; n++;
+                }
+            return sum / Math.Max(1, n);
+        }
+        double face = Mean((int)Math.Ceiling(t.Top) + 2, (int)Math.Ceiling(t.Top) + 5);
+        int join = (int)Math.Ceiling(Math.Max(p.Top, t.Bottom));
+        double header = Mean(join + 1, join + 4);
+        Console.WriteLine($"{when}: Devices scrolled {viewer.VerticalOffset:0}, its tab's face {face:0.#} on a header of {header:0.#}.");
+        if (Math.Abs(face - header) > 4)
+            Failures.Add($"{when}: with the device table scrolled the Devices tab is {face:0.#} on a column header of {header:0.#}; it takes the list's scroll shade.");
+        Save(window, shots, "title-tabs-devices-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
+        while (viewer.VerticalOffset > 0.5 && down-- > -20) AppDoors.Wheel(viewer, 1);
+        Pump(300);
     }
 
     private static Rect Bounds(FrameworkElement element, Visual root) =>

@@ -305,7 +305,7 @@ namespace KillerScan.Shell
             grain.Opacity = 0;
             // On top of a table (Devices, Services) the tab joins the column header, not the page, so it takes the
             // header's colour and the two read as one band.
-            bool onHeader = !bottom && (string)tab.Tag is "scan" or "services";
+            bool onHeader = TabOnHeader((string)tab.Tag);
             string face = onHeader ? "TableHeaderBrush" : "ScanContentPaneBrush";
             // 98SE: the selected Terminal tab opens into the terminal's screen, so it wears the screen and its text,
             // with the tabs above the page or below it.
@@ -356,6 +356,10 @@ namespace KillerScan.Shell
             // After the border is set, so the padding can take it off the inset.
             ApplyTabInsets(tab);
         }
+
+        /// <summary>True for a view whose active tab sits on its table's column header: Devices and Services with the
+        /// tabs on top.</summary>
+        private bool TabOnHeader(string view) => !_tabsAtBottom && view is "scan" or "services";
 
         private void BuildTabPlacementMenu(ContextMenu menu)
         {
@@ -562,8 +566,11 @@ namespace KillerScan.Shell
             }
             var visibility = below ? Visibility.Visible : Visibility.Collapsed;
             if (_tabScrollShadow.Visibility != visibility) _tabScrollShadow.Visibility = visibility;
+            // A tab on a table's column header stays clear: the list's top cue starts under the header, which never
+            // takes the shade, so a shaded tab read as a dark block on the lighter header.
+            bool shadeTab = on && !TabOnHeader(_workspaceView);
             foreach (var each in _viewTabs.Values)
-                if (((Grid)each.Child).Children[1] is Border idle && (!on || !ReferenceEquals(each, face))
+                if (((Grid)each.Child).Children[1] is Border idle && (!shadeTab || !ReferenceEquals(each, face))
                     && idle.Visibility != Visibility.Collapsed) idle.Visibility = Visibility.Collapsed;
             if (!on) { _shadowShape = default; return; }
 
@@ -584,7 +591,7 @@ namespace KillerScan.Shell
                 // the tab sits in the shadow and wears its darkest shade, so the cue fades down from the tab's colour.
                 topCue?.ClearValue(UIElement.OpacityMaskProperty);
             }
-            ShadeActiveTab(face, _tabsAtBottom ? pane.Bottom : pane.Top);
+            if (shadeTab) ShadeActiveTab(face, _tabsAtBottom ? pane.Bottom : pane.Top);
         }
 
         /// <summary>The list's own top scroll cue (ScrollTopCue in its template).</summary>
