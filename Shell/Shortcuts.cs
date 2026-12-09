@@ -108,7 +108,6 @@ namespace KillerScan.Shell
             ("Scan",     "Str_KS_Scan",     false),
             ("Topology", "Str_KS_Topology", false),
             ("Device",   "Str_KS_Device",   true),
-            ("Toolbar",  "Str_KS_Toolbar",  true),
             ("App",      "Str_KS_App",      true),
         ];
 

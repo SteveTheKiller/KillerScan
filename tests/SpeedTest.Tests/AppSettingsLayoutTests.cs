@@ -47,6 +47,11 @@ internal static class AppSettingsLayoutTests
         string shortcuts = Read("Shell", "Shortcuts.cs");
         Require(System.Text.RegularExpressions.Regex.IsMatch(shortcuts, "\\(\"Ctrl \\+ ,\",\\s*\"Str_Settings_Title\",\\s*\"App\"\\)"),
             "The shortcut table lacks Ctrl + ,.");
+        // Every heading the shortcut list draws has a shortcut under it; an empty category shows a bare heading.
+        foreach (System.Text.RegularExpressions.Match group in System.Text.RegularExpressions.Regex.Matches(shortcuts,
+                     "\\(\"(\\w+)\",\\s*\"Str_KS_\\w+\",\\s*(?:true|false)\\)"))
+            Require(System.Text.RegularExpressions.Regex.IsMatch(shortcuts, "\"Str_\\w+\",\\s*\"" + group.Groups[1].Value + "\"\\)"),
+                "The shortcut list has a " + group.Groups[1].Value + " heading with no shortcuts under it.");
         int comma = shortcuts.IndexOf("key == Key.OemComma && modifiers == ModifierKeys.Control", StringComparison.Ordinal);
         int terminal = shortcuts.IndexOf("bool inTerminal", StringComparison.Ordinal);
         Require(comma >= 0 && terminal > comma, "Ctrl+, is not handled ahead of the terminal and text-box checks.");
@@ -96,8 +101,9 @@ internal static class AppSettingsLayoutTests
         var left = Named(dialog, "SettingsLeft");
         var right = Named(dialog, "SettingsRight");
         Require((string?)left.Attribute("Grid.Column") == "0" && (string?)right.Attribute("Grid.Column") == "2", "The columns are not in place.");
-        Require(HeadingsIn(left).SequenceEqual(new[] { "{DynamicResource Str_Settings_Behavior}", "{DynamicResource Str_Settings_Startup}" }),
-            "The left column is not Behavior, then Startup.");
+        Require(HeadingsIn(left).SequenceEqual(new[] { "{DynamicResource Str_Settings_Behavior}", "{DynamicResource Str_Settings_Startup}",
+                "{DynamicResource Str_Settings_Switches}" }),
+            "The left column is not Behavior, then Startup, then Switch discovery.");
         Require(HeadingsIn(right).SequenceEqual(new[] { "{DynamicResource Str_Settings_VendorDb}" }),
             "The right column is not the vendor database.");
         var rows = Named(dialog, "VendorDbRows").Elements().Select(e => (string?)e.Attribute(X + "Name")).ToArray();
