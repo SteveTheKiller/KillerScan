@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using System.Windows.Input;
 using KillerScan.Services;
 using KillerScan.Shell;
@@ -97,6 +99,26 @@ internal static class RightToLeftUiTests
         var ltrMenu = AppDoors.LanguageMenu(window);
         Save(RealAppHost.Capture(ltrMenu), "id-ID-language-menu");
         AppDoors.Close(ltrMenu);
+
+        // Picking a language of the other direction turns the open language menu with the window and moves it
+        // to the rail's new side, still open, instead of leaving it mirrored in the old corner.
+        foreach (var (from, to, direction) in new[]
+            { (Locale.IdID, Locale.HeIL, FlowDirection.RightToLeft), (Locale.HeIL, Locale.EnUS, FlowDirection.LeftToRight) })
+        {
+            AppDoors.Language(window, from);
+            var open = AppDoors.LanguageMenu(window);
+            var row = AppDoors.Descendants(open).OfType<RadioButton>().First(r => (string)r.Tag == to.ToString());
+            ((ISelectionItemProvider)UIElementAutomationPeer.CreatePeerForElement(row).GetPattern(PatternInterface.SelectionItem)).Select();
+            RealAppHost.Pump(700);
+            var after = AppDoors.OpenMenus().LastOrDefault();
+            Require(after is not null, to + ": the language menu stays open after the switch.");
+            Require(after!.FlowDirection == direction, to + ": the open language menu turns " + direction + ".");
+            double menuMid = after.PointToScreen(new Point(after.ActualWidth / 2, 0)).X - window.PointToScreen(new Point()).X;
+            bool onLeft = menuMid < window.ActualWidth / 2;
+            Require(onLeft == (direction == FlowDirection.LeftToRight), to + ": the open language menu sits beside the rail's new side.");
+            Save(RealAppHost.Capture(after), to + "-language-menu-after-switch");
+            AppDoors.Close(after);
+        }
 
         AppDoors.Language(window, Locale.EnUS);
         Require(window.FlowDirection == FlowDirection.LeftToRight, "English turns the window back.");

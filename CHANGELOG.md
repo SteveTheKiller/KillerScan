@@ -4,6 +4,11 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.11] - Unreleased
+
+### Fixed
+- Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
+
 ## [1.9.10] - 2026-12-08
 
 1.9.10 adds six languages, four of them right to left, and draws the topology map the way the network is wired, down to the switch port where managed switches answer SNMP. F9 now toggles the sidebar as in the other apps, and Keep Alive moves to F11.

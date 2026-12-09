@@ -946,9 +946,34 @@ namespace KillerScan.Shell
                 && Enum.TryParse<Services.Locale>(tag, out var loc)
                 && loc != Services.LocaleManager.Current)
             {
+                var before = Services.LayoutDirection.Current;
                 // LocaleChanged relocalizes the code-built UI; see OnShellLocaleChanged.
                 Services.LocaleManager.Apply(loc);
+                // The window turns with the language, but the open menu is a popup of its own that keeps its old
+                // direction and corner. Reopen it on the rail's new side, still open, once this click is done.
+                if (Services.LayoutDirection.Current != before && LangButton.ContextMenu is { IsOpen: true } menu)
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                    {
+                        menu.IsOpen = false;
+                        BuildLanguageMenu(menu);
+                        FlyoutPlacement.Attach(menu, null);
+                        menu.IsOpen = true;
+                        // Keyboard users keep their place on the language they just picked.
+                        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                            FindDescendant<RadioButton>(menu, r => r.IsChecked == true)?.Focus());
+                    });
             }
+        }
+
+        private static T? FindDescendant<T>(DependencyObject root, Func<T, bool> match) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is T hit && match(hit)) return hit;
+                if (FindDescendant(child, match) is T deeper) return deeper;
+            }
+            return null;
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>
