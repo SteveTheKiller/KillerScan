@@ -527,28 +527,37 @@ internal static class TopologyTests
             "Box size scales the cards: 75% " + small + ", 100% " + normal + ", 200% " + doubled + ".");
         Choose("NodeScale", rowTag: "NodeScale=100");
 
-        // Each direction puts the gateway on its own side of the network card. The wired tree (the demo network
-        // knows its switch ports) has no network card: the router is its root, so it is measured against the
-        // middle of the device cards hanging under it.
-        double GatewayOffset(string orientation)
+        // Each direction puts the network card on its own side of the gateway, which every device hangs from.
+        double NetworkOffset(string orientation)
         {
             Choose("Orientation", choice: "Orientation" + orientation);
             var cards = Canvas.Children.OfType<Border>().ToList();
             Point Middle(Border b) => new(Canvas.GetLeft(b) + b.Width / 2, Canvas.GetTop(b) + b.Height / 2);
             string Title(Border b) => ((TextBlock)((StackPanel)b.Child).Children[0]).Text;
-            var network = cards.SingleOrDefault(b => b.Tag == null && Title(b) == (string)Application.Current.FindResource("Str_Topology_Network"));
+            var network = cards.Single(b => b.Tag == null && Title(b) == (string)Application.Current.FindResource("Str_Topology_Network"));
             var gateway = cards.First(b => Title(b) == (string)Application.Current.FindResource("Str_Lbl_Gateway"));
-            Point anchor = network != null ? Middle(network)
-                : new Point(DeviceNodes.Average(d => Middle(d).X), DeviceNodes.Average(d => Middle(d).Y));
-            var delta = Middle(gateway) - anchor;
+            var delta = Middle(network) - Middle(gateway);
             return orientation.StartsWith("Horizontal") ? delta.X : delta.Y;
         }
         foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring" })
         {
             Choose("Pattern", choice: "Pattern" + pattern);
-            Require(GatewayOffset("Vertical") < 0 && GatewayOffset("VerticalUp") > 0 &&
-                GatewayOffset("Horizontal") < 0 && GatewayOffset("HorizontalLeft") > 0,
-                pattern + ": each direction puts the gateway on its own side of the network card.");
+            Require(NetworkOffset("Vertical") < 0 && NetworkOffset("VerticalUp") > 0 &&
+                NetworkOffset("Horizontal") < 0 && NetworkOffset("HorizontalLeft") > 0,
+                pattern + ": each direction puts the network card on its own side of the gateway.");
+        }
+        // The devices hang off the gateway (or their switch), never the network card: in every pattern the network
+        // card has exactly one link, the one down to the gateway.
+        foreach (string pattern in new[] { "Hierarchy", "Radial", "Ring", "Grid" })
+        {
+            Choose("Pattern", choice: "Pattern" + pattern);
+            Choose("Orientation", choice: "OrientationVertical");
+            var network = Canvas.Children.OfType<Border>().Single(b => b.Tag == null
+                && ((TextBlock)((StackPanel)b.Child).Children[0]).Text == (string)Application.Current.FindResource("Str_Topology_Network"));
+            var middle = new Point(Canvas.GetLeft(network) + network.Width / 2, Canvas.GetTop(network) + network.Height / 2);
+            int touching = Canvas.Children.OfType<Line>().Count(line =>
+                (new Point(line.X1, line.Y1) - middle).Length < 1 || (new Point(line.X2, line.Y2) - middle).Length < 1);
+            Require(touching == 1, pattern + ": the network card has one link, to the gateway, not " + touching + ".");
         }
         Choose("Reset");
     }

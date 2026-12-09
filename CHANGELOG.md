@@ -11,7 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Hindi and Indonesian, bringing KillerScan to 28 languages.
 - The file dialog lists OneDrive below Pictures with Explorer's icon, while Explorer shows the account.
 - In the file dialog, F4 or Alt+Down opens the recent locations and the arrow keys walk them.
-- The topology map draws the network as it is wired. A full scan reads managed switches' port tables over SNMP, so Hierarchy puts the router on top, the switches under it and each device under the switch it is plugged into, with the port in the card's tooltip. The read-only community is set under App Settings, Switch discovery, and defaults to "public".
+- The topology map draws the network as it is wired. The network card sits on top with the router under it, and every device hangs off the router. A full scan also reads managed switches' port tables over SNMP, so Hierarchy puts the switches under the router and each device under the switch it is plugged into, with the port in the card's tooltip. The read-only community is set under App Settings, Switch discovery, and defaults to "public".
 
 ### Fixed
 - In the file dialog, a folder that a slow network share makes after New folder times out now opens, and the name box is freed when the folder list changes under it.

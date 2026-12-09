@@ -121,7 +121,9 @@ namespace KillerScan.Controls
             double Depth(TreeItem item) => item.Switch == null
                 ? Math.Ceiling(item.Block.Count / (double)item.Columns) * step
                 : level + (item.Items.Count == 0 ? 0 : item.Items.Max(Depth));
-            double rootDepth = nodeDepth / 2 + 22 * scale;
+            // The network card on top, the router a level under it, the switches under that.
+            double networkDepth = nodeDepth / 2 + 22 * scale;
+            double rootDepth = networkDepth + level;
             double ContentEnd() => rootDepth + level + (top.Count == 0 ? 0 : top.Max(Depth)) + 22 * scale;
 
             // A tree wider than the pane trades width for rows: the widest block gives up a column, as long as the
@@ -133,13 +135,22 @@ namespace KillerScan.Controls
                 var widest = blocks.Where(b => b.Columns > 1).OrderByDescending(b => b.Columns).FirstOrDefault();
                 if (widest == null) break;
                 widest.Columns--;
-                if (ContentEnd() > viewDepth) { widest.Columns++; break; }
+                // The bottom edge of the deepest card (a block's last row ends a gap short of its Depth), plus the
+                // same margin the map keeps on top, has to stay inside the pane.
+                double bottom = rootDepth + level + top.Max(Depth) - 16 * scale - nodeDepth / 2;
+                if (bottom + 22 * scale > viewDepth) { widest.Columns++; break; }
                 width = Width();
             }
             width = Width();
             double contentEnd = ContentEnd();
 
-            double cross = Math.Max(viewCross, width + 2 * 22 * scale);
+            // Local and DNS that are not device rows sit beside the router, as in the other patterns, so the
+            // router's row needs room for them.
+            double side = nodeCross + 64 * scale;
+            bool localBeside = localIp.Length > 0 && localIp != "--" && !shown.Any(d => SameIp(d.IpAddress, localIp)) && !SameIp(localIp, gatewayIp);
+            bool dnsBeside = !string.IsNullOrWhiteSpace(dnsIp) && dnsIp != "--" && !SameIp(dnsIp, gatewayIp) && !shown.Any(d => SameIp(d.IpAddress, dnsIp));
+            double rootRow = nodeCross + 2 * (localBeside || dnsBeside ? side : 0);
+            double cross = Math.Max(viewCross, Math.Max(width, rootRow) + 2 * 22 * scale);
             double depth = Math.Max(horizontal ? viewportWidth : viewportHeight, contentEnd);
             double mirror = TopologyReversed ? -1 : 1;
             Point Orient(double across, double along)
@@ -214,8 +225,22 @@ namespace KillerScan.Controls
 
             double rootAcross = cross / 2;
             var root = Positioned(gatewayDevice, Orient(rootAcross, rootDepth));
-            // The router's own card has no link above it: the role card gets a line that is never drawn.
+            // The link up to the network card starts at the router, so it is one of the router's child links; the
+            // router's role card gets a line that is never drawn.
+            var network = Orient(rootAcross, networkDepth);
+            Link(gatewayIp, root, network);
+            AddNetworkNode(network.X, network.Y);
             AddRoleNode(root.X, root.Y, Loc("Str_Lbl_Gateway"), gatewayIp, "TypeRouter", gatewayDevice, new Line());
+            if (localBeside)
+            {
+                var local = Orient(rootAcross - side, rootDepth);
+                AddRoleNode(local.X, local.Y, Loc("Str_Lbl_Local"), localIp, "PrimaryBrush", null, Link(gatewayIp, root, local));
+            }
+            if (dnsBeside)
+            {
+                var dns = Orient(rootAcross + side, rootDepth);
+                AddRoleNode(dns.X, dns.Y, Loc("Str_Lbl_Dns"), dnsIp, "TypeDns", null, Link(gatewayIp, root, dns));
+            }
             Place(top, gatewayIp, root, rootAcross - width / 2, rootDepth + level);
             return true;
         }
