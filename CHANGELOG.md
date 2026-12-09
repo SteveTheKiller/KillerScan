@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A picture the file dialog cannot preview is no longer kept locked, so it can be renamed or deleted.
 - A card tile that opens one or two tiles, such as Line style, opens a card just as wide as those tiles.
 - With the tabs on top and the device or service table scrolled down, the active tab keeps the column header's color instead of going dark.
+- The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.
