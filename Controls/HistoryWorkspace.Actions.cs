@@ -82,11 +82,12 @@ namespace KillerScan.Controls
                 Tile("sidebar", "\uE81C", "Str_History_Title", "Ctrl+H", "sidebar", true),
                 Tile("current", "\uE772", "Str_View_Devices", "F6", "current", true),
             ]);
-            // A row's card is customizable: Copy details, History and Devices start in the drawer. The pane
-            // background's smaller card, without the copy tiles, stays fixed so the two layouts never mix.
+            // A row's card is customizable: Copy details, HTML export, History and Devices start in the drawer, so it
+            // opens on two full rows. The pane background's smaller card, without the copy tiles, keeps its own
+            // layout so the two never mix.
             card.Items.Add(grid != null
-                ? ScanCards.Editable(card, "HistoryRow", ["ip"], ["details", "sidebar", "current"], groups.ToArray())
-                : ScanCards.Grid(card, groups.ToArray()));
+                ? ScanCards.Editable(card, "HistoryRow", ["ip"], ["details", "export-html", "sidebar", "current"], groups.ToArray())
+                : ScanCards.Editable(card, "HistoryPane", [], [], groups.ToArray()));
         }
 
         private HistoricalDevice? SelectedHistoryDevice => VisibleGrid.SelectedItem switch

@@ -350,7 +350,8 @@ namespace KillerScan.Controls
                 placeTiles.Add(new("", Loc("Str_Loc_Manage"), "Ctrl+Shift+P", () => ManageLocationsRequested?.Invoke(this, EventArgs.Empty)) { Id = "Manage" });
             }
             if (scanTiles.Count > 0 || placeTiles.Count > 0)
-                menu.Items.Add(ScanCards.Grid(menu, scanTiles, placeTiles));
+                // Customizable: renaming and deleting a saved scan, Export and Import start in the drawer.
+                menu.Items.Add(ScanCards.Editable(menu, "Location", [], ["RenameScan", "DeleteScan", "Export", "Import"], scanTiles, placeTiles));
             return menu;
         }
 

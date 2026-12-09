@@ -326,14 +326,18 @@ internal static class AppDoors
         var driver = new[] { (DependencyObject)card }.Concat(Descendants(card))
             .Select(d => d.GetValue(KillerFamily.Controls.CardBuilder.EditDriverProperty) as KillerFamily.Controls.CardBuilder.EditDriver)
             .FirstOrDefault(d => d != null) ?? throw new InvalidOperationException("The card's grid has no pointer path.");
-        // The drawer is its own popup beside the card, so its tiles are looked up in every window the app has open.
+        // The drawer is its own popup beside the card, so its tiles are looked up in every popup the app has open. Windows
+        // are left out: a view tab or toolbar button can share a tile's name (Keep Alive).
         static string Bare(string? s) => (s ?? "").TrimEnd('.', '…').Trim();
         IEnumerable<FrameworkElement> Shown() => PresentationSource.CurrentSources.OfType<PresentationSource>()
-            .Where(s => s.RootVisual != null).SelectMany(s => new[] { s.RootVisual }.Concat(Descendants(s.RootVisual)))
+            .Where(s => s.RootVisual is not null and not Window).SelectMany(s => new[] { s.RootVisual }.Concat(Descendants(s.RootVisual)))
             .OfType<FrameworkElement>().Where(e => e.IsVisible);
         var inDrawer = Shown().OfType<Button>().FirstOrDefault(b => Bare(AutomationProperties.GetName(b)) == Bare(caption)
                 && !CardTiles(card).Any(t => ReferenceEquals(t.Button, b)))
             ?? throw new InvalidOperationException($"The {caption} tile is not in the open drawer.");
+        // A stocked drawer scrolls, as a person scrolls it to a tile below the fold before picking the tile up.
+        inDrawer.BringIntoView();
+        RealAppHost.Pump(300);
         var at = inDrawer.PointToScreen(new Point(inDrawer.ActualWidth / 2, inDrawer.ActualHeight / 2));
         if (!driver.Press(at)) throw new InvalidOperationException($"Pressing {caption} in the drawer picked up no tile.");
         driver.Release(at);

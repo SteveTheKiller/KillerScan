@@ -107,7 +107,12 @@ namespace KillerScan.Controls
             // A clear tile with nothing to clear is left off the card, not shown faded (Steve 2026-11-29).
             if (!named) name.RemoveAll(tile => tile.Id == "ClearName");
             if (!overridden) type.RemoveAll(tile => tile.Id == "ClearOverride");
-            card.Items.Add(ScanCards.Editable(card, "Device", ["Browser", "Ping"], ["External"], connect, reach, name, type, why));
+            // Customizable: Browser, Ping, Diagnose, RDP, SSH and Copy show, two full rows; the other actions start in
+            // the drawer and keep their shortcuts. The two clear tiles stay off the drawer: they only appear when
+            // there is a name or type to clear, and that is when they belong on the card.
+            card.Items.Add(ScanCards.Editable(card, "Device", ["Browser", "Ping"],
+                ["Watch", "SshAs", "Access", "External", "Rescan", "Rename", "Trust", "SetType", "WhyType"],
+                connect, reach, name, type, why));
         }
 
         /// <summary>The card's title: the device's shown name over its address and MAC, with the vendor on a

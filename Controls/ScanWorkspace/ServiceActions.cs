@@ -98,8 +98,10 @@ namespace KillerScan.Controls
                 Tile("SelectAll", "", Loc("Str_Ctx_SelectAll"), "Ctrl+A", Allowed("SelectAll")),
                 Tile("Export", "", Loc("Str_Export_ServicesCsv"), "Ctrl+E", Allowed("Export")),
             };
-            // Customizable: SSH as and Copy service name start in the drawer, so the default card is three full rows.
-            card.Items.Add(ScanCards.Editable(card, "Service", ["Browser", "SelectAll"], ["SshAs", "CopyService"], open, copy, list));
+            // Customizable: Browser, SSH, RDP, Copy endpoint, Copy IP and Select all show, two full rows; SSH as, the other
+            // copies and Export start in the drawer.
+            card.Items.Add(ScanCards.Editable(card, "Service", ["Browser", "SelectAll"],
+                ["SshAs", "CopyService", "CopyPort", "CopyHost", "Export"], open, copy, list));
         }
 
         private string ServiceCopyText(string action) => string.Join(Environment.NewLine,

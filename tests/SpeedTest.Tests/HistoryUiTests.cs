@@ -882,7 +882,8 @@ internal static partial class HistoryUiTests
         }
         var menu = grid.ContextMenu;
         workspace.PrepareServiceCard();
-        var copies = CardMenuTestHelpers.Actions(menu).Where(pair => new[] { "CopyEndpoint", "CopyPort" }.Contains(pair.Key)).ToList();
+        // Copy port starts in the card's drawer; Copy endpoint and Copy IP are on the card as it opens.
+        var copies = CardMenuTestHelpers.Actions(menu).Where(pair => new[] { "CopyEndpoint", "CopyIp" }.Contains(pair.Key)).ToList();
         Require(copies.Count == 2 && copies.All(pair => !string.IsNullOrEmpty(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(pair.Value))),
             "Service copy actions have menu hints.");
     }

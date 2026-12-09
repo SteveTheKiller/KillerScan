@@ -17,9 +17,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file dialog's path box, sort button and file list have screen reader names, and the path box stays left to right in right-to-left languages.
 - In 98SE the file dialog's path row sits under the caption band instead of climbing into it.
 - A picture the file dialog cannot preview is no longer kept locked, so it can be renamed or deleted.
+- A card tile that opens one or two tiles, such as Line style, opens a card just as wide as those tiles.
+- With the tabs on top and the device or service table scrolled down, the active tab keeps the column header's color instead of going dark.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.
+- The device, service, topology settings, history row and location cards open on six tiles. The pencil in each card's corner opens a drawer for the rest, so tiles can be added, hidden and rearranged.
 
 ## [1.9.9] - 2026-11-30
 

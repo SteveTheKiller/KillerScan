@@ -294,10 +294,14 @@ internal static class ReleaseUiTests
                 + ", selection mode " + grid.SelectionMode + "/" + grid.SelectionUnit + ".");
             var card = OpenCard();
             var shown = VisibleTiles(card);
-            Require(shown.Keys.OrderBy(id => id).SequenceEqual(new[] { "Browser", "CopyEndpoint", "CopyHost", "CopyIp", "CopyPort",
-                "Export", "Rdp", "SelectAll", "Ssh" }.OrderBy(id => id)),
-                "The service card shows its default tiles (SSH as and Copy service name start in the drawer): " + string.Join(", ", shown.Keys) + ".");
+            Require(shown.Keys.OrderBy(id => id).SequenceEqual(new[] { "Browser", "CopyEndpoint", "CopyIp", "Rdp", "SelectAll", "Ssh" }.OrderBy(id => id)),
+                "The service card opens on two full rows (SSH as, Copy service name, Copy port, Copy hostname and Export start in the drawer): "
+                    + string.Join(", ", shown.Keys) + ".");
             Require(new[] { "Browser", "Ssh", "Rdp" }.All(id => !shown[id].IsEnabled), "DNS services dim the web, SSH and RDP tiles.");
+            // The hostname and port copies come out of the drawer the way a person brings them out, for the checks below.
+            string L(string key) => _window.TryFindResource(key) as string ?? key;
+            AppDoors.TileFromDrawer(card, "CopyPort", L("Str_Services_CopyPort"), L("Str_Card_EditDone"), L("Str_Card_Customize"));
+            AppDoors.TileFromDrawer(card, "CopyHost", L("Str_Ctx_CopyHost"), L("Str_Card_EditDone"), L("Str_Card_Customize"));
             AppDoors.Close(card);
             Require(grid.SelectedItems.Count == 1 && ReferenceEquals(grid.SelectedItem, dns), "Right-clicking the DNS service selects only it: " + grid.SelectedItems.Count + " selected, "
                 + string.Join(", ", grid.SelectedItems.Cast<object>().Select(r => Ip(r) + ":" + Port(r))) + ", wanted " + Ip(dns!) + ":53, "
@@ -384,6 +388,19 @@ internal static class ReleaseUiTests
             AppDoors.ClearSelection(grid);
             var card = OpenCard();
             var tiles = VisibleTiles(card);
+            // The card opens on two full rows; the other device actions start in its drawer and come out the way a
+            // person brings them out, so the rest of this check finds them on the card.
+            string[] shown = ["Browser", "Ping", "Diagnose", "Rdp", "Ssh", "Copy"];
+            Require(tiles.Count == shown.Length && shown.All(tiles.ContainsKey),
+                "The device card opens on Browser, Ping, Diagnose, RDP, SSH and Copy: " + string.Join(", ", tiles.Keys) + ".");
+            string L(string key) => _window.TryFindResource(key) as string ?? key;
+            foreach (var (id, caption) in new[]
+            {
+                ("Watch", L("Str_View_KeepAlive")), ("SshAs", L("Str_Ctx_SshAs")), ("Rename", L("Str_Rename_Title")),
+                ("Trust", L("Str_Trust_Device")), ("WhyType", L("Str_Rec_Menu")), ("SetType", L("Str_Ctx_SetType")),
+            })
+                AppDoors.TileFromDrawer(card, id, caption, L("Str_Card_EditDone"), L("Str_Card_Customize"));
+            tiles = VisibleTiles(card);
             Require(keyed.All(id => tiles.TryGetValue(id, out var b) && !string.IsNullOrEmpty(AutomationProperties.GetAcceleratorKey(b))),
                 "The device card has a tile with its shortcut for every device action: " + string.Join(", ", tiles.Keys) + ".");
             Require(!tiles.Keys.Any(id => id is "CopyIp" or "CopyMac" or "CopyHost") && tiles.ContainsKey("Copy"),

@@ -63,14 +63,16 @@ namespace KillerScan.Controls
         /// <summary>
         /// The topology card: the four orders as checked tiles on Ctrl+1 to Ctrl+4, the layout choices as
         /// flyout tiles, Links and Reset, then the three picture formats. Built as it opens, so the checks
-        /// follow the shortcuts and the captions follow the current language.
+        /// follow the shortcuts and the captions follow the current language. Customizable: Pattern,
+        /// Orientation, Box size, Line style, Links and Reset show; the orders (on their own shortcuts), the
+        /// fonts, zoom (Ctrl+Wheel) and the picture formats (also on the Export button) start in the drawer.
         /// </summary>
         internal void PrepareTopologyCard()
         {
             var menu = TopologyOrderButton.ContextMenu;
             if (menu == null) return;
             var card = ScanCards.Prepare(menu);
-            // The Topology tab's own icon, and no subtitle: the order tiles are only the first row of this card.
+            // The Topology tab's own icon, and no subtitle: the card holds more than the orders.
             card.Items.Add(ScanCards.Header(card, Loc("Str_Topology_Settings"),
                 icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush")));
             var order = new[]
@@ -124,7 +126,8 @@ namespace KillerScan.Controls
                 new("", Loc("Str_Export_SnapJpeg"), "Ctrl+Shift+J", () => ExportSnapshotJpeg_Click(this, new RoutedEventArgs())) { Id = "Jpeg" },
                 new("", Loc("Str_Export_SnapSvg"), "Ctrl+Alt+H", () => ExportSnapshotSvg_Click(this, new RoutedEventArgs())) { Id = "Svg" },
             };
-            card.Items.Add(ScanCards.Grid(card, order, layout, export));
+            card.Items.Add(ScanCards.Editable(card, "Topology", [],
+                ["OrderRole", "OrderType", "OrderIp", "OrderVendor", "Font", "FontSize", "Zoom", "Png", "Jpeg", "Svg"], order, layout, export));
         }
 
         private static string TopologyChoiceGlyph(string value) => value switch
