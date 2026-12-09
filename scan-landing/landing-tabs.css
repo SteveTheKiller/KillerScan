@@ -119,6 +119,12 @@ html .features2 .fx-list .feature-card + .feature-card { margin-top: 16px; }
 .fx-list .feature-card p { max-width: none; font-size: 13.5px; line-height: 1.6; color: var(--text2); }
 .fx-list .feature-card p + p { margin-top: 6px; }
 .fx-list .feature-card code { display: inline-block; margin-top: 6px; padding: 1px 6px; border-radius: 3px; background: var(--panel); font: 12px Consolas, monospace; color: var(--text); white-space: nowrap; }
+/* Intro paragraphs (.blurb) can sit among the cards, as on KillerNotes' site. */
+.fx-list > .blurb { display: flow-root; }
+html .features2 .fx-list > .blurb + .feature-card,
+html .features2 .fx-list > * + .blurb { margin-top: 16px; }
+.fx-list .blurb p { max-width: none; margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--text2); }
+.fx-list .blurb code { padding: 1px 6px; border-radius: 3px; background: var(--panel); font: 12px Consolas, monospace; color: var(--text); white-space: nowrap; }
 .getit { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 18px; }
 .getit .note { font-size: 13px; line-height: 1.55; color: var(--muted); }
 
