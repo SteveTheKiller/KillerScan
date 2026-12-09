@@ -4,14 +4,9 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.10] - Unreleased
+## [1.9.10] - 2026-12-08
 
-### Added
-- Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, cards, dialogs, tooltips and HTML reports read right to left, while IP and MAC addresses, host names, ports, the terminal and the topology map keep their left-to-right order. The resize grip moves to the bottom-left corner, and Alt+Shift+Left and Right move the sidebar to the side the arrow points at.
-- Hindi and Indonesian, bringing KillerScan to 28 languages.
-- The file dialog lists OneDrive below Pictures with Explorer's icon, while Explorer shows the account.
-- In the file dialog, F4 or Alt+Down opens the recent locations and the arrow keys walk them.
-- The topology map draws the network as it is wired. The network card sits on top with the router under it, and every device hangs off the router. A full scan also reads managed switches' port tables over SNMP, so Hierarchy puts the switches under the router and each device under the switch it is plugged into, with the port in the card's tooltip. The read-only community is set under App Settings, Switch discovery, and defaults to "public".
+1.9.10 adds six languages, four of them right to left, and draws the topology map the way the network is wired, down to the switch port where managed switches answer SNMP. F9 now toggles the sidebar as in the other apps, and Keep Alive moves to F11.
 
 ### Fixed
 - In the file dialog, a folder that a slow network share makes after New folder times out now opens, and the name box is freed when the folder list changes under it.
@@ -21,10 +16,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A card tile that opens one or two tiles, such as Line style, opens a card just as wide as those tiles.
 - With the tabs on top and the device or service table scrolled down, the active tab keeps the column header's color instead of going dark.
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
+- The shortcut list no longer shows an empty Toolbar heading.
 
 ### Changed
 - F9 opens and closes the sidebar, as in KillerPDF and the other apps. Keep Alive moves from F9 to F11.
 - The device, service, topology settings, history row and location cards open on six tiles. The pencil in each card's corner opens a drawer for the rest, so tiles can be added, hidden and rearranged.
+
+### Added
+- Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, cards, dialogs, tooltips and HTML reports read right to left, while IP and MAC addresses, host names, ports, the terminal and the topology map keep their left-to-right order. The resize grip moves to the bottom-left corner, and Alt+Shift+Left and Right move the sidebar to the side the arrow points at.
+- Hindi and Indonesian, bringing KillerScan to 28 languages.
+- The file dialog lists OneDrive below Pictures with Explorer's icon, while Explorer shows the account.
+- In the file dialog, F4 or Alt+Down opens the recent locations and the arrow keys walk them.
+- The topology map draws the network as it is wired. The network card sits on top with the router under it, and every device hangs off the router. A full scan also reads managed switches' port tables over SNMP, so Hierarchy puts the switches under the router and each device under the switch it is plugged into, with the port in the card's tooltip. The read-only community is set under App Settings, Switch discovery, and defaults to "public".
 
 ## [1.9.9] - 2026-11-30
 
