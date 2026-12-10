@@ -92,6 +92,9 @@ namespace KillerScan.Controls
 
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hwnd, out SnapRect rect);
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmGetWindowAttribute(IntPtr hwnd, int attr, out SnapRect value, int size);
+        private const int DWMWA_EXTENDED_FRAME_BOUNDS = 9;
         [DllImport("user32.dll")]
         private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
@@ -113,7 +116,9 @@ namespace KillerScan.Controls
         /// against its top or bottom, which is where every half and quarter snap puts it. Snapping
         /// leaves WindowState at Normal, so position is the only tell. <paramref name="fillsScreen"/>
         /// is true when it is flush on all four sides: snapped to the whole work area, which looks
-        /// and behaves like maximized. Compared in device pixels, with 2px of slack.
+        /// and behaves like maximized. Compared in device pixels, with 2px of slack, against the
+        /// visible frame: the plain window rect can include invisible resize borders that put a
+        /// snapped window several pixels past the work area.
         /// </summary>
         internal static bool IsSnapped(Window w, out bool fillsScreen)
         {
@@ -122,7 +127,9 @@ namespace KillerScan.Controls
             try
             {
                 var hwnd = new WindowInteropHelper(w).Handle;
-                if (hwnd == IntPtr.Zero || !GetWindowRect(hwnd, out SnapRect win)) return false;
+                if (hwnd == IntPtr.Zero) return false;
+                if (DwmGetWindowAttribute(hwnd, DWMWA_EXTENDED_FRAME_BOUNDS, out SnapRect win, Marshal.SizeOf(typeof(SnapRect))) != 0
+                    && !GetWindowRect(hwnd, out win)) return false;
                 IntPtr monitor = MonitorFromWindow(hwnd, 2 /* MONITOR_DEFAULTTONEAREST */);
                 var info = new SnapMonitorInfo { Size = Marshal.SizeOf(typeof(SnapMonitorInfo)) };
                 if (monitor == IntPtr.Zero || !GetMonitorInfo(monitor, ref info)) return false;
