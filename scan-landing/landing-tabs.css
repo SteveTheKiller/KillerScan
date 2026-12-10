@@ -90,7 +90,7 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 .b-facts .hash { color: var(--muted); word-break: break-all; }
 /* The hash breaks at its middle, two even halves under each other. */
 .b-facts .hash br { display: inline; }
-.b-facts .hash span { display: inline; }
+.b-facts .hash span { display: block; }
 /* Screenshots crossfade; the pills are the site's existing .feature-rail/.feature-tab look. */
 .shotfade { position: relative; display: block; width: 100%; aspect-ratio: var(--shot-ratio, 1250 / 940); padding: 0; border: 0; background: none; cursor: zoom-in; }
 .shotfade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; opacity: 0; transition: opacity .9s ease; }
