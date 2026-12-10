@@ -1135,6 +1135,18 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!-- WPF anchors a right-to-left mouse menu by its right edge and adds the offset
+                 unmirrored, so -17 left the card 39px left of the pointer. +17 mirrors the
+                 left-to-right landing: the card's near corner 5px from the pointer. -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="FlowDirection" Value="RightToLeft"/>
+                    <Condition Property="Placement" Value="MousePoint"/>
+                </MultiTrigger.Conditions>
+                <Setter Property="HorizontalOffset" Value="17"/>
+            </MultiTrigger>
+        </Style.Triggers>
     </Style>
 
 
