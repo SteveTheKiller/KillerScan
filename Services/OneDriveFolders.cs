@@ -15,15 +15,14 @@ namespace KillerScan.Services
         private const string AccountsKey = @"Software\Microsoft\OneDrive\Accounts";
         private const string NamespaceKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\Desktop\NameSpace";
 
-        // net48 has no Path.TrimEndingDirectorySeparator, so this trims the one trailing separator it would,
-        // leaving a drive or share root alone.
+        // net48 has no Path.TrimEndingDirectorySeparator. This keeps a bare root ("C:\") whole, as that call does.
         internal static bool SameFolder(string a, string b) =>
-            TrimEnd(a).Equals(TrimEnd(b), StringComparison.OrdinalIgnoreCase);
+            TrimEndSeparator(a).Equals(TrimEndSeparator(b), StringComparison.OrdinalIgnoreCase);
 
-        private static string TrimEnd(string path) =>
-            path.Length > 1 && (path[path.Length - 1] == '\\' || path[path.Length - 1] == '/')
-                && !string.Equals(Path.GetPathRoot(path), path, StringComparison.Ordinal)
-                ? path.Substring(0, path.Length - 1) : path;
+        private static string TrimEndSeparator(string path) =>
+            path.Length > 1 && (path[path.Length - 1] == '\\' || path[path.Length - 1] == '/') && Path.GetPathRoot(path) != path
+                ? path.Substring(0, path.Length - 1)
+                : path;
 
         /// <summary>Empty when OneDrive is not installed, signed in and on. Folder existence is the caller's check.</summary>
         internal static List<string> Find() => Shown(AccountFolders(), ExplorerEntries().Select(e => (e.Target, e.Pinned)));
@@ -53,7 +52,7 @@ namespace KillerScan.Services
                 if (location is null) return null;
                 int comma = location.LastIndexOf(',');
                 if (comma < 0 || !int.TryParse(location.Substring(comma + 1), out int index)) return null;
-                return (location[..comma].Trim('"'), index);
+                return (location.Substring(0, comma).Trim('"'), index);
             }
             return null;
         }
