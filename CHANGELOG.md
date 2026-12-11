@@ -11,6 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
 - Right-click menus in Arabic, Hebrew, Persian and Urdu open 5px from the pointer instead of about 40px to its left, and a menu that flips at a screen edge keeps the same gap.
 
+### Changed
+- Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
+
 ## [1.9.10] - 2026-12-08
 
 1.9.10 adds six languages, four of them right to left, and draws the topology map the way the network is wired, down to the switch port where managed switches answer SNMP. F9 now toggles the sidebar as in the other apps, and Keep Alive moves to F11.

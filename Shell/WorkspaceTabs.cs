@@ -170,6 +170,17 @@ namespace KillerScan.Shell
             var inkLayer = new Border { IsHitTestVisible = false, Margin = grainLayer.Margin, Visibility = Visibility.Collapsed };
             Panel.SetZIndex(inkLayer, -1);
             body.Children.Add(inkLayer);
+            // The hover line on a tab that isn't open: the accent line's place and fade in the kit's TabHoverLineBrush,
+            // the accent drained to gray and dimmed. Children[5], after the ink, so every index above stays put.
+            var hoverLine = new Border
+            {
+                IsHitTestVisible = false, Height = 2, VerticalAlignment = VerticalAlignment.Bottom,
+                Margin = accentLine.Margin, SnapsToDevicePixels = true, Visibility = Visibility.Collapsed,
+                OpacityMask = AccentLineMask
+            };
+            hoverLine.SetResourceReference(Border.BackgroundProperty, "TabHoverLineBrush");
+            Panel.SetZIndex(hoverLine, 7);
+            body.Children.Add(hoverLine);
             var tab = new ViewTab(action, () => _workspaceView == view)
             {
                 Child = body, Padding = new Thickness(14, 6, 16, 6), MinWidth = 0,
@@ -198,6 +209,8 @@ namespace KillerScan.Shell
             tip.Inlines.Add(caption);
             tip.Inlines.Add(" (" + shortcut + ")");
             tab.ToolTip = tip;
+            tab.MouseEnter += (_, _) => ShowTabHoverLine(tab, true);
+            tab.MouseLeave += (_, _) => ShowTabHoverLine(tab, false);
             tab.MouseLeftButtonUp += (_, e) => { action(); e.Handled = true; };
             tab.KeyDown += (_, e) =>
             {
@@ -251,6 +264,14 @@ namespace KillerScan.Shell
             ((FrameworkElement)body.Children[1]).Margin = _tabsAtBottom ? new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom) : reach;
             ((FrameworkElement)body.Children[3]).Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
             ((FrameworkElement)body.Children[4]).Margin = reach;
+            ((FrameworkElement)body.Children[5]).Margin = ((FrameworkElement)body.Children[3]).Margin;
+        }
+
+        /// <summary>The hover line shows while the pointer is on a tab that isn't the open one.</summary>
+        private void ShowTabHoverLine(TabSurfaceBorder tab, bool over)
+        {
+            bool show = over && (string)tab.Tag != _workspaceView;
+            ((UIElement)((Grid)tab.Child).Children[5]).Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private static readonly Transform FlipVertical = (Transform)new ScaleTransform(1, -1).GetAsFrozen();
@@ -274,7 +295,7 @@ namespace KillerScan.Shell
             // active tab is the page's own fill and grain, outlined in PaneBorderBrush at
             // TabStripeThickness with 8px tops, its foot curving out into the pane's border, and a
             // fading accent line along the foot, so the tab and the page are one sheet. Inactive tabs
-            // are bare, split by TabDividerFadeBrush, with no hover state. The control
+            // are bare, split by TabDividerFadeBrush, with a gray hover line in the accent line's place. The control
             // only knows a top strip, so a bottom strip is the same tab drawn upside down with
             // its contents turned back (KillerShell's TabPlacementTransform).
             var tab = (TabSurfaceBorder)border;
@@ -286,6 +307,7 @@ namespace KillerScan.Shell
             var content = (UIElement)grid.Children[2];
             var accent = (UIElement)grid.Children[3];
             accent.Visibility = Visibility.Collapsed;
+            ShowTabHoverLine(tab, tab.IsMouseOver);
             var ink = (Border)grid.Children[4];
             Controls.ThemeMotif.SetPart(ink, Controls.MotifPart.None);
             ink.Visibility = Visibility.Collapsed;

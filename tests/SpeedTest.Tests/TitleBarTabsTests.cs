@@ -115,6 +115,7 @@ internal static class TitleBarTabsTests
             InTitle("1700 wide, " + view);
         }
         TopShade(window, shots, "1700 wide");
+        HoverLine(window, shots, "1700 wide");
         HeaderTabUnshaded(window, shots, "1700 wide");
         ScanBarCentered(window, shots, "1700 wide");
         BarFits(window, "1700 wide", 1);
@@ -257,6 +258,7 @@ internal static class TitleBarTabsTests
         InRow("1000 wide", 2);
         // The tab row keeps its 29px.
         LabelSteady(window, strip, "1000 wide", 29);
+        HoverLine(window, shots, "1000 wide");
         HeaderTabUnshaded(window, shots, "1000 wide");
         Save(window, shots, "title-tabs-dark-1000");
         window.Width = 1700;
@@ -679,6 +681,56 @@ internal static class TitleBarTabsTests
     /// (it read as a near-black tab on a gray header). Its face, a few rows under its top edge clear of the title, and
     /// the header's first rows under the join average within 4 levels of luma.
     /// </summary>
+    // The pointer on a tab that isn't open draws the kit's gray hover line in the accent line's place, and leaving the
+    // tab or opening it takes the line away. The pointer arrives as the tab's own MouseEnter, which is all the tab
+    // listens to; the hidden desktop has no real mouse to move.
+    private static void HoverLine(MainWindow window, string? shots, string when)
+    {
+        AppDoors.Tab(window, "scan");
+        Pump(300);
+        var tabs = (System.Collections.IDictionary)Field(window, "_viewTabs")!;
+        var tab = (Border)tabs["topology"]!;
+        var open = (Border)tabs["scan"]!;
+        var hover = (UIElement)((Grid)tab.Child).Children[5];
+        var accent = (FrameworkElement)((Grid)open.Child).Children[3];
+        void Pointer(Border on, System.Windows.RoutedEvent e) =>
+            on.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0) { RoutedEvent = e });
+
+        Pointer(tab, System.Windows.Input.Mouse.MouseEnterEvent);
+        Pump(200);
+        if (hover.Visibility != Visibility.Visible) { Failures.Add($"{when}: pointing at Topology shows no hover line."); return; }
+        var line = (FrameworkElement)hover;
+        Rect l = Bounds(line, window), a = Bounds(accent, window);
+        if (Math.Abs(l.Bottom - a.Bottom) > 0.5 || Math.Abs(l.Height - a.Height) > 0.5)
+            Failures.Add($"{when}: the hover line runs {l.Top:0.#}-{l.Bottom:0.#}, the open tab's accent line {a.Top:0.#}-{a.Bottom:0.#}.");
+        // Read the middle of the line from the window's own pixels: gray, and lighter than the tab face just above it.
+        var root = (FrameworkElement)window.Content;
+        Rect r = Bounds(line, root);
+        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        var pixel = new byte[4];
+        (byte B, byte G, byte R) At(int x, int y) { bitmap.CopyPixels(new Int32Rect(x, y, 1, 1), pixel, 4, 0); return (pixel[0], pixel[1], pixel[2]); }
+        int cx = (int)(r.Left + r.Width / 2), cy = (int)Math.Floor(r.Top + r.Height / 2);
+        var on = At(cx, cy);
+        var face = At(cx, (int)r.Top - 3);
+        int spread = Math.Max(on.R, Math.Max(on.G, on.B)) - Math.Min(on.R, Math.Min(on.G, on.B));
+        int lift = (on.R + on.G + on.B) - (face.R + face.G + face.B);
+        Console.WriteLine($"{when}: hover line {on.R},{on.G},{on.B} over a face of {face.R},{face.G},{face.B}.");
+        if (spread > 6) Failures.Add($"{when}: the hover line is {on.R},{on.G},{on.B}, not gray.");
+        if (lift < 30) Failures.Add($"{when}: the hover line {on.R},{on.G},{on.B} barely shows on the face {face.R},{face.G},{face.B}.");
+        Save(window, shots, "title-tabs-hover-" + when.Replace(' ', '-'));
+
+        Pointer(tab, System.Windows.Input.Mouse.MouseLeaveEvent);
+        Pump(200);
+        if (hover.Visibility == Visibility.Visible) Failures.Add($"{when}: the hover line stays after the pointer leaves Topology.");
+        Pointer(open, System.Windows.Input.Mouse.MouseEnterEvent);
+        Pump(200);
+        if (((UIElement)((Grid)open.Child).Children[5]).Visibility == Visibility.Visible)
+            Failures.Add($"{when}: the open tab shows a hover line.");
+        Pointer(open, System.Windows.Input.Mouse.MouseLeaveEvent);
+        Pump(200);
+    }
+
     private static void HeaderTabUnshaded(MainWindow window, string? shots, string when)
     {
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
