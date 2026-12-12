@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.11] - Unreleased
 
+### Security
+- Updated the app and engine JSON dependency to 10.0.16, which fixes two published high-severity vulnerabilities.
+
 ### Fixed
 - The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
 - Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
