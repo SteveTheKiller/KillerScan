@@ -73,7 +73,7 @@ These are static and set once at startup.
 
 ARP and route lookups, plus the DNS cache flush, go through `INetworkPlatform`. `NetworkPlatform.Current` picks `WindowsNetworkPlatform` on Windows and `LinuxNetworkPlatform` on Linux. On other systems it uses `UnsupportedNetworkPlatform`, so discovery relies on ping and TCP liveness and devices have no MAC address. Tests and other hosts can assign their own implementation.
 
-On Linux none of it needs root. MAC addresses come from the kernel's neighbor table, routes come from the kernel with policy rules included, and pings use an unprivileged ping socket. Where a system doesn't allow those sockets, an unbound scan uses .NET's own ping, which reports no TTL, and a bound scan relies on TCP liveness and ARP.
+On Linux none of it needs root. MAC addresses come from the kernel's neighbor table, routes come from the kernel with policy rules included, and pings use an unprivileged ping socket. Where a system doesn't allow those sockets, an unbound scan uses .NET's own ping, which reports no TTL and needs a system `ping` that still works for normal users (Debian's doesn't). Otherwise, and in a bound scan, discovery relies on TCP liveness and ARP.
 
 ## Speed-test byte counts
 

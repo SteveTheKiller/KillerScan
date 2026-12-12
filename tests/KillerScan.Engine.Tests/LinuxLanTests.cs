@@ -52,7 +52,10 @@ internal static class LinuxLanTests
             var (success, ttl) = await ScanSource.PingAsync(Host10, 1000);
             Require(success && ttl == 64, $"An unbound ping gets a reply and its TTL: {success}, {ttl}");
         }
-        Require((await ScanSource.PingAsync(Host10, 1000)).Success, "A ping is answered with or without ping sockets.");
+        // Without ping sockets .NET runs the system's ping, which Debian installs with no rights of its own.
+        bool systemPing = SystemPing(Host10);
+        Require((await ScanSource.PingAsync(Host10, 1000)).Success == (pingSockets || systemPing),
+            "A ping is answered whenever this user can ping at all: " + systemPing);
         Require(!(await ScanSource.PingAsync(Host20, 500)).Success, "A silent host gives no reply.");
         Passed("ping");
 
@@ -80,6 +83,14 @@ internal static class LinuxLanTests
         var found = new SortedList<string, string>(Comparer<string>.Create((a, b) => Last(a).CompareTo(Last(b))));
         foreach (var device in devices) found.Add(device.IpAddress, device.MacAddress);
         return found;
+    }
+
+    private static bool SystemPing(IPAddress address)
+    {
+        using var ping = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ping", "-c 1 -W 1 " + address)
+            { RedirectStandardOutput = true, RedirectStandardError = true })!;
+        ping.WaitForExit();
+        return ping.ExitCode == 0;
     }
 
     private static int Last(string address) => int.Parse(address.Split('.')[3]);
