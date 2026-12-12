@@ -18,6 +18,33 @@ internal static class RightToLeftUiTests
 {
     private static string _output = "";
 
+    /// <summary>The sidebar's chevron points where the panel goes on screen, shut and open, and a live language switch
+    /// turns it with the window. Starts and ends in Arabic.</summary>
+    private static void CheckSidebarChevron(MainWindow window)
+    {
+        var toggle = (Button)window.FindName("SidebarToggleBtn");
+        var rail = (FrameworkElement)window.FindName("RailButtons");
+        var workspace = (FrameworkElement)window.FindName("WorkspaceHost");
+        void Check(string state)
+        {
+            bool open = ((FrameworkElement)window.FindName("HistorySidebar")).Visibility == Visibility.Visible;
+            bool railOnRight = rail.PointToScreen(new Point()).X > workspace.PointToScreen(new Point(workspace.ActualWidth / 2, 0)).X;
+            // Open, it folds toward the window's edge on the rail's side. Shut, it opens away from that edge.
+            Require((string)toggle.Content == (open == railOnRight ? "" : ""),
+                $"{state}: the sidebar arrow points where the panel goes (open {open}, rail on the right {railOnRight}).");
+        }
+        for (int i = 0; i < 2; i++)
+        {
+            Check("Arabic");
+            AppDoors.Language(window, Locale.EnUS);
+            Check("English");
+            AppDoors.Language(window, Locale.Ar);
+            toggle.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            RealAppHost.Pump(600);
+            Save(RealAppHost.Capture(window), "ar-sidebar-" + (i == 0 ? "toggled" : "back"));
+        }
+    }
+
     internal static void Run(MainWindow window)
     {
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
@@ -37,6 +64,7 @@ internal static class RightToLeftUiTests
         var grid = (DataGrid)Workspace(window).FindName("ResultsGrid");
         Require(grid.Items.Count >= 2, "--demo opens on its sample network.");
         Save(RealAppHost.Capture(window), "ar-scan");
+        CheckSidebarChevron(window);
 
         var language = AppDoors.LanguageMenu(window);
         Require(language.FlowDirection == FlowDirection.RightToLeft, "The language menu opens right to left.");

@@ -261,12 +261,26 @@ namespace KillerScan.Shell
             ApplySidebarState(animate: true);
         }
 
+        /// <summary>The chevron points where the panel is going, per the family standard. A right-to-left
+        /// window shows the panel on its other side but draws the icon font's arrows as they are, so the
+        /// arrow swaps there. Set from a char code, never a literal glyph: pasted PUA characters have been
+        /// corrupted by tooling in this family before.</summary>
+        private void UpdateSidebarChevron()
+        {
+            bool pointRight = (_sidebarCollapsed != _sidebarRight) != (FlowDirection == FlowDirection.RightToLeft);
+            SidebarToggleBtn.Content = ((char)(pointRight ? 0xE76C : 0xE76B)).ToString();
+        }
+
+        /// <summary>A language switch turned the window, so the chevron turns with it.</summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property == FlowDirectionProperty) UpdateSidebarChevron();
+        }
+
         private void ApplySidebarState(bool animate = false)
         {
-            // The chevron points where the panel is going, per the family standard. Set from a
-            // char code, never a literal glyph: pasted PUA characters have been corrupted by
-            // tooling in this family before.
-            SidebarToggleBtn.Content = ((char)(_sidebarCollapsed != _sidebarRight ? 0xE76C : 0xE76B)).ToString();
+            UpdateSidebarChevron();
             SidebarToggleBtn.SetResourceReference(ToolTipProperty,
                 _sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar");
             SidebarResizeGrip.Visibility = _sidebarCollapsed ? Visibility.Collapsed : Visibility.Visible;
