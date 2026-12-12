@@ -130,6 +130,7 @@ namespace KillerFamily.Accessibility
                 "CalendarOutsideMonthBrush", "CalendarWeekendBrush", "CalendarWeekendHeaderBrush", "CalendarDayHoverBrush",
                 "CalendarWeekendHoverBrush", "GraphCanvasBrush", "ListPaneBrush", "OutlineFaceBrush", "TextFieldBrush",
                 "SearchFieldBrush", "ScrollTrackBrush", "RadioWellBrush", "ChipFaceBrush", "ChipHoverBrush", "ChipBrush",
+                "IconButtonFaceBrush", "IconButtonHoverFaceBrush", "IconButtonPressedFaceBrush",
                 "ConsoleSurfaceBrush", "ReportCardBrush", "WatchLogBrush", "TableRowBrush", "TopologyNodeBrush",
                 "TopologyNodeHoverBrush", "EditorBackgroundBrush", "TerminalBackgroundBrush", "ToolContentBrush",
                 "ToolTreeBrush", "SolidBackgroundBrush", "TabInactiveBrush", "TabSeamPatchBrush", "SidebarRailBrush",

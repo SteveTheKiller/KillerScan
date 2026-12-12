@@ -858,6 +858,12 @@ namespace KillerScan.Services
             SetIfAbsent("PaneBevelLight2Brush", Transparent);
             SetIfAbsent("PaneBevelLightBrush", Transparent);
             SetIfAbsent("PaneBevelLightThickness", new Thickness(0));
+            // The text field's sunken bevel (Controls.xaml TextBox) follows the theme's pane bevel but
+            // has its own keys, so a host that zeroes PaneBevel* to stand its wells down keeps its fields sunken.
+            SetIfAbsent("InputBevelLightThickness", combined["PaneBevelLightThickness"]);
+            SetIfAbsent("InputBevelDarkThickness", combined["PaneBevelDarkThickness"]);
+            SetIfAbsent("InputBevel2LightThickness", combined["PaneBevel2LightThickness"]);
+            SetIfAbsent("InputBevel2DarkThickness", combined["PaneBevel2DarkThickness"]);
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);
             // The well inside a checkbox's box and a radio's ring: a dark see-through fill over whatever
@@ -1053,6 +1059,18 @@ namespace KillerScan.Services
             // The toolbar buttons' hovered face (Controls.xaml ViewToggleBtn). Mirrors the wash
             // above so it reads its source AFTER it exists; 98SE states the flat button face.
             Mirror("ToolHoverFaceBrush", "SurfaceHoverBrush");
+            // An icon-only SurfaceButton's faces (Controls.xaml): the chip face, hover and pressed fills
+            // every SurfaceButton already had. On 98SE it is a Win98 toolbar button with no face of its own,
+            // only its 1px edge, so it takes the white of a list or the gray of a bar.
+            if (combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is true)
+            {
+                SetIfAbsent("IconButtonFaceBrush", Transparent);
+                SetIfAbsent("IconButtonHoverFaceBrush", Transparent);
+                SetIfAbsent("IconButtonPressedFaceBrush", Transparent);
+            }
+            Mirror("IconButtonFaceBrush", "ChipFaceBrush");
+            Mirror("IconButtonHoverFaceBrush", "ToolHoverFaceBrush");
+            Mirror("IconButtonPressedFaceBrush", "SurfaceBrush");
             // The selection's EXISTING values, moved into the contract rather than replaced by
             // it: DarkTextBox drew a PrimaryBrush selection at 0.3. TextFieldBrush itself is
             // computed further up (before SearchFieldBrush mirrors it), where the gradient

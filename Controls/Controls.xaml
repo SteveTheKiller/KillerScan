@@ -19,6 +19,7 @@
 
     <kui:ThumbViewportFloorConverter x:Key="ThumbFloor"/>
     <kui:LastChildConverter x:Key="IsLastChild"/>
+    <kui:GlyphContentConverter x:Key="IsGlyphContent"/>
 
     <!-- Family brand faces, bundled in Fonts/ with their licenses beside them: Punktype
          (commercial license) for "Killer", Lacquer (OFL) for the app name and primary headings, and
@@ -322,6 +323,33 @@
                             <Setter TargetName="rbDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
                             <Setter TargetName="rbOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
+                        <!-- An icon-only button (GlyphContentConverter.cs) is a toolbar button, not a push
+                             button: no raised bevel, and on 98SE no gray face either, so it sits flat on a
+                             white list or a gray bar alike and raises its 1px edge only under the pointer,
+                             like Explorer's Back and Copy. Background goes on the button itself, so a face
+                             the button sets locally still wins. The three faces mirror ChipFaceBrush,
+                             ToolHoverFaceBrush and SurfaceBrush on every other theme, so nothing changes there. -->
+                        <DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}, Converter={StaticResource IsGlyphContent}}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource IconButtonFaceBrush}"/>
+                            <Setter TargetName="rbLight" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="rbInnerLight" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="rbDark" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="rbOuterDark" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Content, RelativeSource={RelativeSource Self}, Converter={StaticResource IsGlyphContent}}" Value="True"/>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource IconButtonHoverFaceBrush}"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Content, RelativeSource={RelativeSource Self}, Converter={StaticResource IsGlyphContent}}" Value="True"/>
+                                <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Self}}" Value="True"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource IconButtonPressedFaceBrush}"/>
+                        </MultiDataTrigger>
                         <!-- Checked/selected state - same Tag="on" convention and the same
                              SelectionBg/SelectionFg pair every other checkable button style in
                              this file uses (ToolbarButton, RailButton). Declared after
@@ -385,15 +413,17 @@
                         </Grid>
                     </Border>
                     <!-- Recessed field bevel - brushes CROSSED against the thicknesses so it
-                         sinks rather than raises. Nothing on any theme but 98SE. -->
+                         sinks rather than raises. Nothing on any theme but 98SE. The thicknesses
+                         are the field's own InputBevel* keys, not the PaneBevel* ones, so a host
+                         that stands its wells down (an app's tabbed pane) keeps its fields sunken. -->
                     <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource PaneBevelDarkBrush}"  BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
+                            BorderBrush="{DynamicResource PaneBevelDarkBrush}"  BorderThickness="{DynamicResource InputBevelLightThickness}"/>
                     <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
+                            BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
                     <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}"
-                            BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
+                            BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource InputBevel2LightThickness}"/>
                     <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}"
-                            BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
+                            BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource InputBevel2DarkThickness}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <!-- Before the compact trigger, so a compact theme's own floor wins. Only for
@@ -771,6 +801,11 @@
                             <Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden"/>
                             <Setter TargetName="PART_YearView" Property="Visibility" Value="Visible"/>
                         </DataTrigger>
+                        <!-- Right to left, the two buttons trade sides and their arrows still point outward. -->
+                        <Trigger Property="FlowDirection" Value="RightToLeft">
+                            <Setter TargetName="PART_PreviousButton" Property="Content" Value="&#xE76C;"/>
+                            <Setter TargetName="PART_NextButton" Property="Content" Value="&#xE76B;"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1315,6 +1350,10 @@
                         <Trigger Property="Role" Value="TopLevelHeader">
                             <Setter TargetName="SubArrow" Property="Visibility" Value="Visible"/>
                         </Trigger>
+                        <!-- Right to left, the submenu opens on the left and the arrow points there. -->
+                        <Trigger Property="FlowDirection" Value="RightToLeft">
+                            <Setter TargetName="SubArrow" Property="Text" Value="&#xE76B;"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="MenuBd" Property="Opacity" Value="0.4"/>
                         </Trigger>
@@ -1353,10 +1392,10 @@
 
     <!-- Glyph for a MenuItem.Icon, so an icon in the new gutter is one line at the call site
          and the size lives in one place (family standard, from KillerScan).
-         No Foreground here on purpose. The colour is inherited from the menu item, which is what
+         No Foreground here on purpose. The color is inherited from the menu item, which is what
          lets the highlighted state change it with the row's text in every menu style: a style
          setter here would outrank that, and an ancestor-bound IsHighlighted trigger does not
-         reliably resolve through MenuItem.Icon, so the glyph kept its resting colour and went
+         reliably resolve through MenuItem.Icon, so the glyph kept its resting color and went
          black-on-navy under the 98SE highlight. -->
     <Style x:Key="MenuIcon" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
@@ -1523,6 +1562,9 @@
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <!-- Where the box sits against its label. Center suits the one-line rows; a label that may wrap
+             sets Top so the box stays on its first line. -->
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
         <!-- The keyboard focus ring outlines the same lit row as the hover fill (-8,0,2,0). The row is
              16px tall, so the automatic ring would be the compact one around the layout bounds instead. -->
         <Setter Property="FocusVisualStyle">
@@ -1548,7 +1590,7 @@
                     <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
                         <DockPanel LastChildFill="True" Background="Transparent">
                             <!-- Centered on the label's capitals for whatever font the theme uses (Controls/CapCenterMargin.cs). A fixed nudge only fits one face. -->
-                            <Grid Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" DockPanel.Dock="Left">
+                            <Grid Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" DockPanel.Dock="Left">
                                 <Border CornerRadius="{DynamicResource ControlCornerRadius}" Width="14" Height="14" Background="{DynamicResource RadioWellBrush}"/>
                                 <Border CornerRadius="{DynamicResource ControlCornerRadius}" x:Name="ring" Width="14" Height="14"
                                          BorderBrush="{DynamicResource DimTextBrush}" BorderThickness="1"
@@ -2044,6 +2086,54 @@
                             <Setter TargetName="capOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="snap:SnapLayouts.IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="capLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
+                            <Setter TargetName="capDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
+                            <Setter TargetName="capInnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="capOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The open database in the title bar: its icon and its name in one button with one outline, one hover and
+         one press, so the two read as one thing and apart from the tabs beside them. The outline stands clear
+         of the bar's top and foot. A flat theme draws it as one raised caption button. -->
+    <Style x:Key="TitleNameButton" TargetType="Button">
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
+        <Setter Property="Background" Value="{DynamicResource CaptionButtonBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource CaptionGlyphBrush}"/>
+        <Setter Property="Height" Value="{DynamicResource CaptionButtonHeight}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Grid Margin="{DynamicResource TitleNameInset}">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
+                            <!-- The footer dividers' color and strength: the pane edge color vanishes on some theme's bar. -->
+                            <Border IsHitTestVisible="False" Opacity="0.4" CornerRadius="{DynamicResource ControlCornerRadius}"
+                                    BorderBrush="{DynamicResource TextFooter}" BorderThickness="{DynamicResource TitleNameEdge}"/>
+                            <ContentPresenter Margin="7,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border x:Name="capLight" IsHitTestVisible="False"
+                                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
+                            <Border x:Name="capDark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                            <Border x:Name="capInnerLight" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                                    BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                            <Border x:Name="capOuterDark" IsHitTestVisible="False"
+                                    BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                             <Setter TargetName="capLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>

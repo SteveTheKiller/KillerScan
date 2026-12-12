@@ -13,11 +13,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
 - Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
 - Right-click menus in Arabic, Hebrew, Persian and Urdu open 5px from the pointer instead of about 40px to its left, and a menu that flips at a screen edge keeps the same gap.
-- In the same four languages, the sidebar's arrow points the way the panel opens and closes.
+- In the same four languages, the arrows on the sidebar, submenus, menu tiles and the calendar point the way they go.
 - A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
 
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
+- On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
+- In 98SE, buttons that show only an icon are flat and raise their edge under the pointer, like Explorer's toolbar.
 
 ### Added
 - The KillerScan.Engine library scans on Linux without root, with MAC addresses, TTLs, routes and scans tied to one adapter. The app itself still runs on Windows only.
