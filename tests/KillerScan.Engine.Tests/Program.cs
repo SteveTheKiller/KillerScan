@@ -32,6 +32,10 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--binding" })) { await BindingTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--recognition" })) { await RecognitionTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--access" })) { await AccessTests.Run(); return 0; }
+#if NET
+            // Needs the network linux-lan.sh builds.
+            if (args.SequenceEqual(new[] { "--linux-lan" })) { await LinuxLanTests.Run(); return 0; }
+#endif
             await Run("Scan options preserve defaults and validate feature choices", ScanOptionsTests.Run);
             await Run("Targets parse ranges, de-duplicate overlaps and refuse bad input", Targets);
             await Run("The address ceiling counts unique addresses and keeps first-seen order", TargetCeiling);

@@ -31,8 +31,8 @@ namespace KillerScan.Engine
         /// <summary>Why a bound scan cannot reach a target, in plain English for logs and the CLI.</summary>
         public string Unreachable(IPAddress address, string routeInterface) =>
             routeInterface.Length == 0
-                ? $"{address} is not on {InterfaceName}'s network ({Network}) and Windows has no route to it."
-                : $"{address} is not on {InterfaceName}'s network ({Network}), and Windows routes it through {routeInterface}, not {InterfaceName}.";
+                ? $"{address} is not on {InterfaceName}'s network ({Network}) and {NetworkPlatform.SystemName} has no route to it."
+                : $"{address} is not on {InterfaceName}'s network ({Network}), and {NetworkPlatform.SystemName} routes it through {routeInterface}, not {InterfaceName}.";
 
         /// <summary>True when <paramref name="address"/> is on this adapter's network.</summary>
         public bool Contains(IPAddress address)
@@ -63,17 +63,10 @@ namespace KillerScan.Engine
         /// The neighbor (ARP) cache as this adapter sees it, so another adapter carrying the same
         /// subnet cannot answer for it.
         /// </summary>
-        public IReadOnlyDictionary<string, string> Neighbors()
-        {
-            if (NetworkPlatform.Current is WindowsNetworkPlatform windows
-                && System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
-            {
-#pragma warning disable CA1416
-                return windows.ReadNeighborCacheOn(LocalAddress);
-#pragma warning restore CA1416
-            }
-            return NetworkPlatform.Current.ReadNeighborCache();
-        }
+        public IReadOnlyDictionary<string, string> Neighbors() =>
+            NetworkPlatform.Current is IAdapterPlatform platform
+                ? platform.ReadNeighborCacheOn(this)
+                : NetworkPlatform.Current.ReadNeighborCache();
 
         /// <summary>The adapter's network in CIDR form, such as 192.168.1.0/24.</summary>
         public string Network

@@ -15,6 +15,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
 
+### Added
+- The KillerScan.Engine library scans on Linux without root, with MAC addresses, TTLs, routes and scans tied to one adapter. The app itself still runs on Windows only.
+
 ## [1.9.10] - 2026-12-08
 
 1.9.10 adds six languages, four of them right to left, and draws the topology map the way the network is wired, down to the switch port where managed switches answer SNMP. F9 now toggles the sidebar as in the other apps, and Keep Alive moves to F11.

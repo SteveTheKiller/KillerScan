@@ -28,7 +28,7 @@ namespace KillerScan.Engine
         private static INetworkPlatform? _current;
 
         /// <summary>
-        /// The platform the engine uses. Defaults to the Windows implementation on Windows and to
+        /// The platform the engine uses. Defaults to the implementation for Windows or Linux and to
         /// <see cref="UnsupportedNetworkPlatform"/> elsewhere. Hosts and tests may replace it.
         /// </summary>
         public static INetworkPlatform Current
@@ -37,10 +37,18 @@ namespace KillerScan.Engine
             set => _current = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        /// <summary>What to call the operating system in English messages for logs and tools.</summary>
+        internal static string SystemName =>
+#if NET
+            OperatingSystem.IsLinux() ? "Linux" : OperatingSystem.IsMacOS() ? "macOS" :
+#endif
+            "Windows";
+
         private static INetworkPlatform CreateDefault()
         {
 #if NET
             if (OperatingSystem.IsWindows()) return new WindowsNetworkPlatform();
+            if (OperatingSystem.IsLinux()) return new LinuxNetworkPlatform();
             return new UnsupportedNetworkPlatform();
 #else
             return Environment.OSVersion.Platform == PlatformID.Win32NT

@@ -10,7 +10,7 @@ namespace KillerScan.Engine
 #if NET
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
 #endif
-    public sealed class WindowsNetworkPlatform : INetworkPlatform
+    public sealed class WindowsNetworkPlatform : INetworkPlatform, IAdapterPlatform
     {
         [DllImport("iphlpapi.dll", ExactSpelling = true)]
         private static extern int SendARP(int destIp, int srcIp, byte[] macAddr, ref int macLen);
@@ -42,7 +42,7 @@ namespace KillerScan.Engine
         /// The ARP cache of the one adapter with this address (arp -a -N). A bound scan seeds
         /// hosts only from its own adapter, even when another adapter carries the same subnet.
         /// </summary>
-        internal IReadOnlyDictionary<string, string> ReadNeighborCacheOn(IPAddress local) => RunArp("-a -N " + local);
+        IReadOnlyDictionary<string, string> IAdapterPlatform.ReadNeighborCacheOn(ScanBinding binding) => RunArp("-a -N " + binding.LocalAddress);
 
         /// <summary>
         /// The arp.exe start info. The full System32 path and working directory matter: a bare name
@@ -118,8 +118,10 @@ namespace KillerScan.Engine
 
         public string ResolveMac(IPAddress address) => ResolveMacFrom(address, null);
 
+        string IAdapterPlatform.ResolveMacOn(IPAddress address, ScanBinding binding) => ResolveMacFrom(address, binding.LocalAddress);
+
         /// <summary>ARP from a given local address, which makes Windows ask on that adapter.</summary>
-        internal string ResolveMacFrom(IPAddress address, IPAddress? source)
+        private static string ResolveMacFrom(IPAddress address, IPAddress? source)
         {
             try
             {

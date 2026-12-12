@@ -45,7 +45,7 @@ Deep probes connect to unknown open ports without sending data. Set `ScanOptions
 
 `NetworkScanner.ManualTypeLookup` and `NetworkScanner.DeviceCompleted` apply to every scanner. A host that keeps separate saved data per site can instead set `ManualTypes` and `Completed` on each scanner instance; when set, they replace the static hooks for that scanner.
 
-To scan from a particular adapter, set `NetworkScanner.Binding` to a `ScanBinding` (see `ScanBinding.Available()` and `ScanBinding.Find(nameOrAddress)`). Pings, TCP and UDP probes, HTTP and TLS fingerprints, ARP and mDNS/SSDP discovery are then sent from that adapter's address. A bound scan reaches the adapter's own network, plus routed targets whose best Windows route already goes through that adapter (hosts behind a VPN adapter, for example). Any other target is refused with `ArgumentException` before traffic is sent, naming the adapter Windows would use instead; `ScanBinding.Reaches(address)` makes the same check. Name lookups still go through the system resolver to its DNS servers. Bound pings use the Windows ICMP API.
+To scan from a particular adapter, set `NetworkScanner.Binding` to a `ScanBinding` (see `ScanBinding.Available()` and `ScanBinding.Find(nameOrAddress)`). Pings, TCP and UDP probes, HTTP and TLS fingerprints, ARP and mDNS/SSDP discovery are then sent from that adapter's address. A bound scan reaches the adapter's own network, plus routed targets whose best route already goes through that adapter (hosts behind a VPN adapter, for example). Any other target is refused with `ArgumentException` before traffic is sent, naming the adapter the system would use instead; `ScanBinding.Reaches(address)` makes the same check. Name lookups still go through the system resolver to its DNS servers. Bound pings use the Windows ICMP API, or a ping socket on Linux.
 
 Pass an immutable `ScanOptions` as the third argument to `ScanSubnetAsync` or
 `DeepProbeHostAsync` to select discovery and fingerprint checks. Existing overloads
@@ -71,7 +71,9 @@ These are static and set once at startup.
 
 ## Platform
 
-ARP and route lookups, plus the DNS cache flush, go through `INetworkPlatform`. `NetworkPlatform.Current` picks `WindowsNetworkPlatform` on Windows. On other systems it uses `UnsupportedNetworkPlatform`, so discovery relies on ping and TCP liveness and devices have no MAC address. Tests and other hosts can assign their own implementation.
+ARP and route lookups, plus the DNS cache flush, go through `INetworkPlatform`. `NetworkPlatform.Current` picks `WindowsNetworkPlatform` on Windows and `LinuxNetworkPlatform` on Linux. On other systems it uses `UnsupportedNetworkPlatform`, so discovery relies on ping and TCP liveness and devices have no MAC address. Tests and other hosts can assign their own implementation.
+
+On Linux none of it needs root. MAC addresses come from the kernel's neighbor table, routes come from the kernel with policy rules included, and pings use an unprivileged ping socket. Where a system doesn't allow those sockets, an unbound scan uses .NET's own ping, which reports no TTL, and a bound scan relies on TCP liveness and ARP.
 
 ## Speed-test byte counts
 
@@ -82,7 +84,7 @@ Warmup bytes are separate from measured bytes. Neither direction's payload count
 ## Example and tests
 
 - `samples/KillerScan.Engine.Example` scans a target and prints JSON: `dotnet run --project samples/KillerScan.Engine.Example -- 192.168.1.0/24 --quick`
-- `tests/KillerScan.Engine.Tests` runs the engine checks against both targets.
+- `tests/KillerScan.Engine.Tests` runs the engine checks against both targets. On Linux, `linux-lan.sh` beside it builds a throwaway network and runs `--linux-lan` there.
 
 ## License
 

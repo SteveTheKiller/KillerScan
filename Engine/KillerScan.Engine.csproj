@@ -17,6 +17,8 @@
     <AssemblyVersion>$(Version).0</AssemblyVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Reading a ping reply's TTL on Linux takes recvmsg and its C structures. -->
+    <AllowUnsafeBlocks Condition="'$(TargetFramework)' == 'net10.0'">true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <!-- NuGet package. Published by .github/workflows/nuget-engine-release.yml when a KillerScan
