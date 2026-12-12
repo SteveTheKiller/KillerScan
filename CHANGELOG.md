@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
 - Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
 - Right-click menus in Arabic, Hebrew, Persian and Urdu open 5px from the pointer instead of about 40px to its left, and a menu that flips at a screen edge keeps the same gap.
+- A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
 
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.

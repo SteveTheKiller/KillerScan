@@ -211,8 +211,20 @@ namespace KillerScan.Engine.SpeedTest
             int failedSamples = 0;
             using var stop = CancellationTokenSource.CreateLinkedTokenSource(token);
             using var endRegistration = stop.Token.Register(counters.End);
-            stop.CancelAfter(duration);
             progress?.Report(new SpeedTestProgress { Phase = phase });
+
+            // A timer can fire a fraction of a millisecond early, often on Linux, and a phase cut
+            // short by that much would be reported as limited instead of completed.
+            async Task EndAfterDurationAsync()
+            {
+                try
+                {
+                    for (var left = duration - counters.Clock.Elapsed; left > TimeSpan.Zero; left = duration - counters.Clock.Elapsed)
+                        await Task.Delay((int)Math.Ceiling(left.TotalMilliseconds), stop.Token).ConfigureAwait(false);
+                    stop.Cancel();
+                }
+                catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
+            }
 
             async Task WorkerAsync(int index)
             {
@@ -333,6 +345,7 @@ namespace KillerScan.Engine.SpeedTest
                 catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
             }
 
+            var ending = EndAfterDurationAsync();
             var reports = ReportAsync();
             var loadedLatency = LoadedLatencyAsync();
             try
@@ -343,7 +356,7 @@ namespace KillerScan.Engine.SpeedTest
             {
                 counters.End();
                 stop.Cancel();
-                await Task.WhenAll(reports, loadedLatency).ConfigureAwait(false);
+                await Task.WhenAll(ending, reports, loadedLatency).ConfigureAwait(false);
             }
             token.ThrowIfCancellationRequested();
             if (counters.Failure != null) throw Normalize(counters.Failure);
