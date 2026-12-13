@@ -40,10 +40,20 @@ internal static class CardMenuTestHelpers
     internal static Button? Tile(ItemsControl menu, string id) =>
         CardButtons(menu).OfType<Button>().FirstOrDefault(button => button.Uid == id);
 
-    /// <summary>Builds the device card from the current selection, as right-clicking the grid does, and returns the tile with this Id.</summary>
+    /// <summary>Builds the device card from the current selection, as right-clicking the grid does, and returns the tile with
+    /// this Id. The card is built with an empty drawer, as someone who keeps every tile on it has it. The setting goes to the
+    /// suite's own registry key (HistoryUiTests.CheckUi), so call this only from a suite that runs through it.</summary>
     internal static Button DeviceTile(KillerScan.Controls.ScanWorkspace workspace, string id)
     {
-        workspace.PrepareDeviceContextMenu();
+        const string layout = "Card.Device.Hidden";
+        string? saved = KillerScan.App.GetSetting(layout);
+        KillerScan.App.SetSetting(layout, "v1:");
+        try { workspace.PrepareDeviceContextMenu(); }
+        finally
+        {
+            if (saved == null) KillerScan.App.RemoveSetting(layout);
+            else KillerScan.App.SetSetting(layout, saved);
+        }
         return Tile((ContextMenu)workspace.FindName("DeviceCard"), id)
             ?? throw new System.InvalidOperationException("The device card has no " + id + " tile.");
     }

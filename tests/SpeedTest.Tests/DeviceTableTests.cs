@@ -54,8 +54,53 @@ internal static class DeviceTableTests
             Console.WriteLine("PASS: device table MAC addresses are never cut off.");
 
             DeviceCardCorners(workspace, grid, device);
+            SelectedTypeText(workspace, grid);
         }
         finally { window.Close(); }
+    }
+
+    // In every theme and accent, the Type cell's text on a selected row reads at 4.5:1 against that row or is the
+    // color of the row's other cells, so it never fades out beside them.
+    private static void SelectedTypeText(ScanWorkspace workspace, DataGrid grid)
+    {
+        var router = new NetworkDevice { IpAddress = "192.0.2.1", DeviceType = "Router", OpenPorts = [80] };
+        workspace.LoadSnapshot("192.0.2.0/24", [router]);
+        Pump();
+        grid.SelectedItem = router;
+        var palette = Application.Current.Resources.MergedDictionaries[0];
+        var unreadable = new List<string>();
+        int checkedPairs = 0;
+        try
+        {
+            foreach (KillerScan.Services.Theme theme in Enum.GetValues(typeof(KillerScan.Services.Theme)))
+                foreach (KillerScan.Services.Accent accent in Enum.GetValues(typeof(KillerScan.Services.Accent)))
+                {
+                    KillerScan.Services.ThemeManager.LoadDict(theme, accent);
+                    grid.UpdateLayout();
+                    var row = (DataGridRow)grid.ItemContainerGenerator.ContainerFromItem(router);
+                    Require(row.IsSelected, "The fixture row stays selected through a theme change.");
+                    var text = Descendants(row).OfType<TextBlock>().Single(t => t.Text == "Router");
+                    var ink = ((SolidColorBrush)text.Foreground).Color;
+                    var surface = ((SolidColorBrush)text.FindResource("SurfaceBrush")).Color;
+                    double ratio = Fills(row.Background).Min(fill => KillerScan.Services.ColorContrast.Contrast(ink, Over(fill, surface)));
+                    var address = ((SolidColorBrush)Descendants(row).OfType<TextBlock>().Single(t => t.Text == "192.0.2.1").Foreground).Color;
+                    checkedPairs++;
+                    if (ratio < 4.5 && ink != address) unreadable.Add($"{theme} {accent} {ink} {ratio:0.00}:1");
+                }
+        }
+        finally { Application.Current.Resources.MergedDictionaries[0] = palette; }
+        Require(checkedPairs == 112 && unreadable.Count == 0,
+            $"A selected row's Type text is readable: {unreadable.Count} of {checkedPairs} theme and accent pairs are not: {string.Join(", ", unreadable)}.");
+        Console.WriteLine("PASS: a selected row's Type text reads in every theme and accent.");
+    }
+
+    private static IEnumerable<Color> Fills(Brush brush) =>
+        brush is GradientBrush gradient ? gradient.GradientStops.Select(stop => stop.Color) : [((SolidColorBrush)brush).Color];
+
+    private static Color Over(Color top, Color under)
+    {
+        byte Blend(byte a, byte b) => (byte)Math.Round((a * top.A + b * (255 - top.A)) / 255.0);
+        return Color.FromRgb(Blend(top.R, under.R), Blend(top.G, under.G), Blend(top.B, under.B));
     }
 
     // The card reads resources through the grid it opens from, but it floats free of the pane,

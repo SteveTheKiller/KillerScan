@@ -113,7 +113,8 @@
     <Compile Remove="tests\**\*.cs" />
     <Compile Remove="Engine\**" />
     <Compile Remove="samples\**" />
-    <None Remove="Engine\**;samples\**" />
+    <!-- tests too: a Linux build of the engine tests leaves .NET 10 DLLs there, which this build would take as references. -->
+    <None Remove="Engine\**;samples\**;tests\**" />
   </ItemGroup>
 
   <!-- Every build input, including each complete theme dictionary, lives in this repository. -->

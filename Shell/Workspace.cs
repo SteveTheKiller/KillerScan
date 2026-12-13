@@ -224,7 +224,10 @@ namespace KillerScan.Shell
                 LocaleManager.LocaleChanged += OnShellLocaleChanged;
                 _scanWorkspace.HistoryRecorded += (_, _) =>
                 {
-                    if (!_sidebarCollapsed) RefreshHistoryList();
+                    // Only an empty History page takes the new scan; one showing a saved scan keeps it.
+                    bool emptyHistory = _workspaceView == "history" && _historyWorkspace is { IsEmpty: true };
+                    if (!_sidebarCollapsed || emptyHistory) RefreshHistoryList();
+                    if (emptyHistory) ShowHistoryEntry();
                     if (!_sidebarCollapsed && _sidebarSection == "locations") RefreshLocationsList();
                     // A re-rolled demo network invalidates whatever Keep Alive was watching, so it
                     // follows the new addresses rather than sitting on a network that is gone.
