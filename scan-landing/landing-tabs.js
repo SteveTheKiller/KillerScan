@@ -23,9 +23,11 @@
     [].forEach.call(document.querySelectorAll('.features2 .tabs'), function (s) {
       var stage = s.parentNode.querySelector('.feature-stage');
       function update() {
-        var rest = s.scrollWidth - s.clientWidth - s.scrollLeft;
-        s.classList.toggle('more-left', s.scrollLeft > 2);
-        s.classList.toggle('more-right', rest > 2);
+        /* Right to left, scrollLeft runs from 0 at the right end down to a negative number at the left. */
+        var most = s.scrollWidth - s.clientWidth, rtl = getComputedStyle(s).direction === 'rtl';
+        var left = rtl ? most + s.scrollLeft : s.scrollLeft;
+        s.classList.toggle('more-left', left > 2);
+        s.classList.toggle('more-right', most - left > 2);
         if (!stage) return;
         var all = s.querySelectorAll('.tab'), last = all[all.length - 1], edge = false;
         if (last && last.classList.contains('on')) {
@@ -334,9 +336,19 @@
       if (!hit) return false;
       panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === id); });
       mark();
-      strip.scrollLeft = Math.max(0, hit.offsetLeft - 40);
+      reveal();
       return true;
     }
+    /* Scrolls the strip so the open tab starts 40px in from the edge the strip reads from. */
+    function reveal() {
+      var on = strip.querySelector('.tab.on');
+      if (!on) return;
+      var t = on.getBoundingClientRect(), b = strip.getBoundingClientRect();
+      strip.scrollLeft += getComputedStyle(strip).direction === 'rtl' ? t.right - b.right + 40 : t.left - b.left - 40;
+    }
+    /* The translated labels, the page's direction and the web fonts all arrive after the first pick. */
+    if (window.MutationObserver) new MutationObserver(reveal).observe(html, { attributes: true, attributeFilter: ['dir'] });
+    if (window.ResizeObserver) { var sized = new ResizeObserver(reveal); tabs.forEach(function (t) { sized.observe(t); }); }
     /* A hash names a tab, or anything inside a panel: pick that panel, open its card, show it. */
     function follow(id, scroll) {
       if (!id) return false;
