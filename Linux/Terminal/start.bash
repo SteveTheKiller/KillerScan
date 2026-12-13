@@ -1,0 +1,62 @@
+# Written by KillerScan before every terminal it opens, so an edit here is lost.
+# The prompt you can edit is KillerPrompt.bash, next to this file.
+
+__ks_token=$KS_TOKEN __ks_run=$KS_RUN
+unset KS_TOKEN KS_RUN
+
+# Without a UTF-8 locale bash counts the prompt's characters wrong and wraps early.
+case ${LC_ALL:-${LC_CTYPE:-$LANG}} in *[Uu][Tt][Ff]*) ;; *) unset LC_ALL; export LC_CTYPE=C.UTF-8 ;; esac
+
+[ -f ~/.bashrc ] && . ~/.bashrc
+[ "$KS_PROMPT" != 0 ] && [ -f "$KS_PROMPT_FILE" ] && . "$KS_PROMPT_FILE"
+
+# Runs the command this terminal was opened for, once, as though it had been typed.
+__ks_first() {
+    local run=$__ks_run
+    __ks_run=
+    # What it prints stands above the first prompt, so that prompt gets its blank line.
+    [ -n "$run" ] && { __kf_first=; history -s -- "$run"; eval "$run"; }
+}
+
+# Tells the terminal the folder and that the shell is waiting, whichever prompt won.
+__ks_mark='\[\e]133;B;'$__ks_token'\a\]'
+__ks_ready() {
+    printf '\e]9;9;%s\a' "${PWD//[[:cntrl:]]/}"
+    case $PS1 in *"$__ks_mark"*) ;; *) PS1=$PS1$__ks_mark ;; esac
+}
+if ((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 501)); then
+    PROMPT_COMMAND=(__ks_first "${PROMPT_COMMAND[@]}" __ks_ready)
+else
+    PROMPT_COMMAND="__ks_first;${PROMPT_COMMAND:+$PROMPT_COMMAND;}__ks_ready"
+fi
+
+speedtest() { printf '\e]133;KillerScan;SpeedTest;%s\a' "$__ks_token"; }
+
+# Addresses, times and failures in color, on screen only: a pipe or a file gets the plain text.
+# \x02 stands for "back to the line's own color", which is known once the whole line has been read.
+__ks_net() (
+    trap '' INT
+    exec sed -u -E '
+/\x1b/b
+s/\b([0-9a-fA-F]{2}):([0-9a-fA-F]{2}):([0-9a-fA-F]{2}):([0-9a-fA-F]{2}):([0-9a-fA-F]{2}):([0-9a-fA-F]{2})\b/\x1b[33m\1\x03\2\x03\3\x03\4\x03\5\x03\6\x02/g
+s/\b([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b/\x1b[36m&\x02/g
+s/(\b[0-9a-fA-F]{1,4}(:[0-9a-fA-F]{1,4})*)?::([0-9a-fA-F]{1,4}(:[0-9a-fA-F]{1,4})*\b)?/\x1b[36m&\x02/g
+s/\b([0-9]{1,3}\.){3}[0-9]{1,3}\b/\x1b[36m&\x02/g
+s/\b[0-9]+([.,][0-9]+)? ?ms\b/\x1b[33m&\x02/g
+s/(^|[^0-9.,])(0([.,]0+)?%)/\1\x1b[32m\2\x02/g
+s/(^|[^0-9.,m])([0-9]+([.,][0-9]+)?%)/\1\x1b[31m\2\x02/g
+/unreachable|timed out|not known|failure in name|NXDOMAIN|SERVFAIL|REFUSED/I{s/^/\x1b[31m/;s/\x02/\x1b[31m/g;s/$/\x1b[0m/}
+/ttl=|time[=<]/I{s/^/\x1b[32m/;s/\x02/\x1b[32m/g;s/$/\x1b[0m/}
+s/\x02/\x1b[0m/g
+s/\x03/:/g'
+)
+__ks_show() {
+    local name=$1; shift
+    if [ -t 1 ]; then command "$name" "$@" 2>&1 | __ks_net; return "${PIPESTATUS[0]}"; fi
+    command "$name" "$@"
+}
+for __ks_name in ping traceroute tracepath nslookup host dig arp netstat route; do
+    type -P "$__ks_name" >/dev/null && eval "function $__ks_name { __ks_show $__ks_name \"\$@\"; }"
+done
+unset __ks_name
+alias ip='ip -color=auto'

@@ -52,9 +52,13 @@ namespace KillerScan.Shell
         {
             string widest = new DateTimeOffset(2026, 12, 28, 22, 58, 0, TimeSpan.Zero)
                 .ToString("g", CultureInfo.CurrentCulture);
+#if NET48
             var row = HistoryList.Items.Count > 0
                 ? HistoryList.ItemContainerGenerator.ContainerFromIndex(0) as ListBoxItem
                 : null;
+#else
+            var row = HistoryList.ContainerFromIndex(0) as ListBoxItem;
+#endif
             TextBlock? date = row == null ? null : FirstTextBlock(row);
             var face = date != null
                 ? new Typeface(date.FontFamily, date.FontStyle, date.FontWeight, date.FontStretch)
@@ -65,7 +69,11 @@ namespace KillerScan.Shell
                 Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
             // Row padding (9 each side), the list's own margins and border, and the scrollbar when
             // a long history shows one.
+#if NET48
             double scrollbar = FirstScrollBar(HistoryList) is { Visibility: Visibility.Visible } bar ? bar.ActualWidth : 0;
+#else
+            double scrollbar = FirstScrollBar(HistoryList) is { IsVisible: true } bar ? bar.ActualWidth : 0;
+#endif
             return Math.Ceiling(text + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
         }
 

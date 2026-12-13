@@ -78,7 +78,11 @@ namespace KillerScan.Controls
             WireSession(_active);
             ApplyLocationHooks();
             InitializeLocationSuggestions();
+#if NET48
             ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); };
+#else
+            InitializeLinux();
+#endif
             InitTopologyPan();
             SplitCorners(ScanBtn, "ScanSplitLeftCorners");
             SplitCorners(ScanMenuButton, "ScanSplitRightCorners");
@@ -101,17 +105,19 @@ namespace KillerScan.Controls
                     ResultsGrid.SelectedItem = _active.Devices.FirstOrDefault(device => device.IpAddress == row.IpAddress);
             };
             ScanToolbar.SizeChanged += (_, _) => FitToolbarInputs();
-            FilterBox.IsVisibleChanged += (_, _) => FitToolbarInputs();
+            ShownDescriptor.AddValueChanged(FilterBox, (_, _) => FitToolbarInputs());
             // A language switch changes these buttons' widths without resizing the bar.
             ScanBtn.SizeChanged += (_, _) => FitToolbarInputs();
             LocationButton.SizeChanged += (_, _) => FitToolbarInputs();
-            TopologyOrderButton.IsVisibleChanged += (_, _) => FitToolbarInputs();
+            ShownDescriptor.AddValueChanged(TopologyOrderButton, (_, _) => FitToolbarInputs());
             SubnetInput.TextChanged += (_, _) => { _active.SubnetText = Targets; StateChanged?.Invoke(this, EventArgs.Empty); };
             SubnetInput.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Scan(); e.Handled = true; } };
             ResultsGrid.PreviewKeyDown += TabOutOfGrid;
             ServicesGrid.PreviewKeyDown += TabOutOfGrid;
+#if NET48
             ResultsGrid.GotKeyboardFocus += EnterGridCell;
             ServicesGrid.GotKeyboardFocus += EnterGridCell;
+#endif
             Loaded += (_, _) => GrainTexture.Track(GrainBrush);
             if (demo) GenerateDemoScan();
         }
@@ -122,6 +128,8 @@ namespace KillerScan.Controls
             DependencyPropertyDescriptor.FromProperty(ProgressBar.ValueProperty, typeof(ProgressBar));
         private static readonly DependencyPropertyDescriptor ProgressVisibilityDescriptor =
             DependencyPropertyDescriptor.FromProperty(VisibilityProperty, typeof(ProgressBar));
+        private static readonly DependencyPropertyDescriptor ShownDescriptor =
+            DependencyPropertyDescriptor.FromProperty(VisibilityProperty, typeof(FrameworkElement));
         private void NotifyFooterChanged(object? sender, EventArgs e)
         {
             if (!_disposed) StateChanged?.Invoke(this, EventArgs.Empty);
@@ -263,6 +271,7 @@ namespace KillerScan.Controls
             UpdateDeepScanButton();
             UpdateExportButtonAvailability();
         }
+#if NET48
         private static void EnterGridCell(object sender, KeyboardFocusChangedEventArgs e)
         {
             if (sender is not DataGrid grid || !ReferenceEquals(e.NewFocus, grid) || grid.Items.Count == 0) return;
@@ -302,6 +311,7 @@ namespace KillerScan.Controls
                 if (Keyboard.FocusedElement is not UIElement focused || !focused.MoveFocus(request)) break;
             e.Handled = !grid.IsKeyboardFocusWithin;
         }
+#endif
 
         private void RaiseDeviceAction(string action, bool beside = false)
         {

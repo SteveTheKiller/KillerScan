@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerScan.Controls;
@@ -138,7 +139,7 @@ namespace KillerScan.Shell
             // History's keys act on its selected run, but not on a focused button or list row
             // elsewhere (the rail, the Locations list): Enter there belongs to that control.
             bool focusOutsideHistory = _historyWorkspace?.IsKeyboardFocusWithin != true
-                && Keyboard.FocusedElement is System.Windows.Controls.Primitives.ButtonBase or ListBoxItem;
+                && Keyboard.FocusedElement is ButtonBase or ListBoxItem;
             if (_workspaceView == "history" && !focusOutsideHistory && _historyWorkspace?.HandleShortcut(
                 key, modifiers, Keyboard.FocusedElement is TextBox) == true)
             { e.Handled = true; return; }

@@ -11,7 +11,7 @@ namespace KillerScan.Terminal
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "KillerScan", "terminal-font.json");
 
-        private sealed class FontPreference
+        internal sealed class FontPreference
         {
             public string Family { get; set; } = string.Empty;
             public double Size { get; set; } = 11;

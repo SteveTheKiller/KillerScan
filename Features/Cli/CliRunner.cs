@@ -19,6 +19,7 @@ namespace KillerScan.Features.Cli
     // writer as the GUI. Progress is stderr; result data is stdout.
     internal static class CliRunner
     {
+#if NET48
         private const int AttachParentProcess = -1;
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool AttachConsole(int dwProcessId);
@@ -38,6 +39,7 @@ namespace KillerScan.Features.Cli
         private const uint FileTypeDisk = 0x0001;
         private const uint FileTypePipe = 0x0003;
         private const uint EnableVirtualTerminalProcessing = 0x0004;
+#endif
 
         // ANSI color state, per stream. True only when that stream is a real interactive console
         // (not redirected or piped) whose VT processing could be enabled - so CSV/JSON piped to a
@@ -64,6 +66,7 @@ namespace KillerScan.Features.Cli
             ansi ? AnsiBrandKiller + "Killer" + AnsiBrandScan + "Scan" + AnsiReset + " | "
                  : "KillerScan | ";
 
+#if NET48
         /// <summary>Returns true when the given std stream is an interactive console; enables VT
         /// escape processing on it so ANSI colors render (a no-op on Windows Terminal, required
         /// on classic conhost).</summary>
@@ -90,6 +93,7 @@ namespace KillerScan.Features.Cli
             }
             catch { return false; }
         }
+#endif
 
         private static string PaintErr(string text, string code) => _errAnsi ? code + TerminalText.Escape(text) + AnsiReset : TerminalText.Escape(text);
 
@@ -317,7 +321,12 @@ namespace KillerScan.Features.Cli
                     ?? (logAt >= 0 && logAt + 1 < args.Length ? args[logAt + 1] : null);
                 options.Remove("/log"); options.Remove("--log");
                 // "/log /json" names no file: the next option is not a path.
+#if NET48
                 if (logPath != null && (logPath.StartsWith("/", StringComparison.Ordinal) || logPath.StartsWith("--", StringComparison.Ordinal)))
+#else
+                // A path starts with a slash here, so only a real option counts as one.
+                if (logPath != null && (logPath.StartsWith("--", StringComparison.Ordinal) || ValueOptions.Concat(FlagOptions).Any(o => Eq(o, logPath))))
+#endif
                 {
                     parseError ??= "/log needs a file path.";
                     logPath = null;
@@ -1220,8 +1229,13 @@ namespace KillerScan.Features.Cli
             "  /no-header             omit table and CSV headings",
             "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, or a grunge theme)",
             "  /quiet                 suppress stdout and status; normally paired with /export",
+#if NET48
             "  /log <path>            also write status, progress and errors to a file; use it from",
-            "                        PowerShell, which never hands a GUI app its 2> redirect", "", "TARGET EXAMPLES",
+            "                        PowerShell, which never hands a GUI app its 2> redirect",
+#else
+            "  /log <path>            also write status, progress and errors to a file",
+#endif
+            "", "TARGET EXAMPLES",
             "  192.168.1.0/24   192.168.1.7   192.168.1.10-50",
             "  killerscan uiscan 192.168.1.10-50",
             "  killerscan scan 10.0.0.0/24,10.0.1.0/24 /json /ports 22,443 /sort vendor",
@@ -1237,8 +1251,10 @@ namespace KillerScan.Features.Cli
             "  killerscan history 1 /compare   killerscan history 2 /export run.html /theme trashpolka", "",
             $"Several targets may be separate or comma-delimited; overlaps are deduplicated and the ceiling is {ScanTargets.MaxAddresses:N0} addresses.",
             "Ctrl+C cancels. Exit codes: 0 success, 1 failure/cancel/timeout, 2 usage, 3 empty/not found.",
+#if NET48
             "Because this is a GUI-subsystem EXE, cmd scripts should use `start /wait`; PowerShell",
             "scripts should use `Start-Process -Wait` when they need the exit code."
+#endif
         ]);
 
         private static (List<string>, Dictionary<string, string>, string?) ParseArgs(string[] args, string command)
@@ -1274,6 +1290,7 @@ namespace KillerScan.Features.Cli
         private static string Clip(string? value, int max) => (value ?? "").Length <= max ? value ?? "" : value![..(max - 3)] + "...";
         private static string Flatten(string? value) => TerminalText.Escape(value).Trim();
 
+#if NET48
         /// <summary>
         /// Attaches the parent console whenever stdout or stderr still needs it, so
         /// <c>killerscan /scan /json &gt; devices.json</c> keeps its errors on screen. Inherited pipe
@@ -1291,6 +1308,7 @@ namespace KillerScan.Features.Cli
             if (outRedirected) set(StdOutputHandle, savedOut);
             if (errRedirected) set(StdErrorHandle, savedErr);
         }
+#endif
 
         /// <summary>
         /// Wires the scanner's progress events to the error stream. The scanner raises these from
@@ -1396,10 +1414,15 @@ namespace KillerScan.Features.Cli
         {
             try
             {
+#if NET48
                 AttachKeepingRedirects(IsRedirected, GetStdHandle, (id, handle) => SetStdHandle(id, handle),
                     () => AttachConsole(AttachParentProcess));
                 _outAnsi = TryEnableVt(StdOutputHandle);
                 _errAnsi = TryEnableVt(StdErrorHandle);
+#else
+                _outAnsi = !Console.IsOutputRedirected;
+                _errAnsi = !Console.IsErrorRedirected;
+#endif
                 var @out = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
                 var err = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardError()) { AutoFlush = true });
                 Console.SetOut(@out);

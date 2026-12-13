@@ -33,8 +33,8 @@ namespace KillerScan.Controls
             Thickness stroke = BorderThickness;
             DpiScale dpi = VisualTreeHelper.GetDpi(this);
             double scaleX = dpi.DpiScaleX, scaleY = dpi.DpiScaleY;
-            if (PresentationSource.FromVisual(this)?.RootVisual is Visual root && root != this && IsDescendantOf(root)
-                && TransformToAncestor(root) is MatrixTransform zoom)
+            if (PresentationSource.FromVisual(this)?.RootVisual is Visual root && root != this && this.IsDescendantOf(root)
+                && this.TransformToAncestor(root) is MatrixTransform zoom)
             {
                 scaleX *= Math.Abs(zoom.Matrix.M11);
                 scaleY *= Math.Abs(zoom.Matrix.M22);
@@ -93,8 +93,8 @@ namespace KillerScan.Controls
             double b = horizontal ? second.Width : second.Height;
             if (a + b <= length) return;
             double ratio = length / (a + b);
-            if (horizontal) { first.Width = a * ratio; second.Width = b * ratio; }
-            else { first.Height = a * ratio; second.Height = b * ratio; }
+            if (horizontal) { first = new Size(a * ratio, first.Height); second = new Size(b * ratio, second.Height); }
+            else { first = new Size(first.Width, a * ratio); second = new Size(second.Width, b * ratio); }
         }
 
         private static void Corner(StreamGeometryContext context, Point end, Size radius)

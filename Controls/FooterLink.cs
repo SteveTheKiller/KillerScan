@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace KillerFamily.Controls
 {
@@ -39,8 +40,8 @@ namespace KillerFamily.Controls
 
         /// <summary>The resource a pressed link takes its color from, and the color when no theme has it.</summary>
         public const string PressedBrushKey = "DangerRed";
-        private static readonly System.Windows.Media.Brush PressedFallback =
-            (System.Windows.Media.Brush)new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE0, 0x44, 0x44)).GetAsFrozen();
+        private static readonly Brush PressedFallback =
+            (Brush)new SolidColorBrush(Color.FromRgb(0xE0, 0x44, 0x44)).GetAsFrozen();
 
         public static readonly DependencyProperty IsLinkProperty = DependencyProperty.RegisterAttached(
             "IsLink", typeof(bool), typeof(FooterLink), new PropertyMetadata(false, OnIsLinkChanged));
@@ -164,8 +165,8 @@ namespace KillerFamily.Controls
             // own value and clears it again.
             bool inherits = ReferenceEquals(text.ReadLocalValue(TextBlock.ForegroundProperty), DependencyProperty.UnsetValue)
                 || (bool)text.GetValue(RedIsLocalProperty);
-            var color = pressed ? el.TryFindResource(PressedBrushKey) as System.Windows.Media.Brush ?? PressedFallback
-                : over ? el.TryFindResource(HoverBrushKey) as System.Windows.Media.Brush
+            var color = pressed ? el.TryFindResource(PressedBrushKey) as Brush ?? PressedFallback
+                : over ? el.TryFindResource(HoverBrushKey) as Brush
                 : null;
             if (color != null && inherits) { text.SetValue(RedIsLocalProperty, true); text.Foreground = color; }
             else if (color != null) text.SetCurrentValue(TextBlock.ForegroundProperty, color);

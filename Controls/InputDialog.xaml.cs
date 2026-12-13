@@ -1,6 +1,9 @@
 using System;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace KillerScan.Controls
 {
@@ -47,19 +50,19 @@ namespace KillerScan.Controls
 
         private void IconButton_Click(object sender, RoutedEventArgs e)
         {
-            var menu = new System.Windows.Controls.ContextMenu
+            var menu = new ContextMenu
             {
-                PlacementTarget = IconButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom
+                PlacementTarget = IconButton, Placement = PlacementMode.Bottom
             };
             foreach (var icon in _icons)
             {
                 var captured = icon.Key;
-                var item = new System.Windows.Controls.MenuItem
+                var item = new MenuItem
                 {
                     IsCheckable = true, IsChecked = icon.Key == SelectedIcon,
                     Icon = MenuGlyph.Create(char.ConvertToUtf32(icon.Glyph, 0))
                 };
-                item.SetResourceReference(System.Windows.Controls.HeaderedItemsControl.HeaderProperty, icon.NameKey);
+                item.SetResourceReference(HeaderedItemsControl.HeaderProperty, icon.NameKey);
                 item.Click += (_, _) => SetIcon(captured);
                 menu.Items.Add(item);
             }
@@ -132,7 +135,7 @@ namespace KillerScan.Controls
             ValueBox.TextWrapping = TextWrapping.Wrap;
             ValueBox.MinHeight = 140;
             ValueBox.MaxHeight = 320;
-            ValueBox.VerticalScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility.Auto;
+            ValueBox.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
             ValueBox.VerticalContentAlignment = VerticalAlignment.Top;
             Width = 440;
             // Enter is a new line here, so Ctrl+Enter confirms. The box would take Enter first.

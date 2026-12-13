@@ -287,7 +287,7 @@ namespace KillerScan.Services
                 JsonSerializer.Serialize(new HistoryFile { Entries = entries, Policy = policy }, JsonOptions)));
         }
 
-        private sealed class HistoryFile
+        internal sealed class HistoryFile
         {
             public HistoryFile() { }
             public int Version { get; set; } = 1;

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Media;
 using KillerScan.Services;
 using KillerScan.Terminal;
@@ -175,7 +176,7 @@ namespace KillerScan.Controls
         /// </summary>
         private static Brush StateColor(string key, Color fallback)
         {
-            if (System.Windows.Application.Current?.TryFindResource(key) is SolidColorBrush b)
+            if (Application.Current?.TryFindResource(key) is SolidColorBrush b)
                 return b;
             return Frozen(fallback);
         }
@@ -207,7 +208,7 @@ namespace KillerScan.Controls
             {
                 double value = samples[i] ?? ceiling;
                 double y = SparkHeight - (value / ceiling * SparkHeight);
-                points.Add(new System.Windows.Point(i * step, Math.Max(1, Math.Min(SparkHeight - 1, y))));
+                points.Add(new Point(i * step, Math.Max(1, Math.Min(SparkHeight - 1, y))));
             }
             points.Freeze();
             return points;

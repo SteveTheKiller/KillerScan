@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerScan.Controls;
@@ -101,7 +102,7 @@ namespace KillerScan.Shell
         {
             element.UpdateLayout();
             double width = element.ActualWidth, height = element.ActualHeight;
-            if (element is System.Windows.Controls.Panel or System.Windows.Controls.ItemsControl)
+            if (element is Panel or ItemsControl)
             {
                 width = Math.Max(width, element.DesiredSize.Width);
                 height = Math.Max(height, element.DesiredSize.Height);

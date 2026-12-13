@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using KillerScan.Controls;
 using KillerScan.Services;
 
@@ -70,7 +71,7 @@ namespace KillerScan.Shell
         /// </summary>
         private void ShowDeviceDetails(string address)
         {
-            var known = (_scanWorkspace?.FindName("ResultsGrid") as System.Windows.Controls.DataGrid)?
+            var known = (_scanWorkspace?.FindName("ResultsGrid") as DataGrid)?
                 .Items.OfType<NetworkDevice>().FirstOrDefault(d => d.IpAddress == address);
             _watchWorkspace?.ShowDetails(address, known?.OpenPorts.Concat(CommonPorts) ?? CommonPorts);
         }

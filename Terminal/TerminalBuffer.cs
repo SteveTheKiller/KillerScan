@@ -155,6 +155,10 @@ namespace KillerScan.Terminal
             bool wasPendingWrap = _pendingWrap;
             int oldRows = Rows;
             int removed = Math.Max(0, oldRows - rows);
+#if !NET48
+            // Windows' console repaints after a resize. A Linux shell does not, so the empty rows under the cursor go first.
+            removed = Math.Min(removed, Math.Max(0, (_altScreen == null ? CursorRow : 0) + 1 - rows));
+#endif
             if (_altScreen == null)
             {
                 for (int r = 0; r < removed; r++) _scrollback.Add(old[r]);
@@ -177,6 +181,9 @@ namespace KillerScan.Terminal
                 // moves with it.
                 var oldMain = _altScreen;
                 int mainRemoved = Math.Max(0, oldRows - rows);
+#if !NET48
+                mainRemoved = Math.Min(mainRemoved, Math.Max(0, _savedRow + 1 - rows));
+#endif
                 for (int r = 0; r < mainRemoved; r++) _scrollback.Add(oldMain[r]);
                 TrimScrollback();
                 _altScreen = New(cols, rows);

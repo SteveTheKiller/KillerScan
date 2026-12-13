@@ -85,7 +85,7 @@ namespace KillerScan.Shell
         /// </summary>
         private void LocationRow_ContextMenuOpening(object sender, ContextMenuEventArgs e)
         {
-            if (sender is not FrameworkElement { ContextMenu: { } menu, DataContext: LocationRow row }) return;
+            if (sender is not FrameworkElement { ContextMenu: ContextMenu menu, DataContext: LocationRow row }) return;
             PrepareLocationRowCard(menu, row);
         }
 

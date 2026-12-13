@@ -2,11 +2,17 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using KillerScan.Services;
+#if NET48
+using BorderBase = System.Windows.Controls.Border;
+#else
+using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own Border's drawing
+#endif
 
 namespace KillerScan.Controls
 {
     /// <summary>Joins a selected tab's face to its content as the intervening menu collapses.</summary>
-    public class TabSurfaceBorder : Border
+    public class TabSurfaceBorder : BorderBase
     {
         public TabSurfaceBorder()
         {
@@ -129,7 +135,7 @@ namespace KillerScan.Controls
                 {
                     Rect span = f.Quarter.Bounds;
                     var fade = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
-                        StartPoint = new Point(0, span.Top), EndPoint = new Point(0, Math.Max(span.Top, span.Bottom - Landing(h).Row)) };
+                        StartPoint = GradientPoint.Px(0, span.Top), EndPoint = GradientPoint.Px(0, Math.Max(span.Top, span.Bottom - Landing(h).Row)) };
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, shade.R, shade.G, shade.B), 0));
                     fade.GradientStops.Add(new GradientStop(shade, 1));
                     fade.Freeze();
@@ -314,11 +320,11 @@ namespace KillerScan.Controls
         {
             Color c;
             if (brush is SolidColorBrush solid) c = solid.Color;
-            else if (brush is LinearGradientBrush linear && linear.MappingMode == BrushMappingMode.RelativeToBoundingBox
-                     && linear.GradientStops.Count > 0 && linear.RelativeTransform.Value.IsIdentity && linear.Transform.Value.IsIdentity)
+            else if (brush is LinearGradientBrush linear && linear.GradientStops.Count > 0
+                     && GradientPoint.Ends(linear, out Point start, out Point end))
             {
-                Vector run = linear.EndPoint - linear.StartPoint;
-                double t = run.LengthSquared > 0 ? Math.Max(0, Math.Min(1, ((rel - linear.StartPoint) * run) / run.LengthSquared)) : 0;
+                Vector run = end - start, along = rel - start;
+                double t = run.LengthSquared > 0 ? Math.Max(0, Math.Min(1, (along * run) / run.LengthSquared)) : 0;
                 GradientStop? below = null, above = null;
                 foreach (GradientStop stop in linear.GradientStops)
                 {
@@ -504,7 +510,7 @@ namespace KillerScan.Controls
             if (w < 6 || h < 4) return;
             // The template flips this border upside down for a bottom strip; draw in screen
             // orientation by flipping back.
-            dc.PushTransform(new MatrixTransform(1, 0, 0, -1, 0, h));
+            dc.PushTransform(new MatrixTransform(new Matrix(1, 0, 0, -1, 0, h)));
             Brush light = (TryFindResource("BevelLightBrush") as Brush) ?? Brushes.White;
             Brush shadow = (TryFindResource("BevelDarkBrush") as Brush) ?? Brushes.Gray;
             Brush dark = (TryFindResource("BevelOuterDarkBrush") as Brush) ?? Brushes.Black;
@@ -582,7 +588,7 @@ namespace KillerScan.Controls
             if (brush is SolidColorBrush solid)
             {
                 var color = solid.Color;
-                var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                 fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 0));
                 fade.GradientStops.Add(new GradientStop(color, 0.75));
                 fade.Freeze();
@@ -645,9 +651,9 @@ namespace KillerScan.Controls
             }
             var area = new RectangleGeometry(new Rect(0, 0, 1, 1));
             var overlay = new DrawingGroup { Opacity = progress };
-            overlay.Children.Add(new GeometryDrawing(content, null, area));
+            overlay.Children.Add(new GeometryDrawing { Brush = content, Geometry = area });
             var layers = new DrawingGroup();
-            layers.Children.Add(new GeometryDrawing(menu, null, area));
+            layers.Children.Add(new GeometryDrawing { Brush = menu, Geometry = area });
             layers.Children.Add(overlay);
             // Freezing this drawing would recursively freeze its borrowed theme brushes.
             var brush = new DrawingBrush(layers);

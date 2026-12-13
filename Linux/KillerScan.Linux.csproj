@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KillerScan</AssemblyName><RootNamespace>KillerScan</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems><Version>1.9.11</Version><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD;CS0067;CS0169;CS0414;CS0649</NoWarn>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Compat/Json.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <StripSymbols>true</StripSymbols>
+    <!-- Set here rather than on the command line, where it would reach the engine's net48 build too. -->
+    <PublishAot Condition="'$(KsNative)' == 'true'">true</PublishAot>
+    <DefineConstants Condition="'$(KsNative)' == 'true'">$(DefineConstants);KSNATIVE</DefineConstants>
+    <!-- Test only: the native build with the click driver left in. -->
+    <DefineConstants Condition="'$(KsDriver)' == 'true'">$(DefineConstants);KSDRIVER</DefineConstants>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(KsDriver)' == 'true'">
+    <TrimmerRootAssembly Include="Avalonia.Base;Avalonia.Controls;Avalonia.Wayland;Avalonia.X11" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" /><PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.X11" Version="12.2.1" /><PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" /><PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <ProjectReference Include="..\Engine\KillerScan.Engine.csproj" SetTargetFramework="TargetFramework=net10.0" />
+    <Using Include="KillerScan.Engine" /><Using Include="KillerScan.Engine.SpeedTest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <!-- Shared with the Windows app, same file on disk. -->
+    <Compile Include="..\Models\ScanSession.cs" />
+    <Compile Include="..\Services\ScanStatusText.cs;..\Services\DevicePreferences.cs;..\Services\DemoData.cs;..\Services\Locations.cs;..\Services\HistoryArchive.cs;..\Services\JsonPreferenceFile.cs;..\Services\HistoryRetention.cs;..\Services\ScanProfiles.cs;..\Services\ScanNetwork.cs;..\Services\DeviceOverrides.cs;..\Services\AppDataFolder.cs;..\Services\EngineHost.cs;..\Services\LocationIcons.cs;..\Services\ProfileLock.cs;..\Services\AppInfo.cs;..\Services\ScanHistory.cs;..\Services\DeviceLogins.cs;..\Services\LocationService.cs;..\Services\LocationTransfer.cs;..\Services\GradientPoint.cs;..\Terminal\TerminalPalette.cs;..\Terminal\TerminalBuffer.cs;..\Terminal\VtParser.cs;..\Terminal\TerminalWidth.cs" />
+    <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs" />
+    <Compile Include="..\Controls\DeviceTypeConverter.cs;..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\ScanIndicator.cs;..\Controls\PersistenceFeedback.cs" />
+    <Compile Include="..\Controls\ScanWorkspace.xaml.cs;..\Controls\ScanWorkspace\Scanning.cs;..\Controls\ScanWorkspace\Filtering.cs;..\Controls\ScanWorkspace\Session.cs;..\Controls\ScanWorkspace\ColumnLayout.cs;..\Controls\ScanWorkspace\NetworkInfo.cs;..\Controls\ScanWorkspace\DemoMode.cs;..\Controls\ScanWorkspace\Rescan.cs;..\Controls\ScanWorkspace\WorkspaceMenus.cs" />
+    <Compile Include="..\Shell\MainWindow.xaml.cs;..\Shell\Workspace.cs;..\Shell\WorkspaceTabs.cs;..\Shell\TitleBarTabs.cs;..\Shell\RetroTabs.cs;..\Shell\Sidebar.cs;..\Shell\SidebarSide.cs;..\Shell\SidebarFades.cs;..\Shell\RailLayout.cs;..\Shell\RailOrder.cs;..\Shell\AppScale.cs;..\Shell\History.cs;..\Shell\LocationsSidebar.cs;..\Shell\Theme.cs" />
+    <Compile Include="..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\ShrinkToFit.cs;..\Controls\HistoryRuns.cs" />
+    <Compile Include="..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\ScanCards.cs;..\Controls\WheelScroll.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Controls\TooltipTextConverter.cs" />
+    <Compile Include="..\Controls\MenuGlyph.cs;..\Controls\DetailMenuItem.cs;..\Controls\ScanOptionsMenu.cs;..\Shell\FlyoutPlacement.cs;..\Services\AccessWording.cs;..\Services\RecognitionText.cs;..\Services\ReportExport.cs;..\Services\ReportLogoColors.cs;..\Services\ReportWallpaper.cs;..\Services\ExportFile.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs" />
+    <Compile Include="..\Controls\ScanWorkspace\ScanMenu.cs;..\Controls\ScanWorkspace\DeviceCard.cs;..\Controls\ScanWorkspace\DeviceActions.cs;..\Controls\ScanWorkspace\ServicesView.cs;..\Controls\ScanWorkspace\ServiceActions.cs;..\Controls\ScanWorkspace\Export.cs;..\Controls\ScanWorkspace\Shortcuts.cs;..\Controls\ScanWorkspace\Topology.cs;..\Controls\ScanWorkspace\TopologyGeometry.cs;..\Controls\ScanWorkspace\TopologyKeyboard.cs;..\Controls\ScanWorkspace\TopologyLinks.cs;..\Controls\ScanWorkspace\TopologySettings.cs;..\Controls\ScanWorkspace\TopologyTree.cs;..\Controls\ScanWorkspace\TopologyZoom.cs;..\Controls\ScanWorkspace\Snapshot.cs;..\Controls\DragCursors.cs" />
+    <Compile Include="..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\HistoryWorkspace.xaml.cs;..\Controls\HistoryWorkspace.Actions.cs;..\Controls\ScanWorkspace\Location.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\StartupFade.cs;..\Controls\DialogChrome.cs;..\Controls\ConfirmDialog.xaml.cs;..\Controls\InputDialog.xaml.cs;..\Controls\HistorySettingsDialog.xaml.cs" />
+    <Compile Include="..\Shell\Shortcuts.cs;..\Shell\SystemMenu.cs;..\Shell\KeyboardMap.cs;..\Shell\About.cs;..\Shell\About.Extras.cs;..\Shell\AppSettings.cs;..\Shell\WhatsNew.cs;..\Shell\ShellServices.cs;..\Features\About\*.cs;..\Features\IShellServices.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\MirroredKeys.cs;..\Controls\OverlayFocus.cs;..\Controls\AppSettingsDialog.xaml.cs" />
+    <Compile Include="..\Controls\FileDialog.xaml.cs;..\Controls\FileDialog.Listing.cs;..\Controls\FileDialog.NewFolder.cs;..\Controls\FileDialog.PinOrder.cs;..\Controls\FolderNameRule.cs;..\Controls\Picker.cs;..\Controls\PickerAcceptRule.cs;..\Controls\PickerListingWork.cs;..\Controls\FolderTree.cs;..\Controls\ComboDrop.cs;..\Services\SaveFileNamePolicy.cs;..\Services\SingleFlight.cs;..\Controls\NetworkToolsWindow.xaml.cs;..\Controls\NetworkToolsWindow.Shortcuts.cs;..\Controls\WatchCard.cs;..\Controls\CheckRow.cs;..\Shell\NetworkTools.cs;..\Shell\ShellExports.cs" />
+    <Compile Include="..\Features\Cli\CliRunner.cs;..\Services\CommandLineEntry.cs;..\Services\TerminalText.cs" />
+    <Compile Include="..\Terminal\TerminalControl.cs;..\Terminal\TerminalFont.cs;..\Terminal\TerminalMenu.cs;..\Terminal\TerminalSelection.cs;..\Terminal\TerminalPaste.cs;..\Terminal\TerminalInputWriter.cs;..\Terminal\SpeedTestPresentation.cs;..\Terminal\PromptScript.cs;..\Shell\TerminalPanel.cs;..\Shell\SpeedTest.cs;..\Controls\TerminalFontDialog.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <EmbeddedResource Include="Terminal\KillerPrompt.bash;Terminal\start.bash" LogicalName="KillerScan.Terminal.%(Filename)%(Extension)" />
+    <AssemblyMetadata Include="ReleaseDate" Value="2026-12-08" />
+  </ItemGroup>
+  <!-- The WPF XAML is translated before every build; nothing under gen is edited or committed. -->
+  <ItemGroup>
+    <AvaloniaXaml Include="App.axaml" />
+    <AvaloniaXaml Include="gen\**\*.axaml" Link="%(RecursiveDir)%(Filename).xaml" />
+    <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
+    <AvaloniaResource Include="..\Resources\ks-icon.ico;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PublishAot)' == 'true'">
+    <TrimmerRootAssembly Include="KillerScan" /><TrimmerRootAssembly Include="KillerScan.Engine" />
+  </ItemGroup>
+</Project>

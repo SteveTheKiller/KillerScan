@@ -8,7 +8,7 @@ namespace KillerScan.Controls
 {
     // Row and place models for FileDialog.
     public sealed class PickerPlace(string label, string path, bool pinned = false,
-                                    System.Windows.Media.ImageSource? icon = null) : INotifyPropertyChanged
+                                    ImageSource? icon = null) : INotifyPropertyChanged
     {
         public string Label { get; } = label;
         public string Path  { get; } = path;
@@ -68,7 +68,7 @@ namespace KillerScan.Controls
 
         /// <summary>Shell icon, 16px, for the list and details rows. Cached by extension, so
         /// binding it per row is cheap.</summary>
-        public System.Windows.Media.ImageSource? Icon
+        public ImageSource? Icon
             => Services.ShellIcons.Small(FullPath, IsFolder);
 
         /// <summary>Shell icon, 32px, for the icon grid - or a real thumbnail when the file is an

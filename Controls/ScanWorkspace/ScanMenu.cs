@@ -73,7 +73,7 @@ namespace KillerScan.Controls
         internal ContextMenu? OpenScanSettings()
         {
             if (_disposed || IsScanning) return null;
-            if (ScanMenuButton.ContextMenu is { IsOpen: true } open) open.IsOpen = false;
+            if (ScanMenuButton.ContextMenu is ContextMenu { IsOpen: true } open) open.IsOpen = false;
             var menu = ScanOptionsMenu.Create(ScanBtn,() => !IsScanning && !_disposed, () => _active.Options,
                 value => { if (!_disposed && !IsScanning) _active.Options = value; },
                 new ScanOptionsMenu.AdapterHooks(() => AdapterChoice,

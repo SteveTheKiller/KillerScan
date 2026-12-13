@@ -7,6 +7,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using KillerScan.Models;
+#if !NET48
+using Border = KillerFamily.Compat.DrawnBorder;   // the cards draw themselves, which Avalonia's own Border is sealed against
+#endif
 
 namespace KillerScan.Controls
 {
@@ -77,14 +80,14 @@ namespace KillerScan.Controls
 
         private void TopologyOrderButton_Click(object sender, RoutedEventArgs e)
         {
-            if (TopologyOrderButton.ContextMenu == null) return;
+            if (TopologyOrderButton.ContextMenu is not ContextMenu menu) return;
             PrepareTopologyCard();
             UpdateTopologyOrderUi();
-            TopologyOrderButton.ContextMenu.PlacementTarget = TopologyOrderButton;
-            TopologyOrderButton.ContextMenu.ClearValue(ContextMenu.PlacementRectangleProperty);
-            TopologyOrderButton.ContextMenu.Placement =
+            menu.PlacementTarget = TopologyOrderButton;
+            menu.ClearValue(ContextMenu.PlacementRectangleProperty);
+            menu.Placement =
                 System.Windows.Controls.Primitives.PlacementMode.Top;
-            TopologyOrderButton.ContextMenu.IsOpen = true;
+            menu.IsOpen = true;
         }
 
         private void SetTopologyOrder(TopologyOrder order)
@@ -239,7 +242,7 @@ namespace KillerScan.Controls
                         [.. roles.Select(Box)], viewportWidth, viewportHeight, 12 * scale, horizontal);
                 radialPoints = [.. radialPoints.Select(Mirror)];
                 var bounds = Box(roles[0]);
-                foreach (var box in roles.Skip(1).Select(Mirror).Concat(radialPoints).Select(Box)) bounds.Union(box);
+                foreach (var box in roles.Skip(1).Select(Mirror).Concat(radialPoints).Select(Box)) bounds = Rect.Union(bounds, box);
                 width = Math.Max(viewportWidth, bounds.Width + 44 * scale);
                 height = Math.Max(viewportHeight, bounds.Height + 44 * scale);
                 center = new Point((width - bounds.Width) / 2 - bounds.Left, (height - bounds.Height) / 2 - bounds.Top);

@@ -28,6 +28,7 @@ namespace KillerScan.Shell
             new KillerFamily.Accessibility.OverlayFocus(this).Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);
             InitRailOrder();
             InitHistoryDelete();
+#if NET48
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/ks-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
@@ -40,15 +41,20 @@ namespace KillerScan.Shell
                 _tray = KillerFamily.Shell.CloseToTray.Attach(this, "KillerScan", Loc,
                     () => App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1",
                     brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Scan"));
+#else
+            InitializeLinux();
+#endif
             // Family standard: rail flyouts hug the results pane's lower-left corner. That is
             // inside the window, above the footer, and just to the right of the icon rail.
             FlyoutPlacement.UsePane(DevicesPane, RootGrid);
             _portableBadge = (TextBlock)FindName("PortableBadge")!;
             // In code, not XAML: the markup compiler drops kfc:FooterLink.Click without an error.
             // The kit's About.cs takes mouse button arguments; FooterLink's Click also comes from Enter and Space.
+#if NET48
             KillerFamily.Controls.FooterLink.AddClickHandler(VersionLabel, (sender, e) =>
                 VersionLabel_Click(sender, new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice,
                     System.Environment.TickCount, System.Windows.Input.MouseButton.Left) { RoutedEvent = UIElement.MouseLeftButtonUpEvent }));
+#endif
             KillerFamily.Controls.FooterLink.AddClickHandler(_portableBadge, Install_Click);
             _grainBrush    = (ImageBrush)FindName("GrainBrush")!;
 
@@ -133,6 +139,7 @@ namespace KillerScan.Shell
             ShowScanView(ActiveScan != null && scan.View == "topology" ? "devices" : "topology");
         }
 
+#if NET48
         // Portable-mode install button
         private void Install_Click(object sender, RoutedEventArgs e)
         {
@@ -166,6 +173,8 @@ namespace KillerScan.Shell
                 ConfirmDialog.ShowNotice(string.Format(Loc("Str_Install_Failed"), ex.Message), this);
             }
         }
+
+#endif
 
         // ============================================================
         // Window placement persistence ("WindowPlacement" = left,top,w,h,max).

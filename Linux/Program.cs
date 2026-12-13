@@ -1,0 +1,115 @@
+using System.Text.Json;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
+using KillerScan.Controls;
+using KillerScan.Services;
+
+namespace KillerScan;
+
+public partial class App : Application
+{
+    internal static string[] Args = [];
+    internal static void Mark(string what) { if (Args.Contains("--times")) Console.WriteLine($"{(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds,6:0} ms {GC.GetTotalMemory(false) / 1048576,4} MB managed  {what}"); }
+    internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
+    internal static bool IsPortable() => false;
+    private static string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KillerScan", "settings.json");
+    private static readonly Lazy<Dictionary<string, string>> Settings = new(() =>
+    { try { return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(SettingsPath)) ?? []; } catch { return []; } });
+    internal static string? GetSetting(string name) => Settings.Value.GetValueOrDefault(name);
+    internal static void SetSetting(string name, string value)
+    {
+        Settings.Value[name] = value;
+        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(Settings.Value)); } catch { }
+    }
+
+    /// <summary>One ink piece on its own, to compare against the same piece drawn by WPF.</summary>
+    private static void DrawInk(string path)
+    {
+        var size = new Size(1200, 700);
+        using var bmp = new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(1200, 700));
+        using (var dc = bmp.CreateDrawingContext())
+        {
+            dc.FillRectangle(new SolidColorBrush(Color.FromRgb(0x40, 0x40, 0x40)), new Rect(size));
+            using (KillerFamily.Compat.DrawingContext.PushLayer(dc, TrashPolkaInk.PaneOpacity)) TrashPolkaInk.DrawFrozen(Color.FromRgb(0xC8, 0x20, 0x38), size, TrashPolkaInk.WindowSeed).Draw(dc);
+        }
+        bmp.Save(path);
+    }
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void OnFrameworkInitializationCompleted()
+    {
+        Mark("toolkit up");
+        AppTheme.Configure();
+        ThemeManager.Initialize();
+        RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
+        if (Option("theme") is { } name)
+        {
+            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
+            ThemeManager.Apply(theme);
+            if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
+        }
+        Mark("theme");
+        KillerFamily.Compat.TreeExtensions.TrackInput();
+        // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
+        ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
+        ToolTip.VerticalOffsetProperty.OverrideDefaultValue<Control>(14);
+        ContentControl.ContentProperty.Changed.AddClassHandler<ToolTip>((tip, _) => KillerFamily.Layout.TooltipTextConverter.SetWrapContent(tip, true));
+        KillerFamily.Accessibility.AccessibleControls.Initialize();
+        KillerFamily.Theming.AccentShadow.Initialize();
+        KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
+        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/Controls/Controls.xaml")));
+        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/AppStyles.xaml")));
+        Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
+        if (Option("lang") is { } lang) SetSetting("Locale", Enum.GetValues<Locale>().First(l => (LocaleManager.FileFor(l) ?? "en-US") == lang).ToString());
+        LocaleManager.Initialize();
+        LayoutDirection.Install();
+        Mark("styles and strings");
+        FilmGrain.Initialize();
+        GrainTexture.Publish();
+        Mark("grain");
+        OuiLookup.Load();
+        Mark("vendor list");
+        if (Args.Contains("--json-check")) { KillerFamily.Compat.JsonSerializer.Check(); Environment.Exit(0); }
+        if (Option("ink") is { } ink) { DrawInk(ink); Environment.Exit(0); }
+        ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = Features.Cli.CliRunner.UiScanIndex(Args) is var at and >= 0 ? new Shell.MainWindow(string.Join(",", Args.Skip(at + 1)), true) : new Shell.MainWindow();
+        base.OnFrameworkInitializationCompleted();
+    }
+}
+
+static class Program
+{
+    [STAThread]
+    public static void Main(string[] args)
+    {
+        App.Args = args;
+        // WPF lets a button draw outside its own box; Avalonia cuts it off there (theme radios sit 8 px to the left).
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
+        App.Mark("main");
+        // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
+        if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+        EngineHost.Configure();
+        DemoData.Enabled = args.Any(a => a.Equals("--demo", StringComparison.OrdinalIgnoreCase) || a.Equals("/demo", StringComparison.OrdinalIgnoreCase));
+        // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
+        KillerFamily.Controls.CardBuilder.LineScroll = clip => { KillerScan.Controls.TabTitleScroll.SetHoverSource(clip, clip); KillerScan.Controls.TabTitleScroll.PlayWhenShown(clip); };
+        // A command line run never opens a window, so it needs no display.
+        if (Features.Cli.CliRunner.UiScanIndex(args) < 0 && Features.Cli.CliRunner.TryRunCli(args, out int exitCode)) { Environment.ExitCode = exitCode; return; }
+        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(new FontManagerOptions
+        {
+            DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI",
+            // The Windows faces the themes name, as their closest faces here.
+            FontFamilyMappings = new Dictionary<string, FontFamily>
+            {
+                ["Segoe MDL2 Assets"] = new("avares://KillerScan/Fonts/#Killer Icons"),
+                ["Marlett"] = new("avares://KillerScan/Fonts/#Killer Icons"),
+                ["Segoe UI"] = new("avares://KillerScan/Fonts/#Killer Sans UI"),
+                ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
+            },
+        }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
+        System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
+        if (OperatingSystem.IsLinux())
+            app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
+                ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
+                : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
+        app.StartWithClassicDesktopLifetime(args);
+    }
+}

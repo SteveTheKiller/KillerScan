@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using KillerScan.Services;
 
 namespace KillerScan.Shell
 {
@@ -69,8 +70,8 @@ namespace KillerScan.Shell
             var mask = new LinearGradientBrush
             {
                 MappingMode = BrushMappingMode.Absolute,
-                StartPoint = new Point(0, 0),
-                EndPoint = new Point(0, viewport.ActualHeight)
+                StartPoint = GradientPoint.Px(0, 0),
+                EndPoint = GradientPoint.Px(0, viewport.ActualHeight)
             };
             if (fadeTop)
             {

@@ -7,6 +7,10 @@ using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using KillerScan.Services;
+#if !NET48
+using Border = KillerFamily.Compat.DrawnBorder;   // the cards draw themselves, which Avalonia's own Border is sealed against
+#endif
 
 namespace KillerScan.Controls
 {
@@ -93,7 +97,7 @@ namespace KillerScan.Controls
                 dc.DrawRoundedRectangle(smoke, null, outer, r, r);
                 if (_round)
                 {
-                    var sheen = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                    var sheen = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF), 0));
                     sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 0.55));
                     sheen.Freeze();
@@ -125,7 +129,7 @@ namespace KillerScan.Controls
             if (brush is not SolidColorBrush solid) return brush;
             var c = solid.Color;
             var clear = Color.FromArgb(0, c.R, c.G, c.B);
-            var ends = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+            var ends = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(1, 0) };
             ends.GradientStops.Add(new GradientStop(clear, 0));
             ends.GradientStops.Add(new GradientStop(c, 0.3));
             ends.GradientStops.Add(new GradientStop(c, 0.7));

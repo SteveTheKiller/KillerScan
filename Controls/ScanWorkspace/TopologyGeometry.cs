@@ -32,9 +32,9 @@ namespace KillerScan.Controls
             {
                 var points = PackRadial(sizes, reserved, candidate, gap, horizontal);
                 var bounds = Rect.Empty;
-                foreach (var box in reserved) bounds.Union(box);
+                foreach (var box in reserved) bounds = Rect.Union(bounds, box);
                 for (int i = 0; i < points.Length; i++)
-                    bounds.Union(new Rect(points[i].X - sizes[i].Width / 2, points[i].Y - sizes[i].Height / 2,
+                    bounds = Rect.Union(bounds, new Rect(points[i].X - sizes[i].Width / 2, points[i].Y - sizes[i].Height / 2,
                         sizes[i].Width, sizes[i].Height));
                 double score = Math.Max((bounds.Width + 4 * gap) / Math.Max(1, viewportWidth),
                     (bounds.Height + 4 * gap) / Math.Max(1, viewportHeight));
@@ -135,8 +135,7 @@ namespace KillerScan.Controls
                     var point = new Point(direction.X * distance, direction.Y * distance);
                     var box = new Rect(point.X - sizes[index].Width / 2, point.Y - sizes[index].Height / 2,
                         sizes[index].Width, sizes[index].Height);
-                    var clearance = box;
-                    clearance.Inflate(gap, gap);
+                    var clearance = new Rect(box.X - gap, box.Y - gap, box.Width + 2 * gap, box.Height + 2 * gap);
                     if (placed.All(other => !clearance.IntersectsWith(other)))
                     {
                         points[index] = point;

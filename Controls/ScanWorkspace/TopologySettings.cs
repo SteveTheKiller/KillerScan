@@ -4,9 +4,13 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerScan.Services;
+#if !NET48
+using Border = KillerFamily.Compat.DrawnBorder;   // the cards draw themselves, which Avalonia's own Border is sealed against
+#endif
 
 namespace KillerScan.Controls
 {
@@ -69,8 +73,7 @@ namespace KillerScan.Controls
         /// </summary>
         internal void PrepareTopologyCard()
         {
-            var menu = TopologyOrderButton.ContextMenu;
-            if (menu == null) return;
+            if (TopologyOrderButton.ContextMenu is not ContextMenu menu) return;
             var card = ScanCards.Prepare(menu);
             // The Topology tab's own icon, and no subtitle: the card holds more than the orders.
             card.Items.Add(ScanCards.Header(card, Loc("Str_Topology_Settings"),
@@ -192,7 +195,7 @@ namespace KillerScan.Controls
             // On the pane, not only the canvas: a fitted or panned map leaves pane showing past the canvas's edge.
             while (source != null && source != TopologyScrollViewer)
             {
-                if (source is Border { Tag: NetworkDevice } or System.Windows.Controls.Primitives.ScrollBar) return;
+                if (source is Border { Tag: NetworkDevice } or ScrollBar) return;
                 source = source is Visual ? VisualTreeHelper.GetParent(source) : LogicalTreeHelper.GetParent(source);
             }
             ResultsGrid.UnselectAll();
@@ -200,7 +203,7 @@ namespace KillerScan.Controls
             TopologyCanvas.Focus();
             UpdateTopologyOrderUi();
             PrepareTopologyCard();
-            var menu = TopologyOrderButton.ContextMenu;
+            var menu = (ContextMenu)TopologyOrderButton.ContextMenu;
             menu.PlacementTarget = TopologyScrollViewer;
             menu.PlacementRectangle = new Rect(e.GetPosition(TopologyScrollViewer), new Size());
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.RelativePoint;

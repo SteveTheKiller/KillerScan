@@ -162,7 +162,7 @@ namespace KillerScan.Services
         /// <summary>Moves the staged folder into place. Tests replace it to make the move fail.</summary>
         internal static Action<string, string> MoveDirectory { get; set; } = Directory.Move;
 
-        private sealed class TransferFile
+        internal sealed class TransferFile
         {
             public string? Format { get; set; }
             public int Version { get; set; }

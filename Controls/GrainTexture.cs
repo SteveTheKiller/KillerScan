@@ -144,7 +144,7 @@ namespace KillerScan.Controls
             Publish();
             if (BindingOperations.IsDataBound(brush, ImageBrush.ImageSourceProperty)) return;
             BindingOperations.SetBinding(brush, ImageBrush.ImageSourceProperty,
-                new Binding(nameof(ImageBrush.ImageSource)) { Source = TileSource, Mode = BindingMode.OneWay });
+                new Binding("ImageSource") { Source = TileSource, Mode = BindingMode.OneWay });
         }
 
         /// <summary>

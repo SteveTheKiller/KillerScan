@@ -58,7 +58,13 @@ namespace KillerScan.Engine
         public static async Task TraceAsync(IPAddress address, int maxHops, Action<Hop> report,
             CancellationToken token)
         {
+#if !NET
             var buffer = new byte[32];
+#else
+            // The first ping also pays for loading the ping code, which would be added to the first hop.
+            try { using var warm = new Ping(); await warm.SendPingAsync(IPAddress.Loopback, 500).ConfigureAwait(false); }
+            catch (Exception error) when (error is PingException or SocketException) { }
+#endif
             for (int ttl = 1; ttl <= maxHops; ttl++)
             {
                 token.ThrowIfCancellationRequested();
@@ -69,8 +75,14 @@ namespace KillerScan.Engine
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 try
                 {
+#if NET
+                    // No payload of our own: without root, Linux and macOS only send the default one.
+                    reply = await ping.SendPingAsync(address, TimeSpan.FromSeconds(2), null,
+                        new PingOptions(ttl, true), token).ConfigureAwait(false);
+#else
                     reply = await ping.SendPingAsync(address, 2000, buffer,
                         new PingOptions(ttl, true)).ConfigureAwait(false);
+#endif
                 }
                 catch (PingException) { }
                 catch (SocketException) { }
@@ -87,15 +99,16 @@ namespace KillerScan.Engine
                     report(new Hop(ttl, unreachable.Address, unreachable.RoundtripTime > 0 ? unreachable.RoundtripTime : clock.ElapsedMilliseconds, false));
                     break;
                 }
-                if (reply == null || (reply.Status != IPStatus.Success && reply.Status != IPStatus.TtlExpired))
+                // An expired hop is TtlExpired on Windows and TimeExceeded everywhere else.
+                if (reply == null || reply.Status is not (IPStatus.Success or IPStatus.TtlExpired or IPStatus.TimeExceeded))
                 {
                     report(new Hop(ttl, null, null, false));
                     continue;
                 }
                 bool arrived = reply.Status == IPStatus.Success;
-                // Prefer the stack's own figure. It is only ever zero on a TTL-expired notice,
-                // where Windows does not fill it in, and the measured time stands in instead.
-                long latency = reply.RoundtripTime > 0 ? reply.RoundtripTime : clock.ElapsedMilliseconds;
+                // Prefer the stack's own figure, where zero on a real reply means under a millisecond.
+                // Windows does not fill it in on a TTL-expired notice, so the measured time stands in.
+                long latency = arrived || reply.RoundtripTime > 0 ? reply.RoundtripTime : clock.ElapsedMilliseconds;
                 report(new Hop(ttl, reply.Address, latency, arrived));
                 if (arrived) return;
             }

@@ -45,7 +45,7 @@ namespace KillerScan.Shell
                 if (previousBuffer != null) terminal.Buffer.ImportHistory(previousBuffer);
                 _terminalTitle = title;
                 _terminalExited = false;
-                _terminalIsPing = shellCommand?.StartsWith("ping.exe ", StringComparison.OrdinalIgnoreCase) == true;
+                _terminalIsPing = shellCommand?.StartsWith(PingCommand(""), StringComparison.OrdinalIgnoreCase) == true;
                 _terminalStatusKey = null;
                 _terminalStatusArgument = null;
                 terminal.GotKeyboardFocus += (_, _) => UpdateTerminalPanelStatus();
@@ -100,9 +100,13 @@ namespace KillerScan.Shell
                 if (command != null) terminal.Start(command, home);
                 else
                 {
+#if NET48
                     string shell = ResolveTerminalShell();
                     terminal.Start(QuoteArgument(shell) + " -NoLogo" + PromptArgs(terminal.ManagedShellSetup +
                         (string.IsNullOrEmpty(shellCommand) ? "" : "; " + shellCommand), terminal.PromptToken), home);
+#else
+                    terminal.Start(ShellCommandLine(shellCommand, terminal.PromptToken), home);
+#endif
                 }
             }
             else ShowWorkspaceContent(_terminalControl, "terminal");
@@ -114,7 +118,11 @@ namespace KillerScan.Shell
         /// Uses the same shell command and semantic display colors as a typed ping.
         /// </summary>
         private static string PingCommand(string ip) =>
+#if NET48
             "ping.exe -t " + ip;
+#else
+            "ping " + ip;
+#endif
 
         private bool InterruptTerminalPing()
         {
@@ -123,6 +131,7 @@ namespace KillerScan.Shell
             return true;
         }
 
+#if NET48
         private static string ResolveTerminalShell()
         {
             foreach (string directory in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
@@ -148,6 +157,7 @@ namespace KillerScan.Shell
                 "WindowsPowerShell", "v1.0", "powershell.exe");
         }
 
+#endif
         private async void TerminalPromptReady(TerminalControl terminal)
         {
             System.Windows.Input.CommandManager.InvalidateRequerySuggested();

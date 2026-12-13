@@ -113,7 +113,8 @@
     <Compile Remove="tests\**\*.cs" />
     <Compile Remove="Engine\**" />
     <Compile Remove="samples\**" />
-    <None Remove="Engine\**;samples\**" />
+    <Compile Remove="Linux\**" />
+    <None Remove="Engine\**;samples\**;Linux\**" />
   </ItemGroup>
 
   <!-- Every build input, including each complete theme dictionary, lives in this repository. -->

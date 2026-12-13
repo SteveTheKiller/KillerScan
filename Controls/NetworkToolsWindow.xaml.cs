@@ -90,9 +90,9 @@ namespace KillerScan.Controls
         /// Enter in the target box starts the run, the way it does in the subnet box. Ignored
         /// while a run is going, since the box is disabled then and Stop is the only action.
         /// </summary>
-        private void Targets_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private void Targets_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key != System.Windows.Input.Key.Return || !StartButton.IsEnabled) return;
+            if (e.Key != Key.Return || !StartButton.IsEnabled) return;
             e.Handled = true;
             Start_Click(StartButton, new RoutedEventArgs());
         }
@@ -218,7 +218,7 @@ namespace KillerScan.Controls
         /// the button belongs to (it inherits the card's WatchCard).</summary>
         private void WatchCard_ButtonClick(object sender, RoutedEventArgs e)
         {
-            if (e.OriginalSource is not System.Windows.Controls.Primitives.ButtonBase { CommandParameter: string action } button) return;
+            if (e.OriginalSource is not ButtonBase { CommandParameter: string action } button) return;
             e.Handled = true;
             KillerFamily.Controls.CardBuilder.Close(button);
             switch (action)
