@@ -1,8 +1,9 @@
 #!/bin/bash
 # Build KillerScan natively and pack it as killerscan_<version>_amd64.deb, which installs it in /opt/KillerScan.
 #   Linux/Package/build-deb.sh <output folder>
-# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils and python3. The package needs at least the glibc
-# the native build linked against, so the oldest system to build on is the oldest one it will install on.
+# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils and python3. The package asks for the newest glibc
+# version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it at what Ubuntu 22.04
+# and Debian 12 have, and test-deb.sh refuses a package that needs more.
 # It runs no scripts on install or removal; dpkg's own triggers pick up the menu entry and icon.
 set -euo pipefail
 output=$(realpath -m "${1:?Give the folder for the package.}")
@@ -56,9 +57,9 @@ Section: net
 Priority: optional
 Homepage: https://killerscan.net
 Installed-Size: $(du -sk "$root/opt" "$root/usr" | awk '{ total += $1 } END { print total }')
-Depends: libc6 (>= $glibc), libgcc-s1, libstdc++6, ca-certificates, libfontconfig1, libicu78 | libicu77 | libicu76 | libicu74, libssl3t64 | libssl3, libx11-6, libice6, libsm6, libxcursor1, libxext6, libxfixes3, libxi6, libxrandr2, libxkbcommon0, libwayland-client0, libwayland-cursor0
+Depends: libc6 (>= $glibc), libgcc-s1, libstdc++6, ca-certificates, libfontconfig1, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70,libssl3t64 | libssl3, libx11-6, libice6, libsm6, libxcursor1, libxext6, libxfixes3, libxi6, libxrandr2, libxkbcommon0, libwayland-client0, libwayland-cursor0
 Recommends: fonts-liberation, iputils-ping, openssh-client, xdg-utils
-Suggests: freerdp3-x11
+Suggests: freerdp3-x11 | freerdp2-x11
 Description: Network scanner with device details, topology and history
  KillerScan finds the devices on a network and shows their addresses, names,
  vendors, types and open ports. It draws the network as a map, watches devices,

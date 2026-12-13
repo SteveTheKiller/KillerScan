@@ -61,5 +61,7 @@
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="KillerScan" /><TrimmerRootAssembly Include="KillerScan.Engine" />
+    <!-- clang does the linking, so it compiles this on the way. -->
+    <LinkerArg Include="&quot;$(MSBuildThisFileDirectory)OlderGlibc.c&quot;;-Wl,--wrap=fmod;-Wl,--wrap=fmodf" />
   </ItemGroup>
 </Project>

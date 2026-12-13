@@ -14,6 +14,11 @@ if grep -qE '\.(dbg|pdb|xml)$' "$work/contents"; then fail "the package carries 
 [ "$(dpkg-deb --field "$package" Version)" = "$version" ] || fail "the package version is not $version"
 scripts=$(dpkg-deb --ctrl-tarfile "$package" | tar -t | grep -E '/(pre|post)(inst|rm)$' || true)
 [ -z "$scripts" ] || fail "the package runs scripts as root: $scripts"
+depends=$(dpkg-deb --field "$package" Depends)
+# Ubuntu 22.04 has glibc 2.35 and ICU 70, and Debian 12 has glibc 2.36 and ICU 72.
+needs=$(sed -n 's/.*libc6 (>= \([0-9.]*\)).*/\1/p' <<< "$depends")
+[ -n "$needs" ] && dpkg --compare-versions "$needs" le 2.35 || fail "the app needs glibc ${needs:-of an unknown version}, and Ubuntu 22.04 has 2.35"
+for icu in libicu70 libicu72; do grep -q "$icu\b" <<< "$depends" || fail "the package does not accept $icu"; done
 
 root=$work/root
 dpkg-deb --extract "$package" "$root"
