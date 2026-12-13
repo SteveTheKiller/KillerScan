@@ -15,7 +15,7 @@ public sealed class AppIcon : Avalonia.Controls.Control
     private static Bitmap Frame(int pixels)
     {
         if (Frames.TryGetValue(pixels, out var made)) return made;
-        using var file = AssetLoader.Open(new Uri("avares://KillerScan/Resources/ks-icon.ico"));
+        using var file = Application.GetResourceStream(DialogChrome.IconUri!)!.Stream;   // set at startup, before any window
         var all = new MemoryStream(); file.CopyTo(all);
         var ico = all.ToArray();
         for (int i = 0, n = BinaryPrimitives.ReadUInt16LittleEndian(ico.AsSpan(4)); i < n; i++)

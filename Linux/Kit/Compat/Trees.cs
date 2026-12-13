@@ -93,7 +93,7 @@ public static class TreeExtensions
         public Avalonia.Threading.Dispatcher Dispatcher => Avalonia.Threading.Dispatcher.UIThread;
         public static StreamResourceInfo? GetResourceStream(Uri uri)
         {
-            var at = new Uri("avares://KillerScan/" + uri.OriginalString.Replace("pack://application:,,,/", "").Replace("/KillerScan;component/", "").TrimStart('/'));
+            var at = new Uri("avares://KillerScan/" + uri.OriginalString.Replace("pack://application:,,,/", "").TrimStart('/').Replace("KillerScan;component/", ""));
             return Avalonia.Platform.AssetLoader.Exists(at) ? new(Avalonia.Platform.AssetLoader.Open(at)) : null;
         }
     }

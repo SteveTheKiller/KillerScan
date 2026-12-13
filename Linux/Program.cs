@@ -69,7 +69,7 @@ public partial class App : Application
         Mark("grain");
         OuiLookup.Load();
         Mark("vendor list");
-        if (Args.Contains("--json-check")) { KillerFamily.Compat.JsonSerializer.Check(); Environment.Exit(0); }
+        if (Args.Contains("--json-check")) { KillerFamily.Compat.SavedTypesCheck.Run(); Environment.Exit(0); }
         if (Option("ink") is { } ink) { DrawInk(ink); Environment.Exit(0); }
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = Features.Cli.CliRunner.UiScanIndex(Args) is var at and >= 0 ? new Shell.MainWindow(string.Join(",", Args.Skip(at + 1)), true) : new Shell.MainWindow();
         base.OnFrameworkInitializationCompleted();

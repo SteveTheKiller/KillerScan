@@ -6,7 +6,7 @@
     <EnableDefaultItems>false</EnableDefaultItems><Version>1.9.11</Version><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD;CS0067;CS0169;CS0414;CS0649</NoWarn>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <!-- Compat/Json.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
+    <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <StripSymbols>true</StripSymbols>
     <!-- Set here rather than on the command line, where it would reach the engine's net48 build too. -->
@@ -50,12 +50,13 @@
     <EmbeddedResource Include="Terminal\KillerPrompt.bash;Terminal\start.bash" LogicalName="KillerScan.Terminal.%(Filename)%(Extension)" />
     <AssemblyMetadata Include="ReleaseDate" Value="2026-12-08" />
   </ItemGroup>
-  <!-- The WPF XAML is translated before every build; nothing under gen is edited or committed. -->
+  <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
+       Kit is KillerUI's Linux/Kit, copied: change it there first. -->
   <ItemGroup>
     <AvaloniaXaml Include="App.axaml" />
     <AvaloniaXaml Include="gen\**\*.axaml" Link="%(RecursiveDir)%(Filename).xaml" />
     <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
-    <AvaloniaResource Include="KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
+    <AvaloniaResource Include="Kit\KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
     <AvaloniaResource Include="..\Resources\ks-icon.ico;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">

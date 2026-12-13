@@ -1,11 +1,12 @@
-"""Translates KillerScan's WPF XAML into Avalonia XAML at build time. The WPF file stays the source.
-Anything it cannot translate is either listed as dropped or supplied by HAND below, and both are counted."""
-import re, sys, collections, os
+"""Translates an app's WPF XAML into Avalonia XAML at build time. The WPF file stays the source.
+Anything it cannot translate is either listed as dropped or supplied by HAND below, and both are counted.
+The app's own Linux/translate.py imports this, says what its lists hold and names the pages to translate."""
+import re, collections, glob, os, shutil
 from xml.dom import minidom
 from xml.sax.saxutils import escape, quoteattr
-SRC=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=os.path.join(SRC,'Linux','gen')
+KIT=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.dirname(os.path.dirname(KIT)); OUT=os.path.join(SRC,'Linux','gen')
 auto=collections.Counter(); dropped=collections.Counter(); hand=collections.Counter()
-HEAD='xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:KillerFamily.Compat" xmlns:s="using:System.Windows" xmlns:controls="using:KillerScan.Controls" xmlns:e="using:KillerScan.Engine" xmlns:svc="using:KillerScan.Services" xmlns:local="using:KillerScan.Shell" xmlns:kfc="using:KillerFamily.Controls" xmlns:icons="using:KillerScan.Controls" xmlns:theme="using:KillerFamily.Theming" xmlns:kl="using:KillerFamily.Layout" xmlns:a11y="using:KillerFamily.Accessibility"'
+HEAD='xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:KillerFamily.Compat" xmlns:s="using:System.Windows" xmlns:controls="using:KillerScan.Controls" xmlns:svc="using:KillerScan.Services" xmlns:local="using:KillerScan.Shell" xmlns:kfc="using:KillerFamily.Controls" xmlns:icons="using:KillerScan.Controls" xmlns:theme="using:KillerFamily.Theming" xmlns:kl="using:KillerFamily.Layout" xmlns:a11y="using:KillerFamily.Accessibility"'
 TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decimal','TimeSpan','Uri','Object')},'sys:Double':'x:Double','sys:Boolean':'x:Boolean','sys:String':'x:String','Visibility':'s:Visibility','x:Null':'c:NullResource',
  'DropShadowEffect':'DropShadowDirectionEffect','a11y:Glyph':'TextBlock','ContextMenu':'c:ContextMenu','MenuItem':'c:MenuItem','Popup':'c:Popup','Control':'TemplatedControl','Grid':'c:Grid','kl:UnclippedGrid':'c:Grid','controls:PickerBorder':'controls:PickerBorder','icons:AppIcon':'controls:AppIcon'}
 DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptions.EdgeMode','RecognizesAccessKey','po:Freeze','ColorInterpolationMode','SnapsToDevicePixels','AlternationCount','VirtualizingPanel.ScrollUnit','TextOptions.TextFormattingMode','TextOptions.TextRenderingMode',
@@ -13,7 +14,7 @@ DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptio
  'Stretch@ImageBrush','ViewportUnits','ViewboxUnits','KeyboardNavigation.TabIndex','WindowStyle','ResizeMode','mc:Ignorable','RenderOptions.BitmapScalingMode','HorizontalContentAlignment@ListBox','LineStackingStrategy','QueryCursor','AutomationProperties.LiveSetting','RenderingBias','RenderOptions.ClearTypeHint','PanningMode'}
 # WPF events Avalonia has no match for: hooked up in a generated C# file, so the handlers keep their signatures.
 EVENTS={'MouseWheel','MouseLeftButtonDown','MouseLeftButtonUp','ToolTipOpening','MouseDoubleClick','PreviewKeyDown','DragDelta','DragCompleted','ContextMenuOpening','PreviewMouseRightButtonDown','PreviewMouseLeftButtonDown','PreviewMouseWheel','MouseRightButtonDown','Checked','Unchecked','MouseMove','PreviewMouseMove','PreviewMouseLeftButtonUp','LostMouseCapture'}
-events=[]; rowtype=['e:NetworkDevice']
+events=[]; ROW='x:Object'; rowtype=[ROW]; LATE_BOUND=set(); OWN_HINTS=set()   # configure() fills these in
 REN={'Panel.ZIndex':'ZIndex','ToolTip':'ToolTip.Tip','SelectionTextBrush':'SelectionForegroundBrush','Viewport':'DestinationRect','ToolTipService.InitialShowDelay':'ToolTip.ShowDelay',
  'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','ButtonBase.Click':'Button.Click'}
 PSEUDO={('IsMouseOver','True'):':pointerover',('IsPressed','True'):':pressed',('IsEnabled','False'):':disabled',('IsSelected','True'):':selected',('IsKeyboardFocusWithin','True'):':focus-within',
@@ -124,7 +125,7 @@ def style(e,key=None):
     if e.hasAttribute('x:Key'): a['x:Key']=e.getAttribute('x:Key')
     elif key is None: a['x:Key']='{x:Type %s}'%t
     a['TargetType']=t
-    if t=='DataGridCell': a['x:DataType']='e:NetworkDevice'
+    if t=='DataGridCell': a['x:DataType']=ROW
     b=e.getAttribute('BasedOn').replace('x:Type ContextMenu','x:Type c:ContextMenu')
     if b and 'StaticResource' in b: a['BasedOn']=b
     elif t in('DataGridRow',): a['BasedOn']='{StaticResource {x:Type %s}}'%t
@@ -178,7 +179,7 @@ def textcolumn(e):
         r=attr('DataGridTemplateColumn',k,v)
         if r: out[r[0]]=r[1]
     out['SortMemberPath']=path; auto['elements']+=1
-    dt={'x:DataType':'e:NetworkDevice'} if es else {}
+    dt={'x:DataType':ROW} if es else {}
     return El('DataGridTemplateColumn',out,[El('DataGridTemplateColumn.CellTemplate',{},[El('DataTemplate',dt,[El('TextBlock',tb,inner)])])])
 unnamed=[0]
 def inner(e):
@@ -190,7 +191,7 @@ def inner(e):
 def conv(e,intemplate=False):
     tag=e.tagName; hk=e.getAttribute('x:Name') or tag
     if tag=='DataTemplate' and e.getAttribute('x:Key') in ROWS: hk=e.getAttribute('x:Key')
-    if tag=='TextBlock' and 'FilterPlaceholder' in e.getAttribute('Text'): hand['filter hint']+=1; return None
+    if tag=='TextBlock' and any(h in e.getAttribute('Text') for h in OWN_HINTS): hand['filter hint']+=1; return None
     if hk in HAND_EL: hand['lines in '+hk]+=HAND_EL[hk].count('\n') or 1; return HAND_EL[hk]
     if tag=='Style': return style(e)
     if tag=='DataGridTextColumn': return textcolumn(e)
@@ -247,13 +248,13 @@ def conv(e,intemplate=False):
     if tag=='a11y:Glyph': a['AutomationProperties.AccessibilityView']='Raw'
     if tag=='DataTemplate': a.pop('DataType',None); a.setdefault('x:DataType',rowtype[0])
     rowtype[0]=outer
-    if a.get('x:Name')=='ServicesGrid': a['x:CompileBindings']='False'
+    if a.get('x:Name') in LATE_BOUND: a['x:CompileBindings']='False'
     if tag=='DataGrid': tag='c:SharedDataGrid'
     if tag=='TextBox': tag='c:TextBox'
     if tag=='Hyperlink': return El('InlineUIContainer',{},[El('c:Hyperlink',a,ch,val(text(e)) if not ch else '')])
     if tag.startswith('DataGrid.'): pass
     return El(TYPES.get(tag,tag),a,ch,val(text(e)) if not ch else '')
-ROWS={'HistoryList':'svc:ScanHistoryEntry','LocationsList':'local:LocationRow','WatchCardTemplate':'controls:WatchCard','{Binding Checks}':'controls:CheckRow','{Binding Events}':'controls:CardEvent','PlacesList':'controls:PickerPlace','FileList':'controls:PickerEntry','RowTemplate':'controls:PickerEntry','IconTemplate':'controls:PickerEntry','DetailsTemplate':'controls:PickerEntry','RecentsList':'x:String'}
+ROWS={'PlacesList':'controls:PickerPlace','FileList':'controls:PickerEntry','RowTemplate':'controls:PickerEntry','IconTemplate':'controls:PickerEntry','DetailsTemplate':'controls:PickerEntry','RecentsList':'x:String'}
 # ---- What had to be written by hand -----------------------------------------------------------
 HAND_STYLE={
 'BareButton':'''<Style Selector="^ /template/ Border#ink"><Setter Property="IsVisible" Value="False"/></Style>
@@ -309,80 +310,50 @@ def dictionary(p,keys=None,dest=None):
         if keys is not None and key not in keys: continue
         ch.append(conv(k))
     extra=''
-    if p=='Controls/Controls.xaml': extra=''.join(open(os.path.join(SRC,'Linux',f+'.axaml.txt')).read() for f in('ScrollBar','Menus')); hand['lines in ScrollBar and Menus']+=extra.count('\n')
-    tail=open(os.path.join(SRC,'Linux','Scrolling.axaml.txt')).read() if extra else ''; hand['lines in Scrolling']+=tail.count('\n')
+    if p=='Controls/Controls.xaml': extra=''.join(open(os.path.join(KIT,f+'.axaml.txt')).read() for f in('ScrollBar','Menus')); hand['lines in ScrollBar and Menus']+=extra.count('\n')
+    tail=open(os.path.join(KIT,'Scrolling.axaml.txt')).read() if extra else ''; hand['lines in Scrolling']+=tail.count('\n')
     write(dest or p.replace('.xaml','.axaml'),f'<ResourceDictionary {HEAD}>\n'+extra+''.join(c if isinstance(c,str) else c.out(1) for c in ch)+tail+'</ResourceDictionary>\n')
     return len(ch)
-if __name__=='__main__':
-    import glob, shutil
+# ---- What an app's translate.py calls ----------------------------------------------------------
+stats={}
+def configure(namespaces='',row='x:Object',rows=None,late_bound=(),own_hints=()):
+    """The app's own side: extra xmlns declarations, the type its main table lists, the types its other lists and
+    templates hold, tables whose bindings stay late-bound, and the hint texts its code draws itself."""
+    global HEAD,ROW
+    if namespaces: HEAD=HEAD.replace(' xmlns:svc=',f' {namespaces} xmlns:svc=',1)
+    ROW=rowtype[0]=row
+    ROWS.update(rows or {}); LATE_BOUND.update(late_bound); OWN_HINTS.update(own_hints)
+def run(name,f):
+    for c in(auto,dropped,hand): c.clear()
+    f(); stats[name]=(dict(auto),dict(dropped),dict(hand))
+def themes_and_languages():
+    """Starts over: clears the last translation, then does every theme and language the app ships."""
     shutil.rmtree(OUT,ignore_errors=True)
-    stats={}
-    def run(name,f):
-        for c in(auto,dropped,hand): c.clear()
-        n=f(); stats[name]=(dict(auto),dict(dropped),dict(hand))
     themes=[os.path.relpath(p,SRC).replace(os.sep,'/') for p in glob.glob(SRC+'/Themes/**/*.xaml',recursive=True)]
     run('themes (%d files)'%len(themes),lambda:[dictionary(p) for p in themes])
     strings=[os.path.relpath(p,SRC).replace(os.sep,'/') for p in glob.glob(SRC+'/Strings/*.xaml')]
     run('languages (%d files)'%len(strings),lambda:[dictionary(p) for p in strings])
     write('ShippedLanguages.cs','// Generated from the Strings folder by wpf2ava.py.\nnamespace KillerScan.Services;\ninternal static class ShippedLanguages\n{\n    private static readonly HashSet<string> Own = ['+', '.join('"%s"'%os.path.basename(p)[:-5] for p in strings)+'];\n    internal static bool Ships(string? file) => file is null || Own.Contains(file);\n}\n')
-    run('Controls.xaml (used part)',lambda:dictionary('Controls/Controls.xaml',{'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox','PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell','RailButton','ChromeButton','ChromeCloseButton','SurfaceButton','MenuGlyph','MenuIcon','CardMenu','CardSlot','CardLabel','CardCaptionWidth','CardQuickButton','CardSwatch','CardSegment','CardToggle','OverlayCloseButton','ToolbarButton','CheckBox','RadioButton','ThemeRadio','ThemeCheck','AccentDot','PanelMenuItem','DialogCard','Card','DangerRed','WarningAmber','InfoBlue','ScrollCueBase','ScrollTopCue','ScrollBottomCueBrush','ScrollBottomCue','ScrollLeftCueBrush','ScrollLeftCue','ScrollRightCue'}))
-    run('App.xaml (used part)',lambda:dictionary('App.xaml',{'PaneBevelOverlay','ThemedDataGridColumnHeader','ViewTabButton','CardChip','LinkButton','ViewToolbarButton'},'AppStyles.axaml'))
-    def hooks(p,ns,cls,init=False): write(p+'.Events.cs',f'// Generated from {p}.xaml by wpf2ava.py.\nnamespace {ns};\npublic partial class {cls}\n{{\n    private void HookEvents()\n    {{\n'+''.join(f'        {n}.{k} += {v};\n' for n,k,v in events)+'    }\n'+('    private void InitializeComponent() { InitializeComponent(true); HookEvents(); }\n' if init else '')+'}\n')
-    def ws():
-        events.clear()
-        e=load('Controls/ScanWorkspace.xaml'); r=conv(e)
-        body=r.out(); body=body.replace('<UserControl','<c:UserControl '+HEAD,1).replace('</UserControl>','</c:UserControl>').replace('UserControl.Resources','c:UserControl.Resources')
-        # Services rows are another type than devices, so the two pieces both tables share get a late-bound twin there.
-        for key in('DeviceTypeCell','DeviceTypeCellStyle'):
-            piece=re.search(r'      <(\w+) x:Key="%s".*?\n      </\1>\n'%key,body,re.S).group(0)
-            twin=re.sub(r'\{Binding (DeviceType\w*)',r'{ReflectionBinding \1',piece.replace(key,key.replace('Device','Service'),1).replace(' x:DataType="e:NetworkDevice"','',1)); body=body.replace(piece,piece+twin,1); hand['late-bound twin']+=1
-        at=body.index('x:Name="ServicesGrid"'); body=body[:at]+body[at:].replace('{StaticResource DeviceTypeCell','{StaticResource ServiceTypeCell')
-        write('Controls/ScanWorkspace.axaml',body); hooks('Controls/ScanWorkspace','KillerScan.Controls','ScanWorkspace')
-    run('ScanWorkspace.xaml',ws)
-    def history():
-        events.clear(); unnamed[0]=0
-        e=load('Controls/HistoryWorkspace.xaml'); doc=e.ownerDocument
-        # The ink is drawn by a Border here, so the page's own background moves to one just inside it.
-        face=doc.createElement('Border')
-        for k in('Background','controls:ThemeMotif.Part','controls:ThemeMotif.BaseBrush'): face.setAttribute(k,e.getAttribute(k)); e.removeAttribute(k)
-        content=kids(e)[-1]; e.replaceChild(face,content); face.appendChild(content)
-        # Its rows are private classes, which a compiled binding cannot name.
-        body=re.sub(r'\{Binding (Change|Name|IpAddress|DeviceType|MacAddress|Vendor|Ports)\b',r'{ReflectionBinding \1',conv(e).out()); hand['late-bound columns']+=1
-        write('Controls/HistoryWorkspace.axaml',body.replace('<UserControl','<c:UserControl '+HEAD,1).replace('</UserControl>','</c:UserControl>').replace('UserControl.Resources','c:UserControl.Resources'))
-        hooks('Controls/HistoryWorkspace','KillerScan.Controls','HistoryWorkspace',True)
-    run('HistoryWorkspace.xaml',history)
-    def watch():
-        events.clear(); unnamed[0]=0
-        e=load('Controls/NetworkToolsWindow.xaml')
-        for t in list(e.getElementsByTagName('TextBlock')):
-            if t.getAttribute('x:Name')=='Status':   # hidden while it has nothing to say
-                for k in list(t.childNodes): t.removeChild(k)
-                t.setAttribute('IsVisible','{Binding Text, RelativeSource={RelativeSource Self}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}')
-        for b in list(e.getElementsByTagName('Border')):
-            if any(k.tagName=='Border.Style' and 'AlternationIndex' in k.toxml() for k in kids(b)):   # the row's place decides its stripe
-                for k in kids(b):
-                    if k.tagName=='Border.Style': b.removeChild(k)
-                b.setAttribute('Classes','stripe')
-        body=conv(e).out(); stripe='<c:UserControl.Styles><Style Selector="ItemsControl > ContentPresenter:nth-child(even) Border.stripe"><Setter Property="Background" Value="{DynamicResource RowAltBrush}"/></Style></c:UserControl.Styles>\n'; hand['stripe']+=1
-        body=body.replace('<UserControl','<c:UserControl '+HEAD,1).replace('</UserControl>','</c:UserControl>').replace('UserControl.Resources','c:UserControl.Resources')
-        write('Controls/NetworkToolsWindow.axaml',body.replace('<c:UserControl.Resources>',stripe+'<c:UserControl.Resources>',1))
-        hooks('Controls/NetworkToolsWindow','KillerScan.Controls','NetworkToolsWindow',True)
-    run('NetworkToolsWindow.xaml',watch)
-    def shell():
-        doc=load('Shell/MainWindow.xaml')
-        events.clear()
-        write('Shell/MainWindow.axaml',conv(doc).out().replace('<Window','<c:Window '+HEAD,1).replace('</Window>','</c:Window>'))
-        hooks('Shell/MainWindow','KillerScan.Shell','MainWindow')
-    run('MainWindow.xaml',shell)
-    def dialog(p,cls):
-        doc=load(p+'.xaml'); events.clear(); unnamed[0]=0
-        clear=doc.getAttribute('AllowsTransparency')=='True'
-        for k in('AllowsTransparency','Icon'):
-            if doc.hasAttribute(k): doc.removeAttribute(k)
-        if doc.getAttribute('ResizeMode')=='NoResize': doc.setAttribute('CanResize','False')
-        doc.setAttribute('WindowDecorations','None')
-        if clear: doc.setAttribute('TransparencyLevelHint','Transparent')
-        write(p+'.axaml',conv(doc).out().replace('<Window','<c:Window '+HEAD,1).replace('</Window>','</c:Window>').replace('<Window.','<c:Window.').replace('</Window.','</c:Window.'))
-        hooks(p,'KillerScan.Controls',cls,True)
-    run('dialogs',lambda:[dialog('Controls/'+d,d) for d in('ConfirmDialog','InputDialog','HistorySettingsDialog','AppSettingsDialog','FileDialog','TerminalFontDialog')])
+def hooks(p,ns,cls,init=False): write(p+'.Events.cs',f'// Generated from {p}.xaml by wpf2ava.py.\nnamespace {ns};\npublic partial class {cls}\n{{\n    private void HookEvents()\n    {{\n'+''.join(f'        {n}.{k} += {v};\n' for n,k,v in events)+'    }\n'+('    private void InitializeComponent() { InitializeComponent(true); HookEvents(); }\n' if init else '')+'}\n')
+def begin(p):
+    """Reads one page or window and starts its own list of events."""
+    events.clear(); unnamed[0]=0
+    return load(p+'.xaml')
+def control(e):
+    """A translated page's text, under the compat layer's UserControl."""
+    return conv(e).out().replace('<UserControl','<c:UserControl '+HEAD,1).replace('</UserControl>','</c:UserControl>').replace('UserControl.Resources','c:UserControl.Resources')
+def window(p,ns='KillerScan.Shell'):
+    write(p+'.axaml',conv(begin(p)).out().replace('<Window','<c:Window '+HEAD,1).replace('</Window>','</c:Window>'))
+    hooks(p,ns,os.path.basename(p))
+def dialog(p):
+    doc=begin(p)
+    clear=doc.getAttribute('AllowsTransparency')=='True'
+    for k in('AllowsTransparency','Icon'):
+        if doc.hasAttribute(k): doc.removeAttribute(k)
+    if doc.getAttribute('ResizeMode')=='NoResize': doc.setAttribute('CanResize','False')
+    doc.setAttribute('WindowDecorations','None')
+    if clear: doc.setAttribute('TransparencyLevelHint','Transparent')
+    write(p+'.axaml',conv(doc).out().replace('<Window','<c:Window '+HEAD,1).replace('</Window>','</c:Window>').replace('<Window.','<c:Window.').replace('</Window.','</c:Window.'))
+    hooks(p,'KillerScan.Controls',os.path.basename(p),True)
+def report():
     for k,v in stats.items(): print(k,'\n  translated',v[0],'\n  dropped',v[1],'\n  by hand',v[2])

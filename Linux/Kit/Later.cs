@@ -1,4 +1,4 @@
-// Cards, dialogs and the History page: the shared shell files build them, and none is part of this port yet.
+// Windows-only pieces the shared shell files call: the tray, the taskbar, contrast themes and fitting a window to the screen.
 using KillerScan.Controls;
 using KillerScan.Services;
 

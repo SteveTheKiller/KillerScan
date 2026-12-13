@@ -49,7 +49,7 @@ namespace System.Windows
             set
             {
                 _source = value;
-                string path = value!.OriginalString.Replace("pack://application:,,,/", "").Replace("/KillerScan;component/", "");
+                string path = value!.OriginalString.Replace("pack://application:,,,/", "").TrimStart('/').Replace("KillerScan;component/", "");
                 Avalonia.Controls.ResourceDictionary source;
                 try { source = (Avalonia.Controls.ResourceDictionary)AvaloniaXamlLoader.Load(new Uri($"avares://KillerScan/{path}")); }
                 catch (XamlLoadException e) when (e.Message.StartsWith("No precompiled XAML")) { throw new IOException(path, e); }   // as WPF reports a missing file

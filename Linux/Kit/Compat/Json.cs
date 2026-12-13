@@ -1,21 +1,9 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using KillerScan.Services;
 namespace KillerFamily.Compat;
 
-/// <summary>Every type the app saves. Native builds cannot work these out at run time.</summary>
-[JsonSerializable(typeof(Dictionary<string, string>))]
-[JsonSerializable(typeof(List<ScanHistoryEntry>))]
-[JsonSerializable(typeof(HistoryArchive.HistoryFile))]
-[JsonSerializable(typeof(LocationCatalog.CatalogFile))]
-[JsonSerializable(typeof(DevicePreferenceStore.DevicePreferenceData))]
-[JsonSerializable(typeof(List<ScanProfile>))]
-[JsonSerializable(typeof(LocationTransfer.TransferFile))]
-[JsonSerializable(typeof(KillerScan.Terminal.TerminalControl.FontPreference))]
-internal sealed partial class SavedTypes : JsonSerializerContext;
-
-/// <summary>The serializer calls the shared files make, answered from <see cref="SavedTypes"/>.</summary>
+/// <summary>The serializer calls the shared files make, answered from SavedTypes: the app's own JsonSerializerContext, in this
+/// namespace, with a JsonSerializable line for every type it saves. Native builds cannot work those out at run time.</summary>
 internal static class JsonSerializer
 {
     private static readonly JsonSerializerOptions Plain = new() { TypeInfoResolver = SavedTypes.Default };
@@ -68,24 +56,6 @@ internal static class JsonSerializer
                     json.WritePropertyName(named?.Name ?? property.Name); Write(json, property.GetValue(value));
                 }
                 json.WriteEndObject(); break;
-        }
-    }
-
-    internal static void Check()
-    {
-        void Same<T>(string name, T value) { string a = Serialize(value); string b = Serialize(Deserialize<T>(a)!); Console.WriteLine($"JSON {name} {(a == b ? "ok" : "DIFFERS")} {a.Length}"); }
-        Same("logins", new Dictionary<string, string> { ["a"] = "b" });
-        Same("catalog", new LocationCatalog.CatalogFile());
-        Same("preferences", new DevicePreferenceStore.DevicePreferenceData());
-        Same("profiles", new List<ScanProfile> { new() });
-        Same("transfer", new LocationTransfer.TransferFile { Version = 1, Files = new() { ["x"] = JsonDocument.Parse("{\"n\":1}").RootElement } });
-        // Files the ordinary .NET build saved, read and written back here, must come out byte for byte.
-        foreach (string path in Directory.GetFiles(AppDataFolder.Path, "*.json"))
-        {
-            string text = File.ReadAllText(path), back = Path.GetFileName(path) == "history.json"
-                ? Serialize(Deserialize<HistoryArchive.HistoryFile>(text)!, new() { WriteIndented = true })
-                : Serialize(Deserialize<DevicePreferenceStore.DevicePreferenceData>(text)!, new() { WriteIndented = true });
-            Console.WriteLine($"JSON {Path.GetFileName(path)} {(back == text ? "identical" : "DIFFERS")} {text.Length}");
         }
     }
 }
