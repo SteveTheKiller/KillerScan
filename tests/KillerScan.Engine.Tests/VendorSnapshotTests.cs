@@ -3,8 +3,30 @@ using KillerScan.Engine;
 
 internal static class VendorSnapshotTests
 {
+    /// <summary>A new Linux account has no .local/share yet, and the refreshed list must still belong to the account.</summary>
+    private static void NewAccount()
+    {
+        if (Path.DirectorySeparatorChar != '/') return;
+        string home = Path.Combine(Path.GetTempPath(), "KillerScan-new-account-" + Guid.NewGuid().ToString("N"));
+        string? oldHome = Environment.GetEnvironmentVariable("HOME"), oldData = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+        try
+        {
+            Environment.SetEnvironmentVariable("HOME", home);
+            Environment.SetEnvironmentVariable("XDG_DATA_HOME", null);
+            Require(OuiLookup.ExternalFilePath == home + "/.local/share/KillerScan/oui.txt",
+                "A new account's vendor list stays in its own folder, not the current one: " + OuiLookup.ExternalFilePath);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("HOME", oldHome);
+            Environment.SetEnvironmentVariable("XDG_DATA_HOME", oldData);
+        }
+        Console.WriteLine("PASS: a new Linux account's vendor list stays in its own folder.");
+    }
+
     internal static async Task Run()
     {
+        NewAccount();
         using (var start = new ManualResetEventSlim())
         {
             var firstReaders = Enumerable.Range(0, 8).Select(_ => Task.Run(() =>
