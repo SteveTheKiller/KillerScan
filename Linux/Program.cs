@@ -13,7 +13,8 @@ public partial class App : Application
     internal static void Mark(string what) { if (Args.Contains("--times")) Console.WriteLine($"{(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds,6:0} ms {GC.GetTotalMemory(false) / 1048576,4} MB managed  {what}"); }
     internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
     internal static bool IsPortable() => false;
-    private static string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KillerScan", "settings.json");
+    // DoNotVerify for the reason in AppDataFolder.cs: a new account has no .config yet.
+    private static string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerScan", "settings.json");
     private static readonly Lazy<Dictionary<string, string>> Settings = new(() =>
     { try { return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(SettingsPath)) ?? []; } catch { return []; } });
     internal static string? GetSetting(string name) => Settings.Value.GetValueOrDefault(name);

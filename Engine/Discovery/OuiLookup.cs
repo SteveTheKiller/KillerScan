@@ -46,7 +46,8 @@ namespace KillerScan.Engine
 
         /// <summary>Writable copy that overrides the embedded list once the user refreshes it.</summary>
         public static string ExternalFilePath => Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            // Without DoNotVerify this is empty on a Linux account that has no such folder yet, which means the current one.
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
             "KillerScan", "oui.txt");
 
         /// <summary>When the external list was last written; null when running on the bundled copy.</summary>

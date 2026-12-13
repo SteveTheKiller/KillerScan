@@ -10,8 +10,10 @@ namespace KillerScan.Services
     /// </summary>
     internal static class AppDataFolder
     {
-        internal static string Path { get; set; } = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerScan");
+        // A new Linux account has no such folder yet. Without DoNotVerify its path comes back empty, and the data would
+        // go to whatever folder the app was started in.
+        internal static string Path { get; set; } = System.IO.Path.Combine(Environment.GetFolderPath(
+            Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerScan");
 
         internal static string File(string name) => System.IO.Path.Combine(Path, name);
     }

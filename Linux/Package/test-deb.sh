@@ -42,4 +42,11 @@ run() { env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$wo
 [ "$(run version)" = "$version" ] || fail "the installed app is version $(run version)"
 run vendor 00:07:4D:00:00:01 | grep -qi zebra || fail "the vendor list was not found: $(run vendor 00:07:4D:00:00:01)"
 run ping 127.0.0.1 > "$work/ping" || fail "ping to this computer: $(cat "$work/ping")"
+
+# This account has no .config or .local yet. A KillerScan folder where the command is started must not stand in for them.
+mkdir KillerScan
+{ printf '00074D\tPlanted\n'; seq -f '%06.0f	Planted' 100000 299999; } > KillerScan/oui.txt
+echo 'not history' > KillerScan/history.json
+run vendor 00:07:4D:00:00:01 | grep -qi zebra || fail "the vendor list came from the folder the command was started in"
+run history > "$work/history" 2>&1 || fail "the history came from the folder the command was started in: $(cat "$work/history")"
 echo "PASS: the package is complete, belongs to root, runs no scripts, and its command line works."
