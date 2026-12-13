@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
+- In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
 - On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
 - In 98SE, buttons that show only an icon are flat and raise their edge under the pointer, like Explorer's toolbar.
 
