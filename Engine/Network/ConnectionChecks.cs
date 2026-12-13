@@ -106,13 +106,14 @@ namespace KillerScan.Engine
                     continue;
                 }
                 bool arrived = reply.Status == IPStatus.Success;
-                // Prefer the stack's own figure, where zero on a real reply means under a millisecond.
-                // Windows does not fill it in on a TTL-expired notice, so the measured time stands in.
-                long latency = arrived || reply.RoundtripTime > 0 ? reply.RoundtripTime : clock.ElapsedMilliseconds;
-                report(new Hop(ttl, reply.Address, latency, arrived));
+                report(new Hop(ttl, reply.Address, HopLatency(arrived, reply.RoundtripTime, clock.ElapsedMilliseconds), arrived));
                 if (arrived) return;
             }
         }
+
+        // Prefer the stack's own figure, where zero on a real reply means under a millisecond.
+        // Windows does not fill it in on a TTL-expired notice, so the measured time stands in.
+        internal static long HopLatency(bool arrived, long reported, long measured) => arrived || reported > 0 ? reported : measured;
 
         public static async Task<bool> TcpAsync(IPAddress address, int port, CancellationToken token)
         {

@@ -66,7 +66,43 @@ internal static class ScanLifecycleTests
         ExportSnapshotTests.Run();
         ExportActionTests.Run();
         WatchActionTests.Run();
+        // Last: its window opens a Location of its own, which the checks above share.
+        CheckOpenHistoryShowsTheFirstScan();
         Console.WriteLine("PASS: populated, empty, canceled and failed scan history through the workspace command.");
+    }
+
+    // History can be open and empty while the first scan runs. The finished scan replaces the empty message, and a
+    // later one leaves the saved scan being read alone.
+    private static void CheckOpenHistoryShowsTheFirstScan()
+    {
+        const System.Reflection.BindingFlags instance = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+        ScanHistory.Load(); DevicePreferences.Load();
+        var window = new KillerScan.Shell.MainWindow();
+        object? Call(object target, string name, params object?[] arguments) =>
+            target.GetType().GetMethods(instance).Single(m => m.Name == name && m.GetParameters().Length == arguments.Length).Invoke(target, arguments);
+        object Field(string name) => window.GetType().GetField(name, instance)!.GetValue(window)!;
+        try
+        {
+            Call(window, "NewScan", "");
+            var workspace = (ScanWorkspace)Field("_scanWorkspace");
+            workspace.Location.History.SeedDemo([]);
+            Call(window, "RefreshHistoryList");
+            Call(window, "HistoryButton_Click", null, new System.Windows.RoutedEventArgs());
+            string Shown() => ((System.Windows.Documents.Run)((HistoryWorkspace)Field("_historyWorkspace")).FindName("HistoryTarget")).Text;
+            string empty = (string)System.Windows.Application.Current.FindResource("Str_History_Empty");
+            Require((string)Field("_workspaceView") == "history" && Shown() == empty, "History opens empty before the first scan: " + Shown());
+
+            void Finish(string target)
+            {
+                workspace.Session.ScannedSubnet = workspace.Session.ScannedTargets = target;
+                Call(workspace, "RecordCompletedRun", new ScanOptions(), false, ScanCompletion.Complete);
+            }
+            Finish("192.0.2.9");
+            Require(Shown() == "192.0.2.9", "The first finished scan replaces the empty message: " + Shown());
+            Finish("192.0.2.10");
+            Require(Shown() == "192.0.2.9", "A later scan leaves the one being read on screen: " + Shown());
+        }
+        finally { window.Close(); }
     }
 
     private static void CheckDeepProfile()

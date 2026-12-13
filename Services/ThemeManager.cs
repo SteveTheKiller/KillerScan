@@ -26,6 +26,26 @@ namespace KillerScan.Services
     /// </summary>
     public static class ThemeManager
     {
+        private static Brush SelectedRowText(ResourceDictionary theme)
+        {
+            var preferred = (SolidColorBrush)theme["SelectionFg"];
+            var under = (theme["SurfaceBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
+            // A see-through fill is judged as it lands on the surface, and a gradient at each of its stops.
+            Color[] fills = theme["RowSelectedBrush"] switch
+            {
+                SolidColorBrush solid => [Over(solid.Color, under)],
+                GradientBrush gradient => [.. gradient.GradientStops.Select(stop => Over(stop.Color, under))],
+                _ => [under]
+            };
+            return fills.All(fill => ColorContrast.Contrast(preferred.Color, fill) >= 4.5) ? preferred : (Brush)theme["GridSelectedTextBrush"];
+        }
+
+        private static Color Over(Color top, Color under)
+        {
+            byte Blend(byte a, byte b) => (byte)Math.Round((a * top.A + b * (255 - top.A)) / 255.0);
+            return Color.FromRgb(Blend(top.R, under.R), Blend(top.G, under.G), Blend(top.B, under.B));
+        }
+
         private static SolidColorBrush Frozen(Color color)
         {
             var brush = new SolidColorBrush(color);
@@ -1576,10 +1596,11 @@ namespace KillerScan.Services
                 combined["PrimaryButtonFaceBrush"] = combined["PrimaryFillBrush"];
             if (!combined.Contains("PrimaryButtonTextBrush"))
                 combined["PrimaryButtonTextBrush"] = combined["OnPrimaryBrush"];
-            // The Devices table's Type cell on a selected row: the SelectionFg it always used, unless the theme states
-            // its own (Trash Polka, whose SelectionFg is dark for the bright SelectionBg).
+            // The Devices table's Type cell on a selected row, unless the theme states its own (Trash Polka): SelectionFg
+            // where it reads on the row's fill, else the color of the row's other cells. SelectionFg is picked for the
+            // bright SelectionBg, so a dark one can vanish on RowSelectedBrush.
             if (!combined.Contains("GridSelectedTypeTextBrush"))
-                combined["GridSelectedTypeTextBrush"] = combined["SelectionFg"];
+                combined["GridSelectedTypeTextBrush"] = SelectedRowText(combined);
 
             // Highlighted ComboBox item text - same shape: the PrimaryBrush the trigger always
             // set, white on 98SE where the highlight bar is the solid navy MenuHoverBrush.

@@ -101,6 +101,20 @@ internal static class PickerRecoveryTests
                     Require(!Status(picker).Contains("Access to the folder is denied."), "A later successful listing drops the old reason.");
                     picker.Close();
                 }
+
+                // The places list fills its pane at any size, whatever height an earlier picker had.
+                {
+                    ThemeManager.GetSetting = key => key == "FileDlgPlacesH" ? "120" : null;
+                    var picker = new FileDialog(FileDialogMode.Open) { DirectoryListingReader = (_, _, _) => Empty };
+                    var content = (FrameworkElement)picker.Content;
+                    content.Measure(new Size(900, 700));
+                    content.Arrange(new Rect(0, 0, 900, 700));
+                    var list = (ListBox)picker.FindName("PlacesList");
+                    var pane = (Grid)list.Parent;
+                    Require(pane.ActualHeight > 300 && Math.Abs(list.ActualHeight - pane.ActualHeight) < 1,
+                        $"The places list is as tall as its pane: {list.ActualHeight:0} of {pane.ActualHeight:0} px.");
+                    picker.Close();
+                }
             }
             catch (Exception error) { failure = error; }
             finally

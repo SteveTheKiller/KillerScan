@@ -15,6 +15,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Right-click menus in Arabic, Hebrew, Persian and Urdu open 5px from the pointer instead of about 40px to its left, and a menu that flips at a screen edge keeps the same gap.
 - In the same four languages, the arrows on the sidebar, submenus, menu tiles and the calendar point the way they go.
 - A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
+- A selected device's Type text is readable in every theme and accent. In Dark and Black with the Orange, Yellow or Magenta accent it was nearly invisible.
+- History left open and empty shows the first scan as soon as it finishes.
+- The file picker's places list fills its pane when the picker opens at a larger size than last time.
+- Trace shows a destination's own reply time, so one that answers in under a millisecond no longer reads higher.
 
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.

@@ -38,6 +38,9 @@ namespace KillerScan.Controls
             ConfigureActions();
         }
 
+        /// <summary>True while there is no saved scan to show.</summary>
+        internal bool IsEmpty => _entry == null;
+
         internal void ShowEntry(ScanHistoryEntry? entry)
         {
             _entry = entry;

@@ -48,6 +48,7 @@ internal static class Program
             await Run("Switch discovery walks SNMP tables and places each device on its switch port", SwitchMapTests.Run);
             await Run("Bundled vendor database loads from the engine assembly", Vendors);
             await Run("Status text is English, numeric and free of double hyphens", StatusText);
+            await Run("A trace shows the reply's own time, and a measured one only where there is none", TraceTimes);
             await Run("Quick scan reports stages, devices and host hooks through a fake platform", QuickScan);
             await Run("On-link hosts that answer only ARP are discovered; off-link addresses are not", ArpSweepTests.Run);
             await Run("Discovery recovery retains late responders", DiscoveryRecoveryTests.Run);
@@ -247,6 +248,17 @@ internal static class Program
         }
         Require(all[0].ToString().Contains("192.168.1.0/24"), "Discovering names the target");
         Require(all[4].ToString() == "Scan complete - 12 devices found", "Complete text was " + all[4]);
+        return Task.CompletedTask;
+    }
+
+    private static Task TraceTimes()
+    {
+        Require(ConnectionChecks.HopLatency(arrived: true, reported: 0, measured: 9) == 0,
+            "A destination that answers in under a millisecond reads 0 ms, not the 9 ms the whole call took");
+        Require(ConnectionChecks.HopLatency(arrived: false, reported: 0, measured: 9) == 9,
+            "A router's expiry notice carries no time of its own, so the measured one stands in");
+        Require(ConnectionChecks.HopLatency(arrived: true, reported: 4, measured: 9) == 4
+            && ConnectionChecks.HopLatency(arrived: false, reported: 4, measured: 9) == 4, "A time the reply does carry is used");
         return Task.CompletedTask;
     }
 

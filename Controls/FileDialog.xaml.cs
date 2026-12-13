@@ -304,7 +304,6 @@ namespace KillerScan.Controls
         private const string ShowHiddenKey = "FileDlgShowHidden";
         private const string RecentsKey    = "FileDlgRecents";
         private const string PinnedKey     = "FileDlgPinned";
-        private const string PlacesHKey    = "FileDlgPlacesH";
         private const string LastOpenKey   = "FileDlgLastOpenDir";
         private const string LastSaveKey   = "FileDlgLastSaveDir";
         private const string SortKeyKey    = "FileDlgSortKey";
@@ -411,11 +410,6 @@ namespace KillerScan.Controls
                         Top  = y;
                     }
                 }
-#if NET48   // the splitter that set this height is hidden, so elsewhere the list just fills its pane
-                if (double.TryParse(Services.ThemeManager.GetSetting(PlacesHKey),
-                        System.Globalization.NumberStyles.Float, ci, out double ph) && ph >= 56)
-                    PlacesRow.Height = new GridLength(Math.Min(ph, 600));
-#endif
             }
             catch { /* registry unavailable - defaults are fine */ }
 
@@ -437,7 +431,6 @@ namespace KillerScan.Controls
                     Services.ThemeManager.SetSetting("FileDlgH", ActualHeight.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgX", Left.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgY", Top.ToString(ci));
-                    Services.ThemeManager.SetSetting(PlacesHKey, PlacesRow.ActualHeight.ToString(ci));
                 }
                 catch { /* not worth failing the close */ }
             };
@@ -2048,7 +2041,9 @@ namespace KillerScan.Controls
         /// whole shadow halo outside the card.</summary>
         private const double ResizeGrabInside = 4;
 
-        /// <summary>Which edge the pointer is in, or 0 for none.</summary>
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes. A
+        /// position measured on the window itself runs left to right on screen in every language (only
+        /// the content inside is mirrored), so left here is already the screen's left.</summary>
         private int HitTestEdge(Point p)
         {
             // An 8 band from the window's edge sat wholly in the 10 halo, so a drag had to start
