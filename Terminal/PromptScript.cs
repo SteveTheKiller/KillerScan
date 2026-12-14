@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Windows.Media;
 
 // KillerScan's own PowerShell prompt: where the script lives, and how it reaches a shell.
 //
@@ -22,13 +23,17 @@ namespace KillerScan.Shell
 {
     public partial class MainWindow
     {
-        private const string PromptResource = "KillerScan.Terminal.KillerPrompt.ps1";
+#if NET48
+        private const string PromptResource = "KillerScan.Terminal.KillerPrompt.ps1", PromptType = ".ps1";
+#else
+        private const string PromptResource = "KillerScan.Terminal.KillerPrompt.bash", PromptType = ".bash";
+#endif
 
         /// <summary>The user's copy, editable in place and never overwritten by an upgrade.</summary>
-        internal static string PromptScriptPath => Path.Combine(PromptDir, "KillerPrompt.ps1");
+        internal static string PromptScriptPath => Path.Combine(PromptDir, "KillerPrompt" + PromptType);
 
         /// <summary>The shipped copy, refreshed on every launch so it always matches the exe.</summary>
-        private static string PromptDefaultPath => Path.Combine(PromptDir, "KillerPrompt.default.ps1");
+        private static string PromptDefaultPath => Path.Combine(PromptDir, "KillerPrompt.default" + PromptType);
 
         private static string PromptDir => Path.Combine(KillerScan.Services.AppDataFolder.Path, "prompt");
 
@@ -84,7 +89,7 @@ namespace KillerScan.Shell
                 // The user's copy, only if it is not there or is an older shipped prompt nobody
                 // edited. An edit survives every upgrade.
                 if (!File.Exists(PromptScriptPath) || IsUneditedOlderPrompt(File.ReadAllText(PromptScriptPath), shipped))
-                    File.WriteAllText(PromptScriptPath, shipped, new UTF8Encoding(true));
+                    File.WriteAllText(PromptScriptPath, shipped, PromptEncoding);
             }
             catch { /* no prompt is a cosmetic loss; never let it stop a shell opening */ }
         }
@@ -92,21 +97,24 @@ namespace KillerScan.Shell
         // A BOM on the way out, unlike everywhere else in this project: PowerShell 5.1 reads a
         // BOM-less file as the system ANSI codepage, which turns every box-drawing and powerline
         // glyph in the script into mojibake. 7 defaults to UTF-8 and does not care either way.
+        // Bash would read a BOM as part of the first command.
+        private static readonly UTF8Encoding PromptEncoding = new(PromptType == ".ps1");
+
         private static void WriteIfDifferent(string path, string content)
         {
             try
             {
                 if (File.Exists(path) && File.ReadAllText(path) == content) return;
-                File.WriteAllText(path, content, new UTF8Encoding(true));
+                File.WriteAllText(path, content, PromptEncoding);
             }
             catch { }
         }
 
-        private static string ReadResource()
+        private static string ReadResource(string name = PromptResource)
         {
             try
             {
-                using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(PromptResource);
+                using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
                 if (s == null) return string.Empty;
                 using var r = new StreamReader(s, Encoding.UTF8);
                 return r.ReadToEnd();
@@ -114,6 +122,7 @@ namespace KillerScan.Shell
             catch { return string.Empty; }
         }
 
+#if NET48
         // ═══════════════════════════════════════════════════════════
         //  INJECTION
         // ═══════════════════════════════════════════════════════════
@@ -167,6 +176,7 @@ namespace KillerScan.Shell
             return " -NoExit -Command \"" + setup + wrap + tail + "\"";
         }
 
+#endif
         internal static string PromptPalettePath => Path.Combine(PromptDir, "palette-" +
             System.Diagnostics.Process.GetCurrentProcess().Id + ".txt");
 
@@ -218,7 +228,7 @@ namespace KillerScan.Shell
         internal static void WritePromptPalette()
         {
             var palette = Terminal.TerminalPalette.For(Terminal.TerminalSkin.Default);
-            static string Hex(System.Windows.Media.Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+            static string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
             try
             {
                 Directory.CreateDirectory(PromptDir);

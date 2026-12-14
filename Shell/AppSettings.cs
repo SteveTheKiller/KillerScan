@@ -45,6 +45,10 @@ namespace KillerScan.Shell
                 dialog.CloseToTrayBox.IsChecked = App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1";
                 dialog.CloseToTrayBox.Click += (_, _) => App.SetSetting(KillerFamily.Shell.CloseToTray.SettingName,
                     dialog.CloseToTrayBox.IsChecked == true ? "1" : "0");
+#if !NET48
+                // Not every Linux desktop has a tray, so the window always closes there.
+                dialog.CloseToTrayBox.Visibility = Visibility.Collapsed;
+#endif
                 // Read when the next scan starts (ScanWorkspace Scanning.cs); blank means "public".
                 dialog.SnmpCommunityBox.Text = App.GetSetting(ScanWorkspace.SnmpCommunitySetting) is { Length: > 0 } community ? community : "public";
                 dialog.SnmpCommunityBox.TextChanged += (_, _) =>

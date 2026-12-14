@@ -30,7 +30,7 @@ namespace KillerScan.Controls
         private static DataGridColumnHeader? HeaderAt(DependencyObject? source)
         {
             for (var node = source; node != null;
-                 node = node is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
+                 node = node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
             {
                 if (node is DataGridColumnHeader header) return header;
                 if (node is DataGridRow or DataGrid) return null;
@@ -190,7 +190,11 @@ namespace KillerScan.Controls
         /// Lets a trimmed cell's tooltip open only when the text was actually cut, so a value
         /// that fits is not repeated back on hover.
         /// </summary>
+#if NET48
         private void TrimmedCell_ToolTipOpening(object sender, ToolTipEventArgs e)
+#else
+        private void TrimmedCell_ToolTipOpening(object? sender, CancelRoutedEventArgs e)
+#endif
         {
             if (sender is not TextBlock block || string.IsNullOrEmpty(block.Text)) { e.Handled = true; return; }
             var typeface = new System.Windows.Media.Typeface(block.FontFamily, block.FontStyle, block.FontWeight, block.FontStretch);

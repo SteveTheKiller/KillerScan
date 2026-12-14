@@ -90,7 +90,7 @@ internal static class ScanCards
                 ToolTip = CardBuilder.Tip(deleteName, deleteKeys),
                 VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0),
                 // The toolbar style carries no icon font, so the glyph names the font the tiles draw with.
-                FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"), FontSize = 14,
+                FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
             };
             button.SetResourceReference(FrameworkElement.StyleProperty, "ToolbarButton");
             AutomationProperties.SetName(button, deleteName);

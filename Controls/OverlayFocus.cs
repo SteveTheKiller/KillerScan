@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -154,7 +155,7 @@ namespace KillerFamily.Accessibility
                 if (node == overlay) return true;
                 if (node is ContextMenu menu) { node = menu.PlacementTarget; continue; }
                 var logical = LogicalTreeHelper.GetParent(node);
-                if (logical is System.Windows.Controls.Primitives.Popup popup) { node = popup; continue; }
+                if (logical is Popup popup) { node = popup; continue; }
                 node = node is Visual ? VisualTreeHelper.GetParent(node) ?? logical : logical;
             }
             return false;

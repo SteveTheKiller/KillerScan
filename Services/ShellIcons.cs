@@ -128,7 +128,9 @@ namespace KillerScan.Services
                     bmp.StreamSource = stream;
                     bmp.DecodePixelWidth = px;
                     bmp.CacheOption = BitmapCacheOption.OnLoad;
-                    bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile | BitmapCreateOptions.IgnoreImageCache;
+                    // Not IgnoreImageCache: it looks the picture up by its address, and with a stream, which
+                    // has none, every decode throws. WPF keeps no copy of a picture read from a stream anyway.
+                    bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
                     bmp.EndInit();
                     bmp.Freeze();
                     img = bmp;

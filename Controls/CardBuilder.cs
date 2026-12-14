@@ -236,7 +236,7 @@ namespace KillerFamily.Controls
 
         private static Brush MakeDividerFade()
         {
-            var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+            var fade = new LinearGradientBrush { StartPoint = KillerScan.Services.GradientPoint.At(0, 0), EndPoint = KillerScan.Services.GradientPoint.At(1, 0) };
             fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 0));
             fade.GradientStops.Add(new GradientStop(Colors.Black, 0.15));
             fade.GradientStops.Add(new GradientStop(Colors.Black, 0.85));
@@ -1534,7 +1534,7 @@ namespace KillerFamily.Controls
                     {
                         if (button.Template?.FindName("Glyph", button) is TextBlock g)
                         {
-                            g.RenderTransformOrigin = new Point(0.5, 0.5);
+                            g.RenderTransformOrigin = KillerScan.Services.GradientPoint.At(0.5, 0.5);
                             g.RenderTransform = new ScaleTransform(-1, 1);
                         }
                     };
@@ -1625,12 +1625,18 @@ namespace KillerFamily.Controls
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(30, 12, 0, 0)
             };
             // It points the way the flyout opens, which is left in a right-to-left card.
+#if NET48 || WINDOWS
             var arrow = new Style(typeof(TextBlock));
             arrow.Setters.Add(new Setter(TextBlock.TextProperty, char.ConvertFromUtf32(0xE76C)));
             var mirrored = new Trigger { Property = FrameworkElement.FlowDirectionProperty, Value = FlowDirection.RightToLeft };
             mirrored.Setters.Add(new Setter(TextBlock.TextProperty, char.ConvertFromUtf32(0xE76B)));
             arrow.Triggers.Add(mirrored);
             chevron.Style = arrow;
+#else
+            void Point() => chevron.Text = char.ConvertFromUtf32(chevron.FlowDirection == FlowDirection.RightToLeft ? 0xE76B : 0xE76C);
+            chevron.PropertyChanged += (_, e) => { if (e.Property == FrameworkElement.FlowDirectionProperty) Point(); };
+            Point();
+#endif
             // The chevron takes the tile's own foreground, so it is as bright as the label and dims with it.
             chevron.SetBinding(TextBlock.ForegroundProperty, new System.Windows.Data.Binding(nameof(Control.Foreground)) { Source = button });
             var cell = new Grid();

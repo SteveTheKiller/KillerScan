@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Path = System.Windows.Shapes.Path;
 
 namespace KillerScan.Controls
 {
@@ -83,7 +84,7 @@ namespace KillerScan.Controls
             if (length < 1) return Straight();
             // The cards the link joins are its ends, not obstacles.
             var obstacles = cards.Where(card => !card.Contains(from) && !card.Contains(to))
-                .Select(card => { card.Inflate(margin, margin); return card; }).ToList();
+                .Select(card => new Rect(card.X - margin, card.Y - margin, card.Width + 2 * margin, card.Height + 2 * margin)).ToList();
             if (obstacles.Count == 0) return Straight();
             Vector side = new Vector(-run.Y, run.X) / length;
             (Point, Point) best = Straight();

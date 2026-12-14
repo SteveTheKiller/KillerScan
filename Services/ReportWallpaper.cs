@@ -47,7 +47,9 @@ namespace KillerScan.Services
                 try { result = Build(); }
                 catch (Exception) { result = null; }
             });
+#if NET48
             thread.SetApartmentState(ApartmentState.STA);
+#endif
             thread.IsBackground = true;
             thread.Start();
             return thread.Join(TimeSpan.FromSeconds(60)) ? result : null;

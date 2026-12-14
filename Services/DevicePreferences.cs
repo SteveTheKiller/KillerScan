@@ -139,7 +139,7 @@ namespace KillerScan.Services
 
         public bool Retry() => MemoryOnly || _store.Save();
 
-        private sealed class DevicePreferenceData
+        internal sealed class DevicePreferenceData
         {
             public Dictionary<string, string> Names { get; set; } = new(StringComparer.OrdinalIgnoreCase);
             /// <summary>Approved devices. The JSON name predates Approved and is kept for older files.</summary>

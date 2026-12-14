@@ -400,8 +400,10 @@ namespace KillerScan.Shell
             if (ActiveScan?.IsProgressVisible != true && status != _announcedStatus)
             {
                 _announcedStatus = status;
+#if NET48
                 System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(StatusText)?
                     .RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);
+#endif
             }
             ScanProgress.Value = ActiveScan?.Progress ?? 0;
             ScanProgress.Visibility = ActiveScan?.IsProgressVisible == true ? Visibility.Visible : Visibility.Collapsed;
@@ -552,8 +554,12 @@ namespace KillerScan.Shell
             }
             if (action == "Rdp")
             {
+#if NET48
                 Process.Start(new ProcessStartInfo(SystemTools.Path("mstsc.exe"), "/v:" + (servicePort.HasValue ? ScanWorkspace.ServiceEndpoint(ip, servicePort.Value) : ip))
                 { UseShellExecute = true, WorkingDirectory = SystemTools.WorkingDirectory });
+#else
+                StartTool(() => SystemTools.OpenRemoteDesktop(servicePort.HasValue ? ScanWorkspace.ServiceEndpoint(ip, servicePort.Value) : ip));
+#endif
                 return;
             }
             string command;
@@ -573,13 +579,17 @@ namespace KillerScan.Shell
                 command = "ssh.exe " + (servicePort.HasValue ? "-p " + servicePort.Value + " " : "")
                     + (string.IsNullOrWhiteSpace(user) ? "" : "-l " + QuoteArgument(user) + " ") + ip;
             }
-            else if (action.StartsWith("Ping", StringComparison.Ordinal)) command = "ping.exe -t " + ip;
+            else if (action.StartsWith("Ping", StringComparison.Ordinal)) command = PingCommand(ip);
             else return;
             if (action.EndsWith("External", StringComparison.Ordinal))
             {
+#if NET48
                 int separator = command.IndexOf(' ');
                 Process.Start(new ProcessStartInfo(SystemTools.Path(command[..separator]), command[(separator + 1)..])
                 { UseShellExecute = true, WorkingDirectory = SystemTools.WorkingDirectory });
+#else
+                StartTool(() => SystemTools.OpenTerminal(command));
+#endif
             }
             // Ping runs inside the styled shell, which is what tints the replies. SSH does not:
             // its command line carries a username the user typed, and that has to reach the

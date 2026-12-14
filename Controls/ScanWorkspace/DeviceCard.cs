@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using KillerFamily.Controls;
 using KillerScan.Models;
 using KillerScan.Services;
@@ -143,12 +144,12 @@ namespace KillerScan.Controls
         }
 
         // The Approved tile's light: the device row gutter's green, and a true yellow for not approved yet.
-        private static readonly System.Windows.Media.Brush ApprovedLight = FrozenBrush(0x3F, 0xA9, 0x5F);
-        private static readonly System.Windows.Media.Brush UnapprovedLight = FrozenBrush(0xFF, 0xD6, 0x00);
+        private static readonly Brush ApprovedLight = FrozenBrush(0x3F, 0xA9, 0x5F);
+        private static readonly Brush UnapprovedLight = FrozenBrush(0xFF, 0xD6, 0x00);
 
-        private static System.Windows.Media.Brush FrozenBrush(byte r, byte g, byte b)
+        private static Brush FrozenBrush(byte r, byte g, byte b)
         {
-            var brush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(r, g, b));
+            var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
             brush.Freeze();
             return brush;
         }

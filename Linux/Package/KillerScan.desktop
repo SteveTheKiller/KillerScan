@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=KillerScan
+GenericName=Network Scanner
+Comment=See every device on your network
+Exec=/opt/KillerScan/KillerScan
+Icon=killerscan
+Terminal=false
+Categories=Network;Monitor;
+Keywords=network;scan;ip;mac;ports;lan;topology;
+StartupWMClass=KillerScan

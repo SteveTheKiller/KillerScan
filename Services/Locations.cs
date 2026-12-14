@@ -422,7 +422,7 @@ namespace KillerScan.Services
             return saved && found;
         }
 
-        private sealed class CatalogFile
+        internal sealed class CatalogFile
         {
             public int Version { get; set; } = 1;
             public List<LocationInfo> Locations { get; set; } = [];

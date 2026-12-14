@@ -266,7 +266,7 @@ namespace KillerScan.Services
             // Windows region, so Chinese and Japanese text draws in that language's face.
             ThemeManager.SetUiLanguage(CultureFor(locale).Name);
 
-            var merged = Application.Current.Resources.MergedDictionaries;
+            var merged = Merged();
             LanguageTag = "en-US";
 
             // Re-assert the English base so a partial locale falls back to English for missing keys.
@@ -307,7 +307,7 @@ namespace KillerScan.Services
         /// dictionary it did not put there.</summary>
         private static void SetOverride(ResourceDictionary? dictionary)
         {
-            var merged = Application.Current.Resources.MergedDictionaries;
+            var merged = Merged();
             int existing = _override == null ? -1 : merged.IndexOf(_override);
             if (dictionary == null)
             {
@@ -319,6 +319,12 @@ namespace KillerScan.Services
             else merged.Insert(Math.Min(merged.Count, StringsBaseIndex(merged) + 1), dictionary);
             _override = dictionary;
         }
+
+#if NET48
+        private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => Application.Current.Resources.MergedDictionaries;
+#else
+        private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => new MergedDictionaries(Application.Current!.Resources.MergedDictionaries);
+#endif
 
         /// <summary>Where the English string base is merged, found by its source. Slot 2, the
         /// README layout, if it cannot be found.</summary>
@@ -354,7 +360,7 @@ namespace KillerScan.Services
         {
             try
             {
-                var merged = Application.Current.Resources.MergedDictionaries;
+                var merged = Merged();
                 int baseIndex = StringsBaseIndex(merged);
                 if (merged.Count <= baseIndex) return false;
                 // Parsed as data, never as XAML: XamlReader would instantiate whatever the file

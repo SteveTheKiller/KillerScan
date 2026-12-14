@@ -455,6 +455,9 @@
     <sys:String x:Key="Str_QA_Downloads">다운로드</sys:String>
     <sys:String x:Key="Str_QA_Home">홈</sys:String>
     <sys:String x:Key="Str_QA_Pictures">사진</sys:String>
+    <sys:String x:Key="Str_QA_Music">음악</sys:String>
+    <sys:String x:Key="Str_QA_Videos">비디오</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">로컬 디스크</sys:String>
     <sys:String x:Key="Str_Sum_Counts">폴더 {0}개, 파일 {1}개</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">최근 위치</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">숨김 항목 및 시스템 항목 표시</sys:String>

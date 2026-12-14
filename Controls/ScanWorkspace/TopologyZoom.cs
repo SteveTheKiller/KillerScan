@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -65,7 +66,7 @@ namespace KillerScan.Controls
             {
                 double left = Canvas.GetLeft(card), top = Canvas.GetTop(card);
                 if (double.IsNaN(left) || double.IsNaN(top)) continue;
-                bounds.Union(new Rect(left, top, card.Width, card.Height));
+                bounds = Rect.Union(bounds, new Rect(left, top, card.Width, card.Height));
             }
             if (bounds.IsEmpty) return;
             double margin = 22 * TopologyScale;
@@ -132,7 +133,7 @@ namespace KillerScan.Controls
         {
             for (var hit = e.OriginalSource as DependencyObject; hit != null && hit != TopologyScrollViewer;
                  hit = hit is Visual ? VisualTreeHelper.GetParent(hit) : LogicalTreeHelper.GetParent(hit))
-                if (hit is TopologyNode or System.Windows.Controls.Primitives.ScrollBar) return;
+                if (hit is TopologyNode or ScrollBar) return;
             _topologyPanStart = PanPointer(e);
             _topologyPanView = TopologyView;
             TopologyCanvas.Focus();

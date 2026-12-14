@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using KillerScan.Engine.SpeedTest;
 using KillerScan.Terminal;
 
@@ -11,7 +12,7 @@ namespace KillerScan.Shell
         private TerminalControl? _speedTestTerminal;
         private CancellationTokenSource? _speedTestRun;
 
-        private void SpeedTestButton_Click(object sender, System.Windows.RoutedEventArgs e)
+        private void SpeedTestButton_Click(object sender, RoutedEventArgs e)
             => StartSpeedTest();
 
         private void StartSpeedTest()

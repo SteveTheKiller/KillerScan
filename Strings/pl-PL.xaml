@@ -398,6 +398,9 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Pobrane</sys:String>
     <sys:String x:Key="Str_QA_Home">Katalog domowy</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Obrazy</sys:String>
+    <sys:String x:Key="Str_QA_Music">Muzyka</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Wideo</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Dysk lokalny</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Folderów: {0}, plików: {1}</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Ostatnie lokalizacje</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Pokaż elementy ukryte i systemowe</sys:String>

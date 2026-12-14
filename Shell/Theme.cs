@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 using KillerScan.Controls;
 using KillerScan.Services;
 
@@ -73,7 +75,7 @@ namespace KillerScan.Shell
         /// </summary>
         private void ApplyFlatChrome()
         {
-            bool flat = ThemeManager.Current == Theme.SE98;
+            bool flat = ThemeManager.Current == Services.Theme.SE98;
 
             RaisePageBevel(flat);
 
@@ -126,7 +128,7 @@ namespace KillerScan.Shell
 
         private void SizeTitleBar()
         {
-            bool flat = ThemeManager.Current == Theme.SE98;
+            bool flat = ThemeManager.Current == Services.Theme.SE98;
             double bar = TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
             // The view bar's tallest control, the address box, always keeps at least a pixel over and under it: touching the
             // bar's edge it ran over the pane's border below (Steve 2026-11-29). At 70% the plain 29 times the size is short.
@@ -145,7 +147,7 @@ namespace KillerScan.Shell
             // The title bar's tabs are sized from the bar (WorkspaceTabs.cs ApplyTabInsets).
             if (changed && _tabsInTitle)
                 foreach (var tab in _viewTabs.Values) ApplyTabInsets((Controls.TabSurfaceBorder)tab);
-            if (FindName("RootGrid") is System.Windows.Controls.Grid root && root.RowDefinitions.Count > 0)
+            if (FindName("RootGrid") is Grid root && root.RowDefinitions.Count > 0)
                 root.RowDefinitions[0].Height = new GridLength(h);
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
             chrome?.CaptionHeight = h;
@@ -172,7 +174,7 @@ namespace KillerScan.Shell
         /// </summary>
         private void SnapScanBarButtons()
         {
-            bool flat = ThemeManager.Current == Theme.SE98;
+            bool flat = ThemeManager.Current == Services.Theme.SE98;
             double scale = _appScale > 0 ? _appScale : 1;
             var labelled = new List<Control>();
             foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
@@ -233,6 +235,7 @@ namespace KillerScan.Shell
         private readonly HashSet<Control> _centeredLabels = new(), _wholeRowHeights = new();
         private readonly Dictionary<Control, string> _labelPlacedFor = new();
 
+#if NET48
         private void QueueCenterLabels(IEnumerable<Control> buttons)
         {
             foreach (var button in buttons)
@@ -447,6 +450,7 @@ namespace KillerScan.Shell
             }
             return null;
         }
+#endif
 
         private Panel? _toolbarCaptionParent, _filterCaptionParent;
 
@@ -501,10 +505,10 @@ namespace KillerScan.Shell
         /// </summary>
         private void RaisePageBevel(bool flat)
         {
-            if (FindName("PaneBevelDark") is not System.Windows.Controls.Border dark
-                || FindName("PaneBevelLight") is not System.Windows.Controls.Border light
-                || FindName("PaneBevelDark2") is not System.Windows.Controls.Border dark2
-                || FindName("PaneBevelLight2") is not System.Windows.Controls.Border light2) return;
+            if (FindName("PaneBevelDark") is not Border dark
+                || FindName("PaneBevelLight") is not Border light
+                || FindName("PaneBevelDark2") is not Border dark2
+                || FindName("PaneBevelLight2") is not Border light2) return;
             if (flat)
             {
                 // Win98's page edge is two pixels a side: white then #dfdfdf on the top and left, #808080 then black on
@@ -522,19 +526,19 @@ namespace KillerScan.Shell
                 return;
             }
             light.ClearValue(FrameworkElement.MarginProperty);
-            light.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty, "PaneBevelDarkThickness");
+            light.SetResourceReference(Border.BorderThicknessProperty, "PaneBevelDarkThickness");
             dark.ClearValue(FrameworkElement.MarginProperty);
-            dark.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty, "PaneBevelLightThickness");
+            dark.SetResourceReference(Border.BorderThicknessProperty, "PaneBevelLightThickness");
             dark2.SetResourceReference(FrameworkElement.MarginProperty, "PaneBevelInnerMargin");
-            dark2.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty, "PaneBevel2LightThickness");
+            dark2.SetResourceReference(Border.BorderThicknessProperty, "PaneBevel2LightThickness");
             light2.SetResourceReference(FrameworkElement.MarginProperty, "PaneBevelInnerMargin");
-            light2.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty, "PaneBevel2DarkThickness");
+            light2.SetResourceReference(Border.BorderThicknessProperty, "PaneBevel2DarkThickness");
         }
 
         private void UpdateCaptionGlyphs()
         {
             if (MaximizeGlyph == null) return;
-            bool classic = ThemeManager.Current == Theme.SE98;
+            bool classic = ThemeManager.Current == Services.Theme.SE98;
             bool restored = WindowState == WindowState.Maximized;
             MaximizeGlyph.Text = ((char)(restored ? 0xE923 : 0xE922)).ToString();
             foreach (var glyph in new UIElement[] { MinimizeGlyph, MaximizeGlyph, CloseGlyph })
@@ -585,7 +589,7 @@ namespace KillerScan.Shell
             // followed different DPI placement math and rasterized its text without ClearType.
             // Move the existing named XAML content once so all theme handlers remain intact.
             if (_themeContextMenu == null &&
-                FindName("ThemePopup") is System.Windows.Controls.Primitives.Popup oldPopup &&
+                FindName("ThemePopup") is Popup oldPopup &&
                 FindName("ThemeMenuContent") is Grid content)
             {
                 if (content.Parent is Panel parent) parent.Children.Remove(content);
@@ -596,6 +600,7 @@ namespace KillerScan.Shell
                 // pills' 2 on the right, 7 top and bottom. Same numbers as the kit's ThemePicker.
                 content.Margin = new Thickness(15, 7, 5, 7);
 
+#if NET48
                 var itemStyle = new Style(typeof(MenuItem));
                 var itemTemplate = new ControlTemplate(typeof(MenuItem));
                 var presenter = new FrameworkElementFactory(typeof(ContentPresenter));
@@ -606,6 +611,10 @@ namespace KillerScan.Shell
 
                 _themeContextMenu = new ContextMenu { ItemContainerStyle = itemStyle, Padding = new Thickness(0) };
                 _themeContextMenu.Items.Add(content);
+#else
+                _themeContextMenu = new ContextMenu { Padding = new Thickness(0) };
+                _themeContextMenu.Items.Add(new MenuItem { Header = content, StaysOpenOnClick = true, Style = (Style)FindResource("PanelMenuItem") });
+#endif
                 _themeContextMenu.PreviewMouseWheel += Menu_ForwardWheelToGrid;
             }
 
@@ -638,14 +647,14 @@ namespace KillerScan.Shell
 
         private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
-            Theme.Light => LightStripColors,
-            Theme.Black => BlackStripColors,
-            Theme.SE98 => SE98StripColors,
-            Theme.TrashPolka => TrashPolkaStripColors,
+            Services.Theme.Light => LightStripColors,
+            Services.Theme.Black => BlackStripColors,
+            Services.Theme.SE98 => SE98StripColors,
+            Services.Theme.TrashPolka => TrashPolkaStripColors,
             _ => DarkStripColors,
         };
 
-        private Theme _stripFamily = Theme.Dark;
+        private Theme _stripFamily = Services.Theme.Dark;
         private bool _stripOpen;
         // 7 gap from the divider, the 26px pill, its 2px right margin: no slack, so the pill's
         // right edge lands 8px inside the card (the content's 5 plus the 1px border).
@@ -662,7 +671,7 @@ namespace KillerScan.Shell
         {
             if (AccentStripBrushes.TryGetValue((family, accent), out var cached)) return cached;
             Brush brush;
-            if (family == Theme.SE98)
+            if (family == Services.Theme.SE98)
                 brush = (Brush)new BrushConverter().ConvertFromString(flatHex)!;
             else
             {
@@ -691,7 +700,7 @@ namespace KillerScan.Shell
             _stripHoverWired = true;
             foreach (var dot in StripDots)
             {
-                dot.RenderTransformOrigin = new Point(0.5, 0.5);
+                dot.RenderTransformOrigin = Services.GradientPoint.At(0.5, 0.5);
                 dot.RenderTransform = new ScaleTransform();
                 dot.MouseEnter += (_, _) => RingAccentStrip();
                 dot.MouseLeave += (_, _) => RingAccentStrip();
@@ -722,7 +731,7 @@ namespace KillerScan.Shell
                 bool selected = dot.Tag as string == chosen;
                 dot.BorderBrush = dot.IsMouseOver || selected ? activeRing : Brushes.Transparent;
                 dot.BorderThickness = new Thickness(dot.IsMouseOver || selected ? 2 : 1);
-                bool pop = dot.IsMouseOver && _stripFamily != Theme.SE98;
+                bool pop = dot.IsMouseOver && _stripFamily != Services.Theme.SE98;
                 if (dot.RenderTransform is ScaleTransform scale)
                 {
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty,
@@ -731,7 +740,7 @@ namespace KillerScan.Shell
                         new DoubleAnimation(pop ? 1.03 : 1, TimeSpan.FromMilliseconds(100)));
                 }
                 dot.Effect = pop
-                    ? new System.Windows.Media.Effects.DropShadowEffect
+                    ? new DropShadowEffect
                     { Color = Colors.Black, BlurRadius = 4, ShadowDepth = 1, Opacity = 0.25 }
                     : null;
             }
@@ -789,17 +798,17 @@ namespace KillerScan.Shell
         private void RailLanguage_Opening(object sender, ContextMenuEventArgs e)
         {
             e.Handled = true;
-            LangButton_Click(sender, e);
+            LangButton_Click(sender, new RoutedEventArgs());
         }
 
         private void LangButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button b && b.ContextMenu != null)
+            if (sender is Button { ContextMenu: ContextMenu menu })
             {
-                BuildLanguageMenu(b.ContextMenu);
-                FlyoutPlacement.Attach(b.ContextMenu, null);   // large: always the corner
-                b.ContextMenu.IsOpen = true;
-                Anim.FadeIn(b.ContextMenu);
+                BuildLanguageMenu(menu);
+                FlyoutPlacement.Attach(menu, null);   // large: always the corner
+                menu.IsOpen = true;
+                Anim.FadeIn(menu);
             }
         }
 
@@ -860,7 +869,7 @@ namespace KillerScan.Shell
                 IsHitTestVisible = false,
                 OpacityMask = new LinearGradientBrush
                 {
-                    StartPoint = new Point(0, 0), EndPoint = new Point(0, 1),
+                    StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1),
                     GradientStops =
                     {
                         new GradientStop(Colors.Transparent, 0),
@@ -953,7 +962,7 @@ namespace KillerScan.Shell
                 // direction and corner. Turn it and place it again on the rail's new side, still open, once this
                 // click is done. It is never closed and reopened for this: reopened under the click that picked,
                 // it came back on screen with IsOpen already false, so nothing could close it.
-                if (Services.LayoutDirection.Current != before && LangButton.ContextMenu is { IsOpen: true } menu)
+                if (Services.LayoutDirection.Current != before && LangButton.ContextMenu is ContextMenu { IsOpen: true } menu)
                     Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
                     {
                         if (!menu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed

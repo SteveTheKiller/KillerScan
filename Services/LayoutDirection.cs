@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 
 namespace KillerScan.Services
 {
@@ -21,7 +22,7 @@ namespace KillerScan.Services
         internal static int GripHitTest(FlowDirection direction) => direction == FlowDirection.RightToLeft ? 16 : 17;
 
         /// <summary>The diagonal cursor over the resize grip. WPF mirrors the grip but not its cursor.</summary>
-        internal static System.Windows.Input.Cursor GripCursor(FlowDirection direction) =>
-            direction == FlowDirection.RightToLeft ? System.Windows.Input.Cursors.SizeNESW : System.Windows.Input.Cursors.SizeNWSE;
+        internal static Cursor GripCursor(FlowDirection direction) =>
+            direction == FlowDirection.RightToLeft ? Cursors.SizeNESW : Cursors.SizeNWSE;
     }
 }

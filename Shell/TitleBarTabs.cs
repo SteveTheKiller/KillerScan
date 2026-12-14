@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 // ============================================================
@@ -107,7 +108,7 @@ namespace KillerScan.Shell
                 + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? TitleTools.ActualWidth + TitleTools.Margin.Right : 0);
             double right = buttons - _titleToolsWidest - TitleTabGap;
             int count = _viewTabStrip.Children.Count;
-            double scale = _viewTabBand.LayoutTransform is System.Windows.Media.ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
+            double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
             double each = System.Math.Min(TitleTabMax * scale, (right - leftEnd - TitleTabGrab) / count);
             if (count == 0 || each < TitleTabMin * scale) return false;
             left = right - each * count;
@@ -128,7 +129,7 @@ namespace KillerScan.Shell
                 _titleBarWidest = System.Math.Max(_titleBarWidest, TitleToolbarHost.DesiredSize.Width - TitleToolbarHost.Margin.Right);
             if (TitleTools.IsVisible) _titleToolsWidest = System.Math.Max(_titleToolsWidest, TitleTools.ActualWidth + TitleTools.Margin.Right);
             int count = _viewTabStrip.Children.Count;
-            double scale = _viewTabBand.LayoutTransform is System.Windows.Media.ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
+            double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
             // The selected Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
             double overhang = RetroTabs.Overhang * scale;
             double right = ScaleHost.ActualWidth - _titleToolsWidest - TitleTabGap - overhang;

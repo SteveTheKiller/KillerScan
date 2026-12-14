@@ -86,7 +86,7 @@ namespace KillerScan.Controls
                 return;
             }
             double edge = FadeWidth / width;
-            var mask = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
+            var mask = new LinearGradientBrush { StartPoint = KillerScan.Services.GradientPoint.At(0, 0), EndPoint = KillerScan.Services.GradientPoint.At(1, 0) };
             mask.GradientStops.Add(new GradientStop(scrolled ? Colors.Transparent : Colors.Black, 0));
             mask.GradientStops.Add(new GradientStop(Colors.Black, scrolled ? edge : 1 - edge));
             mask.GradientStops.Add(new GradientStop(scrolled ? Colors.Black : Colors.Transparent, 1));
@@ -114,6 +114,7 @@ namespace KillerScan.Controls
             Shift(title).BeginAnimation(TranslateTransform.XProperty, slide);
         }
 
+#if NET48 || WINDOWS
         /// <summary>
         /// For a card header line (CardBuilder.LineScroll): a second after the clip is shown, a cut-off line
         /// scrolls to its end, holds there, and slides back, so the whole line is read without hovering
@@ -127,6 +128,9 @@ namespace KillerScan.Controls
                 wait.Tick += (_, _) =>
                 {
                     wait.Stop();
+                    // The run starts on its own, so it honors Windows' animation effects switch; a
+                    // hover still scrolls the line, because the user asked for that motion.
+                    if (!SystemParameters.ClientAreaAnimation) return;
                     if (!clip.IsVisible || TitleIn(clip) is not TextBlock title || GetHoverSource(clip) is { IsMouseOver: true }) return;
                     double overflow = Overflow(clip, title);
                     if (overflow <= 0) return;
@@ -151,6 +155,25 @@ namespace KillerScan.Controls
                 wait.Start();
             };
         }
+#else
+        /// <summary>The same trip to the end and back, as three timed steps: Avalonia has no key-framed clock to ask.</summary>
+        public static void PlayWhenShown(Border clip) => clip.Loaded += async (_, _) =>
+        {
+            await System.Threading.Tasks.Task.Delay(1000);
+            if (!clip.IsVisible || TitleIn(clip) is not TextBlock title || GetHoverSource(clip) is { IsMouseOver: true }) return;
+            double overflow = Overflow(clip, title);
+            if (overflow <= 0) return;
+            var there = TimeSpan.FromSeconds(overflow / PixelsPerSecond);
+            Shift(title).BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-overflow, there) { EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } });
+            await System.Threading.Tasks.Task.Delay(there);
+            if (GetHoverSource(clip) is { IsMouseOver: true }) return;
+            UpdateFade(clip, title, scrolled: true);
+            await System.Threading.Tasks.Task.Delay(1500);
+            if (GetHoverSource(clip) is { IsMouseOver: true }) return;
+            UpdateFade(clip, title);
+            Reset(title, animate: true);
+        };
+#endif
 
         private static void OnLeave(object sender, MouseEventArgs e)
         {

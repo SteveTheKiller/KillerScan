@@ -18,9 +18,11 @@ namespace KillerScan.Controls
             // The chevron stays live through a manual deep scan, whose Stop lives in its card.
             ScanMenuButton.IsEnabled = _active.Cts == null;
             LocationButton.IsEnabled = !IsScanning;
+#if NET48
             if (IsScanning && LocationButton.ContextMenu != null) LocationButton.ContextMenu.IsOpen = false;
             // A scan starting or a deep scan ending closes the card, so it never shows a stale tile.
             if (ScanMenuButton.ContextMenu is { IsOpen: true } open && ScanMenuState != _scanMenuBuiltFor) open.IsOpen = false;
+#endif
         }
 
         private async void RescanSelected_Click(object sender, RoutedEventArgs e)

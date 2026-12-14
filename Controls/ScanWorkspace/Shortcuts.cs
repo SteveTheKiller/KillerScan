@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -32,8 +33,8 @@ namespace KillerScan.Controls
         /// own Enter, so the browser shortcut still works from them.
         /// </summary>
         internal static bool FocusOwnsEnter(IInputElement? focused) =>
-            focused is System.Windows.Controls.Primitives.ButtonBase or ComboBox or ComboBoxItem
-                or ListBoxItem or MenuItem or System.Windows.Controls.Primitives.TextBoxBase
+            focused is ButtonBase or ComboBox or ComboBoxItem
+                or ListBoxItem or MenuItem or TextBoxBase
                 // The view tabs are focusable tab surfaces with their own Enter handler.
                 or TabSurfaceBorder;
 
@@ -75,7 +76,7 @@ namespace KillerScan.Controls
                     PrepareTopologyCard();
                     TopologyOrderButton.ContextMenu.PlacementTarget = TopologyCanvas;
                     TopologyOrderButton.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-                    TopologyOrderButton.ContextMenu.IsOpen = true; e.Handled = true; return;
+                    ((ContextMenu)TopologyOrderButton.ContextMenu).IsOpen = true; e.Handled = true; return;
                 }
                 PrepareDeviceContextMenu();
                 UIElement? target = _showTopology

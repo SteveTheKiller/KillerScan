@@ -155,7 +155,7 @@ namespace KillerScan.Engine
         /// </summary>
         private static long SafeSpeed(NetworkInterface iface)
         {
-            try { return iface.Speed; }
+            try { return iface.Speed < uint.MaxValue * 1000000L ? iface.Speed : 0; }   // Linux: an adapter that does not know reads as -1 Mbps, unsigned
             catch { return 0; }
         }
     }

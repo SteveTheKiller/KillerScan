@@ -455,6 +455,9 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Hämtade filer</sys:String>
     <sys:String x:Key="Str_QA_Home">Hem</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videor</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokal disk</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mapp(ar), {1} fil(er)</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Senaste platser</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Visa dolda objekt och systemobjekt</sys:String>
