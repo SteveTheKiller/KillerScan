@@ -15,7 +15,7 @@ I18N["id"] = {
  "ui_next_feature": "Fitur berikutnya",
  "ui_choose_feature": "Pilih fitur",
  "ui_feature": "Fitur",
- "ui_base": "BASE",
+ "ui_base": "DASAR",
  "ui_part_of": "Bagian dari",
  "ui_report_issue": "Laporkan masalah",
  "ui_email": "Email",
