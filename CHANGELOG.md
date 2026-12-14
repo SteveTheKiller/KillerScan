@@ -4,7 +4,7 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.11] - Unreleased
+## [2.0.0] - Unreleased
 
 ### Security
 - Updated the app and engine JSON dependency to 10.0.16, which fixes two published high-severity vulnerabilities.
@@ -17,7 +17,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
 - A selected device's Type text is readable in every theme and accent. In Dark and Black with the Orange, Yellow or Magenta accent it was nearly invisible.
 - History left open and empty shows the first scan as soon as it finishes.
+- Image files show a thumbnail in the file picker again instead of a plain icon.
 - The file picker's places list fills its pane when the picker opens at a larger size than last time.
+- The file picker names Music, Videos and local disks in KillerScan's language, and file names read in the right order in right-to-left languages.
 - Trace shows a destination's own reply time, so one that answers in under a millisecond no longer reads higher.
 
 ### Changed
@@ -27,7 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In 98SE, buttons that show only an icon are flat and raise their edge under the pointer, like Explorer's toolbar.
 
 ### Added
-- The KillerScan.Engine library scans on Linux without root, with MAC addresses, TTLs, routes and scans tied to one adapter. The app itself still runs on Windows only.
+- The KillerScan.Engine library scans on Linux without root, with MAC addresses, TTLs, routes and scans tied to one adapter.
 
 ## [1.9.10] - 2026-12-08
 
