@@ -43,12 +43,17 @@ $script = @"
 set -euo pipefail
 rm -rf $work && mkdir -p $work/src $work/out
 tar -xf '$archiveWsl' -C $work/src
-bash $work/src/Linux/Package/build-deb.sh $work/out
-bash $work/src/Linux/Package/test-deb.sh $work/out/killerscan_${Version}_amd64.deb $Version
+bash $work/src/Linux/Package/build-deb.sh $work/out < /dev/null
+bash $work/src/Linux/Package/test-deb.sh $work/out/killerscan_${Version}_amd64.deb $Version < /dev/null
 "@
+# The steps run from a script file, not from stdin: piped into a WSL attached to the console, dotnet
+# in build-deb.sh read the lines after it and the test step ran with half its arguments.
+$scriptFile = Join-Path $env:TEMP "killerscan-$Version-linux-build.sh"
+[System.IO.File]::WriteAllText($scriptFile, ($script -replace "`r", ''))
+$scriptWsl = (wsl -e wslpath -a ($scriptFile -replace '\\', '/')).Trim()
 try {
     Write-Host "Building the Linux package in WSL"
-    $script -replace "`r", '' | wsl -e bash -l
+    wsl -e bash -l $scriptWsl
     if ($LASTEXITCODE -ne 0) { Fail 'build-deb.sh or test-deb.sh failed. Their output is above.' }
 
     $outWin = (wsl -e bash -lc "wslpath -w $work/out/killerscan_${Version}_amd64.deb").Trim()
@@ -59,6 +64,6 @@ try {
     if ((Get-FileHash $outWin).Hash -ne (Get-FileHash $target).Hash) { Fail 'the copied package does not match the built one.' }
     Write-Host "Linux package: $target ($('{0:N2} MB' -f ((Get-Item $target).Length / 1MB)))"
 } finally {
-    Remove-Item $archive -Force -ErrorAction SilentlyContinue
+    Remove-Item $archive, $scriptFile -Force -ErrorAction SilentlyContinue
     wsl -e bash -lc "rm -rf $work" 2>$null
 }
