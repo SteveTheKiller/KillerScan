@@ -102,6 +102,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .shotfade { --shot-ratio: 1000 / 625; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=9">
+<link rel="stylesheet" href="sums.css?v=1">
 </head>
 <body class="kp-tabbed" data-tabs="home">
 
@@ -185,6 +186,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <p class="tagline" data-i18n="tagline">A portable network scanner that discovers reachable IPv4 devices, identifies vendors, and helps you investigate what is running on the network.</p>
 <div class="cta-row">
 <a href="https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan.exe" class="download-btn"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg><span data-i18n="download">Download for Windows</span></a>
+<a href="https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb" class="gh-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="lin_get">Get it for Linux</span></a>
 </div>
 <div class="package-commands">
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
@@ -197,9 +199,8 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="b-facts">
 <div class="row"><span class="k" data-i18n="ui_version">version</span>&nbsp;<span class="v">KillerScan v1.9.10</span></div>
 <div class="row"><span class="k" data-i18n="ui_released">released</span>&nbsp;<span class="v">2026-12-08</span></div>
-<div class="row"><span class="k" data-i18n="ui_size">size</span>&nbsp;<span class="v">6.64 MB exe</span></div>
-<div class="row"><span class="k" data-i18n="ui_platform">platform</span>&nbsp;<span class="v">Windows 10/11 x64</span></div>
-<div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash">5f8fa87aadded4c3b5e45d0d6bf799f5<br>20a93d50814ce97e51c7a53fcf07f8b6</span></div>
+<div class="row"><span class="k" data-i18n="ui_platform">platform</span>&nbsp;<span class="v">Windows, Linux</span></div>
+<div class="row"><span class="k" data-i18n="ui_checksums">checksums</span>&nbsp;<span class="v"><button class="sums-open" type="button" aria-haspopup="dialog" aria-controls="sums" data-i18n="sums_open">SHA-256 of every file</button></span></div>
 </div>
 </div>
 <div class="hero2-shots">
@@ -294,7 +295,17 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <a class="reddit-community" href="https://www.reddit.com/r/KillerTools/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c2.648 0 5.028 .826 6.675 2.14a2.5 2.5 0 0 1 2.326 4.36c0 3.59 -4.03 6.5 -9 6.5c-4.875 0 -8.845 -2.8 -9 -6.294l-1 -.206a2.5 2.5 0 0 1 2.326 -4.36c1.646 -1.313 4.026 -2.14 6.674 -2.14l.999 0"/><path d="M12 8l1 -5l6 1"/><path d="M18 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M14.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M10 17c.667 .333 1.333 .5 2 .5s1.333 -.167 2 -.5"/></svg><span>r/KillerTools</span></a>
 </footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded KillerScan screenshot" aria-hidden="true" tabindex="-1">
+<dialog class="sums" id="sums" aria-labelledby="sumsTitle">
+<h2 id="sumsTitle" data-i18n="sums_h">SHA-256 checksums</h2>
+<p class="sums-ver">KillerScan v1.9.10</p>
+<!-- sums: release.ps1 writes this list -->
+<div class="sum"><span class="sum-file">KillerScan.exe</span><span class="sum-meta">Windows 10/11 x64, 6.64 MB</span><span class="v hash">5f8fa87aadded4c3b5e45d0d6bf799f5<br>20a93d50814ce97e51c7a53fcf07f8b6</span></div>
+<!-- /sums -->
+<p class="sums-note" data-i18n="sums_note">The release on GitHub lists the same numbers in SHA256SUMS.txt.</p>
+<form method="dialog"><button class="sums-close" type="submit" data-i18n="sums_close">Close</button></form>
+</dialog>
+
+<div class="lightbox" id="lightbox"role="dialog" aria-modal="true" aria-label="Expanded KillerScan screenshot" aria-hidden="true" tabindex="-1">
   <figure class="lightbox-figure">
     <img id="lightboxImg" src="" alt="">
     <figcaption id="lightboxCaption"></figcaption>
@@ -312,8 +323,10 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <script src="ks-i18n-hi.js?v=3"></script>
 <script src="ks-i18n-id.js?v=2"></script>
 <script src="ks-i18n-topology.js?v=1"></script>
+<script src="ks-i18n-downloads.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261208-langs2"></script>
+<script src="sums.js?v=1"></script>
 <script>
 (function () {
   // Each selected screenshot's description supplies alt text, a tooltip and the lightbox caption.

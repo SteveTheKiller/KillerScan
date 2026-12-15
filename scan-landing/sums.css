@@ -1,0 +1,16 @@
+/* Checksums: the hero opens a dialog with the SHA-256 of every download. release.ps1 writes its list. */
+.sums-open { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.sums-open:hover, .sums-open:focus-visible { color: var(--text); }
+.sums { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 22px 24px 18px; border: 1px solid var(--accent); border-radius: 10px; background: var(--modal); color: var(--text); }
+.sums::backdrop { background: rgba(0,0,0,0.7); }
+.sums h2 { margin: 0; font: 22px var(--kt-font-card-title); letter-spacing: .5px; font-weight: normal; }
+.sums-ver { margin: 2px 0 12px; color: var(--muted); font-size: 13px; }
+.sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.sum-file { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
+.sum-meta { font-size: 12.5px; color: var(--muted); text-align: end; }
+.sum .hash { grid-column: 1 / -1; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12px; color: var(--text); user-select: all; }
+.sums-note { margin: 10px 0 14px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+.sums form { display: flex; justify-content: flex-end; margin: 0; }
+.sums-close { padding: 7px 18px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.sums-close:hover, .sums-close:focus-visible { border-color: var(--accent); }
+html[dir="rtl"] .sum .hash, html[dir="rtl"] .sum-file { direction: ltr; text-align: right; }
