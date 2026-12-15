@@ -102,7 +102,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .shotfade { --shot-ratio: 1000 / 625; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=9">
-<link rel="stylesheet" href="sums.css?v=1">
+<link rel="stylesheet" href="sums.css?v=2">
 </head>
 <body class="kp-tabbed" data-tabs="home">
 
@@ -296,13 +296,22 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 </footer>
 
 <dialog class="sums" id="sums" aria-labelledby="sumsTitle">
+<div class="sums-bar">
+<img class="sums-icon" src="brand/ks-icon.png" alt="" width="22" height="22">
+<img class="wm-logo sums-wm" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan">
 <h2 id="sumsTitle" data-i18n="sums_h">SHA-256 checksums</h2>
+<form method="dialog"><button class="sums-x" type="submit"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button></form>
+</div>
+<div class="sums-body">
 <p class="sums-ver">KillerScan v1.9.10</p>
+<div class="sums-well">
 <!-- sums: release.ps1 writes this list -->
 <div class="sum"><span class="sum-file">KillerScan.exe</span><span class="sum-meta">Windows 10/11 x64, 6.64 MB</span><span class="v hash">5f8fa87aadded4c3b5e45d0d6bf799f5<br>20a93d50814ce97e51c7a53fcf07f8b6</span></div>
 <!-- /sums -->
+</div>
 <p class="sums-note" data-i18n="sums_note">The release on GitHub lists the same numbers in SHA256SUMS.txt.</p>
-<form method="dialog"><button class="sums-close" type="submit" data-i18n="sums_close">Close</button></form>
+<form method="dialog" class="sums-foot"><button class="sums-close" type="submit" autofocus data-i18n="sums_close">Close</button></form>
+</div>
 </dialog>
 
 <div class="lightbox" id="lightbox"role="dialog" aria-modal="true" aria-label="Expanded KillerScan screenshot" aria-hidden="true" tabindex="-1">

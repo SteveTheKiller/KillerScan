@@ -1,16 +1,28 @@
-/* Checksums: the hero opens a dialog with the SHA-256 of every download. release.ps1 writes its list. */
+/* Checksums: the hero opens a dialog with the SHA-256 of every download. release.ps1 writes its list.
+   It copies the app's own dialogs: a title bar with the icon, wordmark, title and close X, a heading
+   above the box, 8 px sides and box insets, and the accent-outlined Close button. */
 .sums-open { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .sums-open:hover, .sums-open:focus-visible { color: var(--text); }
-.sums { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 22px 24px 18px; border: 1px solid var(--accent); border-radius: 10px; background: var(--modal); color: var(--text); }
-.sums::backdrop { background: rgba(0,0,0,0.7); }
-.sums h2 { margin: 0; font: 22px var(--kt-font-card-title); letter-spacing: .5px; font-weight: normal; }
-.sums-ver { margin: 2px 0 12px; color: var(--muted); font-size: 13px; }
-.sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.sums { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); margin: auto; padding: 0; border: 1px solid var(--pane-border); border-radius: 6px; background: var(--modal); color: var(--text); font-family: var(--kt-font-ui); box-shadow: 0 10px 32px rgba(0,0,0,0.5); }
+.sums::backdrop { background: rgba(0,0,0,0.55); }
+.sums-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 2px 0 6px; }
+.sums-icon { width: 22px; height: 22px; flex: none; }
+.sums-wm { height: 22px; flex: none; }
+.sums-bar h2 { flex: 1; min-width: 0; margin: 0 0 0 2px; font: 15px var(--kt-font-ui); letter-spacing: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sums-bar form { margin: 0; }
+.sums-x { display: grid; place-items: center; width: 28px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--text2); cursor: pointer; }
+.sums-x:hover, .sums-x:focus-visible { background: #c42b1c; color: #fff; }
+.sums-body { padding: 4px 8px 8px; }
+.sums-ver { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.sums-well { padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: rgba(0,0,0,0.12); }
+.sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 8px 0; }
+.sum + .sum { border-top: 1px solid var(--border); }
 .sum-file { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
 .sum-meta { font-size: 12.5px; color: var(--muted); text-align: end; }
 .sum .hash { grid-column: 1 / -1; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12px; color: var(--text); user-select: all; }
-.sums-note { margin: 10px 0 14px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
-.sums form { display: flex; justify-content: flex-end; margin: 0; }
-.sums-close { padding: 7px 18px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-.sums-close:hover, .sums-close:focus-visible { border-color: var(--accent); }
+.sums-note { margin: 8px 0; color: var(--muted); font-size: 12.5px; }
+.sums-foot { display: flex; justify-content: flex-end; margin: 0; }
+.sums-close { min-width: 80px; padding: 5px 16px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+.sums-close:hover { background: var(--accent); color: var(--accent-text); }
+.sums-close:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
 html[dir="rtl"] .sum .hash, html[dir="rtl"] .sum-file { direction: ltr; text-align: right; }
