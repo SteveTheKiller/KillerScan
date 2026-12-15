@@ -27,9 +27,11 @@ foreach ($name in 'engine', 'app') {
     $entry = $inventory.$name
     $source = Get-Content -Raw -LiteralPath (Join-Path $root $entry.program)
     $flags = [regex]::Matches($source, '"(--[a-z0-9-]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-    $listed = @($entry.ci) + @($entry.excluded.PSObject.Properties.Name)
+    # A suite can take more than one word, such as "--topology --demo"; each word counts as listed.
+    $words = @($entry.ci | ForEach-Object { $_ -split ' ' })
+    $listed = $words + @($entry.excluded.PSObject.Properties.Name)
     foreach ($flag in $flags) { if ($listed -notcontains $flag) { $problems += "$name runner flag $flag is not in tests/suites.json." } }
-    foreach ($flag in $entry.ci) { if ($flags -notcontains $flag) { $problems += "$name suite $flag is listed but the runner has no such flag." } }
+    foreach ($flag in $words) { if ($flags -notcontains $flag) { $problems += "$name suite $flag is listed but the runner has no such flag." } }
 }
 if ($problems) { $problems | ForEach-Object { Write-Error $_ -ErrorAction Continue }; exit 1 }
 Write-Output 'Suite inventory matches both runners.'
@@ -44,7 +46,7 @@ foreach ($flag in $entry.ci) {
     $log = [System.IO.Path]::GetTempFileName()
     # Start-Process joins the list with plain spaces, so a checkout path with a space is quoted here.
     $arguments = @('run', '--project', ('"' + $project + '"'), '--framework', $Framework, '--configuration', $Configuration,
-        '--no-build', '--no-restore', '--', $flag)
+        '--no-build', '--no-restore', '--') + ($flag -split ' ')
     $process = Start-Process dotnet -ArgumentList $arguments -NoNewWindow -PassThru `
         -RedirectStandardOutput $log -RedirectStandardError "$log.err"
     if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
