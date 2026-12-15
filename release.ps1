@@ -183,6 +183,13 @@ if ($csprojReleaseDate -ne $changelogDate) {
 }
 Write-Host "Release date: $csprojReleaseDate"
 
+# Every release also ships the Linux package, so its inputs are checked here, before anything is
+# built. The package reads its version from its own csproj, so a mismatch would ship the wrong number.
+$linuxCsproj = Get-Content -Path 'Linux\KillerScan.Linux.csproj' -Raw
+if ($linuxCsproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'No <Version> in Linux\KillerScan.Linux.csproj' }
+if ($Matches[1] -ne $Version) { Fail "Linux\KillerScan.Linux.csproj says $($Matches[1]) but KillerScan.csproj says $Version" }
+if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is needed to build the Linux package.' }
+
 Write-Host 'Preflight OK'
 
 # The Microsoft Store listing installs the versioned installer the Cloudflare Worker serves from
@@ -410,6 +417,17 @@ $exeMB    = Format-Invariant '{0:N2} MB' ((Get-Item $exe).Length / 1MB)
 Write-Host "Signed KillerScan.exe is $exeMB"
 $exeHash  = (Get-FileHash $exe -Algorithm SHA256).Hash
 
+# --- 7a. Linux package ---
+# Built and checked before the landing page, which lists its checksum. The name carries no version,
+# so the site's download link never goes stale.
+Step "Building the Linux package"
+try { & (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $publishDir }
+catch { Fail $_.Exception.Message }
+$deb = Join-Path $publishDir 'KillerScan-linux-amd64.deb'
+if (-not (Test-Path $deb)) { Fail "Linux package not produced: $deb" }
+$debMB   = Format-Invariant '{0:N2} MB' ((Get-Item $deb).Length / 1MB)
+$debHash = (Get-FileHash $deb -Algorithm SHA256).Hash
+
 # --- 7b. Landing page + README release info ---
 # This comes before the source bundle: the README's corresponding-source link must already name
 # this release when the bundle is made, or the zip would carry the previous release's README.
@@ -431,8 +449,20 @@ $indexPath = Join-Path $siteDir 'index.html'
 $indexRaw  = [System.IO.File]::ReadAllText($indexPath)
 $indexNew  = Edit-SiteFact $indexRaw '(<span class="k"[^>]*>version</span>&nbsp;<span class="v">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan v$Version") 'the hero version'
 $indexNew  = Edit-SiteFact $indexNew '(<span class="k"[^>]*>released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}' ('${1}' + $releaseDate) 'the hero released date'
-$indexNew  = Edit-SiteFact $indexNew '(<span class="k"[^>]*>size</span>&nbsp;<span class="v">)[^<]*' ('${1}' + $exeMB + ' exe') 'the hero size row'
-$indexNew  = Edit-SiteFact $indexNew '(<span class="v hash">)[0-9A-Fa-f]{32}<br>[0-9A-Fa-f]{32}' ('${1}' + $hashLower.Substring(0, 32) + '<br>' + $hashLower.Substring(32, 32)) 'the hero sha256 block'
+# The checksums dialog lists every download. The block between its two markers is rewritten whole,
+# so a file added or dropped here never leaves a stale row behind. A hash is two lines of 32. The
+# source zip is made after this commit, so it is listed in SHA256SUMS.txt on the release instead.
+function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
+    $h = $Hash.ToLower()
+    return '<div class="sum"><span class="sum-file">' + $File + '</span><span class="sum-meta">' + $Meta +
+        '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
+}
+$sumRows = @(
+    (Format-SumRow 'KillerScan.exe' "Windows 10/11 x64, $exeMB" $exeHash),
+    (Format-SumRow 'KillerScan-linux-amd64.deb' "Linux x64, $debMB" $debHash)
+) -join "`n"
+$indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
+$indexNew  = Edit-SiteFact $indexNew '(<p class="sums-ver">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan v$Version") 'the checksums version'
 
 # README: the GPL3 corresponding-source link must point at THIS release's zip.
 $readmePath = Join-Path (Get-Location).Path 'README.md'
@@ -454,8 +484,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : KillerScan v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  size     : $exeMB exe"
-    Write-Host "  sha256   : $hashLower"
+    Write-Host "  checksums: KillerScan.exe $exeMB, KillerScan-linux-amd64.deb $debMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, help"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
@@ -554,6 +583,7 @@ $srcHash  = (Get-FileHash $srcZip -Algorithm SHA256).Hash
 $sumsFile = Join-Path $publishDir 'SHA256SUMS.txt'
 $sumsLines = @(
     ('{0,-26} {1}' -f 'KillerScan.exe', $exeHash),
+    ('{0,-26} {1}' -f 'KillerScan-linux-amd64.deb', $debHash),
     ('{0,-26} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
 )
 Set-Content -Path $sumsFile -Value $sumsLines -Encoding ascii
@@ -578,6 +608,7 @@ if ($DryRun) {
     Step "DryRun: stopping before tag and release"
     Write-Host "Would create tag $Tag, push it, and publish a release with:"
     Write-Host "  KillerScan.exe ($exeMB)"
+    Write-Host "  KillerScan-linux-amd64.deb ($debMB)"
     Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
     Write-Host "  SHA256SUMS.txt"
     exit 0
@@ -594,7 +625,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 # Publishing this release is also what fires .github/workflows/winget-release.yml, which
 # submits to winget-pkgs via komac. Do NOT add a komac call here - it would double-submit.
 Step "Creating GitHub release"
-gh release create $Tag $exe $srcZip $sumsFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
+gh release create $Tag $exe $deb $srcZip $sumsFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
 
 Step "Refreshing thekiller.net software page"
