@@ -2,7 +2,7 @@
   <a href="https://killerscan.net"><img src="docs/wordmark.png" height="180" alt="KillerScan - Free Network Scanner"></a>
 </p>
 
-One-click, fast network scanner built for field techs. Single portable EXE, free and open source under GPLv3.
+One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb on Linux, free and open source under GPLv3.
 
 Part of [killertools.net](https://killertools.net).
 
@@ -14,7 +14,7 @@ Part of [killertools.net](https://killertools.net).
 - **Views:** Devices, Services, Topology, Keep Alive and Terminal sit in tabs on top, on the bottom or in the title bar. Topology exports as PNG, JPG or HTML with SVG, and Keep Alive watches up to 16 devices.
 - **Deep Scan** rescans every host or the selection across ports 1-1024 and more.
 - **Scan history** compares earlier scans of the same network, and known-device baselines flag anything new.
-- **Tools:** built-in PowerShell, ping and SSH terminals, device diagnostics and a native speed test.
+- **Tools:** built-in terminals (PowerShell on Windows, bash on Linux) with ping and SSH, device diagnostics and a native speed test.
 - **Command line** for scripts, RMM and KillerMCP, with JSON output and distinct exit codes.
 - **Looks:** fourteen themes, 28 languages (Arabic, Hebrew, Persian and Urdu right to left) and app sizing from 70% to 250%. Press F1 for every shortcut.
 
@@ -22,16 +22,18 @@ The [help page](https://killerscan.net/help.html) covers every view, tool and sh
 
 ## Screenshots
 
-KillerScan 1.9.8.
+KillerScan 2.0.
 
 <table>
 <tr>
-<td width="50%"><img src="scan-landing/screenshots/1.9.10-01-trash-polka-devices.png" alt="KillerScan's device list in the Trash Polka theme, with the view tabs in the title bar"><br><sub>The device list in Trash Polka, with the view tabs up in the title bar.</sub></td>
-<td width="50%"><img src="scan-landing/screenshots/1.9.10-02-cyanotic-topology.png" alt="KillerScan network topology in the Cyanotic theme with curved links"><br><sub>Topology in the Cyanotic theme, with curved links that bend around the cards.</sub></td>
+<td width="50%"><img src="scan-landing/screenshots/2.0-01-black-devices.png" alt="KillerScan's device list on Windows in the Black theme with an Orange accent and a printer selected"><br><sub>The device list on Windows in the Black theme, with a printer selected.</sub></td>
+<td width="50%"><img src="scan-landing/screenshots/2.0-linux-01-delirium-topology.png" alt="KillerScan network topology on Linux in the Delirium theme"><br><sub>Topology on Linux in the Delirium theme, with larger boxes and the tabs along the bottom.</sub></td>
 </tr>
 </table>
 
 ## Install
+
+### Windows
 
 Windows 10 or 11 (x64) with .NET Framework 4.8, which Windows 10 version 1903 and later already include.
 
@@ -44,6 +46,16 @@ choco install killerscan
 ```
 
 Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan.exe) and run it. It offers to install for you, for all users, or not at all. The GPL source for this release is [the release's source zip](https://github.com/SteveTheKiller/KillerScan/releases/download/v1.9.10/KillerScan-1.9.10-src.zip). For managed removal and exit codes, see [deployment](docs/deployment.md).
+
+### Linux
+
+Ubuntu 22.04, Debian 12 or newer, 64-bit. Download [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) and install it:
+
+```bash
+sudo apt install ./KillerScan-linux-amd64.deb
+```
+
+It installs in `/opt/KillerScan`, adds the `killerscan` command and a menu entry, and needs no .NET install or root to scan. There's no self-update on Linux: install a newer .deb the same way, and remove it with `sudo apt remove killerscan`.
 
 ## Build from source
 
