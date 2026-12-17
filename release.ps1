@@ -466,7 +466,7 @@ function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
 $sumRows = @(
     (Format-SumRow 'KillerScan.exe' "Windows 10/11 x64, $exeMB" $exeHash),
     (Format-SumRow 'KillerScan-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
-    (Format-SumRow 'KillerScan-linux-x86_64.rpm' "Fedora, openSUSE x64, $rpmMB" $rpmHash),
+    (Format-SumRow 'KillerScan-linux-x86_64.rpm' "Fedora, openSUSE Leap 16, Tumbleweed x64, $rpmMB" $rpmHash),
     (Format-SumRow 'KillerScan-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash)
 ) -join "`n"
 $indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
