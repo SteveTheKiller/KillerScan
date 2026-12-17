@@ -29,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In 98SE, buttons that show only an icon are flat and raise their edge under the pointer, like Explorer's toolbar.
 
 ### Added
+- KillerScan for Linux, as a 64-bit .deb package that installs in /opt/KillerScan and runs on Ubuntu 22.04, Debian 12 and newer.
 - The KillerScan.Engine library scans on Linux without root, with MAC addresses, TTLs, routes and scans tied to one adapter.
 
 ## [1.9.10] - 2026-12-08
