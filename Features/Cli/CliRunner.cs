@@ -1420,8 +1420,11 @@ namespace KillerScan.Features.Cli
                 _outAnsi = TryEnableVt(StdOutputHandle);
                 _errAnsi = TryEnableVt(StdErrorHandle);
 #else
-                _outAnsi = !Console.IsOutputRedirected;
-                _errAnsi = !Console.IsErrorRedirected;
+                // NO_COLOR (no-color.org) and a dumb terminal turn the colors off.
+                bool colors = string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("NO_COLOR")) &&
+                    System.Environment.GetEnvironmentVariable("TERM") != "dumb";
+                _outAnsi = colors && !Console.IsOutputRedirected;
+                _errAnsi = colors && !Console.IsErrorRedirected;
 #endif
                 var @out = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
                 var err = TextWriter.Synchronized(new StreamWriter(Console.OpenStandardError()) { AutoFlush = true });
