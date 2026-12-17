@@ -5,9 +5,9 @@
 #
 # It packs the committed tree (git archive HEAD) into a folder in the WSL home and builds there, so
 # nothing is written into this checkout and the package is built from exactly what gets tagged.
-# WSL needs the .NET 10 SDK, clang, binutils, python3 and dpkg-deb; build-deb.sh names them.
-# The result is KillerScan-linux-amd64.deb. The name carries no version, so the landing page can link
-# to releases/latest/download/KillerScan-linux-amd64.deb and never go stale.
+# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio and cpio.
+# The results are KillerScan-linux-amd64.deb, KillerScan-linux-x86_64.rpm and KillerScan-linux-x86_64.tar.gz.
+# The names carry no version, so the landing page can link to releases/latest/download/<name> and never go stale.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Version,
@@ -16,12 +16,17 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
-$assetName = 'KillerScan-linux-amd64.deb'
+# Built name in WSL -> release asset name.
+$assets = [ordered]@{
+    "killerscan_${Version}_amd64.deb"              = 'KillerScan-linux-amd64.deb'
+    "killerscan-$Version-1.x86_64.rpm"             = 'KillerScan-linux-x86_64.rpm'
+    "killerscan-$Version-linux-x86_64.tar.gz"      = 'KillerScan-linux-x86_64.tar.gz'
+}
 
 function Fail([string]$Message) { throw "Linux package: $Message" }
 
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is not installed.' }
-$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
+$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
 if ($LASTEXITCODE -ne 0) { Fail 'WSL did not start.' }
 $missing = @($missing | Where-Object { $_ })
 if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them in WSL first." }
@@ -43,8 +48,8 @@ $script = @"
 set -euo pipefail
 rm -rf $work && mkdir -p $work/src $work/out
 tar -xf '$archiveWsl' -C $work/src
-bash $work/src/Linux/Package/build-deb.sh $work/out < /dev/null
-bash $work/src/Linux/Package/test-deb.sh $work/out/killerscan_${Version}_amd64.deb $Version < /dev/null
+bash $work/src/Linux/Package/build-packages.sh $work/out < /dev/null
+bash $work/src/Linux/Package/test-packages.sh $work/out $Version < /dev/null
 "@
 # The steps run from a script file, not from stdin: piped into a WSL attached to the console, dotnet
 # in build-deb.sh read the lines after it and the test step ran with half its arguments.
@@ -54,15 +59,17 @@ $scriptWsl = (wsl -e wslpath -a ($scriptFile -replace '\\', '/')).Trim()
 try {
     Write-Host "Building the Linux package in WSL"
     wsl -e bash -l $scriptWsl
-    if ($LASTEXITCODE -ne 0) { Fail 'build-deb.sh or test-deb.sh failed. Their output is above.' }
+    if ($LASTEXITCODE -ne 0) { Fail 'build-packages.sh or test-packages.sh failed. Their output is above.' }
 
-    $outWin = (wsl -e bash -lc "wslpath -w $work/out/killerscan_${Version}_amd64.deb").Trim()
-    if (-not (Test-Path $outWin)) { Fail "the built package was not found at $outWin." }
     New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
-    $target = Join-Path $OutputDir $assetName
-    Copy-Item $outWin $target -Force
-    if ((Get-FileHash $outWin).Hash -ne (Get-FileHash $target).Hash) { Fail 'the copied package does not match the built one.' }
-    Write-Host "Linux package: $target ($('{0:N2} MB' -f ((Get-Item $target).Length / 1MB)))"
+    foreach ($built in $assets.Keys) {
+        $outWin = (wsl -e bash -lc "wslpath -w $work/out/$built").Trim()
+        if (-not (Test-Path $outWin)) { Fail "the built package was not found at $outWin." }
+        $target = Join-Path $OutputDir $assets[$built]
+        Copy-Item $outWin $target -Force
+        if ((Get-FileHash $outWin).Hash -ne (Get-FileHash $target).Hash) { Fail "the copied $($assets[$built]) does not match the built one." }
+        Write-Host "Linux package: $target ($('{0:N2} MB' -f ((Get-Item $target).Length / 1MB)))"
+    }
 } finally {
     Remove-Item $archive, $scriptFile -Force -ErrorAction SilentlyContinue
     wsl -e bash -lc "rm -rf $work" 2>$null

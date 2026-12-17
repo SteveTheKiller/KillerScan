@@ -2,7 +2,7 @@
   <a href="https://killerscan.net"><img src="docs/wordmark.png" height="180" alt="KillerScan - Free Network Scanner"></a>
 </p>
 
-One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb on Linux, free and open source under GPLv3.
+One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb, .rpm or .tar.gz on Linux, free and open source under GPLv3.
 
 Part of [killertools.net](https://killertools.net).
 
@@ -49,13 +49,21 @@ Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releas
 
 ### Linux
 
-Ubuntu 22.04, Debian 12 or newer, 64-bit. Download [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) and install it:
+64-bit only. On Ubuntu 22.04, Debian 12 or newer, download [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) and install it:
 
 ```bash
 sudo apt install ./KillerScan-linux-amd64.deb
 ```
 
-It installs in `/opt/KillerScan`, adds the `killerscan` command and a menu entry, and needs no .NET install or root to scan. There's no self-update on Linux: install a newer .deb the same way, and remove it with `sudo apt remove killerscan`.
+On Fedora or openSUSE, download [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) and install it:
+
+```bash
+sudo dnf install ./KillerScan-linux-x86_64.rpm
+```
+
+Either package installs in `/opt/KillerScan`, adds the `killerscan` command and a menu entry, and needs no .NET install or root to scan. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
+
+There's no self-update on Linux: install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killerscan` or `sudo dnf remove killerscan`.
 
 ## Build from source
 

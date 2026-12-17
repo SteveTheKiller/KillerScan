@@ -1,10 +1,13 @@
 #!/bin/bash
-# Build KillerScan natively and pack it as killerscan_<version>_amd64.deb, which installs it in /opt/KillerScan.
-#   Linux/Package/build-deb.sh <output folder>
-# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils and python3. The package asks for the newest glibc
-# version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it at what Ubuntu 22.04
-# and Debian 12 have, and test-deb.sh refuses a package that needs more.
-# It runs no scripts on install or removal; dpkg's own triggers pick up the menu entry and icon.
+# Build KillerScan natively and pack the same files three ways:
+#   killerscan_<version>_amd64.deb      for Debian and Ubuntu, installs in /opt/KillerScan
+#   killerscan-<version>-1.x86_64.rpm   for Fedora and openSUSE, installs in /opt/KillerScan
+#   killerscan-<version>-linux-x86_64.tar.gz   a KillerScan folder that runs where it is unpacked
+#   Linux/Package/build-packages.sh <output folder>
+# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
+# for the newest glibc version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it
+# at what Ubuntu 22.04 and Debian 12 have, and test-packages.sh refuses a package that needs more.
+# Neither package runs scripts on install or removal; dpkg's and rpm's own triggers pick up the menu entry and icon.
 set -euo pipefail
 output=$(realpath -m "${1:?Give the folder for the package.}")
 source=$(realpath "$(dirname "$0")/../..")
@@ -75,3 +78,66 @@ package=killerscan_${version}_amd64.deb
 dpkg-deb --root-owner-group -Zxz --build "$root" "$work/$package" > /dev/null
 cp --no-preserve=all "$work/$package" "$output/$package"
 echo "$output/$package"
+
+# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE both provide, and
+# rpmbuild adds the glibc and libstdc++ versions it reads from the files themselves.
+rpmtop=$work/rpm
+mkdir -p "$rpmtop/SPECS" "$rpmtop/RPMS"
+icu=$(for n in 78 77 76 75 74 73 72 71 70; do printf 'libicuuc.so.%s()(64bit) or ' "$n"; done)
+cat > "$rpmtop/SPECS/killerscan.spec" <<EOF
+Name: killerscan
+Version: $version
+Release: 1
+Summary: Network scanner with device details, topology and history
+License: GPL-3.0-only
+URL: https://killerscan.net
+ExclusiveArch: x86_64
+AutoReqProv: yes
+%global __provides_exclude_from ^/opt/KillerScan/.*\$
+%global __requires_exclude ^lib(SkiaSharp|HarfBuzzSharp)\\\\.so.*\$
+%global debug_package %{nil}
+%global __strip /bin/true
+%global __brp_strip /bin/true
+%global __os_install_post %{nil}
+Requires: ca-certificates
+Requires: (${icu% or })
+Requires: libssl.so.3()(64bit), libfontconfig.so.1()(64bit), libX11.so.6()(64bit), libICE.so.6()(64bit), libSM.so.6()(64bit)
+Requires: libXcursor.so.1()(64bit), libXext.so.6()(64bit), libXfixes.so.3()(64bit), libXi.so.6()(64bit), libXrandr.so.2()(64bit)
+Requires: libxkbcommon.so.0()(64bit), libwayland-client.so.0()(64bit), libwayland-cursor.so.0()(64bit)
+Recommends: liberation-fonts, iputils, openssh-clients, xdg-utils
+
+%description
+KillerScan finds the devices on a network and shows their addresses, names,
+vendors, types and open ports. It draws the network as a map, watches devices,
+keeps scan history and has ping and SSH terminals.
+
+The killerscan command scans from a terminal or a script.
+
+%install
+cp -a "$root/opt" "$root/usr" %{buildroot}/
+
+%files
+%defattr(-,root,root,-)
+/opt/KillerScan
+/usr/bin/killerscan
+/usr/share/applications/KillerScan.desktop
+/usr/share/icons/hicolor/256x256/apps/killerscan.png
+%doc /usr/share/doc/killerscan
+EOF
+rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killerscan.spec" > "$work/rpm.log" 2>&1 \
+    || { cat "$work/rpm.log" >&2; exit 1; }
+rpm=killerscan-${version}-1.x86_64.rpm
+cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
+echo "$output/$rpm"
+
+# The tarball is one KillerScan folder: the app, its libraries, the menu entry, the icon and the notices.
+# It needs no installing; ./KillerScan starts it where it was unpacked.
+tree=$work/tar/KillerScan
+mkdir -p "$tree"
+cp -a "$app/." "$tree/"
+cp -a "$root/usr/share/applications/KillerScan.desktop" "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png" "$tree/"
+cp -a "$doc" "$tree/doc"
+tarball=killerscan-${version}-linux-x86_64.tar.gz
+tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" KillerScan
+cp --no-preserve=all "$work/$tarball" "$output/$tarball"
+echo "$output/$tarball"

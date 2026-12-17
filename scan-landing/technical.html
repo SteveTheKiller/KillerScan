@@ -175,13 +175,13 @@
 <tr><td data-i18n="tk_13">Service discovery</td><td data-i18n="tk_14">mDNS and SSDP over raw <code>UdpClient</code> multicast sockets. The underlying network packets are built and read by hand.</td></tr>
 <tr><td data-i18n="tk_15">Vendor data</td><td data-i18n="tk_16">Full IEEE manufacturer database (about 59,000 entries across MA-L, MA-M, and MA-S) built into the app</td></tr>
 <tr><td data-i18n="tk_license">License</td><td data-i18n="tk_license_d">The app is licensed under GPLv3. KillerScan.Engine, the scanning engine behind it, is licensed under the Mozilla Public License 2.0.</td></tr>
-<tr><td data-i18n="tk_17">Packaging</td><td data-i18n="tk_18">On Windows, a single executable: install it for your user account, install it for every account on the PC, or run it portable. On Linux, a 64-bit .deb package that installs in /opt/KillerScan, for Ubuntu 22.04, Debian 12 and newer.</td></tr>
+<tr><td data-i18n="tk_17">Packaging</td><td data-i18n="tk_18">On Windows, a single executable: install it for your user account, install it for every account on the PC, or run it portable. On Linux, 64-bit .deb and .rpm packages that install in /opt/KillerScan, for Ubuntu 22.04, Debian 12, Fedora, openSUSE and newer, and a .tar.gz that runs from any folder.</td></tr>
 </table>
 </div>
 
 <div class="tech-sec" id="install">
 <h2 data-i18n="tk_19">Install &amp; data</h2>
-<p data-i18n="tk_20">On Windows, KillerScan is a single .exe. Put it anywhere and run it as is, or use the built-in installer. On Linux, install the .deb package, which puts the program in /opt/KillerScan.</p>
+<p data-i18n="tk_20">On Windows, KillerScan is a single .exe. Put it anywhere and run it as is, or use the built-in installer. On Linux, install the .deb or .rpm package, which puts the program in /opt/KillerScan, or unpack the .tar.gz and run KillerScan from its folder.</p>
 <p data-i18n="tk_20_p2">On Windows, run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors. On Linux, install it with <code>sudo apt install ./KillerScan-linux-amd64.deb</code> and remove it with <code>sudo apt remove killerscan</code>.</p>
 <p data-i18n="tk_20_p3">On Windows, installation also adds KillerScan to PATH, so a newly opened terminal can run <code>killerscan</code> from any folder. When you run it from outside its installed location, a <b>PORTABLE</b> link appears in the status bar; click it to install. On Linux, the package puts <code>killerscan</code> in /usr/bin, and settings and data live in ~/.config/KillerScan and ~/.local/share/KillerScan.</p>
 </div>
