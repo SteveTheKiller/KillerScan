@@ -33,16 +33,18 @@ install -m 644 "$source/LICENSE" "$doc/copyright"
 install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$doc/"
 packages=${NUGET_PACKAGES:-$HOME/.nuget/packages}
 for part in skiasharp.nativeassets.linux harfbuzzsharp.nativeassets.linux runtime.linux-x64.microsoft.dotnet.ilcompiler; do
-    used=$(grep -oiP "\"$part/\K[^\"]+(?=\": *\{)" "$source/Linux/obj/project.assets.json" | head -1)
-    # The compiler is fetched beside the project's own packages, so its version is not always listed there.
-    [ -n "$used" ] || used=$(ls "$packages/$part" | sort -V | tail -1)
+    # A library is listed as "name/version"; the compiler, fetched beside them, as "name": "version".
+    used=$(grep -oiP "\"$part(/\K[^\"]+(?=\": *\{)|\": *\"\K[^\"]+)" "$source/Linux/obj/project.assets.json" | head -1 || true)
+    # The notices must be the ones of the version that was built, never another cached one.
+    [ -n "$used" ] && [ -d "$packages/$part/$used" ] || { echo "The $part version that was built was not found." >&2; exit 1; }
     for notice in "$packages/$part/$used"/LICENSE* "$packages/$part/$used"/THIRD-PARTY-NOTICES*; do
         [ ! -f "$notice" ] || install -m 644 "$notice" "$doc/$part-$(basename "$notice")"
     done
 done
 
 # Avalonia's packages name the MIT license without carrying its text, so it is written out with their copyright line.
-avalonia=$(sed -n 's:.*<copyright>\(.*\)</copyright>.*:\1:p' "$packages"/avalonia/*/avalonia.nuspec | tail -1)
+avalonia_used=$(grep -oiP '"avalonia/\K[^"]+(?=": *\{)' "$source/Linux/obj/project.assets.json" | head -1 || true)
+avalonia=$(sed -n 's:.*<copyright>\(.*\)</copyright>.*:\1:p' "$packages/avalonia/$avalonia_used/avalonia.nuspec" 2>/dev/null || true)
 [ -n "$avalonia" ] || { echo "Avalonia's copyright line was not found." >&2; exit 1; }
 { printf 'Avalonia\nThe MIT License (MIT)\n%s\n\n' "$avalonia"; sed -n '/^Permission is hereby granted/,$p' "$doc/skiasharp.nativeassets.linux-LICENSE.txt"; } > "$doc/avalonia-LICENSE.txt"
 
