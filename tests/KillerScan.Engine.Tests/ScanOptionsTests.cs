@@ -161,18 +161,26 @@ internal static class ScanOptionsTests
         private readonly CancellationTokenSource _stop = new();
         private readonly System.Collections.Concurrent.ConcurrentBag<TcpClient> _clients = new();
         private int _requests;
-        public int Port => 80;
+        // 8080 is a scanned web port that Linux lets an ordinary account listen on; 80 needs root there.
+        public int Port => 8080;
         public int Requests => Volatile.Read(ref _requests);
 
         public HttpFixture()
         {
-            // Own the first HTTP candidate so another local service cannot supply the result.
+            // Port 80 is fingerprinted before 8080, so a local service there would supply the result.
+            using (var probe = new TcpClient())
+            {
+                bool taken;
+                try { taken = probe.ConnectAsync(IPAddress.Loopback, 80).Wait(500) && probe.Connected; }
+                catch (AggregateException) { taken = false; }
+                if (taken) throw new InvalidOperationException("The scan options fixture needs loopback port 80 to be free.");
+            }
             _listener = new TcpListener(IPAddress.Loopback, Port) { ExclusiveAddressUse = true };
             try { _listener.Start(); }
             catch (SocketException ex)
             {
                 _listener.Stop();
-                throw new InvalidOperationException("The scan options fixture requires exclusive loopback port 80.", ex);
+                throw new InvalidOperationException("The scan options fixture requires exclusive loopback port 8080.", ex);
             }
             _ = Accept();
         }
