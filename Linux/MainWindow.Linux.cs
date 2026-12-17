@@ -69,8 +69,8 @@ public partial class MainWindow
     private void Report()
     {
         App.Mark("window open");
-        Avalonia.Threading.DispatcherTimer.RunOnce(() => { App.Mark("3 s later"); GC.Collect(2, GCCollectionMode.Aggressive, true, true); App.Mark("after collecting"); }, TimeSpan.FromSeconds(3));
-        Console.WriteLine($"OPEN {(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds:0} ms");
+        if (App.Args.Contains("--times"))
+            Avalonia.Threading.DispatcherTimer.RunOnce(() => { App.Mark("3 s later"); GC.Collect(2, GCCollectionMode.Aggressive, true, true); App.Mark("after collecting"); }, TimeSpan.FromSeconds(3));
         var work = _scanWorkspace!;
         if (App.Args.Contains("--max")) WindowState = WindowState.Maximized;
         if (App.Option("tabs") is { } tabs) SetTabPlacement(tabs != "top");

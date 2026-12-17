@@ -10,7 +10,12 @@ namespace KillerScan;
 public partial class App : Application
 {
     internal static string[] Args = [];
-    internal static void Mark(string what) { if (Args.Contains("--times")) Console.WriteLine($"{(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds,6:0} ms {GC.GetTotalMemory(false) / 1048576,4} MB managed  {what}"); }
+    internal static void Mark(string what)
+    {
+        if (!Args.Contains("--times")) return;
+        using var self = System.Diagnostics.Process.GetCurrentProcess();
+        Console.WriteLine($"{(DateTime.Now - self.StartTime).TotalMilliseconds,6:0} ms {GC.GetTotalMemory(false) / 1048576,4} MB managed  {what}");
+    }
     internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
     internal static bool IsPortable() => false;
     // DoNotVerify for the reason in AppDataFolder.cs: a new account has no .config yet.
@@ -20,8 +25,19 @@ public partial class App : Application
     internal static string? GetSetting(string name) => Settings.Value.GetValueOrDefault(name);
     internal static void SetSetting(string name, string value)
     {
-        Settings.Value[name] = value;
-        try { Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!); File.WriteAllText(SettingsPath, JsonSerializer.Serialize(Settings.Value)); } catch { }
+        lock (Settings)
+        {
+            Settings.Value[name] = value;
+            // Written beside the file and moved over it, so a crash mid-write leaves the old settings intact.
+            string temp = SettingsPath + ".tmp";
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+                File.WriteAllText(temp, JsonSerializer.Serialize(Settings.Value));
+                File.Move(temp, SettingsPath, overwrite: true);
+            }
+            catch { try { File.Delete(temp); } catch { } }
+        }
     }
 
     /// <summary>One ink piece on its own, to compare against the same piece drawn by WPF.</summary>
@@ -45,9 +61,18 @@ public partial class App : Application
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)
         {
-            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
-            ThemeManager.Apply(theme);
-            if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
+            // An unknown name is ignored with a note, so a typo starts the app as usual.
+            if (name == "98SE" || Enum.TryParse<Theme>(name, out _))
+            {
+                var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
+                ThemeManager.Apply(theme);
+                if (Option("accent") is { } accent)
+                {
+                    if (Enum.TryParse<Accent>(accent, out var picked)) ThemeManager.ApplyAccent(theme, picked);
+                    else Console.Error.WriteLine($"Unknown accent: {accent}");
+                }
+            }
+            else Console.Error.WriteLine($"Unknown theme: {name}");
         }
         Mark("theme");
         KillerFamily.Compat.TreeExtensions.TrackInput();
@@ -61,7 +86,12 @@ public partial class App : Application
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/Controls/Controls.xaml")));
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/AppStyles.xaml")));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
-        if (Option("lang") is { } lang) SetSetting("Locale", Enum.GetValues<Locale>().First(l => (LocaleManager.FileFor(l) ?? "en-US") == lang).ToString());
+        if (Option("lang") is { } lang)
+        {
+            var match = Enum.GetValues<Locale>().Where(l => (LocaleManager.FileFor(l) ?? "en-US") == lang).ToList();
+            if (match.Count > 0) SetSetting("Locale", match[0].ToString());
+            else Console.Error.WriteLine($"Unknown language: {lang}");
+        }
         LocaleManager.Initialize();
         LayoutDirection.Install();
         Mark("styles and strings");
