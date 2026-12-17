@@ -154,10 +154,13 @@ public class Popup : Avalonia.Controls.Primitives.Popup
     }
     public bool AllowsTransparency { get => true; set { } }
     public bool StaysOpen { get => !IsLightDismissEnabled; set => IsLightDismissEnabled = !value; }
+    /// <summary>Avalonia's popups open at once, so the animation is kept and read back only.</summary>
+    public PopupAnimation PopupAnimation { get; set; }
     public new CustomPopupPlacementCallback? CustomPopupPlacementCallback { get; set { field = value; base.CustomPopupPlacementCallback = CustomPlacement.Wrap(value, () => PlacementTarget); } }
 }
 
 public enum PopupPrimaryAxis { None, Horizontal, Vertical }
+public enum PopupAnimation { None, Fade, Slide, Scroll }
 /// <summary>A place worked out by the app: the popup's top-left from the target's, in device pixels.</summary>
 public readonly record struct CustomPopupPlacement(Point Point, PopupPrimaryAxis PrimaryAxis);
 public delegate CustomPopupPlacement[] CustomPopupPlacementCallback(Size popupSize, Size targetSize, Point offset);

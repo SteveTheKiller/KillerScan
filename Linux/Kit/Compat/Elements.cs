@@ -38,4 +38,8 @@ namespace KillerFamily.Compat
         }
     }
 }
-namespace System.Windows.Automation { public sealed class ElementNotEnabledException() : InvalidOperationException("The element is not enabled."); }
+namespace System.Windows.Automation
+{
+    public sealed class ElementNotEnabledException() : InvalidOperationException("The element is not enabled.");
+    public sealed class ElementNotAvailableException() : InvalidOperationException("The element is not available.");
+}

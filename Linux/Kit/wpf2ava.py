@@ -7,19 +7,21 @@ from xml.sax.saxutils import escape, quoteattr
 KIT=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.dirname(os.path.dirname(KIT)); OUT=os.path.join(SRC,'Linux','gen')
 auto=collections.Counter(); dropped=collections.Counter(); hand=collections.Counter()
 HEAD='xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:KillerFamily.Compat" xmlns:s="using:System.Windows" xmlns:controls="using:KillerScan.Controls" xmlns:svc="using:KillerScan.Services" xmlns:local="using:KillerScan.Shell" xmlns:kfc="using:KillerFamily.Controls" xmlns:icons="using:KillerScan.Controls" xmlns:theme="using:KillerFamily.Theming" xmlns:kl="using:KillerFamily.Layout" xmlns:a11y="using:KillerFamily.Accessibility"'
-TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decimal','TimeSpan','Uri','Object')},'sys:Double':'x:Double','sys:Boolean':'x:Boolean','sys:String':'x:String','Visibility':'s:Visibility','x:Null':'c:NullResource',
+TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decimal','TimeSpan','Uri','Object')},'sys:Double':'x:Double','sys:Boolean':'x:Boolean','sys:String':'x:String','Visibility':'s:Visibility','BooleanToVisibilityConverter':'c:BooleanToVisibilityConverter','x:Null':'c:NullResource',
  'DropShadowEffect':'DropShadowDirectionEffect','a11y:Glyph':'TextBlock','ContextMenu':'c:ContextMenu','MenuItem':'c:MenuItem','Popup':'c:Popup','Control':'TemplatedControl','Grid':'c:Grid','kl:UnclippedGrid':'c:Grid','controls:PickerBorder':'controls:PickerBorder','icons:AppIcon':'controls:AppIcon'}
 DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptions.EdgeMode','RecognizesAccessKey','po:Freeze','ColorInterpolationMode','SnapsToDevicePixels','AlternationCount','VirtualizingPanel.ScrollUnit','TextOptions.TextFormattingMode','TextOptions.TextRenderingMode',
  'ToolTipService.ShowDuration','SelectionOpacity','CanContentScroll','ScrollViewer.CanContentScroll','KeyboardNavigation.DirectionalNavigation','FocusVisualStyle',
- 'Stretch@ImageBrush','ViewportUnits','ViewboxUnits','KeyboardNavigation.TabIndex','WindowStyle','ResizeMode','mc:Ignorable','RenderOptions.BitmapScalingMode','HorizontalContentAlignment@ListBox','LineStackingStrategy','QueryCursor','AutomationProperties.LiveSetting','RenderingBias','RenderOptions.ClearTypeHint','PanningMode'}
+ 'Stretch@ImageBrush','ViewportUnits','ViewboxUnits','KeyboardNavigation.TabIndex','WindowStyle','ResizeMode','mc:Ignorable','RenderOptions.BitmapScalingMode','HorizontalContentAlignment@ListBox','LineStackingStrategy','QueryCursor','AutomationProperties.LiveSetting','RenderingBias','RenderOptions.ClearTypeHint','PanningMode',
+ 'VirtualizingPanel.IsVirtualizing','VirtualizingPanel.VirtualizationMode','KeyboardNavigation.ControlTabNavigation'}
 # WPF events Avalonia has no match for: hooked up in a generated C# file, so the handlers keep their signatures.
-EVENTS={'MouseWheel','MouseLeftButtonDown','MouseLeftButtonUp','ToolTipOpening','MouseDoubleClick','PreviewKeyDown','DragDelta','DragCompleted','ContextMenuOpening','PreviewMouseRightButtonDown','PreviewMouseLeftButtonDown','PreviewMouseWheel','MouseRightButtonDown','Checked','Unchecked','MouseMove','PreviewMouseMove','PreviewMouseLeftButtonUp','LostMouseCapture','PreviewMouseDown','MouseRightButtonUp'}
+EVENTS={'MouseWheel','MouseLeftButtonDown','MouseLeftButtonUp','ToolTipOpening','MouseDoubleClick','PreviewKeyDown','DragDelta','DragCompleted','ContextMenuOpening','PreviewMouseRightButtonDown','PreviewMouseLeftButtonDown','PreviewMouseWheel','MouseRightButtonDown','Checked','Unchecked','MouseMove','PreviewMouseMove','PreviewMouseLeftButtonUp','LostMouseCapture','PreviewMouseDown','MouseRightButtonUp','GotKeyboardFocus','LostKeyboardFocus','PreviewKeyUp','MouseDown','MouseUp','Drop','DragOver','DragEnter','DragLeave'}
 events=[]; ROW='x:Object'; rowtype=[ROW]; LATE_BOUND=set(); OWN_HINTS=set()   # configure() fills these in
 REN={'Panel.ZIndex':'ZIndex','ToolTip':'ToolTip.Tip','SelectionTextBrush':'SelectionForegroundBrush','Viewport':'DestinationRect','ToolTipService.InitialShowDelay':'ToolTip.ShowDelay',
- 'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','ButtonBase.Click':'Button.Click'}
+ 'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','AllowDrop':'DragDrop.AllowDrop','StrokeStartLineCap':'StrokeLineCap','StrokeEndLineCap':None,'ButtonBase.Click':'Button.Click'}
 PSEUDO={('IsMouseOver','True'):':pointerover',('IsPressed','True'):':pressed',('IsEnabled','False'):':disabled',('IsSelected','True'):':selected',('IsKeyboardFocusWithin','True'):':focus-within',
  ('AlternationIndex','1'):':nth-child(even)',('SortDirection','{x:Static cm:ListSortDirection.Ascending}'):':sortascending',('SortDirection','{x:Static cm:ListSortDirection.Descending}'):':sortdescending',
- ('SortDirection','Ascending'):':sortascending',('SortDirection','Descending'):':sortdescending',('IsFocused','True'):':focus',('IsKeyboardFocused','True'):':focus',('DisplayIndex','0'):':nth-child(1)',('IsDragging','True'):':pressed',('IsChecked','True'):':checked',('IsHighlighted','True'):':selected',('IsDropDownOpen','True'):':dropdownopen'}
+ ('SortDirection','Ascending'):':sortascending',('SortDirection','Descending'):':sortdescending',('IsFocused','True'):':focus',('IsKeyboardFocused','True'):':focus',('DisplayIndex','0'):':nth-child(1)',('IsDragging','True'):':pressed',('IsChecked','True'):':checked',('IsHighlighted','True'):':selected',('IsDropDownOpen','True'):':dropdownopen',
+ ('HasItems','False'):':empty',('HasItems','True'):':not(:empty)'}
 COMPACT='{Binding Tag, ElementName=RootBorder}'
 # What a keyed style's data triggers watch, bound on the element that uses the style.
 WATCH={'PickerName':{'c:Wpf.On':'{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}','c:Wpf.Switch':'{Binding IsFolder}'},'PickerMeta':{'c:Wpf.On':'{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}'}}
@@ -49,10 +51,14 @@ def attr(tag,k,v):
     """One WPF attribute -> (name, value) or None when dropped."""
     if k.startswith('xmlns'): return None
     if k.startswith(('kl:','snap:','theme:Bevel')) or k in DROP_ATTR or f'{k}@{tag}' in DROP_ATTR: dropped[k]+=1; return None
+    # WPF's routed editing commands: the text field card fills its own tiles as it opens.
+    if k=='Command' and v.startswith('ApplicationCommands.'): dropped['routed editing command']+=1; return None
+    # A slider's or scroll bar's paging commands: Avalonia's range controls page from their track themselves.
+    if k=='Command' and re.match(r'(Slider|ScrollBar)\.\w+$',v): dropped['range command']+=1; return None
     auto['attributes']+=1
     v=val(v)
     if k=='x:Name' and (tag.startswith('DataGrid') and tag.endswith('Column') or tag.endswith(('Transform','Definition'))): return None
-    if v.startswith('{Binding'): v=v.replace('Binding IsMouseOver','Binding IsPointerOver').replace('Binding ActualWidth','Binding Bounds.Width')
+    if v.startswith('{Binding'): v=v.replace('Binding IsMouseOver','Binding IsPointerOver').replace('Binding ActualWidth','Binding Bounds.Width').replace('Binding ViewportWidth','Binding Viewport.Width').replace('Binding ViewportHeight','Binding Viewport.Height')
     if k=='Visibility':
         if v.startswith('{Binding'): return 'IsVisible',v.replace('Binding Visibility','Binding IsVisible')
         return ('c:Wpf.Visibility',v) if v.startswith('{') else ('IsVisible',str(v=='Visible'))
@@ -62,6 +68,9 @@ def attr(tag,k,v):
     if v=='Consolas': return k,'{DynamicResource MonoFont}'
     if k in('Height','Width') and v=='Auto' and not tag.endswith('Definition'): v='NaN'
     if k=='TextDecorations' and v=='None': v='{x:Null}'
+    if k=='DisplayMemberPath': return 'DisplayMemberBinding','{Binding %s}'%v
+    # A list's Extended is Avalonia's Multiple; a DataGrid keeps Extended, which is its own name for it.
+    if k=='SelectionMode' and v=='Extended' and tag!='DataGrid': v='Multiple'
     if k=='Cursor': v={'SizeWE':'SizeWestEast','SizeNS':'SizeNorthSouth','SizeNWSE':'BottomRightCorner','SizeNESW':'BottomLeftCorner'}.get(v,v)
     if tag=='LinearGradientBrush' and k in('StartPoint','EndPoint') : v=point(v)
     k2=REN.get(k,k)
@@ -113,6 +122,43 @@ def trigger(t,root,nm):
         groups.setdefault(f'{root}{sel}'+(f' /template/ {nm[tn].replace(":","|")}#{tn}' if tn else ''),[]).append(x)
     auto['triggers']+=1
     return [El('Style',{'Selector':k},v) for k,v in groups.items()]
+def data_triggers(trigs,root):
+    """DataTemplate.Triggers -> a class bound on the template's root for each thing a trigger watches, and styles under
+    the root in the triggers' order, so a later trigger wins as it does in WPF."""
+    if not isinstance(root,El): raise SystemExit('wpf2ava: data triggers on a hand-written template')
+    name=root.a.get('x:Name') or root.a.setdefault('x:Name','TemplateRoot')
+    st=[]; types={}
+    def walk(x):
+        if not isinstance(x,El): return
+        if x.a.get('x:Name'): types[x.a['x:Name']]=x.tag
+        for k in x.ch: walk(k)
+    walk(root)
+    def typed(n): return types[n].replace(':','|')+'#'+n   # a setter needs its element's type to find the property
+    for t in trigs:
+        conds=[t] if t.tagName=='DataTrigger' else [c for g in kids(t) if g.tagName.endswith('.Conditions') for c in kids(g)]
+        sel=typed(name)
+        for c in conds:
+            b=c.getAttribute('Binding'); v=c.getAttribute('Value')
+            over=re.match(r'\{Binding (IsMouseOver|IsPointerOver), ElementName=(\w+)\}$',b)
+            if over and over.group(2)==name and v=='True': sel+=':pointerover'; continue
+            path=re.match(r'\{Binding ([\w.]+)\}$',b)
+            bound=path and {'True':'{Binding %s}','False':'{Binding !%s}','{x:Null}':'{Binding %s, Converter={x:Static ObjectConverters.IsNull}}'}.get(v)
+            if not bound: raise SystemExit('wpf2ava: no rule for the data trigger on %s = %s'%(b,v))
+            k='dt-'+re.sub(r'[^A-Za-z0-9]','',path.group(1)+v)
+            root.a['Classes.'+k]=bound%path.group(1); sel+='.'+k
+        groups=collections.OrderedDict()
+        for s in kids(t):
+            if s.tagName!='Setter': continue
+            x=setter(s)
+            if x is None: continue
+            tn=s.getAttribute('TargetName')
+            groups.setdefault(sel+(' '+typed(tn) if tn and tn!=name else ''),[]).append(x)
+        auto['triggers']+=1
+        st+=[El('Style',{'Selector':k},v) for k,v in groups.items()]
+    themed_visibility([root],st)
+    own=[k for k in root.ch if isinstance(k,El) and k.tag==root.tag+'.Styles']
+    if own: own[0].ch+=st
+    else: root.ch.append(El(root.tag+'.Styles',{},st))
 def themed_visibility(ch,st):
     """A part whose visibility one trigger takes from the theme uses c:Wpf.Visibility for its start value and in every
     other trigger too. With IsVisible in some of them the part would stay as the first trigger left it."""
@@ -197,7 +243,20 @@ def textcolumn(e):
     out['SortMemberPath']=path; auto['elements']+=1
     dt={'x:DataType':ROW} if es else {}
     return El('DataGridTemplateColumn',out,[El('DataGridTemplateColumn.CellTemplate',{},[El('DataTemplate',dt,[El('TextBlock',tb,inner)])])])
-unnamed=[0]
+def in_slider(e):
+    """Inside a Slider's control template."""
+    while e.parentNode.nodeType==e.ELEMENT_NODE:
+        e=e.parentNode
+        if e.tagName=='ControlTemplate': return ttype(e.getAttribute('TargetType'))=='Slider'
+    return False
+unnamed=[0]; tevents=[]   # events inside data templates: (name, type, event, handler)
+def in_data_template(e):
+    """Inside a data template, and not in a control template or style within it."""
+    while e.parentNode.nodeType==e.ELEMENT_NODE:
+        e=e.parentNode
+        if e.tagName in('ControlTemplate','Style'): return False
+        if e.tagName=='DataTemplate': return True
+    return False
 def inner(e):
     """Inside a template or a style, where code cannot reach an element by name."""
     while e.parentNode.nodeType==e.ELEMENT_NODE:
@@ -218,6 +277,10 @@ def conv(e,intemplate=False):
     auto['elements']+=1
     a={}
     for k,v in e.attributes.items():
+        if k in EVENTS and in_data_template(e):   # each copy is hooked as it joins the page
+            n=e.getAttribute('x:Name')
+            if not n: unnamed[0]+=1; n=a['x:Name']=f'Unnamed{unnamed[0]}'
+            a['c:Wpf.Hook']=n; tevents.append((n,TYPES.get(tag,tag),k,v)); auto['events']+=1; continue
         if k in EVENTS and not e.getAttribute('x:Name') and e.parentNode.nodeType==e.ELEMENT_NODE:
             if inner(e): dropped['event on an unnamed element']+=1; continue
             if 'x:Name' not in a: unnamed[0]+=1; a['x:Name']=f'Unnamed{unnamed[0]}'
@@ -234,13 +297,19 @@ def conv(e,intemplate=False):
     if tag=='Line': a={'StartPoint':a.pop('X1')+','+a.pop('Y1'),'EndPoint':a.pop('X2')+','+a.pop('Y2'),'StrokeThickness':'1',**a}
     if 'RenderTransform' in a or any(k.tagName.endswith('.RenderTransform') for k in kids(e)): a['RenderTransformOrigin']='0%,0%'
     if tag=='ItemsPresenter': a.setdefault('Name','PART_ItemsPresenter'); a.setdefault('ItemsPanel','{TemplateBinding ItemsPanel}')
+    # WPF's TextBlock.Text starts empty and Avalonia's starts null; code that reads a named one keeps WPF's.
+    if tag=='TextBlock' and e.getAttribute('x:Name') and 'Text' not in a and not ''.join(n.toxml() for n in e.childNodes).strip():
+        a['Text']=''; auto['empty text']+=1
+    if tag=='Track' and 'Value' not in a and in_slider(e):   # WPF's Track follows its slider by itself
+        a.update({'Minimum':'{TemplateBinding Minimum}','Maximum':'{TemplateBinding Maximum}','Value':'{TemplateBinding Value, Mode=TwoWay}'})
     if hk=='ResizeGripDots': a['Cursor']='BottomRightCorner'
     outer=rowtype[0]
     if hk in ROWS: rowtype[0]=ROWS[hk]
     if e.getAttribute('ItemsSource') in ROWS: rowtype[0]=ROWS[e.getAttribute('ItemsSource')]
-    ch=[]; own=tag.split('.')[0].replace('a11y:Glyph','TextBlock').replace('Hyperlink','c:Hyperlink')
+    ch=[]; own=tag.split('.')[0].replace('a11y:Glyph','TextBlock').replace('Hyperlink','c:Hyperlink'); dtrig=[]
     for k in kids(e):
         n=k.tagName
+        if n=='DataTemplate.Triggers': dtrig=kids(k); continue
         if n=='Thumb' and 'HeaderGripper' in k.getAttribute('x:Name'): dropped['header gripper (built in)']+=1; continue
         if n in('DataGrid.Template','DataGrid.Resources','ListBox.Resources','ContentPresenter.Resources','Canvas.Resources','WindowChrome.WindowChrome'): dropped[n]+=1; continue
         if n.endswith('.ItemContainerStyle'): ch.append(El(own+'.ItemContainerTheme',{},[style(kids(k)[0],key='inline')])); continue
@@ -260,13 +329,19 @@ def conv(e,intemplate=False):
         # A PickerBorder is no Border here, so what WPF writes as Border.Effect has to name its own class.
         if tag=='controls:PickerBorder' and n.startswith('Border.'): r.tag=tag+n[6:]
         if r: ch.append(r)
+    if tag=='Track':
+        for c in ch:
+            if isinstance(c,El) and c.tag in('Track.DecreaseRepeatButton','Track.IncreaseRepeatButton'): c.tag=c.tag.replace('RepeatButton','Button')
     if a.pop('ContentSource',None)=='Header': a['Content']='{TemplateBinding Header}'; a['ContentTemplate']='{TemplateBinding HeaderTemplate}'
     if tag=='ContentPresenter' and intemplate:
         a.setdefault('Content','{TemplateBinding Content}'); a.setdefault('ContentTemplate','{TemplateBinding ContentTemplate}')
     if tag=='a11y:Glyph': a['AutomationProperties.AccessibilityView']='Raw'
+    if dtrig: data_triggers(dtrig,next(c for c in ch if isinstance(c,El)))
     if tag=='DataTemplate': a.pop('DataType',None); a.setdefault('x:DataType',rowtype[0])
     rowtype[0]=outer
     if a.get('x:Name') in LATE_BOUND: a['x:CompileBindings']='False'
+    # The page's own members: compiled, the binding would look on Avalonia's UserControl instead of the page.
+    if any('AncestorType=UserControl}' in v for v in a.values()): a['x:CompileBindings']='False'
     if tag=='DataGrid': tag='c:SharedDataGrid'
     if tag in('TextBox','PasswordBox'): tag='c:'+tag
     if tag=='Hyperlink': return El('InlineUIContainer',{},[El('c:Hyperlink',a,ch,val(text(e)) if not ch else '')])
@@ -316,7 +391,8 @@ def load(p):
     return minidom.parseString(raw.encode('utf-8')).documentElement
 def write(p,s):
     p=os.path.join(OUT,p); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s)
-def dictionary(p,keys=None,dest=None):
+def dictionary(p,keys=None,dest=None,parts=()):
+    """parts names hand-written themes in Kit, such as Slider, for the controls whose WPF template Avalonia cannot take."""
     ch=[]
     root=load(p)
     # No combo here is typed into, so the dark one's edit field and the trigger that shows it stay behind.
@@ -330,7 +406,8 @@ def dictionary(p,keys=None,dest=None):
         ch.append(conv(k))
     extra=''
     if p=='Controls/Controls.xaml': extra=''.join(open(os.path.join(KIT,f+'.axaml.txt')).read() for f in('ScrollBar','Menus')); hand['lines in ScrollBar and Menus']+=extra.count('\n')
-    tail=open(os.path.join(KIT,'Scrolling.axaml.txt')).read() if extra else ''; hand['lines in Scrolling']+=tail.count('\n')
+    for f in parts: own=open(os.path.join(KIT,f+'.axaml.txt')).read(); extra+=own; hand['lines in '+f]+=own.count('\n')
+    tail=open(os.path.join(KIT,'Scrolling.axaml.txt')).read() if p=='Controls/Controls.xaml' else ''; hand['lines in Scrolling']+=tail.count('\n')
     write(dest or p.replace('.xaml','.axaml'),f'<ResourceDictionary {HEAD}>\n'+extra+''.join(c if isinstance(c,str) else c.out(1) for c in ch)+tail+'</ResourceDictionary>\n')
     return len(ch)
 # ---- What an app's translate.py calls ----------------------------------------------------------
@@ -374,10 +451,18 @@ def themes_and_languages():
     strings=[os.path.relpath(p,SRC).replace(os.sep,'/') for p in glob.glob(SRC+'/Strings/*.xaml')]
     run('languages (%d files)'%len(strings),lambda:[dictionary(p) for p in strings])
     write('ShippedLanguages.cs','// Generated from the Strings folder by wpf2ava.py.\nnamespace KillerScan.Services;\ninternal static class ShippedLanguages\n{\n    private static readonly HashSet<string> Own = ['+', '.join('"%s"'%os.path.basename(p)[:-5] for p in strings)+'];\n    internal static bool Ships(string? file) => file is null || Own.Contains(file);\n}\n')
-def hooks(p,ns,cls,init=False): write(p+'.Events.cs',f'// Generated from {p}.xaml by wpf2ava.py.\nnamespace {ns};\npublic partial class {cls}\n{{\n    private void HookEvents()\n    {{\n'+''.join(f'        {n}.{k} += {v};\n' for n,k,v in events)+'    }\n'+('    private void InitializeComponent() { InitializeComponent(true); HookEvents(); }\n' if init else '')+'}\n')
+def clr(tag):
+    """The C# name of a translated element's type."""
+    pre,_,name=tag.rpartition(':')
+    return (dict(re.findall(r'xmlns:(\w+)="using:([^"]+)"',HEAD))[pre] if pre else 'Avalonia.Controls')+'.'+name
+def hooks(p,ns,cls,init=False):
+    named=''.join(f'        {n}.{k} += {v};\n' for n,k,v in events)
+    held=''.join(f'        KillerFamily.Compat.Wpf.HookTemplate<{clr(t)}>(this, "{n}", x => {{ '+' '.join(f'x.{k} += {v};' for m,_,k,v in tevents if m==n)+' });\n'
+        for n,t in dict.fromkeys((n,t) for n,t,_,_ in tevents))
+    write(p+'.Events.cs',f'// Generated from {p}.xaml by wpf2ava.py.\nnamespace {ns};\npublic partial class {cls}\n{{\n    private void HookEvents()\n    {{\n'+named+held+'    }\n'+('    private void InitializeComponent() { InitializeComponent(true); HookEvents(); }\n' if init else '')+'}\n')
 def begin(p):
     """Reads one page or window and starts its own list of events."""
-    events.clear(); unnamed[0]=0
+    events.clear(); tevents.clear(); unnamed[0]=0
     return load(p+'.xaml')
 def control(e):
     """A translated page's text, under the compat layer's UserControl."""

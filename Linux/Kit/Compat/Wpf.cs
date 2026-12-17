@@ -66,11 +66,21 @@ public static class WpfExtensions
         public Window? MainWindow => (app.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow as Window;
         public object FindResource(object key) => app.TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());
     }
-    public static object? FindName(this Avalonia.Controls.Control scope, string name) => Avalonia.Controls.NameScopeExtensions.Find<object>(scope, name);
+    public static object? FindName(this Avalonia.Controls.Control scope, string name) =>
+        Registered.TryGetValue(scope, out var own) && own.TryGetValue(name, out var found) ? found : Avalonia.Controls.NameScopeExtensions.Find<object>(scope, name);
+
+    // Avalonia closes a window's name scope once its XAML has loaded, so a name given later in code
+    // is kept here, beside the element it was registered on, and FindName looks here first.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, Dictionary<string, object>> Registered = new();
+    public static void RegisterName(this Avalonia.Controls.Control scope, string name, object element) => Registered.GetOrCreateValue(scope)[name] = element;
+    public static void UnregisterName(this Avalonia.Controls.Control scope, string name) { if (Registered.TryGetValue(scope, out var own)) own.Remove(name); }
 
     public static object? TryFindResource(this IResourceHost host, object key) =>
         // WPF falls back to the application's resources even before the element is in a window.
         (host.TryFindResource(key, out var value) || Avalonia.Application.Current is { } app && app != host && app.TryFindResource(key, out value)) && value is not NullResource ? value : null;
+    /// <summary>WPF's FindResource on any element. Avalonia's own returns UnsetValue for an element not yet in a window;
+    /// this one is the closer match for a StyledElement, so the shared files get the application's value as in WPF.</summary>
+    public static object FindResource(this StyledElement element, object key) => TryFindResource(element, key) ?? throw new KeyNotFoundException(key.ToString());
 
     /// <summary>Follows a theme resource until the property is set to something else, as WPF does. An Avalonia binding
     /// would live on under the new value and write over it at the next theme change.</summary>
@@ -123,6 +133,12 @@ public static class WpfExtensions
         }
     }
 
+    extension(Dispatcher)
+    {
+        /// <summary>WPF's dispatcher for the calling thread. Avalonia has one UI dispatcher, and the shared files only ask from the UI thread.</summary>
+        public static Dispatcher CurrentDispatcher => Dispatcher.UIThread;
+    }
+
     public static void BeginInvoke(this Dispatcher dispatcher, Action action) => dispatcher.Post(action);
     public static void BeginInvoke(this Dispatcher dispatcher, Action action, DispatcherPriority priority) => dispatcher.Post(action, priority);
     public static DispatcherOperation BeginInvoke(this Dispatcher dispatcher, DispatcherPriority priority, Action action) => dispatcher.InvokeAsync(action, priority);
@@ -142,6 +158,7 @@ public class UserControl : Avalonia.Controls.UserControl
     protected static readonly MouseRoute MouseLeftButtonDownEvent = new("down", false, true), MouseLeftButtonUpEvent = new("up", false, true);
     // WPF falls back to the application's resources even before the control is in a window.
     protected object? TryFindResource(object key) => WpfExtensions.TryFindResource(this, key) ?? (Avalonia.Application.Current is { } app ? WpfExtensions.TryFindResource(app, key) : null);
+    public object FindResource(object key) => TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());
     public Transform? LayoutTransform
     {
         get => _scaled?.LayoutTransform;
@@ -170,6 +187,8 @@ public class TextBox : Avalonia.Controls.TextBox
     protected override Type StyleKeyOverride => typeof(Avalonia.Controls.TextBox);
     public TextBox() { FocusAdorner = NoAdorner; VerticalScrollBarVisibility = ScrollBarVisibility.Hidden; ScrollViewer.SetHorizontalScrollBarVisibility(this, ScrollBarVisibility.Hidden); }
     public void Select(int start, int length) { CaretIndex = start + length; SelectionStart = start; SelectionEnd = start + length; }
+    /// <summary>How many characters are selected, whichever way the selection was dragged.</summary>
+    public int SelectionLength { get => Math.Abs(SelectionEnd - SelectionStart); set => Select(Math.Min(SelectionStart, SelectionEnd), value); }
     public ScrollBarVisibility VerticalScrollBarVisibility { get => ScrollViewer.GetVerticalScrollBarVisibility(this); set => ScrollViewer.SetVerticalScrollBarVisibility(this, value); }
 }
 
@@ -202,8 +221,15 @@ public static class BindingOperations
     public static bool IsDataBound(AvaloniaObject target, AvaloniaProperty property) => Bound.TryGetValue(target, out var bound) && bound == property;
     public static void SetBinding(AvaloniaObject target, AvaloniaProperty property, Binding binding)
     {
-        var source = (AvaloniaObject)binding.Source!;
-        if (binding.Path is "ActualWidth" or "ActualHeight")   // here a part of Bounds, not a property of its own
+        var source = binding.RelativeSource != null ? target : (AvaloniaObject)binding.Source!;
+        if (binding.Converter is { } converter)
+        {
+            // One way through the converter, which gets the target's type and the parameter as WPF gives them.
+            var read = AvaloniaPropertyRegistry.Instance.FindRegistered(source, binding.Path) ?? property;
+            target.Bind(property, new Converted(source.GetObservable(read),
+                value => converter.Convert(value!, property.PropertyType, binding.ConverterParameter!, CultureInfo.CurrentCulture)));
+        }
+        else if (binding.Path is "ActualWidth" or "ActualHeight")   // here a part of Bounds, not a property of its own
         {
             bool width = binding.Path == "ActualWidth";
             target.Bind(property, source.GetObservable(Visual.BoundsProperty, at => (object?)(width ? at.Width : at.Height)));
@@ -218,6 +244,17 @@ public static class BindingOperations
         }
         Bound.AddOrUpdate(target, property);
     }
+
+    private sealed class Converted(IObservable<object?> inner, Func<object?, object?> map) : IObservable<object?>
+    {
+        public IDisposable Subscribe(IObserver<object?> observer) => inner.Subscribe(new Relay(observer, map));
+        private sealed class Relay(IObserver<object?> outer, Func<object?, object?> map) : IObserver<object?>
+        {
+            public void OnNext(object? value) => outer.OnNext(map(value));
+            public void OnError(Exception error) => outer.OnError(error);
+            public void OnCompleted() => outer.OnCompleted();
+        }
+    }
 }
 
 /// <summary>WPF builds a drawn shape from its fill, its line and its outline in one call.</summary>
@@ -231,10 +268,28 @@ public sealed class GeometryDrawing(IBrush? fill, Pen? line, Geometry? outline)
 }
 public static class ColorConverter { public static object ConvertFromString(string text) => Color.Parse(text); }
 
+/// <summary>WPF's BooleanToVisibilityConverter. A translated Visibility binding lands on IsVisible, which takes the bool as it is.</summary>
+public sealed class BooleanToVisibilityConverter : Avalonia.Data.Converters.IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        bool shown = value is true;
+        return targetType == typeof(Visibility) ? (shown ? Visibility.Visible : Visibility.Collapsed) : shown;
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is true || value is Visibility.Visible;
+}
+
 // ---- Collection views: one shared view per collection, as WPF's default view is ----
-public sealed class ListCollectionView(IEnumerable source) : IEnumerable
+public sealed class ListCollectionView(IEnumerable source) : IEnumerable, System.Collections.Specialized.INotifyCollectionChanged
 {
     internal DataGridCollectionView View { get; } = new(source);
+    public event System.Collections.Specialized.NotifyCollectionChangedEventHandler? CollectionChanged
+    {
+        add => ((System.Collections.Specialized.INotifyCollectionChanged)View).CollectionChanged += value;
+        remove => ((System.Collections.Specialized.INotifyCollectionChanged)View).CollectionChanged -= value;
+    }
     public Func<object, bool>? Filter { get => View.Filter; set => View.Filter = value; }
     public void Refresh() => View.Refresh();
     public IEnumerator GetEnumerator() => ((IEnumerable)View).GetEnumerator();
@@ -243,6 +298,26 @@ public sealed class ListCollectionView(IEnumerable source) : IEnumerable
     public List<string> LiveSortingProperties { get; } = [];
     public int Count => View.Count;
     public Sorts SortDescriptions => new(View);
+    public IDisposable DeferRefresh() => View.DeferRefresh();
+    public System.Globalization.CultureInfo Culture { get => View.Culture; set => View.Culture = value; }
+    /// <summary>One comparer for the whole row, as WPF's CustomSort; setting it replaces the sort descriptions.</summary>
+    public IComparer? CustomSort
+    {
+        get => _customSort;
+        set
+        {
+            _customSort = value;
+            View.SortDescriptions.Clear();
+            if (value != null) View.SortDescriptions.Add(DataGridSortDescription.FromComparer(Comparer<object>.Create(value.Compare)));
+        }
+    }
+    private IComparer? _customSort;
+    public Groups GroupDescriptions => new(View);
+    public sealed class Groups(DataGridCollectionView view)
+    {
+        public void Clear() => view.GroupDescriptions.Clear();
+        public void Add(PropertyGroupDescription group) => view.GroupDescriptions.Add(new DataGridPathGroupDescription(group.PropertyName));
+    }
     public sealed class Sorts(DataGridCollectionView view) : IEnumerable<SortDescription>
     {
         public IEnumerator<SortDescription> GetEnumerator() => view.SortDescriptions.Select(s => new SortDescription(s.PropertyPath ?? "", s.Direction)).ToList().GetEnumerator();
@@ -251,6 +326,8 @@ public sealed class ListCollectionView(IEnumerable source) : IEnumerable
         public void Add(SortDescription sort) => view.SortDescriptions.Add(DataGridSortDescription.FromPath(sort.PropertyName, sort.Direction));
     }
 }
+/// <summary>Groups rows by the value of one property.</summary>
+public sealed class PropertyGroupDescription(string propertyName) { public string PropertyName { get; } = propertyName; }
 public static class CollectionViewSource
 {
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, ListCollectionView> Views = new();
@@ -315,13 +392,18 @@ public sealed class Pen(IBrush brush, double thickness)
     private readonly Avalonia.Media.Pen _pen = new(brush, thickness);
     public static implicit operator Avalonia.Media.Pen?(Pen? pen) => pen?._pen;
     public PenLineJoin LineJoin { set => _pen.LineJoin = value; }
+    public IDashStyle? DashStyle { set => _pen.DashStyle = value; }
     // Avalonia has one cap for both ends and no triangle; a tapered end draws flat.
     public PenLineCap StartLineCap { set { if (value == PenLineCap.Round) _pen.LineCap = Avalonia.Media.PenLineCap.Round; } }
     public PenLineCap EndLineCap { set { if (value == PenLineCap.Round) _pen.LineCap = Avalonia.Media.PenLineCap.Round; } }
 }
 public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposable
 {
-    public void Dispose() => dc.Dispose();
+    public void Dispose()
+    {
+        while (_pushed.Count > 0) _pushed.Pop().Dispose();
+        dc.Dispose();
+    }
     private readonly Stack<Avalonia.Media.DrawingContext.PushedState> _pushed = [];
     public static implicit operator DrawingContext(Avalonia.Media.DrawingContext dc) => new(dc);
     public void DrawEllipse(IBrush? fill, Pen? pen, Point at, double rx, double ry) => dc.DrawEllipse(fill, (Avalonia.Media.Pen?)pen, at, rx, ry);
@@ -336,6 +418,13 @@ public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposab
         dc.PushOpacityMask(new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Avalonia.Media.Colors.Black, opacity), new Rect(-20000, -20000, 60000, 60000));
     public void DrawGlyphRun(IBrush brush, GlyphRun run) => dc.DrawGlyphRun(brush, run.Run);
     public void DrawText(Avalonia.Media.FormattedText text, Point at) => dc.DrawText(text, at);
+    public void DrawImage(IImage image, Rect area) => dc.DrawImage(image, area);
+    public void DrawDrawing(Avalonia.Media.Drawing drawing) => drawing.Draw(dc);
+    /// <summary>WPF sets scaling on a drawing group; Avalonia pushes it for what is drawn next, until Pop.</summary>
+    public void PushBitmapScaling(BitmapScalingMode mode) => _pushed.Push(dc.PushRenderOptions(new Avalonia.Media.RenderOptions
+    {
+        BitmapInterpolationMode = mode == BitmapScalingMode.NearestNeighbor ? Avalonia.Media.Imaging.BitmapInterpolationMode.None : Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality,
+    }));
     public void PushClip(Geometry clip) => _pushed.Push(dc.PushGeometryClip(clip));
     public void PushTransform(Transform transform) => _pushed.Push(dc.PushTransform(transform.Value));
     /// <summary>WPF maps the mask to whatever is drawn under it; Avalonia asks for the area.</summary>
@@ -355,20 +444,6 @@ public sealed class FigureContext(Avalonia.Media.StreamGeometryContext ctx) : ID
 
 public enum BitmapScalingMode { NearestNeighbor, HighQuality }
 public readonly record struct Int32Rect(int X, int Y, int Width, int Height);
-public enum PixelFormats { Bgra32, Pbgra32 }
-public sealed class WriteableBitmap(int width, int height, double dpiX, double dpiY, PixelFormats format, object? palette)
-{
-    private readonly Avalonia.Media.Imaging.WriteableBitmap _bitmap = new(new PixelSize(width, height), new Avalonia.Vector(dpiX, dpiY),
-        Avalonia.Platform.PixelFormats.Bgra8888, Avalonia.Platform.AlphaFormat.Unpremul);
-    public static implicit operator BitmapSource(WriteableBitmap b) => b._bitmap;
-    public void Freeze() { }
-    public void WritePixels(Int32Rect area, byte[] pixels, int stride, int offset)
-    {
-        using var buffer = _bitmap.Lock();
-        for (int y = 0; y < area.Height; y++)
-            System.Runtime.InteropServices.Marshal.Copy(pixels, offset + y * stride, buffer.Address + (area.Y + y) * buffer.RowBytes + area.X * 4, area.Width * 4);
-    }
-}
 public abstract record PathSegment { internal abstract void Draw(Avalonia.Media.StreamGeometryContext ctx); }
 public sealed record BezierSegment(Point First, Point Second, Point To, bool Stroked) : PathSegment
 { internal override void Draw(Avalonia.Media.StreamGeometryContext ctx) => ctx.CubicBezierTo(First, Second, To, Stroked); }

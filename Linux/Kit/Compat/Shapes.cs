@@ -48,6 +48,7 @@ namespace System.Windows.Automation.Peers
         protected virtual string GetNameCore() => Avalonia.Automation.AutomationProperties.GetName(owner) ?? "";
         protected virtual bool IsKeyboardFocusableCore() => owner.Focusable;
         public virtual object? GetPattern(PatternInterface pattern) => null;
+        public bool IsEnabled() => owner.IsEnabled;
     }
 }
 namespace KillerFamily.Compat
@@ -124,7 +125,31 @@ namespace KillerFamily.Compat
         }
         // Inside a control, the bare name ContextMenu is its own property rather than the type.
         extension(Avalonia.Controls.ContextMenu menu) { public AvaloniaProperty PlacementRectangleProperty => Avalonia.Controls.ContextMenu.PlacementRectProperty; }
-        extension(Rect) { public static Rect Union(Rect a, Rect b) => a.Union(b); }
+        extension(Rect)
+        {
+            public static Rect Union(Rect a, Rect b) => a.Union(b);
+            public static Rect Inflate(Rect rect, double x, double y) { rect.Inflate(x, y); return rect; }
+            /// <summary>Where two rects overlap, or an empty rect when they do not.</summary>
+            public static Rect Intersect(Rect a, Rect b) => a.Intersect(b);
+        }
+        // WPF's Rect changes in place, Avalonia's returns a new one. The calls with an Avalonia
+        // overload (Union and Intersect with a rect) cannot be caught here and would do nothing,
+        // so shared code uses the static Rect.Union and Rect.Intersect for those.
+        extension(ref Rect rect)
+        {
+            /// <summary>Grows each side by x and y, or shrinks for negatives; empty once a side goes below zero, as WPF's is.</summary>
+            public void Inflate(double x, double y)
+            {
+                double width = rect.Width + 2 * x, height = rect.Height + 2 * y;
+                rect = width < 0 || height < 0 ? default : new Rect(rect.X - x, rect.Y - y, width, height);
+            }
+            /// <summary>Grows to take in a point.</summary>
+            public void Union(Point point)
+            {
+                double left = Math.Min(rect.X, point.X), top = Math.Min(rect.Y, point.Y);
+                rect = new Rect(left, top, Math.Max(rect.Right, point.X) - left, Math.Max(rect.Bottom, point.Y) - top);
+            }
+        }
         extension(Avalonia.Controls.Control e)
         {
             public bool IsKeyboardFocusWithin => e.IsKeyboardFocusWithin_();

@@ -40,9 +40,27 @@ public sealed class Wpf : AvaloniaObject
     public static void SetFollow(StyledElement e, string? v) => e.SetValue(FollowProperty, v);
     public static string? GetFollow(StyledElement e) => e.GetValue(FollowProperty);
 
+    /// <summary>An element inside a data template whose WPF events the page handles. The page's generated HookEvents
+    /// registers what to hook under this name, and each copy of the element is hooked once, as it first joins the page.</summary>
+    public static readonly AttachedProperty<string?> HookProperty = AvaloniaProperty.RegisterAttached<Wpf, Visual, string?>("Hook");
+    public static void SetHook(Visual e, string? v) => e.SetValue(HookProperty, v);
+    public static string? GetHook(Visual e) => e.GetValue(HookProperty);
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Visual, Dictionary<string, Action<object>>> Hooks = new();
+    public static void HookTemplate<T>(Visual page, string name, Action<T> hook) where T : class => Hooks.GetOrCreateValue(page)[name] = e => hook((T)e);
+
     private static readonly KillerScan.Controls.GlyphContentConverter Glyph = new();
     static Wpf()
     {
+        HookProperty.Changed.AddClassHandler<Visual>((e, c) =>
+        {
+            if (c.NewValue is not string name) return;
+            void Joined(object? s, VisualTreeAttachmentEventArgs a)
+            {
+                for (var up = Avalonia.VisualTree.VisualExtensions.GetVisualParent(e); up != null; up = Avalonia.VisualTree.VisualExtensions.GetVisualParent(up))
+                    if (Hooks.TryGetValue(up, out var named) && named.TryGetValue(name, out var hook)) { e.AttachedToVisualTree -= Joined; hook(e); return; }
+            }
+            e.AttachedToVisualTree += Joined;
+        });
         FollowProperty.Changed.AddClassHandler<StyledElement>((e, c) =>
         {
             foreach (string pair in (c.NewValue as string ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
