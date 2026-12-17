@@ -49,21 +49,36 @@ Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releas
 
 ### Linux
 
-64-bit only. On Ubuntu 22.04, Debian 12 or newer, download [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) and install it:
+64-bit only. Add the Killer Tools repository once, and KillerScan installs and updates with the rest of your system.
+
+On Ubuntu and Debian, with apt:
 
 ```bash
-sudo apt install ./KillerScan-linux-amd64.deb
+curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg > /dev/null
+curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources > /dev/null
+sudo apt update
+sudo apt install killerscan
 ```
 
-On Fedora or openSUSE, download [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) and install it:
+On Fedora, with dnf:
 
 ```bash
-sudo dnf install ./KillerScan-linux-x86_64.rpm
+sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
+sudo dnf install killerscan
 ```
 
-Either package installs in `/opt/KillerScan`, adds the `killerscan` command and a menu entry, and needs no .NET install or root to scan. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
+On openSUSE, with zypper:
 
-There's no self-update on Linux: install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killerscan` or `sudo dnf remove killerscan`.
+```bash
+sudo zypper addrepo https://packages.killertools.net/killertools.repo
+sudo zypper install killerscan
+```
+
+You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest) and install it from the folder you saved it in. Use [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) on Ubuntu 22.04, Debian 12 or newer with `sudo apt install ./KillerScan-linux-amd64.deb`, or [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) on Fedora and openSUSE with `sudo dnf install ./KillerScan-linux-x86_64.rpm`. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
+
+The packages install in `/opt/KillerScan`, add the `killerscan` command and a menu entry, and need no .NET install or root to scan. Remove one with `sudo apt remove killerscan`, `sudo dnf remove killerscan` or `sudo zypper remove killerscan`.
+
+Installed from the Killer Tools repository, KillerScan updates with the rest of the system. A .deb or .rpm installed by hand and the tarball are updated by hand: install a newer package over the old one, or unpack a newer tarball over the old folder. The app itself never checks GitHub for updates on Linux.
 
 ## Build from source
 
