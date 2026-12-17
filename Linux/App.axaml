@@ -1,4 +1,4 @@
-<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:KillerScan.Controls" x:Class="KillerScan.App">
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="using:KillerScan.Controls" x:Class="KillerScan.App" Name="KillerScan">
   <Application.Styles><SimpleTheme/><StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Simple.xaml"/>
     <!-- The stock grid fills the space beside its scrollbars with a gray of its own, and a template outranks a plain style, so these carry a condition. -->
     <Style Selector=":is(DataGrid):not(:never) /template/ Rectangle#BottomLeftCorner"><Setter Property="Fill" Value="{DynamicResource ScrollTrackBrush}"/></Style>
