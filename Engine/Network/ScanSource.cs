@@ -72,7 +72,9 @@ namespace KillerScan.Engine
 #if NET
             if (OperatingSystem.IsLinux() && await LinuxEcho.SendAsync(address, timeoutMs, binding) is { } echoed) return echoed;
 #endif
-            if (binding == null)
+            // Linux without a ping socket for this account: the targets are on the bound adapter's own
+            // network, so the system's ping reaches them through that adapter too.
+            if (binding == null || !RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
                 using var ping = new Ping();
                 // Ping throws for some failures (resources under a wide sweep, no route); that is no
@@ -84,8 +86,7 @@ namespace KillerScan.Engine
                 }
                 catch (PingException) { return (false, 0); }
             }
-            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return (false, 0);
-#pragma warning disable CA1416 // the line above is the guard
+#pragma warning disable CA1416 // only Windows reaches this line
             return await WindowsEcho.SendAsync(binding.LocalAddress, address, timeoutMs);
 #pragma warning restore CA1416
         }
