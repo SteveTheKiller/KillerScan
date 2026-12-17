@@ -52,10 +52,13 @@ internal sealed partial class ConPtySession : IDisposable
         // Larger than the C library's structures, which are 80 and 336 bytes on glibc and smaller on musl.
         nint actions = Marshal.AllocHGlobal(1024), attributes = Marshal.AllocHGlobal(1024), signals = Marshal.AllocHGlobal(1024);
         nint[] argv = Strings(args), envp = Strings(Environment());
+        bool actionsReady = false, attributesReady = false;
         try
         {
             Check("posix_spawn_file_actions_init", posix_spawn_file_actions_init(actions));
+            actionsReady = true;
             Check("posix_spawnattr_init", posix_spawnattr_init(attributes));
+            attributesReady = true;
             Check("addopen", posix_spawn_file_actions_addopen(actions, 0, terminal, O_RDWR, 0));
             Check("adddup2", posix_spawn_file_actions_adddup2(actions, 0, 1));
             Check("adddup2", posix_spawn_file_actions_adddup2(actions, 0, 2));
@@ -65,12 +68,14 @@ internal sealed partial class ConPtySession : IDisposable
             sigemptyset(signals); Check("setsigmask", posix_spawnattr_setsigmask(attributes, signals));
             Check("setflags", posix_spawnattr_setflags(attributes, POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSID));
             int error = posix_spawnp(out int pid, args[0], actions, attributes, argv, envp);
-            posix_spawn_file_actions_destroy(actions); posix_spawnattr_destroy(attributes);
             Check(args[0], error);
             return pid;
         }
         finally
         {
+            // Destroyed on every path, so a failed setup step does not leak what the C library allocated.
+            if (actionsReady) posix_spawn_file_actions_destroy(actions);
+            if (attributesReady) posix_spawnattr_destroy(attributes);
             foreach (nint text in argv.Concat(envp)) Marshal.FreeCoTaskMem(text);
             Marshal.FreeHGlobal(actions); Marshal.FreeHGlobal(attributes); Marshal.FreeHGlobal(signals);
         }
