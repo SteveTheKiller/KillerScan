@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the same four languages, the arrows on the sidebar, submenus, menu tiles and the calendar point the way they go.
 - A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
 - A selected device's Type text is readable in every theme and accent. In Dark and Black with the Orange, Yellow or Magenta accent it was nearly invisible.
-- History left open and empty shows the first scan as soon as it finishes.
+- History left open and empty shows the first scan as soon as it finishes, and a saved scan's Open Ports column widens with the window instead of cutting off a long port list.
 - Image files show a thumbnail in the file picker again instead of a plain icon.
 - The file picker's places list fills its pane when the picker opens at a larger size than last time.
 - The file picker names Music, Videos and local disks in KillerScan's language, and file names read in the right order in right-to-left languages.

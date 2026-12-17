@@ -97,7 +97,7 @@
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Mac}" Binding="{Binding MacAddress}" Width="140"/>
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Vendor}" Binding="{Binding Vendor}" Width="*" MinWidth="90"/>
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Type}" Binding="{Binding DeviceType}" Width="130"/>
-                        <DataGridTextColumn Header="{DynamicResource Str_Col_Ports}" Binding="{Binding Ports}" Width="130"/>
+                        <DataGridTextColumn Header="{DynamicResource Str_Col_Ports}" Binding="{Binding Ports}" Width="*" MinWidth="130"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
