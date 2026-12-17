@@ -75,6 +75,9 @@ internal static class CardEditTests
             Require(Spot(card) == "Copy" && CardBuilder.KeyboardCursor(card) is not null, $"The keyboard follows Copy into the drawer, not {Spot(card)}.");
             Require(Open(card), "The keyboard in the drawer keeps the card open, editing and focused.");
             var tile = Face(CardBuilder.KeyboardCursor(card)!);
+            // The tile slides into the drawer (up to 180 ms). Read it once it rests: mid-slide it sits on a fraction of a
+            // pixel, and its 1px accent edge smears across two pixels, matching neither.
+            Require(Settle(tile), "The tile comes to rest in the drawer within a second.");
             var accent = ((SolidColorBrush)Application.Current.FindResource("PrimaryBrush")).Color;
             string tileShot = Shoot(tile, "drawer-tile");
             var edge = LeftEdge(tile, accent);
@@ -95,11 +98,12 @@ internal static class CardEditTests
             var done = (Button)CardBuilder.KeyboardCursor(card)!;
             string shot = Shoot(done, "x-keyboard");
             var red = ((SolidColorBrush)Application.Current.FindResource("CaptionCloseHoverBrush")).Color;
-            var at = Pixel(done, new Point(3, 11));
-            Require(Near(at, red), $"The X under the keyboard is drawn in the close hover red: {at} against {red} ({shot}).");
+            // The glyph alone turns red, never a filled block (CardBuilder.CloseButton), so the red is counted across the X.
+            int reddened = Count(done, red);
+            Require(reddened >= 6, $"The X under the keyboard is drawn in the close hover red: {reddened} pixels of {red} ({shot}).");
             for (int i = 0; i < 5; i++) Press(Key.Tab);
             Require(Spot(card) == ResetTip, $"Tab reaches Reset, not {Spot(card)}.");
-            Require(!Near(Pixel(done, new Point(3, 11)), red), "The X drops its red face once the keyboard leaves it.");
+            Require(Count(done, red) == 0, "The X drops its red once the keyboard leaves it.");
             var reset = (Button)CardBuilder.KeyboardCursor(card)!;
             Require(reset.Content is TextBlock { TextDecorations: { Count: > 0 } }, "Reset under the keyboard is underlined.");
             Shoot(reset, "reset-keyboard");
@@ -208,14 +212,28 @@ internal static class CardEditTests
         return path;
     }
 
-    private static Color Pixel(FrameworkElement el, Point inside)
+    // Pixels inside the element drawn in the color, counting the antialiased ones: a thin glyph stroke is the color laid
+    // over the background at partial coverage, so a pixel counts when it sits on the line from the background (the
+    // element's corner) to the color, at least 30% of the way.
+    private static int Count(FrameworkElement el, Color color)
     {
         var top = Top(el);
-        var p = el.TransformToAncestor(top).Transform(inside);
+        var r = el.TransformToAncestor(top).TransformBounds(new Rect(el.RenderSize));
         var bitmap = Render(top);
-        var px = new byte[4];
-        bitmap.CopyPixels(new Int32Rect((int)p.X, (int)p.Y, 1, 1), px, 4, 0);
-        return Color.FromArgb(px[3], px[2], px[1], px[0]);
+        int x0 = Math.Max(0, (int)r.Left), y0 = Math.Max(0, (int)r.Top);
+        int w = Math.Min(bitmap.PixelWidth, (int)Math.Ceiling(r.Right)) - x0, h = Math.Min(bitmap.PixelHeight, (int)Math.Ceiling(r.Bottom)) - y0;
+        if (w <= 0 || h <= 0) return 0;
+        var px = new byte[w * h * 4];
+        bitmap.CopyPixels(new Int32Rect(x0, y0, w, h), px, w * 4, 0);
+        double bgR = px[2], bgG = px[1], bgB = px[0];
+        int hits = 0;
+        for (int i = 0; i < px.Length; i += 4)
+        {
+            double a = (px[i + 2] - bgR) / (color.R - bgR);
+            if (a < 0.3 || a > 1.1) continue;
+            if (Math.Abs(px[i + 1] - (bgG + a * (color.G - bgG))) <= 12 && Math.Abs(px[i] - (bgB + a * (color.B - bgB))) <= 12) hits++;
+        }
+        return hits;
     }
 
     // Accent pixels down the element's left edge, a pixel either side, over the part of it the surface shows.
@@ -246,6 +264,20 @@ internal static class CardEditTests
         int n = root is Visual ? VisualTreeHelper.GetChildrenCount(root) : 0;
         if (n == 0) foreach (var c in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>()) foreach (var d in Descendants(c)) yield return d;
         else for (int i = 0; i < n; i++) foreach (var d in Descendants(VisualTreeHelper.GetChild(root, i))) yield return d;
+    }
+
+    // Waits until the element's place on its surface holds still across two reads, a second at most.
+    private static bool Settle(FrameworkElement el)
+    {
+        Rect last = Rect.Empty;
+        for (int i = 0; i < 20; i++)
+        {
+            Pump(50);
+            var now = el.TransformToAncestor(Top(el)).TransformBounds(new Rect(el.RenderSize));
+            if (now == last) return true;
+            last = now;
+        }
+        return false;
     }
 
     private static void Pump(int ms = 200)
