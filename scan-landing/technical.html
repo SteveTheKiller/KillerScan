@@ -166,24 +166,24 @@
 
 <div class="tech-sec" id="stack">
 <h2 data-i18n="tk_3">Tech stack</h2>
-<p data-i18n="tk_4">Requires .NET Framework 4.8 (x64). The app's other dependencies are packaged in one executable.</p>
-<p data-i18n="tk_4_p2">Everything listed below ships inside a single .exe that runs on its own:</p>
+<p data-i18n="tk_4">The Windows build requires .NET Framework 4.8 (x64). The Linux build is a native 64-bit program and needs no .NET install. Each build packages the app's other dependencies with it.</p>
+<p data-i18n="tk_4_p2">Everything listed below ships inside the program itself, a single .exe on Windows or one native file in the Linux package:</p>
 <table class="spec-table"><tr><th data-i18n="tk_5">Component</th><th data-i18n="tk_6">Detail</th></tr>
-<tr><td data-i18n="tk_7">UI</td><td data-i18n="tk_8">WPF on .NET Framework 4.8 (net48), x64, custom window chrome</td></tr>
-<tr><td data-i18n="tk_9">Host discovery</td><td data-i18n="tk_10">ARP cache parse + <code>SendARP</code> P/Invoke (iphlpapi.dll), async parallel ICMP ping sweep with a <code>TcpClient</code> connect fallback for hosts that block ping</td></tr>
+<tr><td data-i18n="tk_7">UI</td><td data-i18n="tk_8">WPF on .NET Framework 4.8 (net48), x64, custom window chrome on Windows; Avalonia on .NET 10, compiled ahead of time, on Linux</td></tr>
+<tr><td data-i18n="tk_9">Host discovery</td><td data-i18n="tk_10">ARP cache parse + <code>SendARP</code> P/Invoke (iphlpapi.dll) on Windows, or the kernel's neighbor table on Linux with no root needed, async parallel ICMP ping sweep with a <code>TcpClient</code> connect fallback for hosts that block ping</td></tr>
 <tr><td data-i18n="tk_11">Port scan</td><td data-i18n="tk_12">Raw async <code>TcpClient</code> connect probes, throttled</td></tr>
 <tr><td data-i18n="tk_13">Service discovery</td><td data-i18n="tk_14">mDNS and SSDP over raw <code>UdpClient</code> multicast sockets. The underlying network packets are built and read by hand.</td></tr>
-<tr><td data-i18n="tk_15">Vendor data</td><td data-i18n="tk_16">Full IEEE manufacturer database (~58,000 entries across MA-L, MA-M, and MA-S) built into the app</td></tr>
+<tr><td data-i18n="tk_15">Vendor data</td><td data-i18n="tk_16">Full IEEE manufacturer database (about 59,000 entries across MA-L, MA-M, and MA-S) built into the app</td></tr>
 <tr><td data-i18n="tk_license">License</td><td data-i18n="tk_license_d">The app is licensed under GPLv3. KillerScan.Engine, the scanning engine behind it, is licensed under the Mozilla Public License 2.0.</td></tr>
-<tr><td data-i18n="tk_17">Packaging</td><td data-i18n="tk_18">Single executable. Install it for your user account, install it for every account on the PC, or run it portable.</td></tr>
+<tr><td data-i18n="tk_17">Packaging</td><td data-i18n="tk_18">On Windows, a single executable: install it for your user account, install it for every account on the PC, or run it portable. On Linux, a 64-bit .deb package that installs in /opt/KillerScan, for Ubuntu 22.04, Debian 12 and newer.</td></tr>
 </table>
 </div>
 
 <div class="tech-sec" id="install">
 <h2 data-i18n="tk_19">Install &amp; data</h2>
-<p data-i18n="tk_20">KillerScan is a single .exe. Put it anywhere and run it as is, or use the built-in installer.</p>
-<p data-i18n="tk_20_p2">Run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p>
-<p data-i18n="tk_20_p3">Installation also adds KillerScan to PATH, so a newly opened terminal can run <code>killerscan</code> from any folder. When you run it from outside its installed location, a <b>PORTABLE</b> link appears in the status bar; click it to install.</p>
+<p data-i18n="tk_20">On Windows, KillerScan is a single .exe. Put it anywhere and run it as is, or use the built-in installer. On Linux, install the .deb package, which puts the program in /opt/KillerScan.</p>
+<p data-i18n="tk_20_p2">On Windows, run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors. On Linux, install it with <code>sudo apt install ./KillerScan-linux-amd64.deb</code> and remove it with <code>sudo apt remove killerscan</code>.</p>
+<p data-i18n="tk_20_p3">On Windows, installation also adds KillerScan to PATH, so a newly opened terminal can run <code>killerscan</code> from any folder. When you run it from outside its installed location, a <b>PORTABLE</b> link appears in the status bar; click it to install. On Linux, the package puts <code>killerscan</code> in /usr/bin, and settings and data live in ~/.config/KillerScan and ~/.local/share/KillerScan.</p>
 </div>
 
 <div class="tech-sec" id="pipeline">
@@ -199,15 +199,15 @@
 <h3 id="phase1" data-i18n="tk_25">Phase 1: discovery (who is out there?)</h3>
 <p data-i18n="tk_26">Three things happen at roughly the same time:</p>
 <ul class="blurb-list">
-<li data-i18n="tk_27"><b>Reading the ARP cache.</b> Windows keeps a small table that matches recently seen addresses to the hardware ID (the MAC address) of each device. ARP is the protocol that builds that table. KillerScan reads it first to get an instant list of devices Windows has talked to lately.</li>
+<li data-i18n="tk_27"><b>Reading the ARP cache.</b> The operating system keeps a small table that matches recently seen addresses to the hardware ID (the MAC address) of each device. ARP is the protocol that builds that table. KillerScan reads it first to get an instant list of devices the computer has talked to lately.</li>
 <li data-i18n="tk_28"><b>Ping sweep.</b> KillerScan pings every address on the list at once, where a ping is just the "are you there?" message that the <code>ping</code> command sends. It keeps 64 going at a time and gives each one a second and a half to answer: enough for Windows to resend a hardware-level request the switch dropped, and few enough at once that a switch's broadcast-storm protection leaves them alone, so a busy office network with phones and small switches is found on the first pass. A typical home network finishes in a few seconds. Any address that stays quiet then gets a second chance: KillerScan quietly tries to open a connection on a few common ports (file sharing, remote desktop, web, SSH), and if any of them answers, the device still counts as present. That picks up machines set to ignore pings, and devices reached across a VPN, where the hardware-level ARP trick below cannot see them at all.</li>
-<li data-i18n="tk_29"><b>A second ARP read.</b> Many devices ignore pings but still respond at the lower hardware level, including a lot of phones, tablets, and smart-home gadgets. The pings quietly prompt Windows to record those devices in its table, so reading it again right after the sweep catches devices the ping alone would have missed. A direct hardware request fills in anything still missing.</li>
+<li data-i18n="tk_29"><b>A second ARP read.</b> Many devices ignore pings but still respond at the lower hardware level, including a lot of phones, tablets, and smart-home gadgets. The pings quietly prompt the operating system to record those devices in its table, so reading it again right after the sweep catches devices the ping alone would have missed. A direct hardware request fills in anything still missing.</li>
 </ul>
 <p data-i18n="tk_30">At the same time, KillerScan sends out two broadcast questions that many devices answer automatically. The first is <b>mDNS</b> (also called Bonjour), which Apple devices, printers, and Chromecasts use to announce themselves on a network.</p>
 <p data-i18n="tk_30_p2">The second is <b>SSDP</b> (part of UPnP), used by smart TVs, media players, and similar gear. KillerScan listens a short, fixed time for each (about a second and a half) and matches every reply back to the device that sent it.</p>
 <p data-i18n="tk_30_p3">Because the listening windows are short, this finishes about when the ping sweep does and the scan stays quick.</p>
 
-<p data-i18n="tk_31">Once the live devices are known, KillerScan looks up each one's <b>MAC address</b>, the hardware ID it uses to name the maker. There is a catch on routed networks: a MAC address only travels within your local network segment, so for a device reached through a router or a VPN, Windows hands back the address of the tunnel or gateway instead of the device's own.</p>
+<p data-i18n="tk_31">Once the live devices are known, KillerScan looks up each one's <b>MAC address</b>, the hardware ID it uses to name the maker. There is a catch on routed networks: a MAC address only travels within your local network segment, so for a device reached through a router or a VPN, the operating system hands back the address of the tunnel or gateway instead of the device's own.</p>
 <p data-i18n="tk_31_p2">Left unchecked, every device on the far side of a VPN would share one address and all be mislabeled as the same maker (a Fortinet SSL VPN connection is a common example). KillerScan spots this by discarding any MAC that turns up for several different addresses at once, treating those devices as having no reliable hardware ID and identifying them from their ports and services instead.</p>
 
 <figure class="diagram">
@@ -318,7 +318,7 @@
 <h2 data-i18n="tk_104">Glossary</h2>
 <p data-i18n="tk_105">Plain-language definitions of the networking terms and abbreviations used on this page, in alphabetical order.</p>
 <table class="spec-table"><tr><th data-i18n="tk_106">Term</th><th data-i18n="tk_107">What it means</th></tr>
-<tr><td data-i18n="tk_108">ARP (Address Resolution Protocol)</td><td data-i18n="tk_109">How a computer finds the hardware ID (MAC) of another device on the same local network. Windows keeps a short-lived table of these, which KillerScan reads for an instant device list.</td></tr>
+<tr><td data-i18n="tk_108">ARP (Address Resolution Protocol)</td><td data-i18n="tk_109">How a computer finds the hardware ID (MAC) of another device on the same local network. The operating system keeps a short-lived table of these, which KillerScan reads for an instant device list.</td></tr>
 <tr><td data-i18n="tk_110">DNS (Domain Name System)</td><td data-i18n="tk_111">The system that turns names into addresses and back. KillerScan asks it for the name attached to each address.</td></tr>
 <tr><td data-i18n="tk_112">Fingerprint probe</td><td data-i18n="tk_113">A small, targeted request that gets a device to reveal something identifying, such as a web page title, an SSH greeting, a certificate name, or an SNMP description.</td></tr>
 <tr><td data-i18n="tk_114">Gateway</td><td data-i18n="tk_115">The address of your router, the device that links your local network to the internet.</td></tr>
@@ -360,6 +360,7 @@
 <tr><td>53</td><td data-i18n="tk_46">DNS: resolvers, Pi-hole, routers</td></tr>
 <tr><td>80, 443, 8080, 8443</td><td data-i18n="tk_47">HTTP / HTTPS admin pages and web interfaces</td></tr>
 <tr><td>139, 445</td><td data-i18n="tk_48">NetBIOS / SMB: Windows PCs and NAS boxes</td></tr>
+<tr><td>88, 135, 389, 464, 636, 3268, 3269</td><td data-i18n="tk_ports_ad">Kerberos / RPC / LDAP: Active Directory domain controllers</td></tr>
 <tr><td>3389, 2179</td><td data-i18n="tk_49">RDP / Hyper-V: Windows workstations and hosts</td></tr>
 <tr><td>515, 631, 9100</td><td data-i18n="tk_50">LPR / IPP / RAW: printers</td></tr>
 <tr><td>554</td><td data-i18n="tk_51">RTSP: IP cameras</td></tr>
@@ -402,7 +403,7 @@
 <p data-i18n="tk_77">A 9-digit match beats a 7-digit match, which beats a 6-digit match, so the smaller, more specific owner always wins over the larger company that holds the parent range.</p>
 
 <h3 id="database" data-i18n="tk_78">The database itself</h3>
-<p data-i18n="tk_79">The full IEEE manufacturer list, roughly 58,000 entries across all three registries (MA-L, MA-M, and MA-S), ships inside the .exe, so manufacturer names appear instantly and without any internet connection.</p>
+<p data-i18n="tk_79">The full IEEE manufacturer list, about 59,000 entries across all three registries (MA-L, MA-M, and MA-S), ships inside the app, so manufacturer names appear instantly and without any internet connection.</p>
 <p data-i18n="tk_80">You can update it to the latest data from inside the app. <b>App Settings</b> (Ctrl+,) shows how many vendor entries you have and when they were last refreshed, with an <b>Update from the latest registries</b> button.</p>
 <p data-i18n="tk_80_p2">The update is built so it can never leave you worse off: if a download is blocked or incomplete, a safety check refuses to replace your list with a smaller one, so an update can never wipe out or shrink what you already have.</p>
 </div>
@@ -472,7 +473,7 @@
 <div class="tech-sec" id="privacy">
 <h2 data-i18n="tk_101">Privacy &amp; footprint</h2>
 <p data-i18n="tk_102">KillerScan has no account requirement, usage analytics, or automatic scan-result uploads. Vendor identification and device classification run locally. Scans and diagnostics contact selected targets and configured DNS services, which can be outside your local network.</p>
-<p data-i18n="tk_102_p2">KillerScan checks GitHub for updates at startup unless Check for updates on startup is off in App Settings, and again when About opens. Installing an update downloads release files after confirmation. Refreshing the vendor database downloads full lists from Wireshark and GitHub without sending scanned MAC addresses. Terminal commands and links you open may also contact external services.</p>
+<p data-i18n="tk_102_p2">On Windows, KillerScan checks GitHub for updates at startup unless Check for updates on startup is off in App Settings, and again when About opens. Installing an update downloads release files after confirmation. The Linux build never checks for app updates. Refreshing the vendor database downloads full lists from Wireshark and GitHub without sending scanned MAC addresses. Terminal commands and links you open may also contact external services.</p>
 <p data-i18n="tk_privacy_reports">HTML reports include their logo and can be viewed offline. This website loads its own analytics script. The desktop app sends no usage analytics.</p>
 <details id="speedtest-network" open>
 <summary data-i18n="tk_speed_network_title">KillerSpeed: connections and data</summary>
@@ -482,8 +483,8 @@
 <p data-i18n="tk_speed_network_measure">For the public KillerScan service, each direction uses up to two connections, warms up for up to nine seconds, then measures for up to fifteen seconds. The cap is 3 GiB of payload per direction, including warmup (6 GiB total, plus network overhead). Esc or Ctrl+C cancels. Upload speed counts payload written to the connection, including buffered or in-flight bytes at cutoff. The test requires at least one valid server acknowledgment during measurement. Latency includes server processing; these results measure this route, not guaranteed ISP capacity.</p>
 <p data-i18n="tk_speed_network_source">The server code and deployment configuration are in <a href="https://github.com/SteveTheKiller/KillerScan/tree/main/server/speedtest">server/speedtest</a>. The client engine is in <a href="https://github.com/SteveTheKiller/KillerScan/tree/main/Engine/SpeedTest">Engine/SpeedTest</a>. Public source contains no deployment credentials.</p>
 </details>
-<p data-i18n="tk_103">The one thing you may notice the first time you scan is a <b>Windows Firewall prompt</b>. That is the mDNS and SSDP discovery asking to listen for replies, which it has to do in order to hear Chromecasts, printers, and similar devices.</p>
-<p data-i18n="tk_103_p2">Allow it on private networks and you will not be asked again. Deny it and those two discovery methods simply find nothing, while the rest of the scan carries on as normal.</p>
+<p data-i18n="tk_103">On Windows, the one thing you may notice the first time you scan is a <b>Windows Firewall prompt</b>. That is the mDNS and SSDP discovery asking to listen for replies, which it has to do in order to hear Chromecasts, printers, and similar devices.</p>
+<p data-i18n="tk_103_p2">Allow it on private networks and you will not be asked again. Deny it and those two discovery methods simply find nothing, while the rest of the scan carries on as normal. Linux shows no prompt, but a firewall there can block the same replies.</p>
 </div>
 
 </div>
@@ -509,6 +510,7 @@
 <script src="ks-i18n-ur.js?v=3"></script>
 <script src="ks-i18n-hi.js?v=3"></script>
 <script src="ks-i18n-id.js?v=2"></script>
+<script src="ks-i18n-linux.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261208-langs2"></script>
 <script>
