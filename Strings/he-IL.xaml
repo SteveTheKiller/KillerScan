@@ -818,4 +818,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">קהילת SNMP</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">סריקות מלאות קוראות את טבלאות היציאות של המתגים עם קהילה זו לקריאה בלבד, כך שמפת הטופולוגיה מראה לאיזה מתג מחובר כל מכשיר.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">מחובר אל {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} אינו מותקן.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">לא מותקנת תוכנת מסוף.</sys:String>
 </ResourceDictionary>

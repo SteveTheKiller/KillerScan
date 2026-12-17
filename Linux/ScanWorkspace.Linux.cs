@@ -3,13 +3,10 @@ using KillerScan.Services;
 
 namespace KillerScan.Controls;
 
-// What the Devices view calls that is not part of this port: Services, Topology, the cards and menus, the Location
-// picker and Export. Each says so in the status line rather than doing nothing.
+// The Devices view's Linux-only pieces.
 public partial class ScanWorkspace
 {
     private readonly ImageBrush GrainBrush = new();
-    public event EventHandler<string>? NotPorted;
-    private void Later(string what) { StatusText.Text = what + " is not in this build yet."; }
 
     /// <summary>Tab leaves a results table in one step, as on Windows; the arrow keys still move inside it.</summary>
     internal static void TabOutOfGrid(object sender, KeyEventArgs e)

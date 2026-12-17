@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build KillerScan natively and pack the same files three ways:
 #   killerscan_<version>_amd64.deb      for Debian and Ubuntu, installs in /opt/KillerScan
-#   killerscan-<version>-1.x86_64.rpm   for Fedora and openSUSE, installs in /opt/KillerScan
+#   killerscan-<version>-1.x86_64.rpm   for Fedora and openSUSE Leap 16, installs in /opt/KillerScan
 #   killerscan-<version>-linux-x86_64.tar.gz   a KillerScan folder that runs where it is unpacked
 #   Linux/Package/build-packages.sh <output folder>
 # Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
@@ -79,7 +79,7 @@ dpkg-deb --root-owner-group -Zxz --build "$root" "$work/$package" > /dev/null
 cp --no-preserve=all "$work/$package" "$output/$package"
 echo "$output/$package"
 
-# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE both provide, and
+# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE Leap 16 both provide, and
 # rpmbuild adds the glibc and libstdc++ versions it reads from the files themselves.
 rpmtop=$work/rpm
 mkdir -p "$rpmtop/SPECS" "$rpmtop/RPMS"
@@ -135,7 +135,8 @@ echo "$output/$rpm"
 tree=$work/tar/KillerScan
 mkdir -p "$tree"
 cp -a "$app/." "$tree/"
-cp -a "$root/usr/share/applications/KillerScan.desktop" "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png" "$tree/"
+# No menu entry: its Exec has to be a full path, and the tarball runs from wherever it is unpacked.
+cp -a "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png" "$tree/"
 cp -a "$doc" "$tree/doc"
 tarball=killerscan-${version}-linux-x86_64.tar.gz
 tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" KillerScan

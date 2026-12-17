@@ -775,4 +775,6 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-Community</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Vollständige Scans lesen mit dieser schreibgeschützten Community die Porttabellen der Switches, damit die Topologiekarte zeigt, an welchem Switch jedes Gerät hängt.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Angeschlossen an {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} ist nicht installiert.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Es ist kein Terminalprogramm installiert.</sys:String>
 </ResourceDictionary>

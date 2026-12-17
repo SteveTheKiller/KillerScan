@@ -818,4 +818,6 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Komunitas SNMP</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Pemindaian penuh membaca tabel port switch dengan komunitas baca-saja ini, sehingga peta topologi menunjukkan switch tempat setiap perangkat terhubung.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Terhubung ke {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} belum terpasang.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Tidak ada program terminal yang terpasang.</sys:String>
 </ResourceDictionary>

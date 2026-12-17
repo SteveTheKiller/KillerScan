@@ -772,4 +772,6 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Komunita SNMP</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Úplné skenování čte touto komunitou jen pro čtení tabulky portů switchů, takže mapa topologie ukazuje, ke kterému switchi je každé zařízení připojeno.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Připojeno k {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} není nainstalován.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Není nainstalován žádný terminál.</sys:String>
 </ResourceDictionary>

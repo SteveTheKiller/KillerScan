@@ -790,4 +790,6 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-közösség</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">A teljes vizsgálatok ezzel a csak olvasható közösséggel olvassák a switchek porttábláit, így a topológiatérkép megmutatja, melyik eszköz melyik switchhez csatlakozik.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Csatlakozik: {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">A(z) {0} nincs telepítve.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Nincs telepítve terminálprogram.</sys:String>
 </ResourceDictionary>

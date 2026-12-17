@@ -62,13 +62,14 @@ public partial class App : Application
         if (Option("theme") is { } name)
         {
             // An unknown name is ignored with a note, so a typo starts the app as usual.
-            if (name == "98SE" || Enum.TryParse<Theme>(name, out _))
+            // TryParse also takes any number, so a number has to name a real theme or accent too.
+            Theme? known = name == "98SE" ? Theme.SE98 : Enum.TryParse<Theme>(name, out var named) && Enum.IsDefined(named) ? named : null;
+            if (known is { } theme)
             {
-                var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
                 ThemeManager.Apply(theme);
                 if (Option("accent") is { } accent)
                 {
-                    if (Enum.TryParse<Accent>(accent, out var picked)) ThemeManager.ApplyAccent(theme, picked);
+                    if (Enum.TryParse<Accent>(accent, out var picked) && Enum.IsDefined(picked)) ThemeManager.ApplyAccent(theme, picked);
                     else Console.Error.WriteLine($"Unknown accent: {accent}");
                 }
             }

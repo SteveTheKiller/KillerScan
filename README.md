@@ -67,14 +67,14 @@ sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertool
 sudo dnf install killerscan
 ```
 
-On openSUSE, with zypper:
+On openSUSE Leap 16 or Tumbleweed, with zypper:
 
 ```bash
 sudo zypper addrepo https://packages.killertools.net/killertools.repo
 sudo zypper install killerscan
 ```
 
-You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest) and install it from the folder you saved it in. Use [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) on Ubuntu 22.04, Debian 12 or newer with `sudo apt install ./KillerScan-linux-amd64.deb`, or [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) on Fedora and openSUSE with `sudo dnf install ./KillerScan-linux-x86_64.rpm`. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
+You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest) and install it from the folder you saved it in. Use [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) on Ubuntu 22.04, Debian 12 or newer with `sudo apt install ./KillerScan-linux-amd64.deb`, or [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) on Fedora and openSUSE Leap 16 with `sudo dnf install ./KillerScan-linux-x86_64.rpm`. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
 
 The packages install in `/opt/KillerScan`, add the `killerscan` command and a menu entry, and need no .NET install or root to scan. Remove one with `sudo apt remove killerscan`, `sudo dnf remove killerscan` or `sudo zypper remove killerscan`.
 

@@ -816,4 +816,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP қауымдастығы</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Толық сканерлеу коммутаторлардың порт кестелерін осы тек оқуға арналған қауымдастықпен оқиды, сондықтан топология картасы әр құрылғының қай коммутаторға қосылғанын көрсетеді.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Қосылған: {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} орнатылмаған.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Ешбір терминал бағдарламасы орнатылмаған.</sys:String>
 </ResourceDictionary>

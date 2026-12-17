@@ -816,4 +816,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 커뮤니티</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">전체 스캔은 이 읽기 전용 커뮤니티로 스위치의 포트 표를 읽어, 토폴로지 맵에 각 장치가 연결된 스위치를 표시합니다.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">연결 위치: {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0}이(가) 설치되어 있지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">설치된 터미널 프로그램이 없습니다.</sys:String>
 </ResourceDictionary>

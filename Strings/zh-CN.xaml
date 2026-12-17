@@ -774,4 +774,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 团体名</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">完整扫描使用此只读团体名读取交换机的端口表，让拓扑图显示每台设备连接在哪台交换机上。</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">连接到 {0}，{1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">未安装 {0}。</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">未安装终端程序。</sys:String>
 </ResourceDictionary>

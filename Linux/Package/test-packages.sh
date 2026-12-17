@@ -86,6 +86,7 @@ if awk '$1 !~ /^l/ && (substr($1, 6, 1) == "w" || substr($1, 9, 1) == "w")' "$wo
 if awk '{ print $6 }' "$work/tar-list" | grep -v '^KillerScan/' | grep -q .; then fail "the tarball has files outside its KillerScan folder"; fi
 mkdir "$work/untar"
 tar -xzf "$tarball" -C "$work/untar"
-for f in KillerScan KillerScan.desktop killerscan.png doc/copyright; do [ -e "$work/untar/KillerScan/$f" ] || fail "the tarball has no $f"; done
+for f in KillerScan killerscan.png doc/copyright; do [ -e "$work/untar/KillerScan/$f" ] || fail "the tarball has no $f"; done
+[ ! -e "$work/untar/KillerScan/KillerScan.desktop" ] || fail "the tarball has a menu entry that points at /opt"
 [ "$(env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$work/untar/KillerScan/KillerScan" version)" = "$version" ] || fail "the unpacked app is not version $version"
 echo "PASS: the tarball is one root-owned KillerScan folder and its command line works."

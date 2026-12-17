@@ -774,4 +774,6 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP topluluğu</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Tam taramalar, anahtarların port tablolarını bu salt okunur toplulukla okur; böylece topoloji haritası her cihazın hangi anahtara bağlı olduğunu gösterir.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Bağlı: {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} yüklü değil.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Yüklü bir terminal programı yok.</sys:String>
 </ResourceDictionary>

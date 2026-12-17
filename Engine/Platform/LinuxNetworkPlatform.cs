@@ -32,9 +32,13 @@ namespace KillerScan.Engine
         [DllImport("libc", SetLastError = true)]
         private static extern IntPtr if_indextoname(uint index, byte[] name);
 
+        [DllImport("libc", SetLastError = true)]
+        private static extern uint if_nametoindex(string name);
+
         /// <summary>How long one address is asked for. The kernel sends three ARP requests a second
         /// apart and gives up after the third second.</summary>
         private static readonly TimeSpan ResolveTimeout = TimeSpan.FromSeconds(3.2);
+        private static readonly TimeSpan StaleTimeout = TimeSpan.FromSeconds(8.5);
         private const int PollMs = 50;
 
         public IReadOnlyDictionary<string, string> ReadNeighborCache() => ReadNeighbors(null);
@@ -70,18 +74,30 @@ namespace KillerScan.Engine
                 // Loopback and point-to-point links such as WireGuard have no MAC addresses.
                 if (!UsesArp(device)) return string.Empty;
                 using var probe = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-                if (Neighbor(probe, address, device) is { } known) return known;
+                // The kernel keeps a host's entry for minutes after it leaves, marked stale, so only an
+                // entry it has confirmed lately counts. Without the netlink answer, any entry does.
+                var state = NeighborState(address, device);
+                if (state is { Confirmed: true, Mac: { } fresh }) return fresh;
+                if (state == null && Neighbor(probe, address, device) is { } known) return known;
                 if (binding != null)
                 {
                     ScanSource.UseAdapter(probe, binding);
                     probe.Bind(new IPEndPoint(binding.LocalAddress, 0));
                 }
                 probe.SendTo([], new IPEndPoint(address, 9));
+                // A stale entry is checked again only after the kernel's 5-second delay, and a host that
+                // left takes three more one-second tries to fail, so it gets longer than a new address.
+                var timeout = state is { Mac: not null } ? StaleTimeout : ResolveTimeout;
                 var clock = Stopwatch.StartNew();
-                while (clock.Elapsed < ResolveTimeout)
+                while (clock.Elapsed < timeout)
                 {
                     Thread.Sleep(PollMs);
-                    if (Neighbor(probe, address, device) is { } answered) return answered;
+                    if (NeighborState(address, device) is { } now)
+                    {
+                        if (now is { Confirmed: true, Mac: { } answered }) return answered;
+                        if (now.Failed) break;
+                    }
+                    else if (Neighbor(probe, address, device) is { } answered) return answered;
                 }
             }
             catch (SocketException) { }
@@ -133,6 +149,26 @@ namespace KillerScan.Engine
             if (ioctl((int)any.Handle, getArpEntry, request) != 0) return null;
             if ((BitConverter.ToInt32(request, 32) & complete) == 0) return null;
             return LinuxNeighborTable.Format(request.AsSpan(18, 6));
+        }
+
+        /// <summary>The kernel's own state for one neighbor entry, through rtnetlink, or null when the
+        /// kernel cannot answer for a single address (before Linux 4.20).</summary>
+        private static LinuxNeighborMessage.Entry? NeighborState(IPAddress address, string device)
+        {
+            uint index = if_nametoindex(device);
+            if (index == 0) return null;
+            const int netlink = 16, raw = 3, closeOnExec = 0x80000;
+            int descriptor = socket(netlink, raw | closeOnExec, 0);
+            if (descriptor < 0) return null;
+            try
+            {
+                byte[] request = LinuxNeighborMessage.Request(address, index);
+                if (send(descriptor, request, (nuint)request.Length, 0) != request.Length) return null;
+                var reply = new byte[4096];
+                int length = (int)recv(descriptor, reply, (nuint)reply.Length, 0);
+                return length > 0 ? LinuxNeighborMessage.Parse(reply.AsSpan(0, length)) : null;
+            }
+            finally { close(descriptor); }
         }
 
         /// <summary>Asks systemd-resolved to forget its answers. Nothing waits for it, and a system
@@ -225,6 +261,57 @@ namespace KillerScan.Engine
                 at += (size + 3) & ~3;
             }
             return index == 0 ? null : (index, nextHop);
+        }
+    }
+
+    /// <summary>The rtnetlink question "what do you know about this neighbor" and its answer.</summary>
+    internal static class LinuxNeighborMessage
+    {
+        private const int Header = 16, NeighborHeader = 12;
+        private const ushort Incomplete = 0x01, Reachable = 0x02, Failed = 0x20, NoArp = 0x40, Permanent = 0x80;
+
+        /// <summary>Confirmed is true only for an entry the kernel trusts now. Failed means the
+        /// kernel asked and got no answer. No entry at all is neither.</summary>
+        internal sealed record Entry(string? Mac, bool Confirmed, bool Failed);
+
+        internal static byte[] Request(IPAddress address, uint index)
+        {
+            var message = new byte[Header + NeighborHeader + 8];
+            BitConverter.TryWriteBytes(message.AsSpan(0), message.Length);
+            BitConverter.TryWriteBytes(message.AsSpan(4), (ushort)30);  // RTM_GETNEIGH
+            BitConverter.TryWriteBytes(message.AsSpan(6), (ushort)1);   // NLM_F_REQUEST
+            message[Header] = (byte)AddressFamily.InterNetwork;
+            BitConverter.TryWriteBytes(message.AsSpan(Header + 4), index);
+            BitConverter.TryWriteBytes(message.AsSpan(Header + NeighborHeader), (ushort)8);
+            BitConverter.TryWriteBytes(message.AsSpan(Header + NeighborHeader + 2), (ushort)1); // NDA_DST
+            address.GetAddressBytes().CopyTo(message, Header + NeighborHeader + 4);
+            return message;
+        }
+
+        /// <summary>The entry, a failed one when the kernel says there is none, or null when the
+        /// kernel cannot answer this question at all.</summary>
+        internal static Entry? Parse(ReadOnlySpan<byte> reply)
+        {
+            const ushort newNeighbor = 28, error = 2, linkAddress = 2;
+            const int noEntry = -2;  // ENOENT
+            if (reply.Length < Header) return null;
+            ushort kind = BitConverter.ToUInt16(reply[4..]);
+            if (kind == error)
+                return reply.Length >= Header + 4 && BitConverter.ToInt32(reply[Header..]) == noEntry ? new Entry(null, false, false) : null;
+            if (kind != newNeighbor || reply.Length < Header + NeighborHeader) return null;
+            ushort state = BitConverter.ToUInt16(reply[(Header + 8)..]);
+            int end = Math.Min(reply.Length, BitConverter.ToInt32(reply));
+            string? mac = null;
+            for (int at = Header + NeighborHeader; at + 4 <= end;)
+            {
+                int size = BitConverter.ToUInt16(reply[at..]);
+                if (size < 4 || at + size > end) break;
+                if (BitConverter.ToUInt16(reply[(at + 2)..]) == linkAddress) mac = LinuxNeighborTable.Format(reply.Slice(at + 4, size - 4));
+                at += (size + 3) & ~3;
+            }
+            bool confirmed = (state & (Reachable | Permanent | NoArp)) != 0;
+            bool failed = (state & (Failed | Incomplete)) == Failed;
+            return new Entry(mac, confirmed && mac != null, failed);
         }
     }
 

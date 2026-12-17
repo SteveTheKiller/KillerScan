@@ -11,11 +11,13 @@ case ${LC_ALL:-${LC_CTYPE:-$LANG}} in *[Uu][Tt][Ff]*) ;; *) unset LC_ALL; export
 [ "$KS_PROMPT" != 0 ] && [ -f "$KS_PROMPT_FILE" ] && . "$KS_PROMPT_FILE"
 
 # Runs the command this terminal was opened for, once, as though it had been typed.
+# It hands on the last command's exit status, which the prompt after it reads as $?.
 __ks_first() {
-    local run=$__ks_run
+    local status=$? run=$__ks_run
     __ks_run=
     # What it prints stands above the first prompt, so that prompt gets its blank line.
-    [ -n "$run" ] && { __kf_first=; history -s -- "$run"; eval "$run"; }
+    if [ -n "$run" ]; then __kf_first=; history -s -- "$run"; eval "$run"; return; fi
+    return "$status"
 }
 
 # Tells the terminal the folder and that the shell is waiting, whichever prompt won.

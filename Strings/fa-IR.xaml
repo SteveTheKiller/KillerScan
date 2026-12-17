@@ -818,4 +818,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">کامیونیتی SNMP</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">اسکن‌های کامل جدول‌های درگاه سوئیچ‌ها را با این کامیونیتی فقط‌خواندنی می‌خوانند تا نقشه توپولوژی نشان دهد هر دستگاه به کدام سوئیچ وصل است.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">وصل به {0}، {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} نصب نشده است.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">هیچ برنامه ترمینالی نصب نشده است.</sys:String>
 </ResourceDictionary>

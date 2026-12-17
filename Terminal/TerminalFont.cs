@@ -7,8 +7,10 @@ namespace KillerScan.Terminal
 {
     internal sealed partial class TerminalControl
     {
+        // DoNotVerify, because on Linux a ~/.local/share that does not exist yet comes back empty
+        // and the file would land in whatever folder the app was started from.
         private static readonly string FontPreferencePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
             "KillerScan", "terminal-font.json");
 
         internal sealed class FontPreference

@@ -751,4 +751,6 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Skupnost SNMP</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">Popolni pregledi s to skupnostjo samo za branje berejo tabele vrat stikal, zato zemljevid topologije pokaže, na katero stikalo je priključena vsaka naprava.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Priključeno na {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} ni nameščen.</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">Noben terminalski program ni nameščen.</sys:String>
 </ResourceDictionary>

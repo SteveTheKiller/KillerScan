@@ -75,9 +75,10 @@ public partial class MainWindow
         if (App.Args.Contains("--max")) WindowState = WindowState.Maximized;
         if (App.Option("tabs") is { } tabs) SetTabPlacement(tabs != "top");
         if (App.Option("sidebar") is { } section) ShowSidebarSection(section);
-        if (App.Option("scale") is { } scale) ApplyAppScale(double.Parse(scale, System.Globalization.CultureInfo.InvariantCulture));
+        // A mistyped number is ignored, like an unknown theme, so the app still starts.
+        if (App.Option("scale") is { } scale && double.TryParse(scale, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double size)) ApplyAppScale(size);
         if (App.Option("view") is { } view) ShowScanView(view);
-        if (App.Option("select") is { } n) ((DataGrid)work.FindName("ResultsGrid")!).SelectedIndex = int.Parse(n);
+        if (App.Option("select") is { } n && int.TryParse(n, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int row)) ((DataGrid)work.FindName("ResultsGrid")!).SelectedIndex = row;
         if (App.Option("filter") is { } f) { work.FocusFilter(); ((TextBox)work.FindName("FilterInput")!).Text = f; }
 #if !KSNATIVE || KSDRIVER
         if (App.Option("click") is { } clicks) _ = ClickThrough(clicks.Split(',')).ContinueWith(t => Console.WriteLine("DRIVER FAILED " + t.Exception), System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
@@ -169,11 +170,11 @@ public partial class MainWindow
 #endif
 }
 
-// ---- Not part of this port: each says so in the status line rather than doing nothing ----
 public partial class MainWindow
 {
-    private void Later(string what) => StatusText.Text = what + " is not in this build yet.";
-    private void Install_Click(object sender, RoutedEventArgs e) => Later("Installing");
+    /// <summary>The shared window wires this to the portable badge, which Linux never shows:
+    /// the package manager installs the app.</summary>
+    private void Install_Click(object sender, RoutedEventArgs e) { }
     /// <summary>A tool that is not installed is named in a dialog instead of ending the app.</summary>
     private void StartTool(Action start)
     {

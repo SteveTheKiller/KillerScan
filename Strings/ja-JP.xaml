@@ -785,4 +785,6 @@
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP コミュニティ</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunityHint">フルスキャンはこの読み取り専用コミュニティでスイッチのポート表を読み取り、トポロジーマップに各デバイスの接続先スイッチを表示します。</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">接続先: {0}、{1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">{0} がインストールされていません。</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">ターミナル プログラムがインストールされていません。</sys:String>
 </ResourceDictionary>

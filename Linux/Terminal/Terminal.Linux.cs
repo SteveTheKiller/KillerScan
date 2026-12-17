@@ -72,7 +72,8 @@ namespace KillerScan.Services
         internal static string Path(string exe)
         {
             string name = exe.EndsWith(".exe", StringComparison.Ordinal) ? exe[..^4] : exe;
-            return Find(name) ?? throw new FileNotFoundException(name + " is not installed.");
+            // Shown in a dialog, so it is in the app's language.
+            return Find(name) ?? throw new FileNotFoundException(string.Format(LocaleManager.Loc("Str_Linux_ToolMissing"), name));
         }
         private static string? Find(string name) => (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':')
             .Where(System.IO.Path.IsPathRooted).Select(folder => System.IO.Path.Combine(folder, name)).FirstOrDefault(File.Exists);
@@ -83,7 +84,7 @@ namespace KillerScan.Services
         internal static void OpenTerminal(string command)
         {
             string terminal = new[] { "x-terminal-emulator", "konsole", "foot", "kgx", "gnome-terminal", "xfce4-terminal", "xterm" }.Select(Find).FirstOrDefault(p => p != null)
-                ?? throw new FileNotFoundException("No terminal program is installed.");
+                ?? throw new FileNotFoundException(LocaleManager.Loc("Str_Linux_NoTerminal"));
             var args = ConPtySession.Split(command);
             Start(terminal, [System.IO.Path.GetFileName(terminal) is "gnome-terminal" or "kgx" ? "--" : "-e", Path(args[0]), .. args[1..]]);
         }
