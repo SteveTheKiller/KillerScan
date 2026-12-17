@@ -640,6 +640,17 @@ Step "Creating GitHub release"
 gh release create $Tag $exe $deb $rpm $tgz $srcZip $sumsFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
 
+Step "Publishing the Linux packages to packages.killertools.net"
+# The shared Killer Tools package repository. Like the Store step, a failure here is reported with
+# the retry command, because the release is already public.
+$packageRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Publish-Release.ps1'
+try { & $packageRepo -Repo KillerScan -Tag $Tag -Deb $deb -Rpm $rpm }
+catch {
+    Write-Host "WARNING: packages.killertools.net was not updated: $($_.Exception.Message)" -ForegroundColor Yellow
+    Write-Host "Retry only this step with:" -ForegroundColor Yellow
+    Write-Host "  & '$packageRepo' -Repo KillerScan -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -ForegroundColor Yellow
+}
+
 Step "Refreshing thekiller.net software page"
 gh workflow run deploy.yml --repo SteveTheKiller/thekiller-site
 if ($LASTEXITCODE -ne 0) {
