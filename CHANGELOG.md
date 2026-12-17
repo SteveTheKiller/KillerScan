@@ -4,23 +4,21 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-17
+
+2.0.0 brings KillerScan to Linux as a .deb package, and the scanning engine now runs there without root. Speed tests that ran their full time are no longer reported as limited, and History shows a new scan right away.
 
 ### Security
 - Updated the app and engine JSON dependency to 10.0.16, which fixes two published high-severity vulnerabilities.
 
 ### Fixed
-- The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
-- Picking a language that reads the other way turns the open language menu with the window and moves it beside the rail, still open.
-- Right-click menus in Arabic, Hebrew, Persian and Urdu open 5px from the pointer instead of about 40px to its left, and a menu that flips at a screen edge keeps the same gap.
-- In the same four languages, the arrows on the sidebar, submenus, menu tiles and the calendar point the way they go.
 - A speed test that ran its full time is no longer reported as limited when the system timer fires a fraction of a millisecond early.
-- A selected device's Type text is readable in every theme and accent. In Dark and Black with the Orange, Yellow or Magenta accent it was nearly invisible.
 - History left open and empty shows the first scan as soon as it finishes, and a saved scan's Open Ports column widens with the window instead of cutting off a long port list.
-- Image files show a thumbnail in the file picker again instead of a plain icon.
-- The file picker's places list fills its pane when the picker opens at a larger size than last time.
-- The file picker names Music, Videos and local disks in KillerScan's language, and file names read in the right order in right-to-left languages.
 - Trace shows a destination's own reply time, so one that answers in under a millisecond no longer reads higher.
+- A selected device's Type text is readable in every theme and accent. In Dark and Black with the Orange, Yellow or Magenta accent it was nearly invisible.
+- The file picker shows image thumbnails again, its places list fills its pane when it opens larger than last time, and it names Music, Videos and local disks in KillerScan's language.
+- In Arabic, Hebrew, Persian and Urdu, right-click menus open 5px from the pointer instead of about 40px to its left, even when they flip at a screen edge, arrows on the sidebar, submenus, menu tiles and calendar point the way they go, and file names read in the right order. Picking one of these languages turns the open language menu with the window and keeps it open beside the rail.
+- The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
 
 ### Changed
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
