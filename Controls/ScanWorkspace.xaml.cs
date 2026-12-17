@@ -105,11 +105,11 @@ namespace KillerScan.Controls
                     ResultsGrid.SelectedItem = _active.Devices.FirstOrDefault(device => device.IpAddress == row.IpAddress);
             };
             ScanToolbar.SizeChanged += (_, _) => FitToolbarInputs();
-            ShownDescriptor.AddValueChanged(FilterBox, (_, _) => FitToolbarInputs());
+            ShownDescriptor.AddValueChanged(FilterBox, FitToolbarOnShown);
             // A language switch changes these buttons' widths without resizing the bar.
             ScanBtn.SizeChanged += (_, _) => FitToolbarInputs();
             LocationButton.SizeChanged += (_, _) => FitToolbarInputs();
-            ShownDescriptor.AddValueChanged(TopologyOrderButton, (_, _) => FitToolbarInputs());
+            ShownDescriptor.AddValueChanged(TopologyOrderButton, FitToolbarOnShown);
             SubnetInput.TextChanged += (_, _) => { _active.SubnetText = Targets; StateChanged?.Invoke(this, EventArgs.Empty); };
             SubnetInput.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Scan(); e.Handled = true; } };
             ResultsGrid.PreviewKeyDown += TabOutOfGrid;
@@ -130,6 +130,8 @@ namespace KillerScan.Controls
             DependencyPropertyDescriptor.FromProperty(VisibilityProperty, typeof(ProgressBar));
         private static readonly DependencyPropertyDescriptor ShownDescriptor =
             DependencyPropertyDescriptor.FromProperty(VisibilityProperty, typeof(FrameworkElement));
+        // A descriptor holds its handler, and so this workspace, until Dispose removes it.
+        private void FitToolbarOnShown(object? sender, EventArgs e) => FitToolbarInputs();
         private void NotifyFooterChanged(object? sender, EventArgs e)
         {
             if (!_disposed) StateChanged?.Invoke(this, EventArgs.Empty);
@@ -236,6 +238,8 @@ namespace KillerScan.Controls
             }
             ProgressDescriptor.RemoveValueChanged(ScanProgress, NotifyFooterChanged);
             ProgressVisibilityDescriptor.RemoveValueChanged(ScanProgress, NotifyFooterChanged);
+            ShownDescriptor.RemoveValueChanged(FilterBox, FitToolbarOnShown);
+            ShownDescriptor.RemoveValueChanged(TopologyOrderButton, FitToolbarOnShown);
             DisposeLocationSuggestions();
             Stop();
             SaveColumnLayout();
