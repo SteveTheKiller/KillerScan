@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The window's 1px edge goes when it is maximized or snapped to fill the whole screen, and stays on a half or quarter snap.
 
 ### Changed
+- Refreshed the bundled MAC vendor database to 59,111 assignments.
 - Pointing at a view tab that isn't open draws a faded gray line where the open tab's accent line goes.
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
 - On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
