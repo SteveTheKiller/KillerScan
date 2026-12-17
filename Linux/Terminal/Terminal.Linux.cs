@@ -40,10 +40,6 @@ namespace KillerScan.Terminal
             InvalidateVisual();
             return Task.CompletedTask;
         }
-
-        // Screen reader support for the terminal's text (TerminalAutomation.cs) is not ported.
-        private readonly System.Windows.Threading.DispatcherTimer? _automationTimer = null;
-        private void QueueAutomationUpdate() { }
     }
 }
 
