@@ -114,9 +114,8 @@ internal static class UpdateTrustRegressionTests
     {
         // The update helpers lock Global\KillerTools-Install-KillerScan-<folder hash>. An install
         // that takes the bare product lock would not exclude them.
-        string? root = AppContext.BaseDirectory;
-        while (root != null && !File.Exists(Path.Combine(root, "KillerScan.csproj"))) root = Path.GetDirectoryName(root);
-        Require(root != null, "The repository root is found from the test output.");
+        // The same lookup as the other source checks, so isolated build output can name the checkout.
+        string? root = TestRepository.Find().FullName;
         string sep = Path.DirectorySeparatorChar.ToString();
         foreach (string file in Directory.GetFiles(root!, "*.cs", SearchOption.AllDirectories))
         {

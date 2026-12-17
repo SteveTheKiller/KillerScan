@@ -45,7 +45,15 @@ internal static partial class HistoryUiTests
         var scan = (ScanWorkspace)Field(window, "_scanWorkspace")!;
         var topology = ((Button)scan.FindName("TopologyOrderButton")).ContextMenu;
         // The XAML card is empty until Loaded fills it; the offscreen host never loads it.
-        if (topology.Items.Count == 0) Call(scan, "LoadTopologySettings");
+        // The picture formats start in the card's drawer; build it with an empty drawer, as the device card check does.
+        string? savedLayout = KillerScan.App.GetSetting("Card.Topology.Hidden");
+        KillerScan.App.SetSetting("Card.Topology.Hidden", "v1:");
+        try { if (topology.Items.Count == 0) Call(scan, "LoadTopologySettings"); else scan.PrepareTopologyCard(); }
+        finally
+        {
+            if (savedLayout == null) KillerScan.App.RemoveSetting("Card.Topology.Hidden");
+            else KillerScan.App.SetSetting("Card.Topology.Hidden", savedLayout);
+        }
         Require(CardMenuTestHelpers.TileIds(topology).Length >= 14
                 && new[] { "Png", "Jpeg", "Svg" }.All(id => CardMenuTestHelpers.Tile(topology, id) != null),
             "Topology includes its Loaded-built settings tiles and the PNG, JPG and HTML export tiles.");
