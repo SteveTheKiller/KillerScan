@@ -107,24 +107,24 @@ internal static class SiteShots
                 terminal.ShowScript("\u001b[3J\u001b[2J\u001b[H" + DemoData.TerminalTranscript(demo));
         }
 
-        Shot("01-trash-polka-devices", Theme.TrashPolka, Accent.Red, false, () => { Devices(); Pump(300); SelectRow(4); },
-            width: 1600, height: 660);
-        Shot("02-cyanotic-topology", Theme.Cyanotic, Accent.Purple, false, () => Topology("Curved"),
-            width: 1000, height: 640, scale: 0.9, sidebarRight: true);
-        Shot("03-dark-terminal", Theme.Dark, Accent.Green, true, Terminal, 1500,
-            width: 800, height: 480, scale: 1.1, sidebarRight: true);
-        Shot("04-98se-devices", Theme.SE98, Accent.Blue, false, () => { Devices(); Pump(300); SelectRow(2); },
-            width: 1500, height: 672);
-        Shot("05-98se-terminal", Theme.SE98, Accent.Blue, true, Terminal, 1500,
-            width: 800, height: 480, sidebarRight: true);
-        Shot("06-light-services", Theme.Light, Accent.Blue, false, Services,
-            width: 1500, height: 600, scale: 0.9);
-        Shot("07-trash-polka-keep-alive", Theme.TrashPolka, Accent.Orange, true, KeepAlive, 6000,
-            width: 1170, height: 620);
-        Shot("08-blood-history", Theme.Blood, Accent.Yellow, false, History,
-            width: 1180, height: 760, scale: 1.25, sidebarRight: true);
-        Shot("09-ectoplasm-shortcuts", Theme.Ectoplasm, Accent.Magenta, false, () => { Devices(); Pump(300); Invoke(window, "ShowShortcuts"); },
-            width: 1600, height: 800);
+        // 2.0: no shot repeats a 1.9.10 combination or another 2.0 one.
+        Shot("2.0-01-black-devices", Theme.Black, Accent.Orange, false, () => { Devices(); Pump(300); SelectRow(3); },
+            width: 1440, height: 700);
+        Shot("2.0-02-light-topology", Theme.Light, Accent.Teal, false, () => Topology("Straight"),
+            width: 1240, height: 740, scale: 0.85, sidebarRight: true);
+        Shot("2.0-03-blood-terminal", Theme.Blood, Accent.Red, true, Terminal, 1500,
+            width: 860, height: 520);
+        Shot("2.0-04-98se-services", Theme.SE98, Accent.Green, true, Services,
+            width: 1300, height: 620, scale: 0.9, sidebarRight: true);
+        Shot("2.0-05-trash-polka-keep-alive", Theme.TrashPolka, Accent.Magenta, false, KeepAlive, 6000,
+            width: 1200, height: 660, sidebarRight: true);
+        Shot("2.0-06-mourning-history", Theme.Mourning, Accent.Purple, true, History,
+            width: 1360, height: 760);
+        Shot("2.0-07-greed-shortcuts", Theme.Greed, Accent.Yellow, false, () => { Devices(); Pump(300); Invoke(window, "ShowShortcuts"); },
+            width: 1500, height: 780);
+        ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Collapsed;
+        Shot("2.0-08-decay-devices", Theme.Decay, Accent.Blue, false, () => { Devices(); Pump(300); SelectRow(7); },
+            width: 1000, height: 600, scale: 0.9, sidebarRight: true);
         ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Collapsed;
         // The HTML report of the same demo scan, opening in Trash Polka; a headless browser captures it afterwards.
         if (scan.GetType().GetField("_active", Any)?.GetValue(scan) is { } run
