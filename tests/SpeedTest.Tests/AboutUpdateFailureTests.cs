@@ -20,12 +20,12 @@ internal static class AboutUpdateFailureTests
         Require(AboutController.OffersManualDownload(new IOException("The update helper did not start.")),
             "A helper that could not start offers the releases page.");
 
-        string? dir = AppContext.BaseDirectory;
-        while (dir != null && !File.Exists(Path.Combine(dir, "Strings", "en-US.xaml"))) dir = Path.GetDirectoryName(dir);
-        Require(dir != null, "The string tables are found.");
+        string dir = TestRepository.Find().FullName;
+        Require(File.Exists(Path.Combine(dir, "Strings", "en-US.xaml")), "The string tables are found.");
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
-        var tables = Directory.GetFiles(Path.Combine(dir!, "Strings"), "*.xaml");
-        Require(tables.Length == 22, "All 22 string tables are checked.");
+        var tables = Directory.GetFiles(Path.Combine(dir, "Strings"), "*.xaml");
+        int languages = Enum.GetValues(typeof(KillerScan.Services.Locale)).Length;
+        Require(tables.Length == languages, $"Every one of the {languages} languages has a string table, found {tables.Length}.");
         foreach (var table in tables)
         {
             var strings = XDocument.Load(table).Descendants()
