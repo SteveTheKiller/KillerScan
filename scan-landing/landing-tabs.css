@@ -62,6 +62,8 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
    start and end on the same edges. The first button takes the full row; the rest pair up, and a lone
    second button takes the full row too. */
 .hero2 { --cta-w: 400px; }
+/* Side by side, the pitch column never gets narrower than its buttons, so no label wraps to two lines. */
+@media (min-width: 901px) { .hero2 { grid-template-columns: minmax(min(var(--cta-w), 100%), .95fr) minmax(0, 1.2fr); } }
 .hero2 .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; width: 100%; max-width: var(--cta-w); }
 .hero2 .cta-row > :first-child, .hero2 .cta-row > :nth-child(2):last-child { grid-column: 1 / -1; }
 /* Flat buttons: no shadow and no lift. */
@@ -214,6 +216,8 @@ html[data-theme] body.kp-tabbed .content .mcp-install-side > .about-card:first-c
 @media (max-width: 900px) {
   .hero2 { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 26px; }
   .hero2 .hero2-shots { margin-top: 0; }
+  /* Stacked, the pitch column sits in the middle instead of hugging the left edge with a bare band beside it. */
+  .hero2 .hero2-copy { justify-self: center; width: 100%; max-width: var(--cta-w); }
   html[data-theme] body.kp-tabbed .content .feature-stage > .tabpanel.on { padding: 20px; }
   .fx-shot { float: none; width: 100%; margin: 0 0 20px; }
   .kp-tabbed .t-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
