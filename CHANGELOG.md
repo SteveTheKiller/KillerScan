@@ -4,6 +4,8 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - Unreleased
+
 ## [2.0.0] - 2026-12-17
 
 2.0.0 brings KillerScan to Linux as a .deb, an .rpm and a .tar.gz, and the scanning engine now runs there without root. Speed tests that ran their full time are no longer reported as limited, and History shows a new scan right away.
