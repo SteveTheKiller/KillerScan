@@ -218,6 +218,8 @@ html[data-theme] body.kp-tabbed .content .mcp-install-side > .about-card:first-c
   .hero2 .hero2-shots { margin-top: 0; }
   /* Stacked, the pitch column sits in the middle instead of hugging the left edge with a bare band beside it. */
   .hero2 .hero2-copy { justify-self: center; width: 100%; max-width: var(--cta-w); }
+  /* The screenshot under it stays a picture, not a wall: capped and centered. */
+  .hero2 .hero2-shots { justify-self: center; width: 100%; max-width: 640px; }
   html[data-theme] body.kp-tabbed .content .feature-stage > .tabpanel.on { padding: 20px; }
   .fx-shot { float: none; width: 100%; margin: 0 0 20px; }
   .kp-tabbed .t-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
