@@ -183,6 +183,19 @@ internal static class AppDoors
         return handled;
     }
 
+    /// <summary>Lets a key go on the focused element (or the window) with no press before it, as Windows delivers Ctrl+Shift+0.</summary>
+    internal static void KeyUp(MainWindow window, Key key, ModifierKeys modifiers)
+    {
+        KillerScan.Controls.ScanWorkspace.KeyboardModifiersOverride = modifiers;
+        try
+        {
+            (Keyboard.FocusedElement ?? window).RaiseEvent(
+                new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(window)!, 0, key) { RoutedEvent = Keyboard.PreviewKeyUpEvent });
+        }
+        finally { KillerScan.Controls.ScanWorkspace.KeyboardModifiersOverride = null; }
+        RealAppHost.Pump(300);
+    }
+
     /// <summary>
     /// Sets the app size the way a person does: Ctrl+Shift+0 back to 100%, then Ctrl+Shift+= or - in their 5% steps,
     /// or the wordmark's wheel in its 2% notches for a size between those.

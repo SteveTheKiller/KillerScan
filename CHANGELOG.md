@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
+### Fixed
+- Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
+
 ## [2.0.0] - 2026-12-17
 
 2.0.0 brings KillerScan to Linux as a .deb, an .rpm and a .tar.gz, and the scanning engine now runs there without root. Speed tests that ran their full time are no longer reported as limited, and History shows a new scan right away.

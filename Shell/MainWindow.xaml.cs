@@ -81,6 +81,9 @@ namespace KillerScan.Shell
 
             RestoreWindowPlacement();                               // window size/position from previous run
             InitAppScale();                                         // AppScale.cs (restore app-wide size)
+#if NET48
+            InitSizeResetKey();                                     // Shortcuts.cs
+#endif
 
             ApplyGrainTexture();                                    // WindowChrome.cs
             SourceInitialized += MainWindow_SourceInitialized;      // WindowChrome.cs
