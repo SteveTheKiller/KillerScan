@@ -29,8 +29,8 @@ internal static class SavedTypesCheck
         foreach (string path in Directory.GetFiles(AppDataFolder.Path, "*.json"))
         {
             string text = File.ReadAllText(path), back = Path.GetFileName(path) == "history.json"
-                ? JsonSerializer.Serialize(JsonSerializer.Deserialize<HistoryArchive.HistoryFile>(text)!, new() { WriteIndented = true })
-                : JsonSerializer.Serialize(JsonSerializer.Deserialize<DevicePreferenceStore.DevicePreferenceData>(text)!, new() { WriteIndented = true });
+                ? JsonSerializer.Serialize(JsonSerializer.Deserialize<HistoryArchive.HistoryFile>(text)!, new JsonSerializerOptions { WriteIndented = true })
+                : JsonSerializer.Serialize(JsonSerializer.Deserialize<DevicePreferenceStore.DevicePreferenceData>(text)!, new JsonSerializerOptions { WriteIndented = true });
             Console.WriteLine($"JSON {Path.GetFileName(path)} {(back == text ? "identical" : "DIFFERS")} {text.Length}");
         }
     }

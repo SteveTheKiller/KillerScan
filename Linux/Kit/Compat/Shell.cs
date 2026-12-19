@@ -219,6 +219,7 @@ public static class ShellExtensions
         public bool SnapsToDevicePixels { get => true; set { } }
     }
     public static void SetBinding(this Avalonia.Controls.Control target, AvaloniaProperty property, Binding binding) => BindingOperations.SetBinding(target, property, binding);
+    public static void SetBinding(this Avalonia.Controls.Control target, AvaloniaProperty property, System.Windows.Data.MultiBinding binding) => BindingOperations.SetBinding(target, property, binding);
     extension(RoutedEventArgs e) { public object? OriginalSource => e.Source; }
     extension(StyledElement e) { public Style? Style { get => e.Theme; set => e.Theme = value as Avalonia.Styling.ControlTheme; } }
     extension(DataGrid grid) { public Avalonia.Styling.IStyle? ColumnHeaderStyle { get => grid.ColumnHeaderTheme; set => grid.ColumnHeaderTheme = value as Avalonia.Styling.ControlTheme; } }
@@ -442,6 +443,24 @@ public class Window : Avalonia.Controls.Window
     protected override Type StyleKeyOverride => typeof(Avalonia.Controls.Window);
     public static readonly AvaloniaProperty ToolTipProperty = Avalonia.Controls.ToolTip.TipProperty;
     public static readonly AvaloniaProperty StyleProperty = ThemeProperty;
+    public static readonly AvaloniaProperty VisibilityProperty = IsVisibleProperty;
+    protected static readonly MouseRoute MouseLeftButtonUpEvent = new("up", false, true);
+    protected void SetResourceReference(AvaloniaProperty property, object key) => WpfExtensions.SetResourceReference(this, property, key);
+    protected void RegisterName(string name, object element) => WpfExtensions.RegisterName(this, name, element);
+    /// <summary>The screen pixel under a point of the window.</summary>
+    protected Point PointToScreen(Point at) { var pixel = Avalonia.VisualExtensions.PointToScreen(this, at); return new(pixel.X, pixel.Y); }
+    /// <summary>The window has moved. Wayland never tells an app where its window is, so there it stays silent.</summary>
+    public event EventHandler? LocationChanged;
+    /// <summary>Text on its way down to the focused control.</summary>
+    public EventHook<TextCompositionEventArgs> PreviewTextInput
+    {
+        get => new(this, "ptext", handler =>
+        {
+            void On(object? s, TextInputEventArgs a) => handler(s!, new(a));
+            AddHandler(TextInputEvent, On, RoutingStrategies.Tunnel); return () => RemoveHandler(TextInputEvent, On);
+        });
+        set { }
+    }
     // WPF's modal window: the call returns when the window has closed, and it says how.
     public new Window? Owner { get => field ?? base.Owner as Window; set; }
     public bool? DialogResult { get; set { field = value; if (_modal) Close(); } }
@@ -464,7 +483,18 @@ public class Window : Avalonia.Controls.Window
     public EventHook<KeyEventArgs> PreviewKeyUp { get => ((Avalonia.Controls.Control)this).PreviewKeyUp; set { } }
     /// <summary>Keys on their way down to the focused control.</summary>
     protected virtual void OnPreviewKeyDown(KeyEventArgs e) { }
-    public Window() => AddHandler(KeyDownEvent, (_, e) => { Keyboard.Modifiers = e.KeyModifiers; OnPreviewKeyDown(e); }, RoutingStrategies.Tunnel);
+    public Window()
+    {
+        AddHandler(KeyDownEvent, (_, e) => { Keyboard.Modifiers = e.KeyModifiers; OnPreviewKeyDown(e); }, RoutingStrategies.Tunnel);
+        PositionChanged += (_, _) => LocationChanged?.Invoke(this, EventArgs.Empty);
+    }
+    /// <summary>A window that fits its content still keeps its MinWidth and MinHeight, which Avalonia leaves out.</summary>
+    protected override Size MeasureOverride(Size available)
+    {
+        var size = base.MeasureOverride(available);
+        return new(SizeToContent.HasFlag(SizeToContent.Width) ? Math.Max(size.Width, MinWidth) : size.Width,
+            SizeToContent.HasFlag(SizeToContent.Height) ? Math.Max(size.Height, MinHeight) : size.Height);
+    }
     // For a window made in code; the translator sets these for one made in XAML.
     public WindowStyle WindowStyle { get; set { field = value; if (value == WindowStyle.None) WindowDecorations = Avalonia.Controls.WindowDecorations.None; } }
     public bool AllowsTransparency { get; set { field = value; if (value) TransparencyLevelHint = [WindowTransparencyLevel.Transparent]; } }
@@ -506,6 +536,55 @@ public class Window : Avalonia.Controls.Window
         OnPropertyChanged(new DependencyPropertyChangedEventArgs(change.Property, change.OldValue, change.NewValue));
         if (change.Property == WindowStateProperty) OnStateChanged(EventArgs.Empty);
     }
+}
+
+/// <summary>The resize edge a window's WindowChrome asks for, taken before the content sees the press, as the system's own frame would.</summary>
+internal static class ResizeEdge
+{
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Window, System.Windows.Shell.WindowChrome> Frames = new();
+    internal static System.Windows.Shell.WindowChrome? Of(Avalonia.Controls.Window window) => Frames.TryGetValue(window, out var frame) ? frame : null;
+    internal static void Set(Avalonia.Controls.Window window, System.Windows.Shell.WindowChrome frame)
+    {
+        bool known = Of(window) != null;
+        Frames.AddOrUpdate(window, frame);
+        if (known) return;
+        bool over = false;
+        window.AddHandler(InputElement.PointerMovedEvent, (_, e) =>
+        {
+            if (e.GetCurrentPoint(window).Properties.IsLeftButtonPressed) return;
+            var edge = At(window, e);
+            if (edge is { } near) window.Cursor = CursorOf(near);
+            else if (over) window.ClearValue(InputElement.CursorProperty);
+            over = edge != null;
+        }, RoutingStrategies.Tunnel, true);
+        window.AddHandler(InputElement.PointerPressedEvent, (_, e) =>
+        {
+            if (!e.GetCurrentPoint(window).Properties.IsLeftButtonPressed || At(window, e) is not { } edge) return;
+            e.Handled = true;
+            window.BeginResizeDrag(edge, e);
+        }, RoutingStrategies.Tunnel);
+    }
+    private static WindowEdge? At(Avalonia.Controls.Window window, PointerEventArgs e)
+    {
+        if (!window.CanResize || window.WindowState != WindowState.Normal || Of(window) is not { } frame) return null;
+        for (var at = e.Source as StyledElement; at != null; at = at.Parent) if (Wpf.GetInChrome(at)) return null;
+        return Near(e.GetPosition(window), window.Bounds.Size, frame.ResizeBorderThickness);
+    }
+    /// <summary>The edge a point is on, with the corners taking both sides.</summary>
+    internal static WindowEdge? Near(Point at, Size size, Thickness edge)
+    {
+        bool left = at.X < edge.Left, right = at.X >= size.Width - edge.Right, top = at.Y < edge.Top, bottom = at.Y >= size.Height - edge.Bottom;
+        return top ? left ? WindowEdge.NorthWest : right ? WindowEdge.NorthEast : WindowEdge.North
+            : bottom ? left ? WindowEdge.SouthWest : right ? WindowEdge.SouthEast : WindowEdge.South
+            : left ? WindowEdge.West : right ? WindowEdge.East : null;
+    }
+    private static Cursor CursorOf(WindowEdge edge) => edge switch
+    {
+        WindowEdge.North or WindowEdge.South => Cursors.SizeNS,
+        WindowEdge.West or WindowEdge.East => Cursors.SizeWE,
+        WindowEdge.NorthEast or WindowEdge.SouthWest => Cursors.SizeNESW,
+        _ => Cursors.SizeNWSE,
+    };
 }
 
 /// <summary>The tooltips on screen, so a window can put its own away before it goes.</summary>
@@ -609,6 +688,7 @@ public static class PointerCapture
 }
 public sealed record CompositionTarget(Matrix TransformToDevice)
 {
+    public Matrix TransformFromDevice => TransformToDevice.Invert();
     // WPF hands each frame its time, which animations step by; one clock serves every frame.
     private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
     private static readonly Avalonia.Threading.DispatcherTimer Frames = new(TimeSpan.FromMilliseconds(16), Avalonia.Threading.DispatcherPriority.Render, (_, _) => _rendering?.Invoke(null, new RenderingEventArgs(Clock.Elapsed)));
