@@ -70,7 +70,8 @@ sudo dnf install killerscan
 On openSUSE Leap 16 or Tumbleweed, with zypper:
 
 ```bash
-sudo zypper addrepo https://packages.killertools.net/killertools.repo
+sudo zypper addrepo -f https://packages.killertools.net/killertools.repo
+sudo zypper --gpg-auto-import-keys refresh killertools
 sudo zypper install killerscan
 ```
 

@@ -324,7 +324,8 @@ html[data-yellow-outline] .lin-term .p {
 <span class="p">$ </span>sudo apt install killerscan</code></pre>
 <pre hidden><code><span class="p">$ </span>sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
 <span class="p">$ </span>sudo dnf install killerscan</code></pre>
-<pre hidden><code><span class="p">$ </span>sudo zypper addrepo https://packages.killertools.net/killertools.repo
+<pre hidden><code><span class="p">$ </span>sudo zypper addrepo -f https://packages.killertools.net/killertools.repo
+<span class="p">$ </span>sudo zypper --gpg-auto-import-keys refresh killertools
 <span class="p">$ </span>sudo zypper install killerscan</code></pre>
 </div>
 </div>
@@ -430,7 +431,7 @@ html[data-yellow-outline] .lin-term .p {
 <script src="ks-i18n-id.js?v=2"></script>
 <script src="ks-i18n-topology.js?v=1"></script>
 <script src="ks-i18n-downloads.js?v=2"></script>
-<script src="ks-i18n-linux.js?v=3"></script>
+<script src="ks-i18n-linux.js?v=4"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=20261208-langs2"></script>
 <script src="sums.js?v=1"></script>
