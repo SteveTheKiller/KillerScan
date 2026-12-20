@@ -43,6 +43,15 @@ def watch():
     stripe='<c:UserControl.Styles><Style Selector="ItemsControl > ContentPresenter:nth-child(even) Border.stripe"><Setter Property="Background" Value="{DynamicResource RowAltBrush}"/></Style></c:UserControl.Styles>\n'; w.hand['stripe']+=1
     w.write(p+'.axaml',w.control(e).replace('<c:UserControl.Resources>',stripe+'<c:UserControl.Resources>',1))
     w.hooks(p,'KillerScan.Controls','NetworkToolsWindow',True)
+LOAD=w.load
+def level(p):
+    # Every Y="-5" lifts a wordmark. Its two fonts make a taller line here than in WPF, so it needs less lift to sit where Windows has it:
+    # level with the title beside it in a dialog, and half a pixel higher in the main window's shorter bar.
+    e=LOAD(p); lift='-1.1' if p.startswith('Shell/') else '-0.6'
+    for t in e.getElementsByTagName('TranslateTransform'):
+        if t.getAttribute('Y')=='-5': t.setAttribute('Y',lift); w.hand['wordmark lift']+=1
+    return e
+w.load=level
 w.themes_and_languages()
 w.run('Controls.xaml (used part)',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS))
 w.run('App.xaml (used part)',lambda:w.dictionary('App.xaml',APP,'AppStyles.axaml'))
