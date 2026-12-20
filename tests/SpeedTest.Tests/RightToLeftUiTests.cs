@@ -87,6 +87,17 @@ internal static class RightToLeftUiTests
         Save(RealAppHost.Capture(windowCard), "ar-window-card");
         AppDoors.Close(windowCard);
 
+        // Alt+Shift+Right is the longest key on a tile. It splits after a plus, which must stay at the end of its line.
+        // The strip opens its card on a right click only, which a hidden desktop has no mouse for.
+        var sidebarCard = ((FrameworkElement)window.FindName("SidebarToggleStrip")).ContextMenu!;
+        sidebarCard.IsOpen = true;
+        RealAppHost.Pump(400);
+        Save(RealAppHost.Capture(sidebarCard), "ar-sidebar-card");
+        var split = AppDoors.Descendants(sidebarCard).OfType<TextBlock>().FirstOrDefault(t => t.Name == "Shortcut" && t.Text.Contains("\n"));
+        Require(split != null, "The sidebar card has a key split over two lines.");
+        Require(split!.FlowDirection == FlowDirection.LeftToRight, "A key split over two lines reads left to right.");
+        AppDoors.Close(sidebarCard);
+
         AppDoors.Tab(window, "topology");
         Require(((FrameworkElement)Workspace(window).FindName("TopologyScrollViewer")).FlowDirection == FlowDirection.LeftToRight,
             "The topology map keeps its left-to-right layout.");

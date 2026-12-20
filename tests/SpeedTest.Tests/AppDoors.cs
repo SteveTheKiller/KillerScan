@@ -430,23 +430,32 @@ internal static class AppDoors
         if (source != null)
         {
             var target = Keyboard.FocusedElement is DependencyObject focused && Window.GetWindow(focused) == dialog ? (IInputElement)focused : dialog;
+            bool taken = false;
             foreach (var routed in new[] { Keyboard.PreviewKeyDownEvent, Keyboard.KeyDownEvent })
             {
                 var args = new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, System.Windows.Input.Key.Escape) { RoutedEvent = routed };
                 target.RaiseEvent(args);
-                if (args.Handled) break;
+                if (taken = args.Handled) break;
             }
             RealAppHost.Pump(300);
+            if (taken) WaitUntilClosed(dialog);
         }
         if (!dialog.IsVisible) return;
         // Esc on a Cancel button is WPF's access-key route, which a raised key does not take; the button itself is the door.
         var cancel = Descendants(dialog).OfType<Button>().FirstOrDefault(b => b.IsCancel && b.IsVisible);
-        if (cancel != null) { Click(cancel); RealAppHost.Pump(300); }
+        if (cancel != null) { Click(cancel); WaitUntilClosed(dialog); }
         if (dialog.IsVisible)
         {
             dialog.Close();
             throw new InvalidOperationException("Neither Esc nor a Cancel button closed the dialog.");
         }
+    }
+
+    /// <summary>A dialog fades out before it closes, and a busy machine stretches the fade past any fixed wait.</summary>
+    private static void WaitUntilClosed(Window dialog)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (dialog.IsVisible && clock.ElapsedMilliseconds < 5000) RealAppHost.Pump(50);
     }
 
     /// <summary>Opens the rail's language menu with its button. Returns the open menu.</summary>
