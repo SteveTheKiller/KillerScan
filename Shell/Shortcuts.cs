@@ -118,24 +118,42 @@ namespace KillerScan.Shell
         private bool _shortcutMapView;
 
 #if NET48
-        private bool _zeroKeyDown;
+        // _ctrlShiftHeld stays set after the two are let go, until another key is pressed.
+        private bool _zeroKeyDown, _ctrlShiftHeld;
 
         /// <summary>Windows keeps Ctrl+Shift+0 for switching the input language and takes its key-down,
-        /// so only the key-up arrives. The missing press is raised then, and goes where a press would.</summary>
+        /// so only the key-up arrives. The missing press is raised then, whichever key is let go first.</summary>
         private void InitSizeResetKey()
         {
-            AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler((_, e) => _zeroKeyDown |= e.Key == Key.D0), handledEventsToo: true);
+            const ModifierKeys chord = ModifierKeys.Control | ModifierKeys.Shift;
+            AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler((_, e) =>
+            {
+                Key key = e.Key switch { Key.System => e.SystemKey, Key.ImeProcessed => e.ImeProcessedKey, _ => e.Key };
+                _zeroKeyDown |= key == Key.D0;
+                if (PressedModifiers == chord) _ctrlShiftHeld = true;
+                else if (key is not (Key.LeftCtrl or Key.RightCtrl or Key.LeftShift or Key.RightShift)) _ctrlShiftHeld = false;
+            }), handledEventsToo: true);
             AddHandler(Keyboard.PreviewKeyUpEvent, new KeyEventHandler((_, e) =>
             {
-                if (e.Key != Key.D0) return;
-                var modifiers = ScanWorkspace.KeyboardModifiersOverride ?? Keyboard.Modifiers;
-                if (!_zeroKeyDown && modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
-                    (e.OriginalSource as IInputElement ?? this).RaiseEvent(
-                        new KeyEventArgs(e.KeyboardDevice, e.InputSource, e.Timestamp, Key.D0) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
-                _zeroKeyDown = false;
+                if ((e.Key == Key.System ? e.SystemKey : e.Key) != Key.D0) return;
+                if (!_zeroKeyDown && (_ctrlShiftHeld || PressedModifiers == chord))
+                {
+                    // Raised on the window, because a terminal would take what is left of the chord for its own Ctrl+0.
+                    _missedPressModifiers = chord;
+                    try { RaiseEvent(new KeyEventArgs(e.KeyboardDevice, e.InputSource, e.Timestamp, Key.D0) { RoutedEvent = Keyboard.PreviewKeyDownEvent }); }
+                    finally { _missedPressModifiers = null; }
+                }
+                _zeroKeyDown = _ctrlShiftHeld = false;
             }), handledEventsToo: true);
+            // Keys let go in another window never report here.
+            Deactivated += (_, _) => _zeroKeyDown = _ctrlShiftHeld = false;
         }
 #endif
+
+        private ModifierKeys? _missedPressModifiers = null;
+
+        /// <summary>The modifiers held now. Keyboard.Modifiers reads the real keyboard; tests set the scan workspace's override.</summary>
+        private ModifierKeys PressedModifiers => _missedPressModifiers ?? ScanWorkspace.KeyboardModifiersOverride ?? Keyboard.Modifiers;
 
         // Wired from MainWindow.xaml (PreviewKeyDown on the window) so the keys work wherever
         // focus is, including inside the results grid.
@@ -144,8 +162,7 @@ namespace KillerScan.Shell
             if (e.Handled) return;
             // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
             if (WhatsNewOwnsKey(e)) return;
-            // Keyboard.Modifiers reads the real keyboard; tests set the scan workspace's override.
-            var modifiers = ScanWorkspace.KeyboardModifiersOverride ?? Keyboard.Modifiers;
+            var modifiers = PressedModifiers;
             Key key = e.Key == Key.System ? e.SystemKey : e.Key;
             if (HandleHistorySettingsShortcut(key, modifiers)) { e.Handled = true; return; }
             // Let WPF open the focused rail icon's own menu before history's table
