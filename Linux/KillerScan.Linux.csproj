@@ -15,6 +15,9 @@
     <!-- Test only: the native build with the click driver left in. -->
     <DefineConstants Condition="'$(KsDriver)' == 'true'">$(DefineConstants);KSDRIVER</DefineConstants>
     <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- The one release date is in KillerScan.csproj. -->
+    <AppProject>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\KillerScan.csproj'))</AppProject>
+    <ReleaseDate>$([System.Text.RegularExpressions.Regex]::Match($(AppProject), '(?&lt;=&lt;ReleaseDate&gt;)[0-9-]+').Value)</ReleaseDate>
   </PropertyGroup>
   <ItemGroup Condition="'$(KsDriver)' == 'true'">
     <TrimmerRootAssembly Include="Avalonia.Base;Avalonia.Controls;Avalonia.Wayland;Avalonia.X11" />
@@ -48,7 +51,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <EmbeddedResource Include="Terminal\KillerPrompt.bash;Terminal\start.bash" LogicalName="KillerScan.Terminal.%(Filename)%(Extension)" />
-    <AssemblyMetadata Include="ReleaseDate" Value="2026-12-08" />
+    <AssemblyMetadata Include="ReleaseDate" Value="$(ReleaseDate)" />
   </ItemGroup>
   <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
        Kit is KillerUI's Linux/Kit, copied: change it there first. -->
