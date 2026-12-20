@@ -1,4 +1,4 @@
-# test.ps1 - the test steps that used to run inside release.ps1, and nothing else.
+# test.ps1 - the test steps that used to run inside release.ps1, and the Linux release date check.
 # Run it before release.ps1. Works in Windows PowerShell 5.1 and PowerShell 7.
 #
 #   .\test.ps1
@@ -34,6 +34,9 @@ foreach ($tfm in 'net48', 'net10.0') {
     dotnet run --project tests\KillerScan.Engine.Tests\KillerScan.Engine.Tests.csproj -c Release -f $tfm --no-build
     if ($LASTEXITCODE -ne 0) { Fail "Engine regression tests failed on $tfm" }
 }
+
+Step "Checking the Linux build's release date"
+try { & .\tests\Release.Tests\LinuxReleaseDate.Tests.ps1 } catch { Fail $_.Exception.Message }
 
 Write-Host ""
 Write-Host "GREEN: release.ps1 is clear to run." -ForegroundColor Green
