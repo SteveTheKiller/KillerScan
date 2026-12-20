@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
-2.0.1 fixes the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and names and notes that read the wrong way in right-to-left languages.
+2.0.1 fixes a crash on Linux after a font is installed, the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and text that is missing or reads the wrong way in right-to-left languages.
 
 ### Fixed
+- On Linux, KillerScan no longer crashes the first time it starts after a font is installed, and Arabic, Persian and Urdu text no longer disappears when a Windows font such as Segoe UI is installed.
 - Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
 - The file picker no longer gives up on a folder because the computer was busy before the read started, and a name too long for its place ends in "..." instead of being cut off mid-letter.
 - Resizing a window with Alt and the right mouse button keeps the edge on the pointer across monitors with different scaling.
