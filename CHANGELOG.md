@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The theme menu's rows in 98SE have room between them, and a damaged Trash Polka picture is drawn again once instead of on every start.
 - On Linux, film grain has no gaps above 100% size, and About shows the right release date and leaves out the certificate line, since a Linux program has none.
 
+### Changed
+- The shadow where a list scrolls under its header and tabs is softer in Light.
+
 ## [2.0.0] - 2026-12-17
 
 2.0.0 brings KillerScan to Linux as a .deb, an .rpm and a .tar.gz, and the scanning engine now runs there without root. Speed tests that ran their full time are no longer reported as limited, and History shows a new scan right away.
