@@ -367,6 +367,8 @@ def conv(e,intemplate=False):
     if used and used.group(1) in WATCH: a.update(WATCH[used.group(1)])
     if used and used.group(1) in watching: a.update(watching[used.group(1)])
     if used and used.group(1)=='PickerRowContent': a.pop('Theme')   # an empty style
+    # Avalonia keeps the space a line wrapped at, which pushes a full right-to-left line up to 3px past the name. The tile has room.
+    if used and used.group(1)=='PickerName' and a.get('TextWrapping')=='Wrap': a['ClipToBounds']='False'
     if tag=='Popup':
         if a.get('Placement')=='Bottom': a['Placement']='BottomEdgeAlignedLeft'
         # WPF lines up the card, not the shadow room around it.
@@ -380,6 +382,7 @@ def conv(e,intemplate=False):
         a['Text']=''; auto['empty text']+=1
     if tag=='Track' and 'Value' not in a and in_slider(e):   # WPF's Track follows its slider by itself
         a.update({'Minimum':'{TemplateBinding Minimum}','Maximum':'{TemplateBinding Maximum}','Value':'{TemplateBinding Value, Mode=TwoWay}'})
+        a.setdefault('Orientation','Horizontal')   # its default there, and Vertical here
     if hk=='ResizeGripDots': a['Cursor']='BottomRightCorner'
     outer=rowtype[0]
     if hk in ROWS: rowtype[0]=ROWS[hk]
@@ -423,7 +426,11 @@ def conv(e,intemplate=False):
         if r: ch.append(r)
     if tag=='Track':
         for c in ch:
-            if isinstance(c,El) and c.tag in('Track.DecreaseRepeatButton','Track.IncreaseRepeatButton'): c.tag=c.tag.replace('RepeatButton','Button')
+            if isinstance(c,El) and c.tag in('Track.DecreaseRepeatButton','Track.IncreaseRepeatButton'):
+                c.tag=c.tag.replace('RepeatButton','Button')
+                if in_slider(e):   # Avalonia's slider finds its track by these names, and without them a click on it does nothing
+                    for b in c.ch:
+                        if isinstance(b,El) and 'x:Name' not in b.a: b.a.setdefault('Name','PART_'+c.tag[6:])
     if a.pop('ContentSource',None)=='Header': a['Content']='{TemplateBinding Header}'; a['ContentTemplate']='{TemplateBinding HeaderTemplate}'
     if tag=='ContentPresenter' and intemplate:
         a.setdefault('Content','{TemplateBinding Content}'); a.setdefault('ContentTemplate','{TemplateBinding ContentTemplate}')

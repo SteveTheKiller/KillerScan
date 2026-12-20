@@ -363,6 +363,14 @@ namespace KillerFamily.Controls
                 lists = [lists.SelectMany(l => l).ToList()];
                 columns = count;
             }
+            else if (columns == CardColumns && lists.Count > 1 && lists.All(l => l.Count == 2))
+            {
+                // Pairs only: two across, each tile as wide as on a three-across card, never stretched over three.
+                if (card.MaxWidth is > 44 and < double.PositiveInfinity)
+                    card.MinWidth = card.MaxWidth = (card.MaxWidth - 44) / CardColumns * 2 + 44;
+                columns = 2;
+            }
+            card.Resources["CardColumnsShown"] = columns;   // a flyout takes its tile width from this
             return GroupGrid(card, name, lists, columns);
         }
 
@@ -1733,7 +1741,8 @@ namespace KillerFamily.Controls
                 // Tiles exactly as wide as the card's: three across is the card's width, two across is two tiles of it.
                 if (card.ActualWidth > 0)
                 {
-                    double width = columns == CardColumns ? card.ActualWidth : (card.ActualWidth - 44) / CardColumns * columns + 44;
+                    int across = card.Resources["CardColumnsShown"] is int shown ? shown : CardColumns;
+                    double width = columns == across ? card.ActualWidth : (card.ActualWidth - 44) / across * columns + 44;
                     // A long row (a URL) widens the flyout instead of being cut off.
                     // The CardMenu style's 280px floor would hold a two-across flyout at the card's width, so the floor
                     // drops to the flyout's own width too.

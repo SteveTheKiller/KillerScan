@@ -7,12 +7,16 @@ namespace KillerFamily.Shell;
 /// Ubuntu's tray keeps showing an icon that was taken back, so a new one for each time the window goes away piles up.
 /// When the app hides in the tray, and whether the desktop has one at all, is the app's own business.
 /// </summary>
-internal sealed class KeptTrayIcon(string appName, Uri picture, Action open, Action exit, IReadOnlyList<(Func<string> Text, Action Run)>? rows = null)
+/// <param name="enabled">Whether the app's own row with this index can be used now. A row that can't keeps its place, dimmed.</param>
+internal sealed class KeptTrayIcon(string appName, Uri picture, Action open, Action exit, IReadOnlyList<(Func<string> Text, Action Run)>? rows = null,
+    Func<int, bool>? enabled = null)
 {
     private TrayIcon? _icon;
     private readonly IReadOnlyList<(Func<string> Text, Action Run)> _rows = rows ?? [];
 
-    /// <summary>Shows the icon, or puts new texts on the one that is there. False when the desktop took none.</summary>
+    private bool Usable(int item) => item == 0 || item > _rows.Count || enabled?.Invoke(item - 1) != false;
+
+    /// <summary>Shows the icon, or brings the rows of the one that is there up to date. False when the desktop took none.</summary>
     internal bool Show(string openText, string exitText)
     {
         try
@@ -20,14 +24,19 @@ internal sealed class KeptTrayIcon(string appName, Uri picture, Action open, Act
             string[] texts = [openText, .. _rows.Select(r => r.Text()), exitText];
             if (_icon != null)
             {
-                if (_icon.Menu is { } shown) foreach (var (row, text) in shown.Items.OfType<NativeMenuItem>().Zip(texts)) row.Header = text;   // the language can have changed
+                if (_icon.Menu is { } shown)
+                    foreach (var (i, row) in shown.Items.OfType<NativeMenuItem>().Index())
+                    {
+                        row.Header = texts[i];   // the language can have changed
+                        row.IsEnabled = Usable(i);
+                    }
                 return true;
             }
             Action[] runs = [open, .. _rows.Select(r => r.Run), exit];
             var menu = new NativeMenu();
             foreach (var (text, run) in texts.Zip(runs))
             {
-                var row = new NativeMenuItem(text);
+                var row = new NativeMenuItem(text) { IsEnabled = Usable(menu.Items.Count) };
                 row.Click += (_, _) => run();
                 menu.Items.Add(row);
             }

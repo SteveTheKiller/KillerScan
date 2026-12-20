@@ -28,13 +28,17 @@ namespace KillerScan.Services
 
         internal static string? Isolate(string? text)
         {
-            if (string.IsNullOrEmpty(text)) return text;
-            // The first letter decides, as the Unicode first-strong rule does. Digits, including
-            // Arabic-Indic ones, are weak and never decide.
-            foreach (char c in text!)
-                if (char.IsLetter(c))
-                    return InRightToLeftBlock(c) ? RightToLeftMark + text + RightToLeftMark : LeftToRight(text);
-            return text;
+            if (ReadsRightToLeft(text) is not { } rightToLeft) return text;
+            return rightToLeft ? RightToLeftMark + text + RightToLeftMark : LeftToRight(text);
+        }
+
+        /// <summary>Which way a text reads, or null when it has no letter to go by. The first letter decides, as the
+        /// Unicode first-strong rule does. Digits, including Arabic-Indic ones, are weak and never decide.</summary>
+        internal static bool? ReadsRightToLeft(string? text)
+        {
+            foreach (char c in text ?? "")
+                if (char.IsLetter(c)) return InRightToLeftBlock(c);
+            return null;
         }
 
         internal static string? LeftToRight(string? text)

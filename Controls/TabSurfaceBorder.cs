@@ -194,7 +194,7 @@ namespace KillerScan.Controls
         }
 
         public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
-            nameof(FootEdge), typeof(BorderBase), typeof(TabSurfaceBorder),
+            nameof(FootEdge), typeof(FrameworkElement),typeof(TabSurfaceBorder),
             new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
         /// <summary>
         /// The pane whose edge line the foot's curves land on (FilePane.TabFootEdge). Where that line runs is measured, not
@@ -203,9 +203,9 @@ namespace KillerScan.Controls
         /// placed in whole units landed half a row off it, a blocky ear one pixel above the line at each foot
         /// (Steve, 2026-11-27, bottom tabs at 125%).
         /// </summary>
-        public BorderBase? FootEdge
+        public FrameworkElement? FootEdge
         {
-            get => (BorderBase?)GetValue(FootEdgeProperty);
+            get => (FrameworkElement?)GetValue(FootEdgeProperty);
             set => SetValue(FootEdgeProperty, value);
         }
 
@@ -247,7 +247,8 @@ namespace KillerScan.Controls
                     double h = Math.Round(ActualHeight), ph = pane.ActualHeight;
                     // The tab stands on the side of the pane its foot is nearer; the line is that side's border.
                     bool top = TransformToVisual(pane).Transform(new Point(0, h)).Y < ph / 2;
-                    Thickness b = pane.BorderThickness;
+                    // A plain border or a PickerBorder, which are unrelated types on Linux.
+                    Thickness b = pane is BorderBase drawn ? drawn.BorderThickness : pane is Border plain ? plain.BorderThickness : default;
                     double t = top ? b.Top : b.Bottom;
                     GeneralTransform toRoot = pane.TransformToAncestor(root);
                     GeneralTransform toTab = root.TransformToDescendant(this) ?? throw new InvalidOperationException();

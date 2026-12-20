@@ -1533,7 +1533,7 @@ namespace KillerScan.Controls
         {
             // F4 or Alt+Down drops the recent locations, as in Explorer's address bar, since the
             // chevron is not a tab stop.
-            if (e.Key == Key.F4 || (e.Key == Key.System && e.SystemKey == Key.Down))
+            if (e.Key == Key.F4 || (e.SystemKey == Key.Down && Keyboard.Modifiers.HasFlag(ModifierKeys.Alt)))
             {
                 e.Handled = true;
                 OpenRecentsFromKeyboard();

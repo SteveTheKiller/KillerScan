@@ -22,6 +22,9 @@ namespace KillerFamily.Layout
     /// every theme, every language fallback and every app size. Reading the family's own metrics
     /// is not enough: for a fallback list such as "Killer Sans UI, Segoe UI" WPF reports the
     /// metrics of Segoe UI while the label draws in Killer Sans UI.
+    /// The H is laid out in Display mode because the family's windows, and the flyouts they open,
+    /// draw text in Display mode. Ideal mode put 98SE's capitals at the line box's middle while
+    /// Display mode draws them 1.2px below it, which left every ring in its theme menu 1.5px high.
     /// </remarks>
     public sealed class CapCenterMargin : IMultiValueConverter
     {
@@ -38,10 +41,49 @@ namespace KillerFamily.Layout
                 return margin;
 
             double raw = Offset(family, size);
-            // A lifted label snaps to whole pixels, so lift it the whole way: rounding down left the capitals a pixel low.
-            // The measured offset carries float noise: Killer Sans UI at 12px reads 1.0002, and a bare Ceiling made that 2 and lifted every label a pixel too high.
-            double shift = _sign < 0 ? -Math.Ceiling(raw - 0.05) : raw;
+            double shift = raw;
+            if (_sign < 0)
+            {
+                // A line box an odd number of pixels tall centers in the 16px indicator row half a pixel
+                // high (98SE's Microsoft Sans Serif is 15px), so the capitals already sit that half pixel
+                // nearer the ring. The margin carries the half pixel too, which puts the label's final
+                // offset on a whole pixel: left on the midpoint, layout rounding rounds it to even and
+                // took the label a pixel too high or too low depending on the lift.
+                double half = HalfPixel(family, size);
+                // A lifted label snaps to whole pixels, so lift it the whole way: rounding down left the capitals a pixel low.
+                // The measured offset carries float noise: Killer Sans UI at 12px reads 1.0002, and a bare Ceiling made that 2 and lifted every label a pixel too high.
+                shift = -Math.Ceiling(raw - half - 0.05) - half;
+            }
             return new Thickness(margin.Left, margin.Top + shift, margin.Right, margin.Bottom - shift);
+        }
+
+        /// <summary>The ring and checkbox indicators are 16px rows (Controls.xaml ThemeRadio and ThemeCheck).</summary>
+        private const double IndicatorRow = 16;
+
+        /// <summary>Half a pixel when the label's Display-mode line box is shorter than the indicator row by
+        /// an odd number of pixels, so centering leaves it on a half pixel; otherwise 0.</summary>
+        private static double HalfPixel(FontFamily family, double size)
+        {
+            double height = LineHeight(family, size);
+            return height > 0 && height < IndicatorRow && (IndicatorRow - height) % 2 == 1 ? 0.5 : 0;
+        }
+
+        private static double LineHeight(FontFamily family, double size)
+        {
+            string key = "line|" + Key(family) + "|" + size.ToString("R", CultureInfo.InvariantCulture);
+            lock (Cache)
+                if (Cache.TryGetValue(key, out double cached)) return cached;
+            double height = 0;
+            try
+            {
+                var typeface = new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+                height = Math.Round(new FormattedText("H", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                    typeface, size, Brushes.Black, null, TextFormattingMode.Display, 1.0).Height);
+                if (double.IsNaN(height) || double.IsInfinity(height)) height = 0;
+            }
+            catch { height = 0; }
+            lock (Cache) Cache[key] = height;
+            return height;
         }
 
         /// <summary>How far below the line box's middle the middle of the capitals sits, in px.</summary>
@@ -55,7 +97,7 @@ namespace KillerFamily.Layout
             {
                 var typeface = new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
                 var text = new FormattedText("H", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                    typeface, size, Brushes.Black, 1.0);
+                    typeface, size, Brushes.Black, null, TextFormattingMode.Display, 1.0);
                 Rect ink = text.BuildGeometry(new Point(0, 0)).Bounds;
                 if (!ink.IsEmpty) shift = (ink.Top + ink.Bottom) / 2 - text.Height / 2;
                 if (double.IsNaN(shift) || double.IsInfinity(shift)) shift = 0;

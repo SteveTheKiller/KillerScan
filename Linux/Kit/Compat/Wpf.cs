@@ -268,10 +268,13 @@ public static class BindingOperations
         {
             target.Bind(property, values);
             if (binding.Mode == BindingMode.TwoWay && Source(target, binding) is AvaloniaObject source && Read(source, binding.Path, property) is { } from)
-                target.PropertyChanged += (_, e) => { if (e.Property == property) source.SetCurrentValue(from, e.NewValue); };
+                target.PropertyChanged += (_, e) => { if (e.Property == property) source.SetCurrentValue(from, As(from.PropertyType, e.NewValue)); };
         }
         Bound.AddOrUpdate(target, property);
     }
+    /// <summary>A number in the source's own type, as WPF turns a slider's double into an int. Avalonia refuses the double.</summary>
+    private static object? As(Type type, object? value) =>
+        type.IsPrimitive && value is IConvertible number && value.GetType() != type ? number.ToType(type, CultureInfo.InvariantCulture) : value;
     public static void SetBinding(AvaloniaObject target, AvaloniaProperty property, System.Windows.Data.MultiBinding binding)
     {
         target.Bind(property, new Joined([.. binding.Bindings.Select(one => Values(target, property, one))],

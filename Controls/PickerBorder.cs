@@ -33,7 +33,12 @@ namespace KillerScan.Controls
         {
             Matrix back = toDevice;
             if (!back.HasInverse) return local;
+            // WPF inverts in place; Avalonia returns the inverse, and a bare call there would do nothing.
+#if NET48 || WINDOWS
             back.Invert();
+#else
+            back = back.Invert();
+#endif
             static Point Snap(Point p) => new(Math.Floor(p.X + 0.5), Math.Floor(p.Y + 0.5));
             return new Rect(back.Transform(Snap(toDevice.Transform(local.TopLeft))),
                 back.Transform(Snap(toDevice.Transform(local.BottomRight))));
@@ -55,7 +60,8 @@ namespace KillerScan.Controls
                 return null;
             Matrix m = zoom.Matrix;
             if (m.M12 != 0 || m.M21 != 0 || (Math.Abs(m.M11) == 1 && Math.Abs(m.M22) == 1)) return null;
-            m.Append(target.TransformToDevice);
+            // WPF's Append, written so Avalonia, whose Append returns its answer, gets it too.
+            m = m * target.TransformToDevice;
             return m;
         }
 

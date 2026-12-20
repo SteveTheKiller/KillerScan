@@ -549,13 +549,13 @@
                         </ListBox.ContextMenu>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Orientation="Horizontal" Style="{StaticResource PickerRowContent}">
-                                    <Image Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center"
+                                <DockPanel Style="{StaticResource PickerRowContent}">
+                                    <Image DockPanel.Dock="Left" Source="{Binding Icon}" Width="16" Height="16" VerticalAlignment="Center"
                                            Margin="0,0,8,0" SnapsToDevicePixels="True"
                                            RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                     <TextBlock Text="{Binding Label, Converter={x:Static svc:BidiText.Converter}}" FontFamily="{DynamicResource UiFont}" FontSize="12" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
+                                </DockPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>

@@ -48,6 +48,10 @@ namespace KillerScan.Shell
 
         void IAboutHost.ShowCard()
         {
+#if !NET48 && !WINDOWS
+            // A Linux program has no certificate inside it; the checksum is what there is to compare.
+            if (AboutThumbprintBlock.Parent is Avalonia.Controls.Panel row) row.IsVisible = false;
+#endif
             bool handled = false;
             ShowingCard(ref handled);
             if (!handled) FadeOverlayIn(AboutOverlay);
@@ -116,7 +120,7 @@ namespace KillerScan.Shell
 
         /// <summary>The footer version opens the About card, as in every app. One overlay at a
         /// time, so the F1 overlay steps aside first.</summary>
-        private void VersionLabel_Click(object sender, MouseButtonEventArgs e)
+        private void VersionLabel_Click(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
             bool handled = false;

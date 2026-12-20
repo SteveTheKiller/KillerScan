@@ -63,6 +63,22 @@ namespace KillerFamily.Theming
         }
     }
 
+#else
+    /// <summary>Uses the logo color for headings. Linux draws it flat: the raised bevel is a WPF effect.</summary>
+    public static class HeadingAccent
+    {
+        public static readonly Avalonia.AttachedProperty<bool> EnabledProperty =
+            Avalonia.AvaloniaProperty.RegisterAttached<Avalonia.Controls.TextBlock, bool>("Enabled", typeof(HeadingAccent));
+
+        static HeadingAccent() => EnabledProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, args) =>
+        {
+            if (args.NewValue is true) text.SetResourceReference(Avalonia.Controls.TextBlock.ForegroundProperty, "AccentLogo");
+            else text.ClearValue(Avalonia.Controls.TextBlock.ForegroundProperty);
+        });
+
+        public static bool GetEnabled(Avalonia.AvaloniaObject element) => element.GetValue(EnabledProperty);
+        public static void SetEnabled(Avalonia.AvaloniaObject element, bool value) => element.SetValue(EnabledProperty, value);
+    }
 #endif
 
     /// <summary>

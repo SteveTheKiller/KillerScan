@@ -180,7 +180,7 @@ namespace KillerScan.Controls
                 TileMode = TileMode.Tile,
                 ViewportUnits = BrushMappingMode.Absolute,
                 Viewport = new Rect(0, 0, Size, Size),
-                Stretch = Stretch.None
+                Stretch = Stretch.Fill   // the same size in WPF; Avalonia leaves gaps above 100% with None
             };
             tile.Freeze();
             if (Application.Current != null) Application.Current.Resources["GrainTileBrush"] = tile;

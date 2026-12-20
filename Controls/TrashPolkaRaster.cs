@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 namespace KillerScan.Controls
 {
@@ -60,7 +61,7 @@ namespace KillerScan.Controls
             if (!Builds.TryGetValue(key, out var build))
             {
                 Builds[key] = build = Start(key.Seed, key.Size, key.Scale, key.Dpi);
-                var dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+                var dispatcher = Dispatcher.CurrentDispatcher;
                 build.ContinueWith(_ => dispatcher.BeginInvoke(ready), TaskScheduler.Default);
             }
             return build.IsCompleted && build.Status == TaskStatus.RanToCompletion ? build.Result : null;
