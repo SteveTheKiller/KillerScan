@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
+2.0.1 fixes the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and names and notes that read the wrong way in right-to-left languages.
+
 ### Fixed
 - Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
 - The file picker no longer gives up on a folder because the computer was busy before the read started, and a name too long for its place ends in "..." instead of being cut off mid-letter.
