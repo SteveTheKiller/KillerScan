@@ -193,7 +193,7 @@
     <sys:String x:Key="Str_About_DbRefreshed">به‌روزرسانی در {0}</sys:String>
     <sys:String x:Key="Str_About_DbBundled">همراه برنامه</sys:String>
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">پیمایش ARP + IP همراه با جست‌وجوی سازنده، دسته‌بندی دستگاه و خروجی HTML با طرح زمینه و قابل مرتب‌سازی. </sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> ابزار.</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">&#x200F; ابزار.</sys:String>
 
     <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
     <sys:String x:Key="Str_St_Discovering">در حال کشف میزبان‌ها در {0}...</sys:String>

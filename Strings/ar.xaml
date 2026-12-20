@@ -193,7 +193,7 @@
     <sys:String x:Key="Str_About_DbRefreshed">حُدّثت {0}</sys:String>
     <sys:String x:Key="Str_About_DbBundled">مضمّنة مع التطبيق</sys:String>
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">فحص ARP + IP مع البحث عن الشركة المصنّعة وتصنيف الأجهزة وتصدير HTML قابل للفرز يدعم السمات. وهو </sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> أداة.</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">&#x200F; أداة.</sys:String>
 
     <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
     <sys:String x:Key="Str_St_Discovering">جارٍ اكتشاف المضيفين على {0}...</sys:String>

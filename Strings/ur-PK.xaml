@@ -193,7 +193,7 @@
     <sys:String x:Key="Str_About_DbRefreshed">{0} کو تازہ کیا گیا</sys:String>
     <sys:String x:Key="Str_About_DbBundled">ایپ کے ساتھ شامل</sys:String>
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">وینڈر تلاش، ڈیوائس کی درجہ بندی، اور تھیم کے قابل اور ترتیب کے قابل HTML برآمد کے ساتھ ARP + IP سویپ۔ ایک </sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> یوٹیلیٹی۔</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">&#x200F; یوٹیلیٹی۔</sys:String>
 
     <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
     <sys:String x:Key="Str_St_Discovering">{0} پر ہوسٹس تلاش کیے جا رہے ہیں...</sys:String>

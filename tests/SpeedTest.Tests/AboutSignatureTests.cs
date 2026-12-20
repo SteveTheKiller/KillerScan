@@ -54,6 +54,8 @@ internal static class AboutSignatureTests
             Require(host.Publisher == "Str_About_Computing" && host.Thumbprint == "Str_About_Computing",
                 "The publisher and thumbprint say they are still being read.");
             Require(!host.AliasVisible, "The alias stays hidden until the signature has verified.");
+            Require(host.Alias == "\u200E\u201CSteve the Killer\u201D\u200E",
+                "The alias keeps a quote at each end in a right-to-left window.");
 
             release.Set();
             PumpUntil(() => host.Publisher == subject, TimeSpan.FromSeconds(10));
@@ -90,7 +92,7 @@ internal static class AboutSignatureTests
         public string Version { set { } }
         public string ReleaseDate { set { } }
         public string Publisher { get; set; } = "";
-        public string Alias { set { } }
+        public string Alias { get; set; } = "";
         public bool AliasVisible { get; set; }
         public string Thumbprint { get; set; } = "";
         public string Sha256 { set { } }
