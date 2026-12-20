@@ -147,7 +147,7 @@ namespace KillerScan.Shell
             // and title, and inside the accent ring (TabSurfaceBorder clips the child to the face).
             var shadeLayer = new Border { IsHitTestVisible = false, Margin = grainLayer.Margin, Visibility = Visibility.Collapsed,
                 RenderTransformOrigin = GradientPoint.At(0.5, 0.5) };
-            shadeLayer.SetResourceReference(UIElement.OpacityProperty, "EdgeFadeOpacity");
+            shadeLayer.SetResourceReference(UIElement.OpacityProperty, "EdgeShadowOpacity");   // as strong as the list's own cue, which it joins
             // KillerPDF's accent line on the active tab's foot, fading out at both ends. Last in the body, so the shade
             // stays Children[1] for UpdateTabScrollShadow. The margins reach past the padding to sit 10px in from each
             // side, over the two rows just inside the pane's edge.
@@ -522,7 +522,7 @@ namespace KillerScan.Shell
 
         private void BuildTabScrollShadow()
         {
-            _tabScrollShadow.SetResourceReference(UIElement.OpacityProperty, "EdgeFadeOpacity");
+            _tabScrollShadow.SetResourceReference(UIElement.OpacityProperty, "EdgeShadowOpacity");
             Grid.SetRow(_tabScrollShadow, 3);
             Grid.SetRowSpan(_tabScrollShadow, 2);
             Panel.SetZIndex(_tabScrollShadow, 30);
