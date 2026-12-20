@@ -369,6 +369,8 @@ def conv(e,intemplate=False):
     if used and used.group(1)=='PickerRowContent': a.pop('Theme')   # an empty style
     # Avalonia keeps the space a line wrapped at, which pushes a full right-to-left line up to 3px past the name. The tile has room.
     if used and used.group(1)=='PickerName' and a.get('TextWrapping')=='Wrap': a['ClipToBounds']='False'
+    # WPF turns Right around in a right-to-left window. Avalonia only does that with End.
+    if used and used.group(1)=='PickerMeta' and a.get('TextAlignment')=='Right': a['TextAlignment']='End'
     if tag=='Popup':
         if a.get('Placement')=='Bottom': a['Placement']='BottomEdgeAlignedLeft'
         # WPF lines up the card, not the shadow room around it.
@@ -465,7 +467,7 @@ HAND_STYLE={
 ''',
 }
 HAND_EL={
-'Shortcut':'''<TextBlock Name="Shortcut" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DimTextBrush}" Text="{Binding (AutomationProperties.AcceleratorKey), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static kfc:TileKeysConverter.Instance}}">
+'Shortcut':'''<TextBlock Name="Shortcut" FlowDirection="LeftToRight" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DimTextBrush}" Text="{Binding (AutomationProperties.AcceleratorKey), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static kfc:TileKeysConverter.Instance}}">
 <TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="(AutomationProperties.AcceleratorKey)" RelativeSource="{RelativeSource TemplatedParent}" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/><Binding Path="Enabled" Source="{x:Static kl:ShortcutHints.Current}"/></MultiBinding></TextBlock.IsVisible></TextBlock>
 ''',
 'PART_ContentHost':'''<ScrollViewer Name="PART_ScrollViewer" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}" VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
