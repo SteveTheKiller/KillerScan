@@ -37,6 +37,7 @@ internal static class RightToLeftTests
         try
         {
             CheckWindow();
+            CheckTabTitles();
             CheckWorkspace();
             CheckTerminal();
             CheckFileDialog();
@@ -130,6 +131,34 @@ internal static class RightToLeftTests
         Apply(Locale.EnUS);
         Require(window.FlowDirection == FlowDirection.LeftToRight, "Switching back to English turns the window back.");
         window.Close();
+    }
+
+    // A tab named with nothing but a date and time has no letter to say which way it reads, and still shows its
+    // beginning when it is too long for the tab. In Arabic digits the beginning is at the right.
+    private static void CheckTabTitles()
+    {
+        foreach (string digits in new[] { "20261219143022555", "2026-12-19 14-30-22", "2026.12.19 14.30.22" })
+            foreach (string text in new[] { digits, new string(digits.Select(c => c >= '0' && c <= '9' ? (char)(c - '0' + 0x0660) : c).ToArray()) })
+                foreach (var window in new[] { FlowDirection.LeftToRight, FlowDirection.RightToLeft })
+                {
+                    var title = new TextBlock { Text = text, FontFamily = new FontFamily("Segoe UI"), FontSize = 15 };
+                    var run = new StackPanel { Orientation = Orientation.Horizontal, Children = { title } };
+                    var clip = new Border { ClipToBounds = true, Child = run };
+                    var tab = new Border { Width = 100, Height = 30, FlowDirection = window, Child = clip };
+                    TabTitleScroll.SetHoverSource(clip, tab);
+                    tab.Measure(new Size(tab.Width, tab.Height));
+                    tab.Arrange(new Rect(0, 0, tab.Width, tab.Height));
+                    tab.UpdateLayout();
+                    Require(title.ActualWidth > clip.ActualWidth, $"'{text}' is too long for the tab.");
+                    var first = title.ContentStart.GetInsertionPosition(System.Windows.Documents.LogicalDirection.Forward);
+                    var second = first.GetNextInsertionPosition(System.Windows.Documents.LogicalDirection.Forward)!;
+                    var place = title.TransformToAncestor(clip);
+                    foreach (var edge in new[] { first.GetCharacterRect(System.Windows.Documents.LogicalDirection.Forward), second.GetCharacterRect(System.Windows.Documents.LogicalDirection.Backward) })
+                    {
+                        double x = place.Transform(edge.TopLeft).X;
+                        Require(x >= -0.5 && x <= clip.ActualWidth + 0.5, $"'{text}' shows its first digit in a {window} window (it is at {x:0.0} of {clip.ActualWidth:0.0}).");
+                    }
+                }
     }
 
     private static void CheckWorkspace()

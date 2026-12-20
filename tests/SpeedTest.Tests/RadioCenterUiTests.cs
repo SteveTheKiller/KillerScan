@@ -83,17 +83,20 @@ internal static class RadioCenterUiTests
                 if (Math.Abs(dx) > allowed || Math.Abs(dy) > allowed) failures.Add($"{theme} dot zoom {zoom} dpi {dpi}: {dx:+0.0;-0.0;0.0},{dy:+0.0;-0.0;0.0}px");
             }
             foreach (string style in new[] { "ThemeRadio", "ThemeCheck" })
+            foreach (double size in new[] { 11.0, 12.0 })
             foreach (double zoom in new[] { 1.0, 1.25, 1.5, 2.0 })
             foreach (double dpi in new[] { 1.0, 1.5, 2.0 })
             {
-                double offset = Measure(app, style, zoom, dpi);
+                double offset = Measure(app, style, size, zoom, dpi);
                 // At 100% and 200% the ring must sit on the capitals (half a pixel covers an odd cap
                 // height against the even ring). At fractional scales WPF snaps the text to the
                 // pixel grid separately from the ring and a one-pixel step remains, so those scales
                 // are measured but not enforced.
                 double total = zoom * dpi;
                 bool whole = Math.Abs(total - 1.0) < 0.01 || Math.Abs(total - 2.0) < 0.01;
-                if (whole && Math.Abs(offset) > 0.6) failures.Add($"{theme} {style} zoom {zoom} dpi {dpi}: {offset:+0.0;-0.0}px");
+                // 98SE's face is hinted hard at these sizes, so at 200% its capitals may land one device pixel off.
+                double allowed = theme == "SE98" && total > 1.5 ? 1.1 : 0.6;
+                if (whole && Math.Abs(offset) > allowed) failures.Add($"{theme} {style} {size}px zoom {zoom} dpi {dpi}: {offset:+0.0;-0.0}px");
             }
         }
         if (failures.Count > 0)
@@ -152,10 +155,14 @@ internal static class RadioCenterUiTests
     }
 
     /// <summary>Ring center minus capital center, in device pixels. Positive means the ring is low.</summary>
-    private static double Measure(Application app, string styleKey, double zoom, double dpi)
+    private static double Measure(Application app, string styleKey, double size, double zoom, double dpi)
     {
         var root = new Border { Background = Brushes.White, Width = 200, UseLayoutRounding = true, SnapsToDevicePixels = true };
         root.LayoutTransform = new ScaleTransform(zoom, zoom);
+        // The menus and dialogs these rows sit in draw Display text, which puts the letters on other rows than the
+        // default does. Layout also has to know the screen's scale, or it rounds to whole units instead of pixels.
+        TextOptions.SetTextFormattingMode(root, TextFormattingMode.Display);
+        VisualTreeHelper.SetRootDpi(root, new DpiScale(dpi, dpi));
         // Only the indicator outline and the label are colored, so the scan sees nothing else.
         root.Resources["DimTextBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
         // On 98SE the checkbox is a sunken well whose bevel covers the ring, so the bevel is the
@@ -172,6 +179,7 @@ internal static class RadioCenterUiTests
             root.Resources["UiFont"] = new FontFamily(new Uri("pack://application:,,,/KillerScan;component/"), ui.Source);
         Control indicator = styleKey == "ThemeRadio" ? new RadioButton { Content = "HHHH" } : new CheckBox { Content = "HHHH" };
         indicator.Style = (Style)app.FindResource(styleKey);
+        indicator.FontSize = size;
         indicator.Margin = new Thickness(12, 4, 0, 4);
         root.Child = indicator;
 
