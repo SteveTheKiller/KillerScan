@@ -331,6 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Nedlastingsside</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Oppdatering tilgjengelig: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Den nedlastede oppdateringen kunne ikke bekreftes og ble forkastet. Ingenting ble installert.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} er allerede oppdatert fra et annet vindu. Lukk denne eldre kopien, og åpne {0} på nytt.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Oppdateringen kunne ikke starte.&#10;{0}&#10;&#10;Åpne utgivelsessiden for å laste den ned selv?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Laster ned...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Laste ned og installere {0} {1}?</sys:String>

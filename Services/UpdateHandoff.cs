@@ -3,6 +3,9 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Security;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Threading;
 
 namespace KillerScan.Services
 {
@@ -35,6 +38,51 @@ namespace KillerScan.Services
     }
 
     /// <summary>
+    /// How the app calls an all-users update off. The copy that waits belongs to an administrator, so the app can't stop it, and
+    /// sets this event instead. Set means "don't install". It says nothing else, and an update never depends on it: where it can't
+    /// be made or opened there is none, and the copy waits for the app to close as it would without it.
+    /// </summary>
+    internal static class UpdateStop
+    {
+        /// <summary>Made before the administrator's copy starts. Only the app's own user can set it. An administrator's copy, which
+        /// may run as another account, can only wait for it.</summary>
+        internal static EventWaitHandle? Create(string id)
+        {
+            try
+            {
+                var security = new EventWaitHandleSecurity();
+                security.AddAccessRule(new EventWaitHandleAccessRule(WindowsIdentity.GetCurrent().User!, EventWaitHandleRights.FullControl, AccessControlType.Allow));
+                foreach (var type in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+                    security.AddAccessRule(new EventWaitHandleAccessRule(new SecurityIdentifier(type, null), EventWaitHandleRights.Synchronize, AccessControlType.Allow));
+                security.SetAccessRuleProtection(true, false);
+#if NET8_0_OR_GREATER
+                var stop = EventWaitHandleAcl.Create(false, EventResetMode.ManualReset, UpdateFiles.StopEvent(id), out bool made, security);
+#else
+                var stop = new EventWaitHandle(false, EventResetMode.ManualReset, UpdateFiles.StopEvent(id), out bool made, security);
+#endif
+                if (made) return stop;
+                stop.Dispose();
+            }
+            catch (Exception) { /* No event, so No can't reach the copy. It still gives up by itself while the app stays open. */ }
+            return null;
+        }
+
+        /// <summary>The app's event, with the right to wait for it and no other, or null.</summary>
+        internal static WaitHandle? Open(string id)
+        {
+            try
+            {
+#if NET8_0_OR_GREATER
+                return EventWaitHandleAcl.OpenExisting(UpdateFiles.StopEvent(id), EventWaitHandleRights.Synchronize);
+#else
+                return EventWaitHandle.OpenExisting(UpdateFiles.StopEvent(id), EventWaitHandleRights.Synchronize);
+#endif
+            }
+            catch (Exception) { return null; }
+        }
+    }
+
+    /// <summary>
     /// The app's side of an update: a checked copy of the new exe is running beside the installed one, and has said it is
     /// ready to take over. The app stays open until then, so a new version that can't run costs nothing.
     /// </summary>
@@ -50,10 +98,13 @@ namespace KillerScan.Services
         private readonly TimeSpan _ready;
         /// <summary>False for an all-users update, where the files belong to an administrator's copy this app can't stop.</summary>
         private readonly bool _owned;
+        /// <summary>Calls an all-users update off, or null when there is none.</summary>
+        private readonly EventWaitHandle? _stop;
+        private volatile bool _calledOff;
 
-        private UpdateHandoff(string installed, string id, IUpdateChild child, IUpdateLauncher launcher, bool owned)
+        private UpdateHandoff(string installed, string id, IUpdateChild child, IUpdateLauncher launcher, bool owned, EventWaitHandle? stop = null)
         {
-            _installed = installed; _id = id; _child = child; _launcher = launcher; _owned = owned; _ready = launcher.Now;
+            _installed = installed; _id = id; _child = child; _launcher = launcher; _owned = owned; _stop = stop; _ready = launcher.Now;
         }
 
         private static string Folder(string installed) => Path.GetDirectoryName(installed)!;
@@ -91,8 +142,9 @@ namespace KillerScan.Services
             finally { held?.Dispose(); }
         }
 
-        /// <summary>For an all-users update: starts the normal copy that opens the app again once the administrator's copy is done.</summary>
-        internal static UpdateHandoff StartReopener(string installed, string id, IUpdateLauncher launcher)
+        /// <summary>For an all-users update: starts the normal copy that opens the app again once the administrator's copy is done.
+        /// <paramref name="stop"/> is what <see cref="Cancel"/> sets.</summary>
+        internal static UpdateHandoff StartReopener(string installed, string id, IUpdateLauncher launcher, EventWaitHandle? stop = null)
         {
             var child = launcher.Start(UpdateFiles.Exe(Folder(installed), id), FinishUpdate.ReopenArgument + " " + id, asDesktopUser: true);
             // It only ends early when it can't run or refuses, and it does both at once.
@@ -104,16 +156,34 @@ namespace KillerScan.Services
                 child.Dispose();
                 throw new UpdateCopyException(code);
             }
-            return new UpdateHandoff(installed, id, child, launcher, owned: false);
+            return new UpdateHandoff(installed, id, child, launcher, owned: false, stop);
+        }
+
+        /// <summary>For an all-users update that nothing will open the app after: only the administrator's copy is there to watch.</summary>
+        internal static UpdateHandoff WithoutReopener(string installed, string id, IUpdateLauncher launcher, EventWaitHandle? stop)
+            => new(installed, id, new WaitingCopy(UpdateFiles.Status(Folder(installed), id)), launcher, owned: false, stop);
+
+        /// <summary>The administrator's copy, seen through its status file, which it keeps open until it ends.</summary>
+        private sealed class WaitingCopy(string status) : IUpdateChild
+        {
+            public bool HasExited => !UpdateStatus.Read(status).Working;
+            public int ExitCode => throw new NotSupportedException();
+            public void Kill() => throw new NotSupportedException();
+            public void Dispose() { }
         }
 
         /// <summary>Whether closing the app now still leads to the update.</summary>
-        internal bool StillWaiting => !_child.HasExited && _launcher.Now - _ready < FinishUpdate.CloseTime - Margin;
+        internal bool StillWaiting => !_calledOff && !_child.HasExited && _launcher.Now - _ready < FinishUpdate.CloseTime - Margin;
 
-        /// <summary>Calls the update off. An all-users one can't be stopped from here, and gives up by itself while the app stays open.</summary>
+        /// <summary>Calls the update off. An all-users one is only told so, and its copies end and clean up by themselves. Without
+        /// an event to tell it with, it gives up by itself while the app stays open.</summary>
         internal void Cancel()
         {
-            if (!_owned) return;
+            if (!_owned)
+            {
+                if (_stop != null) _calledOff = _stop.Set();
+                return;
+            }
             Stop(_child);
             RemoveFiles(_installed, _id, _launcher);
         }

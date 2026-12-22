@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using KillerFamily.Deployment;
 using Microsoft.Win32.SafeHandles;
 
@@ -51,6 +52,8 @@ namespace KillerScan.Services
         UpdateImage Inspect(string exe);
         /// <summary>The process with this id and start time, or null when it has exited.</summary>
         IUpdateApp? FindApp(int id, long start);
+        /// <summary>The event the app sets to call an all-users update off (<see cref="UpdateStop"/>), or null when there is none.</summary>
+        WaitHandle? OpenStop(string id);
         /// <summary>Takes the lock installs of this folder share. Throws Windows' own error 1618 when it is taken.</summary>
         IDisposable Lock(string folder);
         void RecordVersion(UpdateKind kind, string version);
@@ -110,6 +113,8 @@ namespace KillerScan.Services
             if (request.Kind != UpdateKind.Machine && SameFile(target, beside)) target = beside;
             if (!Allowed(request, computer, folder, target)) return InstallerExitCodes.SecurityRejected;
 
+            // Held from before the app hears "ready" until the end, so a No still counts when the app closes right after it.
+            using var stop = request.Kind == UpdateKind.Machine ? computer.OpenStop(request.Id) : null;
             // Everything that can go wrong early does so here, while the app is still open.
             var swap = new Swap(request, computer, target);
             swap.Prepare();
@@ -119,8 +124,8 @@ namespace KillerScan.Services
             {
                 using var status = new UpdateStatus(UpdateFiles.Status(folder, request.Id));
                 status.Write(UpdateStatus.Ready);
-                end = app.WaitForExit(CloseTime) ? swap.Run(report) : UpdateStatus.LeftOpen;
-                if (end == UpdateStatus.Done) FollowUp(request, computer, target, report);
+                end = Closes(app, stop) ? swap.Run(report) : UpdateStatus.LeftOpen;
+                if (end == UpdateStatus.Done) LaterStep(request, computer, report, () => computer.RefreshCompanion(target), computer.CompanionRedo);
                 if (WriteReport(folder, request, report)) status.Write(UpdateStatus.HasReport);
                 status.Write(end);
             }
@@ -148,6 +153,17 @@ namespace KillerScan.Services
                 UpdateStatus.LeftOpen => InstallerExitCodes.Busy,
                 _ => InstallerExitCodes.Failure,
             };
+        }
+
+        /// <summary>Waits for the app to close, and gives false when it stays open or calls the update off. Without
+        /// <paramref name="stop"/> there is only the app to wait for. The event can turn a swap down and never brings one about.</summary>
+        private static bool Closes(IUpdateApp app, WaitHandle? stop)
+        {
+            if (stop == null) return app.WaitForExit(CloseTime);
+            for (var waited = TimeSpan.Zero; waited < CloseTime && !stop.WaitOne(0); waited += Poll)
+                // Asked once more after the app has closed, because it may have been set in between.
+                if (app.WaitForExit(Poll)) return !stop.WaitOne(0);
+            return false;
         }
 
         /// <summary>Waits for the administrator's copy to finish an all-users update, then opens the app as the person at the desktop.</summary>
@@ -178,22 +194,15 @@ namespace KillerScan.Services
                 computer.Open(target, told || end == UpdateStatus.Kept ? FailedArgument + " " + id : computer.NormalArguments);
         }
 
-        /// <summary>What follows a swap that worked. Nothing here can undo it, so a failure only goes into the report.</summary>
-        private static void FollowUp(Request request, IUpdateComputer computer, string target, StringBuilder report)
+        /// <summary>A step after a swap that worked. Nothing in it can undo the swap, so a failure only goes into the report.</summary>
+        private static void LaterStep(Request request, IUpdateComputer computer, StringBuilder report, Action step, string redo)
         {
-            void Try(Action step, string redo)
+            try { step(); }
+            catch (Exception error)
             {
-                try { step(); }
-                catch (Exception error)
-                {
-                    if (report.Length == 0) report.AppendLine(computer.AppName + " " + request.Version + " is in place, but one step after the update didn't finish.");
-                    report.AppendLine().AppendLine(redo).AppendLine(error.Message);
-                }
+                if (report.Length == 0) report.AppendLine(computer.AppName + " " + request.Version + " is in place, but one step after the update didn't finish.");
+                report.AppendLine().AppendLine(redo).AppendLine(error.Message);
             }
-            if (request.Kind != UpdateKind.Portable)
-                Try(() => computer.RecordVersion(request.Kind, request.Version),
-                    "Windows may still list the earlier version. Installing " + computer.AppName + " " + request.Version + " again puts that right.");
-            Try(() => computer.RefreshCompanion(target), computer.CompanionRedo);
         }
 
         private static bool WriteReport(string folder, Request request, StringBuilder report)
@@ -208,6 +217,8 @@ namespace KillerScan.Services
         private static bool Allowed(Request request, IUpdateComputer computer, string folder, string target)
         {
             if (!Same(computer.RunningExe, UpdateFiles.Exe(folder, request.Id)) || !Same(Path.GetDirectoryName(target), folder)) return false;
+            // The app was updated from another window already, and this one runs from the old exe that was moved aside.
+            if (UpdateFiles.IsMovedAside(target)) return false;
             bool machine = Same(folder, computer.MachineFolder);
             if (machine != (request.Kind == UpdateKind.Machine) || Same(folder, computer.UserFolder) != (request.Kind == UpdateKind.User)) return false;
             // Only an administrator can put a file in this folder, and Windows has to know it as the all-users install.
@@ -265,7 +276,7 @@ namespace KillerScan.Services
         private sealed class Swap(Request request, IUpdateComputer computer, string target)
         {
             // The names the family's cleanup and uninstall already know (ExecutableDeployment).
-            private readonly string _fresh = target + ".new-" + request.Id, _old = target + ".old-" + request.Id;
+            private readonly string _fresh = target + ".new-" + request.Id, _old = UpdateFiles.MovedAside(target, request.Id);
             private string _original = "";
             private bool _prepared;
 
@@ -309,7 +320,6 @@ namespace KillerScan.Services
                         var image = Hash(target).Equals(request.Sha256, StringComparison.OrdinalIgnoreCase) ? computer.Inspect(target) : null;
                         if (image is not { Product: true, Signed: true }) throw new SecurityException("The new version didn't pass its check after it was put in place.");
                         TryDelete(_old);
-                        return UpdateStatus.Done;
                     }
                     catch (Exception error)
                     {
@@ -322,6 +332,11 @@ namespace KillerScan.Services
                             .AppendLine("Download " + computer.AppName + ": " + computer.DownloadPage);
                         return UpdateStatus.Broken;
                     }
+                    // Still under the lock, so an install that starts next can't have its version overwritten by this one.
+                    if (request.Kind != UpdateKind.Portable)
+                        LaterStep(request, computer, report, () => computer.RecordVersion(request.Kind, request.Version),
+                            "Windows may still list the earlier version. Installing " + computer.AppName + " " + request.Version + " again puts that right.");
+                    return UpdateStatus.Done;
                 }
             }
 

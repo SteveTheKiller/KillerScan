@@ -331,6 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Download page</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update available: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">The downloaded update could not be verified and was discarded. Nothing was installed.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} was already updated from another window. Close this older copy, then open {0} again.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">The update could not start.&#10;{0}&#10;&#10;Open the releases page to download it yourself?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Downloading...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Download and install {0} {1}?</sys:String>

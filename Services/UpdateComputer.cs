@@ -64,6 +64,8 @@ namespace KillerScan.Services
             return UpdateProcess.Find(id, start);
         }
 
+        public WaitHandle? OpenStop(string id) => UpdateStop.Open(id);
+
         public IDisposable Lock(string folder) => InstallerExitCodes.Acquire(AppInfo.DisplayName, folder);
 
         public void RecordVersion(UpdateKind kind, string version)

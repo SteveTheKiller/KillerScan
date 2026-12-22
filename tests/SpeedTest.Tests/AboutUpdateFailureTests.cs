@@ -44,9 +44,9 @@ internal static class AboutUpdateFailureTests
                 name + " says a refused update was not installed.");
             Require(strings.TryGetValue("Str_About_UpdateHandoffFailed", out var failed) && failed.Contains("{0}"),
                 name + " says the update could not start and shows the reason.");
-            foreach (var (key, takesVersion) in new[] { ("Str_About_CheckFailed", false), ("Str_UpdateResult_Failed", true),
+            foreach (var (key, takesText) in new[] { ("Str_About_CheckFailed", false), ("Str_About_AlreadyUpdated", true),("Str_UpdateResult_Failed", true),
                 ("Str_UpdateResult_StillOn", true), ("Str_UpdateResult_StepLeft", true), ("Str_UpdateResult_Report", false), ("Str_UpdateResult_Page", false) })
-                Require(strings.TryGetValue(key, out var text) && text.Trim().Length > 0 && text.Contains("{0}") == takesVersion,
+                Require(strings.TryGetValue(key, out var text) && text.Trim().Length > 0 && text.Contains("{0}") == takesText,
                     name + " has " + key + ".");
         }
         Console.WriteLine("PASS: About reports a refused update and a failed hand-off in every language.");

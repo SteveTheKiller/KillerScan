@@ -295,6 +295,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Trang tải xuống</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Có bản cập nhật: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Không thể xác minh bản cập nhật đã tải xuống nên bản cập nhật đã bị loại bỏ. Chưa có gì được cài đặt.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} đã được cập nhật từ một cửa sổ khác. Hãy đóng bản cũ này rồi mở lại {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Không thể bắt đầu bản cập nhật.&#10;{0}&#10;&#10;Mở trang bản phát hành để tự tải xuống?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Đang tải xuống...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Tải xuống và cài đặt {0} {1}?</sys:String>

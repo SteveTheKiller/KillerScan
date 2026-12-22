@@ -42,8 +42,8 @@ namespace KillerScan.Services
         internal static string MachineDirectory =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), AppInfo.DisplayName);
 
-        /// <summary>Runs the elevated step and gives the id its staged copy is named by.</summary>
-        internal static string Start(string download, string? version, UpdateService.Platform platform)
+        /// <summary>Runs the elevated step. Its staged copy is named by <paramref name="identity"/>, 32 hex digits, or by a new one.</summary>
+        internal static void Start(string download, string? version, UpdateService.Platform platform, string? identity = null)
         {
             string current = Process.GetCurrentProcess().MainModule!.FileName;
             string directory = MachineDirectory;
@@ -56,7 +56,7 @@ namespace KillerScan.Services
             if (!CodeSignature.GetSignerInfo().valid) throw new SecurityException("The installed update helper has no valid signature.");
             string hash = UpdateImagePublication.VerifiedHash(download);
             string requested = NormalizeVersion(version);
-            string identity = Guid.NewGuid().ToString("N");
+            identity ??= Guid.NewGuid().ToString("N");
             string staged = Path.Combine(directory, ".update-" + identity + ".exe");
             File.WriteAllText(download + ".recovery.txt", "Automatic update completion has not been confirmed."
                 + Environment.NewLine + "Download: " + download + Environment.NewLine + "Protected staging (not yet verified): " + staged
@@ -78,7 +78,6 @@ namespace KillerScan.Services
             // the download and the report written above are no longer anyone's recovery path.
             UpdateService.DiscardDownload(download);
             UpdateService.DiscardDownload(download + ".recovery.txt");
-            return identity;
         }
 
         internal static int Apply(string[] args)

@@ -317,6 +317,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Página de descarga</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Actualización disponible: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">No se pudo verificar la actualización descargada y se ha descartado. No se ha instalado nada.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} ya se actualizó desde otra ventana. Cierre esta copia anterior y vuelva a abrir {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">No se pudo iniciar la actualización.&#10;{0}&#10;&#10;¿Abrir la página de versiones para descargarla usted mismo?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Descargando...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">¿Descargar e instalar {0} {1}?</sys:String>
