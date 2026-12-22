@@ -47,7 +47,7 @@ namespace KillerScan.Services
             Enabled = enabled;
             ThemeManager.SetSetting(SettingKey, enabled ? "1" : "0");
             Publish();
-            ThemeManager.Reload();
+            ThemeManager.Reload();   // Apply would save a stand-in theme as the chosen one
         }
 
         private static void Publish()
