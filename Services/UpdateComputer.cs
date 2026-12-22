@@ -107,8 +107,24 @@ namespace KillerScan.Services
         {
             if (IsElevated) { DesktopLaunch.Start(exe, arguments).Dispose(); return; }
             var start = new ProcessStartInfo(exe, arguments) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(exe)! };
-            start.EnvironmentVariables.Remove(NoRuntimeMessage);
-            using var app = Process.Start(start) ?? throw new IOException(AppInfo.DisplayName + " didn't start.");
+            using var app = StartChild(start, noRuntimeMessage: null) ?? throw new IOException(AppInfo.DisplayName + " didn't start.");
+        }
+
+        /// <summary>Starts a process with this one's variables, except that <see cref="NoRuntimeMessage"/> is as given, or absent.</summary>
+        internal static Process? StartChild(ProcessStartInfo start, string? noRuntimeMessage)
+        {
+#if NET48
+            // .NET Framework's list of a new process's variables throws when two names differ only by case, such as HTTP_PROXY
+            // and http_proxy. Without that list the new process inherits them all, so this one's own setting changes for the start.
+            string? own = Environment.GetEnvironmentVariable(NoRuntimeMessage);
+            Environment.SetEnvironmentVariable(NoRuntimeMessage, noRuntimeMessage);
+            try { return Process.Start(start); }
+            finally { Environment.SetEnvironmentVariable(NoRuntimeMessage, own); }
+#else
+            if (noRuntimeMessage == null) start.EnvironmentVariables.Remove(NoRuntimeMessage);
+            else start.EnvironmentVariables[NoRuntimeMessage] = noRuntimeMessage;
+            return Process.Start(start);
+#endif
         }
 
         // Best effort: a file Windows won't take now goes when the next update or an uninstall cleans up.
@@ -134,8 +150,7 @@ namespace KillerScan.Services
         {
             if (asDesktopUser && InstallerExitCodes.IsElevated()) return new UpdateProcess(DesktopLaunch.Start(exe, arguments));
             var start = new ProcessStartInfo(exe, arguments) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(exe)! };
-            start.EnvironmentVariables[UpdateComputer.NoRuntimeMessage] = "1";
-            var process = Process.Start(start) ?? throw new IOException("The new version didn't start.");
+            var process = UpdateComputer.StartChild(start, noRuntimeMessage: "1") ?? throw new IOException("The new version didn't start.");
             return new UpdateProcess(process.SafeHandle);
         }
     }
