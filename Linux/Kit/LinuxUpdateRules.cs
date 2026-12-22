@@ -48,6 +48,11 @@ namespace KillerScan.Services
                 + $"sudo wget -nv -NP /etc/apt/sources.list.d {Repo}/killertools.sources && ")
             + $"sudo apt update && sudo apt install --only-upgrade {package}";
 
+        /// <summary>The one line that upgrades the .rpm on openSUSE. The repo is added with -f, because zypper leaves one
+        /// added without it out of its own refreshes, and the versions after this one would never show.</summary>
+        internal static string ZypperCommand(bool repoKnown, string package) =>
+            (repoKnown ? "" : $"sudo zypper addrepo -f {Repo}/killertools.repo && ") + $"sudo zypper refresh && sudo zypper update {package}";
+
         /// <summary>The swap, for <c>sh -c</c> with $1 the app's process id, $2 the checked download, $3 the AppImage and
         /// $4 the file that says the swap failed. It waits for the app to end, then puts the download in the AppImage's
         /// place and opens it. When it can't, it takes the download away, leaves the note, and opens the AppImage that is

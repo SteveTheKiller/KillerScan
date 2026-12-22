@@ -19,7 +19,7 @@ internal sealed partial class CloseToTray
     private readonly Func<bool> _isEnabled;
     private readonly KeptTrayIcon _icon;
     private WindowState _hiddenAs;
-    private bool _exitRequested;
+    private bool _exitRequested, _hasIcon;
 
     /// <summary>Whether this desktop shows icons from apps. Plain GNOME does with its AppIndicator extension only.</summary>
     internal static bool Available { get; private set; }
@@ -34,13 +34,18 @@ internal sealed partial class CloseToTray
     {
         (_window, _appName, _loc, _isEnabled) = (window, appName, loc, isEnabled);
         _icon = new(appName, new Uri("avares://KillerScan/Resources/ks-icon.png"), ShowWindow, Exit);
-        window.Closed += (_, _) => _icon.Remove();
+        // The icon stays while the window is open, so its menu follows a language change there too.
+        void Relabel() { if (_hasIcon) ShowIcon(); }
+        KillerScan.Services.LocaleManager.LocaleChanged += Relabel;
+        window.Closed += (_, _) => { KillerScan.Services.LocaleManager.LocaleChanged -= Relabel; _icon.Remove(); };
         // What the user does after Exit ends it, so the next close hides again. Not while the window fades out:
         // the fade's own close would then hide it instead.
         window.AddHandler(InputElement.PointerPressedEvent, (_, _) => EndExit(), RoutingStrategies.Tunnel, handledEventsToo: true);
         window.AddHandler(InputElement.KeyDownEvent, (_, _) => EndExit(), RoutingStrategies.Tunnel, handledEventsToo: true);
         _ = Task.Run(Watch);
     }
+
+    private bool ShowIcon() => _hasIcon = _icon.Show(string.Format(_loc("Str_Tray_Open"), _appName), _loc("Str_Tray_Exit"));
 
     private void EndExit() { if (_window.Opacity >= 1) _exitRequested = false; }
 
@@ -92,7 +97,7 @@ internal sealed partial class CloseToTray
         if (e is WindowClosingEventArgs { CloseReason: WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown }) return false;
         // A desktop can close the window behind a dialog, which would put the dialog away unanswered.
         if (AskingDialog() is { } dialog) { e.Cancel = true; dialog.Activate(); return true; }
-        if (!_icon.Show(string.Format(_loc("Str_Tray_Open"), _appName), _loc("Str_Tray_Exit"))) return false;
+        if (!ShowIcon()) return false;
         e.Cancel = true;
         _hiddenAs = _window.WindowState;
         _window.CloseWhatHangsOnIt();
