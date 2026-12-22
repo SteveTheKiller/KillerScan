@@ -14,7 +14,10 @@
   var sourceStoreTitle = store ? store.title : '';
   function localizeReleaseFacts() {
     var language = document.documentElement.lang || 'en';
-    var dictionary = typeof I18N === 'undefined' ? {} : (I18N[language] || I18N[language.split('-')[0]] || {});
+    var all = typeof I18N === 'undefined' ? {} : I18N;
+    // The sites name the two Chinese dictionaries differently from the page language.
+    var keys = language === 'zh-Hans' ? ['zh-cn', 'zh-CN'] : language === 'zh-Hant' ? ['zh', 'zh-TW'] : [language, language.split('-')[0]];
+    var dictionary = all[keys[0]] || all[keys[1]] || {};
     document.title = dictionary.mcp_page_title || sourceTitle;
     if (description) description.content = dictionary.mcp_page_description || sourceDescription;
     if (store) store.title = dictionary.mcp_store || sourceStoreTitle;
