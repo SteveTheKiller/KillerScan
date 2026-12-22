@@ -17,7 +17,26 @@ public partial class ScanWorkspace
         for (int step = 0; step < 256 && grid.IsKeyboardFocusWithin; step++) if (focus?.TryMoveFocus(way) != true) break;
         e.Handled = !grid.IsKeyboardFocusWithin;
     }
-    private void InitializeLinux() { HookEvents(); _ = TopologyPanShift; ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); }; }
+
+    /// <summary>A Type cell's tooltip says why the device has its type. Windows wires it in the cell's style, which Avalonia
+    /// has no event setter for, so the cell showed an empty box.</summary>
+    static ScanWorkspace() => Avalonia.Controls.ToolTip.ToolTipOpeningEvent.AddClassHandler<DataGridCell>((cell, e) =>
+        Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ScanWorkspace>(cell)?.TypeCell_ToolTipOpening(cell, new(e)));
+
+    /// <summary>A results table reached with the keyboard stands on a row, as on Windows (EnterGridCell).</summary>
+    private static void EnterGrid(object? sender, FocusChangedEventArgs e)
+    {
+        if (sender is not DataGrid grid || !ReferenceEquals(e.Source, grid) || e.NavigationMethod is not (NavigationMethod.Tab or NavigationMethod.Directional)) return;
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (grid.IsKeyboardFocusWithin && grid.SelectedItem == null && grid.ItemsSource?.Cast<object>().FirstOrDefault() is { } first)
+            {
+                grid.SelectedItem = first;
+                grid.ScrollIntoView(first, null);
+            }
+        });
+    }
+    private void InitializeLinux() { HookEvents(); ResultsGrid.GotFocus += EnterGrid; ServicesGrid.GotFocus += EnterGrid; _ = TopologyPanShift; ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); }; }
     private TranslateTransform TopologyPanShift => TopologyZoomHost.Shift;
     private DataGridColumn ColIp => ResultsGrid.Columns[0];
     private DataGridColumn ColHost => ResultsGrid.Columns[1];

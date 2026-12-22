@@ -34,6 +34,9 @@ namespace KillerScan.Shell
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
                 System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames;
             TitleIcon.Source = titleFrames[0];
+#else
+            InitializeLinux();
+#endif
             // Close to system tray (App Settings, off by default): a close hides the window and
             // leaves an icon in the notification area, so scans and Keep Alive keep running.
             // The setting is read on every close, so the box takes effect at once.
@@ -41,9 +44,6 @@ namespace KillerScan.Shell
                 _tray = KillerFamily.Shell.CloseToTray.Attach(this, "KillerScan", Loc,
                     () => App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1",
                     brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Scan"));
-#else
-            InitializeLinux();
-#endif
             // Family standard: rail flyouts hug the results pane's lower-left corner. That is
             // inside the window, above the footer, and just to the right of the icon rail.
             FlyoutPlacement.UsePane(DevicesPane, RootGrid);
@@ -246,7 +246,11 @@ namespace KillerScan.Shell
         protected override void OnClosing(CancelEventArgs e)
         {
             // Ahead of the fade, so a hide to the tray brings the window back exactly as it was.
+#if NET48
             if (_tray?.HideInstead(e) == true) return;
+#else
+            if (_tray?.KeepRunning(e) == true) return;
+#endif
             if (Anim.FadeOutAndClose(this, ref _closeFaded))
             {
                 e.Cancel = true;

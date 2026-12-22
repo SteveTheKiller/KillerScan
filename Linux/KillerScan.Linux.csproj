@@ -60,7 +60,7 @@
     <AvaloniaXaml Include="gen\**\*.axaml" Link="%(RecursiveDir)%(Filename).xaml" />
     <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
     <AvaloniaResource Include="Kit\KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
-    <AvaloniaResource Include="..\Resources\ks-icon.ico;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\Resources\ks-icon.ico;..\Resources\ks-icon.png;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="KillerScan" /><TrimmerRootAssembly Include="KillerScan.Engine" />

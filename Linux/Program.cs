@@ -18,6 +18,8 @@ public partial class App : Application
     }
     internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
     internal static bool IsPortable() => false;
+    /// <summary>The window talks to a Wayland desktop itself, not through X11.</summary>
+    internal static bool OnWayland => OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !Args.Contains("--x11");
     // DoNotVerify for the reason in AppDataFolder.cs: a new account has no .config yet.
     private static string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerScan", "settings.json");
     private static readonly Lazy<Dictionary<string, string>> Settings = new(() =>
@@ -77,6 +79,8 @@ public partial class App : Application
         }
         Mark("theme");
         KillerFamily.Compat.TreeExtensions.TrackInput();
+        SelectedText.Track();
+        if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
         KillerScan.Controls.AltDrag.Register();         // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
         KillerScan.Controls.TextInputMenu.Register();   // the right-click card of every text box
         // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.
@@ -172,7 +176,7 @@ static class Program
             .LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
         if (OperatingSystem.IsLinux())
-            app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
+            app = App.OnWayland
                 ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
         app.StartWithClassicDesktopLifetime(args);

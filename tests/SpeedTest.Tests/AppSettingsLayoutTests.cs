@@ -81,6 +81,14 @@ internal static class AppSettingsLayoutTests
         int hide = shell.IndexOf("if (_tray?.HideInstead(e) == true) return;", StringComparison.Ordinal);
         int fade = shell.IndexOf("Anim.FadeOutAndClose(this, ref _closeFaded)", StringComparison.Ordinal);
         Require(closing >= 0 && hide > closing && fade > hide, "OnClosing does not ask the tray before the close fade.");
+        // Linux asks its own half of the tray at the same point, and offers the box wherever the desktop has a tray.
+        int keep = shell.IndexOf("if (_tray?.KeepRunning(e) == true) return;", StringComparison.Ordinal);
+        Require(keep > closing && fade > keep, "OnClosing does not ask the Linux tray before the close fade.");
+        int attach = shell.IndexOf("_tray = KillerFamily.Shell.CloseToTray.Attach(", StringComparison.Ordinal);
+        Require(shell.LastIndexOf("#endif", attach, StringComparison.Ordinal) > shell.LastIndexOf("#if NET48", attach, StringComparison.Ordinal),
+            "The tray is attached on Windows only.");
+        Require(wiring.Contains("if (!KillerFamily.Shell.CloseToTray.Available) dialog.CloseToTrayBox.Visibility = Visibility.Collapsed;"),
+            "App Settings does not follow whether the Linux desktop has a tray.");
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
         // the content sits 8px in from the sides in two columns 4px apart, as KillerPDF's: Behavior and

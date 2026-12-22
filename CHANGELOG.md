@@ -16,6 +16,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Arabic, Hebrew, Persian and Urdu, the What's new notes read left to right like the English they are written in, a name too long for its place shows its beginning first, even a tab named with only a date and time, and Alt+Shift+Right in the sidebar's menu keeps its plus sign and brackets in place. On Linux, About's description and author name keep their spaces and quotes in place.
 - The theme menu's rows in 98SE have room between them, and a damaged Trash Polka picture is drawn again once instead of on every start.
 - On Linux, the file picker keeps folders apart when their names differ only in capitals, film grain has no gaps above 100% size, KillerScan's name in a title bar is level with the text beside it, and About shows the right release date and leaves out the certificate line, since a Linux program has none.
+- On Linux, pointing at a device's type shows why it got that type instead of an empty box, Tab into a results table lands on a row, starting a scan closes the Location card, and a right-click works again after the window was moved.
+- On Linux with Wayland, screen readers find KillerScan, and closing a dialog that a held shortcut opened no longer opens it again.
 
 ### Changed
 - The shadow where a list scrolls under its header and tabs is softer in Light.
@@ -24,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
+- On Linux, Close to system tray is in App Settings on desktops that have a tray. If the tray goes away, the window comes back.
 - On Linux, KillerScan checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 - On Linux, Alt+drag moves any of KillerScan's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerScan shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
