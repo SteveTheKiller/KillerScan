@@ -710,7 +710,7 @@ I18N["id"] = {
  "mcp_privacy_title": "Keamanan data dan izin",
  "mcp_privacy_1": "Perintah KillerScan berjalan di komputer Anda. Identifikasi jaringan lokal tidak memeriksa perangkat lain. Pemindaian cepat atau penuh mengirim paket dari komputer Anda ke target yang diminta, jadi tinjau target dan jenis pemindaian dan pindai hanya jaringan yang Anda berwenang untuk mengujinya.",
  "mcp_limits_title": "Batasan saat ini",
- "mcp_limits_body": "Target harus satu alamat IPv4 atau CIDR dari /22 hingga /32. Pemindaian habis waktu setelah 60 detik dan mengembalikan tidak lebih dari 100 perangkat yang ditemukan. Probe mendalam menerima satu alamat IPv4. Ping mengirim hingga 20 pemeriksaan, pelacakan mengembalikan hingga 64 hop, diagnostik menerima hingga 32 port, dan pemantauan host menerima hingga 16 alamat IPv4. KillerSpeed dapat mentransfer hingga 6 GiB data uji yang dihasilkan ditambah overhead jaringan.",
+ "mcp_limits_body": "Target harus satu alamat IPv4 atau CIDR dari /22 hingga /32. Pemindaian habis waktu setelah 60 detik kecuali permintaan menetapkan batas 10 hingga 300 detik, dan mengembalikan tidak lebih dari 100 perangkat yang ditemukan. Probe mendalam menerima satu alamat IPv4. Ping mengirim hingga 20 pemeriksaan, pelacakan mengembalikan hingga 64 hop, diagnostik menerima hingga 32 port, dan pemantauan host menerima hingga 16 alamat IPv4. KillerSpeed dapat mentransfer hingga 6 GiB data uji yang dihasilkan ditambah overhead jaringan.",
  "mcp_gh": "KillerMCP di GitHub",
  "tk_kb_cat_scan": "PEMINDAIAN",
  "tk_kb_cat_views": "TAMPILAN",
