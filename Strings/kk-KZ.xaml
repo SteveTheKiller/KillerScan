@@ -611,6 +611,12 @@
     <sys:String x:Key="Str_Term_SelectAll">Барлығын таңдау</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Барлығын көшіру</sys:String>
     <sys:String x:Key="Str_Term_Clear">Тазарту</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan қолданбасынан шығу керек пе?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">KillerScan қолданбасын қазір жаңарту керек пе?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Бұл әлі орындалып жатқанды тоқтатады:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Желіні сканерлеу</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Қосылымды бақылау</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Терминал сеансы</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Терминалда бірдеңе орындалып жатыр. Оны тоқтатып, {0} іске қосу керек пе?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Тоқтатып, бастау</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Бірнеше жолды қою керек пе?</sys:String>

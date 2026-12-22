@@ -40,9 +40,12 @@ namespace KillerScan.Shell
             // Close to system tray (App Settings, off by default): a close hides the window and
             // leaves an icon in the notification area, so scans and Keep Alive keep running.
             // The setting is read on every close, so the box takes effect at once.
+#if NET48
+            if (Application.Current != null) WatchSessionEnd();     // RunningWork.cs
+#endif
             if (Application.Current != null)
                 _tray = KillerFamily.Shell.CloseToTray.Attach(this, "KillerScan", Loc,
-                    () => App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1",
+                    () => App.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1", canExit: TrayMayExit,
                     brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Scan"));
             // Family standard: rail flyouts hug the results pane's lower-left corner. That is
             // inside the window, above the footer, and just to the right of the icon rail.
@@ -245,13 +248,16 @@ namespace KillerScan.Shell
 
         protected override void OnClosing(CancelEventArgs e)
         {
+            if (QuestionHoldsClose(e)) return;   // Shell/RunningWork.cs
             // Ahead of the fade, so a hide to the tray brings the window back exactly as it was.
 #if NET48
             if (_tray?.HideInstead(e) == true) return;
 #else
             if (_tray?.KeepRunning(e) == true) return;
 #endif
-            if (Anim.FadeOutAndClose(this, ref _closeFaded))
+            if (AsksBeforeClosing(e)) return;
+            // The fade cancels this close for its own later one, and a Linux session takes a canceled close as a refusal to sign out.
+            if (!AppIsEnding(e) && Anim.FadeOutAndClose(this, ref _closeFaded))
             {
                 e.Cancel = true;
                 return;

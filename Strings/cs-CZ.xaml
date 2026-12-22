@@ -567,6 +567,12 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Vybrat vše</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Kopírovat vše</sys:String>
     <sys:String x:Key="Str_Term_Clear">Vymazat</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Ukončit KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Aktualizovat KillerScan nyní?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Tím se zastaví to, co ještě běží:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Skenování sítě</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Sledování připojení</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Relace terminálu</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">V terminálu něco běží. Zastavit to a spustit {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Zastavit a spustit</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Vložit více řádků?</sys:String>

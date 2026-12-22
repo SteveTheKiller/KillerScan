@@ -569,6 +569,12 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Tout sélectionner</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Tout copier</sys:String>
     <sys:String x:Key="Str_Term_Clear">Effacer</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Quitter KillerScan ?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Mettre à jour KillerScan maintenant ?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Cela arrêtera ce qui est encore en cours :</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Analyse du réseau</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Surveillance de connexion</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Session du terminal</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Une commande est en cours dans le terminal. L&apos;arrêter et lancer {0} à la place ?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Arrêter et lancer</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Coller plusieurs lignes ?</sys:String>

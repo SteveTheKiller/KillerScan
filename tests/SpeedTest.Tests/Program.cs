@@ -126,6 +126,9 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--locations-sidebar" })) { HistoryUiTests.Isolated = LocationsSidebarTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--size-reset-key", "--demo" })) { RealAppHost.Run(SizeResetKeyTests.Run, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--exit-question", "--demo" })) { RealAppHost.Run(ExitQuestionTests.Run, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--exit-question-shutdown", "--demo" })) { RealAppHost.Run(ExitQuestionTests.Shutdown, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--exit-question-tray", "--demo" })) { RealAppHost.Run(ExitQuestionTests.TrayYes, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--right-to-left-ui", "--demo" })) { RealAppHost.Run(RightToLeftUiTests.Run, minutes: 6); return 0; }
             if (args.SequenceEqual(new[] { "--right-to-left" })) { HistoryUiTests.Isolated = RightToLeftTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--trash-polka-surfaces", "--demo" })) { RealAppHost.Run(TrashPolkaSurfaceTests.Run); return 0; }

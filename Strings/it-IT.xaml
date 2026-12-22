@@ -585,6 +585,12 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Seleziona tutto</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Copia tutto</sys:String>
     <sys:String x:Key="Str_Term_Clear">Pulisci</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Uscire da KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Aggiornare KillerScan adesso?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Verrà interrotto ciò che è ancora in esecuzione:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Scansione della rete</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Monitoraggio connessione</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Sessione del terminale</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Qualcosa è in esecuzione nel terminale. Interromperlo e avviare {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Interrompi e avvia</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Incollare più righe?</sys:String>

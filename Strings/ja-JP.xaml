@@ -580,6 +580,12 @@
     <sys:String x:Key="Str_Term_SelectAll">すべて選択</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">すべてコピー</sys:String>
     <sys:String x:Key="Str_Term_Clear">クリア</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan を終了しますか?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">今すぐ KillerScan を更新しますか?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">まだ実行中の次の項目が停止します:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">ネットワークスキャン</sys:String>
+    <sys:String x:Key="Str_Running_Watch">接続監視</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">ターミナルセッション</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">ターミナルで何かが実行中です。停止して {0} を開始しますか?</sys:String>
     <sys:String x:Key="Str_Term_Replace">停止して開始</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">複数行を貼り付けますか?</sys:String>

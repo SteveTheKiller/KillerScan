@@ -569,6 +569,12 @@
     <sys:String x:Key="Str_Term_SelectAll">全選</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">複製全部</sys:String>
     <sys:String x:Key="Str_Term_Clear">清除</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">要結束 KillerScan 嗎？</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">要立即更新 KillerScan 嗎？</sys:String>
+    <sys:String x:Key="Str_Running_Stops">這會停止仍在執行的內容：</sys:String>
+    <sys:String x:Key="Str_Running_Scan">網路掃描</sys:String>
+    <sys:String x:Key="Str_Running_Watch">連線監控</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">終端機工作階段</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">終端機中有正在執行的內容。要停止它並改為啟動 {0} 嗎?</sys:String>
     <sys:String x:Key="Str_Term_Replace">停止並啟動</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">貼上多行內容?</sys:String>

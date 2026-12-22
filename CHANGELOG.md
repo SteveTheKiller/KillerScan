@@ -17,12 +17,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The theme menu's rows in 98SE have room between them, and a damaged Trash Polka picture is drawn again once instead of on every start.
 - On Linux, the file picker keeps folders apart when their names differ only in capitals, film grain has no gaps above 100% size, KillerScan's name in a title bar is level with the text beside it, and About shows the right release date and leaves out the certificate line, since a Linux program has none.
 - On Linux, pointing at a device's type shows why it got that type instead of an empty box, Tab into a results table lands on a row, starting a scan closes the Location card, and a right-click works again after the window was moved.
+- On Linux with X11, an open KillerScan window no longer stops the desktop from signing out or shutting down.
 - On Linux with Wayland, screen readers find KillerScan, and closing a dialog that a held shortcut opened no longer opens it again. Screen readers say an icon button's name along with its shortcut, instead of the shortcut alone.
 
 ### Changed
 - The shadow where a list scrolls under its header and tabs is softer in Light.
 - The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11, and a mouse click hides it.
 - Right-clicking a text box opens the same card as the other menus, with Undo and Redo on it, and it works on Linux too.
+- KillerScan asks before it closes, exits from the tray or updates while a scan, a Keep Alive watch or something in the terminal is running, and says what will stop.
 
 ### Added
 - A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.

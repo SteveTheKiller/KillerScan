@@ -17,6 +17,7 @@ internal sealed partial class CloseToTray
     private readonly string _appName;
     private readonly Func<string, string> _loc;
     private readonly Func<bool> _isEnabled;
+    private readonly Func<bool>? _canExit;
     private readonly KeptTrayIcon _icon;
     private WindowState _hiddenAs;
     private bool _exitRequested, _hasIcon;
@@ -25,14 +26,14 @@ internal sealed partial class CloseToTray
     internal static bool Available { get; private set; }
 
     internal static CloseToTray Attach(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled,
-        Func<Avalonia.Controls.Control>? brand = null) => new(window, appName, loc, isEnabled);
+        Func<bool>? canExit = null, Func<Avalonia.Controls.Control>? brand = null) => new(window, appName, loc, isEnabled, canExit);
 
     /// <summary>The desktop draws the tray's menu, so it has no room for the app's name and logo.</summary>
     internal static Avalonia.Controls.Control Brand(Avalonia.Controls.Control icon,string lead, string accent) => icon;
 
-    private CloseToTray(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled)
+    private CloseToTray(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<bool>? canExit)
     {
-        (_window, _appName, _loc, _isEnabled) = (window, appName, loc, isEnabled);
+        (_window, _appName, _loc, _isEnabled, _canExit) = (window, appName, loc, isEnabled, canExit);
         _icon = new(appName, new Uri("avares://KillerScan/Resources/ks-icon.png"), ShowWindow, Exit);
         // The icon stays while the window is open, so its menu follows a language change there too.
         void Relabel() { if (_hasIcon) ShowIcon(); }
@@ -133,6 +134,7 @@ internal sealed partial class CloseToTray
     {
         ShowWindow();
         if (AskingDialog() != null) return;   // it waits for its answer first
+        if (_canExit?.Invoke() == false) return;
         _exitRequested = true;
         _window.Close();
     }

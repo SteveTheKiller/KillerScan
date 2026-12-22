@@ -612,6 +612,12 @@
     <sys:String x:Key="Str_Term_SelectAll">سب منتخب کریں</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">سب کاپی کریں</sys:String>
     <sys:String x:Key="Str_Term_Clear">صاف کریں</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan سے باہر نکلیں؟</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">KillerScan کو ابھی اپ ڈیٹ کریں؟</sys:String>
+    <sys:String x:Key="Str_Running_Stops">اس سے وہ سب رک جائے گا جو ابھی چل رہا ہے:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">نیٹ ورک اسکین</sys:String>
+    <sys:String x:Key="Str_Running_Watch">کنکشن کی نگرانی</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">ٹرمینل سیشن</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">ٹرمینل میں کچھ چل رہا ہے۔ اسے روک کر اس کی جگہ {0} شروع کریں؟</sys:String>
     <sys:String x:Key="Str_Term_Replace">روکیں اور شروع کریں</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">کئی سطریں چسپاں کریں؟</sys:String>

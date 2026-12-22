@@ -612,6 +612,12 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Pilih semua</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Salin Semua</sys:String>
     <sys:String x:Key="Str_Term_Clear">Hapus</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Keluar dari KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Perbarui KillerScan sekarang?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Ini akan menghentikan yang masih berjalan:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Pemindaian jaringan</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Pemantauan koneksi</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Sesi terminal</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Ada yang sedang berjalan di terminal. Hentikan dan mulai {0} sebagai gantinya?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Hentikan dan mulai</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Tempel beberapa baris?</sys:String>

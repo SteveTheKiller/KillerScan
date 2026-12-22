@@ -620,6 +620,9 @@ namespace KillerScan.Controls
         /// <summary>The cards themselves, for an image export.</summary>
         internal FrameworkElement CardsVisual => Cards;
 
+        /// <summary>Whether a Keep Alive watch is pinging right now.</summary>
+        internal bool IsWatching => _run is { IsCancellationRequested: false };
+
         /// <summary>Targets watched, and how many of them are currently answering. For the
         /// shell's status tooltip, which reports the run while you are looking at another view.</summary>
         internal (int Total, int Replying) WatchState =>

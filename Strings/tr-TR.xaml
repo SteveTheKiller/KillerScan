@@ -569,6 +569,12 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Tümünü seç</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Tümünü kopyala</sys:String>
     <sys:String x:Key="Str_Term_Clear">Temizle</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan'den çıkılsın mı?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">KillerScan şimdi güncellensin mi?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Bu işlem hâlâ çalışanları durduracak:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Ağ taraması</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Bağlantı izleme</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Terminal oturumu</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Terminalde çalışan bir şey var. Durdurup yerine {0} başlatılsın mı?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Durdur ve başlat</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Birden çok satır yapıştırılsın mı?</sys:String>

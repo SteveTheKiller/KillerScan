@@ -569,6 +569,12 @@
     <sys:String x:Key="Str_Term_SelectAll">সব নির্বাচন</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">সব কপি</sys:String>
     <sys:String x:Key="Str_Term_Clear">পরিষ্কার</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan থেকে প্রস্থান করবেন?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">এখনই KillerScan আপডেট করবেন?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">এতে এখনও যা চলছে তা বন্ধ হয়ে যাবে:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">নেটওয়ার্ক স্ক্যান</sys:String>
+    <sys:String x:Key="Str_Running_Watch">সংযোগ পর্যবেক্ষণ</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">টার্মিনাল সেশন</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">টার্মিনালে কিছু চলছে। সেটি থামিয়ে {0} শুরু করবেন?</sys:String>
     <sys:String x:Key="Str_Term_Replace">থামিয়ে শুরু করুন</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">একাধিক লাইন পেস্ট করবেন?</sys:String>

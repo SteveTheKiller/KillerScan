@@ -610,6 +610,12 @@
     <sys:String x:Key="Str_Term_SelectAll">모두 선택</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">모두 복사</sys:String>
     <sys:String x:Key="Str_Term_Clear">지우기</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">KillerScan을 끝내시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">지금 KillerScan을 업데이트하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">아직 실행 중인 다음 작업이 중지됩니다:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">네트워크 스캔</sys:String>
+    <sys:String x:Key="Str_Running_Watch">연결 감시</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">터미널 세션</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">터미널에서 무언가 실행 중입니다. 중지하고 대신 {0}을(를) 시작하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Term_Replace">중지 후 시작</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">여러 줄을 붙여넣으시겠습니까?</sys:String>

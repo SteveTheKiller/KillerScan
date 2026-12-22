@@ -595,6 +595,12 @@
     <sys:String x:Key="Str_Term_SelectAll">Выделить все</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Копировать все</sys:String>
     <sys:String x:Key="Str_Term_Clear">Очистить</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Выйти из KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Обновить KillerScan сейчас?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Будет остановлено то, что ещё выполняется:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Сканирование сети</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Наблюдение за соединением</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Сеанс терминала</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">В терминале что-то выполняется. Остановить и запустить {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Остановить и запустить</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Вставить несколько строк?</sys:String>

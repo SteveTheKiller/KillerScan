@@ -544,6 +544,12 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Izberi vse</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Kopiraj vse</sys:String>
     <sys:String x:Key="Str_Term_Clear">Počisti</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Zaprem KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Posodobim KillerScan zdaj?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">S tem se ustavi, kar še teče:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Pregled omrežja</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Nadzor povezave</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Seja terminala</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">V terminalu nekaj teče. To ustavim in zaženem {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Ustavi in zaženi</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Prilepim več vrstic?</sys:String>

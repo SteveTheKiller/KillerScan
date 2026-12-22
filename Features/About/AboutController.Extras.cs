@@ -58,6 +58,11 @@ namespace KillerScan.Features.About
                 { Owner = _host.Window }.ShowDialog();
         }
 
+        /// <summary>Whether the user lets an update end the program while something is running (Shell/RunningWork.cs).</summary>
+        private bool AllowsShutdown() => _host.Window is not Shell.MainWindow window || window.AllowsShutdown(forUpdate: true);
+
+        partial void ConfirmUpdateShutdown(ref bool proceed) => proceed &= AllowsShutdown();
+
         partial void UpdateHandoffFailed(Exception failure)
         {
             if (!OffersManualDownload(failure)) return;

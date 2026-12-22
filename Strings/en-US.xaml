@@ -612,6 +612,13 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Select all</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Copy All</sys:String>
     <sys:String x:Key="Str_Term_Clear">Clear</sys:String>
+    <!-- Asked before KillerScan closes or updates. The last three are list items under Str_Running_Stops. -->
+    <sys:String x:Key="Str_Running_ExitHeading">Exit KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Update KillerScan now?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">This will stop what is still running:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Network scan</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Keep Alive watch</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Terminal session</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Something is running in the terminal. Stop it and start {0} instead?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Stop and start</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Paste several lines?</sys:String>

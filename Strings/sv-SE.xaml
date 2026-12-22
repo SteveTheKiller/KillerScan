@@ -610,6 +610,12 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Markera allt</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Kopiera allt</sys:String>
     <sys:String x:Key="Str_Term_Clear">Rensa</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Vill du avsluta KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Vill du uppdatera KillerScan nu?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Det här stoppar det som fortfarande körs:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Nätverksskanning</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Anslutningsövervakning</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Terminalsession</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Något körs i terminalen. Vill du stoppa det och starta {0} i stället?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Stoppa och starta</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Vill du klistra in flera rader?</sys:String>

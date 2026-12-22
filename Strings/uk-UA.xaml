@@ -611,6 +611,12 @@
     <sys:String x:Key="Str_Term_SelectAll">Виділити все</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Копіювати все</sys:String>
     <sys:String x:Key="Str_Term_Clear">Очистити</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Вийти з KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Оновити KillerScan зараз?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Буде зупинено те, що ще виконується:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Сканування мережі</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Спостереження за з'єднанням</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Сеанс термінала</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">У терміналі щось виконується. Зупинити це й запустити {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Зупинити й запустити</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Вставити кілька рядків?</sys:String>

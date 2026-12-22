@@ -549,6 +549,12 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Chọn tất cả</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Sao chép tất cả</sys:String>
     <sys:String x:Key="Str_Term_Clear">Xóa</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Thoát KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Cập nhật KillerScan ngay bây giờ?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Thao tác này sẽ dừng những gì vẫn đang chạy:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Quét mạng</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Giám sát kết nối</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Phiên terminal</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Đang có lệnh chạy trong terminal. Dừng lệnh đó và bắt đầu {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Dừng và bắt đầu</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Dán nhiều dòng?</sys:String>

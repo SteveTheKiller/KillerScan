@@ -612,6 +612,12 @@
     <sys:String x:Key="Str_Term_SelectAll">انتخاب همه</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">کپی همه</sys:String>
     <sys:String x:Key="Str_Term_Clear">پاک کردن</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">از KillerScan خارج می‌شوید؟</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">KillerScan اکنون به‌روزرسانی شود؟</sys:String>
+    <sys:String x:Key="Str_Running_Stops">با این کار، آنچه هنوز در حال اجراست متوقف می‌شود:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">اسکن شبکه</sys:String>
+    <sys:String x:Key="Str_Running_Watch">پایش اتصال</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">نشست ترمینال</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">چیزی در ترمینال در حال اجراست. متوقف شود و به‌جای آن {0} شروع شود؟</sys:String>
     <sys:String x:Key="Str_Term_Replace">توقف و شروع</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">چند خط چسبانده شود؟</sys:String>

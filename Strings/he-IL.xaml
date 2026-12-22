@@ -612,6 +612,12 @@
     <sys:String x:Key="Str_Term_SelectAll">בחירת הכול</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">העתקת הכול</sys:String>
     <sys:String x:Key="Str_Term_Clear">ניקוי</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">לצאת מ-KillerScan?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">לעדכן את KillerScan עכשיו?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">פעולה זו תעצור את מה שעדיין פועל:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">סריקת הרשת</sys:String>
+    <sys:String x:Key="Str_Running_Watch">ניטור חיבור</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">הפעלה בטרמינל</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">משהו פועל בטרמינל. לעצור אותו ולהפעיל במקומו את {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">עצירה והפעלה</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">להדביק כמה שורות?</sys:String>

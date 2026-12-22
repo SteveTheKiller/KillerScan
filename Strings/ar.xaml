@@ -612,6 +612,12 @@
     <sys:String x:Key="Str_Term_SelectAll">تحديد الكل</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">نسخ الكل</sys:String>
     <sys:String x:Key="Str_Term_Clear">مسح</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">هل تريد إنهاء KillerScan؟</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">هل تريد تحديث KillerScan الآن؟</sys:String>
+    <sys:String x:Key="Str_Running_Stops">سيؤدي هذا إلى إيقاف ما لا يزال قيد التشغيل:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">فحص الشبكة</sys:String>
+    <sys:String x:Key="Str_Running_Watch">مراقبة الاتصال</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">جلسة الطرفية</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">هناك شيء قيد التشغيل في الطرفية. هل تريد إيقافه وبدء {0} بدلًا منه؟</sys:String>
     <sys:String x:Key="Str_Term_Replace">إيقاف وبدء</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">هل تريد لصق عدة أسطر؟</sys:String>

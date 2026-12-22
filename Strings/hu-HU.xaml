@@ -585,6 +585,12 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Term_SelectAll">Összes kijelölése</sys:String>
     <sys:String x:Key="Str_Term_CopyAll">Összes másolása</sys:String>
     <sys:String x:Key="Str_Term_Clear">Törlés</sys:String>
+    <sys:String x:Key="Str_Running_ExitHeading">Kilép a KillerScanből?</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">Frissíti most a KillerScant?</sys:String>
+    <sys:String x:Key="Str_Running_Stops">Ez leállítja azt, ami még fut:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">Hálózatvizsgálat</sys:String>
+    <sys:String x:Key="Str_Running_Watch">Kapcsolatfigyelés</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">Terminál-munkamenet</sys:String>
     <sys:String x:Key="Str_Term_ReplaceRunning">Valami fut a terminálban. Leállítja, és elindítja helyette ezt: {0}?</sys:String>
     <sys:String x:Key="Str_Term_Replace">Leállítás és indítás</sys:String>
     <sys:String x:Key="Str_Term_PasteTitle">Több sort illeszt be?</sys:String>
