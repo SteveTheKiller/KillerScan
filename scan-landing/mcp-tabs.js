@@ -24,7 +24,8 @@
   strip.addEventListener('keydown', function (e) {
     var at = tabs.indexOf(document.activeElement), last = tabs.length - 1, to;
     if (at < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
-    var step = getComputedStyle(strip).direction === 'rtl' ? -1 : 1;
+    /* KillerBench's kb.js swaps the arrows itself right to left and marks the event. */
+    var step = getComputedStyle(strip).direction === 'rtl' && !e.kbFlipped ? -1 : 1;
     if (e.key === 'ArrowRight') to = at + step;
     else if (e.key === 'ArrowLeft') to = at - step;
     else if (e.key === 'Home') to = 0;

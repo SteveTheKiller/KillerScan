@@ -401,4 +401,40 @@
       into[key] = texts[locale][i].replace(/\{(\w+)\}/g, function (all, name) { return fill[name] || all; });
     });
   });
+  /* The version line mcp-release-facts.js fills in: the word before the number, and the text while it looks. */
+  var release = {
+  es: ['Versión', 'Comprobando la última versión'],
+  fr: ['Version', 'Recherche de la dernière version'],
+  de: ['Version', 'Neueste Version wird geprüft'],
+  it: ['Versione', 'Verifica dell\'ultima versione'],
+  pt: ['Versão', 'Verificando a versão mais recente'],
+  nb: ['Versjon', 'Ser etter nyeste versjon'],
+  sv: ['Version', 'Kontrollerar senaste utgåvan'],
+  pl: ['Wersja', 'Sprawdzanie najnowszego wydania'],
+  cs: ['Verze', 'Zjišťuje se nejnovější vydání'],
+  sl: ['Različica', 'Preverjanje najnovejše izdaje'],
+  hu: ['Verzió', 'A legújabb kiadás ellenőrzése'],
+  tr: ['Sürüm', 'En son sürüm denetleniyor'],
+  ru: ['Версия', 'Проверка последнего выпуска'],
+  uk: ['Версія', 'Перевірка останнього випуску'],
+  kk: ['Нұсқа', 'Соңғы шығарылым тексерілуде'],
+  vi: ['Phiên bản', 'Đang kiểm tra bản phát hành mới nhất'],
+  id: ['Versi', 'Memeriksa rilis terbaru'],
+  ja: ['バージョン', '最新リリースを確認しています'],
+  ko: ['버전', '최신 릴리스 확인 중'],
+  'zh-cn': ['版本', '正在检查最新版本'],
+  zh: ['版本', '正在檢查最新版本'],
+  bn: ['সংস্করণ', 'সর্বশেষ রিলিজ যাচাই করা হচ্ছে'],
+  hi: ['संस्करण', 'ताज़ा रिलीज़ जाँची जा रही है'],
+  ar: ['الإصدار', 'جارٍ التحقق من أحدث إصدار'],
+  he: ['גרסה', 'בודק את הגרסה האחרונה'],
+  fa: ['نسخه', 'در حال بررسی آخرین نسخه'],
+  ur: ['ورژن', 'تازہ ترین ریلیز کی جانچ ہو رہی ہے']
+  };
+  Object.keys(release).forEach(function (locale) {
+    var into = I18N[locale] || I18N[alias[locale]];
+    if (!into) return;
+    into.mcp_version = release[locale][0];
+    into.mcp_check = release[locale][1];
+  });
 }());
