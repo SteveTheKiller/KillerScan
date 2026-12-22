@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Halaman unduhan</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Pembaruan tersedia: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Pembaruan yang diunduh tidak dapat diverifikasi dan dibuang. Tidak ada yang diinstal.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} sudah diperbarui dari jendela lain. Tutup salinan lama ini, lalu buka {0} lagi.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} diperbarui saat jendela ini terbuka. Tutup jendela ini, dan jika {0} masih ada di area notifikasi, klik kanan ikonnya lalu pilih {1}. Setelah itu, buka {0} lagi.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Pembaruan tidak dapat dimulai.&#10;{0}&#10;&#10;Buka halaman rilis untuk mengunduhnya sendiri?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Mengunduh...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Unduh dan instal {0} {1}?</sys:String>

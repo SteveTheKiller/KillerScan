@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Страница загрузки</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступно обновление: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не удалось проверить загруженное обновление, поэтому оно было удалено. Ничего не установлено.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">Программа {0} уже обновлена из другого окна. Закройте эту старую копию и снова откройте {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Программа {0} была обновлена, пока это окно было открыто. Закройте это окно, а если {0} останется в области уведомлений, щёлкните её значок правой кнопкой и выберите «{1}». Затем снова откройте {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Не удалось запустить обновление.&#10;{0}&#10;&#10;Открыть страницу релизов, чтобы скачать его самостоятельно?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Загрузка...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Загрузить и установить {0} {1}?</sys:String>

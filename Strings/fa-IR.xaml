@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">صفحه دانلود</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">به‌روزرسانی دانلودشده تأیید نشد و کنار گذاشته شد. چیزی نصب نشد.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} قبلاً از پنجره دیگری به‌روزرسانی شده است. این نسخه قدیمی را ببندید و سپس {0} را دوباره باز کنید.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">وقتی این پنجره باز بود، {0} به‌روزرسانی شد. این پنجره را ببندید و اگر {0} در ناحیه اعلان‌ها باقی ماند، روی نماد آن راست‌کلیک کنید و {1} را انتخاب کنید. سپس {0} را دوباره باز کنید.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">به‌روزرسانی شروع نشد.&#10;{0}&#10;&#10;صفحه نسخه‌ها باز شود تا خودتان آن را دانلود کنید؟</sys:String>
     <sys:String x:Key="Str_About_Downloading">در حال دانلود...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} دانلود و نصب شود؟</sys:String>

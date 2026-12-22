@@ -18,12 +18,16 @@ namespace KillerScan.Services
         /// <summary>The name the old exe has while the new one takes its place, and for as long as something still runs from it.</summary>
         internal static string MovedAside(string exe, string id) => exe + OldMark + id;
 
-        /// <summary>Whether this is an old exe that an update moved aside. Only the ending counts, because a portable copy can have any name.</summary>
-        internal static bool IsMovedAside(string exe)
+        /// <summary>Whether this is an old exe that an update or an install moved aside. An install names it as ExecutableDeployment does
+        /// (".&lt;id&gt;.bak") or, in an app with an installer of its own, ".previous-&lt;id&gt;". Only the ending counts, because a
+        /// portable copy can have any name.</summary>
+        internal static bool IsMovedAside(string exe) => EndsWithId(exe, OldMark, "") || EndsWithId(exe, ".previous-", "") || EndsWithId(exe, ".", ".bak");
+
+        private static bool EndsWithId(string exe, string before, string after)
         {
-            int mark = exe.Length - IdLength - OldMark.Length;
-            return mark >= 0 && string.Compare(exe, mark, OldMark, 0, OldMark.Length, StringComparison.OrdinalIgnoreCase) == 0
-                && exe.Skip(exe.Length - IdLength).All(Uri.IsHexDigit);
+            int id = exe.Length - after.Length - IdLength;
+            return id >= before.Length && exe.EndsWith(after, StringComparison.OrdinalIgnoreCase)
+                && exe.Substring(0, id).EndsWith(before, StringComparison.OrdinalIgnoreCase) && exe.Skip(id).Take(IdLength).All(Uri.IsHexDigit);
         }
 
         internal static string Exe(string folder, string id) => Path.Combine(folder, ".update-" + id + ".exe");

@@ -317,7 +317,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Page de téléchargement</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Mise à jour disponible : {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">La mise à jour téléchargée n'a pas pu être vérifiée et a été supprimée. Rien n'a été installé.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} a déjà été mis à jour depuis une autre fenêtre. Fermez cette ancienne copie, puis rouvrez {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} a été mis à jour pendant que cette fenêtre était ouverte. Fermez cette fenêtre et, si {0} reste dans la zone de notification, faites un clic droit sur son icône et choisissez {1}. Rouvrez ensuite {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">La mise à jour n'a pas pu démarrer.&#10;{0}&#10;&#10;Ouvrir la page des versions pour la télécharger vous-même ?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Téléchargement...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Télécharger et installer {0} {1} ?</sys:String>

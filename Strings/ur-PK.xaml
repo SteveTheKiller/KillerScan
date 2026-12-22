@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">ڈاؤن لوڈ کا صفحہ</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">اپ ڈیٹ دستیاب ہے: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ڈاؤن لوڈ کی گئی اپ ڈیٹ کی تصدیق نہیں ہو سکی اور اسے مسترد کر دیا گیا۔ کچھ بھی انسٹال نہیں ہوا۔</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} پہلے ہی کسی دوسری ونڈو سے اپ ڈیٹ ہو چکا ہے۔ یہ پرانی کاپی بند کریں، پھر {0} دوبارہ کھولیں۔</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">اس ونڈو کے کھلے ہونے کے دوران {0} اپ ڈیٹ ہو گیا۔ یہ ونڈو بند کریں، اور اگر {0} نوٹیفکیشن ایریا میں موجود رہے تو اس کے آئیکن پر رائٹ کلک کر کے ”{1}“ منتخب کریں۔ پھر {0} دوبارہ کھولیں۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">اپ ڈیٹ شروع نہیں ہو سکی۔&#10;{0}&#10;&#10;ریلیزز کا صفحہ کھولیں تاکہ آپ خود ڈاؤن لوڈ کر سکیں؟</sys:String>
     <sys:String x:Key="Str_About_Downloading">ڈاؤن لوڈ ہو رہا ہے...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} ڈاؤن لوڈ اور انسٹال کریں؟</sys:String>

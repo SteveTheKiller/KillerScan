@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">डाउनलोड पेज</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">अपडेट उपलब्ध है: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">डाउनलोड किए गए अपडेट की पुष्टि नहीं हो सकी और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} को किसी दूसरी विंडो से पहले ही अपडेट किया जा चुका है। इस पुरानी कॉपी को बंद करें, फिर {0} को दोबारा खोलें।</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">इस विंडो के खुले रहने के दौरान {0} को अपडेट किया गया। इस विंडो को बंद करें, और अगर {0} सूचना क्षेत्र में बना रहे, तो उसके आइकन पर राइट-क्लिक करके “{1}” चुनें। फिर {0} को दोबारा खोलें।</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">अपडेट शुरू नहीं हो सका।&#10;{0}&#10;&#10;उसे खुद डाउनलोड करने के लिए रिलीज़ पेज खोलें?</sys:String>
     <sys:String x:Key="Str_About_Downloading">डाउनलोड हो रहा है...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} डाउनलोड करके इंस्टॉल करें?</sys:String>

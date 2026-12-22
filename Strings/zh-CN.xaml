@@ -317,7 +317,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">下载页面</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">有可用更新：{0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">无法验证已下载的更新，已将其丢弃。未安装任何内容。</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} 已在另一个窗口中更新。请关闭这个旧版本，然后重新打开 {0}。</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">此窗口打开期间，{0} 已更新。请关闭此窗口；如果 {0} 仍在通知区域中，请右键单击其图标并选择“{1}”。然后重新打开 {0}。</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">无法启动更新。&#10;{0}&#10;&#10;是否打开发布页面自行下载？</sys:String>
     <sys:String x:Key="Str_About_Downloading">正在下载...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">下载并安装 {0} {1}？</sys:String>

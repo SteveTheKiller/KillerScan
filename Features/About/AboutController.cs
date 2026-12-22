@@ -360,13 +360,14 @@ namespace KillerScan.Features.About
 #endif
         }
 
-        /// <summary>When another window already updated the app, this one runs from the old exe and can't update anything. It says
-        /// so and what to do, and gives true.</summary>
+        /// <summary>When another window or an install already updated the app, this window runs from the old exe and can't update
+        /// anything. It says so and what to do, and gives true. Closing a window that goes to the tray doesn't end the old copy, so
+        /// the notice names the tray menu's Exit too.</summary>
         private bool TellAlreadyUpdated()
         {
 #if NET48 || WINDOWS
             if (!SelfUpdate.IsReplaced()) return false;
-            ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName), _host.Window);
+            ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName, _host.Loc("Str_Tray_Exit")), _host.Window);
             return true;
 #else
             return false;

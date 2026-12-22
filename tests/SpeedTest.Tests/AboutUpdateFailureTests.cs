@@ -48,6 +48,8 @@ internal static class AboutUpdateFailureTests
                 ("Str_UpdateResult_StillOn", true), ("Str_UpdateResult_StepLeft", true), ("Str_UpdateResult_Report", false), ("Str_UpdateResult_Page", false) })
                 Require(strings.TryGetValue(key, out var text) && text.Trim().Length > 0 && text.Contains("{0}") == takesText,
                     name + " has " + key + ".");
+            Require(strings["Str_About_AlreadyUpdated"].Contains("{1}") && strings.TryGetValue("Str_Tray_Exit", out var exit) && exit.Trim().Length > 0,
+                name + " says which command ends an app that stays in the notification area.");
         }
         Console.WriteLine("PASS: About reports a refused update and a failed hand-off in every language.");
     }

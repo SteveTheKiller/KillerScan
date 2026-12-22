@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Nedladdningssida</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Uppdatering tillgänglig: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Den nedladdade uppdateringen kunde inte verifieras och har tagits bort. Inget installerades.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} har redan uppdaterats från ett annat fönster. Stäng den här äldre kopian och öppna sedan {0} igen.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} uppdaterades medan det här fönstret var öppet. Stäng fönstret, och om {0} ligger kvar i meddelandefältet högerklickar du på ikonen och väljer {1}. Öppna sedan {0} igen.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Uppdateringen kunde inte starta.&#10;{0}&#10;&#10;Vill du öppna sidan med versioner och ladda ned den själv?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Laddar ned...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Ladda ned och installera {0} {1}?</sys:String>

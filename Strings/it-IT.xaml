@@ -344,7 +344,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Pagina di download</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Aggiornamento disponibile: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Non è stato possibile verificare l'aggiornamento scaricato, che è stato scartato. Non è stato installato nulla.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} è già stato aggiornato da un'altra finestra. Chiudere questa copia precedente, quindi riaprire {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} è stato aggiornato mentre questa finestra era aperta. Chiudere questa finestra e, se {0} resta nell'area di notifica, fare clic con il tasto destro sulla sua icona e scegliere {1}. Quindi riaprire {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Impossibile avviare l'aggiornamento.&#10;{0}&#10;&#10;Aprire la pagina delle versioni per scaricarlo manualmente?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Download...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Scaricare e installare {0} {1}?</sys:String>

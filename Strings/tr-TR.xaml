@@ -317,7 +317,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">İndirme sayfası</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Güncelleme mevcut: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi. Hiçbir şey yüklenmedi.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} başka bir pencereden zaten güncellendi. Bu eski kopyayı kapatın, ardından {0} uygulamasını yeniden açın.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Bu pencere açıkken {0} güncellendi. Bu pencereyi kapatın; {0} bildirim alanında kalırsa simgesine sağ tıklayıp {1} seçeneğini belirleyin. Ardından {0} uygulamasını yeniden açın.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Güncelleme başlatılamadı.&#10;{0}&#10;&#10;Kendiniz indirmek için sürümler sayfası açılsın mı?</sys:String>
     <sys:String x:Key="Str_About_Downloading">İndiriliyor...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} indirilip yüklensin mi?</sys:String>

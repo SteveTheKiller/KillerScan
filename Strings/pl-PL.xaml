@@ -302,7 +302,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Strona pobierania</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Dostępna aktualizacja: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Nie udało się zweryfikować pobranej aktualizacji, więc została odrzucona. Nic nie zostało zainstalowane.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">Program {0} został już zaktualizowany z innego okna. Zamknij tę starszą kopię, a następnie otwórz {0} ponownie.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Program {0} został zaktualizowany, gdy to okno było otwarte. Zamknij to okno, a jeśli {0} pozostanie w obszarze powiadomień, kliknij jego ikonę prawym przyciskiem i wybierz {1}. Następnie otwórz {0} ponownie.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Nie udało się uruchomić aktualizacji.&#10;{0}&#10;&#10;Otworzyć stronę wydań, aby pobrać ją samodzielnie?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Pobieranie...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Pobrać i zainstalować {0} {1}?</sys:String>

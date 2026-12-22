@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Сторінка завантаження</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступне оновлення: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не вдалося перевірити завантажене оновлення, тому його відхилено. Нічого не встановлено.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">Програму {0} уже оновлено з іншого вікна. Закрийте цю стару копію та знову відкрийте {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Програму {0} оновлено, поки це вікно було відкрите. Закрийте це вікно, а якщо {0} залишиться в області сповіщень, клацніть її значок правою кнопкою та виберіть «{1}». Потім знову відкрийте {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Не вдалося запустити оновлення.&#10;{0}&#10;&#10;Відкрити сторінку випусків, щоб завантажити його самостійно?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Завантаження...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Завантажити й установити {0} {1}?</sys:String>

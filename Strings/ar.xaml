@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">صفحة التنزيل</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">يتوفر تحديث: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">تعذر التحقق من التحديث الذي تم تنزيله وتم تجاهله. لم يتم تثبيت أي شيء.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">تم تحديث {0} بالفعل من نافذة أخرى. أغلق هذه النسخة القديمة، ثم افتح {0} مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">تم تحديث {0} أثناء فتح هذه النافذة. أغلق هذه النافذة، وإذا بقي {0} في منطقة الإشعارات، فانقر بزر الفأرة الأيمن على رمزه واختر {1}. ثم افتح {0} مرة أخرى.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">تعذر بدء التحديث.&#10;{0}&#10;&#10;هل تريد فتح صفحة الإصدارات لتنزيله بنفسك؟</sys:String>
     <sys:String x:Key="Str_About_Downloading">جارٍ التنزيل...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">هل تريد تنزيل {0} {1} وتثبيته؟</sys:String>

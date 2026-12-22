@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">דף ההורדה</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">עדכון זמין: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">התוכנה {0} כבר עודכנה מחלון אחר. יש לסגור את העותק הישן הזה ואז לפתוח שוב את {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">התוכנה {0} עודכנה בזמן שהחלון הזה היה פתוח. יש לסגור את החלון הזה, ואם {0} נשארת באזור ההודעות, יש ללחוץ לחיצה ימנית על הסמל שלה ולבחור {1}. לאחר מכן יש לפתוח שוב את {0}.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}&#10;&#10;לפתוח את דף הגרסאות כדי להוריד אותו בעצמך?</sys:String>
     <sys:String x:Key="Str_About_Downloading">מוריד...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">להוריד ולהתקין את {0} {1}?</sys:String>

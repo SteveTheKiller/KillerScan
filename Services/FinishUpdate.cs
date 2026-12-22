@@ -217,7 +217,7 @@ namespace KillerScan.Services
         private static bool Allowed(Request request, IUpdateComputer computer, string folder, string target)
         {
             if (!Same(computer.RunningExe, UpdateFiles.Exe(folder, request.Id)) || !Same(Path.GetDirectoryName(target), folder)) return false;
-            // The app was updated from another window already, and this one runs from the old exe that was moved aside.
+            // Another window or an install updated the app already, and this one runs from the old exe that was moved aside.
             if (UpdateFiles.IsMovedAside(target)) return false;
             bool machine = Same(folder, computer.MachineFolder);
             if (machine != (request.Kind == UpdateKind.Machine) || Same(folder, computer.UserFolder) != (request.Kind == UpdateKind.User)) return false;

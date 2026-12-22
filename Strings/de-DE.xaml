@@ -317,7 +317,7 @@
     <sys:String x:Key="Str_UpdateResult_Page">Downloadseite</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update verfügbar: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} wurde bereits in einem anderen Fenster aktualisiert. Schließen Sie diese ältere Kopie und öffnen Sie {0} dann erneut.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} wurde aktualisiert, während dieses Fenster geöffnet war. Schließen Sie dieses Fenster. Bleibt {0} im Infobereich, klicken Sie mit der rechten Maustaste auf das Symbol und wählen Sie „{1}“. Öffnen Sie {0} dann erneut.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Das Update konnte nicht gestartet werden.&#10;{0}&#10;&#10;Die Releases-Seite öffnen, um es selbst herunterzuladen?</sys:String>
     <sys:String x:Key="Str_About_Downloading">Wird heruntergeladen...</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} herunterladen und installieren?</sys:String>

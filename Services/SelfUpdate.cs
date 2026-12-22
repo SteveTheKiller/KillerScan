@@ -13,8 +13,8 @@ namespace KillerScan.Services
         /// <summary>The update that waits for this app to close, or null.</summary>
         internal static UpdateHandoff? Pending { get; private set; }
 
-        /// <summary>Whether another window of the app was updated since this one opened, so this one still runs from the old exe
-        /// that was moved aside. It can't update anything then, and closing it and opening the app again gives the new version.</summary>
+        /// <summary>Whether another window or an install updated the app since this window opened, so this one still runs from the old
+        /// exe that was moved aside. It can't update anything then, and ending it and opening the app again gives the new version.</summary>
         internal static bool IsReplaced()
         {
             // Asked of Windows, because the path this process remembers for its own exe is still the one it was started from.
@@ -30,7 +30,7 @@ namespace KillerScan.Services
         {
             Pending = null;
             // Before anyone is asked for permission. The new version's copy refuses this too.
-            if (IsReplaced()) throw new InvalidOperationException("The app was already updated from another window.");
+            if (IsReplaced()) throw new InvalidOperationException("The app was updated while this window was open.");
             var launcher = new UpdateLauncher();
             if (kind == UpdateKind.Machine)
             {
