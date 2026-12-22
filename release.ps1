@@ -430,13 +430,16 @@ catch { Fail $_.Exception.Message }
 $deb = Join-Path $publishDir 'KillerScan-linux-amd64.deb'
 $rpm = Join-Path $publishDir 'KillerScan-linux-x86_64.rpm'
 $tgz = Join-Path $publishDir 'KillerScan-linux-x86_64.tar.gz'
-foreach ($f in $deb, $rpm, $tgz) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
+$appImage = Join-Path $publishDir 'KillerScan-x86_64.AppImage'
+foreach ($f in $deb, $rpm, $tgz, $appImage) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
 $debMB   = Format-Invariant '{0:N2} MB' ((Get-Item $deb).Length / 1MB)
 $debHash = (Get-FileHash $deb -Algorithm SHA256).Hash
 $rpmMB   = Format-Invariant '{0:N2} MB' ((Get-Item $rpm).Length / 1MB)
 $rpmHash = (Get-FileHash $rpm -Algorithm SHA256).Hash
 $tgzMB   = Format-Invariant '{0:N2} MB' ((Get-Item $tgz).Length / 1MB)
 $tgzHash = (Get-FileHash $tgz -Algorithm SHA256).Hash
+$appImageMB   = Format-Invariant '{0:N2} MB' ((Get-Item $appImage).Length / 1MB)
+$appImageHash = (Get-FileHash $appImage -Algorithm SHA256).Hash
 
 # --- 7b. Landing page + README release info ---
 # This comes before the source bundle: the README's corresponding-source link must already name
@@ -471,7 +474,8 @@ $sumRows = @(
     (Format-SumRow 'KillerScan.exe' "Windows 10/11 x64, $exeMB" $exeHash),
     (Format-SumRow 'KillerScan-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
     (Format-SumRow 'KillerScan-linux-x86_64.rpm' "Fedora, openSUSE Leap 16, Tumbleweed x64, $rpmMB" $rpmHash),
-    (Format-SumRow 'KillerScan-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash)
+    (Format-SumRow 'KillerScan-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash),
+    (Format-SumRow 'KillerScan-x86_64.AppImage' "Any Linux x64, no install, $appImageMB" $appImageHash)
 ) -join "`n"
 $indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
 $indexNew  = Edit-SiteFact $indexNew '(<p class="sums-ver">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan v$Version") 'the checksums version'
@@ -496,7 +500,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : KillerScan v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  checksums: KillerScan.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB"
+    Write-Host "  checksums: KillerScan.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB, AppImage $appImageMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, help"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
@@ -601,6 +605,7 @@ $sumsLines = @(
     ('{0,-30} {1}' -f 'KillerScan-linux-amd64.deb', $debHash),
     ('{0,-30} {1}' -f 'KillerScan-linux-x86_64.rpm', $rpmHash),
     ('{0,-30} {1}' -f 'KillerScan-linux-x86_64.tar.gz', $tgzHash),
+    ('{0,-30} {1}' -f 'KillerScan-x86_64.AppImage', $appImageHash),
     ('{0,-30} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
 )
 Set-Content -Path $sumsFile -Value $sumsLines -Encoding ascii
@@ -692,6 +697,7 @@ if ($DryRun) {
     Write-Host "  KillerScan-linux-amd64.deb ($debMB)"
     Write-Host "  KillerScan-linux-x86_64.rpm ($rpmMB)"
     Write-Host "  KillerScan-linux-x86_64.tar.gz ($tgzMB)"
+    Write-Host "  KillerScan-x86_64.AppImage ($appImageMB)"
     Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
     Write-Host "  SHA256SUMS.txt"
     if (-not $SkipSign) { Write-Host "  SHA256SUMS.txt.sig" }
@@ -709,7 +715,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
 # Publishing this release is also what fires .github/workflows/winget-release.yml, which
 # submits to winget-pkgs via komac. Do NOT add a komac call here - it would double-submit.
 Step "Creating GitHub release"
-gh release create $Tag $exe $deb $rpm $tgz $srcZip $sumsFile $sigFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
+gh release create $Tag $exe $deb $rpm $tgz $appImage $srcZip $sumsFile $sigFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
 
 Step "Publishing the Linux packages to packages.killertools.net"
