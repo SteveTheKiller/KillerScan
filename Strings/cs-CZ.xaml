@@ -319,6 +319,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Chcete jej nyní stáhnout a nainstalovat? Aplikace se zavře a automaticky znovu otevře.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Aktualizovat</sys:String>
     <sys:String x:Key="Str_About_NotNow">Teď ne</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Pro aktualizaci spusťte v terminálu:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Kopírovat příkaz</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Novou verzi stáhněte z její stránky vydání.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Otevřít stránku</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Zpět</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Znovu</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Vždy kontrolovat aktualizace při spuštění</sys:String>
     <sys:String x:Key="Str_Conflict_Title">konflikt instalace</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan je nainstalován dvakrát. Odebrat nyní druhou kopii pro tohoto uživatele?

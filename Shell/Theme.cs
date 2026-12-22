@@ -555,7 +555,7 @@ namespace KillerScan.Shell
         {
             if (sender is Border b && b.Tag is string name && Enum.TryParse<Accent>(name, out var accent))
             {
-                ThemeManager.ApplyAccent(ThemeManager.Current, accent);
+                ThemeManager.ApplyAccent(ThemeManager.Saved, accent);
                 UpdateThemeSwatchSelection();   // ring colors follow the accent
                 RingAccentStrip();
                 RefreshWorkspaceLocale();
@@ -567,7 +567,7 @@ namespace KillerScan.Shell
         private void UpdateThemeSwatchSelection()
         {
             if (FindName("ThemeRadios") is not Panel panel) return;
-            string current = ThemeManager.Current.ToString();
+            string current = ThemeManager.Saved.ToString();   // the person's own choice, also while Black stands in
             if (FindName("FilmGrainCheck") is CheckBox filmGrain)
             {
                 filmGrain.IsChecked = FilmGrain.Enabled;
@@ -748,7 +748,7 @@ namespace KillerScan.Shell
 
         private void UpdateAccentStrip(bool animate)
         {
-            var current = ThemeManager.Current;
+            var current = ThemeManager.Saved;
             bool show = ThemeManager.SupportsAccents(current);
             if (show)
             {

@@ -63,6 +63,7 @@ namespace KillerScan.Features.About
         partial void AfterUpdateHandoff(bool started);
 
         private readonly IAboutHost _host;
+        private readonly IAboutUpdateOperations _updates;
 
         /// <summary>Tag of the newer release found by the check, null when there is nothing to
         /// install.</summary>
@@ -76,7 +77,11 @@ namespace KillerScan.Features.About
         private static bool _startupCheckStarted;
         private bool _updating;
 
-        internal AboutController(IAboutHost host) => _host = host;
+        internal AboutController(IAboutHost host, IAboutUpdateOperations? updates = null)
+        {
+            _host = host;
+            _updates = updates ?? SystemAboutUpdateOperations.Instance;
+        }
 
         /// <summary>Reads the running exe's signature. WinVerifyTrust checks revocation over the network,
         /// which a firewall that drops that traffic can stall for many seconds. Tests replace it.</summary>
@@ -120,7 +125,7 @@ namespace KillerScan.Features.About
             SkipStartupCheck(ref skip);
             if (_startupCheckStarted || skip || !StartupCheckEnabled) return;
             _startupCheckStarted = true;
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -129,6 +134,9 @@ namespace KillerScan.Features.About
 
             // Never stack the prompt on a dialog the user already has open.
             if (!_host.Window.IsVisible || _host.Window.OwnedWindows.Count > 0) return;
+#if !NET48 && !WINDOWS
+            if (OtherWay(tag, startup: true)) return;   // Linux/Kit/LinuxUpdate.cs
+#endif
             var dlg = new ConfirmDialog(
                 string.Format(_host.Loc("Str_About_StartupUpdateHeading"), AppInfo.DisplayName, tag),
                 _host.Loc("Str_About_StartupUpdateDetail"),
@@ -193,12 +201,18 @@ namespace KillerScan.Features.About
         private void ShowSignature(bool sigValid, string subject, string thumb)
         {
             AdjustSignature(ref sigValid, ref subject, ref thumb);
+#if !NET48 && !WINDOWS
+            // A Linux program carries no signature to read the publisher from, so the card names them itself.
+            _host.Publisher = AppInfo.SignerName;
+            _host.AliasVisible = true;
+#else
             _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
 
             // Shown only when the exe is signed by the expected publisher AND the signature actually
             // verifies: reading a certificate out of a file does not prove the file is untampered.
             _host.AliasVisible = sigValid &&
                 subject.IndexOf(AppInfo.SignerName, StringComparison.OrdinalIgnoreCase) >= 0;
+#endif
             string shownThumb = thumb;
             ShownValue(ref shownThumb);
             _host.Thumbprint = shownThumb;
@@ -210,7 +224,7 @@ namespace KillerScan.Features.About
         /// <summary>Shows the update button if a newer release exists. Silent when offline.</summary>
         private async void CheckForUpdate()
         {
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -225,6 +239,9 @@ namespace KillerScan.Features.About
         {
             var tag = _updateTag;
             if (string.IsNullOrEmpty(tag) || _updating) return;
+#if !NET48 && !WINDOWS
+            if (OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
+#endif
 
             var dlg = new ConfirmDialog(
                 string.Format(_host.Loc("Str_About_UpdateHeading"), AppInfo.DisplayName, tag),
@@ -249,7 +266,7 @@ namespace KillerScan.Features.About
             string? newExe;
             try
             {
-                newExe = await UpdateService.DownloadAsync(tag!);
+                newExe = await _updates.DownloadAsync(tag!);
             }
             catch (UpdateVerificationException ex)
             {
@@ -291,7 +308,7 @@ namespace KillerScan.Features.About
             // Off the UI thread: the machine path waits while the elevated helper hashes, stages and
             // verifies the release, which takes seconds.
             string version = tag!.TrimStart('v', 'V');
-            try { await System.Threading.Tasks.Task.Run(() => UpdateService.StartSwap(newExe, version)); }
+            try { await System.Threading.Tasks.Task.Run(() => _updates.StartSwap(newExe, version)); }
             catch (Exception ex)
             {
                 AfterUpdateHandoff(false);

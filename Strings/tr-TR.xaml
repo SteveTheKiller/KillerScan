@@ -321,6 +321,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Şimdi indirip yüklemek ister misiniz? Uygulama kapanacak ve otomatik olarak yeniden açılacak.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Güncelle</sys:String>
     <sys:String x:Key="Str_About_NotNow">Şimdi değil</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Güncellemek için bunu bir terminalde çalıştırın:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Komutu kopyala</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Yeni sürümü sürüm sayfasından indirin.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Sayfayı aç</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Geri al</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Yinele</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Başlangıçta her zaman güncellemeleri denetle</sys:String>
     <sys:String x:Key="Str_Conflict_Title">yükleme çakışması</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan iki kez yüklü. Diğer kullanıcıya özel kopya şimdi kaldırılsın mı?

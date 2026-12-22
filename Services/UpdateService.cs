@@ -21,6 +21,10 @@ namespace KillerScan.Services
     /// </summary>
     internal static partial class UpdateService
     {
+#if NET48 || WINDOWS
+        // The exe swap, the installers and the publisher's signature are Windows'. Linux keeps the check, the
+        // download and the checksum below, and adds its own ways in its kit (Linux/Kit/LinuxUpdate.cs).
+
         /// <summary>How this copy updates. The default swaps this exe for the released one. An app
         /// that installs through its own installer, or runs behind a portable launcher, describes
         /// that in <see cref="ChooseUpdateTarget"/> (KillerBench's installer and launcher modes).</summary>
@@ -57,6 +61,7 @@ namespace KillerScan.Services
             ChooseUpdateTarget(target);
             return target;
         }
+#endif
 
         /// <summary>Latest release page, used as the fallback whenever an automatic step fails.</summary>
         internal static string ReleasesUrl =>
@@ -71,18 +76,22 @@ namespace KillerScan.Services
         internal static string ReleaseUrl(string version) =>
             $"https://github.com/{AppInfo.GitHubRepo}/releases/tag/v{version}";
 
+        /// <summary>Tests answer for GitHub with this. Null, always outside tests, is the network.</summary>
+        internal static HttpMessageHandler? Handler { get; set; }
+
         private static HttpClient NewClient(int timeoutSeconds)
         {
 #if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 #endif
-            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
+            var http = Handler is null ? new HttpClient() : new HttpClient(Handler, disposeHandler: false);
+            http.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.DisplayName}-UpdateCheck");
             return http;
         }
 
         /// <summary>Asks GitHub for the latest release tag and returns it only when it is newer than
-        /// <paramref name="current"/>, as "v1.2.3". Null when there is nothing newer, or on any
+        /// <paramref name="current"/>, as its tag reads ("v1.2.3" or "1.2.3"). Null when there is nothing newer, or on any
         /// failure: with no internet this has to stay quiet. Times out fast.</summary>
         internal static async Task<string?> CheckAsync(Version? current)
         {
@@ -98,8 +107,8 @@ namespace KillerScan.Services
             catch { return null; }
         }
 
-        /// <summary>The release in GitHub's latest-release <paramref name="json"/>, as "v1.2.3",
-        /// when it is a published, stable vX.Y.Z release newer than <paramref name="current"/>
+        /// <summary>The release's tag_name exactly as GitHub publishes it in the latest-release
+        /// <paramref name="json"/>, when it is a published, stable vX.Y.Z release newer than <paramref name="current"/>
         /// (KillerBench's release check). Null for anything else.</summary>
         internal static string? NewerReleaseTag(string json, Version current)
         {
@@ -112,7 +121,9 @@ namespace KillerScan.Services
 
             var cur = new Version(current.Major, current.Minor, current.Build < 0 ? 0 : current.Build);
             var lat = new Version(latest.Major, latest.Minor, latest.Build < 0 ? 0 : latest.Build);
-            return lat > cur ? $"v{lat.ToString(3)}" : null;
+            // The caller builds the download URL from this, so it must be the release's own spelling
+            // ("1.9.0" or "v1.9.0"), not a rebuilt one that may name a tag that does not exist.
+            return lat > cur ? tag : null;
         }
 
         /// <summary>Reads <c>tag_name</c>, <c>draft</c> and <c>prerelease</c> from the top-level object of a
@@ -238,6 +249,7 @@ namespace KillerScan.Services
             return i > start && Regex.IsMatch(json.Substring(start, i - start), "^(true|false|null|-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?)\\z");
         }
 
+#if NET48 || WINDOWS
         /// <summary>Downloads the released exe for <paramref name="tag"/>, checks it against the
         /// published SHA256SUMS.txt and writes it to a temp file, whose path is returned. Throws if
         /// the download fails, the checksum entry is missing, or the hash does not match: an update
@@ -256,6 +268,7 @@ namespace KillerScan.Services
             return await DownloadVerifiedAsync(http, new Uri(exeUrl), new Uri(sumsUrl), target.Asset, target.IsPackage,
                 tag, Path.GetTempPath(), MaximumDownloadBytes, DownloadDeadline).ConfigureAwait(false);
         }
+#endif
 
         /// <summary>The largest installer or exe the update will download; the releases are far smaller.</summary>
         internal const long MaximumDownloadBytes = 400L * 1024 * 1024;
@@ -264,6 +277,7 @@ namespace KillerScan.Services
         /// the response headers, so a slow link has this long to finish the body.</summary>
         internal static readonly TimeSpan DownloadDeadline = TimeSpan.FromMinutes(10);
 
+#if NET48 || WINDOWS
         /// <summary>Fetches the checksum list, streams the release into a new file under
         /// <paramref name="directory"/> and verifies it. The file exists only when every check passed;
         /// a refused download (<see cref="UpdateVerificationException"/>) is told apart from a
@@ -302,6 +316,7 @@ namespace KillerScan.Services
             UpdateImagePublication.RememberVerified(path, actual, signer);
             return path;
         }
+#endif
 
         internal static async Task<string> DownloadMetadataAsync(HttpClient http, Uri url, TimeSpan deadline)
         {
@@ -353,6 +368,7 @@ namespace KillerScan.Services
             return true;
         }
 
+#if NET48 || WINDOWS
         /// <summary>Starts a helper that waits for this process to exit, swaps
         /// <paramref name="newExe"/> over the running exe and relaunches it. Throws if the helper
         /// cannot be started, including when the user declines the UAC prompt (Win32 1223) - the
@@ -557,6 +573,7 @@ namespace KillerScan.Services
                 catch { /* In use or protected: a later sweep gets it. */ }
             }
         }
+#endif
 
         /// <summary>Deletes a downloaded update that will not be installed.</summary>
         internal static void DiscardDownload(string? path)
@@ -564,6 +581,7 @@ namespace KillerScan.Services
             try { if (path is not null && File.Exists(path)) File.Delete(path); } catch { }
         }
 
+#if NET48 || WINDOWS
         /// <summary>True if this process can create a file in <paramref name="dir"/>. Decides whether
         /// the swap needs elevating: Program Files installs are not writable by a normal user,
         /// per-user installs under LOCALAPPDATA always are.</summary>
@@ -578,6 +596,7 @@ namespace KillerScan.Services
             }
             catch { return false; }
         }
+#endif
     }
 
     /// <summary>A downloaded update was refused: its checksum is missing or wrong, or it is not signed

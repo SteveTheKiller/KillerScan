@@ -348,6 +348,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Szeretnéd most letölteni és telepíteni? Az alkalmazás automatikusan bezárul és újraindul.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Frissítés</sys:String>
     <sys:String x:Key="Str_About_NotNow">Most nem</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">A frissítéshez futtassa ezt egy terminálban:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Parancs másolása</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Töltse le az új verziót a kiadási oldaláról.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Oldal megnyitása</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Visszavonás</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Újra</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Mindig keressen frissítéseket indításkor</sys:String>
     <sys:String x:Key="Str_Conflict_Title">telepítési ütközés</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">A KillerScan kétszer van telepítve. Eltávolítja most a másik, felhasználói példányt?

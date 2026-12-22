@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Оны қазір жүктеп, орнатқыңыз келе ме? Қолданба автоматты түрде жабылып, қайта ашылады.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Жаңарту</sys:String>
     <sys:String x:Key="Str_About_NotNow">Қазір емес</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Жаңарту үшін терминалда мынаны орындаңыз:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Команданы көшіру</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Жаңа нұсқаны оның шығарылым бетінен жүктеп алыңыз.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Бетті ашу</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Болдырмау</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Қайталау</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Іске қосылғанда жаңартуларды әрдайым тексеру</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

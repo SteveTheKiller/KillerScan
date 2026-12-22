@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">האם להוריד ולהתקין אותו כעת? היישום ייסגר ויופעל מחדש באופן אוטומטי.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">עדכון</sys:String>
     <sys:String x:Key="Str_About_NotNow">לא עכשיו</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">לעדכון, הריצו את זה במסוף:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">העתקת הפקודה</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">הורידו את הגרסה החדשה מדף ההפצה שלה.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">פתיחת הדף</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">ביטול פעולה</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">ביצוע חוזר</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">בדיקה תמיד בעת ההפעלה</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

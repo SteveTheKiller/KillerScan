@@ -321,6 +321,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">是否立即下载并安装？应用将关闭并自动重新打开。</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">更新</sys:String>
     <sys:String x:Key="Str_About_NotNow">以后再说</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">要更新，请在终端中运行：</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">复制命令</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">请从发布页面下载新版本。</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">打开页面</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">撤销</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">重做</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">启动时始终检查更新</sys:String>
     <sys:String x:Key="Str_Conflict_Title">安装冲突</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan 已安装两次。现在删除另一个当前用户的副本吗？

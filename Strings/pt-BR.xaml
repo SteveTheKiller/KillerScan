@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Deseja baixá-lo e instalá-lo agora? O aplicativo será fechado e reaberto automaticamente.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Atualizar</sys:String>
     <sys:String x:Key="Str_About_NotNow">Agora não</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Para atualizar, execute isto em um terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Copiar comando</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Baixe a nova versão na página de lançamento dela.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Abrir página</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Desfazer</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Refazer</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Sempre verificar ao iniciar</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

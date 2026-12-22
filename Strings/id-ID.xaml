@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Apakah Anda ingin mengunduh dan menginstalnya sekarang? Aplikasi akan menutup dan terbuka kembali secara otomatis.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Perbarui</sys:String>
     <sys:String x:Key="Str_About_NotNow">Nanti saja</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Untuk memperbarui, jalankan ini di terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Salin perintah</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Unduh versi baru dari halaman rilisnya.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Buka halaman</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Urungkan</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Ulangi</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Selalu periksa saat startup</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

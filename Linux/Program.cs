@@ -77,9 +77,16 @@ public partial class App : Application
         }
         Mark("theme");
         KillerFamily.Compat.TreeExtensions.TrackInput();
+        KillerScan.Controls.AltDrag.Register();         // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
+        KillerScan.Controls.TextInputMenu.Register();   // the right-click card of every text box
+        // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.
+        LinuxUpdate.AppImageAsset = "KillerScan-x86_64.AppImage";
+        // What the desktop says about motion, its pointer and its icons, as Windows' settings do there.
+        KillerFamily.Accessibility.DesktopMotion.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
-        ToolTip.VerticalOffsetProperty.OverrideDefaultValue<Control>(14);
+        CursorTheme.PlaceTips();
+        IconTheme.Watch();
         ContentControl.ContentProperty.Changed.AddClassHandler<ToolTip>((tip, _) => KillerFamily.Layout.TooltipTextConverter.SetWrapContent(tip, true));
         KillerFamily.Accessibility.AccessibleControls.Initialize();
         KillerFamily.Theming.AccentShadow.Initialize();
@@ -98,6 +105,14 @@ public partial class App : Application
         Mark("styles and strings");
         FilmGrain.Initialize();
         GrainTexture.Publish();
+        // Linux desktops give no contrast palette, so while the desktop asks for high contrast the app shows Black with
+        // no grain and saves neither, and goes back to the saved theme the moment it stops asking.
+        KillerFamily.Accessibility.DesktopContrast.Changed += () =>
+        {
+            System.Windows.SystemParameters.Changed(nameof(System.Windows.SystemParameters.HighContrast));
+            ThemeManager.StandIn(KillerFamily.Accessibility.DesktopContrast.High ? Theme.Black : null);
+        };
+        KillerFamily.Accessibility.DesktopContrast.Watch();
         Mark("grain");
         OuiLookup.Load();
         Mark("vendor list");

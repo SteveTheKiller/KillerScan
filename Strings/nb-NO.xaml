@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Vil du laste den ned og installere den nå? Appen lukkes og åpnes på nytt automatisk.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Oppdater</sys:String>
     <sys:String x:Key="Str_About_NotNow">Ikke nå</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Kjør dette i en terminal for å oppdatere:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Kopier kommandoen</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Last ned den nye versjonen fra utgivelsessiden.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Åpne siden</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Angre</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Gjør om</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Se alltid etter ved oppstart</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

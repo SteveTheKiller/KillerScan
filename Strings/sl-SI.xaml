@@ -295,6 +295,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Želiš posodobitev prenesti in namestiti zdaj? Program se bo samodejno zaprl in ponovno odprl.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Posodobi</sys:String>
     <sys:String x:Key="Str_About_NotNow">Ne zdaj</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Za posodobitev v terminalu zaženite:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Kopiraj ukaz</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Novo različico prenesite z njene strani izdaje.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Odpri stran</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Razveljavi</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Uveljavi</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Vedno preveri ob zagonu</sys:String>
     <sys:String x:Key="Str_Conflict_Title">spor med namestitvama</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan je nameščen dvakrat. Odstranim drugo namestitev za posameznega uporabnika?

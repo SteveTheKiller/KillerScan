@@ -299,6 +299,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Bạn có muốn tải xuống và cài đặt ngay bây giờ không? Ứng dụng sẽ tự động đóng và mở lại.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Cập nhật</sys:String>
     <sys:String x:Key="Str_About_NotNow">Để sau</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Để cập nhật, hãy chạy lệnh này trong terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Sao chép lệnh</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Tải phiên bản mới từ trang phát hành của nó.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Mở trang</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Hoàn tác</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Làm lại</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Luôn kiểm tra khi khởi động</sys:String>
     <sys:String x:Key="Str_Conflict_Title">xung đột cài đặt</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan được cài hai lần. Xóa bản dành cho người dùng kia ngay bây giờ?

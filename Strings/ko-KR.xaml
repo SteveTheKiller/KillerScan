@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">지금 다운로드하여 설치하시겠습니까? 앱이 자동으로 닫혔다가 다시 열립니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">업데이트</sys:String>
     <sys:String x:Key="Str_About_NotNow">나중에</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">업데이트하려면 터미널에서 다음을 실행하세요:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">명령 복사</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">새 버전을 릴리스 페이지에서 다운로드하세요.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">페이지 열기</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">실행 취소</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">다시 실행</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">시작할 때 항상 확인</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

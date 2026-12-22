@@ -320,7 +320,7 @@ namespace KillerScan.Services
             _override = dictionary;
         }
 
-#if NET48
+#if NET48 || WINDOWS
         private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => Application.Current.Resources.MergedDictionaries;
 #else
         private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => new MergedDictionaries(Application.Current!.Resources.MergedDictionaries);

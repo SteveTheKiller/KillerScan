@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Завантажити та встановити зараз? Програма закриється та відкриється знову автоматично.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Оновити</sys:String>
     <sys:String x:Key="Str_About_NotNow">Не зараз</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Щоб оновити, виконайте це в терміналі:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Копіювати команду</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Завантажте нову версію зі сторінки її випуску.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Відкрити сторінку</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Скасувати</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Повторити</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Завжди перевіряти під час запуску</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

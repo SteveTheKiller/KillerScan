@@ -321,6 +321,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Möchten Sie diese Version jetzt herunterladen und installieren? Die App wird geschlossen und automatisch neu geöffnet.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Aktualisieren</sys:String>
     <sys:String x:Key="Str_About_NotNow">Nicht jetzt</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Zum Aktualisieren führen Sie dies in einem Terminal aus:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Befehl kopieren</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Laden Sie die neue Version von ihrer Release-Seite herunter.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Seite öffnen</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Rückgängig</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Wiederholen</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Beim Start immer nach Updates suchen</sys:String>
     <sys:String x:Key="Str_Conflict_Title">Installationskonflikt</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan ist zweimal installiert. Die andere benutzerbezogene Kopie jetzt entfernen?

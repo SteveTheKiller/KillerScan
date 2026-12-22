@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Would you like to download and install it now? The app will close and reopen automatically.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Update</sys:String>
     <sys:String x:Key="Str_About_NotNow">Not now</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">To update, run this in a terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Copy command</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Download the new version from its release page.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Open page</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Undo</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Redo</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Always check on startup</sys:String>
 
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope

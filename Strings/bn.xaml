@@ -321,6 +321,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">এখনই এটি ডাউনলোড করে ইনস্টল করবেন? অ্যাপটি বন্ধ হয়ে স্বয়ংক্রিয়ভাবে আবার খুলবে।</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">আপডেট</sys:String>
     <sys:String x:Key="Str_About_NotNow">এখন নয়</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">আপডেট করতে টার্মিনালে এটি চালান:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">কমান্ড কপি করুন</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">নতুন সংস্করণটি তার রিলিজ পাতা থেকে ডাউনলোড করুন।</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">পাতা খুলুন</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">আনডু</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">রিডু</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">অ্যাপ চালু হলে সর্বদা আপডেট পরীক্ষা করুন</sys:String>
     <sys:String x:Key="Str_Conflict_Title">ইনস্টলেশন দ্বন্দ্ব</sys:String>
     <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan দুইবার ইনস্টল করা আছে। অন্য ব্যবহারকারী-ভিত্তিক কপিটি এখন সরাবেন?

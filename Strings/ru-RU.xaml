@@ -335,6 +335,12 @@
     <sys:String x:Key="Str_About_StartupUpdateDetail">Хотите скачать и установить его сейчас? Приложение закроется и снова откроется автоматически.</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">Обновить</sys:String>
     <sys:String x:Key="Str_About_NotNow">Не сейчас</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Чтобы обновить, выполните это в терминале:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Копировать команду</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Скачайте новую версию со страницы её выпуска.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Открыть страницу</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Отменить</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Вернуть</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Всегда проверять обновления при запуске</sys:String>
 
     <!-- Install conflict, uninstall -->
