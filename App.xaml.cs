@@ -82,6 +82,12 @@ namespace KillerScan
                 Shutdown(Services.TrustedUpdate.Apply(e.Args));
                 return;
             }
+            // This exe is the update itself: it waits for the old version to close, takes its place and opens it again.
+            if (Services.FinishUpdate.Run(e.Args, new Services.UpdateComputer()) is int updated)
+            {
+                Shutdown(updated);
+                return;
+            }
             if (e.Args.Length > 0 && string.Equals(e.Args[0], "/complete-uninstall", StringComparison.OrdinalIgnoreCase))
             {
                 Shutdown(e.Args.Length == 2 ? Services.UninstallCompletion.Complete(e.Args[1])
@@ -166,6 +172,9 @@ namespace KillerScan
                 string.Equals(a, "--demo", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(a, "/demo",  StringComparison.OrdinalIgnoreCase));
 
+            // What the last update has to say, told once the window is up. Reading it also clears that update's files.
+            var update = Services.DemoData.Enabled ? null : Features.About.UpdateResult.Take(e.Args);
+
             // Standalone startup prompts use the installer palette.
             Services.ThemeManager.InitializeInstaller();
             Services.LocaleManager.Initialize();
@@ -179,6 +188,8 @@ namespace KillerScan
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new Shell.MainWindow(uiScanTarget, startUiScan);
             MainWindow.Show();
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,
+                new Action(() => Features.About.UpdateResult.Tell(update, MainWindow)));
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes
             // instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);

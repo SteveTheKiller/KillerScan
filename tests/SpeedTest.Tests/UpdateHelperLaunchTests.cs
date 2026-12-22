@@ -112,52 +112,25 @@ internal static class UpdateHelperLaunchTests
 
     private static void LaunchShape(string root, byte[] standIn)
     {
-        if (KillerFamily.Deployment.InstallerExitCodes.IsElevated())
-        {
-            Console.WriteLine("SKIP the unelevated update launch shape needs an unelevated test process.");
-            return;
-        }
         string download = Path.Combine(root, "launch.exe");
         File.WriteAllBytes(download, standIn);
         UpdateImagePublication.RememberVerified(download, Hash(standIn), Signer);
-        ProcessStartInfo? captured = null;
+        int starts = 0;
+        Exception? refusal = null;
         try
         {
             UpdateService.StartSwap(download, "9.9.9", new UpdateService.Platform
             {
                 CanWrite = _ => true,
-                Start = start => { captured = start; return null; }
+                Start = _ => { starts++; return null; }
             });
         }
-        catch (IOException) { }
-        Require(captured is { UseShellExecute: true } start && start.Verb.Length == 0
-            && start.FileName.EndsWith(@"WindowsPowerShell\v1.0\powershell.exe", StringComparison.OrdinalIgnoreCase)
-            && !start.Arguments.Contains(".bat") && start.WorkingDirectory == Environment.GetFolderPath(Environment.SpecialFolder.System),
-            "An unelevated update starts PowerShell directly instead of a batch file in the temp folder");
-        string script = UninstallCommandTests.Decode(captured!.Arguments);
-        UninstallCommandTests.Parse(script);
-        Require(script.Contains("Invoke-UpdateImagePublication") && script.Contains("ShowReport = $true"),
-            "The unelevated helper carries the publication script and shows its recovery report on failure");
-        Require(script.Contains("StartTime.ToUniversalTime().Ticks -ne") && script.Contains("WaitForExit(60000)") && !script.Contains("Get-Process -Id"),
-            "The unelevated helper waits for this process by id and start time, for at most a minute, so a reused id cannot hold it forever");
-        Require(File.ReadAllBytes(download).SequenceEqual(standIn), "Building the helper leaves the verified download untouched");
-
-        // A per-user or portable copy run as administrator can write its own folder, so it takes the
-        // same helper instead of the machine-only trusted path, which would refuse it.
-        captured = null;
-        try
-        {
-            UpdateService.StartSwap(download, "9.9.9", new UpdateService.Platform
-            {
-                CanWrite = _ => true,
-                IsElevated = () => true,
-                Start = start => { captured = start; return null; }
-            });
-        }
-        catch (IOException) { }
-        Require(captured is { Verb.Length: 0 } elevated && UninstallCommandTests.Decode(elevated.Arguments).Contains("Invoke-UpdateImagePublication"),
-            "An elevated copy outside Program Files updates through the helper for its own folder");
-        Console.WriteLine("PASS an unelevated update launches PowerShell with its whole helper in the command line.");
+        catch (Exception error) { refusal = error; }
+        // The new version puts itself in place, so its publisher is checked here, before anything runs.
+        Require(refusal is System.Security.SecurityException && starts == 0, "An update without KillerScan's signature is refused before anything starts: " + refusal);
+        Require(File.ReadAllBytes(download).SequenceEqual(standIn), "A refused update leaves its download alone.");
+        Require(!Directory.EnumerateFiles(AppDomain.CurrentDomain.BaseDirectory, ".update-*").Any(), "A refused update leaves nothing beside the app.");
+        Console.WriteLine("PASS an update starts no PowerShell, and one without KillerScan's signature never runs.");
     }
 
     private sealed class Outcome

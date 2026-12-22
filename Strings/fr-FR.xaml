@@ -309,6 +309,12 @@
     <sys:String x:Key="Str_Db_Updated">Mise à jour vers {0} entrées.</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">Impossible d'enregistrer la base de données : {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">Échec de la mise à jour : {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Impossible de vérifier les mises à jour</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">La mise à jour vers {0} a échoué</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Vous utilisez toujours {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} est installée, mais une dernière étape n'a pas abouti</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Ouvrir le rapport</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Page de téléchargement</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Mise à jour disponible : {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">La mise à jour téléchargée n'a pas pu être vérifiée et a été supprimée. Rien n'a été installé.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">La mise à jour n'a pas pu démarrer.&#10;{0}&#10;&#10;Ouvrir la page des versions pour la télécharger vous-même ?</sys:String>

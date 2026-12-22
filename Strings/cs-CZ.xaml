@@ -307,6 +307,12 @@
     <sys:String x:Key="Str_Db_Updated">Aktualizováno na {0} položek.</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">Databázi se nepodařilo uložit: {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">Aktualizace selhala: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Aktualizace se nepodařilo zkontrolovat</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Aktualizace na {0} se nezdařila</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Stále používáte {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Verze {0} je nainstalovaná, ale poslední krok se nedokončil</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Otevřít hlášení</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stránka ke stažení</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Je dostupná aktualizace: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Staženou aktualizaci nebylo možné ověřit, proto byla zahozena. Nic nebylo nainstalováno.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Aktualizaci se nepodařilo spustit.&#10;{0}&#10;&#10;Otevřít stránku vydání a stáhnout ji ručně?</sys:String>

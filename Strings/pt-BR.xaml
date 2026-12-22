@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Falha na atualização: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Não foi possível verificar atualizações</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Não foi possível atualizar para a {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Você ainda está usando a {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">A {0} foi instalada, mas uma última etapa não foi concluída</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Abrir relatório</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Página de download</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Atualização disponível: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Não foi possível verificar a atualização baixada, e ela foi descartada. Nada foi instalado.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Não foi possível iniciar a atualização.&#10;{0}&#10;&#10;Abrir a página de versões para baixá-la manualmente?</sys:String>

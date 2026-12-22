@@ -309,6 +309,12 @@
     <sys:String x:Key="Str_Db_Updated">已更新至 {0} 条记录。</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">无法保存数据库：{0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">更新失败：{0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">无法检查更新</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">未能更新到 {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">您仍在使用 {0}。</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 已安装，但最后一步未完成</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">打开报告</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">下载页面</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">有可用更新：{0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">无法验证已下载的更新，已将其丢弃。未安装任何内容。</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">无法启动更新。&#10;{0}&#10;&#10;是否打开发布页面自行下载？</sys:String>

@@ -309,6 +309,12 @@
     <sys:String x:Key="Str_Db_Updated">Auf {0} Einträge aktualisiert.</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">Die Datenbank konnte nicht gespeichert werden: {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">Aktualisierung fehlgeschlagen: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Suche nach Updates fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Das Update auf {0} ist fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Sie verwenden weiterhin {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} ist installiert, aber ein letzter Schritt wurde nicht abgeschlossen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Bericht öffnen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Downloadseite</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update verfügbar: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Das Update konnte nicht gestartet werden.&#10;{0}&#10;&#10;Die Releases-Seite öffnen, um es selbst herunterzuladen?</sys:String>

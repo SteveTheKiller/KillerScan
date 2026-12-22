@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Жаңарту сәтсіз: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Жаңартуларды тексеру мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} нұсқасына жаңарту мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Сіз әлі де {0} нұсқасын пайдаланып отырсыз.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} нұсқасы орнатылды, бірақ соңғы қадам аяқталмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Есепті ашу</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Жүктеп алу беті</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Жаңарту бар: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Жүктелген жаңартуды тексеру мүмкін болмады, сондықтан ол жойылды. Ештеңе орнатылған жоқ.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Жаңартуды іске қосу мүмкін болмады.&#10;{0}&#10;&#10;Өзіңіз жүктеп алу үшін шығарылымдар бетін ашу керек пе?</sys:String>

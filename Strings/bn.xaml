@@ -309,6 +309,12 @@
     <sys:String x:Key="Str_Db_Updated">{0}টি এন্ট্রিতে হালনাগাদ হয়েছে।</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">ডেটাবেস সংরক্ষণ করা যায়নি: {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">আপডেট ব্যর্থ হয়েছে: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">আপডেট আছে কি না দেখা যায়নি</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0}-এ আপডেট করা যায়নি</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">আপনি এখনও {0} ব্যবহার করছেন।</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} ইনস্টল হয়েছে, তবে শেষ একটি ধাপ সম্পূর্ণ হয়নি</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">রিপোর্ট খুলুন</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">ডাউনলোড পেজ</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">আপডেট উপলব্ধ: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ডাউনলোড করা আপডেটটি যাচাই করা যায়নি এবং এটি বাতিল করা হয়েছে। কিছুই ইনস্টল করা হয়নি।</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">আপডেট শুরু করা যায়নি।&#10;{0}&#10;&#10;নিজে ডাউনলোড করতে রিলিজ পেজ খুলবেন?</sys:String>

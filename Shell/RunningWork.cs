@@ -34,7 +34,7 @@ namespace KillerScan.Shell
             // The user said Yes and the window is fading out. Asking now would hold that close, and lose the answer.
             if (_closeApproved && _closeFaded) return false;
             var running = RunningWork();
-            if (running.Count == 0) return true;
+            if (running.Count == 0) { _agreedToStop = running; return true; }
             // An update can finish downloading while the window is in the tray, and a dialog needs its owner on screen.
             if (!IsVisible || WindowState == WindowState.Minimized) _tray?.ShowWindow();
             var dialog = _exitQuestion = new ConfirmDialog(
@@ -44,8 +44,16 @@ namespace KillerScan.Shell
                 Loc("Str_Btn_Cancel")) { Owner = this };
             try { dialog.ShowDialog(); }
             finally { _exitQuestion = null; }
+            if (dialog.Confirmed) _agreedToStop = running;
             return dialog.Confirmed;
         }
+
+        // What was running when the user last said Yes, or when there was nothing to ask about.
+        private List<string> _agreedToStop = new();
+
+        /// <summary>Getting an update ready takes a few seconds after the user agreed to it. Asks again only if something
+        /// else is running by then.</summary>
+        internal bool StillAllowsUpdate() => RunningWork().TrueForAll(_agreedToStop.Contains) || AllowsShutdown(forUpdate: true);
 
         /// <summary>The tray's Exit asks before it starts closing, so after a No the tray works as before.</summary>
 #if NET48

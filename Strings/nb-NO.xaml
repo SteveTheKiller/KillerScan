@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Oppdateringen mislyktes: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Kunne ikke se etter oppdateringer</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Oppdateringen til {0} mislyktes</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Du bruker fortsatt {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} er installert, men et siste trinn ble ikke fullført</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Åpne rapporten</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Nedlastingsside</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Oppdatering tilgjengelig: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Den nedlastede oppdateringen kunne ikke bekreftes og ble forkastet. Ingenting ble installert.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Oppdateringen kunne ikke starte.&#10;{0}&#10;&#10;Åpne utgivelsessiden for å laste den ned selv?</sys:String>

@@ -336,6 +336,12 @@
     <sys:String x:Key="Str_Db_Updated">Frissítve {0} bejegyzésre.</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">Az adatbázist nem sikerült menteni: {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">A frissítés sikertelen: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Nem sikerült frissítést keresni</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Nem sikerült a frissítés erre: {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Továbbra is ezt a verziót használja: {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">A(z) {0} telepítve van, de egy utolsó lépés nem fejeződött be</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Jelentés megnyitása</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Letöltési oldal</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Elérhető frissítés: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">A letöltött frissítést nem sikerült ellenőrizni, ezért elvetettük. Semmi sem lett telepítve.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">A frissítést nem sikerült elindítani.&#10;{0}&#10;&#10;Megnyitja a kiadások oldalát, hogy saját maga letöltse?</sys:String>

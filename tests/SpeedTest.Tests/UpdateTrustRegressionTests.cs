@@ -22,6 +22,7 @@ internal static class UpdateTrustRegressionTests
         UpdateFromANameThatOnlyContainsThePublisherIsRefused();
         SignedCopyAcceptsANewerReleaseFromTheSamePublisher();
         UninstallTakesTheInstallerPublicationLeftovers();
+        UninstallTakesWhatAFinishedUpdateLeftBesideTheApp();
         OnlyAnOfflineRevocationServerEarnsTheCacheOnlyRetry();
         EveryInstallLeaseIsScopedToItsFolder();
         PerUserHelperRecordsTheInstalledCopyBeforeCheckingTheDownload();
@@ -83,6 +84,22 @@ internal static class UpdateTrustRegressionTests
             }
             finally { Directory.Delete(folder, true); }
         }
+    }
+
+    private static void UninstallTakesWhatAFinishedUpdateLeftBesideTheApp()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "KillerScan-leftovers-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            const string update = ".update-0123456789abcdef0123456789abcdef";
+            string[] owned = [update + ".exe", update + ".exe.recovery.txt", update + ".status", update + ".txt"];
+            string[] unrelated = [update, update + ".log", ".update-notaguid.txt", ".update-notes.status", "report.txt"];
+            foreach (string name in owned.Concat(unrelated)) File.WriteAllText(Path.Combine(folder, name), "x");
+            Require(ExecutableDeployment.UninstallLeftovers(folder, "KillerScan.exe").OrderBy(n => n, StringComparer.Ordinal)
+                .SequenceEqual(owned.OrderBy(n => n, StringComparer.Ordinal)), "Uninstall takes an update's exe, status and reports, and nothing unrelated.");
+        }
+        finally { Directory.Delete(folder, true); }
     }
 
     private static void OnlyAnOfflineRevocationServerEarnsTheCacheOnlyRetry()

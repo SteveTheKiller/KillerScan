@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">העדכון נכשל: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">לא ניתן היה לבדוק אם יש עדכונים</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">העדכון לגרסה {0} לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">הגרסה המותקנת היא עדיין {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">הגרסה {0} הותקנה, אך שלב אחרון לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">פתיחת הדוח</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">דף ההורדה</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">עדכון זמין: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}&#10;&#10;לפתוח את דף הגרסאות כדי להוריד אותו בעצמך?</sys:String>

@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Не вдалося оновити: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Не вдалося перевірити оновлення</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Не вдалося оновитися до {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Ви досі використовуєте {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Версію {0} встановлено, але останній крок не завершено</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Відкрити звіт</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Сторінка завантаження</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступне оновлення: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не вдалося перевірити завантажене оновлення, тому його відхилено. Нічого не встановлено.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Не вдалося запустити оновлення.&#10;{0}&#10;&#10;Відкрити сторінку випусків, щоб завантажити його самостійно?</sys:String>

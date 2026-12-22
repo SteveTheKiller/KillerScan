@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using KillerScan.Features.About;
@@ -26,7 +27,7 @@ internal static class AboutSignatureTests
         thread.Start();
         thread.Join();
         if (failure is not null) throw failure;
-        Console.WriteLine("PASS: About opens at once while the signature check waits, then shows the publisher.");
+        Console.WriteLine("PASS: About opens at once while the signature check waits, then shows the publisher, and says when it couldn't check for updates.");
     }
 
     private static void Body()
@@ -48,7 +49,9 @@ internal static class AboutSignatureTests
         {
             var host = new StubHost();
             var clock = Stopwatch.StartNew();
-            new AboutController(host).Show();
+            var updates = new StubUpdates();
+            var about = new AboutController(host, updates);
+            about.Show();
             Require(clock.Elapsed < TimeSpan.FromSeconds(2), "About opens without waiting on the signature check.");
             Require(host.Shown, "The card is shown while the signature check is still running.");
             Require(host.Publisher == "Str_About_Computing" && host.Thumbprint == "Str_About_Computing",
@@ -63,6 +66,15 @@ internal static class AboutSignatureTests
             Require(host.Thumbprint == "E478E4940DFD3547DAF2199494B399214FB3E0FD", "The thumbprint appears with it.");
             Require(host.AliasVisible, "A verified signature from the publisher shows the alias.");
             Require(lookupThread != 0 && lookupThread != uiThread, "The signature check runs off the UI thread.");
+
+            // A failed check says so. An offer that an earlier check found stays, because it can still be installed.
+            Require(host.UpdateVisible && !host.UpdateEnabled && host.UpdateText == "Str_About_CheckFailed", "About says when it couldn't check: " + host.UpdateText);
+            updates.Tag = "v9.9.9";
+            about.Show();
+            Require(host.UpdateVisible && host.UpdateEnabled && host.UpdateText == "Str_About_UpdateAvailable", "The next check that works offers the update: " + host.UpdateText);
+            updates.Tag = null;
+            about.Show();
+            Require(host.UpdateVisible && host.UpdateEnabled && host.UpdateText == "Str_About_UpdateAvailable", "A failed check leaves the offer: " + host.UpdateText);
         }
         finally
         {
@@ -83,6 +95,15 @@ internal static class AboutSignatureTests
         }
     }
 
+    /// <summary>GitHub with a newer release, or out of reach while Tag is null.</summary>
+    private sealed class StubUpdates : IAboutUpdateOperations
+    {
+        internal string? Tag;
+        public Task<string?> CheckAsync(Version? current) => Tag is null ? Task.FromException<string?>(new TimeoutException()) : Task.FromResult<string?>(Tag);
+        public Task<string> DownloadAsync(string tag) => throw new NotSupportedException();
+        public void StartSwap(string path, string version) => throw new NotSupportedException();
+    }
+
     private sealed class StubHost : IAboutHost
     {
         private Window? _window;
@@ -96,9 +117,9 @@ internal static class AboutSignatureTests
         public bool AliasVisible { get; set; }
         public string Thumbprint { get; set; } = "";
         public string Sha256 { set { } }
-        public string UpdateText { set { } }
-        public bool UpdateVisible { set { } }
-        public bool UpdateEnabled { set { } }
+        public string UpdateText { get; set; } = "";
+        public bool UpdateVisible { get; set; }
+        public bool UpdateEnabled { get; set; }
         public bool StartupUpdateCheck { set { } }
         public bool Shown { get; private set; }
         public void ShowCard() => Shown = true;

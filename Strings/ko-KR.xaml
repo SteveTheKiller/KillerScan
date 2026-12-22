@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">업데이트 실패: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">업데이트를 확인할 수 없습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} 버전으로 업데이트하지 못했습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">아직 {0} 버전을 사용 중입니다.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 버전이 설치되었지만 마지막 단계가 완료되지 않았습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">보고서 열기</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">다운로드 페이지</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">업데이트 사용 가능: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">다운로드한 업데이트를 확인할 수 없어 삭제했습니다. 아무것도 설치되지 않았습니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">업데이트를 시작할 수 없습니다.&#10;{0}&#10;&#10;릴리스 페이지를 열어 직접 다운로드하시겠습니까?</sys:String>

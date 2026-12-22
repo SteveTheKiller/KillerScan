@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">به‌روزرسانی ناموفق بود: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">بررسی به‌روزرسانی‌ها انجام نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">به‌روزرسانی به {0} انجام نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">شما همچنان از {0} استفاده می‌کنید.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} نصب شد، اما آخرین مرحله کامل نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">باز کردن گزارش</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">صفحه دانلود</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">به‌روزرسانی دانلودشده تأیید نشد و کنار گذاشته شد. چیزی نصب نشد.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">به‌روزرسانی شروع نشد.&#10;{0}&#10;&#10;صفحه نسخه‌ها باز شود تا خودتان آن را دانلود کنید؟</sys:String>

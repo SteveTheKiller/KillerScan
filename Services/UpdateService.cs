@@ -48,6 +48,9 @@ namespace KillerScan.Services
             /// under a handle that keeps the file from changing until it has started. The installer
             /// closes this process itself (KillerPDF).</summary>
             internal bool DirectInstaller { get; set; }
+            /// <summary>Opt-in for the exe swap: the new version puts itself in place (<see cref="FinishUpdate"/>), without
+            /// PowerShell. The app has to answer those switches first thing at startup.</summary>
+            internal bool FinishesItself { get; set; }
 
             internal bool IsPackage => InstallerArguments is not null || Replace is not null;
         }
@@ -79,12 +82,12 @@ namespace KillerScan.Services
         /// <summary>Tests answer for GitHub with this. Null, always outside tests, is the network.</summary>
         internal static HttpMessageHandler? Handler { get; set; }
 
-        private static HttpClient NewClient(int timeoutSeconds)
+        private static HttpClient NewClient(int timeoutSeconds, bool followRedirects = true)
         {
 #if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 #endif
-            var http = Handler is null ? new HttpClient() : new HttpClient(Handler, disposeHandler: false);
+            var http = Handler is null ? new HttpClient(new HttpClientHandler { AllowAutoRedirect = followRedirects }) : new HttpClient(Handler, disposeHandler: false);
             http.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.DisplayName}-UpdateCheck");
             return http;
@@ -95,16 +98,32 @@ namespace KillerScan.Services
         /// failure: with no internet this has to stay quiet. Times out fast.</summary>
         internal static async Task<string?> CheckAsync(Version? current)
         {
-            if (current is null) return null;
-            try
-            {
-                using var http = NewClient(4);
-                var json = await DownloadMetadataAsync(http,
-                    new Uri($"https://api.github.com/repos/{AppInfo.GitHubRepo}/releases/latest"), TimeSpan.FromSeconds(4))
-                    .ConfigureAwait(false);
-                return NewerReleaseTag(json, current);
-            }
+            try { return await LatestAsync(current).ConfigureAwait(false); }
             catch { return null; }
+        }
+
+        /// <summary>The same check for a caller that tells the user when it fails: throws when GitHub gave no answer.</summary>
+        internal static async Task<string?> LatestAsync(Version? current)
+        {
+            if (current is null) return null;
+            using (var http = NewClient(4))
+            {
+                http.MaxResponseContentBufferSize = 1024 * 1024;
+                using var answer = await http.GetAsync(new Uri($"https://api.github.com/repos/{AppInfo.GitHubRepo}/releases/latest")).ConfigureAwait(false);
+                if (answer.IsSuccessStatusCode)
+                    return NewerReleaseTag(await answer.Content.ReadAsStringAsync().ConfigureAwait(false), current);
+            }
+
+            // GitHub answers only 60 of these an hour for a whole network, so a busy office gets refused. The release page
+            // has no such limit, and it names the latest release in the address it leads to.
+            using (var http = NewClient(4, followRedirects: false))
+            using (var answer = await http.GetAsync(new Uri(ReleasesUrl), HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
+            {
+                string release = $"https://github.com/{AppInfo.GitHubRepo}/releases/tag/", leads = answer.Headers.Location?.OriginalString ?? "";
+                if (!leads.StartsWith(release, StringComparison.OrdinalIgnoreCase))
+                    throw new HttpRequestException("GitHub refused the update check.");
+                return NewerTag(leads.Substring(release.Length), current);
+            }
         }
 
         /// <summary>The release's tag_name exactly as GitHub publishes it in the latest-release
@@ -115,6 +134,11 @@ namespace KillerScan.Services
             // The fields are read from the document's top level, not matched in its text: the release
             // notes in the same JSON can quote any of these names.
             if (!ReadReleaseFields(json, out string? tag, out bool unpublished) || unpublished || tag is null) return null;
+            return NewerTag(tag, current);
+        }
+
+        private static string? NewerTag(string tag, Version current)
+        {
             if (!Regex.IsMatch(tag, "^v?[0-9]+\\.[0-9]+\\.[0-9]+\\z")) return null;
             if (!Version.TryParse(tag.TrimStart('v'), out var latest))
                 return null;
@@ -254,10 +278,15 @@ namespace KillerScan.Services
         /// published SHA256SUMS.txt and writes it to a temp file, whose path is returned. Throws if
         /// the download fails, the checksum entry is missing, or the hash does not match: an update
         /// that cannot be verified must not be installed.</summary>
-        internal static async Task<string> DownloadAsync(string tag)
+        internal static async Task<string> DownloadAsync(string tag, Platform? platform = null)
         {
             var target = Target();
             if (target.Unsupported) throw new InvalidOperationException("This copy is neither installed nor portable.");
+            // Only the all-users copy can ask for permission, so any other in a folder it can't write to has to be updated by
+            // hand. The caller opens the release page for that, as it does for every download that fails.
+            string own = UpdateComputer.OwnPath();
+            if (target.FinishesItself && RegistryHiveFor(own) != "HKLM" && !(platform ?? new Platform()).CanWrite(Path.GetDirectoryName(own)!))
+                throw new IOException("This copy can't write to its own folder.");
             using var http = NewClient(90);
 
             var exeUrl = $"https://github.com/{AppInfo.GitHubRepo}/releases/download/{tag}/{target.Asset}";
@@ -401,6 +430,12 @@ namespace KillerScan.Services
                 return;
             }
             string hive = RegistryHiveFor(curExe);
+            if (target.FinishesItself)
+            {
+                SelfUpdate.Start(newExe, newVersion, curExe,
+                    hive == "HKLM" ? UpdateKind.Machine : hive == "HKCU" ? UpdateKind.User : UpdateKind.Portable, platform);
+                return;
+            }
 
             // The machine install always goes through the trusted helper, elevated or not. A per-user
             // or portable copy run as administrator can still write its own folder, and the trusted

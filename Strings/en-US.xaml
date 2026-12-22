@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Update failed: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Couldn't check for updates</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">The update to {0} didn't go through</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">You're still on {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} is installed, but one last step didn't finish</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Open report</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Download page</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update available: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">The downloaded update could not be verified and was discarded. Nothing was installed.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">The update could not start.&#10;{0}&#10;&#10;Open the releases page to download it yourself?</sys:String>

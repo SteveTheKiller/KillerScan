@@ -25,13 +25,15 @@ When owned-image removal or registration changes fail inside the removal transac
 
 The interactive registered command keeps the uninstall confirmation. The legacy /uninstall entry point confirms, starts the completion owner and exits so cleanup can continue. Automation must use QuietUninstallString to obtain the final outcome.
 
-## Elevated updates
+## Updates
 
-Automatic elevated updates run only through the protected all-users installation. The installed helper validates its directory ownership, parent process identity, retained SHA-256, product name, requested newer assembly version and signing certificate. It copies the download into protected staging and verifies those protected bytes before publication. The publication command contains immutable code and waits for the exact parent/helper instances to exit.
+The new version puts itself in place. KillerScan copies the checked download beside its own exe as `.update-<id>.exe` and starts it. That copy waits up to a minute for KillerScan to close, swaps the two files, records the new version and opens KillerScan again. No PowerShell, script or scheduled task is involved. The release must have a valid signature from KillerScan's publisher, the KillerScan product name and a newer version. A renewed certificate from that publisher is accepted.
 
-The incoming release must have a valid signature from the installed app's publisher; a renewed certificate from that publisher is accepted. An unsigned installation, an untrusted installation directory or a portable copy in a folder its user cannot write uses the manual download path instead. A per-user or portable copy that is running as administrator but can write its own folder updates through the per-user helper, not the protected one. A canceled or rejected handoff preserves the downloaded file until a later update sweeps downloads more than an hour old.
+An all-users installation asks for administrator rights once. The installed KillerScan, running as administrator, checks who owns its folder, the process that asked, the SHA-256 of the download, the signature and the version. It copies the download into Program Files, checks that copy again and starts it as the same administrator. A second copy at normal rights opens KillerScan afterward, so the app itself never opens as administrator. An unsigned installation, an untrusted folder or a portable copy in a folder its user cannot write uses the manual download instead.
 
-Until the handoff completes, the original download has a recovery report naming the protected staging and report locations. Once the protected helper has staged its verified copy, the download and that report are deleted. A completed handoff means the publication helper started; actual publication can still fail afterward. In that case the helper reopens the installed copy as the signed-in user at normal rights and keeps its report beside the staged file in the installation folder. It uses the desktop shell's token when available, with a one-time scheduled task as the fallback when the helper runs under another account. Retain that report when investigating an update.
+`.update-<id>.status` says how far the update came, and `.update-<id>.txt` is its report if something went wrong. If the swap fails, the old version goes back in place, opens again, says that the update didn't go through and offers the report. The next start removes these files. In Program Files, where the app cannot delete them, Windows does it at the next restart, and an uninstall takes whatever is left. A canceled or rejected update keeps the download until a later one sweeps downloads more than an hour old.
+
+Updating from 2.0.0 or earlier still uses the PowerShell helper of the version that is installed.
 
 ## Constrained Language Mode
 

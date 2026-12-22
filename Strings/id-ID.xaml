@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Pembaruan gagal: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Tidak dapat memeriksa pembaruan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Pembaruan ke {0} gagal</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Anda masih menggunakan {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} sudah terinstal, tetapi satu langkah terakhir belum selesai</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Buka laporan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Halaman unduhan</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Pembaruan tersedia: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Pembaruan yang diunduh tidak dapat diverifikasi dan dibuang. Tidak ada yang diinstal.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Pembaruan tidak dapat dimulai.&#10;{0}&#10;&#10;Buka halaman rilis untuk mengunduhnya sendiri?</sys:String>

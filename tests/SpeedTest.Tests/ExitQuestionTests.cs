@@ -114,6 +114,17 @@ internal static class ExitQuestionTests
         StillOpen("an update that could not start");
         Require(watch.IsWatching && scan.IsScanning && terminal.HasRunningCommand, "An update that could not start leaves everything running.");
 
+        // The new version is ready. The same work isn't asked about twice, but something that started meanwhile is.
+        Require(Asked(() => Require(window.StillAllowsUpdate(), "The user already agreed to stop this work."), false).Count == 0, "The answer still counts once the update is ready.");
+        var running = scan.Cts;
+        scan.Cts = null;
+        updates.WhileStarting = () => window.Dispatcher.Invoke(() => scan.Cts = running);
+        asked = Asked(about.Update, said => !said.Contains("Network scan"));
+        Require(asked.Count == 3 && !asked[1].Contains("Network scan") && asked[2].Contains("Network scan"),
+            "A scan that started while the update got ready is asked about: " + string.Join(" | ", asked));
+        StillOpen("No once the update is ready");
+        Require(watch.IsWatching && scan.IsScanning && terminal.HasRunningCommand, "That No leaves everything running.");
+
         One(Asked(() => Close(window), true), "The close after that", "Network scan");
         Require(closed, "After Yes the window closes.");
         updates.CleanUp();
@@ -252,7 +263,7 @@ internal static class ExitQuestionTests
         if (!condition) throw new InvalidOperationException(message);
     }
 
-    /// <summary>GitHub and the update helper. The swap fails the way a declined UAC prompt does.</summary>
+    /// <summary>GitHub and the new version's copy. Starting it fails the way a declined UAC prompt does, or runs WhileStarting.</summary>
     private sealed class FakeUpdates : IAboutUpdateOperations
     {
         private readonly string _folder = Path.Combine(Path.GetTempPath(), "KillerScan-exit-question-" + Guid.NewGuid().ToString("N"));
@@ -266,7 +277,13 @@ internal static class ExitQuestionTests
             File.WriteAllText(Exe, "");
             return Task.FromResult(Exe);
         }
-        public void StartSwap(string path, string version) { Swaps++; throw new Win32Exception(1223); }
+        internal Action? WhileStarting;
+        public void StartSwap(string path, string version)
+        {
+            Swaps++;
+            if (WhileStarting == null) throw new Win32Exception(1223);
+            WhileStarting();
+        }
         internal void CleanUp() { try { Directory.Delete(_folder, recursive: true); } catch (IOException) { } }
     }
 }

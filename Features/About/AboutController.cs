@@ -30,6 +30,10 @@ namespace KillerScan.Features.About
         /// <summary>App hook: skip the startup update prompt (KillerScan skips it under --demo).</summary>
         partial void SkipStartupCheck(ref bool skip);
 
+        /// <summary>App hook: skip the card's own update check, for a copy something else updates (KillerShot's
+        /// Microsoft Store build).</summary>
+        partial void SkipCardCheck(ref bool skip);
+
         /// <summary>App hook: hold the update back, checked before the download starts and again
         /// once it is verified (KillerBench holds it while a repair is running). A held download
         /// is discarded and the update button comes back.</summary>
@@ -125,12 +129,11 @@ namespace KillerScan.Features.About
             SkipStartupCheck(ref skip);
             if (_startupCheckStarted || skip || !StartupCheckEnabled) return;
             _startupCheckStarted = true;
-            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
+            string? tag;
+            try { tag = await _updates.CheckAsync(AppInfo.AssemblyVersion); }
+            catch { return; }   // Nobody asked, so a failed check says nothing here. The About card does.
             if (tag is null || _updating) return;
-
-            _updateTag          = tag;
-            _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
-            _host.UpdateVisible = true;
+            Offer(tag);
 
             // Never stack the prompt on a dialog the user already has open.
             if (!_host.Window.IsVisible || _host.Window.OwnedWindows.Count > 0) return;
@@ -162,7 +165,8 @@ namespace KillerScan.Features.About
             _host.Publisher    = _host.Loc("Str_About_Computing");
             _host.Thumbprint   = _host.Loc("Str_About_Computing");
             _host.Sha256       = _host.Loc("Str_About_Computing");
-            _host.UpdateVisible = false;
+            // An update that is on offer, or on its way, stays on the card while it is checked again.
+            _host.UpdateVisible = _updating || _updateTag is not null;
             _host.StartupUpdateCheck = StartupCheckEnabled;
             if (_host is IAboutStartup startup)
                 startup.StartWithWindows = KillerFamily.Deployment.StartupRegistration.IsEnabled(AppInfo.DisplayName);
@@ -195,7 +199,9 @@ namespace KillerScan.Features.About
                 }));
             });
 
-            CheckForUpdate();
+            bool skip = false;
+            SkipCardCheck(ref skip);
+            if (!skip) CheckForUpdate();
         }
 
         private void ShowSignature(bool sigValid, string subject, string thumb)
@@ -221,13 +227,31 @@ namespace KillerScan.Features.About
         /// <summary>Opens the release page for the running version.</summary>
         internal void OpenReleaseNotes() => WebLink.Open(UpdateService.ReleaseUrl(AppInfo.Version));
 
-        /// <summary>Shows the update button if a newer release exists. Silent when offline.</summary>
+        /// <summary>Shows the update button if a newer release exists, or says that the check failed: an empty card
+        /// would read as up to date.</summary>
         private async void CheckForUpdate()
         {
-            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
+            string? tag;
+            try { tag = await _updates.CheckAsync(AppInfo.AssemblyVersion); }
+            catch
+            {
+                // An update that an earlier check found can still be installed.
+                if (_updating || _updateTag is not null) return;
+                _host.UpdateText    = _host.Loc("Str_About_CheckFailed");
+                _host.UpdateEnabled = false;
+                _host.UpdateVisible = true;
+                return;
+            }
             if (tag is null || _updating) return;
+            Offer(tag);
+        }
 
+        /// <summary>The update button, ready to be pressed for <paramref name="tag"/>.</summary>
+        private void Offer(string tag)
+        {
             _updateTag          = tag;
+            _updating           = false;
+            _host.UpdateEnabled = true;
             _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
             _host.UpdateVisible = true;
         }
@@ -271,17 +295,13 @@ namespace KillerScan.Features.About
             catch (UpdateVerificationException ex)
             {
                 // The download arrived but was refused, so the releases page is no remedy: say so.
-                _updating           = false;
-                _host.UpdateEnabled = true;
-                _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                Offer(tag);
                 UpdateNotVerified(ex);
                 return;
             }
             catch
             {
-                _updating           = false;
-                _host.UpdateEnabled = true;
-                _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                Offer(tag);
                 WebLink.Open(UpdateService.ReleasesUrl);
                 return;
             }
@@ -297,9 +317,7 @@ namespace KillerScan.Features.About
             if (held || !proceed || !handoff)
             {
                 UpdateService.DiscardDownload(newExe);
-                _updating           = false;
-                _host.UpdateEnabled = true;
-                _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                Offer(tag);
                 return;
             }
 
@@ -314,9 +332,7 @@ namespace KillerScan.Features.About
                 AfterUpdateHandoff(false);
                 UpdateShutdownCanceled();
                 // A failed helper launch retains the verified download for recovery.
-                _updating           = false;
-                _host.UpdateEnabled = true;
-                _host.UpdateText    = string.Format(_host.Loc("Str_About_UpdateAvailable"), tag);
+                Offer(tag);
                 UpdateHandoffFailed(ex);
                 return;
             }
@@ -331,6 +347,16 @@ namespace KillerScan.Features.About
                 if (!handled) System.Windows.Application.Current.Shutdown();
             }
             catch { /* The helper finishes once the app does close. */ }
+#if NET48 || WINDOWS
+            // An update that finishes itself says when it is over. Getting there means the app stayed open, by the user's
+            // choice or because closing took too long, so the update can be offered again.
+            if (SelfUpdate.Pending is { } waiting)
+            {
+                await System.Threading.Tasks.Task.Run(waiting.WaitForEnd);
+                UpdateShutdownCanceled();
+                Offer(tag);
+            }
+#endif
         }
 
         /// <summary>Tells the user a downloaded update was refused by its checksum or signature. Each app

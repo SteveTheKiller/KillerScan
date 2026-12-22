@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">اپ ڈیٹ ناکام: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">اپ ڈیٹس چیک نہیں ہو سکیں</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} پر اپ ڈیٹ نہیں ہو سکی</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">آپ اب بھی {0} استعمال کر رہے ہیں۔</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} انسٹال ہو گیا ہے، لیکن ایک آخری مرحلہ مکمل نہیں ہوا</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">رپورٹ کھولیں</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">ڈاؤن لوڈ کا صفحہ</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">اپ ڈیٹ دستیاب ہے: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ڈاؤن لوڈ کی گئی اپ ڈیٹ کی تصدیق نہیں ہو سکی اور اسے مسترد کر دیا گیا۔ کچھ بھی انسٹال نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">اپ ڈیٹ شروع نہیں ہو سکی۔&#10;{0}&#10;&#10;ریلیزز کا صفحہ کھولیں تاکہ آپ خود ڈاؤن لوڈ کر سکیں؟</sys:String>

@@ -275,9 +275,11 @@ namespace KillerScan.Services
                 if (name.Length == exe.Length + marker.Length + 32 && name.StartsWith(exe + marker, StringComparison.OrdinalIgnoreCase)
                     && Guid.TryParseExact(name.Substring(exe.Length + marker.Length), "N", out _))
                     return true;
-            string staged = name.EndsWith(".recovery.txt", StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - ".recovery.txt".Length) : name;
-            return staged.Length == ".update-".Length + 32 + ".exe".Length && staged.StartsWith(".update-", StringComparison.OrdinalIgnoreCase)
-                && staged.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && Guid.TryParseExact(staged.Substring(8, 32), "N", out _);
+            // An update's staged exe with its report, or with the status and report of one that finishes itself (UpdateFiles).
+            const int idEnd = 8 + 32; // ".update-" and the id
+            return name.Length > idEnd && name.StartsWith(".update-", StringComparison.OrdinalIgnoreCase)
+                && Guid.TryParseExact(name.Substring(8, 32), "N", out _)
+                && name.Substring(idEnd).ToLowerInvariant() is ".exe" or ".exe.recovery.txt" or ".status" or ".txt";
         }
 
         private static bool IsRetiredBackup(string name, string exe)

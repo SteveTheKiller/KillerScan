@@ -283,6 +283,12 @@
     <sys:String x:Key="Str_Db_Updated">Zbirka je posodobljena. Število vnosov: {0}.</sys:String>
     <sys:String x:Key="Str_Db_SaveFailed">Zbirke ni bilo mogoče shraniti: {0}</sys:String>
     <sys:String x:Key="Str_Db_Failed">Posodobitev ni uspela: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Posodobitev ni bilo mogoče preveriti</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Posodobitev na {0} ni uspela</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Še vedno uporabljate {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Različica {0} je nameščena, vendar zadnji korak ni bil dokončan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Odpri poročilo</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stran za prenos</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Na voljo je posodobitev: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Prenesene posodobitve ni bilo mogoče preveriti, zato je bila zavržena. Nič ni bilo nameščeno.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Posodobitve ni bilo mogoče zagnati.&#10;{0}&#10;&#10;Želite odpreti stran z izdajami in jo prenesti sami?</sys:String>

@@ -323,6 +323,12 @@
     <sys:String x:Key="Str_Db_Failed">Обновление не удалось: {0}</sys:String>
 
     <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">Не удалось проверить обновления</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Не удалось обновиться до {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Вы по-прежнему используете {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Версия {0} установлена, но последний шаг не завершён</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Открыть отчёт</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Страница загрузки</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступно обновление: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не удалось проверить загруженное обновление, поэтому оно было удалено. Ничего не установлено.</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Не удалось запустить обновление.&#10;{0}&#10;&#10;Открыть страницу релизов, чтобы скачать его самостоятельно?</sys:String>

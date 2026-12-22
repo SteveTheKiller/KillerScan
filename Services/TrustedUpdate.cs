@@ -13,15 +13,37 @@ using System.Text;
 
 namespace KillerScan.Services
 {
+    /// <summary>
+    /// The elevated update helper stopped with an installer exit code. The code is kept so the app
+    /// can say what it means in the interface language; Windows' own text for these numbers
+    /// ("This installation is forbidden by system policy", "Incorrect function.") misleads.
+    /// </summary>
+    internal sealed class UpdateHelperException : Exception
+    {
+        internal UpdateHelperException(int exitCode)
+            : base("The update helper stopped with exit code " + exitCode.ToString(CultureInfo.InvariantCulture) + ".")
+            => ExitCode = exitCode;
+
+        internal int ExitCode { get; }
+    }
+
     internal static class TrustedUpdate
     {
         internal const string HelperArgument = "/apply-verified-update";
+
+        /// <summary>What a non-zero helper exit becomes. A cancel (1223) stays the Win32 cancel the
+        /// app already treats as the user's own answer; every other code is kept as a number.</summary>
+        internal static Exception FailureFor(int exitCode)
+            => exitCode == KillerFamily.Deployment.InstallerExitCodes.Cancelled
+                ? new Win32Exception(exitCode)
+                : new UpdateHelperException(exitCode);
 
         /// <summary>The protected machine installation folder, the only one the elevated helper updates.</summary>
         internal static string MachineDirectory =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), AppInfo.DisplayName);
 
-        internal static void Start(string download, string? version, UpdateService.Platform platform)
+        /// <summary>Runs the elevated step and gives the id its staged copy is named by.</summary>
+        internal static string Start(string download, string? version, UpdateService.Platform platform)
         {
             string current = Process.GetCurrentProcess().MainModule!.FileName;
             string directory = MachineDirectory;
@@ -51,11 +73,12 @@ namespace KillerScan.Services
                 WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
             using var helper = platform.Start(start) ?? throw new IOException("The trusted update helper did not start.");
             helper.WaitForExit();
-            if (helper.ExitCode != 0) throw new Win32Exception(helper.ExitCode);
+            if (helper.ExitCode != 0) throw FailureFor(helper.ExitCode);
             // The verified copy now sits in protected staging, and its own report lives beside it, so
             // the download and the report written above are no longer anyone's recovery path.
             UpdateService.DiscardDownload(download);
             UpdateService.DiscardDownload(download + ".recovery.txt");
+            return identity;
         }
 
         internal static int Apply(string[] args)
@@ -102,6 +125,12 @@ namespace KillerScan.Services
                     signer = thumb;
                     if (image == download) UpdateImagePublication.RememberVerified(download, expected, signer);
                 });
+                if (UpdateService.Target().FinishesItself)
+                {
+                    // The staged copy does the rest, as this same administrator, and has said it is ready when this returns.
+                    UpdateHandoff.Start(target, args[6], UpdateKind.Machine, parentId, parentTicks, version, expected, new UpdateLauncher());
+                    return 0;
+                }
                 string originalHash, originalSigner;
                 using (var original = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {

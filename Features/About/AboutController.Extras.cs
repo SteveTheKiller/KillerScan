@@ -63,6 +63,21 @@ namespace KillerScan.Features.About
 
         partial void ConfirmUpdateShutdown(ref bool proceed) => proceed &= AllowsShutdown();
 
+#if NET48
+        /// <summary>The new version is ready and waits for this app to close. If something else started meanwhile and the
+        /// user wants to keep it, or the waiting copy has already given up, the app stays open.</summary>
+        partial void ShutdownForUpdate(ref bool handled)
+        {
+            handled = true;
+            bool agreed = _host.Window is not Shell.MainWindow window || window.StillAllowsUpdate();
+            // Read after the question, because the copy may have given up while it was open.
+            var waiting = SelfUpdate.Pending;
+            if (agreed && waiting is not { StillWaiting: false }) { System.Windows.Application.Current.Shutdown(); return; }
+            // Off this thread, because ending the waiting copy can take a moment. Update comes back once it's gone.
+            if (waiting != null) System.Threading.Tasks.Task.Run(waiting.Cancel);
+        }
+#endif
+
         partial void UpdateHandoffFailed(Exception failure)
         {
             if (!OffersManualDownload(failure)) return;
@@ -79,6 +94,7 @@ namespace KillerScan.Features.About
 
         // Captures stay clean under --demo.
         partial void SkipStartupCheck(ref bool skip) => skip |= DemoData.Enabled;
+        partial void SkipCardCheck(ref bool skip) => skip |= DemoData.Enabled;
 
         /// <summary>Current vendor-database size and where it came from (bundled, or the date of the
         /// last refresh).</summary>
