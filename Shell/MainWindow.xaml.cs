@@ -162,6 +162,8 @@ namespace KillerScan.Shell
             if (dlg.Check2Checked) dlg.HeadingText.Text = Loc("Str_Install_HeadAll");
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
+            // Installing closes this copy and opens the installed one.
+            if (!AllowsShutdown(forUpdate: false)) return;          // RunningWork.cs
 
             // An all-users install can still be refused at the UAC prompt; only hide the badge
             // once the install actually happened, otherwise the app keeps running as portable.

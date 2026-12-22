@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The shadow where a list scrolls under its header and tabs is softer in Light.
 - The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11, and a mouse click hides it.
 - Right-clicking a text box opens the same card as the other menus, with Undo and Redo on it, and it works on Linux too.
-- KillerScan asks before it closes, exits from the tray or updates while a scan, a Keep Alive watch or something in the terminal is running, and says what will stop.
+- KillerScan asks before it closes, exits from the tray, updates or installs its portable copy while a scan, a Keep Alive watch or something in the terminal is running, and says what will stop.
 
 ### Added
 - A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
