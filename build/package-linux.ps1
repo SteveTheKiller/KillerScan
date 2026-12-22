@@ -5,8 +5,9 @@
 #
 # It packs the committed tree (git archive HEAD) into a folder in the WSL home and builds there, so
 # nothing is written into this checkout and the package is built from exactly what gets tagged.
-# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio and cpio.
-# The results are KillerScan-linux-amd64.deb, KillerScan-linux-x86_64.rpm and KillerScan-linux-x86_64.tar.gz.
+# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio, cpio, curl and mksquashfs.
+# The results are KillerScan-linux-amd64.deb, KillerScan-linux-x86_64.rpm, KillerScan-linux-x86_64.tar.gz and
+# KillerScan-x86_64.AppImage.
 # The names carry no version, so the landing page can link to releases/latest/download/<name> and never go stale.
 [CmdletBinding()]
 param(
@@ -21,12 +22,14 @@ $assets = [ordered]@{
     "killerscan_${Version}_amd64.deb"              = 'KillerScan-linux-amd64.deb'
     "killerscan-$Version-1.x86_64.rpm"             = 'KillerScan-linux-x86_64.rpm'
     "killerscan-$Version-linux-x86_64.tar.gz"      = 'KillerScan-linux-x86_64.tar.gz'
+    # The app's updater looks for exactly this name in SHA256SUMS.txt (LinuxUpdate.AppImageAsset in Linux/Program.cs).
+    "killerscan-$Version-x86_64.AppImage"          = 'KillerScan-x86_64.AppImage'
 }
 
 function Fail([string]$Message) { throw "Linux package: $Message" }
 
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is not installed.' }
-$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
+$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl mksquashfs; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
 if ($LASTEXITCODE -ne 0) { Fail 'WSL did not start.' }
 $missing = @($missing | Where-Object { $_ })
 if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them in WSL first." }

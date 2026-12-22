@@ -77,9 +77,11 @@ sudo zypper install killerscan
 
 You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest) and install it from the folder you saved it in. Use [KillerScan-linux-amd64.deb](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-amd64.deb) on Ubuntu 22.04, Debian 12 or newer with `sudo apt install ./KillerScan-linux-amd64.deb`, or [KillerScan-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.rpm) on Fedora with `sudo dnf install ./KillerScan-linux-x86_64.rpm` and on openSUSE Leap 16 with `sudo zypper install --allow-unsigned-rpm ./KillerScan-linux-x86_64.rpm`. On any other distribution, unpack [KillerScan-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-linux-x86_64.tar.gz) and run `KillerScan` from its folder.
 
+To run it without installing anything, download [KillerScan-x86_64.AppImage](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan-x86_64.AppImage), make it executable with `chmod +x KillerScan-x86_64.AppImage`, and start it. It's the same app in one file.
+
 The packages install in `/opt/KillerScan`, add the `killerscan` command and a menu entry, and need no .NET install or root to scan. Remove one with `sudo apt remove killerscan`, `sudo dnf remove killerscan` or `sudo zypper remove killerscan`.
 
-Installed from the Killer Tools repository, KillerScan updates with the rest of the system. A .deb or .rpm installed by hand and the tarball are updated by hand: install a newer package over the old one, or unpack a newer tarball over the old folder. The app itself never checks GitHub for updates on Linux.
+Installed from the Killer Tools repository, KillerScan updates with the rest of the system. It also checks GitHub for a new version as it does on Windows. The AppImage downloads the new one, checks it against the release's signed SHA256SUMS.txt, and swaps itself. A .deb or .rpm shows the one command that updates it and adds the repository if it isn't set up yet. The .tar.gz opens the release page.
 
 ## Build from source
 

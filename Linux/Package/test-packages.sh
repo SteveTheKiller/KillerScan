@@ -6,7 +6,8 @@ folder=$(realpath "$1") version=$2
 package=$folder/killerscan_${version}_amd64.deb
 rpmfile=$folder/killerscan-${version}-1.x86_64.rpm
 tarball=$folder/killerscan-${version}-linux-x86_64.tar.gz
-for f in "$package" "$rpmfile" "$tarball"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
+appimage=$folder/killerscan-${version}-x86_64.AppImage
+for f in "$package" "$rpmfile" "$tarball" "$appimage"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
@@ -90,3 +91,17 @@ for f in KillerScan killerscan.png doc/copyright; do [ -e "$work/untar/KillerSca
 [ ! -e "$work/untar/KillerScan/KillerScan.desktop" ] || fail "the tarball has a menu entry that points at /opt"
 [ "$(env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$work/untar/KillerScan/KillerScan" version)" = "$version" ] || fail "the unpacked app is not version $version"
 echo "PASS: the tarball is one root-owned KillerScan folder and its command line works."
+
+# The AppImage holds the .deb's app, starts it through AppRun, and its menu entry runs the program wherever the file is.
+[ -x "$appimage" ] || fail "the AppImage is not executable"
+[ "$(head -c 4 "$appimage" | od -An -c | tr -d ' ')" = '177ELF' ] || fail "the AppImage does not start with its starter"
+(cd "$work" && "$appimage" --appimage-extract > /dev/null) || fail "the AppImage did not unpack"
+squash=$work/squashfs-root
+for f in $(cd "$app" && ls); do cmp -s "$app/$f" "$squash/usr/lib/killerscan/$f" || fail "$f differs between the AppImage and the .deb"; done
+aentry=$squash/KillerScan.desktop
+grep -qx 'Exec=KillerScan' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
+[ -f "$squash/killerscan.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
+[ -s "$squash/usr/share/doc/killerscan/copyright" ] && [ -s "$squash/usr/share/doc/killerscan/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
+[ "$(env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$squash/AppRun" version)" = "$version" ] || fail "the AppImage command line does not answer"
+echo "PASS: the AppImage holds the .deb's app, its menu entry and icon, its licenses, and its command line works."

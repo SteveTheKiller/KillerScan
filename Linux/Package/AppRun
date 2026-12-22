@@ -1,0 +1,4 @@
+#!/bin/sh
+# The AppImage starts this. The app and its libraries sit together, as in /opt/KillerScan.
+here=$(dirname "$(readlink -f "$0")")
+exec "$here/usr/lib/killerscan/KillerScan" "$@"

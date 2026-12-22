@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - Unreleased
 
-2.0.1 brings the update check, Alt+drag and high contrast to Linux. It also fixes a crash there after a font is installed, the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and text that is missing or reads the wrong way in right-to-left languages.
+2.0.1 brings an AppImage, the update check, Alt+drag and high contrast to Linux. It also fixes a crash there after a font is installed, the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and text that is missing or reads the wrong way in right-to-left languages.
 
 ### Fixed
 - On Linux, KillerScan no longer crashes the first time it starts after a font is installed, and Arabic, Persian and Urdu text no longer disappears when a Windows font such as Segoe UI is installed.
@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Right-clicking a text box opens the same card as the other menus, with Undo and Redo on it, and it works on Linux too.
 
 ### Added
+- A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
 - On Linux, KillerScan checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 - On Linux, Alt+drag moves any of KillerScan's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerScan shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
