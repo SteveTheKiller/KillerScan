@@ -1,7 +1,9 @@
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using KillerFamily.Deployment;
 using KillerScan.Services;
 
 /// <summary>An uninstall run by the installed exe itself. The running program here is a harmless copy of ping named
@@ -22,10 +24,14 @@ internal static class RunningRemovalTests
         {
             CountsOnlyOtherCopies(image, running, second);
             Console.WriteLine("PASS an uninstall doesn't count itself or the process waiting for it as an open copy, and counts any other.");
-            MovesARunningImage(install, image, aside, size);
+            NoticesACopyOpenedMeanwhile(install, image, aside, running, second);
+            Console.WriteLine("PASS a copy that is open after the exe was moved puts everything back, and its registration is never touched.");
+            MovesARunningImage(install, image, Path.Combine(root, "missing", "aside.exe"), size);
             Console.WriteLine("PASS a running exe is moved out of its folder, comes back when removal fails, and leaves an empty folder that can go.");
             ClearsOnlyItsOwnLeftovers(root);
             Console.WriteLine("PASS a moved exe is cleared later by its exact name.");
+            LeavesABusyEmptyFolder(root);
+            Console.WriteLine("PASS an empty folder something still uses doesn't fail a finished uninstall.");
         }
         finally
         {
@@ -44,6 +50,44 @@ internal static class RunningRemovalTests
         Require(UninstallCompletion.RunningCopies(image, first.Id, new WaitingProcess(second.Id, started - 1)) == 1, "A process with another start time is an open copy.");
         Require(UninstallCompletion.RunningCopies(image, 0, new WaitingProcess(second.Id, started)) == 1, "A third copy still counts.");
         Require(UninstallCompletion.RunningCopies(image + ".other") == 0, "Another image doesn't count.");
+    }
+
+    private static void NoticesACopyOpenedMeanwhile(string install, string image, string aside, Process self, Process other)
+    {
+        bool touched = false;
+        int code = 0, open = 0;
+        try
+        {
+            RemovalTransaction.Run(install, () => touched = true, () => touched = true, aside: aside,
+                stillOpen: () => (open = UninstallCompletion.RunningCopies(image, self.Id, aside: aside)) > 0);
+        }
+        catch (Win32Exception error) { code = error.NativeErrorCode; }
+        Require(code == InstallerExitCodes.Busy && open == 1, "The other copy is found after the move, and gives 1618.");
+        Require(!touched && File.Exists(image) && !File.Exists(aside), "The exe is back, and the registration was left alone.");
+
+        RunningImage.Move(image, aside);
+        try
+        {
+            Require(UninstallCompletion.RunningCopies(image, self.Id, new WaitingProcess(other.Id, other.StartTime.ToUniversalTime().Ticks), aside) == 0,
+                "The uninstall and the process waiting for it don't count after the move either.");
+        }
+        finally { RunningImage.Move(aside, image); }
+    }
+
+    private static void LeavesABusyEmptyFolder(string folder)
+    {
+        string busy = Path.Combine(folder, "busy");
+        Directory.CreateDirectory(busy);
+        using (var inside = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "ping.exe"), "-n 120 127.0.0.1")
+            { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = busy })!)
+            try
+            {
+                InstallationFiles.TryRemoveEmpty(busy);
+                Require(Directory.Exists(busy), "The folder is in use.");
+            }
+            finally { Stop(inside); }
+        InstallationFiles.TryRemoveEmpty(busy);
+        Require(!Directory.Exists(busy), "It goes once nothing uses it.");
     }
 
     private static void MovesARunningImage(string install, string image, string aside, long size)

@@ -8,7 +8,10 @@ namespace KillerScan.Services
         /// <summary>The registry and shortcut boundary participates before owned bytes are discarded.</summary>
         /// <param name="aside">Set when the image is the exe running this. It can't be deleted yet, so it is moved
         /// here, outside the installation, and stays for the caller.</param>
-        internal static void Run(string directory, Action removeRegistration, Action restoreRegistration, Action? notifyEnvironment = null, string? aside = null)
+        /// <param name="stillOpen">Asked once the image has moved and nothing new can start from it: whether another
+        /// copy is open. Then everything goes back.</param>
+        internal static void Run(string directory, Action removeRegistration, Action restoreRegistration, Action? notifyEnvironment = null, string? aside = null,
+            Func<bool>? stillOpen = null)
         {
             using (InstallationFiles.PinDirectory(directory))
             {
@@ -22,8 +25,12 @@ namespace KillerScan.Services
                     {
                         if ((File.GetAttributes(image) & FileAttributes.ReparsePoint) != 0)
                             throw new UnauthorizedAccessException("Uninstall cannot remove a linked image: " + image);
+                        // A cleanup tool may have removed the Temp folder it goes to.
+                        if (aside != null) Directory.CreateDirectory(Path.GetDirectoryName(aside)!);
                         move(image, retired);
                         moved = true;
+                        if (stillOpen?.Invoke() == true)
+                            throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
                     }
                     metadataStarted = true;
                     removeRegistration();

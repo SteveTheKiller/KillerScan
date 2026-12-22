@@ -76,17 +76,35 @@ namespace KillerScan.Services
             string root = UninstallCompletion.InstallDirectory(machine), aside = RunningImage.NewPlace(machine);
             using var lease = InstallerExitCodes.Acquire(AppInfo.DisplayName, root);
             RunningImage.RemoveMoved(machine);
-            using (InstallationFiles.PinDirectory(root, mustExist: true))
-            {
-                if (machine) RequireTrustedInstallation(root);
-                UninstallCompletion.RemoveOwned(machine, aside, waiting);
-            }
+            RemoveChecked(root, machine, () => UninstallCompletion.RemoveOwned(machine, aside, waiting));
             if (machine) RunningImage.RemoveAtRestart(aside);
             UninstallCompletion.RemoveStaleHelpers(root, current: null);
             // KillerScan and its registration are gone by now, and nothing is left that could try again.
-            try { InstallationFiles.RemoveEmpty(root); }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception)
-            { Console.Error.WriteLine("The installation folder could not be removed: " + error.Message); }
+            InstallationFiles.TryRemoveEmpty(root);
+        }
+
+        /// <summary>Removes the installation in <paramref name="root"/>, for all users only after its checks passed.</summary>
+        internal static void RemoveChecked(string root, bool machine, Action remove)
+        {
+            using (InstallationFiles.PinDirectory(root, mustExist: true))
+            {
+                if (machine) RequireTrustedInstallation(root);
+                remove();
+            }
+        }
+
+        /// <summary>Whether an install, update or uninstall of the copy in <paramref name="root"/> is running. Otherwise a
+        /// busy uninstall means an open copy, even one in another session that can't be seen from here.</summary>
+        internal static bool InstallerRuns(string root)
+        {
+            try
+            {
+                InstallerExitCodes.Acquire(AppInfo.DisplayName, root).Dispose();
+                return false;
+            }
+            catch (Win32Exception error) when (error.NativeErrorCode == InstallerExitCodes.Busy) { return true; }
+            // An administrator's lock isn't open to anyone else, but it is there.
+            catch (UnauthorizedAccessException) { return true; }
         }
 
         /// <summary>Anyone may start the installed exe as administrator, so it first makes sure that only administrators

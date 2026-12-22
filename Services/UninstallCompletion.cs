@@ -44,12 +44,16 @@ namespace KillerScan.Services
 
         /// <summary>How many processes run <paramref name="image"/>, leaving out <paramref name="self"/>, an exe that removes
         /// itself, and <paramref name="waiting"/>, the one that asked for administrator rights and waits for this one.</summary>
-        internal static int RunningCopies(string image, int self = 0, WaitingProcess? waiting = null)
+        /// <param name="aside">Where the exe was moved while copies may run. Windows then gives the old path for some
+        /// questions and this one for others.</param>
+        internal static int RunningCopies(string image, int self = 0, WaitingProcess? waiting = null, string? aside = null)
         {
             int count = 0;
             foreach (var process in Process.GetProcessesByName("KillerScan"))
                 using (process)
-                    if (process.Id != self && RunsImage(() => PathOf(process), image) && waiting?.Is(process.Id) != true) count++;
+                    if (process.Id != self
+                        && (RunsImage(() => PathOf(process), image) || (aside != null && RunsImage(() => CurrentPathOf(process), aside)))
+                        && waiting?.Is(process.Id) != true) count++;
             return count;
         }
 
@@ -63,11 +67,13 @@ namespace KillerScan.Services
         private static string? PathOf(Process process)
         {
             try { return process.MainModule?.FileName; }
-            catch (Win32Exception)
-            {
-                using var limited = new UpdateProcess(OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, process.Id));
-                return limited.Path;
-            }
+            catch (Win32Exception) { return CurrentPathOf(process); }
+        }
+
+        private static string CurrentPathOf(Process process)
+        {
+            using var limited = new UpdateProcess(OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, process.Id));
+            return limited.Path;
         }
 
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -169,10 +175,11 @@ namespace KillerScan.Services
             if (RunningCopies(image, aside == null ? 0 : OwnId(), waiting) > 0)
                 throw new Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
             using (var registration = new Registration(machine))
-                RemovalTransaction.Run(directory, registration.Remove, registration.Restore, CommandLinePath.BroadcastEnvironmentChange, aside);
+                RemovalTransaction.Run(directory, registration.Remove, registration.Restore, CommandLinePath.BroadcastEnvironmentChange, aside,
+                    aside == null ? null : () => RunningCopies(image, OwnId(), waiting, aside) > 0);
             string menu = Path.Combine(Environment.GetFolderPath(machine
                 ? Environment.SpecialFolder.CommonPrograms : Environment.SpecialFolder.Programs), "KillerScan");
-            InstallationFiles.RemoveEmpty(menu);
+            InstallationFiles.TryRemoveEmpty(menu);
         }
 
         /// <summary>Whether a process is running <paramref name="image"/>. A process that exited

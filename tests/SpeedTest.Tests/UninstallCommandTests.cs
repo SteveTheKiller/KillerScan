@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using KillerFamily.Deployment;
 using KillerScan.Services;
 
@@ -19,6 +20,12 @@ internal static class UninstallCommandTests
         Console.WriteLine("PASS Windows registers the installed exe itself as the uninstall command.");
         Decisions();
         Console.WriteLine("PASS an uninstall removes only the installed copy it runs from, and asks for administrator rights once.");
+
+        RefusesAnUntrustedInstallation();
+        Console.WriteLine("PASS an all-users uninstall refuses a folder that isn't the administrators' own.");
+
+        TellsAnInstallerFromAnOpenCopy();
+        Console.WriteLine("PASS a busy uninstall knows whether another install or update is the reason.");
 
         // Another user's KillerScan cannot be inspected; it is a different image, not a reason to abort.
         if (UninstallCompletion.RunsImage(() => throw new Win32Exception(5), UserExe)
@@ -45,6 +52,37 @@ internal static class UninstallCommandTests
         Same("/uninstall-silent 42 5678", start.Arguments);
         Same(Environment.SystemDirectory, start.WorkingDirectory);
         Require(start.UseShellExecute && start.Verb == "runas", "The all-users uninstall asks Windows for administrator rights.");
+    }
+
+    private static void RefusesAnUntrustedInstallation()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "KillerScan-untrusted-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "KillerScan.exe"), "Not KillerScan");
+            bool refused = false, removed = false;
+            try { SelfUninstall.RemoveChecked(folder, machine: true, () => removed = true); }
+            catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException) { refused = true; }
+            Require(refused && !removed, "A folder in Temp with an unsigned exe is not an all-users installation.");
+            SelfUninstall.RemoveChecked(folder, machine: false, () => removed = true);
+            Require(removed, "A just-me installation belongs to the user, so it needs no such check.");
+        }
+        finally { Directory.Delete(folder, recursive: true); }
+    }
+
+    private static void TellsAnInstallerFromAnOpenCopy()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "KillerScan-lock-" + Guid.NewGuid().ToString("N"));
+        Require(!SelfUninstall.InstallerRuns(folder), "Nothing holds the lock.");
+        // The lock belongs to a thread, so another one stands in for the other installer.
+        using var held = new ManualResetEvent(false);
+        using var release = new ManualResetEvent(false);
+        var installer = new Thread(() => { using (InstallerExitCodes.Acquire("KillerScan", folder)) { held.Set(); release.WaitOne(10000); } });
+        installer.Start();
+        try { Require(held.WaitOne(10000) && SelfUninstall.InstallerRuns(folder), "Another installer holds the lock."); }
+        finally { release.Set(); installer.Join(); }
+        Require(!SelfUninstall.InstallerRuns(folder), "It's free again.");
     }
 
     private static void Decisions()

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using KillerScan.Features.About;
+using KillerScan.Services;
 
 /// <summary>
 /// A downloaded update that fails its checksum or signature is refused, and the releases page is
@@ -19,6 +20,13 @@ internal static class AboutUpdateFailureTests
             "A declined UAC prompt does not offer the releases page.");
         Require(AboutController.OffersManualDownload(new IOException("The update helper did not start.")),
             "A helper that could not start offers the releases page.");
+
+        // The dialog is translated, so the reason in it is a number or Windows' own text, never an English sentence of ours.
+        Require(AboutController.FailureDetail(new UpdateCopyException(1625)) == "1625", "A new version that stopped gives its code.");
+        Require(AboutController.FailureDetail(new UpdateHelperException(5)) == "5", "So does the administrator's step.");
+        Require(AboutController.FailureDetail(new UpdateCopyException(1618)) == new Win32Exception(1618).Message, "Windows explains 1618 well.");
+        Require(AboutController.FailureDetail(new UpdateCopyException(null)) == new Win32Exception(1460).Message, "A new version that hung timed out.");
+        Require(AboutController.FailureDetail(new IOException("The disk is full.")) == "The disk is full.", "Any other failure keeps its text.");
 
         string dir = TestRepository.Find().FullName;
         Require(File.Exists(Path.Combine(dir, "Strings", "en-US.xaml")), "The string tables are found.");

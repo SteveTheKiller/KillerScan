@@ -274,7 +274,7 @@ namespace KillerScan
         {
             using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
             Services.UninstallCompletion.RemoveOwned(machine: true);
-            Services.InstallationFiles.RemoveEmpty(MachineInstallDir);
+            Services.InstallationFiles.TryRemoveEmpty(MachineInstallDir);
         }
 
         /// <summary>
@@ -341,7 +341,7 @@ namespace KillerScan
             if (!Directory.Exists(InstallDir)) return;
             using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, InstallDir);
             Services.UninstallCompletion.RemoveOwned(machine: false);
-            Services.InstallationFiles.RemoveEmpty(InstallDir);
+            Services.InstallationFiles.TryRemoveEmpty(InstallDir);
         }
 
         // ============================================================
@@ -598,7 +598,8 @@ namespace KillerScan
                         code = KillerFamily.Deployment.InstallerExitCodes.FromException(error);
                     }
                 if (code is 0 or KillerFamily.Deployment.InstallerExitCodes.Cancelled) return code;
-                if (code == KillerFamily.Deployment.InstallerExitCodes.Busy)
+                if (code == KillerFamily.Deployment.InstallerExitCodes.Busy
+                    && !Services.SelfUninstall.InstallerRuns(machine ? MachineInstallDir : InstallDir))
                 {
                     // A copy was opened after the question above.
                     if (AskToCloseThenRetry()) continue;

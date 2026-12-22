@@ -48,6 +48,15 @@ namespace KillerScan.Services
             }
         }
 
+        /// <summary>For a folder left after a removal that already succeeded: one that can't go, such as a folder
+        /// something still uses, stays without turning that into a failure.</summary>
+        internal static void TryRemoveEmpty(string directory)
+        {
+            try { RemoveEmpty(directory); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
+            { Console.Error.WriteLine("An empty folder could not be removed: " + directory + ". " + error.Message); }
+        }
+
         internal static void RemoveShortcut(string path)
         {
             string full = Path.GetFullPath(path);

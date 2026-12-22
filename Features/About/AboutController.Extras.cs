@@ -81,10 +81,28 @@ namespace KillerScan.Features.About
         partial void UpdateHandoffFailed(Exception failure)
         {
             if (!OffersManualDownload(failure)) return;
-            var dialog = new ConfirmDialog(AppInfo.DisplayName, string.Format(_host.Loc("Str_About_UpdateHandoffFailed"), failure.Message),
+            var dialog = new ConfirmDialog(AppInfo.DisplayName, string.Format(_host.Loc("Str_About_UpdateHandoffFailed"), FailureDetail(failure)),
                 _host.Loc("Str_Btn_Open"), _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
             dialog.ShowDialog();
             if (dialog.Confirmed) WebLink.Open(UpdateService.ReleasesUrl);
+        }
+
+        /// <summary>The reason shown in the translated dialog. An exit code stands as its number, because our own
+        /// sentences for it are English and Windows' text for most of them misleads.</summary>
+        internal static string FailureDetail(Exception failure)
+        {
+#if NET48
+            const int Busy = 1618, TimedOut = 1460;
+            int? code = failure switch
+            {
+                UpdateHelperException helper => helper.ExitCode,
+                UpdateCopyException copy => copy.ExitCode ?? TimedOut,
+                _ => null,
+            };
+            if (code is Busy or TimedOut) return new Win32Exception(code.Value).Message;
+            if (code is int number) return number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+#endif
+            return failure.Message;
         }
 
         /// <summary>Whether a failed hand-off tells the user and offers the releases page. Declining the UAC
