@@ -1,69 +1,91 @@
 using System;
-using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
+using KillerFamily.Deployment;
 using KillerScan.Services;
 
 internal static class UninstallCommandTests
 {
+    private const string UserExe = @"C:\Users\me\AppData\Local\Programs\KillerScan\KillerScan.exe";
+    private const string MachineExe = @"C:\Program Files\KillerScan\KillerScan.exe";
+
     internal static void Run()
     {
-        // choco/tools/chocolateyUninstall.ps1 runs the machine registration only in this exact shape:
-        // the System32 Windows PowerShell, these switches, and one double-quoted bootstrap that holds
-        // no other double quote. Both sides change together or Chocolatey cannot uninstall.
-        string powershell = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe");
-        string chocoPrefix = "\"" + powershell + "\" -NoLogo -NoProfile -NonInteractive -Command \"";
-        string registered = UninstallCompletion.Command(machine: true, silent: true);
-        string body = registered.StartsWith(chocoPrefix, StringComparison.OrdinalIgnoreCase) ? registered.Substring(chocoPrefix.Length) : "";
-        if (body.Length < 2 || !body.EndsWith("\"", StringComparison.Ordinal) || body.Substring(0, body.Length - 1).Contains("\""))
-            throw new InvalidOperationException("The machine uninstall registration no longer has the shape the Chocolatey uninstall script runs.");
-        Console.WriteLine("PASS the machine uninstall registration has the shape the Chocolatey uninstall script runs.");
-
-        var failures = new List<Exception>();
-        foreach (bool machine in new[] { false, true })
-            foreach (bool silent in new[] { false, true })
-            {
-                var start = UninstallCompletion.StartInfo(machine, silent, 1234, 5678);
-                if (start.UseShellExecute || !start.CreateNoWindow || start.Arguments.Length >= 30000)
-                    throw new InvalidOperationException("The registered completion command is not bounded and headless.");
-                string script = Decode(start.Arguments);
-                try { Parse(script); }
-                catch (Exception error)
-                {
-                    failures.Add(new InvalidOperationException("machine=" + machine + ", silent=" + silent, error));
-                    continue;
-                }
-                if (machine)
-                {
-                    var nested = Regex.Match(script, @"\$s\.Arguments='((?:[^']|'')*)';");
-                    if (!nested.Success) throw new InvalidOperationException("The elevation wrapper lost its immutable child command.");
-                    string elevated = Decode(nested.Groups[1].Value.Replace("''", "'"));
-                    Parse(elevated);
-                    // Ask before UAC, not after: cancelling must not cost an elevation, and the
-                    // confirmation window must not run as administrator.
-                    int confirm = script.IndexOf("/confirm-uninstall", StringComparison.Ordinal);
-                    if (elevated.Contains("/confirm-uninstall")
-                        || (silent ? confirm >= 0 : confirm < 0 || confirm > script.IndexOf("runas", StringComparison.Ordinal)))
-                        throw new InvalidOperationException("A machine uninstall confirms in the unelevated wrapper before elevating, and never when silent.");
-                }
-                else if (silent == script.Contains("/confirm-uninstall"))
-                    throw new InvalidOperationException("A per-user uninstall confirms exactly when it is not silent.");
-            }
-        if (failures.Count != 0) throw new AggregateException("Generated uninstall commands must parse in every mode.", failures);
-        Console.WriteLine("PASS Windows PowerShell parses all user/machine, silent/interactive completion commands.");
+        RegisteredCommands();
+        Console.WriteLine("PASS Windows registers the installed exe itself as the uninstall command.");
+        Decisions();
+        Console.WriteLine("PASS an uninstall removes only the installed copy it runs from, and asks for administrator rights once.");
 
         // Another user's KillerScan cannot be inspected; it is a different image, not a reason to abort.
-        const string image = @"C:\Users\me\AppData\Local\Programs\KillerScan\KillerScan.exe";
-        if (UninstallCompletion.RunsImage(() => throw new System.ComponentModel.Win32Exception(5), image)
-            || UninstallCompletion.RunsImage(() => throw new InvalidOperationException("exited"), image)
-            || UninstallCompletion.RunsImage(() => @"C:\Users\other\AppData\Local\Programs\KillerScan\KillerScan.exe", image)
-            || !UninstallCompletion.RunsImage(() => image.ToUpperInvariant(), image))
+        if (UninstallCompletion.RunsImage(() => throw new Win32Exception(5), UserExe)
+            || UninstallCompletion.RunsImage(() => throw new InvalidOperationException("exited"), UserExe)
+            || UninstallCompletion.RunsImage(() => @"C:\Users\other\AppData\Local\Programs\KillerScan\KillerScan.exe", UserExe)
+            || !UninstallCompletion.RunsImage(() => UserExe.ToUpperInvariant(), UserExe))
             throw new InvalidOperationException("Only a readable process running the owned image blocks uninstall.");
         Console.WriteLine("PASS an unreadable KillerScan process from another session does not block uninstall.");
         InstallationTrustPolicyTests.Run();
+    }
+
+    private static void RegisteredCommands()
+    {
+        // choco/tools/chocolateyUninstall.ps1 and deployment tools run these exactly as registered.
+        string programs = Environment.GetEnvironmentVariable("ProgramW6432") ?? Environment.GetEnvironmentVariable("ProgramFiles")!;
+        string local = Environment.GetEnvironmentVariable("LOCALAPPDATA")!;
+        Same("\"" + programs + "\\KillerScan\\KillerScan.exe\" /uninstall", UninstallCompletion.Command(machine: true, silent: false));
+        Same("\"" + programs + "\\KillerScan\\KillerScan.exe\" /uninstall-silent", UninstallCompletion.Command(machine: true, silent: true));
+        Same("\"" + local + "\\Programs\\KillerScan\\KillerScan.exe\" /uninstall", UninstallCompletion.Command(machine: false, silent: false));
+        Same("\"" + local + "\\Programs\\KillerScan\\KillerScan.exe\" /uninstall-silent", UninstallCompletion.Command(machine: false, silent: true));
+
+        var start = SelfUninstall.ElevatedStart(MachineExe, new WaitingProcess(42, 5678));
+        Same(MachineExe, start.FileName);
+        Same("/uninstall-silent 42 5678", start.Arguments);
+        Same(Environment.SystemDirectory, start.WorkingDirectory);
+        Require(start.UseShellExecute && start.Verb == "runas", "The all-users uninstall asks Windows for administrator rights.");
+    }
+
+    private static void Decisions()
+    {
+        int elevations = 0;
+        string removed = "";
+        int Uninstall(string exe, bool elevated, params string[] request)
+        {
+            elevations = 0;
+            removed = "";
+            return SelfUninstall.Run(exe, UserExe, MachineExe, elevated, request, () => { elevations++; return InstallerExitCodes.Busy; },
+                (machine, waiting) => removed = (machine ? "machine" : "user") + (waiting == null ? "" : " " + waiting.Id + " " + waiting.Started));
+        }
+
+        Require(Uninstall(UserExe.ToUpperInvariant(), false) == 0 && removed == "user" && elevations == 0, "A just-me copy removes itself.");
+        Require(Uninstall(UserExe, true) == 0 && removed == "user", "An administrator's just-me copy removes itself too.");
+        Require(Uninstall(MachineExe, true) == 0 && removed == "machine" && elevations == 0, "With administrator rights the all-users copy removes itself.");
+        Require(Uninstall(MachineExe, false) == InstallerExitCodes.Busy && removed == "" && elevations == 1,
+            "Without them it asks once and gives the elevated copy's result.");
+        Require(Uninstall(MachineExe, true, "42", "5678") == 0 && removed == "machine 42 5678", "The elevated copy knows who waits for it.");
+        Require(Uninstall(MachineExe, false, "42", "5678") == InstallerExitCodes.AccessDenied && removed == "" && elevations == 0,
+            "A copy that should have been elevated never asks again.");
+
+        // A build in a scratch folder must never take the installed copy with it.
+        Require(Uninstall(@"D:\Downloads\KillerScan.exe", true) == InstallerExitCodes.Failure && removed == "" && elevations == 0, "A portable copy removes nothing.");
+        foreach (var request in new[] { new[] { "42" }, new[] { "42", "x" }, new[] { "-1", "5678" }, new[] { "42", "5678", "9" } })
+            Require(Uninstall(MachineExe, true, request) == InstallerExitCodes.SecurityRejected && removed == "", "A malformed request is refused.");
+        Require(Uninstall(UserExe, true, "42", "5678") == InstallerExitCodes.SecurityRejected && removed == "", "Nobody waits for a just-me uninstall.");
+
+        Require(SelfUninstall.Run(UserExe, UserExe, MachineExe, false, [], () => 0, (_, _) => throw new Win32Exception(InstallerExitCodes.Busy))
+            == InstallerExitCodes.Busy, "An open copy gives 1618.");
+        Require(SelfUninstall.Run(MachineExe, UserExe, MachineExe, false, [], () => throw new Win32Exception(1223), (_, _) => { })
+            == InstallerExitCodes.Cancelled, "Saying No to Windows gives 1223.");
+    }
+
+    private static void Same(string expected, string actual) =>
+        Require(string.Equals(expected, actual, StringComparison.OrdinalIgnoreCase), "Expected " + expected + " but got " + actual);
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
     }
 
     internal static string Decode(string arguments)

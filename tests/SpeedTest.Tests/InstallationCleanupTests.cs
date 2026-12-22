@@ -109,6 +109,7 @@ internal static class InstallationCleanupTests
             finally { foreach (string leftover in leftovers) if (File.Exists(leftover)) File.Delete(leftover); }
             InstallationFiles.Remove(install);
             Console.WriteLine("PASS uninstall takes update working files along and keeps marked recovery copies.");
+            RunningRemovalTests.Run();
             UninstallCommandTests.Run();
 
             Directory.CreateDirectory(install);

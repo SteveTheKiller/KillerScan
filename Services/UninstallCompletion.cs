@@ -4,13 +4,14 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using System.Text;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
 namespace KillerScan.Services
 {
-    /// <summary>The registered Windows helper owns the final exit code and removes its stopped copy.</summary>
+    /// <summary>What an uninstall removes: the installed exe, its shortcuts and its registration, all or nothing.</summary>
     internal static class UninstallCompletion
     {
         private const string ProductKey = @"Software\KillerScan";
@@ -23,94 +24,12 @@ namespace KillerScan.Services
             ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "KillerScan")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "KillerScan");
 
-        internal static string MachineDirectoryPolicy =>
-            "$trusted=@('S-1-5-18','S-1-5-32-544','S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464');"
-            + "if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $trusted){throw 'The machine installation has an untrusted owner.'};"
-            + "if($creatorOwner -notin $trusted){throw 'The machine staging creator has an untrusted owner.'};"
-            + "$writes=[Security.AccessControl.FileSystemRights]'Write,Delete,DeleteSubdirectoriesAndFiles,ChangePermissions,TakeOwnership';"
-            + "$genericWrites=0x50000000;"
-            + "foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){"
-            + "if($rule.AccessControlType -eq 'Allow' -and (($rule.FileSystemRights -band $writes) -or ([long]$rule.FileSystemRights -band $genericWrites))"
-            + " -and $rule.IdentityReference.Value -notin $trusted -and -not ($rule.IdentityReference.Value -eq 'S-1-3-0'"
-            + " -and ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly))){throw 'The machine installation permits untrusted writes.'}};";
-
-        internal static ProcessStartInfo StartInfo(bool machine, bool silent, int parentId = 0, long parentTicks = 0)
-        {
-            string script = "$ErrorActionPreference='Stop';try{\n";
-            script += "$root=" + Data(InstallDirectory(machine)) + ";$image=[IO.Path]::Combine($root,'KillerScan.exe');\n";
-            if (parentId != 0)
-                script += "$owner=$null;try{$owner=[Diagnostics.Process]::GetProcessById(" + parentId + ")}catch [ArgumentException]{};"
-                    + "if($null -ne $owner -and $owner.StartTime.ToUniversalTime().Ticks -eq " + parentTicks
-                    + " -and -not $owner.WaitForExit(60000)){exit 1618};\n";
-            script += "if(-not [IO.File]::Exists($image)){throw 'The installed image is missing. Retain the uninstall registration for repair.'};\n";
-            script += "for($item=$root;$null -ne $item;$item=[IO.Path]::GetDirectoryName($item)){"
-                + "if([IO.Directory]::Exists($item) -and ([IO.File]::GetAttributes($item) -band [IO.FileAttributes]::ReparsePoint)){throw 'Uninstall cannot traverse a linked installation path.'}};\n";
-            if (machine)
-            {
-                // The registered command outlives updates, so it holds the image to the publisher
-                // name, not a thumbprint that a renewed certificate would change.
-                script += "$acl=[IO.Directory]::GetAccessControl($root);$creator=[Security.Principal.WindowsIdentity]::GetCurrent();"
-                    + "try{$creatorOwner=$creator.Owner.Value}finally{$creator.Dispose()};" + MachineDirectoryPolicy
-                    + "$signature=Get-AuthenticodeSignature -LiteralPath $image;"
-                    + "if($signature.Status -ne 'Valid' -or $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false) -notlike ('*'+"
-                    + Data(AppInfo.SignerName) + "+'*')){throw 'The installed uninstall helper does not match its trusted publisher.'};\n";
-            }
-            // A machine uninstall asks in the unelevated wrapper below, before the UAC prompt.
-            const string confirmation = "$confirm=[Diagnostics.Process]::Start($image,'/confirm-uninstall');if($null -eq $confirm){throw 'The uninstall confirmation did not start.'};"
-                + "$confirm.WaitForExit();$answer=$confirm.ExitCode;$confirm.Dispose();if($answer -ne 0){exit $answer};";
-            if (!silent && !machine)
-                script += confirmation + "\n";
-            script += "$stage=[IO.Path]::Combine($root,'.uninstall-'+[Guid]::NewGuid().ToString('N'));"
-                + "[IO.Directory]::CreateDirectory($stage)|Out-Null;$helper=[IO.Path]::Combine($stage,'KillerScan.exe');\n"
-                + "$input=[IO.File]::Open($image,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read);"
-                + "try{$hash=[Security.Cryptography.SHA256]::Create();try{$expected=[BitConverter]::ToString($hash.ComputeHash($input));$input.Position=0}finally{$hash.Dispose()};"
-                + "$output=[IO.File]::Open($helper,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None);"
-                + "try{$input.CopyTo($output);$output.Flush($true)}finally{$output.Dispose()};"
-                + "$copy=[IO.File]::OpenRead($helper);$hash=[Security.Cryptography.SHA256]::Create();"
-                + "try{if([BitConverter]::ToString($hash.ComputeHash($copy)) -ne $expected){throw 'The uninstall helper copy failed verification.'}}"
-                + "finally{$hash.Dispose();$copy.Dispose()}}finally{$input.Dispose()};\n"
-                + "$start=New-Object Diagnostics.ProcessStartInfo;$start.FileName=$helper;$start.Arguments='/complete-uninstall "
-                + (machine ? "machine" : "user") + "';$start.UseShellExecute=$false;$start.CreateNoWindow=$true;$start.WorkingDirectory=$stage;"
-                + "$child=[Diagnostics.Process]::Start($start);if($null -eq $child){throw 'The uninstall helper did not start.'};"
-                + "$child.WaitForExit();$code=$child.ExitCode;$child.Dispose();if($code -ne 0){[Console]::Error.WriteLine('Uninstall failed. Recovery helper retained at: '+$helper);exit $code};\n"
-                + "[IO.File]::Delete($helper);[IO.Directory]::Delete($stage,$false);"
-                + "if([IO.File]::Exists($image)){throw 'The installed image remains.'};"
-                + "if([IO.Directory]::Exists($root)){if([IO.Directory]::GetFileSystemEntries($root).Length -eq 0){[IO.Directory]::Delete($root,$false)}"
-                + "else{[Console]::Error.WriteLine('Unrelated contents were preserved in: '+$root)}};exit 0\n"
-                + "}catch{$failure=$_.Exception.GetBaseException();[Console]::Error.WriteLine($failure.Message);"
-                + "if($failure -is [UnauthorizedAccessException]){exit 5};$code=$failure.HResult -band 65535;"
-                + "if($code -in @(32,33)){exit 1618};exit 1}";
-
-            string powershell = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe");
-            string inner = ImmutablePowerShell.Arguments(script);
-            if (machine)
-            {
-                // The elevated command is immutable process data. It never reads code from TEMP.
-                // Confirmation runs here, unelevated, so cancelling never spends a UAC prompt and the
-                // dialog never runs as administrator.
-                string elevation = "$ErrorActionPreference='Stop';try{"
-                    + (silent ? "" : "$image=[IO.Path]::Combine(" + Data(InstallDirectory(machine)) + ",'KillerScan.exe');" + confirmation)
-                    + "$s=New-Object Diagnostics.ProcessStartInfo;"
-                    + "$s.FileName=" + Data(powershell) + ";$s.Arguments='" + inner.Replace("'", "''") + "';"
-                    + "$s.UseShellExecute=$true;$s.Verb='runas';$s.WindowStyle=[Diagnostics.ProcessWindowStyle]::Hidden;"
-                    + "$p=[Diagnostics.Process]::Start($s);if($null -eq $p){exit 1};$p.WaitForExit();$code=$p.ExitCode;$p.Dispose();exit $code"
-                    + "}catch{$e=$_.Exception.GetBaseException();[Console]::Error.WriteLine($e.Message);"
-                    + "if($e -is [ComponentModel.Win32Exception]){if($e.NativeErrorCode -eq 1223){exit 1223};if($e.NativeErrorCode -eq 5){exit 5}};exit 1}";
-                inner = ImmutablePowerShell.Arguments(elevation);
-            }
-            var result = new ProcessStartInfo(powershell, inner)
-            { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
-                WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
-            if (result.Arguments.Length > 30000) throw new IOException("The uninstall helper command exceeds the Windows command limit.");
-            return result;
-        }
-
         /// <summary>
-        /// The interactive uninstall's questions, asked by the confirmation step before anything
-        /// is removed. Removal refuses an installation that is still running (RemoveOwned), and
-        /// from Settings that refusal happens in a hidden helper the user never sees, so an open
-        /// copy is named here while they can still close it. Returns 0 to go on, Cancelled when
-        /// the user declines, and Busy when a copy is still open and they cancel instead.
+        /// The interactive uninstall's questions, asked before anything is removed and before Windows
+        /// asks for administrator rights. Removal refuses an installation that is still running
+        /// (RemoveOwned), so an open copy is named here while the user can still close it. Returns 0 to
+        /// go on, Cancelled when the user declines, and Busy when a copy is still open and they cancel
+        /// instead.
         /// </summary>
         internal static int ConfirmInteractive(string image, Func<string, int> otherRunningCopies, Func<bool> askUninstall, Func<bool> askToCloseThenRetry)
         {
@@ -121,16 +40,39 @@ namespace KillerScan.Services
         }
 
         /// <summary>How many processes other than this one run <paramref name="image"/>, by the rule RemoveOwned uses.</summary>
-        internal static int OtherRunningCopies(string image)
+        internal static int OtherRunningCopies(string image) => RunningCopies(image, OwnId());
+
+        /// <summary>How many processes run <paramref name="image"/>, leaving out <paramref name="self"/>, an exe that removes
+        /// itself, and <paramref name="waiting"/>, the one that asked for administrator rights and waits for this one.</summary>
+        internal static int RunningCopies(string image, int self = 0, WaitingProcess? waiting = null)
         {
             int count = 0;
-            int self;
-            using (var current = Process.GetCurrentProcess()) self = current.Id;
             foreach (var process in Process.GetProcessesByName("KillerScan"))
                 using (process)
-                    if (process.Id != self && RunsImage(() => process.MainModule?.FileName, image)) count++;
+                    if (process.Id != self && RunsImage(() => PathOf(process), image) && waiting?.Is(process.Id) != true) count++;
             return count;
         }
+
+        private static int OwnId()
+        {
+            using var current = Process.GetCurrentProcess();
+            return current.Id;
+        }
+
+        /// <summary>The exe a process runs. A copy open as administrator only answers the smaller question.</summary>
+        private static string? PathOf(Process process)
+        {
+            try { return process.MainModule?.FileName; }
+            catch (Win32Exception)
+            {
+                using var limited = new UpdateProcess(OpenProcess(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, false, process.Id));
+                return limited.Path;
+            }
+        }
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern SafeProcessHandle OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, int id);
 
         /// <summary>
         /// What to tell the user after the elevated removal of a conflicting all-users copy exits:
@@ -143,12 +85,16 @@ namespace KillerScan.Services
             _ => string.Format(System.Globalization.CultureInfo.CurrentCulture, text("Str_Conflict_Failed"), exitCode),
         };
 
-        internal static string Command(bool machine, bool silent)
-        {
-            var start = StartInfo(machine, silent);
-            return "\"" + start.FileName + "\" " + start.Arguments;
-        }
+        /// <summary>The uninstall command Windows has registered: the installed exe itself (<see cref="SelfUninstall"/>).</summary>
+        internal static string Command(bool machine, bool silent) => "\"" + Path.Combine(InstallDirectory(machine), "KillerScan.exe") + "\" "
+            + (silent ? SelfUninstall.SilentArgument : SelfUninstall.Argument);
 
+        /// <summary>
+        /// The removal step of the PowerShell command that 2.0.0 and earlier registered. An update leaves that command
+        /// in place, and it runs against this exe: it copies the exe to .uninstall-&lt;id&gt; in the installation folder,
+        /// starts the copy with /complete-uninstall, and deletes it afterward. So that switch, this folder check and
+        /// /confirm-uninstall have to stay as they are.
+        /// </summary>
         internal static int Complete(string scope)
         {
             try
@@ -191,14 +137,14 @@ namespace KillerScan.Services
         /// helper copy is touched, and never <paramref name="current"/>, the one running now. The
         /// installation is already gone by now, so anything that cannot go simply stays.
         /// </summary>
-        internal static void RemoveStaleHelpers(string root, string current)
+        internal static void RemoveStaleHelpers(string root, string? current)
         {
             string[] folders;
             try { folders = Directory.GetDirectories(root, ".uninstall-*"); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
             foreach (string folder in folders)
             {
-                if (string.Equals(Path.GetFullPath(folder), Path.GetFullPath(current), StringComparison.OrdinalIgnoreCase)) continue;
+                if (current != null && string.Equals(Path.GetFullPath(folder), Path.GetFullPath(current), StringComparison.OrdinalIgnoreCase)) continue;
                 if (!Guid.TryParseExact(Path.GetFileName(folder).Substring(".uninstall-".Length), "N", out _)) continue;
                 string helper = Path.Combine(folder, "KillerScan.exe");
                 try
@@ -214,16 +160,16 @@ namespace KillerScan.Services
             }
         }
 
-        internal static void RemoveOwned(bool machine)
+        /// <param name="aside">Set when the installed exe itself runs this: where it is moved to.</param>
+        /// <param name="waiting">The process waiting for this one, which runs the installed exe too.</param>
+        internal static void RemoveOwned(bool machine, string? aside = null, WaitingProcess? waiting = null)
         {
             string directory = InstallDirectory(machine);
             string image = Path.Combine(directory, "KillerScan.exe");
-            foreach (var process in Process.GetProcessesByName("KillerScan"))
-                using (process)
-                    if (RunsImage(() => process.MainModule?.FileName, image))
-                        throw new Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+            if (RunningCopies(image, aside == null ? 0 : OwnId(), waiting) > 0)
+                throw new Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
             using (var registration = new Registration(machine))
-                RemovalTransaction.Run(directory, registration.Remove, registration.Restore, CommandLinePath.BroadcastEnvironmentChange);
+                RemovalTransaction.Run(directory, registration.Remove, registration.Restore, CommandLinePath.BroadcastEnvironmentChange, aside);
             string menu = Path.Combine(Environment.GetFolderPath(machine
                 ? Environment.SpecialFolder.CommonPrograms : Environment.SpecialFolder.Programs), "KillerScan");
             InstallationFiles.RemoveEmpty(menu);
@@ -238,9 +184,6 @@ namespace KillerScan.Services
             catch (InvalidOperationException) { return false; }
             catch (Win32Exception) { return false; }
         }
-
-        private static string Data(string value) => "[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('"
-            + Convert.ToBase64String(Encoding.Unicode.GetBytes(value)) + "'))";
 
         private sealed class Registration : IDisposable
         {

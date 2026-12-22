@@ -4,26 +4,26 @@ KillerScan installs one application image. Per-user installations use %LOCALAPPD
 
 ## Silent uninstall
 
-Read QuietUninstallString from the installation's Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerScan key in HKCU or HKLM. Execute that command as registered and wait for its process to exit. Start it directly, not through `cmd /c`, to preserve its quoting. It uses the fixed Windows PowerShell executable with an immutable command, prepares a verified copy of the installed helper, waits for removal and deletes the stopped helper before returning success.
+Read QuietUninstallString from the installation's Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerScan key in HKCU or HKLM. Execute that command as registered and wait for its process to exit. It is the installed exe itself, `"<folder>\KillerScan.exe" /uninstall-silent`, and it returns when the removal is finished. No PowerShell or script is involved. An all-users uninstall started without administrator rights asks for them, waits for the elevated copy and returns its exit code. A copy that isn't installed refuses `/uninstall-silent` and removes nothing.
 
-Chocolatey's uninstall script uses this registered command and checks that the installed image is gone. If the registration is missing or uses an older completion protocol, repair or update the installation before retrying.
+Windows doesn't delete a program while it runs, so the exe moves itself out of the installation folder first. After a per-user uninstall it stays in `%LOCALAPPDATA%\Temp` as `KillerScan-uninstalled-<id>.exe` until the next per-user install or uninstall. After an all-users uninstall it stays in `%ProgramFiles%` as `.KillerScan-uninstall-<id>.exe` until Windows restarts. The move needs that place to be on the same drive as the installation. If `%LOCALAPPDATA%\Temp` is linked to another drive, the uninstall fails and changes nothing.
 
-A registered installation whose image is unavailable also fails and requires repair. Missing files or denied registry access cannot be treated as proof of completed removal.
+An installation that was updated from 2.0.0 or earlier keeps the PowerShell command that version registered, and it still works. Installing 2.0.1 or later again registers the new command.
 
-Calling the loaded installed image with /uninstall-silent returns 1618 without changing files or registration. A loaded executable cannot wait for its own exit and truthfully report its later deletion. Deployment callers must use the registered completion command instead.
+A registered installation whose image is unavailable fails and requires repair. Missing files or denied registry access cannot be treated as proof of completed removal.
 
 | Exit code | Meaning |
 | --- | --- |
-| 0 | Owned removal and completion-helper cleanup finished. Unrelated files may remain. |
+| 0 | KillerScan and its registration are gone. Unrelated files may remain. |
 | 1 | Removal or completion failed. Inspect the reported error and retained paths. |
 | 5 | Required file or registry access was denied. |
 | 1223 | The user canceled confirmation or elevation. |
-| 1618 | Another deployment or running app blocks removal, or a required parent did not exit. Retry after it finishes. |
+| 1618 | Another deployment or an open KillerScan blocks removal. Retry after it finishes. |
 | 1625 | The trusted operation rejected an invalid security request. |
 
-When owned-image removal or registration changes fail inside the removal transaction, the helper attempts to restore both the image and captured registration. Failed restoration reports the retained image paths. Do not delete those files until the installation has been recovered. A nonzero result never counts as completed removal.
+When owned-image removal or registration changes fail inside the removal transaction, the uninstall attempts to restore both the image and captured registration. Failed restoration reports the retained image paths. Do not delete those files until the installation has been recovered. A nonzero result never counts as completed removal.
 
-The interactive registered command keeps the uninstall confirmation. The legacy /uninstall entry point confirms, starts the completion owner and exits so cleanup can continue. Automation must use QuietUninstallString to obtain the final outcome.
+The registered UninstallString, `/uninstall`, asks for confirmation before it asks for administrator rights, names an open KillerScan and says when the removal failed. Automation must use QuietUninstallString.
 
 ## Updates
 
@@ -37,9 +37,9 @@ Updating from 2.0.0 or earlier still uses the PowerShell helper of the version t
 
 ## Constrained Language Mode
 
-Every helper that completes an update or an uninstall is a Windows PowerShell command: the per-user update swap, the protected update publication, the registered UninstallString and QuietUninstallString, and the Chocolatey uninstall script that calls them. These commands create .NET objects such as streams, mutexes, registry keys and processes. Where AppLocker or Windows Defender Application Control enforces script rules, or `__PSLockdownPolicy` is set, Windows PowerShell runs in Constrained Language Mode and refuses those objects. On such a machine, automatic updates fail with a PowerShell error, and the registered uninstall fails from Settings, from Chocolatey and from deployment tools.
+Where AppLocker or Windows Defender Application Control enforces script rules, or `__PSLockdownPolicy` is set, Windows PowerShell runs in Constrained Language Mode and refuses the .NET objects a script needs. From 2.0.1 on, installing, updating and uninstalling KillerScan happen in the signed exe, so a publisher rule for its signing certificate is enough.
 
-A publisher rule for the KillerScan signing certificate does not help, because these commands are PowerShell command lines, not signed script files. This limitation stays until completion moves into the signed executable. Installing with `KillerScan.exe /silent` does not use these helpers. To update on such a machine, run the new release's `KillerScan.exe /silent` as administrator. To remove an all-users installation by hand:
+2.0.0 and earlier used PowerShell for updates and for the registered uninstall, and both fail on such a machine. To update one of them, run the new release's `KillerScan.exe /silent` as administrator, which also registers the new uninstall command. To remove 2.0.0 or earlier by hand from an all-users installation:
 
 1. Close KillerScan for every signed-in user.
 2. Delete `%ProgramFiles%\KillerScan`.

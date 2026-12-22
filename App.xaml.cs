@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -130,6 +131,8 @@ namespace KillerScan
                  string.Equals(e.Args[0], "/confirm-uninstall", StringComparison.OrdinalIgnoreCase)))
             {
                 bool silent = string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase);
+                // Windows doesn't delete a folder a process stands in, and this one may have started in the installation.
+                Directory.SetCurrentDirectory(Environment.SystemDirectory);
                 if (!silent)
                 {
                     Services.ThemeManager.InitializeInstaller();
@@ -137,7 +140,7 @@ namespace KillerScan
                 }
                 Controls.TaskbarIdentity.UseUninstall();
                 Shutdown(string.Equals(e.Args[0], "/confirm-uninstall", StringComparison.OrdinalIgnoreCase)
-                    ? ConfirmUninstall() : Uninstall(silent));
+                    ? ConfirmUninstall(CurrentExe()) : silent ? Services.SelfUninstall.Run(e.Args.Skip(1).ToArray()) : Uninstall());
                 return;
             }
 
@@ -430,6 +433,7 @@ namespace KillerScan
                 string startMenuLnk = Path.Combine(startMenuDir, $"{AppName}.lnk");
 
                 Directory.CreateDirectory(installDir);
+                Services.RunningImage.RemoveMoved(machine: true);   // what an earlier uninstall left waiting for a restart
                 // Copy the image this process actually mapped, not whatever now sits at its start
                 // path, which another user may be able to swap while this runs elevated.
                 Services.ExecutableDeployment.InstallRunningImage(installExe, requireSignature: true);
@@ -475,6 +479,7 @@ namespace KillerScan
             {
                 using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, InstallDir);
                 Directory.CreateDirectory(InstallDir);
+                Services.RunningImage.RemoveMoved(machine: false);   // what an earlier uninstall left in Temp
                 string src = Process.GetCurrentProcess().MainModule!.FileName;
                 Services.ExecutableDeployment.Install(src, InstallExe);
                 AddToPath(InstallDir, EnvironmentVariableTarget.User);
@@ -543,46 +548,66 @@ namespace KillerScan
         // Uninstall
         // ============================================================
 
-        private static int ConfirmUninstall()
-        {
-            using var self = Process.GetCurrentProcess();
-            return Services.UninstallCompletion.ConfirmInteractive(self.MainModule!.FileName,
-                Services.UninstallCompletion.OtherRunningCopies,
-                () => Ask(L("Str_Uninstall_Confirm", "Uninstall KillerScan from this computer?"), L("Str_Uninstall_Title", "Uninstall")),
-                () => Ask(L("Str_Uninstall_CloseFirst", "KillerScan is still open. Close every KillerScan window, then choose Try again."),
-                    L("Str_Btn_TryAgain", "Try again")));
+        /// <param name="image">The installed exe that is about to go.</param>
+        private static int ConfirmUninstall(string image) => Services.UninstallCompletion.ConfirmInteractive(image,
+            Services.UninstallCompletion.OtherRunningCopies,
+            () => AskUninstall(L("Str_Uninstall_Confirm", "Uninstall KillerScan from this computer?"), L("Str_Uninstall_Title", "Uninstall")),
+            AskToCloseThenRetry);
 
-            static bool Ask(string question, string confirmText)
-            {
-                var confirm = new Controls.ConfirmDialog(question, string.Empty, confirmText, L("Str_Btn_Cancel", "Cancel"));
-                confirm.ShowDialog();
-                return confirm.Confirmed;
-            }
+        private static bool AskToCloseThenRetry() =>
+            AskUninstall(L("Str_Uninstall_CloseFirst", "KillerScan is still open. Close every KillerScan window, then choose Try again."),
+                L("Str_Btn_TryAgain", "Try again"));
+
+        private static bool AskUninstall(string question, string confirmText)
+        {
+            var confirm = new Controls.ConfirmDialog(question, string.Empty, confirmText, L("Str_Btn_Cancel", "Cancel"));
+            confirm.ShowDialog();
+            return confirm.Confirmed;
         }
 
-        private static int Uninstall(bool silent)
+        private static string CurrentExe()
         {
-            string currentExe = Process.GetCurrentProcess().MainModule!.FileName;
-            bool machineInstall = string.Equals(currentExe, MachineInstallExe, StringComparison.OrdinalIgnoreCase);
-            if (silent)
-            {
-                Console.Error.WriteLine("The loaded installation cannot complete its own removal. Run the registered QuietUninstallString and wait for its exit code. No files were removed.");
-                return KillerFamily.Deployment.InstallerExitCodes.Busy;
-            }
-            int confirmation = ConfirmUninstall();
+            using var self = Process.GetCurrentProcess();
+            return self.MainModule!.FileName;
+        }
+
+        /// <summary>Asks, removes the copy this exe is, and says so if that didn't work. A portable copy removes the
+        /// just-me installation instead.</summary>
+        private static int Uninstall()
+        {
+            string current = CurrentExe();
+            bool machine = string.Equals(current, MachineInstallExe, StringComparison.OrdinalIgnoreCase);
+            bool installed = machine || string.Equals(current, InstallExe, StringComparison.OrdinalIgnoreCase);
+            int confirmation = ConfirmUninstall(machine ? MachineInstallExe : InstallExe);
             if (confirmation != 0) return confirmation;
-            try
+            while (true)
             {
-                using var parent = Process.GetCurrentProcess();
-                using var helper = Process.Start(Services.UninstallCompletion.StartInfo(machineInstall, silent: true,
-                    parent.Id, parent.StartTime.ToUniversalTime().Ticks));
-                if (helper == null) throw new IOException("The uninstall completion helper did not start.");
-                return 0;
-            }
-            catch (Exception error)
-            {
-                Controls.ConfirmDialog.ShowNotice(error.Message);
-                return KillerFamily.Deployment.InstallerExitCodes.FromException(error);
+                string problem = string.Empty;
+                int code;
+                if (installed) code = Services.SelfUninstall.Run([], message => problem = message);
+                else
+                    try
+                    {
+                        if (!File.Exists(InstallExe)) throw new FileNotFoundException("KillerScan is not installed for this account.");
+                        RemovePerUserInstall();
+                        code = 0;
+                    }
+                    catch (Exception error)
+                    {
+                        problem = error.Message;
+                        code = KillerFamily.Deployment.InstallerExitCodes.FromException(error);
+                    }
+                if (code is 0 or KillerFamily.Deployment.InstallerExitCodes.Cancelled) return code;
+                if (code == KillerFamily.Deployment.InstallerExitCodes.Busy)
+                {
+                    // A copy was opened after the question above.
+                    if (AskToCloseThenRetry()) continue;
+                    return code;
+                }
+                // The elevated copy's reason went to a console nobody sees, so only its code is known here.
+                Controls.ConfirmDialog.ShowNotice(machine ? string.Format(System.Globalization.CultureInfo.CurrentCulture,
+                    L("Str_Conflict_Failed", "The all-users copy of KillerScan could not be removed (error {0})."), code) : problem);
+                return code;
             }
         }
     }

@@ -1,11 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Security;
 using System.Security.AccessControl;
 using System.Security.Principal;
-using System.Text;
 using KillerScan.Services;
 
 internal static class InstallationTrustPolicyTests
@@ -38,14 +35,10 @@ internal static class InstallationTrustPolicyTests
         }
 
         // A non-creating preflight can defer creator proof. The staging matrix always
-        // supplies the actual creator SID to both policies.
+        // supplies the actual creator SID.
         try { TrustedUpdate.ValidateMachineOwner(Descriptor(ProtectedRoot + "(A;OICIIO;GA;;;CO)")); }
         catch (Exception error) { failures.Add("Compiled policy rejected the creator-owner preflight without a staging owner: " + error); }
 
-        // Run the second policy even when the compiled policy is red, so one bounded
-        // invocation retains both boundaries' actual decisions.
-        try { RunGeneratedPolicy(cases); }
-        catch (Exception error) { failures.Add("Generated policy: " + error); }
         if (failures.Count != 0)
             throw new InvalidOperationException("Installation trust policy matrix failed:\n" + string.Join("\n", failures));
         Console.WriteLine("PASS " + cases.Count + " shared installation trust cases and one compiled preflight control.");
@@ -55,7 +48,7 @@ internal static class InstallationTrustPolicyTests
     {
         var cases = new List<PolicyCase>();
         // These literal flags and rights describe the security invariant independently
-        // of either implementation's access-mask and inheritance calculations.
+        // of the implementation's access-mask and inheritance calculations.
         var flags = new[]
         {
             "OIIO", "CIIO", "OICIIO", "OINPIO", "CINPIO", "OICINPIO",
@@ -108,51 +101,6 @@ internal static class InstallationTrustPolicyTests
         return security;
     }
 
-    private static void RunGeneratedPolicy(List<PolicyCase> cases)
-    {
-        var script = new StringBuilder("$ErrorActionPreference='Stop';$failed=0;\n");
-        script.Append("$policyText=").Append(Data(UninstallCompletion.MachineDirectoryPolicy)).AppendLine(";");
-        script.AppendLine("$tokens=$null;$errors=$null;[void][Management.Automation.Language.Parser]::ParseInput($policyText,[ref]$tokens,[ref]$errors);");
-        script.AppendLine("if($errors.Count -ne 0){$errors|ForEach-Object{[Console]::Error.WriteLine($_.Message)};exit 3};$policy=[scriptblock]::Create($policyText);");
-        script.AppendLine("$cases=@(");
-        for (int index = 0; index < cases.Count; index++)
-        {
-            var item = cases[index];
-            script.Append("[pscustomobject]@{Name=").Append(Data(item.Name)).Append(";Sddl=").Append(Data(item.Sddl))
-                .Append(";CreatorOwner=").Append(Data(item.CreatorOwner)).Append(";Expected=").Append(item.Expected ? "$true" : "$false")
-                .Append(index + 1 == cases.Count ? "}\n" : "},\n");
-        }
-        script.AppendLine(");foreach($case in $cases){");
-        script.AppendLine("try{$raw=New-Object Security.AccessControl.RawSecurityDescriptor($case.Sddl);$bytes=New-Object byte[] $raw.BinaryLength;$raw.GetBinaryForm($bytes,0);$acl=New-Object Security.AccessControl.DirectorySecurity;$acl.SetSecurityDescriptorBinaryForm($bytes,[Security.AccessControl.AccessControlSections]::All)}catch{[Console]::Error.WriteLine('FIXTURE '+$case.Name+': '+$_.Exception.ToString());exit 3};");
-        script.AppendLine("$creatorOwner=[string]$case.CreatorOwner;$accepted=$false;try{& $policy;$accepted=$true}catch{};");
-        script.AppendLine("if($accepted -ne $case.Expected){$failed++;[Console]::Error.WriteLine('FAIL '+$case.Name+': expected='+$case.Expected+' accepted='+$accepted)}else{[Console]::Out.WriteLine('PASS '+$case.Name)}");
-        script.AppendLine("};[Console]::Out.WriteLine('Generated policy cases='+$cases.Count+' failures='+$failed);if($failed -ne 0){exit 1};exit 0;");
-
-        var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
-            @"WindowsPowerShell\v1.0\powershell.exe"), ImmutablePowerShell.Arguments(script.ToString()))
-        {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
-            WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System)
-        };
-        if (start.Arguments.Length >= 30000) throw new InvalidOperationException("Pure policy matrix command exceeds the bounded Windows command length.");
-        using var child = Process.Start(start) ?? throw new IOException("The pure policy matrix process did not start.");
-        var stdout = child.StandardOutput.ReadToEndAsync();
-        var stderr = child.StandardError.ReadToEndAsync();
-        bool timedOut = !child.WaitForExit(20000);
-        if (timedOut) { child.Kill(); child.WaitForExit(5000); }
-        int? exitCode = child.HasExited ? child.ExitCode : (int?)null;
-        bool outputComplete = stdout.Wait(5000), errorComplete = stderr.Wait(5000);
-        string output = outputComplete ? stdout.Result : "<stdout incomplete>";
-        string error = errorComplete ? stderr.Result : "<stderr incomplete>";
-        Console.WriteLine("Pure policy process exit=" + (exitCode?.ToString() ?? "<missing>") + "; timedOut=" + timedOut + "; stdout:\n" + output);
-        Console.Error.WriteLine("Pure policy process stderr:\npolicy stderr: " + error.Replace("\n", "\npolicy stderr: "));
-        if (timedOut || exitCode != 0 || !outputComplete || !errorComplete)
-            throw new InvalidOperationException("Pure policy process failed: exit=" + (exitCode?.ToString() ?? "<missing>")
-                + "; timedOut=" + timedOut + ". Captured stdout/stderr are printed above.");
-    }
-
-    private static string Data(string value) => "[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('"
-        + Convert.ToBase64String(Encoding.Unicode.GetBytes(value)) + "'))";
     private static string Label(string flags) => flags.Length == 0 ? "effective" : flags;
 
     private sealed class PolicyCase
