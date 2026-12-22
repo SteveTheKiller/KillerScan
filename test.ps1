@@ -18,6 +18,12 @@ function Step([string]$Message) {
     Write-Host "==> $Message" -ForegroundColor Cyan
 }
 
+# These files never need the tests again. Anything a test reads must stay out of this list.
+$docs = '^(scan-landing|docs)/|^(README|CONTRIBUTING|TRANSLATING)\.md$'
+. (Join-Path $PSScriptRoot 'build\docs-only-tests.ps1')
+$pass = Start-TestPass $PSScriptRoot $docs
+if ($pass.Kept) { exit 0 }
+
 Step "Testing the native speed-test engine and endpoint"
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Fail 'Node.js 22 or newer is required to test the speed-test endpoint' }
 dotnet build tests\SpeedTest.Tests\SpeedTest.Tests.csproj -c Release -v:minimal
@@ -38,6 +44,7 @@ foreach ($tfm in 'net48', 'net10.0') {
 Step "Checking the Linux build's release date"
 try { & .\tests\Release.Tests\LinuxReleaseDate.Tests.ps1 } catch { Fail $_.Exception.Message }
 
+Save-TestPass $pass
 Write-Host ""
 Write-Host "GREEN: release.ps1 is clear to run." -ForegroundColor Green
 exit 0
