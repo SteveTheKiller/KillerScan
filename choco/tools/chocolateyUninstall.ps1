@@ -14,22 +14,31 @@ if ($null -ne $key) {
         throw 'KillerScan is registered but its installed image is unavailable. Repair the installation before retrying.'
     }
     $powershell = Join-Path ([Environment]::GetFolderPath('System')) 'WindowsPowerShell\v1.0\powershell.exe'
-    # KillerScan registers its completion helper as the System32 Windows PowerShell with these
-    # switches and one double-quoted -Command bootstrap that holds no other double quote
-    # (UninstallCompletion.Command). Anything else is refused rather than run.
+    # 2.0.1 and later register the installed exe with one switch (UninstallCompletion.Command), and it
+    # exits when the removal is finished. Earlier versions, and installs that updated from one, have
+    # the System32 Windows PowerShell with these switches and one double-quoted -Command bootstrap
+    # that holds no other double quote. Anything else is refused rather than run.
     $switches = '-NoLogo -NoProfile -NonInteractive -Command "'
     $prefix = '"' + $powershell + '" ' + $switches
     $command = [string]$key.QuietUninstallString
-    if (-not $command.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
-        throw 'KillerScan has no completion-owning uninstall registration. Repair the installation before retrying.'
+    if ([string]::Equals($command, '"' + $installExe + '" /uninstall-silent', [StringComparison]::OrdinalIgnoreCase)) {
+        $program = $installExe
+        $arguments = '/uninstall-silent'
     }
-    $bootstrap = $command.Substring($prefix.Length)
-    if ($bootstrap.Length -lt 2 -or -not $bootstrap.EndsWith('"') -or $bootstrap.Substring(0, $bootstrap.Length - 1).Contains('"')) {
-        throw 'The registered uninstall command is invalid.'
+    else {
+        if (-not $command.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'KillerScan has no completion-owning uninstall registration. Repair the installation before retrying.'
+        }
+        $bootstrap = $command.Substring($prefix.Length)
+        if ($bootstrap.Length -lt 2 -or -not $bootstrap.EndsWith('"') -or $bootstrap.Substring(0, $bootstrap.Length - 1).Contains('"')) {
+            throw 'The registered uninstall command is invalid.'
+        }
+        $program = $powershell
+        $arguments = $switches + $bootstrap
     }
     $start = New-Object Diagnostics.ProcessStartInfo
-    $start.FileName = $powershell
-    $start.Arguments = $switches + $bootstrap
+    $start.FileName = $program
+    $start.Arguments = $arguments
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $uninstaller = [Diagnostics.Process]::Start($start)

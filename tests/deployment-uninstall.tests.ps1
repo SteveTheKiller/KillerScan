@@ -84,11 +84,54 @@ try {
         try { & $UninstallScript } catch { $failed = $true }
         if (-not $failed -or -not [IO.File]::Exists($fixtureImage)) { throw "A malformed registration ran: $bad" }
     }
-    $global:KsDeploymentFixtureCommand = $null
     Write-Output 'PASS registrations with another host, other switches or extra arguments are refused.'
+
+    # 2.0.1 and later register the installed exe itself. The stand-in moves its own running image out of
+    # the folder, as the app does, and exits with the code in the file beside it when there is one.
+    [IO.File]::Delete($fixtureImage)
+    $moved = Join-Path $fixtureRoot 'moved.exe'
+    $fixtureCode = Join-Path $fixtureApp 'code.txt'
+    Add-Type -OutputAssembly $fixtureImage -OutputType ConsoleApplication -TypeDefinition @'
+using System.IO;
+static class StandIn
+{
+    static int Main(string[] args)
+    {
+        if (args.Length != 1 || args[0] != "/uninstall-silent") return 87;
+        string self = System.Reflection.Assembly.GetExecutingAssembly().Location, app = Path.GetDirectoryName(self);
+        string code = Path.Combine(app, "code.txt");
+        if (File.Exists(code)) return int.Parse(File.ReadAllText(code));
+        File.Move(self, Path.Combine(Path.GetDirectoryName(app), "moved.exe"));
+        return 0;
+    }
+}
+'@
+    foreach ($bad in @(
+        ('"' + $fixtureImage + '" /uninstall'),
+        ('"' + $fixtureImage + '" /uninstall-silent /other'),
+        ('"' + (Join-Path $fixtureRoot 'Other\KillerScan.exe') + '" /uninstall-silent'),
+        ($fixtureImage + ' /uninstall-silent'))) {
+        $global:KsDeploymentFixtureCommand = $bad
+        $failed = $false
+        try { & $UninstallScript } catch { $failed = $true }
+        if (-not $failed -or -not [IO.File]::Exists($fixtureImage)) { throw "A malformed registration ran: $bad" }
+    }
+    $global:KsDeploymentFixtureCommand = '"' + $fixtureImage + '" /uninstall-silent'
+    foreach ($code in 1618, 0) {
+        [IO.File]::WriteAllText($fixtureCode, "$code")
+        $failed = $false
+        try { & $UninstallScript } catch { $failed = $true }
+        if (-not $failed) { throw "Exit code $code with the image still installed was reported as success." }
+    }
+    [IO.File]::Delete($fixtureCode)
+    & $UninstallScript
+    if ([IO.File]::Exists($fixtureImage) -or -not [IO.File]::Exists($moved)) { throw 'The registered exe did not run.' }
+    $global:KsDeploymentFixtureCommand = $null
+    Write-Output 'PASS the installed exe with /uninstall-silent runs, and its failures and other forms are refused.'
 }
 finally {
     $env:ProgramFiles = $originalProgramFiles
+    foreach ($extra in $moved, $fixtureCode) { if ($extra -and [IO.File]::Exists($extra)) { [IO.File]::Delete($extra) } }
     if ($fixtureImage -and [IO.File]::Exists($fixtureImage)) { [IO.File]::Delete($fixtureImage) }
     if ($fixtureApp -and [IO.Directory]::Exists($fixtureApp)) { [IO.Directory]::Delete($fixtureApp, $false) }
     [IO.Directory]::Delete($fixtureRoot, $false)
