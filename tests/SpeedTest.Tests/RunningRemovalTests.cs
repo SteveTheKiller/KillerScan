@@ -86,7 +86,12 @@ internal static class RunningRemovalTests
                 Require(Directory.Exists(busy), "The folder is in use.");
             }
             finally { Stop(inside); }
-        InstallationFiles.TryRemoveEmpty(busy);
+        // Windows can hold the folder for a moment after the process in it has ended.
+        for (int tries = 0; tries < 50 && Directory.Exists(busy); tries++)
+        {
+            InstallationFiles.TryRemoveEmpty(busy);
+            if (Directory.Exists(busy)) System.Threading.Thread.Sleep(100);
+        }
         Require(!Directory.Exists(busy), "It goes once nothing uses it.");
     }
 
