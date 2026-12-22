@@ -54,8 +54,8 @@ Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releas
 On Ubuntu and Debian, with apt:
 
 ```bash
-curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg > /dev/null
-curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources > /dev/null
+sudo wget -nv -NP /usr/share/keyrings https://packages.killertools.net/killertools.gpg
+sudo wget -nv -NP /etc/apt/sources.list.d https://packages.killertools.net/killertools.sources
 sudo apt update
 sudo apt install killerscan
 ```
