@@ -686,11 +686,19 @@ public static class KillerUpdateGuard {
             var start = new ProcessStartInfo(target, arguments);
             start.UseShellExecute = false; start.CreateNoWindow = true; start.WorkingDirectory = Path.GetDirectoryName(target);
             // The helper runs with PSModulePath cut down to PowerShell's own folder; the app gets the user's back.
-            string original = Environment.GetEnvironmentVariable("KillerOriginalPSModulePath");
-            if (!string.IsNullOrEmpty(original)) start.EnvironmentVariables["PSModulePath"] = original;
-            start.EnvironmentVariables.Remove("KillerOriginalPSModulePath");
-            using (var process = Process.Start(start))
-                if (process == null) throw new IOException("The updated application did not start.");
+            // .NET Framework's list of a new process's variables throws when two names differ only by case, such as HTTP_PROXY and
+            // http_proxy. Without that list the app inherits them all, so the helper's own two change for the start.
+            string original = Environment.GetEnvironmentVariable("KillerOriginalPSModulePath"), own = Environment.GetEnvironmentVariable("PSModulePath");
+            try {
+                if (!string.IsNullOrEmpty(original)) Environment.SetEnvironmentVariable("PSModulePath", original);
+                Environment.SetEnvironmentVariable("KillerOriginalPSModulePath", null);
+                using (var process = Process.Start(start))
+                    if (process == null) throw new IOException("The updated application did not start.");
+            }
+            finally {
+                Environment.SetEnvironmentVariable("PSModulePath", own);
+                Environment.SetEnvironmentVariable("KillerOriginalPSModulePath", original);
+            }
             return;
         }
         uint shellPid;
