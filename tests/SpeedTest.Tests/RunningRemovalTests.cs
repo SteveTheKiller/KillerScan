@@ -79,9 +79,11 @@ internal static class RunningRemovalTests
         string busy = Path.Combine(folder, "busy");
         Directory.CreateDirectory(busy);
         using (var inside = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "ping.exe"), "-n 120 127.0.0.1")
-            { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = busy })!)
+            { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = busy, RedirectStandardOutput = true })!)
             try
             {
+                // A process holds its folder only once it has started up, so wait for the first thing it says.
+                inside.StandardOutput.ReadLine();
                 InstallationFiles.TryRemoveEmpty(busy);
                 Require(Directory.Exists(busy), "The folder is in use.");
             }
