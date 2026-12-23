@@ -558,9 +558,15 @@ namespace KillerScan.Controls
             dc.Pop();
         }
 
+#if NET48 || WINDOWS
         public static readonly DependencyProperty RetroBottomEdgesProperty = DependencyProperty.Register(
             nameof(RetroBottomEdges), typeof(bool), typeof(TabSurfaceBorder),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+#else
+        // Typed, because the tab's template binds to it.
+        public static readonly StyledProperty<bool> RetroBottomEdgesProperty = AvaloniaProperty.Register<TabSurfaceBorder, bool>(nameof(RetroBottomEdges));
+        static TabSurfaceBorder() => AffectsRender<TabSurfaceBorder>(RetroBottomEdgesProperty);
+#endif
         public bool RetroBottomEdges
         {
             get => GetValue(RetroBottomEdgesProperty) is true;
