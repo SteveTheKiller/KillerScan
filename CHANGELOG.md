@@ -4,7 +4,7 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.1] - Unreleased
+## [2.0.1] - 2026-12-22
 
 2.0.1 brings an AppImage, the update check, Alt+drag and high contrast to Linux. It also fixes a crash there after a font is installed, the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and text that is missing or reads the wrong way in right-to-left languages.
 
