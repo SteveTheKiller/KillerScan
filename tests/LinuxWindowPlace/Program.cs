@@ -50,9 +50,40 @@ internal static class Program
             foreach (bool maximized in new[] { true, false })
                 foreach (bool closed in new[] { false, true })
                     ComesBack(wayland, maximized, closed);
+        foreach (bool maximized in new[] { true, false }) AsksOverIt(maximized);
 
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed;
+    }
+
+    // The tray icon's Exit, for a minimized window on X11 with something running: the question has to be on screen, over the
+    // window it belongs to, and a No leaves the window as it was before it was minimized.
+    private static void AsksOverIt(bool maximized)
+    {
+        string what = $"Exit asks over a {(maximized ? "maximized" : "normal")} window that was minimized";
+        KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700," + (maximized ? "1" : "0"));
+        var window = new MainWindow();
+        string during = "never asked";
+        var tray = CloseToTray.Attach(window, "KillerScan", key => key == "Str_Tray_Open" ? "Open {0}" : "Exit", () => true, canExit: () =>
+        {
+            var question = new KillerScan.Controls.ConfirmDialog("Exit?", "A scan is running.", "Exit", "Cancel") { Owner = window };
+            DispatcherTimer.RunOnce(() => { during = $"{window.WindowState}, question {question.IsVisible}"; question.Close(); }, TimeSpan.FromSeconds(1));
+            question.ShowDialog();
+            return question.Confirmed;
+        });
+        window.Show();
+        Wait(500);
+        var before = window.WindowState;
+        window.WindowState = WindowState.Minimized;
+        Wait(100);
+        tray.Exit();
+        Wait(200);
+        bool ok = during == $"{before}, question True" && window.IsVisible && window.WindowState == before && before == (maximized ? WindowState.Maximized : WindowState.Normal);
+        if (!ok) _failed++;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" (was {before}, while asking {during}, then {window.WindowState}, visible {window.IsVisible})"));
+        KillerScan.App.SetSetting(CloseToTray.SettingName, "0");
+        window.Close();
+        Wait(200);
     }
 
     // The tray icon's Open, for a window that is minimized, or was closed to the tray while it was. A desktop on X11 restores a
