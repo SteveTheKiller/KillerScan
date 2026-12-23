@@ -67,7 +67,7 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- The vendor database stays at Resources\oui.txt, where release.ps1 refreshes it. -->
+  <!-- The vendor database stays at Resources\oui.txt, where build\refresh-oui.ps1 refreshes it. -->
   <ItemGroup>
     <EmbeddedResource Include="..\Resources\oui.txt" Link="Resources\oui.txt" LogicalName="KillerScan.Engine.oui.txt" />
   </ItemGroup>

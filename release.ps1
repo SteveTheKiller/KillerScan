@@ -8,6 +8,9 @@
 #   .\release.ps1 -DryRun      # everything except the site push, tag push and gh release
 #   .\release.ps1 -SkipSign    # unsigned dry run; never push, tag or publish
 #
+# The MAC vendor list is not refreshed here. build\refresh-oui.ps1 does that before the final
+# test.ps1, so the list that ships is the one that was tested.
+#
 # Chocolatey is NOT pushed from here. .github/workflows/chocolatey-release.yml fires on
 # "release: published", checks the exe against SHA256SUMS.txt and its signature, then packs and
 # pushes; a second push from here would fail on the version it already published.
@@ -52,39 +55,10 @@ function Step([string]$Message) {
     Write-Host "==> $Message" -ForegroundColor Cyan
 }
 
-# Published numbers (the changelog's vendor count, the landing page's exe size) read the same
-# whatever region the build machine uses; -f would follow the machine's culture.
+# Published numbers, such as the landing page's exe size, read the same whatever region the build
+# machine uses; -f would follow the machine's culture.
 function Format-Invariant([string]$Format) {
     return [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, $Format, [object[]]$args)
-}
-
-function Get-OuiChangelogText {
-    param(
-        [Parameter(Mandatory)][string]$Text,
-        [Parameter(Mandatory)][string]$ReleaseVersion,
-        [Parameter(Mandatory)][int]$EntryCount
-    )
-
-    $entry = Format-Invariant '- Refreshed the bundled MAC vendor database to {0:N0} assignments.' $EntryCount
-    $nl = if ($Text.Contains("`r`n")) { "`r`n" } else { "`n" }
-    $sectionPattern = '(?ms)(^## \[' + [regex]::Escape($ReleaseVersion) + '\][^\r\n]*\r?\n)(.*?)(?=^## \[|\z)'
-    $sectionMatch = [regex]::Match($Text, $sectionPattern)
-    if (-not $sectionMatch.Success) { Fail "CHANGELOG.md has no [$ReleaseVersion] section" }
-
-    $body = $sectionMatch.Groups[2].Value
-    $existingPattern = '(?m)^- Refreshed the bundled MAC vendor database[^\r\n]*$'
-    if ($body -match $existingPattern) {
-        $newBody = [regex]::Replace($body, $existingPattern, $entry, 1)
-    } elseif ($body -match '(?m)^### Changed\r?$') {
-        $newBody = [regex]::Replace($body, '(?m)^(### Changed\r?\n)', ('$1' + $entry + $nl), 1)
-    } elseif ($body -match '(?m)^### Added\r?$') {
-        $newBody = [regex]::Replace($body, '(?m)^### Added\r?$', ("### Changed$nl" + $entry + "$nl$nl### Added"), 1)
-    } else {
-        $newBody = $body.TrimEnd() + "$nl$nl### Changed$nl$entry$nl$nl"
-    }
-
-    return $Text.Substring(0, $sectionMatch.Groups[2].Index) + $newBody +
-           $Text.Substring($sectionMatch.Groups[2].Index + $sectionMatch.Groups[2].Length)
 }
 
 # Landing-page find/replace that refuses to silently do nothing. If a page's markup changes,
@@ -203,49 +177,10 @@ $storeScript = Join-Path $PSScriptRoot 'store\Submit-StoreRelease.ps1'
 $storeArgs = @{ ProductId = 'XPDCGDNQ2VX925'; PackageUrl = "https://killerscan.net/store/$Version/KillerScan.exe" }
 & $storeScript @storeArgs -PreflightOnly
 
-# --- 2b. OUI vendor database refresh ---
-# This happens before the build and source bundle so both release artifacts contain the exact
-# database recorded in the changelog. A real release commits and pushes these inputs first;
-# DryRun downloads to a temporary path and reports the prospective change without touching git.
-Step "Refreshing the OUI vendor database"
-$ouiPath = Join-Path $PSScriptRoot 'Resources\oui.txt'
-$ouiOutputPath = if ($DryRun) { Join-Path $env:TEMP "KillerScan-$Version-oui.txt" } else { $ouiPath }
-try {
-    $ouiResult = & (Join-Path $PSScriptRoot 'build\update-oui.ps1') `
-        -OutputPath $ouiOutputPath -BaselinePath $ouiPath -PassThru
-    if ($LASTEXITCODE -ne 0 -or -not $ouiResult) { Fail 'OUI vendor database refresh failed' }
-
-    $ouiEntryCount = [int]$ouiResult.EntryCount
-    $ouiChangelog = Get-OuiChangelogText -Text $changelog -ReleaseVersion $Version -EntryCount $ouiEntryCount
-    if ($DryRun) {
-        Write-Host (Format-Invariant 'DryRun: would record {0:N0} OUI assignments in CHANGELOG.md.' $ouiEntryCount) -ForegroundColor Yellow
-        Write-Host 'DryRun: OUI download was written only to the temporary directory.' -ForegroundColor Yellow
-    } else {
-        if ($ouiChangelog -ne $changelog) {
-            [System.IO.File]::WriteAllText((Join-Path $PSScriptRoot 'CHANGELOG.md'), $ouiChangelog)
-        }
-        $ouiDirty = git status --porcelain -- Resources/oui.txt CHANGELOG.md
-        if ($ouiDirty) {
-            git add -- Resources/oui.txt CHANGELOG.md
-            if ($LASTEXITCODE -ne 0) { Fail 'Could not stage the OUI database refresh.' }
-            git commit --only Resources/oui.txt CHANGELOG.md -m "v${Version} - chore: refresh OUI vendor database" --quiet
-            if ($LASTEXITCODE -ne 0) { Fail 'OUI database release commit failed' }
-            git push origin $defaultBranch --quiet
-            if ($LASTEXITCODE -ne 0) { Fail 'OUI database release commit failed to push' }
-            Write-Host (Format-Invariant 'Committed and pushed {0:N0} OUI assignments for v{1}.' $ouiEntryCount $Version)
-        } else {
-            Write-Host (Format-Invariant 'OUI database and changelog already record {0:N0} assignments.' $ouiEntryCount)
-        }
-    }
-} finally {
-    if ($DryRun -and (Test-Path $ouiOutputPath)) { Remove-Item -LiteralPath $ouiOutputPath -Force }
-}
-
-# --- 2c. Punctuation ---
+# --- 2b. Punctuation ---
 # No en dashes or em dashes in anything we write, translations included - the KillerNotes rule.
-# The one exclusion is the IEEE OUI registry, which is third-party vendor data refreshed above,
-# not KillerScan text. The clean-tree preflight guarantees every other candidate is tracked, so
-# git grep sees the complete set.
+# The one exclusion is the MAC vendor list, which is third-party data and not KillerScan text. The
+# clean-tree preflight guarantees every other candidate is tracked, so git grep sees the complete set.
 Step "Checking punctuation"
 $dashMatches = @(git grep -n -I -P '[\x{2013}\x{2014}]' -- . ':(exclude)Resources/oui.txt' 2>$null)
 $dashGrepExit = $LASTEXITCODE
