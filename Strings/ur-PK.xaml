@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">اسکین کی تاریخ</sys:String>
     <sys:String x:Key="Str_History_Empty">ابھی کوئی اسکین مکمل نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_History_Unreadable">اسکین کی تاریخ پڑھی نہیں جا سکی۔ فائل کو جوں کا توں چھوڑ دیا گیا۔</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">اسکین کی تاریخ پڑھی نہیں جا سکی، اس لیے وہ دکھائی نہیں جا رہی اور نئے اسکین اس میں شامل نہیں ہوں گے۔&#10;&#10;{0}&#10;&#10;فائل کو جوں کا توں چھوڑ دیا گیا: {1}&#10;KillerScan کی دوسری ونڈوز بند کریں، یا نئی تاریخ شروع کرنے کے لیے فائل کو ہٹا دیں۔ دوبارہ کوشش کریں؟</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">اسکین کی تاریخ پڑھی نہیں جا سکی، اس لیے وہ دکھائی نہیں جا رہی اور نئے اسکین اس میں شامل نہیں ہوں گے۔&#10;&#10;{0}&#10;&#10;فائل کو جوں کا توں چھوڑ دیا گیا: {1}&#10;KillerScan کی دوسری ونڈوز بند کریں، یا نئی تاریخ شروع کرنے کے لیے فائل کو ہٹا دیں۔ دوبارہ کوشش کریں؟</sys:String>
     <sys:String x:Key="Str_History_Change">تبدیلی</sys:String>
     <sys:String x:Key="Str_History_Added">شامل کیا گیا</sys:String>
     <sys:String x:Key="Str_History_Removed">غائب</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">انسٹالیشن میں تصادم</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan دو بار انسٹال ہے۔ دوسری فی صارف کاپی ابھی ہٹائیں؟
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan دو بار انسٹال ہے۔ دوسری فی صارف کاپی ابھی ہٹائیں؟
 
 آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan دو بار انسٹال ہے۔ دوسری تمام صارفین والی کاپی ابھی ہٹائیں؟
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan دو بار انسٹال ہے۔ دوسری تمام صارفین والی کاپی ابھی ہٹائیں؟
 
 آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
-    <sys:String x:Key="Str_Install_Failed">تنصیب ناکام ہو گئی:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">تنصیب ناکام ہو گئی:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">ان انسٹال کریں</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan کو اس کمپیوٹر سے ان انسٹال کریں؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">ان انسٹال منتظم کی رسائی طلب نہیں کر سکا:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">ان انسٹال منتظم کی رسائی طلب نہیں کر سکا:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan ان انسٹال کر دیا گیا ہے۔</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan ابھی کھلا ہے۔ KillerScan کی ہر ونڈو بند کریں، پھر "دوبارہ کوشش کریں" چنیں۔</sys:String>
@@ -529,7 +529,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">یہ نتائج مسترد کریں؟</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">عارضی اسکین کے یہ نتائج کہیں محفوظ نہیں ہیں۔ مقام بدلنے سے وہ صاف ہو جائیں گے۔ انہیں رکھنے کے لیے اس کے بجائے "نتائج مقام میں محفوظ کریں" چنیں۔</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">مسترد کریں</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">مقامات ترتیب نہیں دیے جا سکے، اس لیے KillerScan آپ کی موجودہ ڈیوائسز، محفوظ اسکینز اور تاریخ پہلے کی طرح استعمال کر رہا ہے۔&#10;&#10;{0}&#10;&#10;کچھ بھی تبدیل یا حذف نہیں ہوا۔ KillerScan اگلی بار شروع ہونے پر دوبارہ کوشش کرے گا۔</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">مقامات ترتیب نہیں دیے جا سکے، اس لیے KillerScan آپ کی موجودہ ڈیوائسز، محفوظ اسکینز اور تاریخ پہلے کی طرح استعمال کر رہا ہے۔&#10;&#10;{0}&#10;&#10;کچھ بھی تبدیل یا حذف نہیں ہوا۔ KillerScan اگلی بار شروع ہونے پر دوبارہ کوشش کرے گا۔</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">نوٹس (Ctrl+Enter سے محفوظ ہوتے ہیں)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">راؤٹر (گیٹ وے MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">ابھی کوئی نہیں۔ یہاں اسکین محفوظ کرنے سے اس کا راؤٹر یاد رکھا جاتا ہے۔</sys:String>
@@ -539,7 +539,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">یاد رکھے گئے SSH صارف نام شامل کریں (پاس ورڈ کبھی محفوظ نہیں ہوتے)</sys:String>
     <sys:String x:Key="Str_Loc_Import">مقام درآمد کریں...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">مقام {0} درآمد ہو گیا۔</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">مقام درآمد نہیں ہو سکا۔ کچھ بھی شامل نہیں ہوا۔&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">مقام درآمد نہیں ہو سکا۔ کچھ بھی شامل نہیں ہوا۔&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan مقام</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">اس نیٹ ورک کا گیٹ وے {0} میں دیکھا گیا تھا۔ اس مقام پر جائیں؟</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">اس نیٹ ورک کا گیٹ وے ایک سے زیادہ مقامات میں دیکھا گیا: {0}۔ مقام کے بٹن سے ایک چنیں۔</sys:String>
@@ -745,7 +745,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">صفحہ نیچے</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">صفحہ بائیں</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">صفحہ دائیں</sys:String>
-    <sys:String x:Key="Str_SaveFailed">تبدیلیاں محفوظ نہیں ہو سکیں۔ وہ اس سیشن کے لیے اب بھی موجود ہیں۔ دوبارہ محفوظ کرنے کی کوشش کریں؟&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">تبدیلیاں محفوظ نہیں ہو سکیں۔ وہ اس سیشن کے لیے اب بھی موجود ہیں۔ دوبارہ محفوظ کرنے کی کوشش کریں؟&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">جزوی اسکین</sys:String>
 
     <!-- Scan settings -->

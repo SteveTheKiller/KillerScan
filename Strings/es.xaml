@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">Historial de análisis</sys:String>
     <sys:String x:Key="Str_History_Empty">Aún no hay análisis completados.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">No se pudo leer el historial de análisis. El archivo no se modificó.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">No se pudo leer el historial de análisis, así que no se muestra y los nuevos análisis no se añaden.&#10;&#10;{0}&#10;&#10;El archivo no se modificó: {1}&#10;Cierre otras ventanas de KillerScan o mueva el archivo para empezar un historial nuevo. ¿Intentar de nuevo?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">No se pudo leer el historial de análisis, así que no se muestra y los nuevos análisis no se añaden.&#10;&#10;{0}&#10;&#10;El archivo no se modificó: {1}&#10;Cierre otras ventanas de KillerScan o mueva el archivo para empezar un historial nuevo. ¿Intentar de nuevo?</sys:String>
     <sys:String x:Key="Str_History_Change">Cambio</sys:String>
     <sys:String x:Key="Str_History_Added">Añadido</sys:String>
     <sys:String x:Key="Str_History_Removed">Ausente</sys:String>
@@ -336,17 +336,17 @@
     <sys:String x:Key="Str_Kb_Redo">Rehacer</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Buscar siempre actualizaciones al iniciar</sys:String>
     <sys:String x:Key="Str_Conflict_Title">conflicto de instalación</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan está instalado dos veces. ¿Quitar ahora la otra copia por usuario?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan está instalado dos veces. ¿Quitar ahora la otra copia por usuario?
 
 Su configuración no se eliminará.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan está instalado dos veces. ¿Quitar ahora la otra copia para todos los usuarios?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan está instalado dos veces. ¿Quitar ahora la otra copia para todos los usuarios?
 
 Su configuración no se eliminará.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Error en la instalación:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Error en la instalación:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Desinstalación</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">¿Desinstalar KillerScan de este equipo?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">La desinstalación no pudo solicitar permisos de administrador:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">La desinstalación no pudo solicitar permisos de administrador:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan se ha desinstalado.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan sigue abierto. Cierre todas las ventanas de KillerScan y elija Reintentar.</sys:String>
@@ -485,7 +485,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">¿Descartar estos resultados?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Estos resultados de «Escaneo temporal» no se guardan en ningún sitio. Cambiar de Ubicación los borra. Para conservarlos, elija «Guardar resultados en la Ubicación».</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Descartar</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">No se pudieron configurar las Ubicaciones, así que KillerScan usa sus dispositivos, escaneos guardados e historial existentes como antes.&#10;&#10;{0}&#10;&#10;No se cambió ni se eliminó nada. KillerScan lo intentará de nuevo la próxima vez que se inicie.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">No se pudieron configurar las Ubicaciones, así que KillerScan usa sus dispositivos, escaneos guardados e historial existentes como antes.&#10;&#10;{0}&#10;&#10;No se cambió ni se eliminó nada. KillerScan lo intentará de nuevo la próxima vez que se inicie.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notas (Ctrl+Enter guarda)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC de la puerta de enlace):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Todavía ninguno. Guardar aquí un escaneo recuerda su router.</sys:String>
@@ -495,7 +495,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Incluir los nombres de usuario SSH recordados (las contraseñas nunca se guardan)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importar Ubicación...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Ubicación {0} importada.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">No se pudo importar la Ubicación. No se añadió nada.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">No se pudo importar la Ubicación. No se añadió nada.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Ubicación de KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">La puerta de enlace de esta red ya se vio en {0}. ¿Cambiar a esa Ubicación?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">La puerta de enlace de esta red se vio en más de una Ubicación: {0}. Elija una con el botón Ubicación.</sys:String>
@@ -701,7 +701,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Una página hacia abajo</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Una página hacia la izquierda</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Una página hacia la derecha</sys:String>
-    <sys:String x:Key="Str_SaveFailed">No se pudieron guardar los cambios. Siguen disponibles durante esta sesión. ¿Intentar guardarlos de nuevo?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">No se pudieron guardar los cambios. Siguen disponibles durante esta sesión. ¿Intentar guardarlos de nuevo?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Escaneo parcial</sys:String>
 
     <!-- Scan settings -->

@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">스캔 기록</sys:String>
     <sys:String x:Key="Str_History_Empty">아직 완료된 스캔이 없습니다.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">스캔 기록을 읽을 수 없습니다. 파일은 그대로 두었습니다.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">스캔 기록을 읽을 수 없어 표시하지 않으며, 새 스캔도 기록에 추가되지 않습니다.&#10;&#10;{0}&#10;&#10;파일은 그대로 두었습니다: {1}&#10;다른 KillerScan 창을 닫거나, 파일을 다른 곳으로 옮겨 새 기록을 시작하세요. 다시 시도하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">스캔 기록을 읽을 수 없어 표시하지 않으며, 새 스캔도 기록에 추가되지 않습니다.&#10;&#10;{0}&#10;&#10;파일은 그대로 두었습니다: {1}&#10;다른 KillerScan 창을 닫거나, 파일을 다른 곳으로 옮겨 새 기록을 시작하세요. 다시 시도하시겠습니까?</sys:String>
     <sys:String x:Key="Str_History_Change">변경</sys:String>
     <sys:String x:Key="Str_History_Added">추가됨</sys:String>
     <sys:String x:Key="Str_History_Removed">없음</sys:String>
@@ -353,16 +353,16 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">설치 충돌</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan이 두 번 설치되어 있습니다. 다른 사용자별 사본을 지금 제거하시겠습니까?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan이 두 번 설치되어 있습니다. 다른 사용자별 사본을 지금 제거하시겠습니까?
 
 설정은 제거되지 않습니다.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan이 두 번 설치되어 있습니다. 다른 모든 사용자용 사본을 지금 제거하시겠습니까?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan이 두 번 설치되어 있습니다. 다른 모든 사용자용 사본을 지금 제거하시겠습니까?
 
 설정은 제거되지 않습니다.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">설치하지 못했습니다.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">설치하지 못했습니다.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">제거</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">이 컴퓨터에서 KillerScan을 제거하시겠습니까?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">제거 프로그램에서 관리자 권한을 요청할 수 없습니다.&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">제거 프로그램에서 관리자 권한을 요청할 수 없습니다.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan을 제거했습니다.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan이 아직 열려 있습니다. KillerScan 창을 모두 닫은 다음 다시 시도를 선택하세요.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">다시 시도</sys:String>
@@ -527,7 +527,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">이 결과를 버리시겠습니까?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">이 임시 스캔 결과는 어디에도 저장되지 않았습니다. 위치를 바꾸면 지워집니다. 유지하려면 대신 결과를 위치에 저장을 선택하세요.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">버리기</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">위치를 설정할 수 없어 KillerScan이 기존 장치, 저장된 스캔 및 기록을 이전처럼 사용합니다.&#10;&#10;{0}&#10;&#10;변경되거나 제거된 것은 없습니다. 다음에 시작할 때 KillerScan이 다시 시도합니다.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">위치를 설정할 수 없어 KillerScan이 기존 장치, 저장된 스캔 및 기록을 이전처럼 사용합니다.&#10;&#10;{0}&#10;&#10;변경되거나 제거된 것은 없습니다. 다음에 시작할 때 KillerScan이 다시 시도합니다.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">메모 (Ctrl+Enter로 저장)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">라우터 (게이트웨이 MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">아직 없음. 여기에 스캔을 저장하면 해당 라우터를 기억합니다.</sys:String>
@@ -537,7 +537,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">기억된 SSH 사용자 이름 포함(암호는 저장되지 않음)</sys:String>
     <sys:String x:Key="Str_Loc_Import">위치 가져오기...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">위치 {0}을(를) 가져왔습니다.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">위치를 가져올 수 없습니다. 아무것도 추가되지 않았습니다.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">위치를 가져올 수 없습니다. 아무것도 추가되지 않았습니다.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan 위치</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">이 네트워크의 게이트웨이가 {0}에서 확인되었습니다. 해당 위치로 전환하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">이 네트워크의 게이트웨이가 여러 위치에서 확인되었습니다: {0}. 위치 단추에서 하나를 선택하세요.</sys:String>
@@ -743,7 +743,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">페이지 아래로</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">페이지 왼쪽으로</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">페이지 오른쪽으로</sys:String>
-    <sys:String x:Key="Str_SaveFailed">변경 내용을 저장할 수 없습니다. 이 세션에서는 계속 사용할 수 있습니다. 다시 저장하시겠습니까?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">변경 내용을 저장할 수 없습니다. 이 세션에서는 계속 사용할 수 있습니다. 다시 저장하시겠습니까?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">일부 스캔</sys:String>
 
     <!-- Scan settings -->

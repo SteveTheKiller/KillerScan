@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Histórico de verificações</sys:String>
     <sys:String x:Key="Str_History_Empty">Nenhuma verificação concluída ainda.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Não foi possível ler o histórico de verificações. O arquivo não foi alterado.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Não foi possível ler o histórico de verificações, então ele não é exibido e novas verificações não são adicionadas.&#10;&#10;{0}&#10;&#10;O arquivo não foi alterado: {1}&#10;Feche outras janelas do KillerScan ou mova o arquivo para começar um novo histórico. Tentar novamente?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Não foi possível ler o histórico de verificações, então ele não é exibido e novas verificações não são adicionadas.&#10;&#10;{0}&#10;&#10;O arquivo não foi alterado: {1}&#10;Feche outras janelas do KillerScan ou mova o arquivo para começar um novo histórico. Tentar novamente?</sys:String>
     <sys:String x:Key="Str_History_Change">Alteração</sys:String>
     <sys:String x:Key="Str_History_Added">Adicionado</sys:String>
     <sys:String x:Key="Str_History_Removed">Ausente</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">conflito de instalação</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">O KillerScan está instalado duas vezes. Remover agora a outra cópia por usuário?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">O KillerScan está instalado duas vezes. Remover agora a outra cópia por usuário?
 
 Suas configurações não serão removidas.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">O KillerScan está instalado duas vezes. Remover agora a outra cópia para todos os usuários?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">O KillerScan está instalado duas vezes. Remover agora a outra cópia para todos os usuários?
 
 Suas configurações não serão removidas.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Falha na instalação:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Falha na instalação:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Desinstalar</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Desinstalar o KillerScan deste computador?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">A desinstalação não conseguiu solicitar acesso de administrador:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">A desinstalação não conseguiu solicitar acesso de administrador:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">O KillerScan foi desinstalado.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">O KillerScan ainda está aberto. Feche todas as janelas do KillerScan e escolha Tentar novamente.</sys:String>
@@ -527,7 +527,7 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Descartar estes resultados?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Estes resultados de “Verificação temporária” não são salvos em nenhum lugar. Trocar de Local os apaga. Para mantê-los, escolha “Salvar resultados no Local”.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Descartar</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Não foi possível configurar os Locais, então o KillerScan está usando seus dispositivos, verificações salvas e histórico existentes como antes.&#10;&#10;{0}&#10;&#10;Nada foi alterado ou removido. O KillerScan tentará novamente na próxima vez que for iniciado.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Não foi possível configurar os Locais, então o KillerScan está usando seus dispositivos, verificações salvas e histórico existentes como antes.&#10;&#10;{0}&#10;&#10;Nada foi alterado ou removido. O KillerScan tentará novamente na próxima vez que for iniciado.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notas (Ctrl+Enter salva)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Roteador (MAC do gateway):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Nenhum ainda. Salvar uma varredura aqui memoriza o roteador.</sys:String>
@@ -537,7 +537,7 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Incluir nomes de usuário SSH memorizados (senhas nunca são armazenadas)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importar Local...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Local {0} importado.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Não foi possível importar o Local. Nada foi adicionado.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Não foi possível importar o Local. Nada foi adicionado.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Local do KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">O gateway desta rede foi visto em {0}. Mudar para esse Local?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">O gateway desta rede foi visto em mais de um Local: {0}. Escolha um pelo botão Local.</sys:String>
@@ -743,7 +743,7 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Uma página abaixo</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Uma página à esquerda</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Uma página à direita</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Não foi possível salvar as alterações. Elas continuam disponíveis nesta sessão. Tentar salvar novamente?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Não foi possível salvar as alterações. Elas continuam disponíveis nesta sessão. Tentar salvar novamente?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Verificação parcial</sys:String>
 
     <!-- Scan settings -->

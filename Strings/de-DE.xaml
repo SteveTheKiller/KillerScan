@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">Scanverlauf</sys:String>
     <sys:String x:Key="Str_History_Empty">Noch keine abgeschlossenen Scans.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Der Scanverlauf konnte nicht gelesen werden. Die Datei wurde nicht verändert.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Der Scanverlauf konnte nicht gelesen werden. Er wird daher nicht angezeigt, und neue Scans werden nicht hinzugefügt.&#10;&#10;{0}&#10;&#10;Die Datei wurde nicht verändert: {1}&#10;Schließen Sie andere KillerScan-Fenster oder verschieben Sie die Datei, um einen neuen Verlauf zu beginnen. Erneut versuchen?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Der Scanverlauf konnte nicht gelesen werden. Er wird daher nicht angezeigt, und neue Scans werden nicht hinzugefügt.&#10;&#10;{0}&#10;&#10;Die Datei wurde nicht verändert: {1}&#10;Schließen Sie andere KillerScan-Fenster oder verschieben Sie die Datei, um einen neuen Verlauf zu beginnen. Erneut versuchen?</sys:String>
     <sys:String x:Key="Str_History_Change">Änderung</sys:String>
     <sys:String x:Key="Str_History_Added">Hinzugefügt</sys:String>
     <sys:String x:Key="Str_History_Removed">Fehlt</sys:String>
@@ -336,17 +336,17 @@
     <sys:String x:Key="Str_Kb_Redo">Wiederholen</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Beim Start immer nach Updates suchen</sys:String>
     <sys:String x:Key="Str_Conflict_Title">Installationskonflikt</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan ist zweimal installiert. Die andere benutzerbezogene Kopie jetzt entfernen?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan ist zweimal installiert. Die andere benutzerbezogene Kopie jetzt entfernen?
 
 Ihre Einstellungen bleiben erhalten.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan ist zweimal installiert. Die andere systemweite Kopie jetzt entfernen?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan ist zweimal installiert. Die andere systemweite Kopie jetzt entfernen?
 
 Ihre Einstellungen bleiben erhalten.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Installation fehlgeschlagen:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installation fehlgeschlagen:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Deinstallation</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan von diesem Computer deinstallieren?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Für die Deinstallation konnten keine Administratorrechte angefordert werden:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Für die Deinstallation konnten keine Administratorrechte angefordert werden:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan wurde deinstalliert.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan ist noch geöffnet. Schließen Sie alle KillerScan-Fenster und wählen Sie dann Erneut versuchen.</sys:String>
@@ -486,7 +486,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Diese Ergebnisse verwerfen?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Diese Ergebnisse aus „Temporärer Scan“ werden nirgends gespeichert. Ein Wechsel des Standorts löscht sie. Um sie zu behalten, wählen Sie stattdessen „Ergebnisse im Standort speichern“.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Verwerfen</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Standorte konnten nicht eingerichtet werden, daher verwendet KillerScan Ihre vorhandenen Geräte, gespeicherten Scans und den Verlauf wie bisher.&#10;&#10;{0}&#10;&#10;Es wurde nichts geändert oder entfernt. KillerScan versucht es beim nächsten Start erneut.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Standorte konnten nicht eingerichtet werden, daher verwendet KillerScan Ihre vorhandenen Geräte, gespeicherten Scans und den Verlauf wie bisher.&#10;&#10;{0}&#10;&#10;Es wurde nichts geändert oder entfernt. KillerScan versucht es beim nächsten Start erneut.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notizen (Strg+Eingabe speichert)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (Gateway-MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Noch keiner. Wenn hier ein Scan gespeichert wird, merkt sich der Standort seinen Router.</sys:String>
@@ -496,7 +496,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Gemerkte SSH-Benutzernamen einschließen (Passwörter werden nie gespeichert)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Standort importieren...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Standort {0} importiert.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Der Standort konnte nicht importiert werden. Es wurde nichts hinzugefügt.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Der Standort konnte nicht importiert werden. Es wurde nichts hinzugefügt.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan-Standort</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Das Gateway dieses Netzwerks wurde in {0} gesehen. Zu diesem Standort wechseln?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Das Gateway dieses Netzwerks wurde an mehr als einem Standort gesehen: {0}. Wählen Sie einen über die Schaltfläche Standort aus.</sys:String>
@@ -702,7 +702,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Seite nach unten</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Seite nach links</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Seite nach rechts</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Die Änderungen konnten nicht gespeichert werden. Sie bleiben für diese Sitzung verfügbar. Erneut speichern?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Die Änderungen konnten nicht gespeichert werden. Sie bleiben für diese Sitzung verfügbar. Erneut speichern?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Unvollständiger Scan</sys:String>
 
     <!-- Scan settings -->

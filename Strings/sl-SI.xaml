@@ -33,7 +33,7 @@
     <sys:String x:Key="Str_History_Title">Zgodovina pregledov</sys:String>
     <sys:String x:Key="Str_History_Empty">Ni še dokončanih pregledov.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Zgodovine pregledov ni bilo mogoče prebrati. Datoteka ni bila spremenjena.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Zgodovine pregledov ni bilo mogoče prebrati, zato ni prikazana in novi pregledi se vanjo ne dodajajo.&#10;&#10;{0}&#10;&#10;Datoteka ni bila spremenjena: {1}&#10;Zaprite druga okna KillerScan ali premaknite datoteko, da začnete novo zgodovino. Poskusim znova?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Zgodovine pregledov ni bilo mogoče prebrati, zato ni prikazana in novi pregledi se vanjo ne dodajajo.&#10;&#10;{0}&#10;&#10;Datoteka ni bila spremenjena: {1}&#10;Zaprite druga okna KillerScan ali premaknite datoteko, da začnete novo zgodovino. Poskusim znova?</sys:String>
     <sys:String x:Key="Str_History_Change">Sprememba</sys:String>
     <sys:String x:Key="Str_History_Added">Dodano</sys:String>
     <sys:String x:Key="Str_History_Removed">Manjka</sys:String>
@@ -310,17 +310,17 @@
     <sys:String x:Key="Str_Kb_Redo">Uveljavi</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Vedno preveri ob zagonu</sys:String>
     <sys:String x:Key="Str_Conflict_Title">spor med namestitvama</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan je nameščen dvakrat. Odstranim drugo namestitev za posameznega uporabnika?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan je nameščen dvakrat. Odstranim drugo namestitev za posameznega uporabnika?
 
 Tvoje nastavitve bodo ohranjene.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan je nameščen dvakrat. Odstranim drugo namestitev za vse uporabnike?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan je nameščen dvakrat. Odstranim drugo namestitev za vse uporabnike?
 
 Tvoje nastavitve bodo ohranjene.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Namestitev ni uspela:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Namestitev ni uspela:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Odstrani</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odstranim KillerScan iz tega računalnika?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Za odstranitev ni bilo mogoče zahtevati skrbniških pravic:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Za odstranitev ni bilo mogoče zahtevati skrbniških pravic:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan je odstranjen.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan je še vedno odprt. Zaprite vsa okna KillerScan, nato izberite Poskusi znova.</sys:String>
@@ -460,7 +460,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Želiš zavreči te rezultate?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Rezultati načina »Začasni pregled« niso nikjer shranjeni. Menjava Lokacije jih izbriše. Če jih želiš obdržati, raje izberi »Shrani rezultate v Lokacijo«.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Zavrzi</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Lokacij ni bilo mogoče nastaviti, zato KillerScan uporablja tvoje obstoječe naprave, shranjene preglede in zgodovino kot doslej.&#10;&#10;{0}&#10;&#10;Nič ni bilo spremenjeno ali odstranjeno. KillerScan bo poskusil znova ob naslednjem zagonu.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Lokacij ni bilo mogoče nastaviti, zato KillerScan uporablja tvoje obstoječe naprave, shranjene preglede in zgodovino kot doslej.&#10;&#10;{0}&#10;&#10;Nič ni bilo spremenjeno ali odstranjeno. KillerScan bo poskusil znova ob naslednjem zagonu.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Opombe (Ctrl+Enter shrani)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Usmerjevalnik (MAC prehoda):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Še nobenega. Ko sem shranite pregled, si zapomni njegov usmerjevalnik.</sys:String>
@@ -470,7 +470,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Vključi zapomnjena uporabniška imena SSH (gesla se nikoli ne shranjujejo)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Uvozi Lokacijo...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Lokacija {0} je uvožena.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Lokacije ni bilo mogoče uvoziti. Nič ni bilo dodano.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Lokacije ni bilo mogoče uvoziti. Nič ni bilo dodano.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Lokacija KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Prehod tega omrežja je bil zaznan v Lokaciji {0}. Preklopim na to Lokacijo?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Prehod tega omrežja je bil zaznan v več Lokacijah: {0}. Izberi eno z gumbom Lokacija.</sys:String>
@@ -676,7 +676,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Stran navzdol</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Stran levo</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Stran desno</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Sprememb ni bilo mogoče shraniti. V tej seji so še vedno na voljo. Poskusim shraniti znova?
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Sprememb ni bilo mogoče shraniti. V tej seji so še vedno na voljo. Poskusim shraniti znova?
 
 {0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Delni pregled</sys:String>

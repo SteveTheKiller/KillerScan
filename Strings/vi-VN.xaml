@@ -36,7 +36,7 @@
     <sys:String x:Key="Str_History_Title">Lịch sử quét</sys:String>
     <sys:String x:Key="Str_History_Empty">Chưa có lần quét nào hoàn tất.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Không đọc được lịch sử quét. Tệp vẫn được giữ nguyên.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Không đọc được lịch sử quét, nên lịch sử không được hiển thị và các lần quét mới không được thêm vào.&#10;&#10;{0}&#10;&#10;Tệp vẫn được giữ nguyên: {1}&#10;Đóng các cửa sổ KillerScan khác hoặc di chuyển tệp sang chỗ khác để bắt đầu lịch sử mới. Thử lại?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Không đọc được lịch sử quét, nên lịch sử không được hiển thị và các lần quét mới không được thêm vào.&#10;&#10;{0}&#10;&#10;Tệp vẫn được giữ nguyên: {1}&#10;Đóng các cửa sổ KillerScan khác hoặc di chuyển tệp sang chỗ khác để bắt đầu lịch sử mới. Thử lại?</sys:String>
     <sys:String x:Key="Str_History_Change">Thay đổi</sys:String>
     <sys:String x:Key="Str_History_Added">Đã thêm</sys:String>
     <sys:String x:Key="Str_History_Removed">Bị thiếu</sys:String>
@@ -314,17 +314,17 @@
     <sys:String x:Key="Str_Kb_Redo">Làm lại</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Luôn kiểm tra khi khởi động</sys:String>
     <sys:String x:Key="Str_Conflict_Title">xung đột cài đặt</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan được cài hai lần. Xóa bản dành cho người dùng kia ngay bây giờ?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan được cài hai lần. Xóa bản dành cho người dùng kia ngay bây giờ?
 
 Cài đặt của bạn sẽ không bị xóa.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan được cài hai lần. Xóa bản dành cho tất cả người dùng kia ngay bây giờ?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan được cài hai lần. Xóa bản dành cho tất cả người dùng kia ngay bây giờ?
 
 Cài đặt của bạn sẽ không bị xóa.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Cài đặt thất bại:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Cài đặt thất bại:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Gỡ cài đặt</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Gỡ cài đặt KillerScan khỏi máy tính này?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Trình gỡ cài đặt không thể yêu cầu quyền quản trị:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Trình gỡ cài đặt không thể yêu cầu quyền quản trị:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">Đã gỡ cài đặt KillerScan.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan vẫn đang mở. Hãy đóng mọi cửa sổ KillerScan, rồi chọn Thử lại.</sys:String>
@@ -465,7 +465,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Bỏ các kết quả này?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Kết quả của “Lần quét tạm thời” này không được lưu ở đâu cả. Đổi địa điểm sẽ xóa chúng. Để giữ lại, hãy chọn “Lưu kết quả vào địa điểm”.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Bỏ</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Không thể thiết lập địa điểm, nên KillerScan vẫn dùng thiết bị, các lần quét đã lưu và lịch sử hiện có như trước.&#10;&#10;{0}&#10;&#10;Không có gì bị thay đổi hay xóa. KillerScan sẽ thử lại vào lần khởi động tới.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Không thể thiết lập địa điểm, nên KillerScan vẫn dùng thiết bị, các lần quét đã lưu và lịch sử hiện có như trước.&#10;&#10;{0}&#10;&#10;Không có gì bị thay đổi hay xóa. KillerScan sẽ thử lại vào lần khởi động tới.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Ghi chú (Ctrl+Enter để lưu)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Bộ định tuyến (MAC cổng):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Chưa có. Lưu một lần quét ở đây sẽ ghi nhớ bộ định tuyến của nó.</sys:String>
@@ -475,7 +475,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Bao gồm tên người dùng SSH đã ghi nhớ (mật khẩu không bao giờ được lưu)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Nhập địa điểm...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Đã nhập địa điểm {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Không thể nhập địa điểm. Không có gì được thêm.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Không thể nhập địa điểm. Không có gì được thêm.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Địa điểm KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Cổng mạng của mạng này đã được thấy ở {0}. Chuyển sang địa điểm đó?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Cổng mạng của mạng này đã được thấy ở nhiều địa điểm: {0}. Hãy chọn một địa điểm từ nút Địa điểm.</sys:String>
@@ -682,7 +682,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Xuống một trang</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Sang trái một trang</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Sang phải một trang</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Không thể lưu thay đổi. Các thay đổi vẫn có sẵn trong phiên này. Thử lưu lại?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Không thể lưu thay đổi. Các thay đổi vẫn có sẵn trong phiên này. Thử lưu lại?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Quét chưa hoàn tất</sys:String>
 
     <!-- Scan settings -->

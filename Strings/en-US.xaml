@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Scan History</sys:String>
     <sys:String x:Key="Str_History_Empty">No completed scans yet.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Scan history could not be read. The file was left untouched.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Scan history could not be read, so it is not shown and new scans are not added to it.&#10;&#10;{0}&#10;&#10;The file was left untouched: {1}&#10;Close other KillerScan windows, or move the file aside to start a new history. Try again?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Scan history could not be read, so it is not shown and new scans are not added to it.&#10;&#10;{0}&#10;&#10;The file was left untouched: {1}&#10;Close other KillerScan windows, or move the file aside to start a new history. Try again?</sys:String>
     <sys:String x:Key="Str_History_Change">Change</sys:String>
     <sys:String x:Key="Str_History_Added">Added</sys:String>
     <sys:String x:Key="Str_History_Removed">Missing</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">installation conflict</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan is installed twice. Remove the other per-user copy now?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan is installed twice. Remove the other per-user copy now?
 
 Your settings will not be removed.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan is installed twice. Remove the other all-users copy now?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan is installed twice. Remove the other all-users copy now?
 
 Your settings will not be removed.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Installation failed:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installation failed:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Uninstall</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Uninstall KillerScan from this computer?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Uninstall could not request administrator access:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Uninstall could not request administrator access:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan has been uninstalled.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan is still open. Close every KillerScan window, then choose Try again.</sys:String>
@@ -529,7 +529,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Discard these results?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">These Temporary scan results are not saved anywhere. Changing Location clears them. To keep them, choose Save results to Location instead.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Discard</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Locations could not be set up, so KillerScan is using your existing devices, saved scans and history as before.&#10;&#10;{0}&#10;&#10;Nothing was changed or removed. KillerScan will try again the next time it starts.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Locations could not be set up, so KillerScan is using your existing devices, saved scans and history as before.&#10;&#10;{0}&#10;&#10;Nothing was changed or removed. KillerScan will try again the next time it starts.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notes (Ctrl+Enter saves)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (gateway MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">None yet. Saving a scan here remembers its router.</sys:String>
@@ -539,7 +539,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Include remembered SSH usernames (passwords are never stored)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Import Location...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Imported Location {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">The Location could not be imported. Nothing was added.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">The Location could not be imported. Nothing was added.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan Location</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">This network's gateway was seen in {0}. Switch to that Location?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">This network's gateway was seen in more than one Location: {0}. Pick one from the Location button.</sys:String>
@@ -746,7 +746,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Page down</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Page left</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Page right</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Could not save changes. They are still available for this session. Try saving again?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Could not save changes. They are still available for this session. Try saving again?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Partial scan</sys:String>
 
     <!-- Scan settings -->

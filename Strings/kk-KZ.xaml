@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Сканерлеу тарихы</sys:String>
     <sys:String x:Key="Str_History_Empty">Аяқталған сканерлеулер әлі жоқ.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Сканерлеу тарихын оқу мүмкін болмады. Файл өзгертілмеді.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Сканерлеу тарихын оқу мүмкін болмады, сондықтан ол көрсетілмейді және жаңа сканерлеулер оған қосылмайды.&#10;&#10;{0}&#10;&#10;Файл өзгертілмеді: {1}&#10;Басқа KillerScan терезелерін жабыңыз немесе жаңа тарих бастау үшін файлды басқа жерге жылжытыңыз. Қайталау керек пе?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Сканерлеу тарихын оқу мүмкін болмады, сондықтан ол көрсетілмейді және жаңа сканерлеулер оған қосылмайды.&#10;&#10;{0}&#10;&#10;Файл өзгертілмеді: {1}&#10;Басқа KillerScan терезелерін жабыңыз немесе жаңа тарих бастау үшін файлды басқа жерге жылжытыңыз. Қайталау керек пе?</sys:String>
     <sys:String x:Key="Str_History_Change">Өзгеріс</sys:String>
     <sys:String x:Key="Str_History_Added">Қосылды</sys:String>
     <sys:String x:Key="Str_History_Removed">Жоқ</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">орнату қайшылығы</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan екі рет орнатылған. Басқа пайдаланушылық көшірмені қазір жою керек пе?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan екі рет орнатылған. Басқа пайдаланушылық көшірмені қазір жою керек пе?
 
 Параметрлеріңіз жойылмайды.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan екі рет орнатылған. Барлық пайдаланушыларға арналған басқа көшірмені қазір жою керек пе?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan екі рет орнатылған. Барлық пайдаланушыларға арналған басқа көшірмені қазір жою керек пе?
 
 Параметрлеріңіз жойылмайды.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Орнату сәтсіз:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Орнату сәтсіз:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Орнатуды жою</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan қолданбасын осы компьютерден жою керек пе?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Жою әкімші құқығын сұрай алмады:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Жою әкімші құқығын сұрай алмады:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan жойылды.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan әлі ашық. KillerScan терезелерінің барлығын жауып, содан кейін Қайталау түймесін басыңыз.</sys:String>
@@ -527,7 +527,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">Бұл нәтижелерді жою керек пе?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Бұл «Уақытша сканерлеу» нәтижелері ешқайда сақталмаған. Локацияны ауыстырсаңыз, олар өшіріледі. Оларды сақтап қалу үшін оның орнына «Нәтижелерді Локацияға сақтау» тармағын таңдаңыз.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Жою</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Локацияларды орнату мүмкін болмады, сондықтан KillerScan бұрынғыдай бар құрылғыларыңызды, сақталған сканерлеулерді және тарихты пайдаланады.&#10;&#10;{0}&#10;&#10;Ештеңе өзгертілген немесе жойылған жоқ. KillerScan келесі іске қосылғанда қайта әрекет етеді.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Локацияларды орнату мүмкін болмады, сондықтан KillerScan бұрынғыдай бар құрылғыларыңызды, сақталған сканерлеулерді және тарихты пайдаланады.&#10;&#10;{0}&#10;&#10;Ештеңе өзгертілген немесе жойылған жоқ. KillerScan келесі іске қосылғанда қайта әрекет етеді.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Жазбалар (Ctrl+Enter сақтайды)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Маршрутизатор (шлюз MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Әзірге жоқ. Мұнда сканерлеуді сақтасаңыз, оның маршрутизаторы есте сақталады.</sys:String>
@@ -537,7 +537,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">Есте сақталған SSH пайдаланушы аттарын қосу (құпиясөздер ешқашан сақталмайды)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Локацияны импорттау...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">{0} Локациясы импортталды.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Локацияны импорттау мүмкін болмады. Ештеңе қосылған жоқ.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Локацияны импорттау мүмкін болмады. Ештеңе қосылған жоқ.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan Локациясы</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Бұл желінің шлюзі {0} ішінде байқалған. Сол Локацияға ауысу керек пе?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Бұл желінің шлюзі бірнеше Локацияда байқалған: {0}. Локация түймесінен біреуін таңдаңыз.</sys:String>
@@ -743,7 +743,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">Бір бет төмен</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Бір бет солға</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Бір бет оңға</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Өзгерістерді сақтау мүмкін болмады. Олар осы сеанс кезінде қолжетімді болып қалады. Қайта сақтап көресіз бе?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Өзгерістерді сақтау мүмкін болмады. Олар осы сеанс кезінде қолжетімді болып қалады. Қайта сақтап көресіз бе?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Ішінара сканерлеу</sys:String>
 
     <!-- Scan settings -->

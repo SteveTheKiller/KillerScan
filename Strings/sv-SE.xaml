@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Skanningshistorik</sys:String>
     <sys:String x:Key="Str_History_Empty">Inga slutförda skanningar än.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Skanningshistoriken kunde inte läsas. Filen lämnades orörd.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Skanningshistoriken kunde inte läsas, så den visas inte och nya skanningar läggs inte till i den.&#10;&#10;{0}&#10;&#10;Filen lämnades orörd: {1}&#10;Stäng andra KillerScan-fönster, eller flytta undan filen för att börja en ny historik. Försöka igen?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Skanningshistoriken kunde inte läsas, så den visas inte och nya skanningar läggs inte till i den.&#10;&#10;{0}&#10;&#10;Filen lämnades orörd: {1}&#10;Stäng andra KillerScan-fönster, eller flytta undan filen för att börja en ny historik. Försöka igen?</sys:String>
     <sys:String x:Key="Str_History_Change">Ändring</sys:String>
     <sys:String x:Key="Str_History_Added">Tillagd</sys:String>
     <sys:String x:Key="Str_History_Removed">Saknas</sys:String>
@@ -353,16 +353,16 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">installationskonflikt</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för den aktuella användaren nu?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för den aktuella användaren nu?
 
 Dina inställningar tas inte bort.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för alla användare nu?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan är installerat två gånger. Vill du ta bort den andra kopian för alla användare nu?
 
 Dina inställningar tas inte bort.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Installationen misslyckades:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installationen misslyckades:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Avinstallera</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Vill du avinstallera KillerScan från den här datorn?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Avinstallationen kunde inte begära administratörsåtkomst:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Avinstallationen kunde inte begära administratörsåtkomst:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan har avinstallerats.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan är fortfarande öppet. Stäng alla KillerScan-fönster och välj sedan Försök igen.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Försök igen</sys:String>
@@ -527,7 +527,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Vill du förkasta de här resultaten?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">De här resultaten från Tillfällig skanning är inte sparade någonstans. Om du byter plats rensas de. Välj Spara resultat på plats i stället om du vill behålla dem.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Förkasta</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Platser kunde inte konfigureras, så KillerScan använder dina befintliga enheter, sparade skanningar och historik som tidigare.&#10;&#10;{0}&#10;&#10;Inget ändrades eller togs bort. KillerScan försöker igen nästa gång appen startar.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Platser kunde inte konfigureras, så KillerScan använder dina befintliga enheter, sparade skanningar och historik som tidigare.&#10;&#10;{0}&#10;&#10;Inget ändrades eller togs bort. KillerScan försöker igen nästa gång appen startar.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Anteckningar (Ctrl+Enter sparar)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (gatewayns MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Ingen än. När en skanning sparas här kommer platsen ihåg dess router.</sys:String>
@@ -537,7 +537,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Ta med sparade SSH-användarnamn (lösenord sparas aldrig)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importera plats...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Platsen {0} importerades.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Platsen kunde inte importeras. Inget lades till.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Platsen kunde inte importeras. Inget lades till.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan-plats</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Det här nätverkets gateway har setts i {0}. Vill du byta till den platsen?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Det här nätverkets gateway har setts i mer än en plats: {0}. Välj en med platsknappen.</sys:String>
@@ -743,7 +743,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Sida ned</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Sida åt vänster</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Sida åt höger</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Det gick inte att spara ändringarna. De finns kvar under den här sessionen. Vill du försöka spara igen?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Det gick inte att spara ändringarna. De finns kvar under den här sessionen. Vill du försöka spara igen?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Delvis skanning</sys:String>
 
     <!-- Scan settings -->

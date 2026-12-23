@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">Historique des analyses</sys:String>
     <sys:String x:Key="Str_History_Empty">Aucune analyse terminée.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">L’historique des analyses n’a pas pu être lu. Le fichier n’a pas été modifié.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">L’historique des analyses n’a pas pu être lu : il n’est donc pas affiché et les nouvelles analyses n’y sont pas ajoutées.&#10;&#10;{0}&#10;&#10;Le fichier n’a pas été modifié : {1}&#10;Fermez les autres fenêtres KillerScan ou déplacez le fichier pour commencer un nouvel historique. Réessayer ?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">L’historique des analyses n’a pas pu être lu : il n’est donc pas affiché et les nouvelles analyses n’y sont pas ajoutées.&#10;&#10;{0}&#10;&#10;Le fichier n’a pas été modifié : {1}&#10;Fermez les autres fenêtres KillerScan ou déplacez le fichier pour commencer un nouvel historique. Réessayer ?</sys:String>
     <sys:String x:Key="Str_History_Change">Modification</sys:String>
     <sys:String x:Key="Str_History_Added">Ajouté</sys:String>
     <sys:String x:Key="Str_History_Removed">Absent</sys:String>
@@ -336,17 +336,17 @@
     <sys:String x:Key="Str_Kb_Redo">Rétablir</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Toujours rechercher les mises à jour au démarrage</sys:String>
     <sys:String x:Key="Str_Conflict_Title">conflit d'installation</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan est installé deux fois. Supprimer maintenant l'autre copie par utilisateur ?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan est installé deux fois. Supprimer maintenant l'autre copie par utilisateur ?
 
 Vos paramètres ne seront pas supprimés.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan est installé deux fois. Supprimer maintenant l'autre copie pour tous les utilisateurs ?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan est installé deux fois. Supprimer maintenant l'autre copie pour tous les utilisateurs ?
 
 Vos paramètres ne seront pas supprimés.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Échec de l'installation :
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Échec de l'installation :
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Désinstallation</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Désinstaller KillerScan de cet ordinateur ?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">La désinstallation n'a pas pu demander les droits d'administrateur :
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">La désinstallation n'a pas pu demander les droits d'administrateur :
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan a été désinstallé.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan est toujours ouvert. Fermez toutes les fenêtres de KillerScan, puis choisissez Réessayer.</sys:String>
@@ -485,7 +485,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Abandonner ces résultats ?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Les résultats de cette « Analyse temporaire » ne sont enregistrés nulle part. Changer de Site les efface. Pour les conserver, choisissez plutôt « Enregistrer les résultats dans le Site ».</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Abandonner</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Les Sites n’ont pas pu être configurés, KillerScan utilise donc vos appareils, analyses enregistrées et historique existants comme avant.&#10;&#10;{0}&#10;&#10;Rien n’a été modifié ni supprimé. KillerScan réessaiera au prochain démarrage.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Les Sites n’ont pas pu être configurés, KillerScan utilise donc vos appareils, analyses enregistrées et historique existants comme avant.&#10;&#10;{0}&#10;&#10;Rien n’a été modifié ni supprimé. KillerScan réessaiera au prochain démarrage.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notes (Ctrl+Enter pour enregistrer)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Routeur (MAC de la passerelle) :</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Aucun pour l’instant. Enregistrer une analyse ici mémorise son routeur.</sys:String>
@@ -495,7 +495,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Inclure les noms d’utilisateur SSH mémorisés (les mots de passe ne sont jamais stockés)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importer un Site...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Site {0} importé.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Le Site n’a pas pu être importé. Rien n’a été ajouté.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Le Site n’a pas pu être importé. Rien n’a été ajouté.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Site KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">La passerelle de ce réseau a déjà été vue dans {0}. Basculer vers ce Site ?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">La passerelle de ce réseau a été vue dans plusieurs Sites : {0}. Choisissez-en un avec le bouton Site.</sys:String>
@@ -701,7 +701,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Page vers le bas</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Page vers la gauche</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Page vers la droite</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Impossible d’enregistrer les modifications. Elles restent disponibles pendant cette session. Réessayer de les enregistrer ?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Impossible d’enregistrer les modifications. Elles restent disponibles pendant cette session. Réessayer de les enregistrer ?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Analyse partielle</sys:String>
 
     <!-- Scan settings -->

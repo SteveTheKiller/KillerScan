@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">تاریخچه اسکن</sys:String>
     <sys:String x:Key="Str_History_Empty">هنوز اسکن کاملی انجام نشده است.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">تاریخچه اسکن خوانده نشد. فایل دست‌نخورده ماند.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">تاریخچه اسکن خوانده نشد، بنابراین نمایش داده نمی‌شود و اسکن‌های جدید به آن افزوده نمی‌شوند.&#10;&#10;{0}&#10;&#10;فایل دست‌نخورده ماند: {1}&#10;پنجره‌های دیگر KillerScan را ببندید یا فایل را جابه‌جا کنید تا تاریخچه جدیدی شروع شود. دوباره تلاش شود؟</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">تاریخچه اسکن خوانده نشد، بنابراین نمایش داده نمی‌شود و اسکن‌های جدید به آن افزوده نمی‌شوند.&#10;&#10;{0}&#10;&#10;فایل دست‌نخورده ماند: {1}&#10;پنجره‌های دیگر KillerScan را ببندید یا فایل را جابه‌جا کنید تا تاریخچه جدیدی شروع شود. دوباره تلاش شود؟</sys:String>
     <sys:String x:Key="Str_History_Change">تغییر</sys:String>
     <sys:String x:Key="Str_History_Added">افزوده‌شده</sys:String>
     <sys:String x:Key="Str_History_Removed">موجود نیست</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">تداخل نصب</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan دو بار نصب شده است. نسخه کاربری دیگر اکنون حذف شود؟
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan دو بار نصب شده است. نسخه کاربری دیگر اکنون حذف شود؟
 
 تنظیمات شما حذف نخواهد شد.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan دو بار نصب شده است. نسخه همه‌کاربران دیگر اکنون حذف شود؟
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan دو بار نصب شده است. نسخه همه‌کاربران دیگر اکنون حذف شود؟
 
 تنظیمات شما حذف نخواهد شد.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">نصب ناموفق بود:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">نصب ناموفق بود:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">حذف نصب</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan از این رایانه حذف نصب شود؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">حذف نصب نتوانست دسترسی مدیر را درخواست کند:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">حذف نصب نتوانست دسترسی مدیر را درخواست کند:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan حذف نصب شد.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan هنوز باز است. همه پنجره‌های KillerScan را ببندید، سپس «تلاش دوباره» را انتخاب کنید.</sys:String>
@@ -529,7 +529,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">این نتایج دور انداخته شوند؟</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">نتایج این اسکن موقت در هیچ جا ذخیره نشده‌اند. تغییر مکان آن‌ها را پاک می‌کند. برای نگه داشتن آن‌ها، به‌جای آن «ذخیره نتایج در مکان» را انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">دور انداختن</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">مکان‌ها راه‌اندازی نشدند، بنابراین KillerScan مانند قبل از دستگاه‌ها، اسکن‌های ذخیره‌شده و تاریخچه موجود شما استفاده می‌کند.&#10;&#10;{0}&#10;&#10;چیزی تغییر نکرد یا حذف نشد. KillerScan دفعه بعد که شروع شود دوباره تلاش می‌کند.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">مکان‌ها راه‌اندازی نشدند، بنابراین KillerScan مانند قبل از دستگاه‌ها، اسکن‌های ذخیره‌شده و تاریخچه موجود شما استفاده می‌کند.&#10;&#10;{0}&#10;&#10;چیزی تغییر نکرد یا حذف نشد. KillerScan دفعه بعد که شروع شود دوباره تلاش می‌کند.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">یادداشت‌ها (Ctrl+Enter ذخیره می‌کند)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">روتر (MAC دروازه):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">هنوز هیچ. با ذخیره یک اسکن در اینجا، روتر آن به خاطر سپرده می‌شود.</sys:String>
@@ -539,7 +539,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">شامل نام‌های کاربری SSH به‌خاطرسپرده‌شده (گذرواژه‌ها هرگز ذخیره نمی‌شوند)</sys:String>
     <sys:String x:Key="Str_Loc_Import">درون‌ریزی مکان...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">مکان {0} درون‌ریزی شد.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">مکان درون‌ریزی نشد. چیزی افزوده نشد.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">مکان درون‌ریزی نشد. چیزی افزوده نشد.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">مکان KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">دروازه این شبکه در {0} دیده شده بود. به آن مکان بروید؟</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">دروازه این شبکه در بیش از یک مکان دیده شده بود: {0}. یکی را از دکمه مکان انتخاب کنید.</sys:String>
@@ -745,7 +745,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">صفحه پایین</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">صفحه چپ</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">صفحه راست</sys:String>
-    <sys:String x:Key="Str_SaveFailed">ذخیره تغییرات ممکن نشد. آن‌ها همچنان برای این نشست در دسترس‌اند. دوباره ذخیره شود؟&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">ذخیره تغییرات ممکن نشد. آن‌ها همچنان برای این نشست در دسترس‌اند. دوباره ذخیره شود؟&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">اسکن ناقص</sys:String>
 
     <!-- Scan settings -->

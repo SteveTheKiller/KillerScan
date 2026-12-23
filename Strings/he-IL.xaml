@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">היסטוריית סריקות</sys:String>
     <sys:String x:Key="Str_History_Empty">עדיין אין סריקות שהסתיימו.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">לא ניתן היה לקרוא את היסטוריית הסריקות. הקובץ לא שונה.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">לא ניתן היה לקרוא את היסטוריית הסריקות, ולכן היא לא מוצגת וסריקות חדשות לא נוספות אליה.&#10;&#10;{0}&#10;&#10;הקובץ לא שונה: {1}&#10;סגרו חלונות KillerScan אחרים, או העבירו את הקובץ הצידה כדי להתחיל היסטוריה חדשה. לנסות שוב?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">לא ניתן היה לקרוא את היסטוריית הסריקות, ולכן היא לא מוצגת וסריקות חדשות לא נוספות אליה.&#10;&#10;{0}&#10;&#10;הקובץ לא שונה: {1}&#10;סגרו חלונות KillerScan אחרים, או העבירו את הקובץ הצידה כדי להתחיל היסטוריה חדשה. לנסות שוב?</sys:String>
     <sys:String x:Key="Str_History_Change">שינוי</sys:String>
     <sys:String x:Key="Str_History_Added">נוסף</sys:String>
     <sys:String x:Key="Str_History_Removed">חסר</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">התנגשות התקנות</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן למשתמש יחיד?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן למשתמש יחיד?
 
 ההגדרות שלך לא יימחקו.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן לכל המשתמשים?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan מותקן פעמיים. להסיר כעת את העותק האחר שמותקן לכל המשתמשים?
 
 ההגדרות שלך לא יימחקו.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">ההתקנה נכשלה:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">ההתקנה נכשלה:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">הסרת התקנה</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">להסיר את KillerScan מהמחשב הזה?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">הסרת ההתקנה לא הצליחה לבקש הרשאת מנהל:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">הסרת ההתקנה לא הצליחה לבקש הרשאת מנהל:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan הוסר.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan עדיין פתוח. סגרו את כל חלונות KillerScan ואז בחרו בנסיון חוזר.</sys:String>
@@ -529,7 +529,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">להשליך את התוצאות האלה?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">תוצאות הסריקה הזמנית האלה לא נשמרות בשום מקום. החלפת מיקום תנקה אותן. כדי לשמור אותן, בחרו במקום זאת בשמירת תוצאות במיקום.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">השלכה</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">לא ניתן היה להגדיר מיקומים, ולכן KillerScan משתמש במכשירים, בסריקות השמורות ובהיסטוריה הקיימים שלך כמו קודם.&#10;&#10;{0}&#10;&#10;דבר לא שונה ולא הוסר. KillerScan ינסה שוב בהפעלה הבאה.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">לא ניתן היה להגדיר מיקומים, ולכן KillerScan משתמש במכשירים, בסריקות השמורות ובהיסטוריה הקיימים שלך כמו קודם.&#10;&#10;{0}&#10;&#10;דבר לא שונה ולא הוסר. KillerScan ינסה שוב בהפעלה הבאה.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">הערות (Ctrl+Enter שומר)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">נתב (MAC של השער):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">עדיין אין. שמירת סריקה כאן תזכור את הנתב שלה.</sys:String>
@@ -539,7 +539,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">לכלול שמות משתמש SSH שנשמרו (סיסמאות אינן נשמרות לעולם)</sys:String>
     <sys:String x:Key="Str_Loc_Import">ייבוא מיקום...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">המיקום {0} יובא.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">לא ניתן היה לייבא את המיקום. דבר לא נוסף.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">לא ניתן היה לייבא את המיקום. דבר לא נוסף.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">מיקום KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">השער של הרשת הזו נראה ב-{0}. לעבור למיקום הזה?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">השער של הרשת הזו נראה ביותר ממיקום אחד: {0}. בחרו אחד מכפתור המיקום.</sys:String>
@@ -745,7 +745,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">עמוד למטה</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">עמוד שמאלה</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">עמוד ימינה</sys:String>
-    <sys:String x:Key="Str_SaveFailed">לא ניתן היה לשמור את השינויים. הם עדיין זמינים בהפעלה הזו. לנסות לשמור שוב?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">לא ניתן היה לשמור את השינויים. הם עדיין זמינים בהפעלה הזו. לנסות לשמור שוב?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">סריקה חלקית</sys:String>
 
     <!-- Scan settings -->

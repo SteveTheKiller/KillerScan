@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Історія сканувань</sys:String>
     <sys:String x:Key="Str_History_Empty">Завершених сканувань ще немає.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Не вдалося прочитати історію сканування. Файл не змінено.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Не вдалося прочитати історію сканування, тому вона не відображається, а нові сканування до неї не додаються.&#10;&#10;{0}&#10;&#10;Файл не змінено: {1}&#10;Закрийте інші вікна KillerScan або перемістіть файл, щоб почати нову історію. Спробувати ще раз?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Не вдалося прочитати історію сканування, тому вона не відображається, а нові сканування до неї не додаються.&#10;&#10;{0}&#10;&#10;Файл не змінено: {1}&#10;Закрийте інші вікна KillerScan або перемістіть файл, щоб почати нову історію. Спробувати ще раз?</sys:String>
     <sys:String x:Key="Str_History_Change">Зміна</sys:String>
     <sys:String x:Key="Str_History_Added">Додано</sys:String>
     <sys:String x:Key="Str_History_Removed">Зникло</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">конфлікт установлення</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan установлено двічі. Видалити іншу копію для окремого користувача зараз?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan установлено двічі. Видалити іншу копію для окремого користувача зараз?
 
 Ваші налаштування не буде видалено.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan установлено двічі. Видалити іншу копію для всіх користувачів зараз?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan установлено двічі. Видалити іншу копію для всіх користувачів зараз?
 
 Ваші налаштування не буде видалено.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Не вдалося установити:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Не вдалося установити:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Видалення</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Видалити KillerScan із цього комп'ютера?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Не вдалося запросити доступ адміністратора для видалення:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Не вдалося запросити доступ адміністратора для видалення:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan видалено.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan досі відкрито. Закрийте всі вікна KillerScan, потім виберіть Повторити.</sys:String>
@@ -527,7 +527,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">Відкинути ці результати?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Результати режиму «Тимчасове сканування» ніде не зберігаються. Зміна локації очистить їх. Щоб зберегти їх, виберіть натомість «Зберегти результати в локацію».</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Відкинути</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Не вдалося налаштувати локації, тому KillerScan використовує ваші наявні пристрої, збережені сканування та історію, як і раніше.&#10;&#10;{0}&#10;&#10;Нічого не змінено й не видалено. KillerScan спробує знову під час наступного запуску.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Не вдалося налаштувати локації, тому KillerScan використовує ваші наявні пристрої, збережені сканування та історію, як і раніше.&#10;&#10;{0}&#10;&#10;Нічого не змінено й не видалено. KillerScan спробує знову під час наступного запуску.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Нотатки (Ctrl+Enter зберігає)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Маршрутизатор (MAC шлюзу):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Поки немає. Збереження сканування тут запам’ятає його маршрутизатор.</sys:String>
@@ -537,7 +537,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">Включити запам'ятовані імена користувачів SSH (паролі ніколи не зберігаються)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Імпортувати локацію...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Локацію {0} імпортовано.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Не вдалося імпортувати локацію. Нічого не додано.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Не вдалося імпортувати локацію. Нічого не додано.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Локація KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Шлюз цієї мережі вже бачили в локації {0}. Перейти до цієї локації?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Шлюз цієї мережі бачили в кількох локаціях: {0}. Виберіть одну за допомогою кнопки «Локація».</sys:String>
@@ -743,7 +743,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">На сторінку вниз</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">На сторінку ліворуч</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">На сторінку праворуч</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Не вдалося зберегти зміни. Вони залишаються доступними в цьому сеансі. Спробувати зберегти ще раз?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Не вдалося зберегти зміни. Вони залишаються доступними в цьому сеансі. Спробувати зберегти ще раз?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Неповне сканування</sys:String>
 
     <!-- Scan settings -->

@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Riwayat Pemindaian</sys:String>
     <sys:String x:Key="Str_History_Empty">Belum ada pemindaian yang selesai.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Riwayat pemindaian tidak dapat dibaca. File dibiarkan apa adanya.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Riwayat pemindaian tidak dapat dibaca, jadi tidak ditampilkan dan pemindaian baru tidak ditambahkan ke dalamnya.&#10;&#10;{0}&#10;&#10;File dibiarkan apa adanya: {1}&#10;Tutup jendela KillerScan lainnya, atau pindahkan file itu untuk memulai riwayat baru. Coba lagi?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Riwayat pemindaian tidak dapat dibaca, jadi tidak ditampilkan dan pemindaian baru tidak ditambahkan ke dalamnya.&#10;&#10;{0}&#10;&#10;File dibiarkan apa adanya: {1}&#10;Tutup jendela KillerScan lainnya, atau pindahkan file itu untuk memulai riwayat baru. Coba lagi?</sys:String>
     <sys:String x:Key="Str_History_Change">Perubahan</sys:String>
     <sys:String x:Key="Str_History_Added">Ditambahkan</sys:String>
     <sys:String x:Key="Str_History_Removed">Hilang</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">konflik penginstalan</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan terinstal dua kali. Hapus salinan per pengguna yang lain sekarang?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan terinstal dua kali. Hapus salinan per pengguna yang lain sekarang?
 
 Pengaturan Anda tidak akan dihapus.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan terinstal dua kali. Hapus salinan semua pengguna yang lain sekarang?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan terinstal dua kali. Hapus salinan semua pengguna yang lain sekarang?
 
 Pengaturan Anda tidak akan dihapus.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Penginstalan gagal:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Penginstalan gagal:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Copot</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Copot KillerScan dari komputer ini?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Pencopotan tidak dapat meminta akses administrator:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Pencopotan tidak dapat meminta akses administrator:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan telah dicopot.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan masih terbuka. Tutup semua jendela KillerScan, lalu pilih Coba lagi.</sys:String>
@@ -529,7 +529,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Buang hasil ini?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Hasil Pemindaian sementara ini tidak disimpan di mana pun. Mengganti Lokasi akan menghapusnya. Untuk menyimpannya, pilih Simpan hasil ke Lokasi.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Buang</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Lokasi tidak dapat disiapkan, jadi KillerScan menggunakan perangkat, pemindaian tersimpan, dan riwayat Anda yang ada seperti sebelumnya.&#10;&#10;{0}&#10;&#10;Tidak ada yang diubah atau dihapus. KillerScan akan mencoba lagi saat dimulai berikutnya.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Lokasi tidak dapat disiapkan, jadi KillerScan menggunakan perangkat, pemindaian tersimpan, dan riwayat Anda yang ada seperti sebelumnya.&#10;&#10;{0}&#10;&#10;Tidak ada yang diubah atau dihapus. KillerScan akan mencoba lagi saat dimulai berikutnya.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Catatan (Ctrl+Enter untuk menyimpan)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC gateway):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Belum ada. Menyimpan pemindaian di sini akan mengingat router-nya.</sys:String>
@@ -539,7 +539,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Sertakan nama pengguna SSH yang diingat (kata sandi tidak pernah disimpan)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Impor Lokasi...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Lokasi {0} diimpor.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Lokasi tidak dapat diimpor. Tidak ada yang ditambahkan.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Lokasi tidak dapat diimpor. Tidak ada yang ditambahkan.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Lokasi KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Gateway jaringan ini pernah terlihat di {0}. Beralih ke Lokasi itu?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Gateway jaringan ini pernah terlihat di lebih dari satu Lokasi: {0}. Pilih salah satu dari tombol Lokasi.</sys:String>
@@ -745,7 +745,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Halaman ke bawah</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Halaman ke kiri</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Halaman ke kanan</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Tidak dapat menyimpan perubahan. Perubahan masih tersedia selama sesi ini. Coba simpan lagi?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Tidak dapat menyimpan perubahan. Perubahan masih tersedia selama sesi ini. Coba simpan lagi?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Pemindaian sebagian</sys:String>
 
     <!-- Scan settings -->

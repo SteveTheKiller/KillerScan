@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">سجل الفحص</sys:String>
     <sys:String x:Key="Str_History_Empty">لا توجد عمليات فحص مكتملة بعد.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">تعذرت قراءة سجل الفحص. تُرك الملف دون تغيير.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">تعذرت قراءة سجل الفحص، لذلك لا يُعرض ولا تُضاف إليه عمليات الفحص الجديدة.&#10;&#10;{0}&#10;&#10;تُرك الملف دون تغيير: {1}&#10;أغلق نوافذ KillerScan الأخرى، أو انقل الملف جانبًا لبدء سجل جديد. هل تريد المحاولة مرة أخرى؟</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">تعذرت قراءة سجل الفحص، لذلك لا يُعرض ولا تُضاف إليه عمليات الفحص الجديدة.&#10;&#10;{0}&#10;&#10;تُرك الملف دون تغيير: {1}&#10;أغلق نوافذ KillerScan الأخرى، أو انقل الملف جانبًا لبدء سجل جديد. هل تريد المحاولة مرة أخرى؟</sys:String>
     <sys:String x:Key="Str_History_Change">التغيير</sys:String>
     <sys:String x:Key="Str_History_Added">تمت الإضافة</sys:String>
     <sys:String x:Key="Str_History_Removed">مفقود</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">تعارض في التثبيت</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بالمستخدم الآن؟
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بالمستخدم الآن؟
 
 لن تتم إزالة إعداداتك.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بكل المستخدمين الآن؟
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan مثبّت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بكل المستخدمين الآن؟
 
 لن تتم إزالة إعداداتك.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">فشل التثبيت:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">فشل التثبيت:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">إلغاء التثبيت</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">هل تريد إلغاء تثبيت KillerScan من هذا الكمبيوتر؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">تعذر طلب وصول المسؤول لإلغاء التثبيت:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">تعذر طلب وصول المسؤول لإلغاء التثبيت:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">تم إلغاء تثبيت KillerScan.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">لا يزال KillerScan مفتوحًا. أغلق كل نوافذ KillerScan، ثم اختر إعادة المحاولة.</sys:String>
@@ -529,7 +529,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">هل تريد تجاهل هذه النتائج؟</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">نتائج الفحص المؤقت هذه غير محفوظة في أي مكان. سيؤدي تغيير الموقع إلى مسحها. للاحتفاظ بها، اختر حفظ النتائج في الموقع بدلًا من ذلك.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">تجاهل</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">تعذر إعداد المواقع، لذلك يستخدم KillerScan أجهزتك وعمليات الفحص المحفوظة والسجل الحالية كما كانت.&#10;&#10;{0}&#10;&#10;لم يتغير أو يُزل أي شيء. سيحاول KillerScan مرة أخرى عند بدء التشغيل التالي.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">تعذر إعداد المواقع، لذلك يستخدم KillerScan أجهزتك وعمليات الفحص المحفوظة والسجل الحالية كما كانت.&#10;&#10;{0}&#10;&#10;لم يتغير أو يُزل أي شيء. سيحاول KillerScan مرة أخرى عند بدء التشغيل التالي.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">ملاحظات (Ctrl+Enter للحفظ)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">الراوتر (عنوان MAC للبوابة):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">لا يوجد بعد. يؤدي حفظ فحص هنا إلى تذكّر الراوتر الخاص به.</sys:String>
@@ -539,7 +539,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">تضمين أسماء مستخدمي SSH المحفوظة (لا تُخزَّن كلمات المرور أبدًا)</sys:String>
     <sys:String x:Key="Str_Loc_Import">استيراد موقع...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">تم استيراد الموقع {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">تعذر استيراد الموقع. لم تتم إضافة أي شيء.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">تعذر استيراد الموقع. لم تتم إضافة أي شيء.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">موقع KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">شوهدت بوابة هذه الشبكة في {0}. هل تريد التبديل إلى ذلك الموقع؟</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">شوهدت بوابة هذه الشبكة في أكثر من موقع: {0}. اختر واحدًا من زر الموقع.</sys:String>
@@ -745,7 +745,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">صفحة لأسفل</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">صفحة لليسار</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">صفحة لليمين</sys:String>
-    <sys:String x:Key="Str_SaveFailed">تعذر حفظ التغييرات. لا تزال متاحة خلال هذه الجلسة. هل تريد محاولة الحفظ مرة أخرى؟&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">تعذر حفظ التغييرات. لا تزال متاحة خلال هذه الجلسة. هل تريد محاولة الحفظ مرة أخرى؟&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">فحص جزئي</sys:String>
 
     <!-- Scan settings -->

@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">स्कैन इतिहास</sys:String>
     <sys:String x:Key="Str_History_Empty">अभी तक कोई स्कैन पूरा नहीं हुआ।</sys:String>
     <sys:String x:Key="Str_History_Unreadable">स्कैन इतिहास पढ़ा नहीं जा सका। फ़ाइल को जैसा था वैसा ही छोड़ दिया गया।</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">स्कैन इतिहास पढ़ा नहीं जा सका, इसलिए वह दिखाया नहीं जा रहा और नए स्कैन उसमें जोड़े नहीं जा रहे।&#10;&#10;{0}&#10;&#10;फ़ाइल को जैसा था वैसा ही छोड़ दिया गया: {1}&#10;KillerScan की दूसरी विंडो बंद करें, या नया इतिहास शुरू करने के लिए फ़ाइल को दूसरी जगह रख दें। दोबारा कोशिश करें?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">स्कैन इतिहास पढ़ा नहीं जा सका, इसलिए वह दिखाया नहीं जा रहा और नए स्कैन उसमें जोड़े नहीं जा रहे।&#10;&#10;{0}&#10;&#10;फ़ाइल को जैसा था वैसा ही छोड़ दिया गया: {1}&#10;KillerScan की दूसरी विंडो बंद करें, या नया इतिहास शुरू करने के लिए फ़ाइल को दूसरी जगह रख दें। दोबारा कोशिश करें?</sys:String>
     <sys:String x:Key="Str_History_Change">बदलाव</sys:String>
     <sys:String x:Key="Str_History_Added">जोड़ा गया</sys:String>
     <sys:String x:Key="Str_History_Removed">गायब</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">इंस्टॉलेशन टकराव</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (केवल इस उपयोगकर्ता की) अभी हटाएँ?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (केवल इस उपयोगकर्ता की) अभी हटाएँ?
 
 आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (सभी उपयोगकर्ताओं की) अभी हटाएँ?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan दो बार इंस्टॉल है। दूसरी प्रति (सभी उपयोगकर्ताओं की) अभी हटाएँ?
 
 आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
-    <sys:String x:Key="Str_Install_Failed">इंस्टॉलेशन विफल रहा:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">इंस्टॉलेशन विफल रहा:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">अनइंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan को इस कंप्यूटर से अनइंस्टॉल करें?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">अनइंस्टॉल व्यवस्थापक पहुँच का अनुरोध नहीं कर सका:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">अनइंस्टॉल व्यवस्थापक पहुँच का अनुरोध नहीं कर सका:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan अनइंस्टॉल हो गया है।</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan अभी खुला है। KillerScan की हर विंडो बंद करें, फिर दोबारा कोशिश करें चुनें।</sys:String>
@@ -529,7 +529,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">ये नतीजे छोड़ दें?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">अस्थायी स्कैन के ये नतीजे कहीं सहेजे नहीं गए हैं। स्थान बदलने पर ये साफ़ हो जाते हैं। इन्हें रखने के लिए इसके बजाय स्थान में नतीजे सहेजें चुनें।</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">छोड़ें</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">स्थान सेट नहीं हो सके, इसलिए KillerScan पहले की तरह आपके मौजूदा डिवाइस, सहेजे गए स्कैन और इतिहास इस्तेमाल कर रहा है।&#10;&#10;{0}&#10;&#10;कुछ भी बदला या हटाया नहीं गया। KillerScan अगली बार शुरू होने पर फिर कोशिश करेगा।</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">स्थान सेट नहीं हो सके, इसलिए KillerScan पहले की तरह आपके मौजूदा डिवाइस, सहेजे गए स्कैन और इतिहास इस्तेमाल कर रहा है।&#10;&#10;{0}&#10;&#10;कुछ भी बदला या हटाया नहीं गया। KillerScan अगली बार शुरू होने पर फिर कोशिश करेगा।</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">नोट्स (Ctrl+Enter से सहेजें)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">राउटर (गेटवे MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">अभी कोई नहीं। यहाँ स्कैन सहेजने पर उसका राउटर याद रखा जाता है।</sys:String>
@@ -539,7 +539,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">याद रखे गए SSH उपयोगकर्ता नाम शामिल करें (पासवर्ड कभी सहेजे नहीं जाते)</sys:String>
     <sys:String x:Key="Str_Loc_Import">स्थान आयात करें...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">स्थान {0} आयात किया गया।</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">स्थान आयात नहीं हो सका। कुछ भी जोड़ा नहीं गया।&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">स्थान आयात नहीं हो सका। कुछ भी जोड़ा नहीं गया।&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan स्थान</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">इस नेटवर्क का गेटवे {0} में देखा गया था। उस स्थान पर जाएँ?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">इस नेटवर्क का गेटवे एक से ज़्यादा स्थानों में देखा गया: {0}। स्थान बटन से एक चुनें।</sys:String>
@@ -745,7 +745,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">पृष्ठ नीचे</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">पृष्ठ बाएँ</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">पृष्ठ दाएँ</sys:String>
-    <sys:String x:Key="Str_SaveFailed">बदलाव सहेजे नहीं जा सके। वे इस सत्र के लिए अभी भी उपलब्ध हैं। दोबारा सहेजने की कोशिश करें?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">बदलाव सहेजे नहीं जा सके। वे इस सत्र के लिए अभी भी उपलब्ध हैं। दोबारा सहेजने की कोशिश करें?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">आंशिक स्कैन</sys:String>
 
     <!-- Scan settings -->

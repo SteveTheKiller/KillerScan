@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Vizsgálati előzmények</sys:String>
     <sys:String x:Key="Str_History_Empty">Még nincs befejezett vizsgálat.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">A vizsgálati előzmények nem olvashatók. A fájl változatlan maradt.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">A vizsgálati előzmények nem olvashatók, ezért nem jelennek meg, és az új vizsgálatok nem kerülnek bele.&#10;&#10;{0}&#10;&#10;A fájl változatlan maradt: {1}&#10;Zárja be a többi KillerScan ablakot, vagy helyezze át a fájlt új előzmények indításához. Újrapróbálja?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">A vizsgálati előzmények nem olvashatók, ezért nem jelennek meg, és az új vizsgálatok nem kerülnek bele.&#10;&#10;{0}&#10;&#10;A fájl változatlan maradt: {1}&#10;Zárja be a többi KillerScan ablakot, vagy helyezze át a fájlt új előzmények indításához. Újrapróbálja?</sys:String>
     <sys:String x:Key="Str_History_Change">Változás</sys:String>
     <sys:String x:Key="Str_History_Added">Hozzáadva</sys:String>
     <sys:String x:Key="Str_History_Removed">Hiányzik</sys:String>
@@ -363,17 +363,17 @@
     <sys:String x:Key="Str_Kb_Redo">Újra</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Mindig keressen frissítéseket indításkor</sys:String>
     <sys:String x:Key="Str_Conflict_Title">telepítési ütközés</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">A KillerScan kétszer van telepítve. Eltávolítja most a másik, felhasználói példányt?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">A KillerScan kétszer van telepítve. Eltávolítja most a másik, felhasználói példányt?
 
 A beállítások nem törlődnek.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">A KillerScan kétszer van telepítve. Eltávolítja most a másik, minden felhasználós példányt?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">A KillerScan kétszer van telepítve. Eltávolítja most a másik, minden felhasználós példányt?
 
 A beállítások nem törlődnek.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">A telepítés sikertelen:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">A telepítés sikertelen:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Eltávolítás</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Eltávolítja a KillerScant erről a számítógépről?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">A KillerScan eltávolítva.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">A KillerScan még meg van nyitva. Zárja be a KillerScan összes ablakát, majd kattintson az „Újra” gombra.</sys:String>
@@ -501,7 +501,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Elveti ezeket az eredményeket?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Az „Ideiglenes vizsgálat” eredményei sehol sincsenek elmentve. A Helyszín váltása törli őket. Megtartásukhoz válassza helyette az „Eredmények mentése a Helyszínre” lehetőséget.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Elvetés</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">A Helyszíneket nem sikerült beállítani, ezért a KillerScan a korábbiakhoz hasonlóan a meglévő eszközeit, mentett vizsgálatait és előzményeit használja.&#10;&#10;{0}&#10;&#10;Semmi sem módosult, és semmi sem lett eltávolítva. A KillerScan a következő indításkor újra megpróbálja.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">A Helyszíneket nem sikerült beállítani, ezért a KillerScan a korábbiakhoz hasonlóan a meglévő eszközeit, mentett vizsgálatait és előzményeit használja.&#10;&#10;{0}&#10;&#10;Semmi sem módosult, és semmi sem lett eltávolítva. A KillerScan a következő indításkor újra megpróbálja.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Jegyzetek (Ctrl+Enter: mentés)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (átjáró MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Még nincs. Ha ide mentesz egy vizsgálatot, megjegyzi a routerét.</sys:String>
@@ -511,7 +511,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Megjegyzett SSH-felhasználónevek belefoglalása (jelszavakat soha nem tárol)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Helyszín importálása...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Helyszín importálva: {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">A Helyszínt nem sikerült importálni. Semmi sem lett hozzáadva.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">A Helyszínt nem sikerült importálni. Semmi sem lett hozzáadva.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan Helyszín</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Ennek a hálózatnak az átjárója már szerepelt itt: {0}. Átvált erre a Helyszínre?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Ennek a hálózatnak az átjárója több Helyszínen is szerepelt: {0}. Válasszon egyet a Helyszín gombbal.</sys:String>
@@ -717,7 +717,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Egy oldallal lejjebb</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Egy oldallal balra</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Egy oldallal jobbra</sys:String>
-    <sys:String x:Key="Str_SaveFailed">A módosításokat nem sikerült menteni. Ebben a munkamenetben továbbra is elérhetők. Megpróbálja újra menteni?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">A módosításokat nem sikerült menteni. Ebben a munkamenetben továbbra is elérhetők. Megpróbálja újra menteni?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Részleges vizsgálat</sys:String>
 
     <!-- Scan settings -->

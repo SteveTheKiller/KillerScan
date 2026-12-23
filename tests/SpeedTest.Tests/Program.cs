@@ -178,6 +178,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--cli-watch-deadline" })) { CliWatchDeadlineTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-json" })) { CliJsonTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-history" })) { CliHistoryTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--text-breaks" })) { TextBreakTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--module-path" })) { ModulePathTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--about-signature" })) { AboutSignatureTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--about-update-failure" })) { AboutUpdateFailureTests.Run(); return 0; }

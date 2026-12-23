@@ -39,7 +39,7 @@
     <sys:String x:Key="Str_History_Title">Historie skenování</sys:String>
     <sys:String x:Key="Str_History_Empty">Zatím žádná dokončená skenování.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Historii skenování nelze přečíst. Soubor zůstal beze změny.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Historii skenování nelze přečíst, proto se nezobrazuje a nová skenování se do ní nepřidávají.&#10;&#10;{0}&#10;&#10;Soubor zůstal beze změny: {1}&#10;Zavřete ostatní okna KillerScan nebo soubor přesuňte jinam a začněte novou historii. Zkusit znovu?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Historii skenování nelze přečíst, proto se nezobrazuje a nová skenování se do ní nepřidávají.&#10;&#10;{0}&#10;&#10;Soubor zůstal beze změny: {1}&#10;Zavřete ostatní okna KillerScan nebo soubor přesuňte jinam a začněte novou historii. Zkusit znovu?</sys:String>
     <sys:String x:Key="Str_History_Change">Změna</sys:String>
     <sys:String x:Key="Str_History_Added">Přidáno</sys:String>
     <sys:String x:Key="Str_History_Removed">Chybí</sys:String>
@@ -334,17 +334,17 @@
     <sys:String x:Key="Str_Kb_Redo">Znovu</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Vždy kontrolovat aktualizace při spuštění</sys:String>
     <sys:String x:Key="Str_Conflict_Title">konflikt instalace</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan je nainstalován dvakrát. Odebrat nyní druhou kopii pro tohoto uživatele?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan je nainstalován dvakrát. Odebrat nyní druhou kopii pro tohoto uživatele?
 
 Vaše nastavení nebude odstraněno.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan je nainstalován dvakrát. Odebrat nyní druhou kopii pro všechny uživatele?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan je nainstalován dvakrát. Odebrat nyní druhou kopii pro všechny uživatele?
 
 Vaše nastavení nebude odstraněno.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Instalace selhala:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Instalace selhala:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Odinstalace</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odinstalovat KillerScan z tohoto počítače?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Odinstalace nemohla vyžádat oprávnění správce:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Odinstalace nemohla vyžádat oprávnění správce:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan byl odinstalován.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan je stále otevřený. Zavřete všechna okna KillerScan a potom vyberte Zkusit znovu.</sys:String>
@@ -483,7 +483,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Zahodit tyto výsledky?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Výsledky z režimu „Dočasný sken“ nejsou nikde uloženy. Změnou Lokality se vymažou. Chcete-li je zachovat, zvolte místo toho „Uložit výsledky do Lokality“.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Zahodit</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Lokality se nepodařilo nastavit, proto KillerScan používá vaše stávající zařízení, uložené skeny a historii jako dosud.&#10;&#10;{0}&#10;&#10;Nic nebylo změněno ani odstraněno. KillerScan to zkusí znovu při příštím spuštění.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Lokality se nepodařilo nastavit, proto KillerScan používá vaše stávající zařízení, uložené skeny a historii jako dosud.&#10;&#10;{0}&#10;&#10;Nic nebylo změněno ani odstraněno. KillerScan to zkusí znovu při příštím spuštění.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Poznámky (Ctrl+Enter uloží)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC brány):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Zatím žádný. Uložení skenu sem si zapamatuje jeho router.</sys:String>
@@ -493,7 +493,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Zahrnout zapamatovaná uživatelská jména SSH (hesla se nikdy neukládají)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importovat Lokalitu...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Lokalita {0} importována.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Lokalitu se nepodařilo importovat. Nic nebylo přidáno.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Lokalitu se nepodařilo importovat. Nic nebylo přidáno.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Lokalita KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Brána této sítě už byla zjištěna v Lokalitě {0}. Přepnout na tuto Lokalitu?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Brána této sítě byla zjištěna ve více Lokalitách: {0}. Vyberte jednu tlačítkem Lokalita.</sys:String>
@@ -699,7 +699,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">O stránku dolů</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">O stránku doleva</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">O stránku doprava</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Změny se nepodařilo uložit. V této relaci jsou stále dostupné. Zkusit uložit znovu?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Změny se nepodařilo uložit. V této relaci jsou stále dostupné. Zkusit uložit znovu?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Částečné skenování</sys:String>
 
     <!-- Scan settings -->

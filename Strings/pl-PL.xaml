@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">Historia skanowania</sys:String>
     <sys:String x:Key="Str_History_Empty">Brak ukończonych skanów.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Nie można odczytać historii skanowania. Plik nie został zmieniony.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Nie można odczytać historii skanowania, więc nie jest wyświetlana, a nowe skany nie są do niej dodawane.&#10;&#10;{0}&#10;&#10;Plik nie został zmieniony: {1}&#10;Zamknij inne okna KillerScan lub przenieś plik, aby zacząć nową historię. Spróbować ponownie?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Nie można odczytać historii skanowania, więc nie jest wyświetlana, a nowe skany nie są do niej dodawane.&#10;&#10;{0}&#10;&#10;Plik nie został zmieniony: {1}&#10;Zamknij inne okna KillerScan lub przenieś plik, aby zacząć nową historię. Spróbować ponownie?</sys:String>
     <sys:String x:Key="Str_History_Change">Zmiana</sys:String>
     <sys:String x:Key="Str_History_Added">Dodano</sys:String>
     <sys:String x:Key="Str_History_Removed">Brak</sys:String>
@@ -321,17 +321,17 @@
     <sys:String x:Key="Str_Kb_Redo">Ponów</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Zawsze sprawdzaj aktualizacje przy uruchamianiu</sys:String>
     <sys:String x:Key="Str_Conflict_Title">konflikt instalacji</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan jest zainstalowany dwukrotnie. Usunąć teraz drugą kopię dla tego użytkownika?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan jest zainstalowany dwukrotnie. Usunąć teraz drugą kopię dla tego użytkownika?
 
 Twoje ustawienia nie zostaną usunięte.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan jest zainstalowany dwukrotnie. Usunąć teraz drugą kopię dla wszystkich użytkowników?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan jest zainstalowany dwukrotnie. Usunąć teraz drugą kopię dla wszystkich użytkowników?
 
 Twoje ustawienia nie zostaną usunięte.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Instalacja nie powiodła się:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Instalacja nie powiodła się:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Dezinstalacja</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odinstalować KillerScan z tego komputera?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Dezinstalacja nie mogła uzyskać uprawnień administratora:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Dezinstalacja nie mogła uzyskać uprawnień administratora:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan został odinstalowany.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan jest nadal otwarty. Zamknij wszystkie okna KillerScan, a następnie wybierz Spróbuj ponownie.</sys:String>
@@ -470,7 +470,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Odrzucić te wyniki?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Wyniki z trybu „Skanowanie tymczasowe” nie są nigdzie zapisane. Zmiana Lokalizacji je usunie. Aby je zachować, wybierz zamiast tego „Zapisz wyniki w Lokalizacji”.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Odrzuć</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Nie udało się skonfigurować Lokalizacji, więc KillerScan używa dotychczasowych urządzeń, zapisanych skanów i historii tak jak wcześniej.&#10;&#10;{0}&#10;&#10;Niczego nie zmieniono ani nie usunięto. KillerScan spróbuje ponownie przy następnym uruchomieniu.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Nie udało się skonfigurować Lokalizacji, więc KillerScan używa dotychczasowych urządzeń, zapisanych skanów i historii tak jak wcześniej.&#10;&#10;{0}&#10;&#10;Niczego nie zmieniono ani nie usunięto. KillerScan spróbuje ponownie przy następnym uruchomieniu.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notatki (Ctrl+Enter zapisuje)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC bramy):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Jeszcze brak. Zapisanie tu skanu zapamięta jego router.</sys:String>
@@ -480,7 +480,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Dołącz zapamiętane nazwy użytkowników SSH (hasła nigdy nie są przechowywane)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importuj Lokalizację...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Zaimportowano Lokalizację {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Nie udało się zaimportować Lokalizacji. Niczego nie dodano.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Nie udało się zaimportować Lokalizacji. Niczego nie dodano.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Lokalizacja KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Bramę tej sieci wykryto w Lokalizacji {0}. Przełączyć na tę Lokalizację?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Bramę tej sieci wykryto w więcej niż jednej Lokalizacji: {0}. Wybierz jedną za pomocą przycisku Lokalizacja.</sys:String>
@@ -686,7 +686,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Strona w dół</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Strona w lewo</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Strona w prawo</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Nie udało się zapisać zmian. Nadal są dostępne w tej sesji. Spróbować zapisać ponownie?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Nie udało się zapisać zmian. Nadal są dostępne w tej sesji. Spróbować zapisać ponownie?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Skanowanie częściowe</sys:String>
 
     <!-- Scan settings -->

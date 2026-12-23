@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Skanneloggen</sys:String>
     <sys:String x:Key="Str_History_Empty">Ingen fullførte skanninger ennå.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Skannehistorikken kunne ikke leses. Filen ble ikke endret.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Skannehistorikken kunne ikke leses, så den vises ikke, og nye skanninger legges ikke til.&#10;&#10;{0}&#10;&#10;Filen ble ikke endret: {1}&#10;Lukk andre KillerScan-vinduer, eller flytt filen for å starte en ny historikk. Prøve igjen?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Skannehistorikken kunne ikke leses, så den vises ikke, og nye skanninger legges ikke til.&#10;&#10;{0}&#10;&#10;Filen ble ikke endret: {1}&#10;Lukk andre KillerScan-vinduer, eller flytt filen for å starte en ny historikk. Prøve igjen?</sys:String>
     <sys:String x:Key="Str_History_Change">Endring</sys:String>
     <sys:String x:Key="Str_History_Added">Lagt til</sys:String>
     <sys:String x:Key="Str_History_Removed">Mangler</sys:String>
@@ -353,17 +353,17 @@
     <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
          substituted in: a language that inflects the noun cannot take a drop-in word. -->
     <sys:String x:Key="Str_Conflict_Title">installasjonskonflikt</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan er installert to ganger. Fjerne den andre kopien per bruker nå?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan er installert to ganger. Fjerne den andre kopien per bruker nå?
 
 Innstillingene dine fjernes ikke.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan er installert to ganger. Fjerne den andre kopien for alle brukere nå?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan er installert to ganger. Fjerne den andre kopien for alle brukere nå?
 
 Innstillingene dine fjernes ikke.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Installasjonen mislyktes:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installasjonen mislyktes:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Avinstaller</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Avinstallere KillerScan fra denne datamaskinen?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Avinstalleringen kunne ikke be om administratortilgang:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Avinstalleringen kunne ikke be om administratortilgang:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan er avinstallert.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan er fortsatt åpen. Lukk alle KillerScan-vinduer, og velg deretter Prøv igjen.</sys:String>
@@ -527,7 +527,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Forkaste disse resultatene?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Disse resultatene fra «Midlertidig skanning» er ikke lagret noe sted. Å bytte Lokasjon fjerner dem. For å beholde dem, velg «Lagre resultater i Lokasjonen» i stedet.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Forkast</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Lokasjoner kunne ikke settes opp, så KillerScan bruker eksisterende enheter, lagrede skanninger og skanneloggen som før.&#10;&#10;{0}&#10;&#10;Ingenting ble endret eller fjernet. KillerScan prøver igjen neste gang programmet starter.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Lokasjoner kunne ikke settes opp, så KillerScan bruker eksisterende enheter, lagrede skanninger og skanneloggen som før.&#10;&#10;{0}&#10;&#10;Ingenting ble endret eller fjernet. KillerScan prøver igjen neste gang programmet starter.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notater (Ctrl+Enter lagrer)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Ruter (gateway-MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Ingen ennå. Når du lagrer en skanning her, huskes ruteren.</sys:String>
@@ -537,7 +537,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Ta med lagrede SSH-brukernavn (passord lagres aldri)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importer Lokasjon...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Importerte Lokasjonen {0}.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Lokasjonen kunne ikke importeres. Ingenting ble lagt til.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Lokasjonen kunne ikke importeres. Ingenting ble lagt til.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan Lokasjon</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Gatewayen til dette nettverket er sett i {0}. Bytte til den Lokasjonen?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Gatewayen til dette nettverket er sett i mer enn én Lokasjon: {0}. Velg en fra Lokasjon-knappen.</sys:String>
@@ -743,7 +743,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Side ned</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Side til venstre</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Side til høyre</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Kunne ikke lagre endringene. De er fortsatt tilgjengelige i denne økten. Prøve å lagre på nytt?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Kunne ikke lagre endringene. De er fortsatt tilgjengelige i denne økten. Prøve å lagre på nytt?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Delvis skanning</sys:String>
 
     <!-- Scan settings -->

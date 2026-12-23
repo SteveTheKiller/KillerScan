@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">Cronologia scansioni</sys:String>
     <sys:String x:Key="Str_History_Empty">Nessuna scansione completata.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Impossibile leggere la cronologia delle scansioni. Il file non è stato modificato.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Impossibile leggere la cronologia delle scansioni, quindi non viene mostrata e le nuove scansioni non vengono aggiunte.&#10;&#10;{0}&#10;&#10;Il file non è stato modificato: {1}&#10;Chiudi le altre finestre di KillerScan o sposta il file per iniziare una nuova cronologia. Riprovare?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Impossibile leggere la cronologia delle scansioni, quindi non viene mostrata e le nuove scansioni non vengono aggiunte.&#10;&#10;{0}&#10;&#10;Il file non è stato modificato: {1}&#10;Chiudi le altre finestre di KillerScan o sposta il file per iniziare una nuova cronologia. Riprovare?</sys:String>
     <sys:String x:Key="Str_History_Change">Modifica</sys:String>
     <sys:String x:Key="Str_History_Added">Aggiunto</sys:String>
     <sys:String x:Key="Str_History_Removed">Assente</sys:String>
@@ -363,17 +363,17 @@
     <sys:String x:Key="Str_Kb_Redo">Ripeti</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">All'avvio controlla sempre aggiornamenti</sys:String>
     <sys:String x:Key="Str_Conflict_Title">conflitto di installazione</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan è installato due volte. Rimuovere ora l'altra copia per utente?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan è installato due volte. Rimuovere ora l'altra copia per utente?
 
 Le tue impostazioni non verranno rimosse.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan è installato due volte. Rimuovere ora l'altra copia per tutti gli utenti?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan è installato due volte. Rimuovere ora l'altra copia per tutti gli utenti?
 
 Le tue impostazioni non verranno rimosse.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Installazione non riuscita:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installazione non riuscita:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Disinstalla</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Disinstallare KillerScan da questo computer?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">La disinstallazione non ha potuto richiedere i privilegi di amministratore:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">La disinstallazione non ha potuto richiedere i privilegi di amministratore:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan è stato disinstallato.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan è ancora aperto. Chiudi tutte le finestre di KillerScan, poi scegli Riprova.</sys:String>
@@ -501,7 +501,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Scartare questi risultati?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">I risultati di questa «Scansione temporanea» non vengono salvati da nessuna parte. Cambiare Sede li cancella. Per conservarli, scegli invece «Salva i risultati nella Sede».</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Scarta</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Non è stato possibile configurare le Sedi, quindi KillerScan usa come prima i dispositivi, le scansioni salvate e la cronologia esistenti.&#10;&#10;{0}&#10;&#10;Nulla è stato modificato o rimosso. KillerScan riproverà al prossimo avvio.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Non è stato possibile configurare le Sedi, quindi KillerScan usa come prima i dispositivi, le scansioni salvate e la cronologia esistenti.&#10;&#10;{0}&#10;&#10;Nulla è stato modificato o rimosso. KillerScan riproverà al prossimo avvio.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Note (Ctrl+Enter per salvare)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (MAC del gateway):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Ancora nessuno. Salvare qui una scansione ne memorizza il router.</sys:String>
@@ -511,7 +511,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Includi i nomi utente SSH memorizzati (le password non vengono mai salvate)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importa Sede...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Sede {0} importata.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Impossibile importare la Sede. Non è stato aggiunto nulla.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Impossibile importare la Sede. Non è stato aggiunto nulla.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Sede KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Il gateway di questa rete è stato rilevato in {0}. Passare a quella Sede?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Il gateway di questa rete è stato rilevato in più di una Sede: {0}. Scegline una dal pulsante Sede.</sys:String>
@@ -717,7 +717,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Pagina giù</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Pagina a sinistra</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Pagina a destra</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Impossibile salvare le modifiche. Restano disponibili per questa sessione. Riprovare a salvarle?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Impossibile salvare le modifiche. Restano disponibili per questa sessione. Riprovare a salvarle?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Scansione parziale</sys:String>
 
     <!-- Scan settings -->

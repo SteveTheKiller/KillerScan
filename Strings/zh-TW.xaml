@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">掃描歷史</sys:String>
     <sys:String x:Key="Str_History_Empty">尚無已完成的掃描。</sys:String>
     <sys:String x:Key="Str_History_Unreadable">無法讀取掃描歷程記錄。檔案未經變更。</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">無法讀取掃描歷程記錄，因此不會顯示，新的掃描也不會加入其中。&#10;&#10;{0}&#10;&#10;檔案未經變更：{1}&#10;請關閉其他 KillerScan 視窗，或將檔案移到別處以開始新的歷程記錄。要重試嗎？</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">無法讀取掃描歷程記錄，因此不會顯示，新的掃描也不會加入其中。&#10;&#10;{0}&#10;&#10;檔案未經變更：{1}&#10;請關閉其他 KillerScan 視窗，或將檔案移到別處以開始新的歷程記錄。要重試嗎？</sys:String>
     <sys:String x:Key="Str_History_Change">變更</sys:String>
     <sys:String x:Key="Str_History_Added">新增</sys:String>
     <sys:String x:Key="Str_History_Removed">缺少</sys:String>
@@ -336,17 +336,17 @@
     <sys:String x:Key="Str_Kb_Redo">取消復原</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">啟動時一律檢查更新</sys:String>
     <sys:String x:Key="Str_Conflict_Title">安裝衝突</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan 已安裝兩次。現在移除另一個目前使用者的複本嗎？
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan 已安裝兩次。現在移除另一個目前使用者的複本嗎？
 
 您的設定不會被移除。</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan 已安裝兩次。現在移除另一個所有使用者的複本嗎？
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan 已安裝兩次。現在移除另一個所有使用者的複本嗎？
 
 您的設定不會被移除。</sys:String>
-    <sys:String x:Key="Str_Install_Failed">安裝失敗：
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">安裝失敗：
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">解除安裝</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">要從這台電腦解除安裝 KillerScan 嗎？</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">解除安裝無法要求系統管理員權限：
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">解除安裝無法要求系統管理員權限：
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan 已解除安裝。</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan 仍在開啟中。請關閉所有 KillerScan 視窗，然後選擇「重試」。</sys:String>
@@ -485,7 +485,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">捨棄這些結果？</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">此「暫時掃描」的結果未儲存在任何位置。切換站點會清除這些結果。如需保留，請改為選擇「將結果儲存到站點」。</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">捨棄</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">無法設定站點，因此 KillerScan 會照常使用您現有的裝置、已儲存的掃描與歷史記錄。&#10;&#10;{0}&#10;&#10;未變更或移除任何內容。KillerScan 會在下次啟動時重試。</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">無法設定站點，因此 KillerScan 會照常使用您現有的裝置、已儲存的掃描與歷史記錄。&#10;&#10;{0}&#10;&#10;未變更或移除任何內容。KillerScan 會在下次啟動時重試。</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">備註（Ctrl+Enter 儲存）</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">路由器（閘道 MAC）：</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">尚無。在此儲存掃描後會記住其路由器。</sys:String>
@@ -495,7 +495,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">包含記住的 SSH 使用者名稱（絕不儲存密碼）</sys:String>
     <sys:String x:Key="Str_Loc_Import">匯入站點...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">已匯入站點 {0}。</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">無法匯入站點。未新增任何內容。&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">無法匯入站點。未新增任何內容。&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan 站點</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">曾在 {0} 中看到此網路的閘道。要切換到該站點嗎？</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">曾在多個站點中看到此網路的閘道：{0}。請從「站點」按鈕選擇一個。</sys:String>
@@ -701,7 +701,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">向下翻頁</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">向左翻頁</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">向右翻頁</sys:String>
-    <sys:String x:Key="Str_SaveFailed">無法儲存變更。這些變更在目前工作階段中仍可使用。是否重新嘗試儲存？&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">無法儲存變更。這些變更在目前工作階段中仍可使用。是否重新嘗試儲存？&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">未完成的掃描</sys:String>
 
     <!-- Scan settings -->

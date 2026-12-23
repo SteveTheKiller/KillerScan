@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_History_Title">История сканирования</sys:String>
     <sys:String x:Key="Str_History_Empty">Завершенных сканирований пока нет.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Не удалось прочитать историю сканирования. Файл не изменен.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Не удалось прочитать историю сканирования, поэтому она не отображается, а новые сканирования в нее не добавляются.&#10;&#10;{0}&#10;&#10;Файл не изменен: {1}&#10;Закройте другие окна KillerScan или переместите файл, чтобы начать новую историю. Повторить?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Не удалось прочитать историю сканирования, поэтому она не отображается, а новые сканирования в нее не добавляются.&#10;&#10;{0}&#10;&#10;Файл не изменен: {1}&#10;Закройте другие окна KillerScan или переместите файл, чтобы начать новую историю. Повторить?</sys:String>
     <sys:String x:Key="Str_History_Change">Изменение</sys:String>
     <sys:String x:Key="Str_History_Added">Добавлено</sys:String>
     <sys:String x:Key="Str_History_Removed">Отсутствует</sys:String>
@@ -352,17 +352,17 @@
 
     <!-- Install conflict, uninstall -->
     <sys:String x:Key="Str_Conflict_Title">конфликт установки</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan установлен дважды. Удалить сейчас другую копию для текущего пользователя?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan установлен дважды. Удалить сейчас другую копию для текущего пользователя?
 
 Ваши настройки не будут удалены.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan установлен дважды. Удалить сейчас другую копию для всех пользователей?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan установлен дважды. Удалить сейчас другую копию для всех пользователей?
 
 Ваши настройки не будут удалены.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Установка не удалась:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Установка не удалась:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Удаление</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Удалить KillerScan с этого компьютера?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Не удалось запросить права администратора для удаления:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Не удалось запросить права администратора для удаления:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan был удален.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan все еще открыт. Закройте все окна KillerScan, затем выберите Повторить.</sys:String>
@@ -511,7 +511,7 @@
     <sys:String x:Key="Str_Loc_DiscardTitle">Сбросить эти результаты?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Результаты режима «Временное сканирование» нигде не сохраняются. При смене Объекта они будут удалены. Чтобы оставить их, выберите вместо этого «Сохранить результаты в Объект».</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Сбросить</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Не удалось настроить Объекты, поэтому KillerScan, как и раньше, использует ваши существующие устройства, сохранённые сканирования и историю.&#10;&#10;{0}&#10;&#10;Ничего не изменено и не удалено. KillerScan попробует снова при следующем запуске.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Не удалось настроить Объекты, поэтому KillerScan, как и раньше, использует ваши существующие устройства, сохранённые сканирования и историю.&#10;&#10;{0}&#10;&#10;Ничего не изменено и не удалено. KillerScan попробует снова при следующем запуске.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Заметки (Ctrl+Enter сохраняет)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Маршрутизатор (MAC шлюза):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Пока нет. Сохранение сканирования здесь запомнит его маршрутизатор.</sys:String>
@@ -521,7 +521,7 @@
     <sys:String x:Key="Str_Loc_ExportUsernames">Включить запомненные имена пользователей SSH (пароли никогда не сохраняются)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Импорт Объекта...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Объект {0} импортирован.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Не удалось импортировать Объект. Ничего не добавлено.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Не удалось импортировать Объект. Ничего не добавлено.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">Объект KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Шлюз этой сети встречался в Объекте {0}. Переключиться на этот Объект?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Шлюз этой сети встречался в нескольких Объектах: {0}. Выберите нужный с помощью кнопки Объект.</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_Scroll_PageDown">На страницу вниз</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">На страницу влево</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">На страницу вправо</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Не удалось сохранить изменения. Они остаются доступны в этом сеансе. Попробовать сохранить снова?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Не удалось сохранить изменения. Они остаются доступны в этом сеансе. Попробовать сохранить снова?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Неполное сканирование</sys:String>
 
     <!-- Scan settings -->

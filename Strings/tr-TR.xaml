@@ -32,7 +32,7 @@
     <sys:String x:Key="Str_History_Title">Tarama geçmişi</sys:String>
     <sys:String x:Key="Str_History_Empty">Henüz tamamlanmış tarama yok.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Tarama geçmişi okunamadı. Dosya değiştirilmedi.</sys:String>
-    <sys:String x:Key="Str_History_LoadFailed">Tarama geçmişi okunamadı, bu yüzden gösterilmiyor ve yeni taramalar eklenmiyor.&#10;&#10;{0}&#10;&#10;Dosya değiştirilmedi: {1}&#10;Diğer KillerScan pencerelerini kapatın veya yeni bir geçmiş başlatmak için dosyayı başka yere taşıyın. Yeniden denensin mi?</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Tarama geçmişi okunamadı, bu yüzden gösterilmiyor ve yeni taramalar eklenmiyor.&#10;&#10;{0}&#10;&#10;Dosya değiştirilmedi: {1}&#10;Diğer KillerScan pencerelerini kapatın veya yeni bir geçmiş başlatmak için dosyayı başka yere taşıyın. Yeniden denensin mi?</sys:String>
     <sys:String x:Key="Str_History_Change">Değişiklik</sys:String>
     <sys:String x:Key="Str_History_Added">Eklendi</sys:String>
     <sys:String x:Key="Str_History_Removed">Eksik</sys:String>
@@ -336,17 +336,17 @@
     <sys:String x:Key="Str_Kb_Redo">Yinele</sys:String>
     <sys:String x:Key="Str_About_AlwaysCheckOnStartup">Başlangıçta her zaman güncellemeleri denetle</sys:String>
     <sys:String x:Key="Str_Conflict_Title">yükleme çakışması</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveUser">KillerScan iki kez yüklü. Diğer kullanıcıya özel kopya şimdi kaldırılsın mı?
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">KillerScan iki kez yüklü. Diğer kullanıcıya özel kopya şimdi kaldırılsın mı?
 
 Ayarlarınız silinmeyecek.</sys:String>
-    <sys:String x:Key="Str_Conflict_RemoveMachine">KillerScan iki kez yüklü. Diğer tüm kullanıcılar için olan kopya şimdi kaldırılsın mı?
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">KillerScan iki kez yüklü. Diğer tüm kullanıcılar için olan kopya şimdi kaldırılsın mı?
 
 Ayarlarınız silinmeyecek.</sys:String>
-    <sys:String x:Key="Str_Install_Failed">Yükleme başarısız:
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Yükleme başarısız:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Kaldırma</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan bu bilgisayardan kaldırılsın mı?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin">Kaldırma işlemi yönetici izni isteyemedi:
+    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Kaldırma işlemi yönetici izni isteyemedi:
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan kaldırıldı.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan hâlâ açık. Tüm KillerScan pencerelerini kapatın, ardından Yeniden dene seçeneğini seçin.</sys:String>
@@ -485,7 +485,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Bu sonuçlar atılsın mı?</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTemporary">Bu “Geçici tarama” sonuçları hiçbir yere kaydedilmez. Lokasyonu değiştirmek bunları temizler. Saklamak için bunun yerine “Sonuçları Lokasyona kaydet” seçeneğini kullanın.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">At</sys:String>
-    <sys:String x:Key="Str_Loc_LoadFailed">Lokasyonlar ayarlanamadı, bu nedenle KillerScan mevcut cihazlarınızı, kayıtlı taramalarınızı ve geçmişinizi eskisi gibi kullanıyor.&#10;&#10;{0}&#10;&#10;Hiçbir şey değiştirilmedi veya kaldırılmadı. KillerScan bir sonraki açılışta yeniden deneyecek.</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Lokasyonlar ayarlanamadı, bu nedenle KillerScan mevcut cihazlarınızı, kayıtlı taramalarınızı ve geçmişinizi eskisi gibi kullanıyor.&#10;&#10;{0}&#10;&#10;Hiçbir şey değiştirilmedi veya kaldırılmadı. KillerScan bir sonraki açılışta yeniden deneyecek.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Notlar (Ctrl+Enter kaydeder)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Yönlendirici (ağ geçidi MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Henüz yok. Buraya bir tarama kaydetmek yönlendiricisini hatırlar.</sys:String>
@@ -495,7 +495,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Hatırlanan SSH kullanıcı adlarını ekle (parolalar asla saklanmaz)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Lokasyonu içe aktar...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">{0} Lokasyonu içe aktarıldı.</sys:String>
-    <sys:String x:Key="Str_Loc_ImportFailed">Lokasyon içe aktarılamadı. Hiçbir şey eklenmedi.&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Lokasyon içe aktarılamadı. Hiçbir şey eklenmedi.&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">KillerScan Lokasyonu</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">Bu ağın ağ geçidi {0} Lokasyonunda görüldü. O Lokasyona geçilsin mi?</sys:String>
     <sys:String x:Key="Str_Loc_SuggestMany">Bu ağın ağ geçidi birden fazla Lokasyonda görüldü: {0}. Lokasyon düğmesinden birini seçin.</sys:String>
@@ -701,7 +701,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Scroll_PageDown">Bir sayfa aşağı</sys:String>
     <sys:String x:Key="Str_Scroll_PageLeft">Bir sayfa sola</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Bir sayfa sağa</sys:String>
-    <sys:String x:Key="Str_SaveFailed">Değişiklikler kaydedilemedi. Bu oturumda kullanılabilir olmaya devam ederler. Yeniden kaydetmek ister misiniz?&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">Değişiklikler kaydedilemedi. Bu oturumda kullanılabilir olmaya devam ederler. Yeniden kaydetmek ister misiniz?&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_History_Partial">Kısmi tarama</sys:String>
 
     <!-- Scan settings -->
