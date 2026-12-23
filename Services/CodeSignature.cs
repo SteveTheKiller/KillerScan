@@ -136,10 +136,8 @@ namespace KillerScan.Services
             try
             {
                 if (exePath.Length == 0) return (false, "(unavailable)", "(none)", string.Empty);
-#pragma warning disable SYSLIB0057 // Authenticode signer extraction has no X509CertificateLoader equivalent.
                 using var sourceCertificate = X509Certificate.CreateFromSignedFile(exePath);
                 using var cert = new X509Certificate2(sourceCertificate);
-#pragma warning restore SYSLIB0057
                 var subj = cert.GetNameInfo(X509NameType.SimpleName, false);
                 subject   = string.IsNullOrEmpty(subj) ? cert.Subject : subj;
                 thumb     = string.IsNullOrEmpty(cert.Thumbprint) ? "(none)" : cert.Thumbprint;

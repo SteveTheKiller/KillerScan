@@ -84,9 +84,12 @@ internal static class HttpRedirectTests
                 using var key = RSA.Create(2048);
                 var request = new CertificateRequest("CN=127.0.0.1", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
                 using var certificate = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddMinutes(-1), DateTimeOffset.UtcNow.AddHours(1));
-#pragma warning disable SYSLIB0057
-                _certificate = new X509Certificate2(certificate.Export(X509ContentType.Pfx), "", X509KeyStorageFlags.UserKeySet);
-#pragma warning restore SYSLIB0057
+                byte[] pfx = certificate.Export(X509ContentType.Pfx);
+#if NET
+                _certificate = X509CertificateLoader.LoadPkcs12(pfx, "", X509KeyStorageFlags.UserKeySet);
+#else
+                _certificate = new X509Certificate2(pfx, "", X509KeyStorageFlags.UserKeySet);
+#endif
             }
             _listener = new TcpListener(address, 0); _listener.Start(); _ = Accept();
         }

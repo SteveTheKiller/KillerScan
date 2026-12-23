@@ -86,9 +86,7 @@ namespace KillerScan.Engine
                 }
                 catch (PingException) { return (false, 0); }
             }
-#pragma warning disable CA1416 // only Windows reaches this line
             return await WindowsEcho.SendAsync(binding.LocalAddress, address, timeoutMs);
-#pragma warning restore CA1416
         }
 
         /// <summary>The MAC for an address; bound runs ask on the adapter.</summary>
