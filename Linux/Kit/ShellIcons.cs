@@ -105,7 +105,8 @@ internal static class ShellIcons
             var key = Key(file, px);
             lock (Thumbs) if (Thumbs.TryGetValue(key, out var known)) return known;
             try { made = Read(path, px); }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException) { }
+            // The decoders throw many kinds, a plain Exception among them, and nothing above this catches one.
+            catch (Exception error) when (error is not OutOfMemoryException) { }
             lock (Thumbs) { if (Thumbs.Count > 400) Thumbs.Clear(); Thumbs[key] = made; }
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
