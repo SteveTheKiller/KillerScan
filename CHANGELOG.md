@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerScan is busy, and each turn moves them further. With a menu open, the device table scrolls just as far, where it barely moved.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a value it can't accept. On Windows too, a scan that finds as many devices as the last one is announced, and so is the app size when you change it.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerScan restarts.
+- On Linux, a scan's JSON output says how sure KillerScan is of a device's type in words such as Medium, the way it does on Windows, instead of numbers. What a scan saw on an open port is in words too.
 
 ## [2.0.1] - 2026-12-22
 

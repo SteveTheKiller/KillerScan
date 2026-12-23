@@ -58,6 +58,8 @@ internal static class CliJsonTests
                 || !root.GetProperty("known").GetBoolean())
                 throw new Exception("vendor /json for a listed prefix: exit " + code + ", " + json);
         }
+        if (json != "{\"mac\":\"00:00:0C:12:34:56\",\"vendor\":\"Cisco Systems, Inc\",\"known\":true}")
+            throw new Exception("vendor /json prints other text than scripts were written for: " + json);
         var text = Call(CliRunner.RunVendor, known);
         if (text.Code != 0 || text.Out.Trim() != expected) throw new Exception("vendor text output changed: " + text.Out);
 

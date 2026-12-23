@@ -27,15 +27,15 @@ internal static class CliHistoryTests
             LocationService.Root = root;
             var catalog = new LocationCatalog(root);
             catalog.Load("Unassigned");
-            if (!catalog.Create("Office", out var office) || !catalog.Create("Lab", out var lab))
+            if (!catalog.Create("Office", out var office) || office is null || !catalog.Create("Lab", out var lab) || lab is null)
                 throw new Exception("The test Locations could not be created.");
             var now = DateTimeOffset.Now;
             var expired = now.AddDays(-40);
             var older = now.AddDays(-2);
             var newest = now.AddDays(-1);
             var labRun = now.AddHours(-30);
-            string officeFile = Path.Combine(catalog.DirectoryFor(office!), "history.json");
-            string labFile = Path.Combine(catalog.DirectoryFor(lab!), "history.json");
+            string officeFile = Path.Combine(catalog.DirectoryFor(office), "history.json");
+            string labFile = Path.Combine(catalog.DirectoryFor(lab), "history.json");
             Seed(officeFile, timePolicy: true,
                 Run(expired, [Device("192.168.1.9", "00:00:00:00:00:09")]),
                 Run(older, [Device("192.168.1.10", "aa:aa:aa:aa:aa:aa", 22), Device("192.168.1.11", "bb:bb:bb:bb:bb:bb")]),
@@ -110,6 +110,55 @@ internal static class CliHistoryTests
                 if (first.Code != 0 || doc.RootElement.GetProperty("baseline").ValueKind != JsonValueKind.Null
                     || doc.RootElement.GetProperty("added").GetArrayLength() != 0)
                     throw new Exception("A run with no baseline says so instead of calling every device new: " + first.Out);
+
+            // Scripts and KillerMCP read this text, so its names, their order, the empty values and the escaping are held to the letter.
+            string At(DateTimeOffset when) => when.ToString("o", CultureInfo.InvariantCulture).Replace("+", "\\u002B");
+            Exactly("history /json", list.Out, $$"""
+                [{"number":1,"scannedAt":"{{At(newest)}}","location":"Office","target":"192.168.1.0/24","name":"Front office","devices":2,"completion":"Complete","adapter":""},{"number":2,"scannedAt":"{{At(labRun)}}","location":"Lab","target":"10.0.0.0/24","name":"","devices":1,"completion":"Complete","adapter":""},{"number":3,"scannedAt":"{{At(older)}}","location":"Office","target":"192.168.1.0/24","name":"","devices":2,"completion":"Complete","adapter":""}]
+                """);
+            Exactly("history <n> /json", shown.Out, $$"""
+                {
+                  "scannedAt": "{{At(newest)}}",
+                  "location": "Office",
+                  "target": "192.168.1.0/24",
+                  "name": "Front office",
+                  "completion": "Complete",
+                  "adapter": "",
+                  "devices": [
+                    {
+                      "ipAddress": "192.168.1.10",
+                      "hostname": "",
+                      "macAddress": "aa:aa:aa:aa:aa:aa",
+                      "vendor": "",
+                      "deviceType": "",
+                      "openPorts": [
+                        22,
+                        80
+                      ]
+                    },
+                    {
+                      "ipAddress": "192.168.1.12",
+                      "hostname": "",
+                      "macAddress": "cc:cc:cc:cc:cc:cc",
+                      "vendor": "",
+                      "deviceType": "",
+                      "openPorts": []
+                    }
+                  ]
+                }
+                """);
+            Exactly("history /compare /json", compare.Out, $$$"""
+                {"scannedAt":"{{{At(newest)}}}","location":"Office","target":"192.168.1.0/24","completion":"Complete","baseline":{"scannedAt":"{{{At(older)}}}","target":"192.168.1.0/24"},"added":[{"ipAddress":"192.168.1.12","hostname":"","macAddress":"cc:cc:cc:cc:cc:cc","vendor":"","deviceType":"","openPorts":[]}],"removed":[{"ipAddress":"192.168.1.11","hostname":"","macAddress":"bb:bb:bb:bb:bb:bb","vendor":"","deviceType":"","openPorts":[]}],"changed":[{"ipAddress":"192.168.1.10","hostname":"","macAddress":"aa:aa:aa:aa:aa:aa","vendor":"","deviceType":"","openPorts":[22,80],"before":{"ipAddress":"192.168.1.10","hostname":"","macAddress":"aa:aa:aa:aa:aa:aa","vendor":"","deviceType":"","openPorts":[22]}}]}
+                """);
+            Exactly("history /compare /json without a baseline", first.Out, $$"""
+                {"scannedAt":"{{At(older)}}","location":"Office","target":"192.168.1.0/24","completion":"Complete","baseline":null,"added":[],"removed":[],"changed":[]}
+                """);
+            var places = new StringWriter();
+            CliRunner.RunLocations([], new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["/json"] = "" }, places, new StringWriter());
+            Exactly("locations /json", places.ToString().Trim(), $$"""
+                [{"id":"{{lab.Id}}","name":"Lab","customer":"","lastTargets":"","lastAdapter":""},{"id":"{{office.Id}}","name":"Office","customer":"","lastTargets":"","lastAdapter":""}]
+                """);
+
             var compareText = Call("1", "/location", "Office", "/compare");
             if (compareText.Code != 0 || !compareText.Out.Contains("ADDED") || !compareText.Out.Contains("REMOVED") || !compareText.Out.Contains("CHANGED"))
                 throw new Exception("history /compare prints its changes:\n" + compareText.Out);
@@ -130,6 +179,12 @@ internal static class CliHistoryTests
             LocationService.Root = previous;
             try { Directory.Delete(root, true); } catch (IOException) { }
         }
+    }
+
+    private static void Exactly(string what, string printed, string expected)
+    {
+        if (printed.Replace("\r\n", "\n") != expected.Replace("\r\n", "\n"))
+            throw new Exception(what + " prints other text than scripts were written for:\n" + printed + "\nexpected:\n" + expected);
     }
 
     private static HistoricalDevice Device(string ip, string mac, params int[] ports) => new()

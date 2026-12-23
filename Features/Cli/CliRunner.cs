@@ -372,11 +372,8 @@ namespace KillerScan.Features.Cli
             if (net is null) return Usage(err, "no active IPv4 network was found.", 1);
             if (Has(options, "/json", "--json"))
             {
-                @out.WriteLine(JsonSerializer.Serialize(new
-                {
-                    @interface = net.InterfaceLabel, adapter = net.AdapterName, localIp = net.LocalIp, subnet = net.Subnet,
-                    gateway = net.Gateway, dns = net.Dns, wireless = net.Wireless, linkSpeed = net.LinkSpeed
-                }));
+                @out.WriteLine(CliReports.OnOneLine(new NetworkReport(net.InterfaceLabel, net.AdapterName, net.LocalIp, net.Subnet,
+                    net.Gateway, net.Dns, net.Wireless, net.LinkSpeed)));
                 return 0;
             }
             @out.WriteLine("INTERFACE  " + TerminalText.Escape(net.InterfaceLabel));
@@ -401,11 +398,8 @@ namespace KillerScan.Features.Cli
             var items = found.OrderBy(item => item.Name, StringComparer.OrdinalIgnoreCase).ToList();
             if (Has(options, "/json", "--json"))
             {
-                @out.WriteLine(JsonSerializer.Serialize(items.Select(item => new
-                {
-                    id = item.Id, name = item.Name, customer = item.Customer,
-                    lastTargets = item.LastTargets, lastAdapter = item.LastAdapter
-                })));
+                @out.WriteLine(CliReports.OnOneLine(items.Select(item =>
+                    new LocationReport(item.Id, item.Name, item.Customer, item.LastTargets, item.LastAdapter)).ToList()));
                 return 0;
             }
             if (items.Count == 0) { @out.WriteLine("No Locations yet."); return 0; }
@@ -428,7 +422,7 @@ namespace KillerScan.Features.Cli
             if (Has(options, "/json", "--json"))
             {
                 string mac = string.Join(":", Enumerable.Range(0, 6).Select(i => normalized.Substring(i * 2, 2).ToUpperInvariant()));
-                @out.WriteLine(JsonSerializer.Serialize(new { mac, vendor, known = vendor.Length > 0 }));
+                @out.WriteLine(CliReports.OnOneLine(new VendorReport(mac, vendor, Known: vendor.Length > 0)));
             }
             else @out.WriteLine(vendor.Length == 0 ? "Unknown" : TerminalText.Escape(vendor));
             return vendor.Length == 0 ? 3 : 0;
@@ -484,11 +478,8 @@ namespace KillerScan.Features.Cli
             {
                 if (Has(options, "/json", "--json"))
                 {
-                    @out.WriteLine(JsonSerializer.Serialize(runs.Select((run, index) => new
-                    {
-                        number = index + 1, scannedAt = When(run.Entry.ScannedAt), location = run.Location, target = run.Entry.Target,
-                        name = run.Entry.Name, devices = run.Entry.Devices.Count, completion = run.Entry.Completion.ToString(), adapter = run.Entry.Adapter
-                    })));
+                    @out.WriteLine(CliReports.OnOneLine(runs.Select((run, index) => new RunReport(index + 1, When(run.Entry.ScannedAt), run.Location, run.Entry.Target,
+                        run.Entry.Name, run.Entry.Devices.Count, run.Entry.Completion.ToString(), run.Entry.Adapter)).ToList()));
                     return 0;
                 }
                 if (runs.Count == 0) { @out.WriteLine("No saved scans yet."); return 0; }
@@ -524,11 +515,8 @@ namespace KillerScan.Features.Cli
             else return Usage(err, "a run is its number from killerscan history or its scannedAt from history /json.");
             if (found == null) return Usage(err, "no saved scan is " + (byNumber ? "number " + wanted : "from " + wanted) + ".", 3);
             var entry = found.Entry;
-            static object Saved(HistoricalDevice device) => new
-            {
-                ipAddress = device.IpAddress, hostname = device.Hostname, macAddress = device.MacAddress,
-                vendor = device.Vendor, deviceType = device.DeviceType, openPorts = device.OpenPorts
-            };
+            static DeviceReport Saved(HistoricalDevice device) =>
+                new(device.IpAddress, device.Hostname, device.MacAddress, device.Vendor, device.DeviceType, device.OpenPorts);
 
             if (compare)
             {
@@ -543,18 +531,11 @@ namespace KillerScan.Features.Cli
                     ?? new Dictionary<string, HistoricalDevice>(StringComparer.OrdinalIgnoreCase);
                 if (Has(options, "/json", "--json"))
                 {
-                    @out.WriteLine(JsonSerializer.Serialize(new
-                    {
-                        scannedAt = When(entry.ScannedAt), location = found.Location, target = entry.Target, completion = entry.Completion.ToString(),
-                        baseline = baseline == null ? null : new { scannedAt = When(baseline.ScannedAt), target = baseline.Target },
-                        added = added.Select(Saved), removed = comparison.Removed.Select(Saved),
-                        changed = comparison.Changed.Select(device => new
-                        {
-                            ipAddress = device.IpAddress, hostname = device.Hostname, macAddress = device.MacAddress,
-                            vendor = device.Vendor, deviceType = device.DeviceType, openPorts = device.OpenPorts,
-                            before = before.TryGetValue(device.Identity, out var old) ? Saved(old) : null
-                        })
-                    }));
+                    @out.WriteLine(CliReports.OnOneLine(new CompareReport(When(entry.ScannedAt), found.Location, entry.Target, entry.Completion.ToString(),
+                        baseline == null ? null : new BaselineReport(When(baseline.ScannedAt), baseline.Target),
+                        [.. added.Select(Saved)], [.. comparison.Removed.Select(Saved)],
+                        [.. comparison.Changed.Select(device => new ChangedDeviceReport(device.IpAddress, device.Hostname, device.MacAddress,
+                            device.Vendor, device.DeviceType, device.OpenPorts, before.TryGetValue(device.Identity, out var old) ? Saved(old) : null))])));
                     return 0;
                 }
                 string Stamp(ScanHistoryEntry run) => run.ScannedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
@@ -592,12 +573,8 @@ namespace KillerScan.Features.Cli
             }).OrderBy(device => device.IpSortKey).ToList();
             string body = format switch
             {
-                "json" => JsonSerializer.Serialize(new
-                {
-                    scannedAt = When(entry.ScannedAt), location = found.Location, target = entry.Target, name = entry.Name,
-                    completion = entry.Completion.ToString(), adapter = entry.Adapter,
-                    devices = entry.Devices.Select(Saved)
-                }, new JsonSerializerOptions { WriteIndented = true }),
+                "json" => CliReports.Indented(new SavedRunReport(When(entry.ScannedAt), found.Location, entry.Target, entry.Name,
+                    entry.Completion.ToString(), entry.Adapter, [.. entry.Devices.Select(Saved)])),
                 // The report is dated when the run happened, the way History's own HTML export is.
                 "html" => ReportExport.BuildSnapshotHtml(devices, entry.Target, theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98" : theme.ToLowerInvariant(),
                     entry.ScannedAt, entry.Completion, location: found.Location, adapter: entry.Adapter),
@@ -623,22 +600,6 @@ namespace KillerScan.Features.Cli
             return 0;
         }
 
-        private sealed class PingSample
-        {
-            public int Sequence { get; set; }
-            public string Address { get; set; } = "";
-            public bool Success { get; set; }
-            public long? LatencyMs { get; set; }
-        }
-
-        private sealed class TraceSample
-        {
-            public int Hop { get; set; }
-            public string? Address { get; set; }
-            public long? LatencyMs { get; set; }
-            public bool Arrived { get; set; }
-        }
-
         private static int RunPing(List<string> positionals, Dictionary<string, string> options,
                                    TextWriter @out, TextWriter err)
         {
@@ -655,13 +616,12 @@ namespace KillerScan.Features.Cli
                 replies.Add(new PingSample { Sequence = i, Address = address.ToString(), Success = latency.HasValue, LatencyMs = latency });
             }
             int received = replies.Count(reply => reply.Success);
-            var result = new { target = positionals[0], address = address.ToString(), sent = count, received,
-                lossPercent = 100d * (count - received) / count, replies };
-            if (Has(options, "/json", "--json")) @out.WriteLine(JsonSerializer.Serialize(result));
+            var result = new PingReport(positionals[0], address.ToString(), count, received, 100d * (count - received) / count, replies);
+            if (Has(options, "/json", "--json")) @out.WriteLine(CliReports.OnOneLine(result));
             else
             {
                 foreach (var reply in replies) @out.WriteLine(reply.Success ? $"Reply from {address}: {reply.LatencyMs} ms" : $"No reply from {address}");
-                @out.WriteLine($"Sent {count}, received {received}, lost {count - received} ({result.lossPercent:0.#}%).");
+                @out.WriteLine($"Sent {count}, received {received}, lost {count - received} ({result.LossPercent:0.#}%).");
             }
             return received > 0 ? 0 : 3;
         }
@@ -680,7 +640,7 @@ namespace KillerScan.Features.Cli
             {
                 Hop = hop.Ttl, Address = hop.Address?.ToString(), LatencyMs = hop.Latency, Arrived = hop.Arrived
             }), CancellationToken.None).GetAwaiter().GetResult();
-            if (Has(options, "/json", "--json")) @out.WriteLine(JsonSerializer.Serialize(new { target = positionals[0], address = address.ToString(), hops }));
+            if (Has(options, "/json", "--json")) @out.WriteLine(CliReports.OnOneLine(new TraceReport(positionals[0], address.ToString(), hops)));
             else foreach (var hop in hops) @out.WriteLine($"{hop.Hop,2}  {hop.Address ?? "*"}  {(hop.LatencyMs.HasValue ? hop.LatencyMs + " ms" : "*")}");
             return hops.Any(hop => hop.Arrived) ? 0 : 3;
         }
@@ -710,19 +670,18 @@ namespace KillerScan.Features.Cli
             string reverse = ReverseName(address, Dns.GetHostEntryAsync, TimeSpan.FromSeconds(3));
             long? ping = ConnectionChecks.PingAsync(address).GetAwaiter().GetResult();
             var route = ConnectionChecks.Route(address);
-            var checks = ports.Select(port => new { port, open = ConnectionChecks.TcpAsync(address, port, CancellationToken.None).GetAwaiter().GetResult() }).ToArray();
-            var result = new { target = positionals[0], address = address.ToString(), reverseDns = reverse,
-                pingMs = ping, route = route?.Interface, nextHop = route?.NextHop, ports = checks };
-            if (Has(options, "/json", "--json")) @out.WriteLine(JsonSerializer.Serialize(result));
+            var checks = ports.Select(port => new PortReport(port, ConnectionChecks.TcpAsync(address, port, CancellationToken.None).GetAwaiter().GetResult())).ToList();
+            if (Has(options, "/json", "--json"))
+                @out.WriteLine(CliReports.OnOneLine(new DiagnoseReport(positionals[0], address.ToString(), reverse, ping, route?.Interface, route?.NextHop, checks)));
             else
             {
                 @out.WriteLine("ADDRESS     " + address);
                 @out.WriteLine("REVERSE DNS " + (reverse.Length == 0 ? "-" : TerminalText.Escape(reverse)));
                 @out.WriteLine("PING        " + (ping.HasValue ? ping + " ms" : "no reply"));
                 @out.WriteLine("ROUTE       " + TerminalText.Escape((route?.Interface ?? "-") + (string.IsNullOrEmpty(route?.NextHop) ? "" : " via " + route?.NextHop)));
-                foreach (var check in checks) @out.WriteLine($"TCP {check.port,-5} {(check.open ? "open" : "closed")}");
+                foreach (var check in checks) @out.WriteLine($"TCP {check.Port,-5} {(check.Open ? "open" : "closed")}");
             }
-            return ping.HasValue || checks.Any(check => check.open) ? 0 : 3;
+            return ping.HasValue || checks.Any(check => check.Open) ? 0 : 3;
         }
 
         private static int RunWatch(List<string> positionals, Dictionary<string, string> options,
@@ -759,7 +718,7 @@ namespace KillerScan.Features.Cli
                 if (stoppedEarly) break;
                 if (sequence < count && deadline.Token.WaitHandle.WaitOne(TimeSpan.FromSeconds(interval))) { stoppedEarly = true; break; }
             }
-            if (Has(options, "/json", "--json")) @out.WriteLine(JsonSerializer.Serialize(new { count, intervalSeconds = interval, stoppedEarly, samples }));
+            if (Has(options, "/json", "--json")) @out.WriteLine(CliReports.OnOneLine(new WatchReport(count, interval, stoppedEarly, samples)));
             else if (stoppedEarly) err.WriteLine($"Stopped at the /max-seconds limit after {samples.Count} sample(s).");
             if (!Has(options, "/json", "--json")) foreach (var sample in samples) @out.WriteLine($"{sample.Sequence,2}  {sample.Address,-15}  {(sample.Success ? sample.LatencyMs + " ms" : "no reply")}");
             return samples.Any(sample => sample.Success) ? 0 : 3;
@@ -771,17 +730,15 @@ namespace KillerScan.Features.Cli
             if (positionals.Count > 0 || !Only(options, "/json", "--json"))
                 return Usage(err, "/speedtest takes no target and accepts /json.");
             var result = new SpeedTestEngine().RunAsync(new SpeedTestOptions(), null, CancellationToken.None).GetAwaiter().GetResult();
-            var output = new { endpoint = result.Endpoint.ToString(), downloadMbps = result.Download.Mbps,
-                uploadMbps = result.Upload.Mbps, idleLatencyMs = result.IdleLatencyMs, jitterMs = result.JitterMs,
-                downloadLoadedLatencyMs = result.Download.LoadedLatencyMs, uploadLoadedLatencyMs = result.Upload.LoadedLatencyMs,
-                elapsedSeconds = result.Elapsed.TotalSeconds };
-            if (Has(options, "/json", "--json")) @out.WriteLine(JsonSerializer.Serialize(output));
+            var output = new SpeedReport(result.Endpoint.ToString(), result.Download.Mbps, result.Upload.Mbps, result.IdleLatencyMs, result.JitterMs,
+                result.Download.LoadedLatencyMs, result.Upload.LoadedLatencyMs, result.Elapsed.TotalSeconds);
+            if (Has(options, "/json", "--json")) @out.WriteLine(CliReports.OnOneLine(output));
             else
             {
-                @out.WriteLine($"Download  {output.downloadMbps:0.##} Mbps");
-                @out.WriteLine($"Upload    {output.uploadMbps:0.##} Mbps");
-                @out.WriteLine($"Latency   {output.idleLatencyMs:0.##} ms");
-                @out.WriteLine($"Jitter    {output.jitterMs:0.##} ms");
+                @out.WriteLine($"Download  {output.DownloadMbps:0.##} Mbps");
+                @out.WriteLine($"Upload    {output.UploadMbps:0.##} Mbps");
+                @out.WriteLine($"Latency   {output.IdleLatencyMs:0.##} ms");
+                @out.WriteLine($"Jitter    {output.JitterMs:0.##} ms");
             }
             return 0;
         }

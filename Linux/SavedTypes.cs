@@ -1,9 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using KillerScan.Features.Cli;
 using KillerScan.Services;
 namespace KillerFamily.Compat;
 
-/// <summary>Every type the app saves. Native builds cannot work these out at run time.</summary>
+/// <summary>Every type the app saves, then every report the command line prints as JSON. Native builds cannot work these out at run time.</summary>
 [JsonSerializable(typeof(Dictionary<string, string>))]
 [JsonSerializable(typeof(List<ScanHistoryEntry>))]
 [JsonSerializable(typeof(HistoryArchive.HistoryFile))]
@@ -12,6 +13,18 @@ namespace KillerFamily.Compat;
 [JsonSerializable(typeof(List<ScanProfile>))]
 [JsonSerializable(typeof(LocationTransfer.TransferFile))]
 [JsonSerializable(typeof(KillerScan.Terminal.TerminalControl.FontPreference))]
+[JsonSerializable(typeof(List<NetworkDevice>))]
+[JsonSerializable(typeof(NetworkReport))]
+[JsonSerializable(typeof(List<LocationReport>))]
+[JsonSerializable(typeof(VendorReport))]
+[JsonSerializable(typeof(List<RunReport>))]
+[JsonSerializable(typeof(SavedRunReport))]
+[JsonSerializable(typeof(CompareReport))]
+[JsonSerializable(typeof(PingReport))]
+[JsonSerializable(typeof(TraceReport))]
+[JsonSerializable(typeof(DiagnoseReport))]
+[JsonSerializable(typeof(WatchReport))]
+[JsonSerializable(typeof(SpeedReport))]
 internal sealed partial class SavedTypes : JsonSerializerContext;
 
 /// <summary>The --json-check start option: every saved type written, read back and written again.</summary>
@@ -25,6 +38,9 @@ internal static class SavedTypesCheck
         Same("preferences", new DevicePreferenceStore.DevicePreferenceData());
         Same("profiles", new List<ScanProfile> { new() });
         Same("transfer", new LocationTransfer.TransferFile { Version = 1, Files = new() { ["x"] = JsonDocument.Parse("{\"n\":1}").RootElement } });
+        // How sure a type is and what a port showed are words here, as they are on Windows, not the numbers behind them.
+        string scan = CliRunner.Render("json", [new() { IpAddress = "192.0.2.1", Recognition = new() { Confidence = RecognitionConfidence.Medium }, Access = [new() { Evidence = AccessEvidence.SshBanner }] }], "", "dark", noHeader: true);
+        Console.WriteLine($"JSON scan {(scan.Contains("\"Confidence\": \"Medium\"") && scan.Contains("\"Evidence\": \"SshBanner\"") ? "ok" : "DIFFERS")} {scan.Length}");
         // Files the ordinary .NET build saved, read and written back here, must come out byte for byte.
         foreach (string path in Directory.GetFiles(AppDataFolder.Path, "*.json"))
         {
