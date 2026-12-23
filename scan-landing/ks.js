@@ -186,6 +186,8 @@
   }
 
   swatches.forEach(function (s) { s.addEventListener('click', function () { setTheme(s.dataset.theme); if (NEUTRAL.indexOf(s.dataset.theme) >= 0) showAccentBar(); else hideAccentBar(); }); });
+  // How much smaller than full size the page draws (landing-scale.css).
+  function pageScale() { return parseFloat(getComputedStyle(root).getPropertyValue('--ui-scale')) || 1; }
   // Build a drop-down accent bar under the toolbar (moves the swatches out of the small header popup).
   var accentBar = null;
   var topbarEl = document.querySelector('.topbar');
@@ -210,12 +212,13 @@
     if (accPop) accPop.remove();
 
     // Drag the strip sideways by its grip, clamped so it stays inside the content pane (the frame).
+    // Distances here are page pixels, so window pixels (rects, the pointer) are divided by the page scale.
     var dragDx = 0, dragging = false, dragStartX = 0, dragStartDx = 0;
     function dragClamp(v) {
-      var vw = window.innerWidth, pw = pill.offsetWidth, pad = 6, left = 8, right = vw - 8;
+      var k = pageScale(), vw = window.innerWidth / k, pw = pill.offsetWidth, pad = 6, left = 8, right = vw - 8;
       var f = document.querySelector('.content');
       // Extra inset on the right so the pill clears the content scrollbar at its max position.
-      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left + pad; right = fr.right - pad - 12; } }
+      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left / k + pad; right = fr.right / k - pad - 12; } }
       var centerLeft = vw / 2 - pw / 2, min = left - centerLeft, max = right - pw - centerLeft;
       if (min > max) return 0;
       return Math.max(min, Math.min(max, v));
@@ -226,7 +229,7 @@
     });
     window.addEventListener('mousemove', function (e) {
       if (!dragging) return;
-      dragDx = dragClamp(dragStartDx + (e.clientX - dragStartX));
+      dragDx = dragClamp(dragStartDx + (e.clientX - dragStartX) / pageScale());
       pill.style.transform = 'translateX(' + dragDx + 'px)';
     });
     window.addEventListener('mouseup', function () {
@@ -234,13 +237,13 @@
     });
     function dockAccentBar() {
       var contentPane = document.querySelector('.content');
-      if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top) + 'px';
+      if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px';
     }
     window.addEventListener('resize', function () { dockAccentBar(); dragDx = dragClamp(dragDx); pill.style.transform = 'translateX(' + dragDx + 'px)'; });
     // Default position: top-right corner, nearest the theme picker (still draggable from there).
     requestAnimationFrame(function () { dragDx = dragClamp(1e6); pill.style.transform = 'translateX(' + dragDx + 'px)'; });
   }
-  function showAccentBar() { if (accentBar && NEUTRAL.indexOf(root.getAttribute('data-theme')) >= 0) { var contentPane = document.querySelector('.content'); if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top) + 'px'; accentBar.inert = false; accentBar.setAttribute('aria-hidden', 'false'); accentBar.classList.add('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'true'); } }
+  function showAccentBar() { if (accentBar && NEUTRAL.indexOf(root.getAttribute('data-theme')) >= 0) { var contentPane = document.querySelector('.content'); if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px'; accentBar.inert = false; accentBar.setAttribute('aria-hidden', 'false'); accentBar.classList.add('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'true'); } }
   function hideAccentBar() { if (accentBar) { if (accentBar.contains(document.activeElement) && accToggle) accToggle.focus(); accentBar.inert = true; accentBar.setAttribute('aria-hidden', 'true'); accentBar.classList.remove('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'false'); } }
   accDots.forEach(function (d) { d.addEventListener('click', function () { applyAccent(d.dataset.accent); }); });
   if (accToggle) {

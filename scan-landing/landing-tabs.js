@@ -343,8 +343,10 @@
     function reveal() {
       var on = strip.querySelector('.tab.on');
       if (!on) return;
-      var t = on.getBoundingClientRect(), b = strip.getBoundingClientRect();
-      strip.scrollLeft += getComputedStyle(strip).direction === 'rtl' ? t.right - b.right + 40 : t.left - b.left - 40;
+      var t = on.getBoundingClientRect(), b = strip.getBoundingClientRect(), css = getComputedStyle(strip);
+      /* The rects are window pixels and the scroll position is page pixels; landing-scale.css sets how they relate. */
+      var scale = parseFloat(css.getPropertyValue('--ui-scale')) || 1;
+      strip.scrollLeft += css.direction === 'rtl' ? (t.right - b.right) / scale + 40 : (t.left - b.left) / scale - 40;
     }
     /* The translated labels, the page's direction and the web fonts all arrive after the first pick. */
     if (window.MutationObserver) new MutationObserver(reveal).observe(html, { attributes: true, attributeFilter: ['dir'] });
