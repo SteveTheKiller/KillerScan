@@ -4,6 +4,8 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - Unreleased
+
 ## [2.0.1] - 2026-12-22
 
 2.0.1 adds a Linux AppImage that updates itself, fixes a Linux crash after a font is installed, and asks before closing while a scan is running.
