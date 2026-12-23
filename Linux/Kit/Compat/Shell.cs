@@ -680,12 +680,11 @@ public sealed record DependencyPropertyKey(AvaloniaProperty DependencyProperty);
 public static class PropertyRegistration
 {
     private sealed class Owner : AvaloniaObject;
-    /// <summary>Values are held as objects: building a typed property from a Type needs code generation a native build has not got.</summary>
+    /// <summary>Values are held as objects: building a typed property from a Type needs code generation a native build has not got.
+    /// Avalonia warns here (AVP1001) that a property may only be made once. Each caller is a static field, which is.</summary>
     private static AvaloniaProperty Make(string name, Type owner, PropertyMetadata? meta)
     {
-#pragma warning disable AVP1001 // False alarm: this is only ever called from the static fields of the shared files, which the analyzer can't see from here.
         var property = AvaloniaProperty.RegisterAttached<Owner, AvaloniaObject, object?>(owner.Name + "_" + name, meta?.Default, meta?.Options.HasFlag(FrameworkPropertyMetadataOptions.Inherits) == true);
-#pragma warning restore AVP1001
         property.Changed.AddClassHandler<AvaloniaObject>((e, c) =>
         {
             meta?.Changed?.Invoke(e, new(property, c.OldValue, c.NewValue));

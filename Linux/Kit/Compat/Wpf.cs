@@ -332,7 +332,6 @@ public static class BindingOperations
     /// <summary>Follows a property of a plain object that tells of its changes.</summary>
     private sealed class FromModel(object source, string path) : IObservable<object?>
     {
-        [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "The app names the property in its own code, which keeps it.")]
         private object? Now() => source.GetType().GetProperty(path)?.GetValue(source);
         public IDisposable Subscribe(IObserver<object?> observer)
         {
@@ -510,6 +509,7 @@ public sealed class Pen(IBrush brush, double thickness)
 {
     private readonly Avalonia.Media.Pen _pen = new(brush, thickness);
     public static implicit operator Avalonia.Media.Pen?(Pen? pen) => pen?._pen;
+    internal Avalonia.Media.Pen Drawn => _pen;
     public PenLineJoin LineJoin { set => _pen.LineJoin = value; }
     public IDashStyle? DashStyle { set => _pen.DashStyle = value; }
     // Avalonia has one cap for both ends and no triangle; a tapered end draws flat.
@@ -527,7 +527,7 @@ public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposab
     public static implicit operator DrawingContext(Avalonia.Media.DrawingContext dc) => new(dc);
     public void DrawEllipse(IBrush? fill, Pen? pen, Point at, double rx, double ry) => dc.DrawEllipse(fill, (Avalonia.Media.Pen?)pen, at, rx, ry);
     public void DrawGeometry(IBrush? fill, Pen? pen, Geometry geometry) => dc.DrawGeometry(fill, (Avalonia.Media.Pen?)pen, geometry);
-    public void DrawLine(Pen pen, Point a, Point b) => dc.DrawLine(((Avalonia.Media.Pen?)pen)!, a, b);
+    public void DrawLine(Pen pen, Point a, Point b) => dc.DrawLine(pen.Drawn, a, b);
     public void DrawRectangle(IBrush? fill, Pen? pen, Rect area) => dc.DrawRectangle(fill, (Avalonia.Media.Pen?)pen, area);
     public void DrawRoundedRectangle(IBrush? fill, Pen? pen, Rect area, double rx, double ry) => dc.DrawRectangle(fill, (Avalonia.Media.Pen?)pen, area, rx, ry);
     /// <summary>WPF fades everything drawn under this as one picture. Avalonia's PushOpacity fades each stroke on its

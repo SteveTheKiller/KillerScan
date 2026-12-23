@@ -47,7 +47,7 @@ namespace KillerFamily.Theming
 
         private static void Refresh(object? sender, RoutedEventArgs args)
         {
-            var target = (FrameworkElement)sender!;
+            if (sender is not FrameworkElement target) return;
             Apply(target);
             // A window the element sits in tells it when it moves to a monitor with another scale.
             if (Window.GetWindow(target) is { } window && window.GetValue(WindowHookedProperty) is not true)

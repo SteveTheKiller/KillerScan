@@ -28,7 +28,6 @@ namespace KillerScan.Services
     {
         private static Brush SelectedRowText(ResourceDictionary theme)
         {
-            var preferred = (SolidColorBrush)theme["SelectionFg"];
             var under = (theme["SurfaceBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
             // A see-through fill is judged as it lands on the surface, and a gradient at each of its stops.
             Color[] fills = theme["RowSelectedBrush"] switch
@@ -37,7 +36,8 @@ namespace KillerScan.Services
                 GradientBrush gradient => [.. gradient.GradientStops.Select(stop => Over(stop.Color, under))],
                 _ => [under]
             };
-            return fills.All(fill => ColorContrast.Contrast(preferred.Color, fill) >= 4.5) ? preferred : (Brush)theme["GridSelectedTextBrush"];
+            return theme["SelectionFg"] is SolidColorBrush preferred && fills.All(fill => ColorContrast.Contrast(preferred.Color, fill) >= 4.5) ? preferred
+                : theme["GridSelectedTextBrush"] as Brush ?? Brushes.White;
         }
 
         private static Color Over(Color top, Color under)
@@ -384,7 +384,7 @@ namespace KillerScan.Services
                 var Transparent = new SolidColorBrush(Colors.Transparent);
                 Transparent.Freeze();
 
-                void SetIfAbsent(string key, object value)
+                void SetIfAbsent(string key, object? value)
                 {
                     if (!combined.Contains(key)) combined[key] = value;
                 }
@@ -867,7 +867,7 @@ namespace KillerScan.Services
             // Filled buttons and the outline button's hover fill carry the family's soft vertical
             // gradient (the KillerNotes treatment): the outline color itself at the top, 16% darker
             // at the bottom. 98SE and any palette that already states a gradient stay as they are.
-            object ButtonFill(object brush)
+            object? ButtonFill(object? brush)
             {
                 if (theme == Theme.SE98 || brush is not SolidColorBrush solid) return brush;
                 var c = solid.Color;
@@ -879,7 +879,7 @@ namespace KillerScan.Services
             }
             // A palette can fill buttons with a deeper shade than its accent text (PrimaryFillBaseBrush).
             combined["PrimaryFillBrush"] = ButtonFill(combined.Contains("PrimaryFillBaseBrush") ? combined["PrimaryFillBaseBrush"] : combined["PrimaryBrush"]);
-            object outlineBase = combined.Contains("OutlineHoverFillBaseBrush") ? combined["OutlineHoverFillBaseBrush"] : combined["OutlineHoverBrush"];
+            object? outlineBase = combined.Contains("OutlineHoverFillBaseBrush") ? combined["OutlineHoverFillBaseBrush"] : combined["OutlineHoverBrush"];
             combined["OutlineHoverBrush"] = ButtonFill(outlineBase);
             // Pressed is the same accent pushed in: a flat, deeper shade of the hover fill. The old
             // OutlinePressedBrush wash read as gray against every accent.

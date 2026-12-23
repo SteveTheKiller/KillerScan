@@ -154,7 +154,7 @@ namespace KillerFamily.Layout
         }
 
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-            => value is string text ? Format(text, parameter is bool show ? show : ShortcutHints.Current.Enabled) : value!;
+            => value is string text ? Format(text, parameter is bool show ? show : ShortcutHints.Current.Enabled) : value ?? string.Empty;
 
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
             => values.Length > 0 ? Convert(values[0], targetType,

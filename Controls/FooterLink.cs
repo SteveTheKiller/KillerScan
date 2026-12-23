@@ -87,6 +87,9 @@ namespace KillerFamily.Controls
         private static readonly DependencyProperty RestOpacityProperty = DependencyProperty.RegisterAttached(
             "RestOpacity", typeof(double), typeof(FooterLink), new PropertyMetadata(double.NaN));
 
+        /// <summary>That opacity, or null until the pointer has arrived once.</summary>
+        private static double? Rest(DependencyObject el) => el.GetValue(RestOpacityProperty) is double rest && !double.IsNaN(rest) ? rest : null;
+
         private static readonly DependencyProperty PressedProperty = DependencyProperty.RegisterAttached(
             "Pressed", typeof(bool), typeof(FooterLink), new PropertyMetadata(false));
 
@@ -117,9 +120,9 @@ namespace KillerFamily.Controls
         // Enter or Space on a focused link clicks it, as on a button.
         private static void OnKey(object? sender, KeyEventArgs e)
         {
-            if (e.Key is not (Key.Enter or Key.Space) || Keyboard.Modifiers != ModifierKeys.None) return;
+            if (sender is not FrameworkElement link || e.Key is not (Key.Enter or Key.Space) || Keyboard.Modifiers != ModifierKeys.None) return;
             e.Handled = true;
-            Click((FrameworkElement)sender!);
+            Click(link);
         }
 
         private static void OnNavigateUriChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -132,7 +135,7 @@ namespace KillerFamily.Controls
         private static void OnEnter(object sender, MouseEventArgs e)
         {
             var el = (FrameworkElement)sender;
-            if (double.IsNaN((double)el.GetValue(RestOpacityProperty)!)) el.SetValue(RestOpacityProperty, el.Opacity);
+            if (Rest(el) is null) el.SetValue(RestOpacityProperty, el.Opacity);
             Show(el);
         }
 
@@ -146,7 +149,7 @@ namespace KillerFamily.Controls
         private static void OnDown(object sender, MouseButtonEventArgs e)
         {
             var el = (FrameworkElement)sender;
-            if (double.IsNaN((double)el.GetValue(RestOpacityProperty)!)) el.SetValue(RestOpacityProperty, el.Opacity);
+            if (Rest(el) is null) el.SetValue(RestOpacityProperty, el.Opacity);
             el.SetValue(PressedProperty, true);
             Show(el);
         }
@@ -163,10 +166,9 @@ namespace KillerFamily.Controls
         /// <summary>Applies the resting, hover or pressed look.</summary>
         internal static void Show(FrameworkElement el)
         {
-            double rest = (double)el.GetValue(RestOpacityProperty)!;
             bool pressed = IsPressed(el);
             bool over = el.IsMouseOver || pressed;
-            if (!double.IsNaN(rest)) el.Opacity = pressed ? PressedOpacity : over ? HoverOpacity : rest;
+            if (Rest(el) is { } rest) el.Opacity = pressed ? PressedOpacity : over ? HoverOpacity : rest;
             if (el is not TextBlock text) return;
             // SetCurrentValue keeps the app's theme reference under the hover or pressed color, and
             // InvalidateProperty hands it back. A link that only inherits its color takes that color as its
