@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Threading;
+using KillerFamily.Shell;
 using KillerFamily.Windowing;
 using KillerScan.Services;
 using MainWindow = KillerScan.Shell.MainWindow;
@@ -45,8 +46,58 @@ internal static class Program
         Opens("saved on a screen to the right that is gone", "4000,100,1000,700,0", 920, 100);
         Opens("saved on a screen above that is gone", "300,-1000,1000,700,0", 300, 0);
 
+        foreach (bool wayland in new[] { false, true })
+            foreach (bool maximized in new[] { true, false })
+                foreach (bool closed in new[] { false, true })
+                    ComesBack(wayland, maximized, closed);
+
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed;
+    }
+
+    // The tray icon's Open, for a window that is minimized, or was closed to the tray while it was. A desktop on X11 restores a
+    // minimized window by itself when it is activated, with the size it had. There is no desktop here, so the app has to do it
+    // after all, and the state it is given first is what a desktop would have acted on.
+    private static void ComesBack(bool wayland, bool maximized, bool closed)
+    {
+        string what = $"{(maximized ? "maximized" : "normal")} and minimized{(closed ? ", then closed to the tray" : "")}, on {(wayland ? "Wayland" : "X11")}";
+        KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700," + (maximized ? "1" : "0"));
+        var window = new MainWindow();
+        var tray = CloseToTray.Attach(window, "KillerScan", key => key == "Str_Tray_Open" ? "Open {0}" : "Exit", () => true);
+        window.Show();
+        Wait(500);
+        var before = window.WindowState;
+        window.WindowState = WindowState.Minimized;
+        // Something else has the keyboard, as it does while a window is minimized.
+        var other = new Window { Width = 100, Height = 50 };
+        other.Show();
+        Wait(100);
+        if (closed)
+        {
+            typeof(CloseToTray).GetProperty(nameof(CloseToTray.Available), System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.SetValue(null, true);
+            if (!tray.KeepRunning(new System.ComponentModel.CancelEventArgs()) || window.IsVisible) { _failed++; Console.WriteLine("FAIL " + what + " (it didn't go to the tray)"); }
+        }
+        var states = new List<WindowState>();
+        window.PropertyChanged += (_, e) => { if (e.Property == Window.WindowStateProperty) states.Add(window.WindowState); };
+        Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", wayland ? "wayland-test" : null);
+        tray.ShowWindow();
+        var first = window.WindowState;
+        Wait(1000);
+        Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", null);
+        bool ok = before == (maximized ? WindowState.Maximized : WindowState.Normal) && window.IsVisible && states.SequenceEqual([before]);
+        if (!ok) _failed++;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" (was {before}, then {string.Join(", ", states)}, visible {window.IsVisible})"));
+        if (!wayland && !closed)
+        {
+            bool left = first == WindowState.Minimized;
+            if (!left) _failed++;
+            Console.WriteLine((left ? "ok   " : "FAIL ") + "and the desktop can restore it first" + (left ? "" : $" (the app had already made it {first})"));
+        }
+        other.Close();
+        // The window's own tray doesn't know that this one hid it, so the close is a real one.
+        KillerScan.App.SetSetting(CloseToTray.SettingName, "0");
+        window.Close();
+        Wait(200);
     }
 
     private static void Opens(string what, string saved, int x, int y)

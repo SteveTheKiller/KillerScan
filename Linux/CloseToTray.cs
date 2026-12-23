@@ -19,7 +19,8 @@ internal sealed partial class CloseToTray
     private readonly Func<bool> _isEnabled;
     private readonly Func<bool>? _canExit;
     private readonly KeptTrayIcon _icon;
-    private WindowState _hiddenAs;
+    private WindowState _before;     // the window's state when it was last not minimized
+    private WindowState _hiddenAs;   // the one it had when it was put away, because Wayland can change it when the window shows again
     private bool _exitRequested, _hasIcon;
 
     /// <summary>Whether this desktop shows icons from apps. Plain GNOME does with its AppIndicator extension only.</summary>
@@ -34,6 +35,11 @@ internal sealed partial class CloseToTray
     private CloseToTray(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<bool>? canExit)
     {
         (_window, _appName, _loc, _isEnabled, _canExit) = (window, appName, loc, isEnabled, canExit);
+        if (window.WindowState != WindowState.Minimized) _before = window.WindowState;
+        window.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == Window.WindowStateProperty && window.WindowState != WindowState.Minimized) _before = window.WindowState;
+        };
         _icon = new(appName, new Uri("avares://KillerScan/Resources/ks-icon.png"), ShowWindow, Exit,
             openGlyph: "\uE8A7", exitGlyph: "\uE7E8");   // the ones on the Windows card's tiles
         // The icon stays while the window is open, so its menu follows a language change there too.
@@ -101,7 +107,7 @@ internal sealed partial class CloseToTray
         if (AskingDialog() is { } dialog) { e.Cancel = true; dialog.Activate(); return true; }
         if (!ShowIcon()) return false;
         e.Cancel = true;
-        _hiddenAs = _window.WindowState;
+        _hiddenAs = _before;
         _window.CloseWhatHangsOnIt();
         _window.Hide();
         return true;
@@ -117,17 +123,21 @@ internal sealed partial class CloseToTray
         // never says that it was minimized; a window shown afresh does come up.
         if (_window.IsVisible && KillerScan.App.OnWayland && !_window.IsActive && AskingDialog() == null)
         {
-            _hiddenAs = _window.WindowState;
+            _hiddenAs = _before;
             _window.Hide();
         }
         if (!_window.IsVisible)
         {
             _window.Show();
-            // Wayland shows a window that was maximized at its normal size.
-            if (_hiddenAs == WindowState.Maximized && _window.WindowState != WindowState.Maximized) _window.WindowState = WindowState.Maximized;
+            // Wayland shows a window that was maximized at its normal size, and one can be put away while it is minimized.
+            if (_window.WindowState != _hiddenAs) _window.WindowState = _hiddenAs;
         }
-        if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
+        // An X11 desktop restores a minimized window by itself when it is activated, with the size it had. Told "normal" first,
+        // it drops the maximizing. One that doesn't restore it leaves that to the app.
+        if (_window.WindowState == WindowState.Minimized && KillerScan.App.OnWayland) _window.WindowState = _before;
         (AskingDialog() ?? _window).Activate();
+        if (_window.WindowState == WindowState.Minimized)
+            DispatcherTimer.RunOnce(() => { if (_window.IsVisible && _window.WindowState == WindowState.Minimized) _window.WindowState = _before; }, TimeSpan.FromSeconds(0.5));
     }
 
     /// <summary>Quits without hiding to the tray. The window comes back and closes the normal way.</summary>
