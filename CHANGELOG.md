@@ -6,17 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
-2.0.2 fixes cut-off dates in Scan History and scrolling with a fast mouse wheel on Windows, and has screen readers speak KillerScan's messages on Linux.
+2.0.2 fixes cut-off dates in Scan History and fast mouse wheel scrolling on Windows, and has the Orca screen reader speak KillerScan's messages on Linux.
 
 ### Fixed
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
-- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerScan is busy, and each turn moves them further. With a menu open, the device table scrolls just as far, where it barely moved.
-- On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a value it can't accept. On Windows too, a scan that finds as many devices as the last one is announced, and so is the app size when you change it.
-- On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in, which lost its selection too.
-- On Linux, a minimized window opened from the tray icon comes back the way it was. A maximized one used to come back smaller.
-- On Windows, messages such as the one for a scan history that can't be read show their paragraphs instead of running together, in every language. Linux already showed them.
-- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerScan restarts.
-- On Linux, a scan's JSON output says how sure KillerScan is of a device's type in words such as Medium, the way it does on Windows, instead of numbers. What a scan saw on an open port is in words too.
+- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. The device table scrolls as far with a menu open, where it barely moved.
+- On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan. On Windows too, a scan that finds as many devices as the last one is announced, and so is the app size when you change it.
+- On Linux, a scan's JSON output gives the confidence in a device's type in words such as Medium, as on Windows, instead of numbers. What a scan saw on an open port is in words too.
+- On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
+- On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
+- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ## [2.0.1] - 2026-12-22

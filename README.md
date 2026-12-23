@@ -17,6 +17,7 @@ Part of [killertools.net](https://killertools.net).
 - **Tools:** built-in terminals (PowerShell on Windows, bash on Linux) with ping and SSH, device diagnostics and a native speed test.
 - **Command line** for scripts, RMM and KillerMCP, with JSON output and distinct exit codes.
 - **Looks:** fourteen themes, 28 languages (Arabic, Hebrew, Persian and Urdu right to left) and app sizing from 70% to 250%. Press F1 for every shortcut.
+- **Screen readers:** KillerScan announces its messages, such as a finished scan, on Windows and through Orca on Linux.
 
 The [help page](https://killerscan.net/help.html) covers every view, tool and shortcut.
 
