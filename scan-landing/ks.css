@@ -1013,6 +1013,13 @@ html[dir="rtl"] pre { text-align: left; }
 /* The topbar mirrors, so its toggles sit at the left edge: drop the menus from their left side or they open off screen. */
 html[dir="rtl"] .lang-menu, html[dir="rtl"] .acc-pop { right: auto; left: 0; }
 html[dir="rtl"] .topbar .tgrp { right: auto; left: 12px; }
+html[dir="rtl"] .lang-item { text-align: right; }
+html[dir="rtl"] .lang-code { padding-left: 0; padding-right: 12px; }
+html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
+@media (max-height: 731px), (max-height: 860px) and (max-width: 765px) {
+  html[dir="rtl"] #langMenu .lang-code { padding-left: 0; padding-right: 8px; }
+  html[dir="rtl"] #langMenu .lang-item:nth-child(odd)::after { right: auto; left: -9px; }
+}
 @media (max-height: 860px) and (max-width: 420px) {
   html[dir="rtl"] #langMenu { right: auto; left: 0; }
 }

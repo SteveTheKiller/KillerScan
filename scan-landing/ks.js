@@ -188,6 +188,8 @@
   swatches.forEach(function (s) { s.addEventListener('click', function () { setTheme(s.dataset.theme); if (NEUTRAL.indexOf(s.dataset.theme) >= 0) showAccentBar(); else hideAccentBar(); }); });
   // How much smaller than full size the page draws (landing-scale.css).
   function pageScale() { return parseFloat(getComputedStyle(root).getPropertyValue('--ui-scale')) || 1; }
+  // Right-to-left languages mirror the page: the toolbar's buttons and the content scrollbar move to the left.
+  function isRtl() { return root.getAttribute('dir') === 'rtl'; }
   // Build a drop-down accent bar under the toolbar (moves the swatches out of the small header popup).
   var accentBar = null;
   var topbarEl = document.querySelector('.topbar');
@@ -213,12 +215,12 @@
 
     // Drag the strip sideways by its grip, clamped so it stays inside the content pane (the frame).
     // Distances here are page pixels, so window pixels (rects, the pointer) are divided by the page scale.
-    var dragDx = 0, dragging = false, dragStartX = 0, dragStartDx = 0;
+    var dragDx = 0, dragging = false, dragged = false, placedRtl = null, dragStartX = 0, dragStartDx = 0;
     function dragClamp(v) {
       var k = pageScale(), vw = window.innerWidth / k, pw = pill.offsetWidth, pad = 6, left = 8, right = vw - 8;
       var f = document.querySelector('.content');
-      // Extra inset on the right so the pill clears the content scrollbar at its max position.
-      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left / k + pad; right = fr.right / k - pad - 12; } }
+      // Extra inset on the scrollbar's side so the pill clears the content scrollbar at its max position.
+      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left / k + pad + (isRtl() ? 12 : 0); right = fr.right / k - pad - (isRtl() ? 0 : 12); } }
       var centerLeft = vw / 2 - pw / 2, min = left - centerLeft, max = right - pw - centerLeft;
       if (min > max) return 0;
       return Math.max(min, Math.min(max, v));
@@ -229,6 +231,7 @@
     });
     window.addEventListener('mousemove', function (e) {
       if (!dragging) return;
+      dragged = true;
       dragDx = dragClamp(dragStartDx + (e.clientX - dragStartX) / pageScale());
       pill.style.transform = 'translateX(' + dragDx + 'px)';
     });
@@ -240,8 +243,18 @@
       if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px';
     }
     window.addEventListener('resize', function () { dockAccentBar(); dragDx = dragClamp(dragDx); pill.style.transform = 'translateX(' + dragDx + 'px)'; });
-    // Default position: top-right corner, nearest the theme picker (still draggable from there).
-    requestAnimationFrame(function () { dragDx = dragClamp(1e6); pill.style.transform = 'translateX(' + dragDx + 'px)'; });
+    // Default position: the top corner nearest the theme picker, right, or left in a right-to-left language
+    // (still draggable from there). It changes sides with the language, unless the visitor has dragged it.
+    function placeAccentBar() {
+      if (dragged || placedRtl === isRtl()) return;
+      placedRtl = isRtl();
+      dragDx = dragClamp(placedRtl ? -1e6 : 1e6);
+      pill.style.transform = 'translateX(' + dragDx + 'px)';
+    }
+    requestAnimationFrame(function () {
+      placeAccentBar();
+      new MutationObserver(placeAccentBar).observe(root, { attributes: true, attributeFilter: ['dir'] });
+    });
   }
   function showAccentBar() { if (accentBar && NEUTRAL.indexOf(root.getAttribute('data-theme')) >= 0) { var contentPane = document.querySelector('.content'); if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px'; accentBar.inert = false; accentBar.setAttribute('aria-hidden', 'false'); accentBar.classList.add('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'true'); } }
   function hideAccentBar() { if (accentBar) { if (accentBar.contains(document.activeElement) && accToggle) accToggle.focus(); accentBar.inert = true; accentBar.setAttribute('aria-hidden', 'true'); accentBar.classList.remove('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'false'); } }
@@ -647,7 +660,7 @@
     en: 'Film Grain', bn: 'ফিল্ম গ্রেইন', cs: 'Filmové zrno', de: 'Filmkorn', es: 'Grano de película',
     fr: 'Grain de film', hu: 'Filmszemcse', it: 'Grana pellicola', ja: 'フィルムグレイン',
     kk: 'Пленка түйіршігі', nb: 'Filmkorn', no: 'Filmkorn', pl: 'Ziarno filmowe', pt: 'Granulação de filme',
-    ru: 'Зернистость плёнки', sl: 'Filmska zrnatost', tr: 'Film greni', uk: 'Зернистість плівки',
+    ru: 'Зернистость плёнки', sl: 'Filmsko zrno', tr: 'Film greni', uk: 'Зернистість плівки',
     vi: 'Hạt phim', sv: 'Filmkorn', ko: '필름 그레인', 'zh-hant': '底片顆粒', 'zh-hans': '胶片颗粒',
     ar: 'حبيبات الفيلم', he: 'גרגר פילם', fa: 'دانه فیلم', ur: 'فلمی دانے', hi: 'फ़िल्म ग्रेन', id: 'Butiran Film'
   };
