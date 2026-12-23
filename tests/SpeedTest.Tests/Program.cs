@@ -172,6 +172,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--radio-center-ui" })) { await RadioCenterUiTests.Run(); Console.WriteLine("PASS: radio alignment regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--shrink-to-fit" })) { await ShrinkToFitTests.Run(); Console.WriteLine("PASS: shrink-to-fit regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-dates", "--demo" })) { RealAppHost.Run(SidebarDateTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--menu-wheel", "--demo" })) { RealAppHost.Run(MenuWheelTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--cli-progress" })) { CliProgressTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-watch-deadline" })) { CliWatchDeadlineTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-json" })) { CliJsonTests.Run(); return 0; }

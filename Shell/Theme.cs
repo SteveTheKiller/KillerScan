@@ -984,18 +984,7 @@ namespace KillerScan.Shell
         // wheel to its scroll viewer so the list still scrolls without closing the menu first.
         private void Menu_ForwardWheelToGrid(object sender, MouseWheelEventArgs e)
         {
-            if (e.Handled) return;
-            if (ActiveScan?.FindName("ResultsGrid") is not DataGrid grid) return;
-
-            var pos = Mouse.GetPosition(grid);
-            if (pos.X < 0 || pos.Y < 0 || pos.X > grid.ActualWidth || pos.Y > grid.ActualHeight) return;
-
-            if (FindDescendant<ScrollViewer>(grid) is not ScrollViewer sv) return;
-            if (sv.CanContentScroll)
-                sv.ScrollToVerticalOffset(sv.VerticalOffset + (e.Delta > 0 ? -3 : 3));   // row units
-            else
-                sv.ScrollToVerticalOffset(sv.VerticalOffset - e.Delta);                   // pixel units
-            e.Handled = true;
+            if (!e.Handled && ActiveScan?.ScrollTableUnderPointer(e.Delta) == true) e.Handled = true;
         }
 
         private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject

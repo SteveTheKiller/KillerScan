@@ -127,14 +127,21 @@ namespace KillerScan.Controls
         }
         private void Menu_ForwardWheelToGrid(object sender, MouseWheelEventArgs e)
         {
-            if (e.Handled) return;
+            if (!e.Handled && ScrollTableUnderPointer(e.Delta)) e.Handled = true;
+        }
+
+        /// <summary>
+        /// Scrolls the device table by a wheel movement when the pointer is over it, for a menu that holds the mouse
+        /// while it is open. The table moves as far as it does under the wheel itself. False when it isn't there.
+        /// </summary>
+        internal bool ScrollTableUnderPointer(int delta)
+        {
             var point = Mouse.GetPosition(ResultsGrid);
-            if (point.X < 0 || point.Y < 0 || point.X > ResultsGrid.ActualWidth || point.Y > ResultsGrid.ActualHeight) return;
-            var viewer = FindChildScrollViewer(ResultsGrid);
-            if (viewer == null) return;
-            viewer.ScrollToVerticalOffset(viewer.VerticalOffset +
-                (viewer.CanContentScroll ? (e.Delta > 0 ? -3 : 3) : -e.Delta));
-            e.Handled = true;
+            if (point.X < 0 || point.Y < 0 || point.X > ResultsGrid.ActualWidth || point.Y > ResultsGrid.ActualHeight) return false;
+            if (FindChildScrollViewer(ResultsGrid) is not { } viewer) return false;
+            KillerFamily.Controls.WheelScroll.By(viewer,
+                -KillerFamily.Controls.WheelScroll.Step(delta, SystemParameters.WheelScrollLines, viewer.ViewportHeight));
+            return true;
         }
         private static ScrollViewer? FindChildScrollViewer(DependencyObject root)
         {
