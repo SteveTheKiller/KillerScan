@@ -4,7 +4,8 @@
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>KillerScan</AssemblyName><RootNamespace>KillerScan</RootNamespace>
     <EnableDefaultItems>false</EnableDefaultItems><Version>2.0.2</Version><IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD</NoWarn>
+    <!-- Avalonia calls ForceDrawnDecorations experimental, which stops the build unless it may show as a warning. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);AVALONIA_WAYLAND_FORCE_CSD</WarningsNotAsErrors>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
