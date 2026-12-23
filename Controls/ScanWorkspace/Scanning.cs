@@ -58,6 +58,16 @@ namespace KillerScan.Controls
             RefreshDeviceCount();
         }
 
+        /// <summary>Says why a scan can't start and goes back to the target. The same reason twice leaves the text as it
+        /// was, which tells nobody anything, so the state change is raised either way.</summary>
+        private void RefuseScan(string reason)
+        {
+            ScanRefused?.Invoke();
+            StatusText.Text = reason;
+            StateChanged?.Invoke(this, EventArgs.Empty);
+            FocusTargets();
+        }
+
         private async void ScanBtn_Click(object sender, RoutedEventArgs e)
         {
             if (_disposed) return;
@@ -68,14 +78,13 @@ namespace KillerScan.Controls
             var targets = ScanTargets.Parse(Targets);
             if (!targets.Ok)
             {
-                StatusText.Text = targets.Error switch
+                RefuseScan(targets.Error switch
                 {
                     TargetError.Invalid => string.Format(Loc("Str_St_BadTarget"), targets.Detail),
                     TargetError.TooLarge => string.Format(Loc("Str_St_TooManyAddresses"),
                         targets.Detail, ScanTargets.MaxAddresses.ToString("N0")),
                     _ => Loc("Str_St_NoTarget")
-                };
-                FocusTargets();
+                });
                 return;
             }
             if (!AdapterAllowsScan(Targets, targets.Addresses, out string adapter)) return;

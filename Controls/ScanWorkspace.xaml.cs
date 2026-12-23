@@ -140,6 +140,8 @@ namespace KillerScan.Controls
 
         // Raised when Scan or Deep Scan starts a new run, never for Stop or a press the running work ignores.
         internal event Action? ScanStarting;
+        // Raised when a scan can't start, just before the status says why.
+        internal event Action? ScanRefused;
         public void Stop() { _active.Cts?.Cancel(); _rescanCts?.Cancel(); }
         public void DeepScan() { if (!_disposed) DeepScanAll_Click(this, new RoutedEventArgs()); }
         private void FitToolbarInputs()

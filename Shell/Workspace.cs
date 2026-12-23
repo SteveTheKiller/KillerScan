@@ -140,7 +140,11 @@ namespace KillerScan.Shell
                 RegisterViewToolbar("scan", scanToolbar);
                 // A scan or deep scan started from a view that is not the scan's own (History, the terminal)
                 // brings the live devices forward. Stop, and a press a running refresh ignores, stay put.
-                _scanWorkspace.ScanStarting += () => { if (ActiveScan == null) ShowScanView("devices"); };
+                bool broughtForward = false;
+                _scanWorkspace.ScanStarting += () => { if (broughtForward = ActiveScan == null) ShowScanView("devices"); };
+                // The same refusal twice is announced twice, or the second press seems to do nothing. Bringing the
+                // view forward has just announced it already.
+                _scanWorkspace.ScanRefused += () => { if (!broughtForward) _announcedStatus = null; broughtForward = false; };
                 // After RegisterViewToolbar, whose FitToTitleBar writes a local margin: the inset
                 // after the wordmark is the theme's, and 98SE, where the bar sits in its own row
                 // under the caption, has none, so the Location button starts at the page's edge.

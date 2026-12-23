@@ -837,8 +837,7 @@ namespace KillerScan.Controls
             var outside = addresses.FirstOrDefault(address => !binding.Reaches(address));
             if (outside != null)
             {
-                StatusText.Text = string.Format(Loc("Str_St_AdapterOffLink"), outside, binding.InterfaceName, binding.Network);
-                FocusTargets();
+                RefuseScan(string.Format(Loc("Str_St_AdapterOffLink"), outside, binding.InterfaceName, binding.Network));
                 return false;
             }
             _active.Scanner.Binding = binding;

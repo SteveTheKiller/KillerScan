@@ -12,5 +12,7 @@
     <ProjectReference Include="../../KillerScan.csproj" />
     <Reference Include="System.Net.Http" />
     <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
   </ItemGroup>
 </Project>
