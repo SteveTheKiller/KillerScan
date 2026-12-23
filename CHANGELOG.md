@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with Wayland, screen readers find KillerScan, and closing a dialog that a held shortcut opened no longer opens it again. Screen readers say an icon button's name along with its shortcut, instead of the shortcut alone.
 
 ### Changed
+- Refreshed the bundled MAC vendor database to 59,220 assignments.
 - The shadow where a list scrolls under its header and tabs is softer in Light.
 - The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11, and a mouse click hides it.
 - Right-clicking a text box opens the same card as the other menus, with Undo and Redo on it, and it works on Linux too.
