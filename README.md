@@ -2,7 +2,7 @@
   <a href="https://killerscan.net"><img src="docs/wordmark.png" height="180" alt="KillerScan - Free Network Scanner"></a>
 </p>
 
-One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb, .rpm or .tar.gz on Linux, free and open source under GPLv3.
+One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb, .rpm, AppImage or .tar.gz on Linux, free and open source under GPLv3.
 
 Part of [killertools.net](https://killertools.net).
 

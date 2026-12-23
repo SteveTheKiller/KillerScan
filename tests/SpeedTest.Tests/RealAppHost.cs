@@ -156,7 +156,7 @@ internal static class RealAppHost
         return false;
     }
 
-    private static string DesktopName()
+    internal static string DesktopName()
     {
         IntPtr desktop = GetThreadDesktop(GetCurrentThreadId());
         GetUserObjectInformation(desktop, 2, null, 0, out int needed);
