@@ -24,15 +24,14 @@ namespace KillerScan.Controls
         public static readonly DependencyProperty MinScaleProperty = DependencyProperty.RegisterAttached(
             "MinScale", typeof(double), typeof(ShrinkToFit), new PropertyMetadata(1.0, OnMinScaleChanged));
 
-        public static double GetMinScale(DependencyObject element) => (double)element.GetValue(MinScaleProperty);
+        public static double GetMinScale(DependencyObject element) => element.GetValue(MinScaleProperty) is double scale ? scale : 1;
         public static void SetMinScale(DependencyObject element, double value) => element.SetValue(MinScaleProperty, value);
 
         /// <summary>The size the text was given before any shrinking.</summary>
-        public static double BaseSize(TextBlock text)
-        {
-            double stored = (double)text.GetValue(BaseSizeProperty);
-            return double.IsNaN(stored) ? text.FontSize : stored;
-        }
+        public static double BaseSize(TextBlock text) => Stored(text) ?? text.FontSize;
+
+        // That size, or null until the text has been fitted once.
+        private static double? Stored(TextBlock text) => text.GetValue(BaseSizeProperty) is double size && !double.IsNaN(size) ? size : null;
 
         private static readonly DependencyProperty BaseSizeProperty = DependencyProperty.RegisterAttached(
             "BaseSize", typeof(double), typeof(ShrinkToFit), new PropertyMetadata(double.NaN));
@@ -54,7 +53,7 @@ namespace KillerScan.Controls
         private static void OnMinScaleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is not TextBlock text) return;
-            if (!(bool)text.GetValue(AttachedProperty))
+            if (text.GetValue(AttachedProperty) is not true)
             {
                 text.SetValue(AttachedProperty, true);
                 text.SizeChanged += (_, _) => Fit(text);
@@ -77,8 +76,7 @@ namespace KillerScan.Controls
 
         private static void Fit(TextBlock text)
         {
-            if (double.IsNaN((double)text.GetValue(BaseSizeProperty)))
-                text.SetValue(BaseSizeProperty, text.FontSize);
+            if (Stored(text) is null) text.SetValue(BaseSizeProperty, text.FontSize);
             double baseSize = BaseSize(text);
             double width = text.ActualWidth;
             double size = baseSize;
@@ -99,7 +97,7 @@ namespace KillerScan.Controls
 
         // Measured in the mode the text is drawn in: the same line is wider in Display mode than in Ideal.
         private static double Natural(TextBlock text, double size) =>
-            new FormattedText(text.Text, CultureInfo.CurrentCulture, text.FlowDirection,
+            new FormattedText(text.Text ?? string.Empty, CultureInfo.CurrentCulture, text.FlowDirection,
                 new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch),
                 size, Brushes.Black, null, TextOptions.GetTextFormattingMode(text),
                 VisualTreeHelper.GetDpi(text).PixelsPerDip).WidthIncludingTrailingWhitespace;

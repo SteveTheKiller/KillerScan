@@ -62,6 +62,10 @@ internal static class ScanCards
         menu.VerticalOffset = -16;
     }
 
+    /// <summary>Forgets the point a right-click opened a card at, so it opens against its button again. It is here
+    /// because in a control's own code the name ContextMenu means that control's menu.</summary>
+    public static void ForgetPoint(ContextMenu card) => card.ClearValue(ContextMenu.PlacementRectangleProperty);
+
     /// <summary>Gives a menu made elsewhere (XAML, or a control's own ContextMenu) the card look and width.</summary>
     public static ContextMenu Prepare(ContextMenu menu)
     {
@@ -100,7 +104,7 @@ internal static class ScanCards
             button.Click += (_, _) => { card.IsOpen = false; run(); };
             deleteButton = button;
             card.SetValue(DeleteButtonProperty, button);
-            if (!(bool)card.GetValue(WatchedProperty))
+            if (card.GetValue(WatchedProperty) is not true)
             {
                 // A card opened from the keyboard starts on its first tile, never on Delete: Enter there would delete.
                 card.SetValue(WatchedProperty, true);
@@ -173,7 +177,7 @@ internal static class ScanCards
         var byName = new Dictionary<string, CardTile>();
         foreach (var tile in tiles) { string key = Trimmed(tile.Caption); if (!byName.ContainsKey(key)) byName[key] = tile; }
         card.SetValue(TilesProperty, byName);
-        if (!(bool)card.GetValue(FlyoutWatchedProperty))
+        if (card.GetValue(FlyoutWatchedProperty) is not true)
         {
             card.SetValue(FlyoutWatchedProperty, true);
             card.Opened += (_, _) => NameTiles(card);

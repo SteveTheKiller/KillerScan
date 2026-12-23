@@ -7,7 +7,7 @@ using System.Windows.Media;
 
 namespace KillerScan.Controls
 {
-    public partial class TerminalFontDialog : Window
+    internal partial class TerminalFontDialog : Window
     {
         public string SelectedFont => FontBox.SelectedItem as string ?? "Consolas";
         public double SelectedSize => SizeBox.SelectedItem is int size ? size : 11;

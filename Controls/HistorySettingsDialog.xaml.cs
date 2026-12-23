@@ -9,7 +9,7 @@ using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
-    public partial class HistorySettingsDialog : Window
+    internal partial class HistorySettingsDialog : Window
     {
         private readonly HistoryRetention _initial;
         private readonly Func<HistoryRetention, bool> _apply;

@@ -1,4 +1,4 @@
-<Window x:Class="KillerScan.Controls.HistorySettingsDialog"
+<Window x:Class="KillerScan.Controls.HistorySettingsDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"

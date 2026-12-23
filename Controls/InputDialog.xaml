@@ -4,7 +4,7 @@
      do; this dialog used to lean on DialogContentMargin for its body padding, which the family
      ThemeManager zeroes, so the field ran edge to edge. Adds a heading, an optional detail line and
      a field label above RenameDialog's single prompt. -->
-<Window x:Class="KillerScan.Controls.InputDialog"
+<Window x:Class="KillerScan.Controls.InputDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"

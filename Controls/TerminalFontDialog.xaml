@@ -1,4 +1,4 @@
-<Window x:Class="KillerScan.Controls.TerminalFontDialog"
+<Window x:Class="KillerScan.Controls.TerminalFontDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"

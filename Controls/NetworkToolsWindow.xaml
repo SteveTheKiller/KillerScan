@@ -1,4 +1,4 @@
-<UserControl x:Class="KillerScan.Controls.NetworkToolsWindow"
+<UserControl x:Class="KillerScan.Controls.NetworkToolsWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"

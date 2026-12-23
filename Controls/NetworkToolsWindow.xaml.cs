@@ -14,7 +14,7 @@ using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
-    public partial class NetworkToolsWindow : UserControl, IDisposable
+    internal partial class NetworkToolsWindow : UserControl, IDisposable
     {
         /// <summary>Ports checked when the selected card is not a device we scanned.</summary>
         private static readonly int[] CommonPorts = [22, 80, 443, 445, 3389];
@@ -25,6 +25,9 @@ namespace KillerScan.Controls
         private readonly Dictionary<string, int[]> _knownPorts = [];
         private bool _closed;
         private string L(string key) => TryFindResource(key) as string ?? key;
+
+        /// <summary>What is typed in the target box. An empty box has no text at all on Linux.</summary>
+        private string TargetText => Targets.Text ?? string.Empty;
 
         internal NetworkToolsWindow(string targets, double scale)
         {
@@ -50,7 +53,7 @@ namespace KillerScan.Controls
         /// </summary>
         internal FrameworkElement DetachToolbar()
         {
-            ((Panel)ToolBar.Parent).Children.Remove(ToolBar);
+            if (ToolBar.Parent is Panel home) home.Children.Remove(ToolBar);
             ToolBar.Margin = new Thickness(0, 2, 0, 2);
             return ToolBar;
         }
@@ -59,7 +62,7 @@ namespace KillerScan.Controls
         {
             if (_closed) return;
             if (!IPAddress.TryParse(address, out var added)) { Status.Text = L("Str_Watch_Invalid"); return; }
-            var targets = Targets.Text.Split([',', ';', ' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+            var targets = TargetText.Split([',', ';', ' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
             IPAddress[] existing = [];
             if (targets.Length > 0 && !ConnectionChecks.TryTargets(string.Join(", ", targets), out existing))
             { Status.Text = L("Str_Watch_Invalid"); return; }
@@ -100,7 +103,7 @@ namespace KillerScan.Controls
         private async void Start_Click(object sender, RoutedEventArgs e)
         {
             if (_run != null) return;
-            if (!ConnectionChecks.TryTargets(Targets.Text, out var addresses))
+            if (!ConnectionChecks.TryTargets(TargetText, out var addresses))
             { Status.Text = L("Str_Watch_Invalid"); return; }
             var run = _run = new CancellationTokenSource();
             StartButton.IsEnabled = Targets.IsEnabled = false;
@@ -290,7 +293,7 @@ namespace KillerScan.Controls
                 IncludeTarget(address);
                 // Start_Click lays out every card before its first await, so they exist on return.
                 if (_run == null && !_closed && IPAddress.TryParse(address, out var wanted)
-                    && ConnectionChecks.TryTargets(Targets.Text, out var listed) && listed.Contains(wanted))
+                    && ConnectionChecks.TryTargets(TargetText, out var listed) && listed.Contains(wanted))
                     Start_Click(StartButton, new RoutedEventArgs());
                 card = _cards.FirstOrDefault(c => c.Address == address);
                 if (card == null) return;
@@ -500,7 +503,7 @@ namespace KillerScan.Controls
             if (_closed) return;
             string reply = L("Str_Watch_Reply"), noReply = L("Str_Watch_NoReply"), waiting = L("Str_Watch_Waiting");
             foreach (var card in _cards) card.Relabel(reply, noReply, waiting);
-            if (Status.Text.Length > 0 && _run == null) Status.Text = L("Str_Watch_Stopped");
+            if (!string.IsNullOrEmpty(Status.Text) && _run == null) Status.Text = L("Str_Watch_Stopped");
             // Only an active run re-words its rows; a stopped run keeps what it showed and reruns nothing.
             if (_targets.Count > 0 && _run != null) RunAllChecks();
         }

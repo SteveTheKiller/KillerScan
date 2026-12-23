@@ -11,13 +11,13 @@ namespace KillerScan.Controls
     /// A themed one-line text prompt on the ConfirmDialog chrome. Enter confirms, Esc cancels, and
     /// the field is preselected so a remembered value can be replaced by typing over it.
     /// </summary>
-    public partial class InputDialog : Window
+    internal partial class InputDialog : Window
     {
         public bool Confirmed { get; private set; }
 
         /// <summary>What was typed, trimmed. Meaningful only when <see cref="Confirmed"/> is true;
         /// an empty string is a legitimate answer, not a cancel.</summary>
-        public string Value => ValueBox.Text.Trim();
+        public string Value => (ValueBox.Text ?? string.Empty).Trim();
 
         /// <param name="heading">The question, in one line.</param>
         /// <param name="detail">Optional explanation under it; pass an empty string for none.</param>
@@ -111,7 +111,7 @@ namespace KillerScan.Controls
         }
 
         /// <summary>The notes box's text, when <see cref="UseNotes"/> showed it.</summary>
-        public string Notes => NotesBox.Text;
+        public string Notes => NotesBox.Text ?? string.Empty;
 
         /// <summary>Shows the notes box under the field. Enter in it is a new line; Ctrl+Enter saves.</summary>
         public void UseNotes(string label, string notes)

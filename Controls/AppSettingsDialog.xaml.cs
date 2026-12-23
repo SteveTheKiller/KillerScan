@@ -8,7 +8,7 @@ namespace KillerScan.Controls
     /// <summary>The App Settings window. It only holds the boxes; Shell/AppSettings.cs binds each one
     /// to the value it shows and handles its clicks, so a change takes effect the moment it is made
     /// and Close simply closes.</summary>
-    public partial class AppSettingsDialog : Window
+    internal partial class AppSettingsDialog : Window
     {
         private string Loc(string key) => TryFindResource(key) as string ?? key;
 

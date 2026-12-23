@@ -46,12 +46,12 @@ namespace KillerScan.Controls
             return app?.TryFindResource(KeyFor(type!)) as string ?? type!;
         }
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Display(value as string);
 
         // One way only. The grid never writes a type back through the binding - the override menu
         // sets it from the MenuItem's Tag, which is the English value by design.
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Binding.DoNothing;
     }
 
@@ -72,10 +72,10 @@ namespace KillerScan.Controls
             return System.Windows.Application.Current?.TryFindResource("Str_Vendor_Randomized") as string ?? vendor!;
         }
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Display(value as string);
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Binding.DoNothing;
     }
 
@@ -117,18 +117,18 @@ namespace KillerScan.Controls
             return brush;
         }
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             => value is not NetworkDevice device ? Unknown
                 : State != null ? BrushFor(State(device))
                 : Services.DevicePreferences.IsTrusted(device) ? Trusted : Unknown;
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Binding.DoNothing;
 
         /// <summary>The device and whether its row is selected.</summary>
-        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object[] values, Type targetType, object? parameter, CultureInfo culture)
         {
-            var brush = Convert(values.Length > 0 ? values[0] : null!, targetType, parameter, culture);
+            var brush = Convert(values.Length > 0 ? values[0] : null, targetType, parameter, culture);
             bool selected = values.Length > 1 && values[1] is true;
             return selected && ReferenceEquals(brush, Unknown) ? UnknownSelected : brush;
         }

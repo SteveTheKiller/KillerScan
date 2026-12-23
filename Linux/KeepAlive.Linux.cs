@@ -1,7 +1,7 @@
 // What the shared Keep Alive view needs set up by hand on this platform.
 namespace KillerScan.Controls;
 
-public partial class NetworkToolsWindow
+internal partial class NetworkToolsWindow
 {
     protected override void OnInitialized()
     {

@@ -4,7 +4,7 @@ using System.Windows.Input;
 
 namespace KillerScan.Controls
 {
-    public partial class NetworkToolsWindow
+    internal partial class NetworkToolsWindow
     {
         private void WatchCard_Focus(object sender, MouseButtonEventArgs e) => ((UIElement)sender).Focus();
 
