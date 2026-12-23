@@ -220,6 +220,9 @@ internal static partial class HistoryUiTests
         bar.Visibility = Visibility.Collapsed;
         Call(window, "UpdateWorkspaceStatus");
         Require((string?)heard.GetValue(window) == "Final status of a run", "The status is announced once the progress bar goes.");
+        bar.Visibility = Visibility.Visible;
+        Call(window, "UpdateWorkspaceStatus");
+        Require(heard.GetValue(window) == null, "A run that ends with the same status as the last one is announced again.");
         bar.Visibility = shownBar;
         paneStatus.Text = shownPaneStatus;
         selectedField.SetValue(window, shownPane);

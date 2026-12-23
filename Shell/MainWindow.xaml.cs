@@ -171,7 +171,7 @@ namespace KillerScan.Shell
             {
                 if (!App.InstallAndRelaunch(wantDesktop: true, allUsers: dlg.Check2Checked))
                 {
-                    StatusText.Text = Loc("Str_St_InstallCanceled");
+                    SayStatus(Loc("Str_St_InstallCanceled"));
                     return;
                 }
                 _portableBadge.Visibility = Visibility.Collapsed;

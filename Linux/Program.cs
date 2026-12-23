@@ -80,7 +80,7 @@ public partial class App : Application
         Mark("theme");
         KillerFamily.Compat.TreeExtensions.TrackInput();
         SelectedText.Track();
-        if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
+        if (OnWayland) { KillerFamily.Accessibility.ScreenReader.StartOnWayland(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
         KillerScan.Controls.AltDrag.Register();         // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
         KillerScan.Controls.TextInputMenu.Register();   // the right-click card of every text box
         // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.

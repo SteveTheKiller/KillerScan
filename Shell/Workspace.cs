@@ -386,6 +386,17 @@ namespace KillerScan.Shell
             ResetTitleTabWidths();
         }
 
+        /// <summary>Shows a message of the window's own in the footer, and has a screen reader say it.</summary>
+        private void SayStatus(string text)
+        {
+            StatusText.Text = text;
+            AnnounceStatusText();
+        }
+
+        private void AnnounceStatusText() =>
+            System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(StatusText)?
+                .RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);
+
         private void UpdateWorkspaceStatus()
         {
             // Str_St_Ready rather than nothing: before the first scan the cell would otherwise be
@@ -396,14 +407,13 @@ namespace KillerScan.Shell
             StatusText.Text = status;
             // The text is a live region, so a screen reader hears where things stand. Not while a
             // scan runs, when its progress lines would talk over each other. A run's final status
-            // is written before its bar goes, so this compares with what was last announced.
-            if (ActiveScan?.IsProgressVisible != true && status != _announcedStatus)
+            // is written before its bar goes, so this compares with what was last announced. A run
+            // forgets that, or one that finds as many devices as the last would end in silence.
+            if (ActiveScan?.IsProgressVisible == true) _announcedStatus = null;
+            else if (status != _announcedStatus)
             {
                 _announcedStatus = status;
-#if NET48
-                System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(StatusText)?
-                    .RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);
-#endif
+                AnnounceStatusText();
             }
             ScanProgress.Value = ActiveScan?.Progress ?? 0;
             ScanProgress.Visibility = ActiveScan?.IsProgressVisible == true ? Visibility.Visible : Visibility.Collapsed;
@@ -501,6 +511,10 @@ namespace KillerScan.Shell
             handled = true;
         }
 
+        // AppScale.cs hook: it writes the size in the footer right after this call, and a screen reader says it then.
+        partial void ShowAppScaleReadout(double scale, ref bool handled) =>
+            Dispatcher.BeginInvoke(new Action(AnnounceStatusText));
+
         private void ApplyWorkspaceScale(double scale)
         {
             // The title bar grows with what rides in it (Theme.cs SizeTitleBar), before the tabs size to it.
@@ -537,8 +551,8 @@ namespace KillerScan.Shell
         private void WorkspaceDeviceAction(NetworkDevice device, string action, int? servicePort = null)
         {
             try { RunWorkspaceDeviceAction(device, action, servicePort); }
-            catch (System.ComponentModel.Win32Exception ex) { StatusText.Text = ex.Message; }
-            catch (InvalidOperationException ex) { StatusText.Text = ex.Message; }
+            catch (System.ComponentModel.Win32Exception ex) { SayStatus(ex.Message); }
+            catch (InvalidOperationException ex) { SayStatus(ex.Message); }
         }
 
         private void RunWorkspaceDeviceAction(NetworkDevice device, string action, int? servicePort = null)

@@ -54,7 +54,7 @@ namespace KillerScan.Shell
         private void Diagnose_Click(object sender, RoutedEventArgs e)
         {
             var device = GetSelectedDevice();
-            if (device == null) { StatusText.Text = Loc("Str_Diag_Select"); return; }
+            if (device == null) { SayStatus(Loc("Str_Diag_Select")); return; }
             OpenNetworkTool(device, true);
         }
 
