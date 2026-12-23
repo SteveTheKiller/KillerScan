@@ -238,7 +238,7 @@ public static class ShellExtensions
         }
     }
     public static bool Contains(this IResourceDictionary resources, object key) => resources.ContainsKey(key);
-    public static object? FindName(this Avalonia.Controls.Templates.IControlTemplate _, string name, Avalonia.Controls.Control owner) =>
+    public static object? FindName(this Avalonia.Controls.Templates.IControlTemplate? _, string name, Avalonia.Controls.Control owner) =>
         owner.GetVisualDescendants().OfType<Avalonia.Controls.Control>().FirstOrDefault(c => c.Name == name || name == "PART_ScrollContentPresenter" && c is Avalonia.Controls.Presenters.ScrollContentPresenter);
     /// <summary>Hands a color set over a theme reference back to the reference, by asking the element's resources to speak again.</summary>
     public static void InvalidateProperty(this StyledElement element, AvaloniaProperty property) => element.Resources[property] = new object();
@@ -683,7 +683,9 @@ public static class PropertyRegistration
     /// <summary>Values are held as objects: building a typed property from a Type needs code generation a native build has not got.</summary>
     private static AvaloniaProperty Make(string name, Type owner, PropertyMetadata? meta)
     {
+#pragma warning disable AVP1001 // False alarm: this is only ever called from the static fields of the shared files, which the analyzer can't see from here.
         var property = AvaloniaProperty.RegisterAttached<Owner, AvaloniaObject, object?>(owner.Name + "_" + name, meta?.Default, meta?.Options.HasFlag(FrameworkPropertyMetadataOptions.Inherits) == true);
+#pragma warning restore AVP1001
         property.Changed.AddClassHandler<AvaloniaObject>((e, c) =>
         {
             meta?.Changed?.Invoke(e, new(property, c.OldValue, c.NewValue));

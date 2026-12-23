@@ -1365,7 +1365,7 @@ namespace KillerScan.Controls
             if (next >= 0)
             {
                 e.Handled = true;
-                RecentsList.ScrollIntoView(RecentsList.Items[next]);
+                RecentsList.ScrollIntoView(RecentsList.Items[next]!);
                 (RecentsList.ItemContainerGenerator.ContainerFromIndex(next) as ListBoxItem)?.Focus();
                 return;
             }
@@ -1389,11 +1389,11 @@ namespace KillerScan.Controls
         {
             if (PathBox.Template?.FindName("border", PathBox) is Border box)
             {
-                box.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareBottom.Convert(box.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture);
+                box.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareBottom.Convert(box.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture)!;
                 // The box takes the list's shadow while open, so box and list lift as one piece.
                 box.SetResourceReference(UIElement.EffectProperty, "ComboPopupShadow");
             }
-            RecentsBd.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareTop.Convert(RecentsBd.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture);
+            RecentsBd.CornerRadius = (CornerRadius)KillerFamily.Layout.ComboDrop.SquareTop.Convert(RecentsBd.CornerRadius, typeof(CornerRadius), null!, System.Globalization.CultureInfo.InvariantCulture)!;
         }
 
         private void RecentsPopup_Closed(object? sender, EventArgs e)
@@ -1447,7 +1447,7 @@ namespace KillerScan.Controls
                 // with a folder name would lose what the user was in the middle of typing.
                 // Several files highlighted show as the quoted list the box also accepts as input.
                 var highlighted = Multiselect && _mode == FileDialogMode.Open
-                    ? FileList.SelectedItems.OfType<PickerEntry>().Where(x => !x.IsFolder).Select(x => x.Name).ToList()
+                    ? FileList.SelectedItems!.OfType<PickerEntry>().Where(x => !x.IsFolder).Select(x => x.Name).ToList()
                     : null;
                 if (highlighted != null && highlighted.Count > 1)
                 {
@@ -1822,7 +1822,7 @@ namespace KillerScan.Controls
 
         // Accept depends on the typed name while the folder listing is unavailable, so it is
         // re-evaluated as the name changes, not only when the listing settles.
-        private void FileNameBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void FileNameBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (AcceptButton != null) RefreshAcceptEnabled();
         }
@@ -1856,7 +1856,7 @@ namespace KillerScan.Controls
             // (extension, existence) still applies.
             if (Multiselect && _mode == FileDialogMode.Open)
             {
-                var picked = FileList.SelectedItems.OfType<PickerEntry>()
+                var picked = FileList.SelectedItems!.OfType<PickerEntry>()
                                                    .Where(x => !x.IsFolder)
                                                    .Select(x => x.FullPath)
                                                    .ToArray();
@@ -2025,11 +2025,11 @@ namespace KillerScan.Controls
         // Shift+Enter itself, so OnKeyDown never sees them.
         protected override void OnPreviewKeyDown(KeyEventArgs e)
         {
-            if (e.Key == Key.Enter && FileList.IsKeyboardFocusWithin && FileList.SelectedItems.Count > 0)
+            if (e.Key == Key.Enter && FileList.IsKeyboardFocusWithin && FileList.SelectedItems!.Count > 0)
             {
                 e.Handled = true;
                 if (PickerAcceptRule.ListEnterOpensFolder(FileList.SelectedItems.Count, FileList.SelectedItem is PickerEntry { IsFolder: true }))
-                    NavigateTo(((PickerEntry)FileList.SelectedItem).FullPath);
+                    NavigateTo(((PickerEntry)FileList.SelectedItem!).FullPath);
                 else Accept();
                 return;
             }

@@ -140,8 +140,9 @@ namespace KillerScan.Shell
 
         private void Restore(string? saved)
         {
-            var byName = _edge.Concat(_movable).ToDictionary(e => e.Name, StringComparer.Ordinal);
-            var names = Arrange(_movable.Select(m => m.Name).ToList(), _edge.Select(e => e.Name).ToList(), saved);
+            // Every button on the rail has a name in its XAML; the saved order is a list of those names.
+            var byName = _edge.Concat(_movable).ToDictionary(e => e.Name!, StringComparer.Ordinal);
+            var names = Arrange(_movable.Select(m => m.Name!).ToList(), _edge.Select(e => e.Name!).ToList(), saved);
             IEnumerable<FrameworkElement> wanted = names.Select(n => byName[n]);
             if (Mirrored()) wanted = wanted.Reverse();
             Place(wanted.ToList(), null);
@@ -241,7 +242,7 @@ namespace KillerScan.Shell
             dragged.ClearValue(UIElement.OpacityProperty);
             dragged.ClearValue(ToolTipService.IsEnabledProperty);
             if (dragged.IsMouseCaptured) dragged.ReleaseMouseCapture();
-            IEnumerable<string> names = Shown().Where(s => _movable.Contains(s)).Select(s => s.Name);
+            IEnumerable<string> names = Shown().Where(s => _movable.Contains(s)).Select(s => s.Name!);
             if (Mirrored()) names = names.Reverse();
             _save(Serialize(names));
             Changed?.Invoke();

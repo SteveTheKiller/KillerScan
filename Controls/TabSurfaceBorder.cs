@@ -413,7 +413,7 @@ namespace KillerScan.Controls
         /// <summary>Whether the foot curves out on the left. False for a tab on the pane's left edge.</summary>
         public bool FlareLeft
         {
-            get => (bool)GetValue(FlareLeftProperty);
+            get => (bool)GetValue(FlareLeftProperty)!;
             set => SetValue(FlareLeftProperty, value);
         }
 
@@ -423,7 +423,7 @@ namespace KillerScan.Controls
         /// <summary>Whether the foot curves out on the right. False for a tab on the pane's right edge.</summary>
         public bool FlareRight
         {
-            get => (bool)GetValue(FlareRightProperty);
+            get => (bool)GetValue(FlareRightProperty)!;
             set => SetValue(FlareRightProperty, value);
         }
 
@@ -563,7 +563,7 @@ namespace KillerScan.Controls
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
         public bool RetroBottomEdges
         {
-            get => (bool)GetValue(RetroBottomEdgesProperty);
+            get => (bool)GetValue(RetroBottomEdgesProperty)!;
             set => SetValue(RetroBottomEdgesProperty, value);
         }
 
@@ -577,7 +577,7 @@ namespace KillerScan.Controls
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
         public bool PageEdgeLeft
         {
-            get => (bool)GetValue(PageEdgeLeftProperty);
+            get => (bool)GetValue(PageEdgeLeftProperty)!;
             set => SetValue(PageEdgeLeftProperty, value);
         }
 
@@ -621,11 +621,11 @@ namespace KillerScan.Controls
         private static readonly DependencyPropertyKey UsesContentBackgroundPropertyKey = DependencyProperty.RegisterReadOnly(
             nameof(UsesContentBackground), typeof(bool), typeof(TabSurfaceBorder), new PropertyMetadata(false));
         public static readonly DependencyProperty UsesContentBackgroundProperty = UsesContentBackgroundPropertyKey.DependencyProperty;
-        public bool UsesContentBackground => (bool)GetValue(UsesContentBackgroundProperty);
+        public bool UsesContentBackground => (bool)GetValue(UsesContentBackgroundProperty)!;
 
         public Brush MenuBackground
         {
-            get => (Brush)GetValue(MenuBackgroundProperty);
+            get => (Brush)GetValue(MenuBackgroundProperty)!;
             set => SetValue(MenuBackgroundProperty, value);
         }
 
@@ -637,7 +637,7 @@ namespace KillerScan.Controls
 
         public double BlendProgress
         {
-            get => (double)GetValue(BlendProgressProperty);
+            get => (double)GetValue(BlendProgressProperty)!;
             set => SetValue(BlendProgressProperty, value);
         }
 

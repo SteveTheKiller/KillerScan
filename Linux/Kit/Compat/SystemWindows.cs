@@ -59,6 +59,8 @@ namespace System.Windows
         public Uri? Source
         {
             get => _source;
+            [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2026",
+                Justification = "The dictionaries are compiled into the app, and a native build keeps the app's own assembly whole.")]
             set
             {
                 _source = value;
@@ -271,6 +273,8 @@ namespace System.Windows.Media
     {
         public FormattedText(string text, Globalization.CultureInfo culture, Avalonia.Media.FlowDirection flow, Typeface face, double size, IBrush brush, object? substitution, KillerFamily.Compat.TextFormattingMode mode, double pixelsPerDip) : this(text, culture, flow, face, size, brush, pixelsPerDip) { }
         public double PixelsPerDip => pixelsPerDip;
+        /// <summary>Avalonia gives null for empty text. WPF gives an empty outline.</summary>
+        public new Avalonia.Media.Geometry BuildGeometry(Point origin) => base.BuildGeometry(origin) ?? new Avalonia.Media.StreamGeometry();
     }
     public static class VisualTreeHelper
     {
@@ -322,7 +326,7 @@ namespace System.Windows.Automation
         public static void SetName(StyledElement e, string? name) => Avalonia.Automation.AutomationProperties.SetName(e, name);
         public static void SetLabeledBy(StyledElement e, Avalonia.Controls.Control label) => Avalonia.Automation.AutomationProperties.SetLabeledBy(e, label);
         public static string GetName(StyledElement e) => Avalonia.Automation.AutomationProperties.GetName(e) ?? "";
-        public static void SetAcceleratorKey(StyledElement e, string? keys) => Avalonia.Automation.AutomationProperties.SetAcceleratorKey(e, keys);
+        public static void SetAcceleratorKey(StyledElement e, string? keys) => Avalonia.Automation.AutomationProperties.SetAcceleratorKey(e, keys!);   // null takes the key away again
         public static void SetLiveSetting(StyledElement e, AutomationLiveSetting how) => Avalonia.Automation.AutomationProperties.SetLiveSetting(e, (Avalonia.Automation.AutomationLiveSetting)(int)how);
     }
     public enum AutomationLiveSetting { Off, Polite, Assertive }

@@ -150,7 +150,7 @@ namespace KillerScan.Controls
             // Light/Yellow: the accent half is yellow on a light band, so it gets the same dark
             // halo the main window's wordmark has. WordmarkAccentShadowOpacity is 0 everywhere else.
             var accentShadow = Text(wf, name, split, subtitle, "", "", "", Brushes.Transparent);
-            if (accentShadow.Inlines.ElementAtOrDefault(1) is Run accentRun) accentRun.Foreground = shadowInk;
+            if (accentShadow.Inlines!.ElementAtOrDefault(1) is Run accentRun) accentRun.Foreground = shadowInk;
             accentShadow.Margin = new Thickness(1, 2, 0, 0);
             accentShadow.IsHitTestVisible = false;
             accentShadow.Effect = new BlurEffect { Radius = 3 };
@@ -213,7 +213,7 @@ namespace KillerScan.Controls
                 sub.SetResourceReference(TextElement.ForegroundProperty, subKey);
             }
 
-            tb.Inlines.Add(neutral);
+            tb.Inlines!.Add(neutral);
             tb.Inlines.Add(accent);
             tb.Inlines.Add(sub);
             return tb;

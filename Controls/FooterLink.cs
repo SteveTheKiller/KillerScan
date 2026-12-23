@@ -55,7 +55,7 @@ namespace KillerFamily.Controls
         public static readonly DependencyProperty IsLinkProperty = DependencyProperty.RegisterAttached(
             "IsLink", typeof(bool), typeof(FooterLink), new PropertyMetadata(false, OnIsLinkChanged));
 
-        public static bool GetIsLink(DependencyObject element) => (bool)element.GetValue(IsLinkProperty);
+        public static bool GetIsLink(DependencyObject element) => element.GetValue(IsLinkProperty) is true;
         public static void SetIsLink(DependencyObject element, bool value) => element.SetValue(IsLinkProperty, value);
 
         public static readonly DependencyProperty NavigateUriProperty = DependencyProperty.RegisterAttached(
@@ -94,7 +94,7 @@ namespace KillerFamily.Controls
             "RedIsLocal", typeof(bool), typeof(FooterLink), new PropertyMetadata(false));
 
         /// <summary>True while the mouse button is held on the link.</summary>
-        public static bool IsPressed(DependencyObject element) => (bool)element.GetValue(PressedProperty);
+        public static bool IsPressed(DependencyObject element) => element.GetValue(PressedProperty) is true;
 
         private static void OnIsLinkChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -104,7 +104,7 @@ namespace KillerFamily.Controls
             el.PreviewMouseLeftButtonDown -= OnDown;
             el.PreviewMouseLeftButtonUp -= OnUp;
             el.KeyDown -= OnKey;
-            if (!(bool)e.NewValue) { el.ClearValue(UIElement.FocusableProperty); el.ClearValue(FrameworkElement.CursorProperty); return; }
+            if (e.NewValue is not true) { el.ClearValue(UIElement.FocusableProperty); el.ClearValue(FrameworkElement.CursorProperty); return; }
             el.Cursor = Cursors.Hand;
             el.Focusable = true;
             el.MouseEnter += OnEnter;
@@ -115,11 +115,11 @@ namespace KillerFamily.Controls
         }
 
         // Enter or Space on a focused link clicks it, as on a button.
-        private static void OnKey(object sender, KeyEventArgs e)
+        private static void OnKey(object? sender, KeyEventArgs e)
         {
             if (e.Key is not (Key.Enter or Key.Space) || Keyboard.Modifiers != ModifierKeys.None) return;
             e.Handled = true;
-            Click((FrameworkElement)sender);
+            Click((FrameworkElement)sender!);
         }
 
         private static void OnNavigateUriChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -132,7 +132,7 @@ namespace KillerFamily.Controls
         private static void OnEnter(object sender, MouseEventArgs e)
         {
             var el = (FrameworkElement)sender;
-            if (double.IsNaN((double)el.GetValue(RestOpacityProperty))) el.SetValue(RestOpacityProperty, el.Opacity);
+            if (double.IsNaN((double)el.GetValue(RestOpacityProperty)!)) el.SetValue(RestOpacityProperty, el.Opacity);
             Show(el);
         }
 
@@ -146,7 +146,7 @@ namespace KillerFamily.Controls
         private static void OnDown(object sender, MouseButtonEventArgs e)
         {
             var el = (FrameworkElement)sender;
-            if (double.IsNaN((double)el.GetValue(RestOpacityProperty))) el.SetValue(RestOpacityProperty, el.Opacity);
+            if (double.IsNaN((double)el.GetValue(RestOpacityProperty)!)) el.SetValue(RestOpacityProperty, el.Opacity);
             el.SetValue(PressedProperty, true);
             Show(el);
         }
@@ -154,7 +154,7 @@ namespace KillerFamily.Controls
         private static void OnUp(object sender, MouseButtonEventArgs e)
         {
             var el = (FrameworkElement)sender;
-            bool click = (bool)el.GetValue(PressedProperty) && el.IsMouseOver;
+            bool click = IsPressed(el) && el.IsMouseOver;
             el.SetValue(PressedProperty, false);
             Show(el);
             if (click) el.RaiseEvent(new RoutedEventArgs(ClickEvent, el));
@@ -163,8 +163,8 @@ namespace KillerFamily.Controls
         /// <summary>Applies the resting, hover or pressed look.</summary>
         internal static void Show(FrameworkElement el)
         {
-            double rest = (double)el.GetValue(RestOpacityProperty);
-            bool pressed = (bool)el.GetValue(PressedProperty);
+            double rest = (double)el.GetValue(RestOpacityProperty)!;
+            bool pressed = IsPressed(el);
             bool over = el.IsMouseOver || pressed;
             if (!double.IsNaN(rest)) el.Opacity = pressed ? PressedOpacity : over ? HoverOpacity : rest;
             if (el is not TextBlock text) return;
@@ -172,7 +172,7 @@ namespace KillerFamily.Controls
             // InvalidateProperty hands it back. A link that only inherits its color takes that color as its
             // own value and clears it again.
             bool inherits = ReferenceEquals(text.ReadLocalValue(TextBlock.ForegroundProperty), DependencyProperty.UnsetValue)
-                || (bool)text.GetValue(RedIsLocalProperty);
+                || text.GetValue(RedIsLocalProperty) is true;
             var color = pressed ? el.TryFindResource(PressedBrushKey) as Brush ?? PressedFallback
                 : over ? el.TryFindResource(HoverBrushKey) as Brush
                 : null;

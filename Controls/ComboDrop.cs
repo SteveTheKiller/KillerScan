@@ -15,7 +15,7 @@ namespace KillerFamily.Layout
         public static readonly DependencyProperty OpensUpProperty = DependencyProperty.RegisterAttached(
             "OpensUp", typeof(bool), typeof(ComboDrop), new PropertyMetadata(false));
 
-        public static bool GetOpensUp(DependencyObject target) => (bool)target.GetValue(OpensUpProperty);
+        public static bool GetOpensUp(DependencyObject target) => target.GetValue(OpensUpProperty) is true;
         public static void SetOpensUp(DependencyObject target, bool value) => target.SetValue(OpensUpProperty, value);
 
         public static readonly IValueConverter SquareTop = new Square(top: true);
@@ -26,13 +26,13 @@ namespace KillerFamily.Layout
             private readonly bool _top;
             internal Square(bool top) => _top = top;
 
-            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
                 var r = value is CornerRadius radius ? radius : new CornerRadius();
                 return _top ? new CornerRadius(0, 0, r.BottomRight, r.BottomLeft) : new CornerRadius(r.TopLeft, r.TopRight, 0, 0);
             }
 
-            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
                 => Binding.DoNothing;
         }
     }

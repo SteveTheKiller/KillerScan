@@ -34,8 +34,8 @@ namespace KillerFamily.Controls
             return best < 0 ? "(" + keys + ")" : "(" + keys.Substring(0, best + 1) + "\n" + keys.Substring(best + 1) + ")";
         }
 
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => Format(value as string);
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => Format(value as string);
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => Binding.DoNothing;
     }
 
     /// <summary>One quick button on a card strip: an MDL2 glyph over a short caption. Tip is the
@@ -186,7 +186,7 @@ namespace KillerFamily.Controls
             AutomationProperties.SetName(slot, title);
             slot.Loaded += (_, _) =>
             {
-                bool bare = EndsCard(slot) || NextItem(slot) is MenuItem next && (bool)next.GetValue(RuledAboveProperty);
+                bool bare = EndsCard(slot) || NextItem(slot) is MenuItem next && next.GetValue(RuledAboveProperty) is true;
                 rule.Visibility = bare ? Visibility.Collapsed : Visibility.Visible;
                 slot.Padding = new Thickness(4, 2, 4, bare ? 6 : 2);
             };
@@ -519,7 +519,7 @@ namespace KillerFamily.Controls
             // The card keeps its three columns; nothing on it changes size in edit mode.
             var root = new Grid();
             var fullStrip = GroupGrid(card, name, lists, columns);
-            var full = (TileGrid)fullStrip.Child;
+            var full = (TileGrid)fullStrip.Child!;
             var fullHost = new Border { Height = 0, ClipToBounds = true, Visibility = Visibility.Hidden, IsHitTestVisible = false, Focusable = false, VerticalAlignment = VerticalAlignment.Top, Child = fullStrip };
             root.Children.Add(fullHost);
             var gridHost = new Border();
@@ -619,7 +619,7 @@ namespace KillerFamily.Controls
                     foreach (var el in owners.Keys.Where(gridHost.IsAncestorOf).ToList()) owners.Remove(el);
                     var shown = view.Select(k => byKey[k]).ToList();
                     var strip = GroupGrid(card, name, shown.Count > 0 ? [shown] : [], columns, full);
-                    foreach (UIElement el in ((Panel)strip.Child).Children)
+                    foreach (UIElement el in ((Panel)strip.Child!).Children)
                         if (TileOf(el) is { } tile)
                         {
                             owners[el] = tile;
@@ -639,7 +639,7 @@ namespace KillerFamily.Controls
                 {
                     foreach (var el in owners.Keys.Where(drawerTiles.IsAncestorOf).ToList()) owners.Remove(el);
                     var drawerStrip = GroupGrid(card, name, stashed.Count > 0 ? [stashed] : [], 2, fillRows: false);
-                    foreach (UIElement el in ((Panel)drawerStrip.Child).Children)
+                    foreach (UIElement el in ((Panel)drawerStrip.Child!).Children)
                         if (TileOf(el) is { } tile)
                         {
                             owners[el] = tile;
@@ -730,7 +730,7 @@ namespace KillerFamily.Controls
                 var innerMargin = card.TryFindResource("MenuBevelInnerMargin") is Thickness im ? im : new Thickness(0);
                 foreach (var bevel in bevels)
                 {
-                    var (_, thicknessKey, inner) = ((string, string, bool))bevel.Tag;
+                    var (_, thicknessKey, inner) = ((string, string, bool))bevel.Tag!;
                     var t = card.TryFindResource(thicknessKey) is Thickness th ? th : new Thickness(0);
                     bevel.BorderThickness = onLeft ? new Thickness(t.Left, t.Top, 0, t.Bottom) : new Thickness(0, t.Top, t.Right, t.Bottom);
                     bevel.Margin = !inner ? new Thickness(0)
@@ -1426,7 +1426,7 @@ namespace KillerFamily.Controls
         /// though the card stays open until the next click. Apps check this to hold card shortcuts while tiles are
         /// being moved; the card's StaysOpen is not a substitute, since it stays true after editing ends.</summary>
         public static readonly DependencyProperty IsEditingProperty = DependencyProperty.RegisterAttached("IsEditing", typeof(bool), typeof(CardBuilder), new PropertyMetadata(false));
-        public static bool IsEditing(DependencyObject card) => (bool)card.GetValue(IsEditingProperty);
+        public static bool IsEditing(DependencyObject card) => card.GetValue(IsEditingProperty) is true;
 
         private static readonly DependencyProperty KeyboardCursorProperty = DependencyProperty.RegisterAttached("KeyboardCursor", typeof(UIElement), typeof(CardBuilder));
         /// <summary>The drawer spot the keyboard is on while a card is being customized (Reset, a hidden tile or the
@@ -1487,7 +1487,7 @@ namespace KillerFamily.Controls
             // the one this left means the card starts over at the family caption width.
             if (!(card.Resources["CardCaptionWidthFor"] is double left && left == card.MaxWidth))
                 card.Resources["CardCaptionWidth"] = CaptionWidth;
-            double now = (double)card.Resources["CardCaptionWidth"];
+            double now = (double)card.Resources["CardCaptionWidth"]!;
             if (need > now && across > 0)
             {
                 card.Resources["CardCaptionWidth"] = need;
@@ -1622,7 +1622,7 @@ namespace KillerFamily.Controls
             button.ApplyTemplate();
             if (button.Template?.FindName("Glyph", button) is TextBlock) { Paint(); return; }
             // Not templated yet (a tile built before its card is in the tree): paint once it loads.
-            void Once(object sender, RoutedEventArgs e) { button.Loaded -= Once; Paint(); }
+            void Once(object? sender, RoutedEventArgs e) { button.Loaded -= Once; Paint(); }
             button.Loaded += Once;
         }
 
