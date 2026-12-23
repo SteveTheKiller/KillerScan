@@ -146,7 +146,7 @@ namespace KillerScan.Shell
             _titleBarHeight = h;
             // The title bar's tabs are sized from the bar (WorkspaceTabs.cs ApplyTabInsets).
             if (changed && _tabsInTitle)
-                foreach (var tab in _viewTabs.Values) ApplyTabInsets((Controls.TabSurfaceBorder)tab);
+                foreach (var tab in _viewTabs.Values) ApplyTabInsets(tab);
             if (FindName("RootGrid") is Grid root && root.RowDefinitions.Count > 0)
                 root.RowDefinitions[0].Height = new GridLength(h);
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
@@ -670,10 +670,8 @@ namespace KillerScan.Shell
         private static Brush AccentStripBrush(Theme family, Accent accent, string flatHex)
         {
             if (AccentStripBrushes.TryGetValue((family, accent), out var cached)) return cached;
-            Brush brush;
-            if (family == Services.Theme.SE98)
-                brush = (Brush)new BrushConverter().ConvertFromString(flatHex)!;
-            else
+            Brush? gradient = null;
+            if (family != Services.Theme.SE98)
             {
                 // The accent a family bakes into its base palette has no overlay of its own.
                 string path = accent.ToString() == ThemeAccentRules.BakedAccent(family.ToString())
@@ -683,8 +681,9 @@ namespace KillerScan.Shell
                 {
                     Source = new Uri($"/KillerScan;component/{path}", UriKind.Relative)
                 };
-                brush = ((Brush)palette["SelectionBg"]).CloneCurrentValue();
+                gradient = (palette["SelectionBg"] as Brush)?.CloneCurrentValue();
             }
+            Brush brush = gradient ?? new SolidColorBrush((Color)ColorConverter.ConvertFromString(flatHex));
             brush.Freeze();
             AccentStripBrushes[(family, accent)] = brush;
             return brush;

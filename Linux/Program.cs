@@ -52,7 +52,7 @@ public partial class App : Application
             dc.FillRectangle(new SolidColorBrush(Color.FromRgb(0x40, 0x40, 0x40)), new Rect(size));
             using (KillerFamily.Compat.DrawingContext.PushLayer(dc, TrashPolkaInk.PaneOpacity)) TrashPolkaInk.DrawFrozen(Color.FromRgb(0xC8, 0x20, 0x38), size, TrashPolkaInk.WindowSeed).Draw(dc);
         }
-        bmp.Save(path);
+        bmp.Save(path, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
     }
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
     public override void OnFrameworkInitializationCompleted()
@@ -95,8 +95,8 @@ public partial class App : Application
         KillerFamily.Accessibility.AccessibleControls.Initialize();
         KillerFamily.Theming.AccentShadow.Initialize();
         KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
-        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/Controls/Controls.xaml")));
-        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerScan/AppStyles.xaml")));
+        Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load("Controls/Controls.xaml"));
+        Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load("AppStyles.xaml"));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         if (Option("lang") is { } lang)
         {
@@ -122,7 +122,8 @@ public partial class App : Application
         Mark("vendor list");
         if (Args.Contains("--json-check")) { KillerFamily.Compat.SavedTypesCheck.Run(); Environment.Exit(0); }
         if (Option("ink") is { } ink) { DrawInk(ink); Environment.Exit(0); }
-        ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = Features.Cli.CliRunner.UiScanIndex(Args) is var at and >= 0 ? new Shell.MainWindow(string.Join(",", Args.Skip(at + 1)), true) : new Shell.MainWindow();
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            desktop.MainWindow = Features.Cli.CliRunner.UiScanIndex(Args) is var at and >= 0 ? new Shell.MainWindow(string.Join(",", Args.Skip(at + 1)), true) : new Shell.MainWindow();
         base.OnFrameworkInitializationCompleted();
         if (OperatingSystem.IsLinux()) _ = Task.Run(KeepMenuEntry);
     }

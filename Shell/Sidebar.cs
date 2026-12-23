@@ -350,7 +350,7 @@ namespace KillerScan.Shell
             SidebarCol.Width = new GridLength(ExpandedLogicalWidth(scale) + RailW);
         }
 
-        private void SidebarResizeGrip_DragDelta(object sender, DragDeltaEventArgs e)
+        private void SidebarResizeGrip_DragDelta(object? sender, DragDeltaEventArgs e)
         {
             // Driven straight off the pointer with no tween; a tween here reads as lag.
             double scale = _appScale <= 0 ? 1 : _appScale;
@@ -362,7 +362,7 @@ namespace KillerScan.Shell
             SidebarCol.Width = new GridLength(next / scale + RailW);
         }
 
-        private void SidebarResizeGrip_DragCompleted(object sender, DragCompletedEventArgs e) =>
+        private void SidebarResizeGrip_DragCompleted(object? sender, DragCompletedEventArgs e) =>
             App.SetSetting("HistorySidebarWidth", _sidebarBaseWidth.ToString("0.##", CultureInfo.InvariantCulture));
     }
 }

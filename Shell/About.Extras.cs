@@ -30,7 +30,7 @@ namespace KillerScan.Shell
             dialog.DbUpdateButton.IsEnabled = _dbUpdateEnabled;
         }
 
-        private void AboutDbUpdate_Click(object sender, RoutedEventArgs e) => _about.UpdateVendorDb();
+        private void AboutDbUpdate_Click(object? sender, RoutedEventArgs e) => _about.UpdateVendorDb();
 
         // The dim backdrop behind the About, shortcuts and What's new overlays stays up while any shows.
         partial void OnOverlayShowing(UIElement overlay) => FrameDimmer.Visibility = Visibility.Visible;

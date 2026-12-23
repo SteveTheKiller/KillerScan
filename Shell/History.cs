@@ -14,14 +14,15 @@ namespace KillerScan.Shell
         private void HistorySettingsMenu_Opening(object sender, ContextMenuEventArgs e)
         {
             PrepareHistorySettingsCard();
-            FlyoutPlacement.Attach((ContextMenu)HistoryButton.ContextMenu, HistoryButton);
+            if (HistoryButton.ContextMenu is ContextMenu card) FlyoutPlacement.Attach(card, HistoryButton);
         }
 
         /// <summary>The history card: its title over This Location and All Locations, the one in use checked, and Settings.</summary>
         internal void PrepareHistorySettingsCard()
         {
+            if (HistoryButton.ContextMenu is not ContextMenu menu) return;
             bool canShowAll = LocationService.Loaded && !DemoData.Enabled && LocationService.Items.Count > 0;
-            var card = ScanCards.Prepare((ContextMenu)HistoryButton.ContextMenu);
+            var card = ScanCards.Prepare(menu);
             // The History rail button's own icon, as on the History view's card.
             card.Items.Add(ScanCards.Header(card, Loc("Str_History_Title"), Loc("Str_History_Show"),
                 icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush")));
@@ -79,9 +80,8 @@ namespace KillerScan.Shell
                 string.Format(Loc("Str_History_RemoveConfirm"), removed),
                 Loc("Str_History_Delete"), Loc("Str_Btn_Cancel"));
             if (owner != null) dialog.Owner = owner;
-            var button = (Button)dialog.FindName("OkButton");
-            button.Width = double.NaN;
-            button.MinWidth = 80;
+            dialog.OkButton.Width = double.NaN;
+            dialog.OkButton.MinWidth = 80;
             return dialog;
         }
 
@@ -158,7 +158,8 @@ namespace KillerScan.Shell
         /// that run, the same files its own card and Ctrl+E write.</summary>
         internal void PrepareHistoryRunCard(ScanHistoryEntry entry)
         {
-            var card = ScanCards.Prepare((ContextMenu)HistoryList.ContextMenu);
+            if (HistoryList.ContextMenu is not ContextMenu menu) return;
+            var card = ScanCards.Prepare(menu);
             string when = entry.ScannedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
             card.Items.Add(ScanCards.Header(card, entry.DisplayName, entry.DisplayName == entry.Target ? when : when + "  ·  " + entry.Target,
                 Loc("Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
@@ -292,7 +293,7 @@ namespace KillerScan.Shell
                     LayoutTransform = new ScaleTransform(_appScale, _appScale),
                     HistorySource = () => ShellLocation.History
                 };
-                _historyWorkspace.UseTableHeaderStyle(((DataGrid)_scanWorkspace!.FindName("ResultsGrid")).ColumnHeaderStyle);
+                _historyWorkspace.UseTableHeaderStyle(_scanWorkspace?.ResultsGrid.ColumnHeaderStyle);
                 _workspaceSummary.Children.Add(_historyWorkspace.DetachSummary());
                 _workspaceSummary.LayoutTransform = new ScaleTransform(_appScale, _appScale);
                 _historyWorkspace.CurrentScanRequested += () => ShowScanView("devices");

@@ -130,13 +130,16 @@ namespace KillerScan.Shell
             UpdateWorkspaceRail();
         }
 
+        // Takes a control out of the scan workspace, so the title bar, the footer or the rail can have it.
+        private static void TakeOut(FrameworkElement part) { if (part.Parent is Panel home) home.Children.Remove(part); }
+
         private ScanWorkspace NewScan(string target = "")
         {
             if (_scanWorkspace == null)
             {
                 _scanWorkspace = new ScanWorkspace(target, DemoMode);
                 var scanToolbar = _scanWorkspace.DetachToolbar();
-                _viewToolbarTargets["scan"] = (FrameworkElement)_scanWorkspace.FindName("SubnetInput");
+                _viewToolbarTargets["scan"] = _scanWorkspace.SubnetInput;
                 RegisterViewToolbar("scan", scanToolbar);
                 // A scan or deep scan started from a view that is not the scan's own (History, the terminal)
                 // brings the live devices forward. Stop, and a press a running refresh ignores, stay put.
@@ -150,18 +153,17 @@ namespace KillerScan.Shell
                 // under the caption, has none, so the Location button starts at the page's edge.
                 scanToolbar.SetResourceReference(FrameworkElement.MarginProperty, "ScanToolbarInset");
                 // The filter lives in the title bar's right end, like KillerShell's search.
-                foreach (string name in new[] { "FilterToggleButton", "FilterBox" })
+                foreach (var part in new FrameworkElement[] { _scanWorkspace.FilterToggleButton, _scanWorkspace.FilterBox })
                 {
-                    var part = (FrameworkElement)_scanWorkspace.FindName(name);
-                    ((Panel)part.Parent).Children.Remove(part);
+                    TakeOut(part);
                     TitleTools.Children.Add(part);
                 }
                 var networkDetails = new StackPanel();
-                foreach (string name in new[] { "LocalIpLabel", "GatewayLabel", "DnsLabel", "InterfaceLabel" })
+                foreach (var label in new[] { _scanWorkspace.LocalIpLabel, _scanWorkspace.GatewayLabel, _scanWorkspace.DnsLabel, _scanWorkspace.InterfaceLabel })
                 {
-                    var label = (TextBlock)_scanWorkspace.FindName(name);
-                    var group = (FrameworkElement)label.Parent;
-                    ((Panel)group.Parent).Children.Remove(group);
+                    // Each value moves with its caption, the panel they share.
+                    if (label.Parent is not FrameworkElement group) continue;
+                    TakeOut(group);
                     networkDetails.Children.Add(group);
                 }
                 NetworkFooter.ToolTip = networkDetails;
@@ -186,8 +188,8 @@ namespace KillerScan.Shell
                 NetworkFooter.SizeChanged += (_, _) => FitFooterNetwork();
                 FitFooterNetwork();
                 FitFooterStatus();
-                var count = (TextBlock)_scanWorkspace.FindName("DeviceCount");
-                ((Panel)count.Parent).Children.Remove(count);
+                var count = _scanWorkspace.DeviceCount;
+                TakeOut(count);
                 count.Margin = new Thickness(8, 0, 0, 0);
                 // The footer's own type, so the count reads as part of the status line.
                 count.FontSize = 16;
@@ -197,8 +199,8 @@ namespace KillerScan.Shell
                 // Export lives on the rail with the other app actions rather than on the view bar.
                 // It is one step at the end of a scan, and the bar belongs to the views and to the
                 // target box. Same button, same flyout, so the export code is untouched.
-                var export = (Button)_scanWorkspace.FindName("ExportButton");
-                ((Panel)export.Parent).Children.Remove(export);
+                var export = _scanWorkspace.ExportButton;
+                TakeOut(export);
                 export.ClearValue(Control.TemplateProperty);
                 export.ClearValue(Control.BackgroundProperty);
                 export.ClearValue(FrameworkElement.WidthProperty);
@@ -463,7 +465,7 @@ namespace KillerScan.Shell
 
         private string BuildStatusTooltip()
         {
-            if (_workspaceView == "terminal") return StatusText.Text;
+            if (_workspaceView == "terminal") return StatusText.Text ?? string.Empty;
             if (_workspaceView == "watch" && _watchWorkspace != null)
             {
                 var (total, replying) = _watchWorkspace.WatchState;
@@ -477,7 +479,7 @@ namespace KillerScan.Shell
                     : string.Empty;
 
             // A status the footer trims is read here in full, ahead of the counts.
-            string whole = StatusIsTrimmed() ? StatusText.Text : string.Empty;
+            string whole = (StatusIsTrimmed() ? StatusText.Text : null) ?? string.Empty;
             var devices = _scanWorkspace?.ScannedDevices;
             if (devices == null || devices.Count == 0) return whole;
             if (whole.Length > 0) whole += "\n\n";
@@ -528,7 +530,7 @@ namespace KillerScan.Shell
             _viewTabBand.LayoutTransform = new ScaleTransform(scale, scale);
             SnapScanBarButtons();
             // A title-bar tab's padding follows the app size (WorkspaceTabs.cs ApplyTabInsets).
-            foreach (var tab in _viewTabs.Values) ApplyTabInsets((TabSurfaceBorder)tab);
+            foreach (var tab in _viewTabs.Values) ApplyTabInsets(tab);
             ResetTitleTabWidths();
             foreach (var content in _workspaceBody.Children.OfType<FrameworkElement>())
                 if (content is ScanWorkspace scan) scan.ApplyScale(scale);

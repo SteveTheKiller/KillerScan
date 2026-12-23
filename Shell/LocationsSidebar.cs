@@ -45,7 +45,7 @@ namespace KillerScan.Shell
             NewLocationButton.IsEnabled = LocationService.Editable && _scanWorkspace != null;
         }
 
-        private static LocationRow? LocationFor(object sender) => (sender as FrameworkElement)?.DataContext as LocationRow;
+        private static LocationRow? LocationFor(object? sender) => (sender as FrameworkElement)?.DataContext as LocationRow;
 
         // A click only selects, as in any list; a double-click or Enter switches to the Location.
         private void LocationList_DoubleClick(object sender, MouseButtonEventArgs e)

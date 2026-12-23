@@ -28,7 +28,7 @@ namespace KillerScan.Shell
             }
         }
 
-        private void SidebarList_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        private void SidebarList_ScrollChanged(object? sender, ScrollChangedEventArgs e)
         {
             if (sender is not ListBox list) return;
             // Only the list's own ScrollViewer counts, never one nested inside a row.

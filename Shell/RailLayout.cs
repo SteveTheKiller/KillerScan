@@ -18,9 +18,13 @@ namespace KillerScan.Shell
         // test, saved scans and history buttons can be dragged into any order above them.
         private void InitRailOrder()
             => RailOrder.Attach(RailButtons,
-                RailEdgeNames.Select(name => (FrameworkElement)FindName(name)).ToList(),
-                RailMovableNames.Select(name => (FrameworkElement)FindName(name)).ToList(),
+                RailEdgeNames.Select(RailButton).ToList(),
+                RailMovableNames.Select(RailButton).ToList(),
                 // The saved-scans button became Locations; a saved order keeps its place.
                 App.GetSetting(RailOrderSetting)?.Replace("ProfilesButton", "LocationsButton"), value => App.SetSetting(RailOrderSetting, value));
+
+        /// <summary>A rail button by its name in MainWindow.xaml. A name that isn't there stops the start, so a renamed button can't drop off the rail unnoticed.</summary>
+        private FrameworkElement RailButton(string name) => FindName(name) as FrameworkElement
+            ?? throw new InvalidOperationException($"MainWindow.xaml has no rail button named {name}.");
     }
 }

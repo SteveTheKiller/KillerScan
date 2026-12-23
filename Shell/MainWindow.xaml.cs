@@ -20,7 +20,10 @@ namespace KillerScan.Shell
         private bool _closeFaded;
         private readonly KillerFamily.Shell.CloseToTray? _tray;
 
-        public MainWindow(string? startupScanTarget = null, bool startScanOnLoad = false)
+        // XAML can only make a window that has a constructor without arguments.
+        public MainWindow() : this(null) { }
+
+        public MainWindow(string? startupScanTarget, bool startScanOnLoad = false)
         {
             _startupScanTarget = startupScanTarget;
             _startScanOnLoad = startScanOnLoad;

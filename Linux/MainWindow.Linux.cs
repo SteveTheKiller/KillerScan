@@ -96,6 +96,10 @@ public partial class MainWindow
     }
 
 #if !KSNATIVE || KSDRIVER
+    // The menus among them: Avalonia's own list has every window, where the kit's Windows has only the app's.
+    private static IReadOnlyList<Avalonia.Controls.Window> OpenWindows =>
+        (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.Windows ?? [];
+
     // Presses each named control (or x:y point) as the pointer would: through the window's own raw input, so hit testing,
     // capture and handlers all run. A right: or wheel: prefix changes the button. Test only, by reflection.
     private async Task ClickThrough(string[] targets)
@@ -106,13 +110,13 @@ public partial class MainWindow
         await Task.Delay(900);
         if (target.StartsWith("dump:"))
         {
-            for (Visual? v = ((Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!).Windows.SelectMany(w => w.GetVisualDescendants()).OfType<Control>().FirstOrDefault(c => c.Name == target[5..]); v != null; v = v.GetVisualParent())
+            for (Visual? v = OpenWindows.SelectMany(w => w.GetVisualDescendants()).OfType<Control>().FirstOrDefault(c => c.Name == target[5..]); v != null; v = v.GetVisualParent())
                 Console.WriteLine($"  {v.GetType().Name} '{(v as Control)?.Name}' {v.Bounds} want {(v as Control)?.DesiredSize} {(v as Control)?.VerticalAlignment} valid {(v as Control)?.IsArrangeValid} {(v as Control)?.IsMeasureValid}");
             continue;
         }
         if (target.StartsWith("wait:")) { await Task.Delay(int.Parse(target[5..]) * 1000); continue; }
-        var typing = ((Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!).Windows.LastOrDefault(w => w.FocusManager?.GetFocusedElement() != null && w.IsActive) ?? this;
-        if (target == "key:F24") { foreach (var w in ((Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!).Windows) Console.WriteLine($"WINDOW {w.GetType().Name} active {w.IsActive} focus {w.FocusManager?.GetFocusedElement()}"); continue; }
+        var typing = OpenWindows.LastOrDefault(w => w.FocusManager?.GetFocusedElement() != null && w.IsActive) ?? this;
+        if (target == "key:F24") { foreach (var w in OpenWindows) Console.WriteLine($"WINDOW {w.GetType().Name} active {w.IsActive} focus {w.FocusManager?.GetFocusedElement()}"); continue; }
         if (target.StartsWith("type:"))
         {
             typing.FocusManager?.GetFocusedElement()?.RaiseEvent(new TextInputEventArgs { RoutedEvent = InputElement.TextInputEvent, Text = target[5..].Replace('_', ' ').Replace('+', ',') });
@@ -140,7 +144,7 @@ public partial class MainWindow
         TopLevel window = this; Control? control = null; Point at = default;
         if (!name.Contains(':'))
         {
-            foreach (var top in Enumerable.Reverse(KillerFamily.Compat.ContextMenu.OpenNow).SelectMany(m => m.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Where(p => p.IsOpen).Select(p => p.Child is { } child ? TopLevel.GetTopLevel(child) : null).Prepend(TopLevel.GetTopLevel(m))).Concat(((Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!).Windows.Reverse()).OfType<TopLevel>())
+            foreach (var top in Enumerable.Reverse(KillerFamily.Compat.ContextMenu.OpenNow).SelectMany(m => m.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Where(p => p.IsOpen).Select(p => p.Child is { } child ? TopLevel.GetTopLevel(child) : null).Prepend(TopLevel.GetTopLevel(m))).Concat(OpenWindows.Reverse()).OfType<TopLevel>())
                 if ((control = top.GetVisualDescendants().OfType<Control>().FirstOrDefault(c => (c.Name == name || c.Uid == name || c.Tag as string == name || c is Avalonia.Controls.Button && Avalonia.Automation.AutomationProperties.GetName(c) == name || glyph != null && c is Avalonia.Controls.Button { Content: string icon } && icon == glyph || c is MenuItem { Header: string h } && h == name) && c.IsEffectivelyVisible)) != null) { window = top; break; }
             if (control == null) { Console.WriteLine($"CLICK {name}: not found"); continue; }
             at = Avalonia.VisualExtensions.TranslatePoint(control, new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
