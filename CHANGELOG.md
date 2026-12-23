@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, messages such as the one for a scan history that can't be read show their paragraphs instead of running together, in every language. Linux already showed them.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerScan restarts.
 - On Linux, a scan's JSON output says how sure KillerScan is of a device's type in words such as Medium, the way it does on Windows, instead of numbers. What a scan saw on an open port is in words too.
+- The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ## [2.0.1] - 2026-12-22
 
