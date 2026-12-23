@@ -23,7 +23,7 @@ Gateway & DNS aware
 The gateway is labeled Router, DNS Server, or Router/DNS - and only Router/DNS when the gateway really is your configured DNS, so a dedicated DNS server is never mislabeled.
 
 Network topology
-F8 draws devices as movable boxes, grouped by role, type, address or vendor. The map is inferred from scan results, not switch cabling. Export the full arrangement as transparent PNG, themed JPG, or HTML containing scalable SVG.
+F8 draws devices as movable boxes, grouped by role, type, address or vendor. Managed switches that answer SNMP sit under the router with the devices plugged into them. Export the full arrangement as transparent PNG, themed JPG, or HTML containing scalable SVG.
 
 Keep Alive
 Watch up to sixteen devices at once, each as a card with a latency graph, packet loss, and its own event log of exactly when it dropped and came back. Every card carries its own checks: route, forward and reverse DNS, ping, ports and traceroute. Copy the lot straight into a ticket.
@@ -31,26 +31,26 @@ Watch up to sixteen devices at once, each as a card with a latency graph, packet
 Terminal built in
 A real terminal inside the app, running PowerShell 7 where it exists, with KillerShell's prompt and a KillerScan module that turns a scan into objects you can filter and pipe. Device actions open here: ping in color, SSH with the account you gave for that device.
 
-History & trusted devices
-Completed GUI scans that find devices are saved and compared with the previous scan of the same target. The first nonempty scan creates a trusted baseline when no trusted devices exist; later scans flag unfamiliar devices.
+History & approved devices
+Saved Locations keep their own scan history. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.
 
 Services view
 F7 shows one row per open port rather than per device. Find which devices offer a service, sort or filter the list, and export it as CSV.
 
-Profiles & deep scan
-Save targets as named profiles, then load or run them from the profiles sidebar. Optionally follow with Deep Scan, which checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.
+Locations & deep scan
+Keep each customer site in its own Location, with separate saved scans, device names, approvals and history. Load saved targets from the Location picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.
 
 Quick actions
 Right-click any device to copy its IP, MAC or hostname, or jump straight to it. Open its web UI, or launch RDP or SSH directly, and set a manual device type that sticks.
 
 Command line ready
-Scan several networks, deep-probe one host, inspect the active network, or resolve a MAC vendor offline. Filter and sort the results, select ports and device types, set limits and timeouts, show progress, and emit table, CSV, JSON or themed HTML output with dependable automation exit codes. See every command.
+Scan several networks, deep-probe one host, inspect the active network, resolve a MAC vendor offline, read and compare saved scans, ping, trace, diagnose and watch hosts, or run KillerSpeed. Filter and sort the results, select ports and device types, set limits and timeouts, show progress, and emit table, CSV, JSON or themed HTML output with dependable automation exit codes. See every command.
 
 Export
 Use Export for device CSV or interactive HTML, service CSV, topology PNG/JPG or HTML with SVG, Keep Alive CSV/HTML/PNG, and terminal text including scrollback.
 
 Vendor database
-The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Refresh vendor database in About to download a newer list; an older local copy cannot replace a larger bundle.
+The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Update from the latest registries in App Settings (Ctrl+,) to download a newer list; an older local copy never replaces a larger bundle.
 
 Private by design
 Vendor identification and device classification run locally, with no usage analytics or automatic scan-result uploads. Updates and other network features make external connections. Speed tests transfer generated data through speed.killerscan.net. See what connects and what is sent.
@@ -79,7 +79,7 @@ mDNS & SSDP
 গেটওয়েকে Router, DNS Server, বা Router/DNS হিসেবে লেবেল করা হয় - এবং কেবল তখনই Router/DNS যখন গেটওয়ে সত্যিই আপনার কনফিগার করা DNS হয়, ফলে একটি ডেডিকেটেড DNS সার্ভার কখনও ভুল লেবেল পায় না।
 
 নেটওয়ার্ক টপোলজি
-F8 ডিভাইসগুলোকে সরানো যায় এমন বাক্সে দেখায়, ভূমিকা, ধরন, ঠিকানা বা প্রস্তুতকারক অনুযায়ী সাজিয়ে। মানচিত্রটি স্ক্যানের ফল থেকে অনুমিত, সুইচের তারের বিন্যাস নয়। সম্পূর্ণ বিন্যাস স্বচ্ছ PNG, থিমযুক্ত JPG বা স্কেলযোগ্য SVG-সহ HTML হিসেবে এক্সপোর্ট করুন।
+F8 ডিভাইসগুলোকে সরানো যায় এমন বাক্সে দেখায়, ভূমিকা, ধরন, ঠিকানা বা প্রস্তুতকারক অনুযায়ী সাজিয়ে। SNMP-তে সাড়া দেয় এমন ম্যানেজড সুইচগুলো তাদের সাথে যুক্ত ডিভাইসসহ রাউটারের নিচে বসে। সম্পূর্ণ বিন্যাস স্বচ্ছ PNG, থিমযুক্ত JPG বা স্কেলযোগ্য SVG-সহ HTML হিসেবে এক্সপোর্ট করুন।
 
 Keep Alive
 একসঙ্গে ষোলটি পর্যন্ত ডিভাইস নজরে রাখুন, প্রতিটি একটি কার্ড হিসেবে, যাতে থাকে লেটেন্সি গ্রাফ, প্যাকেট লস, এবং নিজস্ব ইভেন্ট লগ যা ঠিক কখন এটি বিচ্ছিন্ন হয়েছিল ও কখন ফিরে এসেছিল তা জানায়। প্রতিটি কার্ডের নিজস্ব চেক থাকে: রুট, ফরোয়ার্ড ও রিভার্স DNS, ping, পোর্ট ও ট্রেসরাউট। পুরোটাই সরাসরি একটি টিকিটে কপি করে দিন।
@@ -87,26 +87,26 @@ Keep Alive
 বিল্ট-ইন টার্মিনাল
 অ্যাপের ভেতরে একটি প্রকৃত টার্মিনাল, যেখানে থাকলে PowerShell 7 চালায়, সঙ্গে KillerShell-এর প্রম্পট এবং একটি KillerScan মডিউল যা স্ক্যানকে এমন অবজেক্টে পরিণত করে যা আপনি ফিল্টার ও পাইপ করতে পারেন। ডিভাইস অ্যাকশনও এখানেই খোলে: রঙিন ping, এবং সেই ডিভাইসের জন্য আপনার দেওয়া অ্যাকাউন্ট দিয়ে SSH।
 
-ইতিহাস ও বিশ্বস্ত ডিভাইস
-GUI-তে সম্পন্ন স্ক্যানে ডিভাইস পাওয়া গেলে তা সংরক্ষিত হয় এবং একই লক্ষ্যের আগের স্ক্যানের সঙ্গে তুলনা করা হয়। কোনো বিশ্বস্ত ডিভাইস না থাকলে প্রথম ফলযুক্ত স্ক্যান বিশ্বস্ত ভিত্তি তৈরি করে; পরের স্ক্যানগুলো অপরিচিত ডিভাইস চিহ্নিত করে।
+ইতিহাস ও অনুমোদিত ডিভাইস
+সংরক্ষিত অবস্থানগুলো নিজস্ব স্ক্যান ইতিহাস রাখে। তুলনার জন্য একই নেটওয়ার্কে একই লক্ষ্যের আগের স্ক্যান ব্যবহার করা হয়। প্রথম স্ক্যান কোন ডিভাইসগুলো পরিচিত তা নির্ধারণ করে; পরের স্ক্যানগুলো অপরিচিত ডিভাইস চিহ্নিত করে। ডিভাইস অনুমোদন একটি আলাদা সিদ্ধান্ত।
 
 সার্ভিস ভিউ
 F7 ডিভাইসপ্রতি নয়, খোলা পোর্টপ্রতি একটি সারি দেখায়। কোন ডিভাইস কোন সেবা দিচ্ছে খুঁজুন, তালিকা সাজান বা ফিল্টার করুন এবং CSV হিসেবে এক্সপোর্ট করুন।
 
-প্রোফাইল ও ডিপ স্ক্যান
-নামযুক্ত প্রোফাইলে লক্ষ্য সংরক্ষণ করে প্রোফাইল সাইডবার থেকে লোড বা চালান। চাইলে পরে ডিপ স্ক্যান চালান, যা 1-1024 ও অতিরিক্ত সার্ভিস পোর্ট পরীক্ষা করে এবং আরও শনাক্তকরণ তথ্য সংগ্রহ করে। পাশের টুলবারে KillerSpeed-ও রয়েছে।
+অবস্থান ও ডিপ স্ক্যান
+প্রতিটি গ্রাহক সাইটকে নিজস্ব অবস্থানে রাখুন, যেখানে সংরক্ষিত স্ক্যান, ডিভাইসের নাম, অনুমোদন ও ইতিহাস আলাদা থাকে। অবস্থান নির্বাচক থেকে সংরক্ষিত লক্ষ্য লোড করে স্ক্যান চাপুন। ডিপ স্ক্যান 1-1024 পোর্ট ও অতিরিক্ত পরিষেবা পোর্ট পরীক্ষা করে এবং আরও শনাক্তকরণ তথ্য সংগ্রহ করে। KillerSpeed পাশের বারে পাওয়া যায়।
 
 দ্রুত অ্যাকশন
 যেকোনো ডিভাইসে রাইট-ক্লিক করে তার IP, MAC বা হোস্টনেম কপি করুন, অথবা সরাসরি সেটিতে যান। এর ওয়েব UI খুলুন, অথবা সরাসরি RDP বা SSH চালু করুন, এবং একটি ম্যানুয়াল ডিভাইস টাইপ সেট করুন যা স্থায়ী থাকে।
 
 কমান্ড লাইনের জন্য প্রস্তুত
-ইনস্টল করুন, একটি নতুন টার্মিনাল খুলুন এবং killerscan /scan 192.168.50.0/24 চালান। পূর্ণ স্ক্যানারটি হেডলেস চলে - দ্রুত ও নীরব মোড, CSV বা HTML রপ্তানি, Ctrl+C দিয়ে বাতিল, এবং স্ক্রিপ্ট, শিডিউল করা টাস্ক ও RMM টুলের জন্য নির্ভরযোগ্য এক্সিট কোড সহ। সব কমান্ড দেখুন।
+একাধিক নেটওয়ার্ক স্ক্যান করুন, একটি হোস্টকে গভীরভাবে প্রোব করুন, সক্রিয় নেটওয়ার্ক পরীক্ষা করুন, অফলাইনে MAC নির্মাতা শনাক্ত করুন, সংরক্ষিত স্ক্যান পড়ুন ও তুলনা করুন, হোস্টে পিং, ট্রেস, ডায়াগনোসিস ও নজরদারি করুন, অথবা KillerSpeed চালান। ফলাফল ফিল্টার ও সাজান, পোর্ট ও ডিভাইসের ধরন বেছে নিন, সীমা ও টাইমআউট ঠিক করুন, অগ্রগতি দেখান, এবং নির্ভরযোগ্য অটোমেশন এক্সিট কোডসহ টেবিল, CSV, JSON বা থিমযুক্ত HTML আউটপুট পান। সব কমান্ড দেখুন।
 
 এক্সপোর্ট
 এক্সপোর্ট থেকে ডিভাইসের CSV বা ইন্টার‌্যাক্টিভ HTML, সেবার CSV, টপোলজির PNG/JPG বা SVG-সহ HTML, Keep Alive-এর CSV/HTML/PNG এবং স্ক্রলব্যাকসহ টার্মিনালের লেখা সংরক্ষণ করুন।
 
 প্রস্তুতকারক ডেটাবেস
-সঙ্গে থাকা Wireshark MAC প্রস্তুতকারক ডেটাবেসে অফলাইন অনুসন্ধানের জন্য MA-L, MA-M ও MA-S নিবন্ধন রয়েছে। নতুন তালিকা নামাতে পরিচিতি থেকে প্রস্তুতকারক ডেটাবেস হালনাগাদ করুন; পুরোনো স্থানীয় কপি বেশি এন্ট্রিযুক্ত অন্তর্ভুক্ত তালিকাকে প্রতিস্থাপন করতে পারে না।
+সঙ্গে থাকা Wireshark MAC প্রস্তুতকারক ডেটাবেসে অফলাইন অনুসন্ধানের জন্য MA-L, MA-M ও MA-S নিবন্ধন রয়েছে। নতুন তালিকা নামাতে অ্যাপ সেটিংসে (Ctrl+,) সর্বশেষ রেজিস্ট্রি থেকে আপডেট করুন ব্যবহার করুন; পুরোনো স্থানীয় কপি কখনো বেশি এন্ট্রিযুক্ত অন্তর্ভুক্ত তালিকাকে প্রতিস্থাপন করে না।
 
 নকশাগতভাবে ব্যক্তিগত
 নির্মাতা শনাক্তকরণ ও ডিভাইস শ্রেণিবিন্যাস স্থানীয়ভাবে হয়; ব্যবহারের বিশ্লেষণী তথ্য সংগ্রহ বা স্ক্যানের ফল স্বয়ংক্রিয়ভাবে আপলোড করা হয় না। আপডেট ও অন্যান্য নেটওয়ার্ক বৈশিষ্ট্য বাইরের সংযোগ তৈরি করে। গতি পরীক্ষা speed.killerscan.net দিয়ে তৈরি করা পরীক্ষামূলক ডেটা স্থানান্তর করে। কোথায় সংযোগ হয় ও কী পাঠানো হয় দেখুন।
@@ -135,7 +135,7 @@ Zná bránu a DNS
 Brána se označí jako Router, DNS server, nebo Router/DNS - a jako Router/DNS jen tehdy, když brána opravdu je vaše nastavené DNS, takže vyhrazený DNS server nikdy nedostane špatný popisek.
 
 Síťová topologie
-F8 zobrazí zařízení jako přesouvatelné bloky seskupené podle role, typu, adresy nebo výrobce. Mapa je odvozená ze skenování, nikoli z kabeláže přepínačů. Celé uspořádání lze exportovat jako průhledný PNG, JPG s motivem nebo HTML se škálovatelným SVG.
+F8 zobrazí zařízení jako přesouvatelné bloky seskupené podle role, typu, adresy nebo výrobce. Spravované switche, které odpovídají na SNMP, jsou pod routerem spolu se zařízeními, která jsou k nim připojená. Celé uspořádání lze exportovat jako průhledný PNG, JPG s motivem nebo HTML se škálovatelným SVG.
 
 Keep Alive
 Sledujte až šestnáct zařízení najednou, každé jako kartu s grafem latence, ztrátou paketů a vlastním protokolem událostí o tom, kdy přesně vypadlo a kdy se vrátilo. Každá karta má vlastní kontroly: trasu, přímé a zpětné DNS, ping, porty a traceroute. Zkopírujte vše rovnou do tiketu.
@@ -143,26 +143,26 @@ Sledujte až šestnáct zařízení najednou, každé jako kartu s grafem latenc
 Vestavěný terminál
 Skutečný terminál uvnitř aplikace, spouštějící PowerShell 7 tam, kde existuje, s promptem KillerShell a modulem KillerScan, který mění sken na objekty, které lze filtrovat a přesměrovávat. Akce nad zařízením se otevírají zde: barevný ping, SSH s účtem, který jste pro dané zařízení zadali.
 
-Historie a důvěryhodná zařízení
-Dokončená skenování v grafickém rozhraní, která najdou zařízení, se ukládají a porovnávají s předchozím skenováním stejného cíle. Pokud nejsou důvěryhodná zařízení, první neprázdné skenování vytvoří důvěryhodný základ; další označují neznámá zařízení.
+Historie a schválená zařízení
+Uložené lokality mají vlastní historii skenování. Porovnání používají starší skeny stejného cíle ve stejné síti. První sken určí známá zařízení; další označují neznámá zařízení. Schválení zařízení je samostatná volba.
 
 Zobrazení služeb
 F7 ukazuje jeden řádek na otevřený port. Najděte zařízení nabízející službu, seznam seřaďte či filtrujte a exportujte do CSV.
 
-Profily a hloubkový sken
-Uložte cíle jako pojmenované profily a načítejte nebo spouštějte je z postranního panelu profilů. Volitelně pokračujte pomocí Deep Scan, který prověří porty 1-1024 i další porty služeb a získá více identifikačních údajů. Na boční liště je také KillerSpeed.
+Lokality a hloubkový sken
+Každé pracoviště zákazníka uchovávejte v samostatné lokalitě s vlastními uloženými skeny, názvy zařízení, schváleními a historií. Načtěte uložené cíle z výběru lokalit a stiskněte Skenovat. Hloubkový sken kontroluje porty 1-1024 i další porty služeb a získává více identifikačních údajů. KillerSpeed je k dispozici na boční liště.
 
 Rychlé akce
 Kliknutím pravým tlačítkem na kterékoli zařízení zkopírujete jeho IP, MAC nebo název hostitele, případně na něj rovnou skočíte. Otevřete jeho webové rozhraní, spusťte přímo RDP nebo SSH a nastavte ruční typ zařízení, který zůstane zachován.
 
 Připraven na příkazový řádek
-Nainstalujte jej, otevřete nový terminál a spusťte killerscan /scan 192.168.50.0/24. Plný skener běží bez okna, s rychlým a tichým režimem, exportem do CSV nebo HTML, rušením přes Ctrl+C a spolehlivými návratovými kódy pro skripty, naplánované úlohy a nástroje RMM. Podívejte se na všechny příkazy.
+Skenujte více sítí, hluboce prověřte jednoho hostitele, zkontrolujte aktivní síť, vyhledejte výrobce MAC offline, čtěte a porovnávejte uložené skeny, pingujte, trasujte, diagnostikujte a sledujte hostitele, nebo spusťte KillerSpeed. Filtrujte a řaďte výsledky, vybírejte porty a typy zařízení, nastavujte limity a časové limity, zobrazujte průběh a získávejte výstup jako tabulku, CSV, JSON nebo HTML s motivem se spolehlivými návratovými kódy pro automatizaci. Podívejte se na všechny příkazy.
 
 Export
 Export nabízí CSV zařízení nebo interaktivní HTML, CSV služeb, topologii PNG/JPG nebo HTML s SVG, Keep Alive CSV/HTML/PNG a text terminálu včetně historie posouvání.
 
 Databáze výrobců
-Přibalená databáze výrobců MAC z Wiresharku zahrnuje registrace MA-L, MA-M a MA-S pro offline vyhledávání. Novější seznam stáhnete aktualizací databáze výrobců v okně O aplikaci; starší místní kopie nemůže nahradit větší přibalenou databázi.
+Přibalená databáze výrobců MAC z Wiresharku zahrnuje registrace MA-L, MA-M a MA-S pro offline vyhledávání. Novější seznam stáhnete tlačítkem Aktualizovat z nejnovějších registrů v Nastavení aplikace (Ctrl+,); starší místní kopie nikdy nenahradí větší přibalenou databázi.
 
 Soukromí od návrhu
 Rozpoznávání výrobců a klasifikace zařízení probíhají místně, bez analytiky používání a automatického odesílání výsledků skenování. Aktualizace a další síťové funkce navazují externí připojení. Testy rychlosti přenášejí generovaná data přes speed.killerscan.net. Co se připojuje a co se odesílá.
@@ -191,7 +191,7 @@ Gateway- & DNS-bewusst
 Das Gateway wird als Router, DNS Server oder Router/DNS gekennzeichnet - und nur dann als Router/DNS, wenn das Gateway wirklich Ihr konfigurierter DNS ist, sodass ein dedizierter DNS-Server nie falsch gekennzeichnet wird.
 
 Netzwerktopologie
-F8 zeigt Geräte als verschiebbare Kästen, gruppiert nach Rolle, Typ, Adresse oder Hersteller. Die Karte wird aus Scanergebnissen abgeleitet, nicht aus der Switch-Verkabelung. Exportiere die gesamte Anordnung als transparentes PNG, JPG im aktuellen Design oder HTML mit skalierbarem SVG.
+F8 zeigt Geräte als verschiebbare Kästen, gruppiert nach Rolle, Typ, Adresse oder Hersteller. Verwaltete Switches, die auf SNMP antworten, stehen unter dem Router zusammen mit den Geräten, die an ihnen hängen. Exportiere die gesamte Anordnung als transparentes PNG, JPG im aktuellen Design oder HTML mit skalierbarem SVG.
 
 Keep Alive
 Überwachen Sie bis zu sechzehn Geräte gleichzeitig, jedes als Karte mit einem Latenzdiagramm, Paketverlust und einem eigenen Ereignisprotokoll, wann genau es ausgefallen ist und wiedergekommen ist. Jede Karte führt ihre eigenen Prüfungen: Route, Forward- und Reverse-DNS, Ping, Ports und Traceroute. Kopieren Sie das Ganze direkt in ein Ticket.
@@ -199,26 +199,26 @@ Keep Alive
 Terminal eingebaut
 Ein echtes Terminal innerhalb der App, das PowerShell 7 ausführt, wo vorhanden, mit dem Prompt von KillerShell und einem KillerScan-Modul, das einen Scan in Objekte verwandelt, die Sie filtern und weiterleiten können. Geräteaktionen öffnen sich hier: Ping in Farbe, SSH mit dem Benutzernamen, den Sie für dieses Gerät angegeben haben.
 
-Verlauf & vertrauenswürdige Geräte
-Abgeschlossene Scans in der Oberfläche, die Geräte finden, werden gespeichert und mit dem vorherigen Scan desselben Ziels verglichen. Wenn noch keine vertrauenswürdigen Geräte vorhanden sind, erstellt der erste nicht leere Scan eine vertrauenswürdige Grundlage; spätere Scans markieren unbekannte Geräte.
+Verlauf & freigegebene Geräte
+Gespeicherte Standorte behalten ihren eigenen Scanverlauf. Vergleiche verwenden frühere Scans desselben Ziels im selben Netzwerk. Der erste Scan legt fest, welche Geräte bekannt sind; spätere Scans markieren unbekannte Geräte. Die Gerätefreigabe ist eine separate Entscheidung.
 
 Dienste-Ansicht
 F7 zeigt eine Zeile je offenem Port. Finde Geräte, die einen Dienst anbieten, sortiere oder filtere die Liste und exportiere sie als CSV.
 
-Profile & Deep Scan
-Speichere Ziele als benannte Profile und lade oder starte sie über die Profilseitenleiste. Optional folgt Deep Scan, der Ports 1-1024 sowie weitere Dienstports prüft und mehr Erkennungsmerkmale sammelt. KillerSpeed ist ebenfalls über die Seitenleiste verfügbar.
+Standorte und Tiefen-Scan
+Verwalte jeden Kundenstandort als eigenen Standort mit getrennten gespeicherten Scans, Gerätenamen, Freigaben und Verlauf. Lade gespeicherte Ziele über die Standortauswahl und drücke dann Scannen. Der Tiefen-Scan prüft die Ports 1-1024 sowie zusätzliche Dienstports und sammelt weitere Erkennungsmerkmale. KillerSpeed ist über die Seitenleiste verfügbar.
 
 Schnellaktionen
 Klicken Sie mit der rechten Maustaste auf ein beliebiges Gerät, um dessen IP, MAC oder Hostname zu kopieren oder direkt dorthin zu springen. Öffnen Sie dessen Web-UI oder starten Sie RDP oder SSH direkt und legen Sie einen manuellen Gerätetyp fest, der bestehen bleibt.
 
 Bereit für die Befehlszeile
-Installiere es, öffne ein neues Terminal und führe killerscan /scan 192.168.50.0/24 aus. Der volle Scanner läuft ohne Fenster, mit schnellem und stillem Modus, CSV- oder HTML-Export, Abbruch per Strg+C und verlässlichen Exit-Codes für Skripte, geplante Aufgaben und RMM-Tools. Alle Befehle ansehen.
+Mehrere Netzwerke scannen, einen Host tief sondieren, das aktive Netzwerk untersuchen, einen MAC-Hersteller offline auflösen, gespeicherte Scans lesen und vergleichen, Hosts anpingen, verfolgen, diagnostizieren und überwachen oder KillerSpeed ausführen. Ergebnisse filtern und sortieren, Ports und Gerätetypen auswählen, Limits und Zeitüberschreitungen festlegen, den Fortschritt anzeigen und Ausgaben als Tabelle, CSV, JSON oder HTML im aktuellen Design mit verlässlichen Exit-Codes für die Automatisierung erzeugen. Alle Befehle ansehen.
 
 Exportieren
 Export bietet Geräte-CSV oder interaktives HTML, Dienst-CSV, Topologie als PNG/JPG oder HTML mit SVG, Keep Alive als CSV/HTML/PNG und Terminaltext einschließlich Scrollverlauf.
 
 Herstellerdatenbank
-Die mitgelieferte MAC-Herstellerdatenbank von Wireshark enthält MA-L-, MA-M- und MA-S-Registrierungen für die Offline-Suche. Unter Info kannst du die Herstellerdatenbank aktualisieren und eine neuere Liste herunterladen. Eine ältere lokale Kopie ersetzt keine größere mitgelieferte Datenbank.
+Die mitgelieferte MAC-Herstellerdatenbank von Wireshark enthält MA-L-, MA-M- und MA-S-Registrierungen für die Offline-Suche. Mit Aus den neuesten Registern aktualisieren in den App-Einstellungen (Ctrl+,) lädst du eine neuere Liste herunter. Eine ältere lokale Kopie ersetzt nie eine größere mitgelieferte Datenbank.
 
 Von Grund auf privat
 Herstellererkennung und Geräteklassifizierung erfolgen lokal, ohne Nutzungsanalysen oder automatischen Upload von Scanergebnissen. Updates und andere Netzwerkfunktionen stellen externe Verbindungen her. Geschwindigkeitstests übertragen erzeugte Testdaten über speed.killerscan.net. Welche Verbindungen entstehen und was gesendet wird.
@@ -247,7 +247,7 @@ Reconnaissance gateway & DNS
 La passerelle est étiquetée Router, DNS Server ou Router/DNS - et seulement Router/DNS lorsque la passerelle est réellement votre DNS configuré, de sorte qu'un serveur DNS dédié n'est jamais mal étiqueté.
 
 Topologie du réseau
-F8 dessine les appareils sous forme de blocs déplaçables, regroupés par rôle, type, adresse ou fabricant. La carte est déduite des résultats, pas du câblage des commutateurs. Exportez toute la disposition en PNG transparent, JPG thématisé ou HTML contenant du SVG redimensionnable.
+F8 dessine les appareils sous forme de blocs déplaçables, regroupés par rôle, type, adresse ou fabricant. Les commutateurs administrables qui répondent en SNMP se placent sous le routeur avec les appareils qui y sont branchés. Exportez toute la disposition en PNG transparent, JPG thématisé ou HTML contenant du SVG redimensionnable.
 
 Keep Alive
 Surveillez jusqu'à seize appareils à la fois, chacun sous forme de carte avec un graphique de latence, la perte de paquets, et son propre journal d'événements indiquant exactement quand il est tombé et revenu. Chaque carte porte ses propres vérifications : route, DNS direct et inverse, ping, ports et traceroute. Copiez le tout directement dans un ticket.
@@ -255,26 +255,26 @@ Surveillez jusqu'à seize appareils à la fois, chacun sous forme de carte avec 
 Terminal intégré
 Un vrai terminal à l'intérieur de l'application, exécutant PowerShell 7 lorsqu'il est présent, avec l'invite de KillerShell et un module KillerScan qui transforme un scan en objets que vous pouvez filtrer et rediriger. Les actions sur les appareils s'ouvrent ici : ping en couleur, SSH avec le compte que vous avez donné pour cet appareil.
 
-Historique & appareils de confiance
-Les analyses terminées dans l'interface qui trouvent des appareils sont enregistrées et comparées à l'analyse précédente de la même cible. La première analyse non vide crée une référence de confiance si aucun appareil approuvé n'existe ; les suivantes signalent les appareils inconnus.
+Historique & appareils approuvés
+Les sites enregistrés conservent leur propre historique de scans. Les comparaisons utilisent des scans précédents de la même cible sur le même réseau. Le premier scan établit quels appareils sont connus ; les suivants signalent les appareils inconnus. L'approbation des appareils est un choix distinct.
 
 Vue des services
 F7 affiche une ligne par port ouvert plutôt que par appareil. Trouvez les appareils proposant un service, triez ou filtrez la liste et exportez-la en CSV.
 
-Profils & deep scan
-Enregistrez les cibles dans des profils nommés, puis chargez-les ou lancez-les depuis le panneau des profils. Vous pouvez poursuivre avec une analyse approfondie qui vérifie les ports 1-1024 et d'autres ports de services et recueille davantage d'empreintes. KillerSpeed est disponible dans la barre latérale.
+Sites et analyse approfondie
+Conservez chaque site client dans un site distinct, avec ses propres scans enregistrés, noms d'appareils, approbations et historique. Chargez les cibles enregistrées depuis le sélecteur de sites, puis appuyez sur Scanner. L'analyse approfondie vérifie les ports 1-1024 ainsi que d'autres ports de service et recueille davantage d'empreintes d'identification. KillerSpeed est disponible dans la barre latérale.
 
 Actions rapides
 Faites un clic droit sur n'importe quel appareil pour copier son IP, sa MAC ou son nom d'hôte, ou y accéder directement. Ouvrez son interface web, ou lancez RDP ou SSH directement, et définissez un type d'appareil manuel qui persiste.
 
 Prêt pour la ligne de commande
-Installez-le, ouvrez un nouveau terminal et lancez killerscan /scan 192.168.50.0/24. Le scanner complet fonctionne sans fenêtre, avec des modes rapide et silencieux, l'export en CSV ou HTML, l'annulation par Ctrl+C et des codes de sortie fiables pour les scripts, les tâches planifiées et les outils RMM. Voir toutes les commandes.
+Scannez plusieurs réseaux, sondez un hôte en profondeur, inspectez le réseau actif, résolvez hors ligne le fabricant d'une adresse MAC, lisez et comparez les scans enregistrés, envoyez des pings, tracez, diagnostiquez et surveillez des hôtes, ou lancez KillerSpeed. Filtrez et triez les résultats, sélectionnez des ports et des types d'appareils, définissez des limites et des délais, affichez la progression et produisez une sortie en tableau, CSV, JSON ou HTML thématisé avec des codes de sortie fiables pour l'automatisation. Voir toutes les commandes.
 
 Exporter
 Exportez les appareils en CSV ou HTML interactif, les services en CSV, la topologie en PNG/JPG ou HTML avec SVG, Keep Alive en CSV/HTML/PNG et le texte du terminal avec son historique de défilement.
 
 Base de données des fabricants
-La base de fabricants MAC Wireshark intégrée couvre les enregistrements MA-L, MA-M et MA-S pour la consultation hors ligne. Actualisez la base des fabricants dans À propos pour télécharger une liste plus récente ; une ancienne copie locale ne peut pas remplacer une base intégrée plus grande.
+La base de fabricants MAC Wireshark intégrée couvre les enregistrements MA-L, MA-M et MA-S pour la consultation hors ligne. Utilisez Mettre à jour depuis les derniers registres dans les Paramètres de l'application (Ctrl+,) pour télécharger une liste plus récente ; une ancienne copie locale ne remplace jamais une base intégrée plus grande.
 
 Privé par conception
 L’identification des fabricants et la classification des appareils s’effectuent localement, sans analyse d’utilisation ni envoi automatique des résultats d’analyse. Les mises à jour et d’autres fonctions réseau établissent des connexions externes. Les tests de débit transfèrent des données générées via speed.killerscan.net. Connexions et données envoyées.
@@ -303,7 +303,7 @@ A leghosszabb előtagú MAC OUI keresés a teljes IEEE-regiszterekben - MA-L, MA
 Az átjárót Router, DNS Server vagy Router/DNS címkével látják el - és csak akkor jelölik meg Router/DNS-t, ha az átjáró valóban az Ön konfigurált DNS-e, így a dedikált DNS-kiszolgáló soha nem kerül rosszul címkézésre.
 
 Hálózati topológia
-Az F8 mozgatható dobozokként jeleníti meg az eszközöket szerep, típus, cím vagy gyártó szerint csoportosítva. A térkép a vizsgálatból következtetett, nem a kapcsolók kábelezését mutatja. A teljes elrendezés átlátszó PNG, témázott JPG vagy méretezhető SVG-t tartalmazó HTML lehet.
+Az F8 mozgatható dobozokként jeleníti meg az eszközöket szerep, típus, cím vagy gyártó szerint csoportosítva. Az SNMP-re válaszoló felügyelt switchek az útválasztó alatt állnak a hozzájuk csatlakozó eszközökkel együtt. A teljes elrendezés átlátszó PNG, témázott JPG vagy méretezhető SVG-t tartalmazó HTML lehet.
 
 Keep Alive
 Egyszerre akár tizenhat eszközt figyelhet, mindegyiket egy-egy kártyaként, késleltetés-grafikonnal, csomagvesztéssel, és egy saját eseménynaplóval arról, hogy pontosan mikor esett ki és tért vissza. Minden kártya saját ellenőrzéseket hordoz: útválasztás, közvetlen és fordított DNS, ping, portok és traceroute. Az egészet közvetlenül bemásolhatja egy jegybe.
@@ -311,26 +311,26 @@ Egyszerre akár tizenhat eszközt figyelhet, mindegyiket egy-egy kártyaként, k
 Beépített terminál
 Valódi terminál az alkalmazáson belül, amely PowerShell 7-et futtat, ahol elérhető, a KillerShell promptjával és egy KillerScan modullal, amely a vizsgálatot szűrhető és továbbcsövezhető objektumokká alakítja. Az eszközműveletek itt nyílnak meg: színes ping, SSH az adott eszközhöz megadott fiókkal.
 
-Előzmények és megbízható eszközök
-A befejezett, eszközöket találó grafikus vizsgálatok mentésre kerülnek, és azonos célpont korábbi vizsgálatával hasonlíthatók össze. Ha még nincs megbízható eszköz, az első nem üres vizsgálat megbízható alapot készít; később az ismeretlen eszközöket jelzi.
+Előzmények és jóváhagyott eszközök
+A mentett helyszínek saját vizsgálati előzményeket őriznek. Az összehasonlítások ugyanazon célpont ugyanazon hálózaton végzett korábbi vizsgálatait használják. Az első vizsgálat rögzíti az ismert eszközöket; a későbbiek jelzik az ismeretleneket. Az eszköz jóváhagyása külön döntés.
 
 Szolgáltatások nézet
 Az F7 minden nyitott portot külön sorban mutat. Keresd meg egy szolgáltatás eszközeit, rendezd vagy szűrd a listát, majd exportáld CSV-ként.
 
-Profilok és mélyvizsgálat
-Mentsd a célpontokat elnevezett profilokba, majd töltsd be vagy futtasd őket a profilok oldalsávjából. Kérhetsz utána Deep Scan vizsgálatot, amely az 1-1024 portot és további szolgáltatásportokat ellenőriz, több azonosító adatot gyűjtve. Az oldalsávon KillerSpeed is van.
+Helyszínek és mélyvizsgálat
+Minden ügyféltelephelyet külön helyszínben kezelhetsz, saját mentett vizsgálatokkal, eszköznevekkel, jóváhagyásokkal és előzményekkel. Töltsd be a mentett célpontokat a helyszínválasztóból, majd nyomd meg a Vizsgálat gombot. A mélyvizsgálat az 1-1024 portot és további szolgáltatásportokat ellenőriz, és több azonosító adatot gyűjt. A KillerSpeed az oldalsávon érhető el.
 
 Gyors cselekvések
 Kattintson a jobb gombbal bármelyik eszközre az IP, MAC vagy gazdagépnév másolásához, vagy ugorjon közvetlenül rá. Nyissa meg a webes felhasználói felületet, vagy indítsa el közvetlenül az RDP-t vagy az SSH-t, és állítson be egy kézi eszköztípust, amely ragad.
 
 A parancssor készen áll
-Telepítse, nyisson meg egy új terminált, és futtassa a killerscan /scan 192.168.50.0/24 parancsot. A teljes szkenner fej nélkül fut gyors és csendes módokkal, CSV- vagy HTML-exporttal, Ctrl+C törléssel, valamint megbízható kilépési kódokkal a szkriptekhez, ütemezett feladatokhoz és RMM-eszközökhöz. Tekintse meg az összes parancsot.
+Vizsgáljon át több hálózatot, vizsgáljon mélyen egy gazdagépet, nézze meg az aktív hálózatot, oldja fel offline egy MAC-cím gyártóját, olvassa és hasonlítsa össze a mentett vizsgálatokat, pingeljen, kövessen nyomon, diagnosztizáljon és figyeljen gazdagépeket, vagy futtassa a KillerSpeed tesztet. Szűrje és rendezze az eredményeket, válasszon portokat és eszköztípusokat, állítson be korlátokat és időtúllépéseket, jelenítsen meg előrehaladást, és kérjen táblázat, CSV, JSON vagy témázott HTML kimenetet megbízható automatizálási kilépési kódokkal. Tekintse meg az összes parancsot.
 
 Exportálás
 Az Exportálás eszköz-CSV-t vagy interaktív HTML-t, szolgáltatás-CSV-t, topológia-PNG/JPG-t vagy SVG-s HTML-t, Keep Alive CSV/HTML/PNG-t és a visszagörgethető előzményeket is tartalmazó terminálszöveget kínál.
 
 Szállítói adatbázis
-A beépített Wireshark MAC-gyártóadatbázis MA-L, MA-M és MA-S bejegyzéseket tartalmaz az offline kereséshez. A Névjegy gyártóadatbázis-frissítésével újabb listát tölthetsz le; régebbi helyi lista nem válthatja le a nagyobb beépített adatbázist.
+A beépített Wireshark MAC-gyártóadatbázis MA-L, MA-M és MA-S bejegyzéseket tartalmaz az offline kereséshez. Az Alkalmazásbeállítások (Ctrl+,) Frissítés a legújabb nyilvántartásokból gombjával újabb listát tölthetsz le; régebbi helyi lista soha nem váltja le a nagyobb beépített adatbázist.
 
 Tervezés szerint privát
 A gyártók azonosítása és az eszközök besorolása helyben történik, használati analitika és a vizsgálati eredmények automatikus feltöltése nélkül. A frissítések és más hálózati funkciók külső kapcsolatokat használnak. A sebességteszt generált adatokat továbbít a speed.killerscan.net szolgáltatáson keresztül. Kapcsolatok és továbbított adatok.
@@ -359,7 +359,7 @@ Consapevole di gateway e DNS
 Il gateway viene etichettato Router, Server DNS o Router/DNS - e Router/DNS solo quando il gateway è davvero il DNS configurato, così un server DNS dedicato non viene mai etichettato male.
 
 Topologia di rete
-F8 mostra i dispositivi come riquadri spostabili, raggruppati per ruolo, tipo, indirizzo o produttore. La mappa è dedotta dai risultati, non dai collegamenti degli switch. Esporta l'intera disposizione in PNG trasparente, JPG con tema o HTML con SVG scalabile.
+F8 mostra i dispositivi come riquadri spostabili, raggruppati per ruolo, tipo, indirizzo o produttore. Gli switch gestiti che rispondono via SNMP stanno sotto il router insieme ai dispositivi collegati. Esporta l'intera disposizione in PNG trasparente, JPG con tema o HTML con SVG scalabile.
 
 Keep Alive
 Tieni d'occhio fino a sedici dispositivi alla volta, ciascuno come scheda con un grafico di latenza, perdita di pacchetti e un proprio registro degli eventi di quando esattamente è caduto ed è tornato. Ogni scheda porta i propri controlli: instradamento, DNS diretto e inverso, ping, porte e traceroute. Copia il tutto direttamente in un ticket.
@@ -367,26 +367,26 @@ Tieni d'occhio fino a sedici dispositivi alla volta, ciascuno come scheda con un
 Terminale integrato
 Un vero terminale dentro l'app, che esegue PowerShell 7 dove esiste, con il prompt di KillerShell e un modulo KillerScan che trasforma una scansione in oggetti che puoi filtrare e incanalare. Le azioni sui dispositivi si aprono qui: ping a colori, SSH con l'account che hai assegnato a quel dispositivo.
 
-Cronologia e dispositivi fidati
-Le scansioni completate nell'interfaccia che trovano dispositivi vengono salvate e confrontate con la scansione precedente dello stesso obiettivo. Se non esistono dispositivi attendibili, la prima scansione non vuota crea una base attendibile; le successive segnalano quelli sconosciuti.
+Cronologia e dispositivi approvati
+Ogni sede salvata conserva la propria cronologia. I confronti usano scansioni precedenti dello stesso obiettivo sulla stessa rete. La prima scansione stabilisce quali dispositivi sono conosciuti; le successive segnalano quelli sconosciuti. L'approvazione dei dispositivi è una scelta separata.
 
 Vista servizi
 F7 mostra una riga per ogni porta aperta. Trova i dispositivi che offrono un servizio, ordina o filtra l'elenco ed esportalo in CSV.
 
-Profili e scansione approfondita
-Salva gli obiettivi come profili con nome, poi caricali o avviali dalla barra laterale dei profili. Puoi aggiungere Deep Scan, che controlla le porte 1-1024 e altre porte di servizio raccogliendo più informazioni identificative. La barra laterale offre anche KillerSpeed.
+Sedi e scansione approfondita
+Organizza ogni sito cliente in una sede distinta, con scansioni salvate, nomi dei dispositivi, approvazioni e cronologia separati. Carica gli obiettivi salvati dal selettore delle sedi, poi premi Scansiona. La scansione approfondita controlla le porte 1-1024 e altre porte di servizio e raccoglie più informazioni identificative. KillerSpeed è disponibile sulla barra laterale.
 
 Azioni rapide
 Fai clic destro su un dispositivo per copiarne IP, MAC o nome host, o per raggiungerlo direttamente. Apri la sua interfaccia web, avvia direttamente RDP o SSH, e imposta un tipo di dispositivo manuale che resta memorizzato.
 
 Pronto per la riga di comando
-Scansiona più reti, esamina a fondo un host, ispeziona la rete attiva o risolvi un produttore MAC offline. Filtra e ordina i risultati, seleziona porte e tipi di dispositivo, imposta limiti e timeout, mostra l'avanzamento ed emetti output in tabella, CSV, JSON o HTML a tema con codici di uscita affidabili per l'automazione. Vedi tutti i comandi.
+Scansiona più reti, esamina a fondo un host, ispeziona la rete attiva, risolvi un produttore MAC offline, leggi e confronta le scansioni salvate, esegui ping, traceroute, diagnosi e monitoraggio degli host, oppure avvia KillerSpeed. Filtra e ordina i risultati, seleziona porte e tipi di dispositivo, imposta limiti e timeout, mostra l'avanzamento ed emetti output in tabella, CSV, JSON o HTML a tema con codici di uscita affidabili per l'automazione. Vedi tutti i comandi.
 
 Esportazione
 Usa Esporta per CSV dei dispositivi o HTML interattivo, CSV dei servizi, topologia PNG/JPG o HTML con SVG, Keep Alive CSV/HTML/PNG e testo del terminale con cronologia.
 
 Database dei produttori
-Il database MAC Wireshark integrato copre le registrazioni MA-L, MA-M e MA-S per la ricerca offline. Usa Aggiorna database produttori in Informazioni per scaricare un elenco più recente; una copia locale più vecchia non può sostituire un database integrato più grande.
+Il database MAC Wireshark integrato copre le registrazioni MA-L, MA-M e MA-S per la ricerca offline. Usa Aggiorna dai registri più recenti in Impostazioni app (Ctrl+,) per scaricare un elenco più recente; una copia locale più vecchia non sostituisce mai un database integrato più grande.
 
 Privato fin dalla progettazione
 Il riconoscimento dei produttori e la classificazione dei dispositivi avvengono localmente, senza analisi di utilizzo né invio automatico dei risultati delle scansioni. Gli aggiornamenti e altre funzioni di rete usano connessioni esterne. I test di velocità trasferiscono dati generati tramite speed.killerscan.net. Scopri le connessioni e i dati inviati.
@@ -415,7 +415,7 @@ IEEE の全レジストリ (MA-L、MA-M、MA-S) に対する最長プレフィ�
 ゲートウェイには「ルーター」「DNS サーバー」または「ルーター/DNS」のラベルが付きます。「ルーター/DNS」になるのはゲートウェイが本当に設定済みの DNS である場合だけなので、専用の DNS サーバーが誤ってラベル付けされることはありません。
 
 ネットワークトポロジー
-F8 はデバイスを移動可能なボックスで表示し、役割、種類、アドレス、メーカーでグループ化します。マップはスキャン結果からの推定で、スイッチの配線図ではありません。配置全体を透明 PNG、テーマ付き JPG、または拡大縮小可能な SVG を含む HTML に出力できます。
+F8 はデバイスを移動可能なボックスで表示し、役割、種類、アドレス、メーカーでグループ化します。SNMP に応答する管理型スイッチは、接続されたデバイスと一緒にルーターの下に置かれます。配置全体を透明 PNG、テーマ付き JPG、または拡大縮小可能な SVG を含む HTML に出力できます。
 
 Keep Alive
 最大 16 台のデバイスを同時に監視できます。各デバイスはレイテンシグラフ、パケットロス、そしていつ切断していつ復帰したかを正確に記録する独自のイベントログを持つカードとして表示されます。各カードには独自のチェック項目があります: ルート、正引きと逆引きの DNS、ping、ポート、トレースルート。結果はそのままチケットにコピーできます。
@@ -423,26 +423,26 @@ Keep Alive
 内蔵ターミナル
 アプリの内部に本物のターミナルがあり、存在する環境では PowerShell 7 で動作し、KillerShell のプロンプトと、スキャンをフィルタやパイプ可能なオブジェクトに変換する KillerScan モジュールを備えています。デバイスの操作もここから開きます: 色付きの ping、そのデバイスに設定したアカウントでの SSH。
 
-履歴と信頼済みデバイス
-GUI で完了しデバイスが見つかったスキャンは保存され、同じ対象の前回スキャンと比較されます。信頼済みデバイスがない場合、最初の空でないスキャンが信頼基準を作成し、以降のスキャンは見慣れないデバイスを示します。
+履歴と承認済みデバイス
+保存した場所ごとにスキャン履歴を保持します。比較には、同じネットワークで同じ対象をスキャンした過去の結果を使用します。最初のスキャンで既知のデバイスを定め、その後のスキャンで見慣れないデバイスを示します。デバイスの承認は別途選択します。
 
 サービスビュー
 F7 はデバイス単位ではなく開いているポートごとに行を表示します。サービスを提供するデバイスを探し、一覧を並べ替えたり絞り込んだりして CSV に出力できます。
 
-プロファイルとディープスキャン
-対象を名前付きプロファイルに保存し、プロファイルサイドバーから読込または実行できます。必要に応じて通常スキャン後に詳細スキャンを行い、ポート 1-1024 と追加のサービスポートを調べ、識別情報を増やせます。サイドツールバーに KillerSpeedもあります。
+場所とディープスキャン
+顧客の各拠点を個別の場所として管理し、保存済みスキャン、デバイス名、承認、履歴を分けて保持します。場所の選択欄から保存済みの対象を読み込み、スキャンを押します。ディープスキャンではポート 1-1024 と追加のサービスポートを確認し、より多くの識別情報を収集します。KillerSpeed はサイドバーから利用できます。
 
 クイックアクション
 デバイスを右クリックして、IP、MAC、ホスト名をコピーしたり、そのデバイスに直接ジャンプ。 Web UI を開いたり、RDP や SSH を直接起動したり、手動で設定したデバイスの種類をそのまま保持することもできます。
 
 コマンドラインにも対応
-インストールして新しいターミナルを開き、killerscan /scan 192.168.50.0/24 を実行します。フルのスキャナーがヘッドレスで動作し、クイックモードとクワイエットモード、CSV または HTML へのエクスポート、Ctrl+C による中断、そしてスクリプト、スケジュールされたタスク、RMM ツール向けの信頼できる終了コードを備えています。すべてのコマンドを見る。
+複数のネットワークのスキャン、1 台のホストの詳細プローブ、アクティブなネットワークの確認、MAC ベンダーのオフライン解決、保存済みスキャンの読み取りと比較、ホストへの ping、トレース、診断、監視、KillerSpeed の実行ができます。結果のフィルターと並べ替え、ポートとデバイスの種類の選択、制限とタイムアウトの設定、進行状況の表示に対応し、表、CSV、JSON、テーマ付き HTML で出力でき、自動化に使える信頼性の高い終了コードを返します。すべてのコマンドを見る。
 
 エクスポート
 エクスポートでデバイスの CSV または対話型 HTML、サービスの CSV、トポロジーの PNG/JPG または SVG 付き HTML、Keep Alive の CSV/HTML/PNG、スクロール履歴を含むターミナルテキストを保存できます。
 
 ベンダーデータベース
-同梱の Wireshark MAC メーカーデータベースは MA-L、MA-M、MA-S の登録に対応し、オフラインで検索できます。バージョン情報のメーカーデータベース更新で新しい一覧を取得できます。古いローカルコピーが、より多くの項目を含む同梱版を置き換えることはありません。
+同梱の Wireshark MAC メーカーデータベースは MA-L、MA-M、MA-S の登録に対応し、オフラインで検索できます。アプリの設定 (Ctrl+,) の「最新のレジストリから更新」で新しい一覧を取得できます。古いローカルコピーが、より多くの項目を含む同梱版を置き換えることはありません。
 
 プライバシー重視の設計
 メーカーの識別とデバイスの分類はローカルで行い、利用状況の分析やスキャン結果の自動アップロードは行いません。更新やその他のネットワーク機能は外部に接続します。速度テストは speed.killerscan.net を通じて生成したテストデータを転送します。接続先と送信内容を確認。
@@ -471,7 +471,7 @@ mDNS & SSDP
 Шлюз «Маршрутизатор», «DNS сервері» немесе «Маршрутизатор/DNS» деп белгіленеді - «Маршрутизатор/DNS» тек шлюз шынымен сіздің бапталған DNS серверіңіз болғанда ғана қойылады, сондықтан бөлек DNS сервері ешқашан қате белгіленбейді.
 
 Желі топологиясы
-F8 құрылғыларды рөлі, түрі, мекенжайы немесе өндірушісі бойынша топталған жылжымалы блоктармен көрсетеді. Карта коммутатор кабельдерінен емес, сканерлеу нәтижелерінен болжанады. Толық орналасуды мөлдір PNG, тақырыпқа сай JPG немесе масштабталатын SVG бар HTML ретінде экспорттаңыз.
+F8 құрылғыларды рөлі, түрі, мекенжайы немесе өндірушісі бойынша топталған жылжымалы блоктармен көрсетеді. SNMP-ге жауап беретін басқарылатын коммутаторлар өздеріне қосылған құрылғылармен бірге маршрутизатордың астында тұрады. Толық орналасуды мөлдір PNG, тақырыпқа сай JPG немесе масштабталатын SVG бар HTML ретінде экспорттаңыз.
 
 Keep Alive
 Он алтыға дейінгі құрылғыны бір мезгілде бақылаңыз, әрқайсысы кідіріс графигі, пакет жоғалуы және дәл қашан ажырап, қашан қайтып келгенін көрсететін өз оқиғалар журналы бар карточка ретінде. Әр карточка өз тексерулерін алып жүреді: маршрут, тікелей және кері DNS, ping, порттар және traceroute. Барлығын тікелей билетке көшіріңіз.
@@ -479,26 +479,26 @@ Keep Alive
 Кірістірілген терминал
 Қолданба ішіндегі нақты терминал, бар болса PowerShell 7-ні жүргізеді, KillerShell промпты және сканерлеуді сүзуге және құбыр арқылы өткізуге болатын объектілерге айналдыратын KillerScan модулімен бірге келеді. Құрылғы әрекеттері дәл осында ашылады: түрлі-түсті ping, сол құрылғы үшін берген есептік жазбаңызбен SSH.
 
-Тарих және сенімді құрылғылар
-Графикалық интерфейсте аяқталып, құрылғылар табылған сканерлеулер сақталып, сол нысанның алдыңғы сканерлеуімен салыстырылады. Сенімді құрылғылар болмаса, алғашқы бос емес сканерлеу сенім негізін жасайды; кейінгі сканерлеулер бейтаныс құрылғыларды белгілейді.
+Тарих және мақұлданған құрылғылар
+Сақталған орындар өз сканерлеу тарихын сақтайды. Салыстырулар бір желідегі бір нысананың бұрынғы сканерлеулерін пайдаланады. Алғашқы сканерлеу белгілі құрылғыларды анықтайды; кейінгілері бейтаныс құрылғыларды белгілейді. Құрылғыны мақұлдау бөлек таңдалады.
 
 Қызметтер көрінісі
 F7 құрылғыға емес, әр ашық портқа бір жол көрсетеді. Қызмет ұсынатын құрылғыларды тауып, тізімді сұрыптаңыз не сүзіңіз және CSV ретінде экспорттаңыз.
 
-Профильдер және Deep Scan
-Нысандарды атауы бар профильдерге сақтап, профильдер бүйірлік панелінен жүктеңіз немесе іске қосыңыз. Қаласаңыз, 1-1024 және қосымша қызмет порттарын тексеріп, көбірек сәйкестендіру белгілерін жинайтын терең сканерлеумен жалғастырыңыз. Бүйірлік құралдар жолағында KillerSpeed бар.
+Орындар және терең сканерлеу
+Әр клиент нысанын жеке орында сақтаңыз: сақталған сканерлеулер, құрылғы атаулары, мақұлдаулар және тарих бөлек болады. Орын таңдағышынан сақталған нысаналарды жүктеп, Сканерлеу түймесін басыңыз. Терең сканерлеу 1-1024 порттарын және қосымша қызмет порттарын тексеріп, көбірек сәйкестендіру белгілерін жинайды. KillerSpeed бүйірлік тақтада қолжетімді.
 
 Жылдам әрекеттер
 Кез келген құрылғыны тінтуірдің оң жақ түймесімен басып, оның IP, MAC немесе хост атауын көшіріңіз, не тікелей оған өтіңіз. Оның веб-интерфейсін ашыңыз немесе RDP не SSH қосылымын тікелей іске қосыңыз және тұрақты сақталатын құрылғы түрін қолмен орнатыңыз.
 
 Пәрмен жолына дайын
-Бірнеше желіні сканерлеңіз, бір хостты терең зондтаңыз, белсенді желіні қараңыз немесе MAC өндірушісін офлайн анықтаңыз. Нәтижелерді сүзіп, сұрыптаңыз, порттар мен құрылғы түрлерін таңдаңыз, шектеулер мен күту уақыттарын орнатыңыз, барысын көрсетіңіз және сенімді автоматтандыру шығу кодтарымен кесте, CSV, JSON немесе тақырыппен безендірілген HTML шығысын алыңыз. Барлық пәрменді қараңыз.
+Бірнеше желіні сканерлеңіз, бір хостты терең зондтаңыз, белсенді желіні қараңыз, MAC өндірушісін офлайн анықтаңыз, сақталған сканерлеулерді оқып, салыстырыңыз, хосттарға пинг жіберіп, трассалап, диагностикалап, бақылаңыз немесе KillerSpeed іске қосыңыз. Нәтижелерді сүзіп, сұрыптаңыз, порттар мен құрылғы түрлерін таңдаңыз, шектеулер мен күту уақыттарын орнатыңыз, барысын көрсетіңіз және сенімді автоматтандыру шығу кодтарымен кесте, CSV, JSON немесе тақырыппен безендірілген HTML шығысын алыңыз. Барлық пәрменді қараңыз.
 
 Экспорт
 Экспорт арқылы құрылғыларды CSV не интерактивті HTML, қызметтерді CSV, топологияны PNG/JPG не SVG бар HTML, Keep Alive нәтижелерін CSV/HTML/PNG және айналдыру тарихымен бірге терминал мәтінін сақтаңыз.
 
 Өндірушілер дерекқоры
-Жинақтағы Wireshark MAC өндірушілер дерекқоры офлайн іздеу үшін MA-L, MA-M және MA-S тіркеулерін қамтиды. Жаңа тізімді жүктеу үшін Қолданба туралы бөліміндегі өндірушілер дерекқорын жаңартуды пайдаланыңыз; ескі жергілікті көшірме жазбасы көбірек кірістірілген тізімді алмастырмайды.
+Жинақтағы Wireshark MAC өндірушілер дерекқоры офлайн іздеу үшін MA-L, MA-M және MA-S тіркеулерін қамтиды. Жаңа тізімді жүктеу үшін Қолданба параметрлеріндегі (Ctrl+,) «Соңғы тізілімдерден жаңарту» түймесін пайдаланыңыз; ескі жергілікті көшірме ешқашан жазбасы көбірек кірістірілген тізімді алмастырмайды.
 
 Әуел бастан құпия
 Өндірушіні анықтау мен құрылғыларды жіктеу жергілікті орындалады, пайдалану аналитикасы жиналмайды және сканерлеу нәтижелері автоматты жүктеп жіберілмейді. Жаңартулар мен басқа желілік мүмкіндіктер сыртқы қосылымдарды пайдаланады. Жылдамдық сынағы speed.killerscan.net арқылы жасалған сынақ деректерін тасымалдайды. Қайда қосылатынын және не жіберілетінін қараңыз.
@@ -527,7 +527,7 @@ Kjenner gateway & DNS
 Gatewayen merkes Ruter, DNS-server eller Ruter/DNS - og bare Ruter/DNS når gatewayen faktisk er din konfigurerte DNS, så en dedikert DNS-server aldri blir feilmerket.
 
 Nettverkstopologi
-F8 tegner enheter som flyttbare bokser, gruppert etter rolle, type, adresse eller produsent. Kartet utledes fra skanneresultater, ikke fra svitsjkabling. Eksporter hele ordningen som gjennomsiktig PNG, temabasert JPG eller HTML med skalerbar SVG.
+F8 tegner enheter som flyttbare bokser, gruppert etter rolle, type, adresse eller produsent. Administrerte svitsjer som svarer på SNMP, står under ruteren sammen med enhetene som er koblet til dem. Eksporter hele ordningen som gjennomsiktig PNG, temabasert JPG eller HTML med skalerbar SVG.
 
 Keep Alive
 Overvåk opptil seksten enheter samtidig, hver som et kort med ventetidsgraf, pakketap og sin egen hendelseslogg over nøyaktig når den falt ut og kom tilbake. Hvert kort bærer sine egne sjekker: rute, fremover- og omvendt DNS, ping, porter og traceroute. Kopier alt rett inn i en sak.
@@ -535,26 +535,26 @@ Overvåk opptil seksten enheter samtidig, hver som et kort med ventetidsgraf, pa
 Innebygd terminal
 En ekte terminal inni appen, som kjører PowerShell 7 der den finnes, med KillerShells ledetekst og en KillerScan-modul som gjør en skanning om til objekter du kan filtrere og pipe. Enhetshandlinger åpnes her: ping i farger, SSH med kontoen du oppga for den enheten.
 
-Logg & klarerte enheter
-Fullførte GUI-skanninger som finner enheter lagres og sammenlignes med forrige skanning av samme mål. Den første ikke-tomme skanningen oppretter en klarert baselinje når det ikke finnes klarerte enheter; senere skanninger flagger ukjente enheter.
+Logg & godkjente enheter
+Lagrede steder beholder sin egen skannelogg. Sammenligninger bruker tidligere skanninger av samme mål på samme nettverk. Den første skanningen fastslår hvilke enheter som er kjente; senere skanninger markerer ukjente enheter. Godkjenning av enheter er et eget valg.
 
 Tjenestevisning
 F7 viser én rad per åpen port i stedet for per enhet. Finn hvilke enheter som tilbyr en tjeneste, sorter eller filtrer listen, og eksporter den som CSV.
 
-Profiler & dypskann
-Lagre mål som navngitte profiler, og last inn eller kjør dem fra profilsidepanelet. Følg eventuelt opp med Dypskann, som sjekker port 1-1024 pluss flere tjenesteporter og samler flere fingeravtrykk. KillerSpeed er tilgjengelig i rekken.
+Steder og dypskann
+Hold hvert kundested i sitt eget sted med egne lagrede skanninger, enhetsnavn, godkjenninger og historikk. Last inn lagrede mål fra stedsvelgeren, og trykk deretter på Skann. Dypskann sjekker portene 1-1024 og flere tjenesteporter og samler flere identifikasjonsdata. KillerSpeed er tilgjengelig på sidelinjen.
 
 Hurtighandlinger
 Høyreklikk på en hvilken som helst enhet for å kopiere IP, MAC eller vertsnavn, eller hoppe rett til den. Åpne nettgrensesnittet, eller start RDP eller SSH direkte, og sett en manuell enhetstype som blir stående.
 
 Klar for kommandolinjen
-Skann flere nettverk, dypprobe én vert, undersøk det aktive nettverket, eller slå opp en MAC-produsent frakoblet. Filtrer og sorter resultatene, velg porter og enhetstyper, sett grenser og tidsavbrudd, vis fremdrift, og skriv ut tabell-, CSV-, JSON- eller temabasert HTML-utdata med pålitelige avslutningskoder for automatisering. Se alle kommandoene.
+Skann flere nettverk, dypprobe én vert, undersøk det aktive nettverket, slå opp en MAC-produsent frakoblet, les og sammenlign lagrede skanninger, ping, spor, diagnostiser og overvåk verter, eller kjør KillerSpeed. Filtrer og sorter resultatene, velg porter og enhetstyper, sett grenser og tidsavbrudd, vis fremdrift, og skriv ut tabell-, CSV-, JSON- eller temabasert HTML-utdata med pålitelige avslutningskoder for automatisering. Se alle kommandoene.
 
 Eksport
 Bruk Eksporter for enhets-CSV eller interaktiv HTML, tjeneste-CSV, topologi som PNG/JPG eller HTML med SVG, Keep Alive som CSV/HTML/PNG, og terminaltekst inkludert rullehistorikk.
 
 Produsentdatabase
-Den medfølgende Wireshark MAC-produsentdatabasen dekker MA-L-, MA-M- og MA-S-registreringer for frakoblet oppslag. Bruk Oppdater produsentdatabase i Om for å laste ned en nyere liste; en eldre lokal kopi kan ikke erstatte en større medfølgende.
+Den medfølgende Wireshark MAC-produsentdatabasen dekker MA-L-, MA-M- og MA-S-registreringer for frakoblet oppslag. Bruk Oppdater fra de nyeste registrene i Appinnstillinger (Ctrl+,) for å laste ned en nyere liste; en eldre lokal kopi erstatter aldri den medfølgende listen med flere oppføringer.
 
 Personvern fra grunnen av
 Produsentidentifisering og enhetsklassifisering kjører lokalt, uten bruksanalyse eller automatisk opplasting av skanneresultater. Oppdateringer og andre nettverksfunksjoner oppretter eksterne tilkoblinger. Hastighetstester overfører genererte data via speed.killerscan.net. Se hva som kobler til og hva som sendes.
@@ -583,7 +583,7 @@ Rozpoznaje bramę i DNS
 Brama jest oznaczana jako Router, Serwer DNS lub Router/DNS - a jako Router/DNS tylko wtedy, gdy brama naprawdę jest Twoim skonfigurowanym DNS, więc dedykowany serwer DNS nigdy nie dostaje błędnej etykiety.
 
 Topologia sieci
-F8 pokazuje urządzenia jako przesuwalne pola, pogrupowane według roli, typu, adresu lub producenta. Mapa wynika ze skanowania, nie z okablowania przełączników. Eksportuj cały układ jako przezroczysty PNG, JPG z motywem lub HTML ze skalowalnym SVG.
+F8 pokazuje urządzenia jako przesuwalne pola, pogrupowane według roli, typu, adresu lub producenta. Zarządzalne przełączniki, które odpowiadają przez SNMP, stoją pod routerem razem z podłączonymi do nich urządzeniami. Eksportuj cały układ jako przezroczysty PNG, JPG z motywem lub HTML ze skalowalnym SVG.
 
 Keep Alive
 Obserwuj do szesnastu urządzeń naraz, każde jako karta z wykresem opóźnień, utratą pakietów i własnym dziennikiem zdarzeń pokazującym dokładnie, kiedy padło i kiedy wróciło. Każda karta ma własne testy: trasę, DNS w przód i wstecz, ping, porty i traceroute. Skopiuj całość prosto do zgłoszenia.
@@ -591,26 +591,26 @@ Obserwuj do szesnastu urządzeń naraz, każde jako karta z wykresem opóźnień
 Wbudowany terminal
 Prawdziwy terminal wewnątrz aplikacji, uruchamiający PowerShell 7 tam, gdzie jest dostępny, z wierszem poleceń KillerShell i modułem KillerScan, który zamienia skanowanie w obiekty, które można filtrować i przekazywać dalej. Tutaj otwierają się akcje na urządzeniach: ping w kolorze, SSH z kontem podanym dla danego urządzenia.
 
-Historia i zaufane urządzenia
-Ukończone skanowania w interfejsie, które znalazły urządzenia, są zapisywane i porównywane z poprzednim skanowaniem tego samego celu. Jeśli nie ma zaufanych urządzeń, pierwsze niepuste skanowanie tworzy zaufaną bazę; kolejne oznaczają nieznane urządzenia.
+Historia i zatwierdzone urządzenia
+Zapisane lokalizacje zachowują własną historię skanowania. Porównania wykorzystują wcześniejsze skany tego samego celu w tej samej sieci. Pierwszy skan ustala, które urządzenia są znane; kolejne oznaczają nieznane urządzenia. Zatwierdzenie urządzenia to osobny wybór.
 
 Widok usług
 F7 pokazuje po jednym wierszu na otwarty port. Znajdź urządzenia oferujące usługę, posortuj lub przefiltruj listę i wyeksportuj ją do CSV.
 
-Profile i głębokie skanowanie
-Zapisz cele jako nazwane profile, a następnie wczytaj lub uruchom je z panelu profili. Opcjonalny Deep Scan sprawdza porty 1-1024 oraz dodatkowe porty usług i zbiera więcej danych identyfikacyjnych. Na pasku bocznym dostępny jest też KillerSpeed.
+Lokalizacje i głębokie skanowanie
+Przechowuj każdy obiekt klienta w osobnej lokalizacji z oddzielnymi zapisanymi skanami, nazwami urządzeń, zatwierdzeniami i historią. Wczytaj zapisane cele z selektora lokalizacji, a potem naciśnij Skanuj. Głębokie skanowanie sprawdza porty 1-1024 i dodatkowe porty usług oraz zbiera więcej danych identyfikacyjnych. KillerSpeed jest dostępny na pasku bocznym.
 
 Szybkie akcje
 Kliknij dowolne urządzenie prawym przyciskiem, aby skopiować jego IP, MAC lub nazwę hosta, albo przejść prosto do niego. Otwórz jego interfejs WWW, uruchom bezpośrednio RDP lub SSH i ustaw ręczny typ urządzenia, który zostaje zapamiętany.
 
 Gotowy na wiersz poleceń
-Zainstaluj go, otwórz nowy terminal i uruchom killerscan /scan 192.168.50.0/24. Pełny skaner działa bez okna, z trybem szybkim i cichym, eksportem do CSV lub HTML, anulowaniem przez Ctrl+C i niezawodnymi kodami wyjścia dla skryptów, zaplanowanych zadań i narzędzi RMM. Zobacz wszystkie polecenia.
+Skanuj kilka sieci, sonduj dogłębnie jeden host, sprawdzaj aktywną sieć, rozpoznawaj producenta MAC offline, odczytuj i porównuj zapisane skany, pinguj, śledź trasę, diagnozuj i obserwuj hosty albo uruchamiaj KillerSpeed. Filtruj i sortuj wyniki, wybieraj porty i typy urządzeń, ustawiaj limity i limity czasu, pokazuj postęp oraz generuj wynik w postaci tabeli, CSV, JSON lub HTML z motywem, z niezawodnymi kodami wyjścia do automatyzacji. Zobacz wszystkie polecenia.
 
 Eksport
 Eksport oferuje CSV urządzeń lub interaktywny HTML, CSV usług, topologię PNG/JPG lub HTML z SVG, Keep Alive CSV/HTML/PNG oraz tekst terminala wraz z historią przewijania.
 
 Baza producentów
-Wbudowana baza producentów MAC Wireshark obejmuje rejestracje MA-L, MA-M i MA-S do wyszukiwania offline. Użyj odświeżania bazy producentów w oknie O programie, aby pobrać nowszą listę; starsza lokalna kopia nie zastąpi większej bazy wbudowanej.
+Wbudowana baza producentów MAC Wireshark obejmuje rejestracje MA-L, MA-M i MA-S do wyszukiwania offline. Użyj przycisku Aktualizuj z najnowszych rejestrów w Ustawieniach aplikacji (Ctrl+,), aby pobrać nowszą listę; starsza lokalna kopia nigdy nie zastąpi większej bazy wbudowanej.
 
 Prywatność w założeniu
 Rozpoznawanie producentów i klasyfikowanie urządzeń odbywa się lokalnie, bez analityki użytkowania i automatycznego przesyłania wyników skanowania. Aktualizacje i inne funkcje sieciowe nawiązują połączenia zewnętrzne. Testy prędkości przesyłają wygenerowane dane przez speed.killerscan.net. Co się łączy i jakie dane wysyła.
@@ -639,7 +639,7 @@ Ciente de gateway & DNS
 O gateway é rotulado como Roteador, Servidor DNS ou Roteador/DNS - e só como Roteador/DNS quando o gateway realmente é o seu DNS configurado, de modo que um servidor DNS dedicado nunca seja rotulado errado.
 
 Topologia de rede
-F8 desenha dispositivos como caixas móveis, agrupadas por função, tipo, endereço ou fabricante. O mapa é inferido dos resultados da varredura, não da cablagem dos switches. Exporte o arranjo completo como PNG transparente, JPG com tema ou HTML contendo SVG escalável.
+F8 desenha dispositivos como caixas móveis, agrupadas por função, tipo, endereço ou fabricante. Switches gerenciáveis que respondem por SNMP ficam sob o roteador junto com os dispositivos conectados a eles. Exporte o arranjo completo como PNG transparente, JPG com tema ou HTML contendo SVG escalável.
 
 Keep Alive
 Monitore até dezesseis dispositivos ao mesmo tempo, cada um como um cartão com gráfico de latência, perda de pacotes e seu próprio registro de eventos de exatamente quando caiu e voltou. Cada cartão traz suas próprias verificações: rota, DNS direto e reverso, ping, portas e traceroute. Copie tudo direto para um chamado.
@@ -647,26 +647,26 @@ Monitore até dezesseis dispositivos ao mesmo tempo, cada um como um cartão com
 Terminal embutido
 Um terminal de verdade dentro do aplicativo, executando o PowerShell 7 onde existir, com o prompt do KillerShell e um módulo do KillerScan que transforma uma varredura em objetos que você pode filtrar e encadear. As ações de dispositivo abrem aqui: ping em cores, SSH com a conta que você informou para esse dispositivo.
 
-Histórico & dispositivos confiáveis
-As varreduras concluídas na interface gráfica que encontram dispositivos são salvas e comparadas com a varredura anterior do mesmo destino. A primeira varredura não vazia cria uma linha de base confiável quando não existem dispositivos confiáveis; as varreduras seguintes sinalizam dispositivos desconhecidos.
+Histórico & dispositivos aprovados
+Os locais salvos mantêm seu próprio histórico de varreduras. As comparações usam varreduras anteriores do mesmo alvo na mesma rede. A primeira varredura estabelece quais dispositivos são conhecidos; as seguintes sinalizam dispositivos desconhecidos. A aprovação de dispositivos é uma escolha separada.
 
 Visualização de serviços
 F7 mostra uma linha por porta aberta em vez de por dispositivo. Descubra quais dispositivos oferecem um serviço, ordene ou filtre a lista e exporte-a como CSV.
 
-Perfis & varredura profunda
-Salve destinos como perfis nomeados e depois carregue-os ou execute-os pela barra lateral de perfis. Opcionalmente, siga com a Varredura Profunda, que verifica as portas 1-1024 mais portas de serviço adicionais e coleta mais identificações. O KillerSpeed está disponível na barra lateral.
+Locais e varredura profunda
+Mantenha cada site de cliente em seu próprio local, com varreduras salvas, nomes de dispositivos, aprovações e histórico separados. Carregue os alvos salvos pelo seletor de locais e pressione Varrer. A varredura profunda verifica as portas 1-1024 e portas de serviço adicionais e coleta mais dados de identificação. O KillerSpeed está disponível na barra lateral.
 
 Ações rápidas
 Clique com o botão direito em qualquer dispositivo para copiar seu IP, MAC ou hostname, ou ir direto a ele. Abra sua interface web, inicie RDP ou SSH diretamente e defina um tipo de dispositivo manual que permanece.
 
 Pronto para a linha de comando
-Escaneie várias redes, sonde um host a fundo, inspecione a rede ativa ou resolva um fabricante de MAC offline. Filtre e ordene os resultados, selecione portas e tipos de dispositivo, defina limites e tempos limite, mostre o progresso e emita saída em tabela, CSV, JSON ou HTML com tema, com códigos de saída confiáveis para automação. Veja todos os comandos.
+Escaneie várias redes, sonde um host a fundo, inspecione a rede ativa, resolva um fabricante de MAC offline, leia e compare varreduras salvas, faça ping, rastreie, diagnostique e monitore hosts, ou execute o KillerSpeed. Filtre e ordene os resultados, selecione portas e tipos de dispositivo, defina limites e tempos limite, mostre o progresso e emita saída em tabela, CSV, JSON ou HTML com tema, com códigos de saída confiáveis para automação. Veja todos os comandos.
 
 Exportação
 Use Exportar para CSV de dispositivos ou HTML interativo, CSV de serviços, topologia em PNG/JPG ou HTML com SVG, Keep Alive em CSV/HTML/PNG e texto do terminal, incluindo o histórico de rolagem.
 
 Banco de dados de fabricantes
-O banco de dados de fabricantes de MAC do Wireshark embutido cobre os registros MA-L, MA-M e MA-S para consulta offline. Use Atualizar banco de dados de fabricantes em Sobre para baixar uma lista mais nova; uma cópia local mais antiga não pode substituir um pacote maior.
+O banco de dados de fabricantes de MAC do Wireshark embutido cobre os registros MA-L, MA-M e MA-S para consulta offline. Use Atualizar a partir dos registros mais recentes em Configurações do aplicativo (Ctrl+,) para baixar uma lista mais nova; uma cópia local mais antiga nunca substitui a lista embutida com mais entradas.
 
 Privado por princípio
 A identificação de fabricantes e a classificação de dispositivos rodam localmente, sem análise de uso e sem envio automático de resultados de varredura. Atualizações e outros recursos de rede fazem conexões externas. Os testes de velocidade transferem dados gerados por speed.killerscan.net. Veja o que se conecta e o que é enviado.
@@ -695,7 +695,7 @@ mDNS & SSDP
 Шлюз помечается как Маршрутизатор, DNS-сервер или Маршрутизатор/DNS - причем Маршрутизатор/DNS только тогда, когда шлюз действительно является вашим настроенным DNS, так что выделенный DNS-сервер никогда не получит неверную метку.
 
 Топология сети
-F8 показывает устройства как перемещаемые блоки, сгруппированные по роли, типу, адресу или производителю. Карта строится по результатам сканирования, а не по соединениям коммутаторов. Экспортируйте всю схему в прозрачный PNG, JPG с текущей темой или HTML с масштабируемым SVG.
+F8 показывает устройства как перемещаемые блоки, сгруппированные по роли, типу, адресу или производителю. Управляемые коммутаторы, отвечающие по SNMP, стоят под маршрутизатором вместе с подключенными к ним устройствами. Экспортируйте всю схему в прозрачный PNG, JPG с текущей темой или HTML с масштабируемым SVG.
 
 Keep Alive
 Наблюдайте до шестнадцати устройств одновременно, каждое как карточка с графиком задержки, потерей пакетов и собственным журналом событий о том, когда именно оно пропало и вернулось. Каждая карточка несёт свои собственные проверки: маршрут, прямой и обратный DNS, ping, порты и traceroute. Скопируйте всё это прямо в тикет.
@@ -703,26 +703,26 @@ Keep Alive
 Встроенный терминал
 Настоящий терминал внутри приложения, работающий на PowerShell 7 там, где он есть, с промптом KillerShell и модулем KillerScan, который превращает сканирование в объекты, которые можно фильтровать и передавать по конвейеру. Здесь же открываются действия с устройством: ping в цвете, SSH с учётной записью, которую вы задали для этого устройства.
 
-История и доверенные устройства
-Завершенные сканирования в интерфейсе, нашедшие устройства, сохраняются и сравниваются с предыдущим сканированием той же цели. Если доверенных устройств еще нет, первое непустое сканирование создает доверенную основу; последующие отмечают незнакомые устройства.
+История и одобренные устройства
+Сохраненные расположения хранят собственную историю сканирований. Сравнения используют предыдущие сканирования той же цели в той же сети. Первое сканирование определяет известные устройства; последующие отмечают незнакомые. Одобрение устройства выполняется отдельно.
 
 Вид служб
 F7 показывает отдельную строку для каждого открытого порта. Находите устройства с нужной службой, сортируйте или фильтруйте список и экспортируйте его в CSV.
 
-Профили и Deep Scan
-Сохраняйте цели как именованные профили, затем загружайте или запускайте их с боковой панели профилей. При желании добавьте Deep Scan: проверку портов 1-1024 и дополнительных служебных портов с более подробным определением устройств. На боковой панели также есть KillerSpeed.
+Расположения и глубокое сканирование
+Храните каждый объект клиента в отдельном расположении с собственными сохраненными сканированиями, именами устройств, одобрениями и историей. Загрузите сохраненные цели из списка расположений, затем нажмите «Сканировать». Глубокое сканирование проверяет порты 1-1024 и дополнительные служебные порты, собирая больше идентификационных признаков. KillerSpeed доступен на боковой панели.
 
 Быстрые действия
 Щелкните устройство правой кнопкой, чтобы скопировать его IP, MAC или имя узла, либо сразу перейти к нему. Откройте его веб-интерфейс или запустите RDP или SSH напрямую и задайте вручную тип устройства, который сохранится.
 
 Готов к командной строке
-Сканируйте несколько сетей, глубоко зондируйте один узел, изучайте активную сеть или определяйте производителя по MAC офлайн. Фильтруйте и сортируйте результаты, выбирайте порты и типы устройств, задавайте лимиты и тайм-ауты, показывайте прогресс и выводите таблицу, CSV, JSON или HTML с темами - с надежными кодами завершения для автоматизации. Полный список команд.
+Сканируйте несколько сетей, глубоко зондируйте один узел, изучайте активную сеть, определяйте производителя по MAC офлайн, читайте и сравнивайте сохранённые сканирования, пингуйте, трассируйте, диагностируйте и отслеживайте узлы или запускайте KillerSpeed. Фильтруйте и сортируйте результаты, выбирайте порты и типы устройств, задавайте лимиты и тайм-ауты, показывайте прогресс и выводите таблицу, CSV, JSON или HTML с темами - с надежными кодами завершения для автоматизации. Полный список команд.
 
 Экспорт
 Экспорт предлагает CSV устройств или интерактивный HTML, CSV служб, топологию в PNG/JPG или HTML с SVG, Keep Alive в CSV/HTML/PNG и текст терминала вместе с историей вывода.
 
 База производителей
-Встроенная база производителей MAC из Wireshark охватывает регистрации MA-L, MA-M и MA-S для поиска офлайн. Обновить список можно командой обновления базы производителей в окне «О программе». Более старый локальный список не заменит более крупную встроенную базу.
+Встроенная база производителей MAC из Wireshark охватывает регистрации MA-L, MA-M и MA-S для поиска офлайн. Чтобы скачать более новый список, используйте «Обновить из последних реестров» в параметрах приложения (Ctrl+,); более старая локальная копия никогда не заменит более крупную встроенную базу.
 
 Приватность по замыслу
 Определение производителей и типов устройств выполняется локально, без аналитики использования и автоматической отправки результатов сканирования. Обновления и другие сетевые функции используют внешние подключения. Тест скорости передает сгенерированные данные через speed.killerscan.net. Какие подключения используются и что передается.
@@ -751,7 +751,7 @@ Gateway & DNS farkındalığı
 Ağ geçidi Router, DNS Server veya Router/DNS olarak etiketlenir - ve yalnızca ağ geçidi gerçekten yapılandırdığınız DNS olduğunda Router/DNS olur, böylece özel bir DNS sunucusu asla yanlış etiketlenmez.
 
 Ağ topolojisi
-F8 cihazları role, türe, adrese veya üreticiye göre gruplanan taşınabilir kutular olarak çizer. Harita anahtar kablolarından değil, tarama sonuçlarından çıkarılır. Tüm düzeni saydam PNG, temalı JPG veya ölçeklenebilir SVG içeren HTML olarak dışa aktarın.
+F8 cihazları role, türe, adrese veya üreticiye göre gruplanan taşınabilir kutular olarak çizer. SNMP'ye yanıt veren yönetilebilir anahtarlar, kendilerine bağlı cihazlarla birlikte yönlendiricinin altında durur. Tüm düzeni saydam PNG, temalı JPG veya ölçeklenebilir SVG içeren HTML olarak dışa aktarın.
 
 Keep Alive
 Aynı anda on altıya kadar cihazı izleyin; her biri bir gecikme grafiği, paket kaybı ve tam olarak ne zaman koptuğunu ve geri geldiğini gösteren kendi olay günlüğüyle birlikte bir kart olarak. Her kart kendi denetimlerini taşır: rota, ileri ve ters DNS, ping, portlar ve traceroute. Hepsini doğrudan bir bilete kopyalayın.
@@ -759,26 +759,26 @@ Aynı anda on altıya kadar cihazı izleyin; her biri bir gecikme grafiği, pake
 Yerleşik terminal
 Uygulamanın içinde gerçek bir terminal; mevcut olduğunda PowerShell 7'yi çalıştırır, KillerShell'in istemiyle ve bir taramayı filtreleyip boru hattına aktarabileceğiniz nesnelere dönüştüren bir KillerScan modülüyle birlikte gelir. Cihaz eylemleri burada açılır: renkli ping, o cihaz için verdiğiniz hesapla SSH.
 
-Geçmiş ve güvenilir cihazlar
-Cihaz bulan tamamlanmış arayüz taramaları kaydedilir ve aynı hedefin önceki taramasıyla karşılaştırılır. Güvenilir cihaz yoksa ilk boş olmayan tarama güvenilir temel oluşturur; sonraki taramalar tanınmayan cihazları işaretler.
+Geçmiş ve onaylı cihazlar
+Kayıtlı konumlar kendi tarama geçmişlerini tutar. Karşılaştırmalar, aynı ağda aynı hedefin önceki taramalarını kullanır. İlk tarama hangi cihazların bilindiğini belirler; sonraki taramalar tanınmayan cihazları işaretler. Cihaz onayı ayrı bir tercihtir.
 
 Hizmetler görünümü
 F7 cihaz başına değil açık port başına bir satır gösterir. Bir hizmeti sunan cihazları bulun, listeyi sıralayın veya filtreleyin ve CSV olarak dışa aktarın.
 
-Profiller ve Deep Scan
-Hedefleri adlandırılmış profiller olarak kaydedin, ardından profil kenar çubuğundan yükleyin veya çalıştırın. İsterseniz 1-1024 portlarını ve ek hizmet portlarını denetleyen, daha fazla parmak izi toplayan Derin Tarama ile devam edin. Yan şeritte KillerSpeed de vardır.
+Konumlar ve derin tarama
+Her müşteri tesisini, ayrı kayıtlı taramalar, cihaz adları, onaylar ve geçmiş içeren kendi konumunda tutun. Konum seçicisinden kayıtlı hedefleri yükleyin ve ardından Tara düğmesine basın. Derin tarama, 1-1024 bağlantı noktaları ile ek hizmet bağlantı noktalarını kontrol eder ve daha fazla tanımlama verisi toplar. KillerSpeed yan çubukta bulunur.
 
 Hızlı işlemler
 IP'sini, MAC'ini veya ana bilgisayar adını kopyalamak ya da doğrudan ona atlamak için herhangi bir cihaza sağ tıklayın. Web arayüzünü açın veya doğrudan RDP ya da SSH başlatın ve kalıcı olan manuel bir cihaz türü ayarlayın.
 
 Komut satırına hazır
-Kurun, yeni bir terminal açın ve killerscan /scan 192.168.50.0/24 komutunu çalıştırın. Tam tarayıcı penceresiz çalışır; hızlı ve sessiz modlar, CSV veya HTML dışa aktarma, Ctrl+C ile iptal ve betikler, zamanlanmış görevler ile RMM araçları için güvenilir çıkış kodları sunar. Tüm komutları görün.
+Birden çok ağı tarayın, tek bir ana bilgisayarı derinlemesine inceleyin, etkin ağı denetleyin, bir MAC üreticisini çevrimdışı çözümleyin, kayıtlı taramaları okuyup karşılaştırın, ana bilgisayarlara ping atın, rotalarını izleyin, onları tanılayın ve gözlemleyin ya da KillerSpeed'i çalıştırın. Sonuçları süzün ve sıralayın, portları ve cihaz türlerini seçin, sınırlar ve zaman aşımları belirleyin, ilerlemeyi gösterin ve güvenilir otomasyon çıkış kodlarıyla tablo, CSV, JSON veya temalı HTML çıktısı üretin. Tüm komutları görün.
 
 Dışa aktar
 Dışa Aktar ile cihaz CSV'si veya etkileşimli HTML, hizmet CSV'si, topoloji PNG/JPG'si veya SVG içeren HTML, Keep Alive CSV/HTML/PNG'si ve kaydırma geçmişi dahil terminal metni alın.
 
 Üretici veritabanı
-Gömülü Wireshark MAC üretici veritabanı çevrimdışı arama için MA-L, MA-M ve MA-S kayıtlarını kapsar. Daha yeni listeyi indirmek için Hakkında bölümündeki üretici veritabanını yenile seçeneğini kullanın; eski yerel kopya daha büyük gömülü listenin yerini alamaz.
+Gömülü Wireshark MAC üretici veritabanı çevrimdışı arama için MA-L, MA-M ve MA-S kayıtlarını kapsar. Daha yeni listeyi indirmek için Uygulama Ayarları'ndaki (Ctrl+,) En son kayıtlardan güncelle seçeneğini kullanın; eski yerel kopya asla daha büyük gömülü listenin yerini almaz.
 
 Tasarımı gereği özel
 Üretici tanımlama ve cihaz sınıflandırma yerel olarak yapılır; kullanım analitiği veya tarama sonuçlarının otomatik yüklenmesi yoktur. Güncellemeler ve diğer ağ özellikleri dış bağlantılar kurar. Hız testleri speed.killerscan.net üzerinden üretilmiş veriler aktarır. Nelerin bağlandığını ve gönderildiğini görün.
@@ -807,7 +807,7 @@ mDNS & SSDP
 Шлюз позначається як Маршрутизатор, DNS-сервер або Маршрутизатор/DNS - причому Маршрутизатор/DNS лише тоді, коли шлюз справді є вашим налаштованим DNS, тож виділений DNS-сервер ніколи не отримає хибної позначки.
 
 Топологія мережі
-F8 показує пристрої як блоки, що переміщуються, згруповані за роллю, типом, адресою або виробником. Мапа будується за результатами сканування, а не за з'єднаннями комутаторів. Експортуйте всю схему в прозорий PNG, JPG з поточною темою або HTML з масштабованим SVG.
+F8 показує пристрої як блоки, що переміщуються, згруповані за роллю, типом, адресою або виробником. Керовані комутатори, що відповідають через SNMP, стоять під маршрутизатором разом із підключеними до них пристроями. Експортуйте всю схему в прозорий PNG, JPG з поточною темою або HTML з масштабованим SVG.
 
 Keep Alive
 Спостерігайте до шістнадцяти пристроїв одночасно, кожен як картка з графіком затримки, втратою пакетів і власним журналом подій про те, коли саме він зник і повернувся. Кожна картка несе власні перевірки: маршрут, прямий і зворотний DNS, ping, порти й traceroute. Скопіюйте все це просто в тікет.
@@ -815,26 +815,26 @@ Keep Alive
 Вбудований термінал
 Справжній термінал усередині застосунку, що працює на PowerShell 7 там, де він є, із запрошенням KillerShell і модулем KillerScan, який перетворює сканування на об'єкти, що їх можна фільтрувати й передавати конвеєром. Тут же відкриваються дії з пристроєм: ping у кольорі, SSH з обліковим записом, який ви задали для цього пристрою.
 
-Історія та довірені пристрої
-Завершені сканування в інтерфейсі, що знайшли пристрої, зберігаються й порівнюються з попереднім скануванням тієї самої цілі. Якщо довірених пристроїв ще немає, перше непорожнє сканування створює довірену основу; наступні позначають незнайомі пристрої.
+Історія та схвалені пристрої
+Збережені розташування мають власну історію сканувань. Порівняння використовують попередні сканування тієї самої цілі в тій самій мережі. Перше сканування визначає відомі пристрої; наступні позначають незнайомі. Схвалення пристрою є окремим вибором.
 
 Подання служб
 F7 показує окремий рядок для кожного відкритого порту. Знаходьте пристрої з потрібною службою, сортуйте чи фільтруйте список і експортуйте його в CSV.
 
-Профілі та Deep Scan
-Зберігайте цілі як іменовані профілі, потім завантажуйте чи запускайте їх із бічної панелі профілів. За бажання додайте Deep Scan: перевірку портів 1-1024 і додаткових службових портів із докладнішим визначенням пристроїв. На бічній панелі також є KillerSpeed.
+Розташування та глибоке сканування
+Зберігайте кожен об'єкт клієнта в окремому розташуванні з власними збереженими скануваннями, іменами пристроїв, схваленнями та історією. Завантажте збережені цілі зі списку розташувань, потім натисніть «Сканувати». Глибоке сканування перевіряє порти 1-1024 і додаткові службові порти та збирає більше ідентифікаційних ознак. KillerSpeed доступний на бічній панелі.
 
 Швидкі дії
 Клацніть пристрій правою кнопкою, щоб скопіювати його IP, MAC чи ім'я вузла, або одразу перейти до нього. Відкрийте його вебінтерфейс чи запустіть RDP або SSH напряму та задайте вручну тип пристрою, який збережеться.
 
 Готовий до командного рядка
-Скануйте кілька мереж, глибоко зондуйте один вузол, вивчайте активну мережу або визначайте виробника за MAC офлайн. Фільтруйте та сортуйте результати, вибирайте порти й типи пристроїв, задавайте ліміти й тайм-аути, показуйте прогрес і виводьте таблицю, CSV, JSON або HTML з темами - з надійними кодами завершення для автоматизації. Повний список команд.
+Скануйте кілька мереж, глибоко зондуйте один вузол, вивчайте активну мережу, визначайте виробника за MAC офлайн, читайте й порівнюйте збережені сканування, пінгуйте, трасуйте, діагностуйте й відстежуйте вузли або запускайте KillerSpeed. Фільтруйте та сортуйте результати, вибирайте порти й типи пристроїв, задавайте ліміти й тайм-аути, показуйте прогрес і виводьте таблицю, CSV, JSON або HTML з темами - з надійними кодами завершення для автоматизації. Повний список команд.
 
 Експорт
 Експорт пропонує CSV пристроїв або інтерактивний HTML, CSV служб, топологію в PNG/JPG чи HTML з SVG, Keep Alive у CSV/HTML/PNG і текст терміналу разом з історією виводу.
 
 База виробників
-Вбудована база виробників MAC з Wireshark охоплює реєстрації MA-L, MA-M і MA-S для пошуку офлайн. Оновити список можна командою оновлення бази виробників у вікні «Про програму». Старіший локальний список не замінить більшу вбудовану базу.
+Вбудована база виробників MAC з Wireshark охоплює реєстрації MA-L, MA-M і MA-S для пошуку офлайн. Щоб завантажити новіший список, скористайтеся «Оновити з найновіших реєстрів» у параметрах застосунку (Ctrl+,); старіша локальна копія ніколи не замінить більшу вбудовану базу.
 
 Приватність за задумом
 Визначення виробників і типів пристроїв виконується локально, без аналітики використання й автоматичного надсилання результатів сканування. Оновлення та інші мережеві функції використовують зовнішні підключення. Тест швидкості передає згенеровані дані через speed.killerscan.net. Які підключення використовуються і що передається.
@@ -863,7 +863,7 @@ Nhận biết Gateway & DNS
 Cổng được gắn nhãn Router, DNS Server, hoặc Router/DNS - và chỉ là Router/DNS khi cổng thực sự là DNS mà bạn đã cấu hình, vì vậy một máy chủ DNS riêng biệt sẽ không bao giờ bị gắn nhãn sai.
 
 Mô hình mạng
-F8 vẽ các thiết bị dưới dạng các hộp có thể di chuyển, được nhóm theo vai trò, loại, địa chỉ hoặc nhà cung cấp. Bản đồ được suy ra từ kết quả quét, không phải từ cáp chuyển mạch. Xuất toàn bộ bố trí dưới dạng PNG trong suốt, JPG theo chủ đề, hoặc HTML chứa SVG có thể phóng to.
+F8 vẽ các thiết bị dưới dạng các hộp có thể di chuyển, được nhóm theo vai trò, loại, địa chỉ hoặc nhà cung cấp. Các switch có quản lý trả lời SNMP nằm dưới router cùng với các thiết bị cắm vào chúng. Xuất toàn bộ bố trí dưới dạng PNG trong suốt, JPG theo chủ đề, hoặc HTML chứa SVG có thể phóng to.
 
 Giữ kết nối
 Xem tới mười sáu thiết bị cùng lúc, mỗi thiết bị dưới dạng một thẻ với đồ thị độ trễ, mất gói tin và nhật ký sự kiện riêng của nó về chính xác khi nào nó rớt và trở lại. Mỗi thẻ đều có các kiểm tra riêng: lộ trình, DNS tiến và lui, ping, cổng và traceroute. Sao chép tất cả trực tiếp vào một phiếu.
@@ -871,26 +871,26 @@ Xem tới mười sáu thiết bị cùng lúc, mỗi thiết bị dưới dạn
 Được tích hợp sẵn terminal
 Một terminal thực sự bên trong ứng dụng, chạy PowerShell 7 nếu có, với lời nhắc của KillerShell và một module KillerScan biến một lần quét thành các đối tượng mà bạn có thể lọc và truyền. Các hành động thiết bị mở ở đây: ping có màu, SSH với tài khoản bạn cung cấp cho thiết bị đó.
 
-Lịch sử & thiết bị tin cậy
-Các lần quét GUI hoàn tất, phát hiện thiết bị được lưu lại và so sánh với lần quét trước đó của cùng một mục tiêu. Lần quét không trống đầu tiên sẽ tạo ra một cơ sở đáng tin cậy khi không có thiết bị đáng tin cậy nào tồn tại; các lần quét sau đó sẽ đánh dấu các thiết bị không quen thuộc.
+Lịch sử & thiết bị đã phê duyệt
+Các vị trí đã lưu giữ lịch sử quét riêng. Việc so sánh sử dụng những lần quét trước của cùng mục tiêu trên cùng mạng. Lần quét đầu xác định các thiết bị đã biết; các lần sau đánh dấu thiết bị lạ. Phê duyệt thiết bị là một lựa chọn riêng.
 
 Chế độ xem dịch vụ
 F7 hiển thị một hàng cho mỗi cổng mở thay vì cho mỗi thiết bị. Tìm các thiết bị cung cấp dịch vụ, sắp xếp hoặc lọc danh sách, và xuất nó dưới dạng CSV.
 
-Hồ sơ & quét sâu
-Lưu các mục tiêu dưới dạng hồ sơ đã đặt tên, sau đó tải hoặc chạy chúng từ thanh bên hồ sơ. Tùy chọn tiếp theo là quét sâu (Deep Scan), kiểm tra các cổng 1-1024 cùng với các cổng dịch vụ bổ sung và thu thập nhiều dấu vân tay hơn. KillerSpeed có sẵn trên đường ray.
+Vị trí và quét sâu
+Lưu mỗi cơ sở khách hàng trong một vị trí riêng, với các bản quét đã lưu, tên thiết bị, phê duyệt và lịch sử tách biệt. Nạp mục tiêu đã lưu từ bộ chọn vị trí, rồi nhấn Quét. Quét sâu kiểm tra các cổng 1-1024 cùng các cổng dịch vụ bổ sung và thu thập thêm dấu hiệu nhận dạng. KillerSpeed có trên thanh biểu tượng.
 
 Hành động nhanh
 Nhấp chuột phải vào bất kỳ thiết bị nào để sao chép IP, MAC hoặc tên máy chủ của nó, hoặc truy cập trực tiếp vào nó. Mở giao diện web của thiết bị, hoặc khởi chạy RDP hoặc SSH trực tiếp, và đặt loại thiết bị thủ công mà giữ nguyên.
 
 Dòng lệnh đã sẵn sàng
-Quét nhiều mạng, thăm dò sâu một máy chủ, kiểm tra mạng đang hoạt động, hoặc giải quyết nhà cung cấp MAC ngoại tuyến. Lọc và sắp xếp kết quả, chọn cổng và loại thiết bị, đặt giới hạn và thời gian chờ, hiển thị tiến trình, và xuất bảng, CSV, JSON hoặc HTML theo chủ đề với các mã thoát tự động đáng tin cậy. Xem tất cả lệnh.
+Quét nhiều mạng, thăm dò sâu một máy chủ, kiểm tra mạng đang hoạt động, tra cứu nhà cung cấp MAC ngoại tuyến, đọc và so sánh các lần quét đã lưu, ping, dò đường, chẩn đoán và theo dõi máy chủ, hoặc chạy KillerSpeed. Lọc và sắp xếp kết quả, chọn cổng và loại thiết bị, đặt giới hạn và thời gian chờ, hiển thị tiến trình, và xuất bảng, CSV, JSON hoặc HTML theo chủ đề với các mã thoát tự động đáng tin cậy. Xem tất cả lệnh.
 
 Xuất khẩu
 Sử dụng Xuất cho CSV thiết bị hoặc HTML tương tác, CSV dịch vụ, PNG/JPG hoặc HTML với SVG của sơ đồ mạng, CSV/HTML/PNG Giữ kết nối, và văn bản terminal bao gồm cuộn lại.
 
 Cơ sở dữ liệu nhà cung cấp
-Cơ sở dữ liệu nhà cung cấp MAC Wireshark đi kèm bao gồm đăng ký MA-L, MA-M và MA-S để tra cứu ngoại tuyến. Sử dụng Làm mới cơ sở dữ liệu nhà cung cấp trong Giới thiệu để tải xuống danh sách mới hơn; một bản sao cục bộ cũ không thể thay thế gói lớn hơn.
+Cơ sở dữ liệu nhà cung cấp MAC Wireshark đi kèm bao gồm đăng ký MA-L, MA-M và MA-S để tra cứu ngoại tuyến. Dùng Cập nhật từ các sổ đăng ký mới nhất trong Cài đặt ứng dụng (Ctrl+,) để tải xuống danh sách mới hơn; một bản sao cục bộ cũ không bao giờ thay thế được danh sách đi kèm có nhiều mục hơn.
 
 Riêng tư theo thiết kế
 Nhận dạng nhà cung cấp và phân loại thiết bị được thực hiện cục bộ, không có phân tích sử dụng hoặc tải lên kết quả quét tự động. Các cập nhật và tính năng mạng khác tạo kết nối ra bên ngoài. Các bài kiểm tra tốc độ truyền dữ liệu được tạo qua speed.killerscan.net. Xem những gì được kết nối và những gì được gửi.
@@ -919,7 +919,7 @@ mDNS & SSDP
 网关会被标示为 Router、DNS Server 或 Router/DNS，且只有当网关确实是你所配置的 DNS 时才会标示为 Router/DNS，因此专用的 DNS 服务器永远不会被误标。
 
 网络拓扑
-F8 将设备绘制为可移动方框，按角色、类型、地址或厂商分组。地图根据扫描结果推断，并非交换机实际接线图。可将完整布局导出为透明 PNG、主题 JPG，或包含可缩放 SVG 的 HTML。
+F8 将设备绘制为可移动方框，按角色、类型、地址或厂商分组。响应 SNMP 的网管交换机会和接在上面的设备一起放在路由器下方。可将完整布局导出为透明 PNG、主题 JPG，或包含可缩放 SVG 的 HTML。
 
 Keep Alive
 同时监控最多十六台设备，每台都是一张卡片，带有延迟图表、丢包率，以及自己的事件日志，精确记录设备何时掉线、何时恢复。每张卡片都带有自己的检查项：路由、正向与反向 DNS、ping、端口和路由跟踪。可以直接把全部结果复制到工单中。
@@ -927,26 +927,26 @@ Keep Alive
 内置终端
 应用内置一个真正的终端，在有 PowerShell 7 的机器上就使用它，搭配 KillerShell 的提示符，以及一个会把扫描结果转换成可过滤、可通过管道传递的对象的 KillerScan 模块。设备操作也在这里打开：ping 以颜色显示，SSH 则使用你为该设备设置的账户。
 
-历史记录与受信任设备
-图形界面中已完成且找到设备的扫描会保存，并与相同目标的上次扫描比较。尚无可信设备时，第一次非空扫描会建立可信基线；后续扫描会标记陌生设备。
+历史记录与已批准的设备
+已保存的位置各自保留扫描历史记录。比较使用同一网络中同一目标的先前扫描。首次扫描建立已知设备基线；后续扫描会标记不熟悉的设备。批准设备是另一项独立选择。
 
 服务视图
 F7 按开放端口而非设备显示每一行。找到提供特定服务的设备，对列表排序或筛选，并导出为 CSV。
 
-配置文件与深度扫描
-将目标保存为命名配置文件，然后从配置侧栏加载或运行。可选择接续深度扫描，检查 1-1024 及其他服务端口并收集更多指纹。侧边工具栏还提供 KillerSpeed。
+位置与深度扫描
+将每个客户站点保存在独立的位置中，分别保存扫描、设备名称、批准状态和历史记录。从位置选择器加载已保存的目标，再点击“扫描”。深度扫描检查端口 1-1024 及额外的服务端口，并收集更多识别特征。KillerSpeed 可从侧边栏打开。
 
 快速操作
 在任何设备上单击右键即可复制其 IP、MAC 或主机名，或直接跳转至该设备。打开其网页界面，或直接启动 RDP 或 SSH，并设定一个会保留的手动设备类型。
 
 命令行就绪
-安装后打开新的终端，运行 killerscan /scan 192.168.50.0/24。完整的扫描器可无窗口运行，提供快速与安静模式、CSV 或 HTML 导出、Ctrl+C 取消，以及供脚本、计划任务与 RMM 工具使用的可靠退出代码。查看所有命令。
+扫描多个网络、深度探测单个主机、检查当前活动的网络、离线解析 MAC 厂商、读取并比较已保存的扫描、对主机执行 ping、追踪、诊断和监视，或运行 KillerSpeed。可筛选和排序结果、选择端口和设备类型、设置上限和超时、显示进度，并输出表格、CSV、JSON 或带主题的 HTML，同时提供可靠的自动化退出代码。查看所有命令。
 
 导出
 使用导出功能获取设备 CSV 或交互式 HTML、服务 CSV、拓扑 PNG/JPG 或含 SVG 的 HTML、Keep Alive CSV/HTML/PNG，以及包含回滚历史的终端文本。
 
 厂商数据库
-内置 Wireshark MAC 厂商数据库涵盖 MA-L、MA-M 和 MA-S 注册信息，支持离线查询。在关于中使用刷新厂商数据库即可下载较新列表；旧的本地副本不会替代条目更多的内置数据库。
+内置 Wireshark MAC 厂商数据库涵盖 MA-L、MA-M 和 MA-S 注册信息，支持离线查询。在应用设置（Ctrl+,）中使用“从最新的注册库更新”即可下载较新列表；旧的本地副本绝不会替代条目更多的内置数据库。
 
 隐私为本设计
 厂商识别和设备分类均在本地运行，不收集使用情况分析数据，也不自动上传扫描结果。更新及其他网络功能会建立外部连接。速度测试通过 speed.killerscan.net 传输生成的测试数据。查看连接对象和发送内容。
@@ -975,7 +975,7 @@ mDNS & SSDP
 閘道會被標示為 Router、DNS Server 或 Router/DNS，且只有當閘道確實是你所設定的 DNS 時才會標示為 Router/DNS，因此專用的 DNS 伺服器永遠不會被誤標。
 
 網路拓撲圖
-F8 將裝置繪製為可移動方塊，依角色、類型、位址或廠商分組。地圖根據掃描結果推斷，並非交換器實際接線圖。可將完整配置匯出為透明 PNG、套用佈景主題的 JPG，或包含可縮放 SVG 的 HTML。
+F8 將裝置繪製為可移動方塊，依角色、類型、位址或廠商分組。回應 SNMP 的網管型交換器會和接在上面的裝置一起放在路由器下方。可將完整配置匯出為透明 PNG、套用佈景主題的 JPG，或包含可縮放 SVG 的 HTML。
 
 Keep Alive
 同時監看最多十六台裝置，每台都是一張卡片，附有延遲圖表、封包遺失率，以及自己的事件記錄，精確記下裝置何時斷線、何時恢復。每張卡片都帶有自己的檢查項目：路由、正向與反向 DNS、ping、連接埠與追蹤路由。可直接把整份結果複製到工單中。
@@ -983,26 +983,26 @@ Keep Alive
 內建終端機
 應用程式內建一個真正的終端機，在有 PowerShell 7 的機器上就使用它，搭配 KillerShell 的提示字元，以及會把掃描結果轉換成可篩選、可管線化物件的 KillerScan 模組。裝置動作也在這裡開啟：ping 以顏色顯示，SSH 則使用你為該裝置設定的帳號。
 
-歷史記錄與信任裝置
-圖形介面中已完成且找到裝置的掃描會儲存，並與相同目標的上次掃描比較。尚無受信任裝置時，第一次非空白掃描會建立信任基準；後續掃描會標示陌生裝置。
+歷史記錄與已核准的裝置
+已儲存的位置各自保有掃描歷史記錄。比較時會使用同一網路中同一目標的先前掃描。首次掃描建立已知裝置的基準；後續掃描會標示不熟悉的裝置。核准裝置是另一項獨立選擇。
 
 服務檢視
 F7 依開放連接埠而非裝置顯示每一列。找出提供特定服務的裝置，排序或篩選清單，並匯出為 CSV。
 
-設定檔與深度掃描
-將目標儲存為具名設定檔，然後從設定檔側欄載入或執行。可選擇接續深度掃描，檢查 1-1024 及其他服務連接埠並收集更多指紋。側邊工具列也提供 KillerSpeed。
+位置與深度掃描
+將每個客戶據點存放在各自的位置中，分別保存掃描、裝置名稱、核准狀態及歷史記錄。從位置選擇器載入已儲存的目標，再按下「掃描」。深度掃描會檢查連接埠 1-1024 及額外的服務連接埠，並收集更多識別特徵。KillerSpeed 可從側邊欄開啟。
 
 快速動作
 在任何裝置上按右鍵即可複製其 IP、MAC 或主機名稱，或直接跳至該裝置。開啟其網頁介面，或直接啟動 RDP 或 SSH，並設定一個會保留的手動裝置類型。
 
 命令列就緒
-安裝後開啟新的終端機，執行 killerscan /scan 192.168.50.0/24。完整的掃描器可無視窗執行，提供快速與安靜模式、CSV 或 HTML 匯出、Ctrl+C 取消，以及供指令碼、排程工作與 RMM 工具使用的可靠結束代碼。查看所有命令。
+掃描多個網路、深度探測單一主機、檢查目前作用中的網路、離線解析 MAC 廠商、讀取並比較已儲存的掃描、對主機執行 ping、追蹤、診斷與監看，或執行 KillerSpeed。可篩選並排序結果、選擇連接埠與裝置類型、設定上限與逾時、顯示進度，並輸出表格、CSV、JSON 或套用主題的 HTML，附帶可靠的自動化結束代碼。查看所有命令。
 
 匯出
 使用匯出功能取得裝置 CSV 或互動式 HTML、服務 CSV、拓撲 PNG/JPG 或含 SVG 的 HTML、Keep Alive CSV/HTML/PNG，以及包含回捲歷史的終端機文字。
 
 廠商資料庫
-內附 Wireshark MAC 廠商資料庫涵蓋 MA-L、MA-M 和 MA-S 登錄資料，支援離線查詢。在關於中使用重新整理廠商資料庫即可下載較新清單；舊的本機副本不會取代項目更多的內附資料庫。
+內附 Wireshark MAC 廠商資料庫涵蓋 MA-L、MA-M 和 MA-S 登錄資料，支援離線查詢。在應用程式設定（Ctrl+,）中使用「從最新登錄檔更新」即可下載較新清單；舊的本機副本絕不會取代項目更多的內附資料庫。
 
 隱私為本設計
 廠商識別和裝置分類都在本機執行，不收集使用情況分析資料，也不自動上傳掃描結果。更新及其他網路功能會建立外部連線。速度測試透過 speed.killerscan.net 傳輸產生的測試資料。查看連線對象與傳送內容。
@@ -1031,7 +1031,7 @@ Prepoznavanje prehoda in DNS
 Prehod dobi oznako Router, DNS Server ali Router/DNS. Slednjo dobi samo, če je dejansko nastavljeni strežnik DNS, zato ločeni strežnik DNS ni napačno označen.
 
 Topologija omrežja
-F8 prikaže naprave kot premične okvirje, združene po vlogi, vrsti, naslovu ali proizvajalcu. Zemljevid temelji na rezultatih pregleda in ne prikazuje ožičenja stikal. Celoten razpored izvozi kot prosojni PNG, tematski JPG ali HTML z raztegljivim SVG.
+F8 prikaže naprave kot premične okvirje, združene po vlogi, vrsti, naslovu ali proizvajalcu. Upravljana stikala, ki odgovorijo prek SNMP, so pod usmerjevalnikom skupaj z napravami, ki so priključene nanje. Celoten razpored izvozi kot prosojni PNG, tematski JPG ali HTML z raztegljivim SVG.
 
 Nadzor povezave
 Spremljaj do šestnajst naprav, vsako na kartici z grafom zakasnitve, izgubo paketov in dnevnikom izpadov ter ponovnih odzivov. Vsaka kartica ima preverjanje poti, DNS v obe smeri, ping, vrata in sledenje poti. Vse skupaj kopiraj v zahtevek.
@@ -1039,26 +1039,26 @@ Spremljaj do šestnajst naprav, vsako na kartici z grafom zakasnitve, izgubo pak
 Vgrajeni terminal
 Pravi terminal v programu s PowerShell 7, kadar je na voljo, pozivom KillerShell in modulom KillerScan, ki rezultate spremeni v objekte za filtriranje in cevovode. Dejanja naprav se odprejo tukaj: barvni ping in SSH z računom, ki si ga navedel za napravo.
 
-Zgodovina in zaupanja vredne naprave
-Dokončani pregledi v grafičnem vmesniku z najdenimi napravami se shranijo in primerjajo s prejšnjim pregledom istega cilja. Prvi neprazni pregled ustvari seznam zaupanja, če ta še ne obstaja; naslednji pregledi označijo neznane naprave.
+Zgodovina in odobrene naprave
+Shranjene lokacije imajo svojo zgodovino pregledov. Primerjave uporabljajo prejšnje preglede istega cilja v istem omrežju. Prvi pregled določi znane naprave; naslednji označijo neznane. Odobritev naprave je ločena izbira.
 
 Pogled storitev
 F7 prikaže vrstico za vsaka odprta vrata namesto za vsako napravo. Poišči naprave, ki ponujajo določeno storitev, razvrsti ali filtriraj seznam in ga izvozi v CSV.
 
-Profili in podroben pregled
-Cilje shrani kot poimenovane profile in jih naloži ali zaženi iz stranske vrstice. Po želji sledi Podroben pregled, ki preveri vrata 1-1024 in dodatna vrata storitev ter zbere več podatkov. KillerSpeed je na stranski vrstici.
+Lokacije in podroben pregled
+Vsako lokacijo stranke hrani v svoji lokaciji z ločenimi shranjenimi pregledi, imeni naprav, odobritvami in zgodovino. Naloži shranjene cilje iz izbirnika lokacij in pritisni Preglej. Podroben pregled preveri vrata 1-1024 in dodatna vrata storitev ter zbere več prepoznavnih podatkov. KillerSpeed je na stranski vrstici.
 
 Hitra dejanja
 Z desnim klikom naprave kopiraj njen IP, MAC ali ime oziroma se poveži z njo. Odpri spletni vmesnik, zaženi RDP ali SSH in trajno nastavi ročno vrsto naprave.
 
 Pripravljeno za ukazno vrstico
-Preglej več omrežij, podrobno preveri enega gostitelja, preglej aktivno omrežje ali brez povezave poišči proizvajalca MAC. Filtriraj in razvrsti rezultate, izberi vrata in vrste naprav, nastavi omejitve in časovne omejitve, spremljaj napredek ter izpiši tabelo, CSV, JSON ali tematski HTML z zanesljivimi izhodnimi kodami. Preglej vse ukaze.
+Preglej več omrežij, podrobno preveri enega gostitelja, preglej aktivno omrežje, brez povezave poišči proizvajalca MAC, beri in primerjaj shranjene preglede, pošlji ping, sledi poti, diagnosticiraj in spremljaj gostitelje ali zaženi KillerSpeed. Filtriraj in razvrsti rezultate, izberi vrata in vrste naprav, nastavi omejitve in časovne omejitve, spremljaj napredek ter izpiši tabelo, CSV, JSON ali tematski HTML z zanesljivimi izhodnimi kodami. Preglej vse ukaze.
 
 Izvoz
 Izvozi naprave v CSV ali interaktivni HTML, storitve v CSV, topologijo v PNG/JPG ali HTML s SVG, Nadzor povezave v CSV/HTML/PNG ter besedilo terminala z zgodovino vred.
 
 Zbirka proizvajalcev
-Priložena zbirka proizvajalcev MAC iz Wireshark pokriva MA-L, MA-M in MA-S za iskanje brez povezave. V kartici o programu lahko preneseš novejši seznam; manjša lokalna kopija ne more zamenjati večje priložene zbirke.
+Priložena zbirka proizvajalcev MAC iz Wireshark pokriva MA-L, MA-M in MA-S za iskanje brez povezave. Z ukazom Posodobi iz najnovejših registrov v Nastavitvah aplikacije (Ctrl+,) preneseš novejši seznam; starejša lokalna kopija nikoli ne zamenja priložene zbirke z več vnosi.
 
 Zasebnost v osnovi
 Prepoznavanje proizvajalcev in razvrščanje naprav potekata lokalno, brez analitike uporabe ali samodejnega nalaganja rezultatov. Posodobitve in omrežne funkcije vzpostavljajo zunanje povezave. Preizkusi hitrosti prenašajo ustvarjene podatke prek speed.killerscan.net. Preberi, kaj se povezuje in pošilja.
@@ -1087,7 +1087,7 @@ Puerta de enlace y DNS
 La puerta de enlace se etiqueta como Router, DNS Server o Router/DNS. Solo se usa Router/DNS cuando la puerta de enlace realmente es el DNS que configuraste, de modo que un servidor DNS dedicado nunca se etiqueta mal.
 
 Topología de red
-F8 dibuja los dispositivos como recuadros que puedes mover, agrupados por función, tipo, dirección o fabricante. El mapa se deduce de los resultados del escaneo, no del cableado de los switches. Exporta la disposición completa como PNG transparente, JPG con el tema o HTML con SVG escalable.
+F8 dibuja los dispositivos como recuadros que puedes mover, agrupados por función, tipo, dirección o fabricante. Los switches administrados que responden por SNMP quedan bajo el router junto con los dispositivos conectados a ellos. Exporta la disposición completa como PNG transparente, JPG con el tema o HTML con SVG escalable.
 
 Keep Alive
 Supervisa hasta dieciséis dispositivos a la vez, cada uno en una tarjeta con un gráfico de latencia, pérdida de paquetes y su propio registro de eventos con el momento exacto en que se desconectó y volvió a estar disponible. Cada tarjeta tiene sus propias comprobaciones: ruta, DNS directo e inverso, ping, puertos y traceroute. Cópialo todo directamente en un ticket.
@@ -1095,26 +1095,26 @@ Supervisa hasta dieciséis dispositivos a la vez, cada uno en una tarjeta con un
 Terminal integrado
 Un terminal real dentro de la aplicación que ejecuta PowerShell 7 cuando está disponible, con el indicador de KillerShell y un módulo de KillerScan que convierte el escaneo en objetos que puedes filtrar y pasar por una canalización. Las acciones de los dispositivos se abren aquí: ping en color y SSH con la cuenta que indicaste para ese dispositivo.
 
-Historial y dispositivos de confianza
-Los escaneos completados en la interfaz gráfica que encuentran dispositivos se guardan y comparan con el escaneo anterior del mismo objetivo. El primer escaneo con resultados crea una referencia de confianza cuando no hay dispositivos de confianza; los posteriores señalan los dispositivos desconocidos.
+Historial y dispositivos aprobados
+Las ubicaciones guardadas conservan su propio historial de escaneos. Las comparaciones usan escaneos anteriores del mismo destino en la misma red. El primer escaneo establece qué dispositivos son conocidos; los siguientes señalan los desconocidos. La aprobación de dispositivos es una decisión aparte.
 
 Vista de servicios
 F7 muestra una fila por puerto abierto en lugar de una por dispositivo. Encuentra qué dispositivos ofrecen un servicio, ordena o filtra la lista y expórtala como CSV.
 
-Perfiles y escaneo profundo
-Guarda objetivos como perfiles con nombre y luego cárgalos o ejecútalos desde la barra lateral de perfiles. Opcionalmente, continúa con Deep Scan, que comprueba los puertos 1-1024 y otros puertos de servicio, y recopila más datos de identificación. KillerSpeed está disponible en la barra lateral.
+Ubicaciones y análisis profundo
+Organiza cada sitio de cliente en su propia ubicación, con escaneos guardados, nombres de dispositivos, aprobaciones e historial separados. Carga los destinos guardados desde el selector de ubicaciones y pulsa Escanear. El análisis profundo comprueba los puertos 1-1024 y otros puertos de servicio, y recoge más datos de identificación. KillerSpeed está disponible en la barra lateral.
 
 Acciones rápidas
 Haz clic derecho en cualquier dispositivo para copiar su IP, MAC o nombre de host, o saltar directamente a él. Abre su interfaz web, o inicia RDP o SSH directamente, y establece un tipo de dispositivo manual que se mantiene.
 
 Listo para la línea de comandos
-Escanea varias redes, sondea a fondo un host, inspecciona la red activa o resuelve un fabricante MAC sin conexión. Filtra y ordena los resultados, selecciona puertos y tipos de dispositivo, define límites y tiempos de espera, muestra el progreso y genera salida en tabla, CSV, JSON o HTML con tema, con códigos de salida fiables para automatización. Consulta todos los comandos.
+Escanea varias redes, sondea a fondo un host, inspecciona la red activa, resuelve un fabricante MAC sin conexión, lee y compara escaneos guardados, haz ping, traza, diagnostica y vigila hosts, o ejecuta KillerSpeed. Filtra y ordena los resultados, selecciona puertos y tipos de dispositivo, define límites y tiempos de espera, muestra el progreso y genera salida en tabla, CSV, JSON o HTML con tema, con códigos de salida fiables para automatización. Consulta todos los comandos.
 
 Exportar
 Exportar ofrece CSV de dispositivos o HTML interactivo, CSV de servicios, topología PNG/JPG o HTML con SVG, Keep Alive CSV/HTML/PNG y texto del terminal con su historial.
 
 Base de datos de fabricantes
-La base de fabricantes MAC de Wireshark incluida cubre registros MA-L, MA-M y MA-S para búsquedas sin conexión. Usa Actualizar base de fabricantes en Acerca de para descargar una lista más reciente; una copia local antigua no puede sustituir una base incluida más grande.
+La base de fabricantes MAC de Wireshark incluida cubre registros MA-L, MA-M y MA-S para búsquedas sin conexión. Usa Actualizar desde los registros más recientes en Configuración de la aplicación (Ctrl+,) para descargar una lista más reciente; una copia local antigua nunca sustituye a una base incluida más grande.
 
 Privado por diseño
 La identificación de fabricantes y la clasificación de dispositivos se realizan localmente, sin analíticas de uso ni envío automático de resultados de escaneo. Las actualizaciones y otras funciones de red establecen conexiones externas. Las pruebas de velocidad transfieren datos generados a través de speed.killerscan.net. Qué se conecta y qué se envía.
@@ -1143,7 +1143,7 @@ Medveten om gateway och DNS
 Gatewayen märks som Router, DNS-server eller Router/DNS - och bara som Router/DNS när gatewayen verkligen är din konfigurerade DNS, så en dedikerad DNS-server får aldrig fel etikett.
 
 Nätverkstopologi
-F8 ritar enheter som flyttbara rutor, grupperade efter roll, typ, adress eller tillverkare. Kartan härleds ur skanningsresultaten, inte ur switchkablage. Exportera hela arrangemanget som transparent PNG, temat JPG eller HTML med skalbar SVG.
+F8 ritar enheter som flyttbara rutor, grupperade efter roll, typ, adress eller tillverkare. Hanterade switchar som svarar på SNMP hamnar under routern tillsammans med enheterna som är anslutna till dem. Exportera hela arrangemanget som transparent PNG, temat JPG eller HTML med skalbar SVG.
 
 Keep Alive
 Bevaka upp till sexton enheter samtidigt, var och en som ett kort med latensgraf, paketförlust och en egen händelselogg över exakt när den föll bort och kom tillbaka. Varje kort har sina egna kontroller: rutt, DNS framåt och bakåt, ping, portar och traceroute. Kopiera allt direkt till ett ärende.
@@ -1151,26 +1151,26 @@ Bevaka upp till sexton enheter samtidigt, var och en som ett kort med latensgraf
 Inbyggd terminal
 En riktig terminal i appen som kör PowerShell 7 där det finns, med KillerShells prompt och en KillerScan-modul som gör en skanning till objekt som du kan filtrera och skicka vidare i pipeline. Enhetsåtgärder öppnas här: ping i färg, SSH med det konto du angav för enheten.
 
-Historik och betrodda enheter
-Slutförda skanningar i gränssnittet som hittar enheter sparas och jämförs med den föregående skanningen av samma mål. Den första icke-tomma skanningen skapar en betrodd baslinje när det inte finns några betrodda enheter, och senare skanningar flaggar okända enheter.
+Historik och godkända enheter
+Sparade platser behåller sin egen skanningshistorik. Jämförelser använder tidigare skanningar av samma mål i samma nätverk. Den första skanningen avgör vilka enheter som är kända, och senare skanningar flaggar okända enheter. Att godkänna en enhet är ett separat val.
 
 Tjänstevy
 F7 visar en rad per öppen port i stället för per enhet. Ta reda på vilka enheter som erbjuder en tjänst, sortera eller filtrera listan och exportera den som CSV.
 
-Profiler och djupskanning
-Spara mål som namngivna profiler och ladda eller kör dem från profilsidofältet. Följ vid behov upp med Djupskanning, som kontrollerar portarna 1-1024 plus ytterligare tjänsteportar och samlar in fler avtryck. KillerSpeed finns i sidlisten.
+Platser och djupskanning
+Håll varje kundmiljö i en egen plats, med separata sparade skanningar, enhetsnamn, godkännanden och historik. Läs in sparade mål från platsväljaren och tryck sedan på Skanna. Djupskanna kontrollerar portarna 1-1024 plus ytterligare tjänsteportar och samlar in fler fingeravtryck. KillerSpeed finns i sidofältet.
 
 Snabbåtgärder
 Högerklicka på valfri enhet för att kopiera dess IP, MAC eller värdnamn, eller hoppa direkt till den. Öppna dess webbgränssnitt eller starta RDP eller SSH direkt, och ange en manuell enhetstyp som består.
 
 Redo för kommandoraden
-Skanna flera nätverk, djupsondera en värd, granska det aktiva nätverket eller slå upp en MAC-tillverkare offline. Filtrera och sortera resultaten, välj portar och enhetstyper, ställ in gränser och tidsgränser, visa förlopp och skriv ut tabell, CSV, JSON eller temat HTML med pålitliga slutkoder för automatisering. Se alla kommandon.
+Skanna flera nätverk, djupsondera en värd, granska det aktiva nätverket, slå upp en MAC-tillverkare offline, läs och jämför sparade skanningar, pinga, spåra, diagnostisera och övervaka värdar, eller kör KillerSpeed. Filtrera och sortera resultaten, välj portar och enhetstyper, ställ in gränser och tidsgränser, visa förlopp och skriv ut tabell, CSV, JSON eller temat HTML med pålitliga slutkoder för automatisering. Se alla kommandon.
 
 Export
 Använd Exportera för enhets-CSV eller interaktiv HTML, tjänste-CSV, topologi som PNG/JPG eller HTML med SVG, Keep Alive som CSV/HTML/PNG och terminaltext inklusive historiken.
 
 Tillverkardatabas
-Den medföljande MAC-tillverkardatabasen från Wireshark täcker MA-L-, MA-M- och MA-S-registreringar för sökning offline. Använd Uppdatera tillverkardatabasen i Om för att hämta en nyare lista, men en äldre lokal kopia kan inte ersätta ett större paket.
+Den medföljande MAC-tillverkardatabasen från Wireshark täcker MA-L-, MA-M- och MA-S-registreringar för sökning offline. Använd Uppdatera från de senaste registren i Appinställningar (Ctrl+,) för att hämta en nyare lista. En äldre lokal kopia ersätter aldrig den medföljande listan med fler poster.
 
 Privat från grunden
 Tillverkaridentifiering och enhetsklassificering körs lokalt, utan användningsstatistik och utan automatisk uppladdning av skanningsresultat. Uppdateringar och andra nätverksfunktioner gör externa anslutningar. Hastighetstester överför genererad data via speed.killerscan.net. Se vad som ansluter och vad som skickas.
@@ -1199,7 +1199,7 @@ MA-L, MA-M, MA-S를 포함한 전체 IEEE 레지스트리에서 가장 긴 접�
 게이트웨이에는 라우터, DNS 서버, 라우터/DNS 중 하나가 표시됩니다. 게이트웨이가 실제로 구성된 DNS일 때만 라우터/DNS로 표시되므로 전용 DNS 서버가 잘못 표시되는 일이 없습니다.
 
 네트워크 토폴로지
-F8을 누르면 장치가 역할, 종류, 주소, 제조사별로 묶인 이동 가능한 상자로 그려집니다. 이 지도는 스위치 배선이 아니라 스캔 결과로 추정한 것입니다. 전체 배치를 투명 PNG, 테마 적용 JPG, 확대해도 깨지지 않는 SVG가 담긴 HTML로 내보냅니다.
+F8을 누르면 장치가 역할, 종류, 주소, 제조사별로 묶인 이동 가능한 상자로 그려집니다. SNMP에 응답하는 관리형 스위치는 연결된 장치와 함께 라우터 아래에 놓입니다. 전체 배치를 투명 PNG, 테마 적용 JPG, 확대해도 깨지지 않는 SVG가 담긴 HTML로 내보냅니다.
 
 연결 감시
 최대 열여섯 대의 장치를 동시에 감시합니다. 각 장치는 지연 시간 그래프, 패킷 손실, 언제 끊겼다가 돌아왔는지 정확히 기록한 자체 이벤트 로그를 갖춘 카드로 표시됩니다. 카드마다 경로, 정방향 및 역방향 DNS, ping, 포트, traceroute 점검이 들어 있습니다. 전부 그대로 복사해 티켓에 붙여 넣을 수 있습니다.
@@ -1207,26 +1207,26 @@ F8을 누르면 장치가 역할, 종류, 주소, 제조사별로 묶인 이동 
 내장 터미널
 앱 안에 진짜 터미널이 있어, PowerShell 7이 있으면 그것을 실행하며 KillerShell의 프롬프트와, 스캔 결과를 필터링하고 파이프로 넘길 수 있는 개체로 바꾸는 KillerScan 모듈을 함께 제공합니다. 장치 작업이 여기에서 열립니다. 색이 있는 ping, 그 장치에 지정한 계정으로 하는 SSH가 그렇습니다.
 
-기록과 신뢰하는 장치
-장치를 찾은 GUI 스캔이 끝나면 저장되고, 같은 대상의 이전 스캔과 비교됩니다. 신뢰하는 장치가 없을 때는 처음으로 비어 있지 않은 스캔이 신뢰할 수 있는 기준선이 되고, 이후 스캔에서는 낯선 장치에 표시가 붙습니다.
+기록과 승인된 장치
+저장된 위치마다 자체 스캔 기록을 보관합니다. 비교에는 같은 네트워크에서 같은 대상을 스캔한 이전 결과를 사용합니다. 첫 스캔에서 알려진 장치가 정해지고, 이후 스캔에서는 낯선 장치를 표시합니다. 장치 승인은 별도로 선택합니다.
 
 서비스 보기
 F7을 누르면 장치별이 아니라 열린 포트별로 한 행씩 표시됩니다. 어떤 장치가 어떤 서비스를 제공하는지 찾고, 목록을 정렬하거나 필터링하고, CSV로 내보낼 수 있습니다.
 
-프로필과 정밀 스캔
-대상을 이름 있는 프로필로 저장한 뒤 프로필 사이드바에서 불러오거나 실행합니다. 원하면 이어서 정밀 스캔을 실행할 수 있으며, 1-1024번 포트와 추가 서비스 포트를 점검하고 더 많은 핑거프린트를 수집합니다. KillerSpeed는 레일에서 사용할 수 있습니다.
+위치와 정밀 스캔
+고객 사이트마다 별도의 위치로 관리하면 저장된 스캔, 장치 이름, 승인, 기록이 각각 분리됩니다. 위치 선택기에서 저장된 대상을 불러온 다음 스캔을 누릅니다. 정밀 스캔은 포트 1-1024와 추가 서비스 포트를 검사하고 더 많은 지문 정보를 수집합니다. KillerSpeed는 사이드바에서 사용할 수 있습니다.
 
 빠른 작업
 장치를 마우스 오른쪽 단추로 클릭하면 IP, MAC, 호스트 이름을 복사하거나 바로 이동할 수 있습니다. 웹 UI를 열거나 RDP 또는 SSH를 바로 실행할 수 있고, 수동으로 지정한 장치 종류는 그대로 유지됩니다.
 
 명령줄 지원
-여러 네트워크를 스캔하고, 호스트 하나를 정밀 탐색하고, 활성 네트워크를 살펴보고, MAC 제조사를 오프라인으로 확인합니다. 결과를 필터링하고 정렬하며, 포트와 장치 종류를 선택하고, 제한과 시간 초과를 설정하고, 진행률을 표시하고, 믿을 수 있는 자동화용 종료 코드와 함께 표, CSV, JSON, 테마 적용 HTML로 출력합니다. 모든 명령을 확인하세요.
+여러 네트워크를 스캔하고, 호스트 하나를 정밀 검사하고, 활성 네트워크를 확인하고, MAC 제조사를 오프라인에서 조회하고, 저장된 스캔을 읽고 비교하고, ping, 추적, 진단, 호스트 감시를 하거나 KillerSpeed를 실행합니다. 결과를 필터링하고 정렬하며, 포트와 장치 종류를 선택하고, 제한과 시간 초과를 설정하고, 진행률을 표시하고, 믿을 수 있는 자동화용 종료 코드와 함께 표, CSV, JSON, 테마 적용 HTML로 출력합니다. 모든 명령을 확인하세요.
 
 내보내기
 내보내기로 장치 CSV 또는 대화형 HTML, 서비스 CSV, 토폴로지 PNG/JPG 또는 SVG가 담긴 HTML, 연결 감시 CSV/HTML/PNG, 스크롤백을 포함한 터미널 텍스트를 내보낼 수 있습니다.
 
 제조사 데이터베이스
-함께 제공되는 Wireshark MAC 제조사 데이터베이스는 오프라인 조회를 위해 MA-L, MA-M, MA-S 등록 정보를 담고 있습니다. 정보에서 제조사 데이터베이스 새로 고침을 사용하면 더 새로운 목록을 내려받습니다. 더 오래된 로컬 사본이 더 큰 번들을 대체할 수는 없습니다.
+함께 제공되는 Wireshark MAC 제조사 데이터베이스는 오프라인 조회를 위해 MA-L, MA-M, MA-S 등록 정보를 담고 있습니다. 앱 설정(Ctrl+,)에서 최신 레지스트리에서 업데이트를 사용하면 더 새로운 목록을 내려받습니다. 더 오래된 로컬 사본은 항목이 더 많은 내장 목록을 절대 대체하지 않습니다.
 
 설계부터 개인정보 보호
 제조사 식별과 장치 분류는 로컬에서 실행되며, 사용 분석 정보도 스캔 결과의 자동 업로드도 없습니다. 업데이트와 기타 네트워크 기능은 외부에 연결합니다. 속도 테스트는 speed.killerscan.net을 통해 생성된 데이터를 전송합니다. 무엇이 연결되고 무엇이 전송되는지 확인하세요.
@@ -1255,7 +1255,7 @@ mDNS وSSDP
 تُوسَم البوابة بأنها راوتر أو خادم DNS أو راوتر/DNS، ولا تُوسَم براوتر/DNS إلا عندما تكون البوابة هي خادم DNS المهيأ لديك فعلًا، فلا يُوسَم خادم DNS مخصص بوسم خاطئ.
 
 مخطط الشبكة
-يرسم F8 الأجهزة على شكل مربعات قابلة للتحريك، مجمّعة حسب الدور أو النوع أو العنوان أو الشركة المصنّعة. المخطط مستنتج من نتائج الفحص، وليس من توصيلات المحوّلات. يمكنك تصدير الترتيب كاملًا بصيغة PNG شفافة أو JPG بسمة التطبيق أو HTML يحتوي على SVG قابل للتحجيم.
+يرسم F8 الأجهزة على شكل مربعات قابلة للتحريك، مجمّعة حسب الدور أو النوع أو العنوان أو الشركة المصنّعة. وتظهر المحوّلات المُدارة التي تستجيب لـ SNMP تحت الموجّه مع الأجهزة الموصولة بها. يمكنك تصدير الترتيب كاملًا بصيغة PNG شفافة أو JPG بسمة التطبيق أو HTML يحتوي على SVG قابل للتحجيم.
 
 Keep Alive
 راقب ما يصل إلى ستة عشر جهازًا في وقت واحد، كل منها في بطاقة مع رسم لزمن الاستجابة وفقد الحزم وسجل أحداث خاص يبيّن بالضبط متى انقطع الجهاز ومتى عاد. تحمل كل بطاقة فحوصاتها الخاصة: المسار وDNS الأمامي والعكسي وPing والمنافذ وتتبّع المسار. انسخ كل شيء مباشرة إلى تذكرة.
@@ -1263,26 +1263,26 @@ Keep Alive
 طرفية مدمجة
 طرفية حقيقية داخل التطبيق، تشغّل PowerShell 7 حيثما وُجد، مع موجّه KillerShell ووحدة KillerScan التي تحوّل الفحص إلى كائنات يمكنك تصفيتها وتمريرها عبر الأنابيب. تُفتح إجراءات الأجهزة هنا: Ping بالألوان، وSSH بالحساب الذي حددته لذلك الجهاز.
 
-السجل والأجهزة الموثوقة
-تُحفظ عمليات الفحص المكتملة من الواجهة الرسومية التي تعثر على أجهزة وتُقارَن بالفحص السابق للهدف نفسه. ينشئ أول فحص غير فارغ خط أساس موثوقًا عندما لا توجد أجهزة موثوقة؛ وتنبّه عمليات الفحص اللاحقة إلى الأجهزة غير المألوفة.
+السجل والأجهزة المعتمدة
+تحتفظ المواقع المحفوظة بسجل الفحص الخاص بكل منها. تستخدم المقارنات عمليات فحص سابقة للهدف نفسه على الشبكة نفسها. يحدد الفحص الأول الأجهزة المعروفة، وتنبّه عمليات الفحص اللاحقة إلى الأجهزة غير المألوفة. اعتماد الجهاز خيار منفصل.
 
 عرض الخدمات
 يعرض F7 صفًا واحدًا لكل منفذ مفتوح بدلًا من صف لكل جهاز. اعرف أي الأجهزة تقدّم خدمة معينة، ورتّب القائمة أو صفّها، وصدّرها بصيغة CSV.
 
-الملفات الشخصية والفحص المعمّق
-احفظ الأهداف كملفات شخصية مسماة، ثم حمّلها أو شغّلها من الشريط الجانبي للملفات الشخصية. يمكنك اختياريًا متابعة ذلك بفحص معمّق يفحص المنافذ 1-1024 إضافة إلى منافذ خدمات أخرى ويجمع مزيدًا من البصمات. KillerSpeed متاح على الشريط.
+المواقع والفحص المعمّق
+احتفظ بكل موقع عميل في موقع مستقل، مع عمليات فحص محفوظة وأسماء أجهزة واعتمادات وسجل منفصل. حمّل الأهداف المحفوظة من محدد المواقع، ثم اضغط فحص. يفحص الفحص المعمّق المنافذ 1-1024 إضافةً إلى منافذ خدمة أخرى، ويجمع مزيدًا من البصمات. KillerSpeed متاح على الشريط الجانبي.
 
 إجراءات سريعة
 انقر بزر الفأرة الأيمن على أي جهاز لنسخ IP أو MAC أو اسم المضيف، أو للانتقال إليه مباشرة. افتح واجهة الويب الخاصة به، أو شغّل RDP أو SSH مباشرة، وعيّن نوع جهاز يدويًا يبقى ثابتًا.
 
 جاهز لسطر الأوامر
-افحص عدة شبكات، أو افحص مضيفًا واحدًا بعمق، أو اطّلع على الشبكة النشطة، أو حلّل الشركة المصنّعة لعنوان MAC دون اتصال. صفِّ النتائج ورتّبها، وحدّد المنافذ وأنواع الأجهزة، واضبط الحدود والمهل، وأظهر التقدم، وأخرج الناتج بصيغة جدول أو CSV أو JSON أو HTML بسمة التطبيق مع رموز خروج موثوقة للأتمتة. اطّلع على كل الأوامر.
+افحص عدة شبكات، وافحص مضيفًا واحدًا فحصًا معمّقًا، واطّلع على الشبكة النشطة، وحدّد الشركة المصنّعة لعنوان MAC دون اتصال، واقرأ عمليات الفحص المحفوظة وقارنها، وشغّل ping وتتبّع المسار وشخّص المضيفين وراقبهم، أو شغّل KillerSpeed. صفِّ النتائج ورتّبها، وحدّد المنافذ وأنواع الأجهزة، واضبط الحدود والمهل، وأظهر التقدم، وأخرج الناتج بصيغة جدول أو CSV أو JSON أو HTML بسمة التطبيق مع رموز خروج موثوقة للأتمتة. اطّلع على كل الأوامر.
 
 التصدير
 استخدم التصدير لملف CSV للأجهزة أو HTML تفاعلي، وCSV للخدمات، ومخطط PNG/JPG أو HTML مع SVG، وCSV/HTML/PNG لـ Keep Alive، ونص الطرفية متضمنًا سجل التمرير.
 
 قاعدة بيانات الشركات المصنّعة
-تغطي قاعدة بيانات الشركات المصنّعة لعناوين MAC من Wireshark المضمّنة تسجيلات MA-L وMA-M وMA-S للبحث دون اتصال. استخدم تحديث قاعدة بيانات الشركات المصنّعة في نافذة حول لتنزيل قائمة أحدث؛ ولا يمكن لنسخة محلية أقدم أن تحل محل حزمة مضمّنة أكبر.
+تغطي قاعدة بيانات الشركات المصنّعة لعناوين MAC من Wireshark المضمّنة تسجيلات MA-L وMA-M وMA-S للبحث دون اتصال. استخدم «التحديث من أحدث السجلات» في إعدادات التطبيق (Ctrl+,) لتنزيل قائمة أحدث؛ ولا تحل نسخة محلية أقدم محل حزمة أكبر.
 
 خصوصية بالتصميم
 يجري تحديد الشركة المصنّعة وتصنيف الأجهزة محليًا، بلا تحليلات استخدام ولا رفع تلقائي لنتائج الفحص. تُجري التحديثات وميزات الشبكة الأخرى اتصالات خارجية. تنقل اختبارات السرعة بيانات مولّدة عبر speed.killerscan.net. اطّلع على ما يتصل وما يُرسَل.
@@ -1311,7 +1311,7 @@ mDNS ו-SSDP
 השער מסומן כנתב, שרת DNS או נתב/DNS, ורק כנתב/DNS כשהשער הוא באמת ה-DNS שהוגדר, כך ששרת DNS ייעודי אף פעם לא מסומן בטעות.
 
 טופולוגיית רשת
-מקש F8 מצייר מכשירים כתיבות שניתן להזיז, מקובצות לפי תפקיד, סוג, כתובת או יצרן. המפה מוסקת מתוצאות הסריקה ולא מכבילת המתגים. אפשר לייצא את כל הסידור כ-PNG שקוף, כ-JPG בערכת נושא או כ-HTML עם SVG ניתן לשינוי גודל.
+מקש F8 מצייר מכשירים כתיבות שניתן להזיז, מקובצות לפי תפקיד, סוג, כתובת או יצרן. מתגים מנוהלים שעונים ל־SNMP יושבים מתחת לנתב יחד עם המכשירים שמחוברים אליהם. אפשר לייצא את כל הסידור כ-PNG שקוף, כ-JPG בערכת נושא או כ-HTML עם SVG ניתן לשינוי גודל.
 
 Keep Alive
 מעקב אחרי עד שישה עשר מכשירים בו זמנית, כל אחד ככרטיס עם גרף השהיה, אובדן מנות ויומן אירועים משלו שמראה בדיוק מתי המכשיר נפל ומתי חזר. לכל כרטיס בדיקות משלו: נתיב, DNS קדימה והפוך, ping, יציאות ו-traceroute. אפשר להעתיק את הכול ישר לתקלה.
@@ -1319,26 +1319,26 @@ Keep Alive
 טרמינל מובנה
 טרמינל אמיתי בתוך היישום, שמריץ PowerShell 7 כשהוא קיים, עם ההנחיה של KillerShell ומודול KillerScan שהופך סריקה לאובייקטים שאפשר לסנן ולהעביר בצינור. פעולות על מכשירים נפתחות כאן: ping בצבע, SSH עם החשבון שהזנתם למכשיר.
 
-היסטוריה ומכשירים מהימנים
-סריקות GUI שהסתיימו ומצאו מכשירים נשמרות ומושוות לסריקה הקודמת של אותו יעד. הסריקה הלא ריקה הראשונה יוצרת בסיס מהימן כשאין מכשירים מהימנים, וסריקות מאוחרות יותר מסמנות מכשירים לא מוכרים.
+היסטוריה ומכשירים מאושרים
+מיקומים שמורים שומרים היסטוריית סריקות משלהם. ההשוואות משתמשות בסריקות קודמות של אותו יעד באותה רשת. הסריקה הראשונה קובעת אילו מכשירים מוכרים; סריקות מאוחרות יותר מסמנות מכשירים לא מוכרים. אישור מכשיר הוא בחירה נפרדת.
 
 תצוגת שירותים
 מקש F7 מציג שורה אחת לכל יציאה פתוחה ולא לכל מכשיר. אפשר למצוא אילו מכשירים מציעים שירות, למיין או לסנן את הרשימה ולייצא אותה כ-CSV.
 
-פרופילים וסריקה מעמיקה
-שמרו יעדים כפרופילים בשם, ואז טענו או הריצו אותם מסרגל הצד של הפרופילים. אפשר להמשיך בסריקה מעמיקה, שבודקת יציאות 1-1024 ויציאות שירות נוספות ואוספת עוד טביעות אצבע. KillerSpeed זמין בסרגל.
+מיקומים וסריקה מעמיקה
+שמרו כל אתר לקוח במיקום משלו, עם סריקות שמורות, שמות מכשירים, אישורים והיסטוריה נפרדים. טענו יעדים שמורים מבורר המיקומים ולחצו על סריקה. סריקה מעמיקה בודקת את יציאות 1-1024 וכן יציאות שירות נוספות, ואוספת עוד טביעות אצבע. KillerSpeed זמין בסרגל הצד.
 
 פעולות מהירות
 לחצו לחיצה ימנית על מכשיר כדי להעתיק את ה-IP, ה-MAC או שם המארח, או לעבור אליו ישירות. אפשר לפתוח את ממשק האינטרנט שלו, להפעיל RDP או SSH ישירות, ולקבוע סוג מכשיר ידני שנשמר.
 
 שורת פקודה מוכנה
-סריקת כמה רשתות, בדיקה מעמיקה של מארח אחד, בדיקת הרשת הפעילה או פענוח יצרן MAC במצב לא מקוון. אפשר לסנן ולמיין תוצאות, לבחור יציאות וסוגי מכשירים, להגדיר מגבלות וזמני קצוב, להציג התקדמות ולהפיק פלט כטבלה, CSV, JSON או HTML בערכת נושא, עם קודי יציאה אמינים לאוטומציה. ראו כל פקודה.
+סריקת כמה רשתות, בדיקה מעמיקה של מארח אחד, בדיקת הרשת הפעילה, זיהוי יצרן של כתובת MAC ללא חיבור לרשת, קריאה והשוואה של סריקות שמורות, ping, מעקב נתיב, אבחון וניטור מארחים, או הפעלת KillerSpeed. אפשר לסנן ולמיין תוצאות, לבחור יציאות וסוגי מכשירים, להגדיר מגבלות וזמני קצוב, להציג התקדמות ולהפיק פלט כטבלה, CSV, JSON או HTML בערכת נושא, עם קודי יציאה אמינים לאוטומציה. ראו כל פקודה.
 
 ייצוא
 השתמשו בייצוא עבור CSV של מכשירים או HTML אינטראקטיבי, CSV של שירותים, טופולוגיה כ-PNG/JPG או כ-HTML עם SVG, Keep Alive כ-CSV/HTML/PNG, וטקסט הטרמינל כולל הגלילה אחורה.
 
 מסד נתוני יצרנים
-מסד הנתונים המצורף של יצרני MAC מ-Wireshark כולל רישומי MA-L, MA-M ו-MA-S לחיפוש לא מקוון. הפעילו את רענון מסד נתוני היצרנים בחלון אודות כדי להוריד רשימה חדשה יותר. עותק מקומי ישן יותר לא יחליף חבילה גדולה יותר.
+מסד הנתונים המצורף של יצרני MAC מ-Wireshark כולל רישומי MA-L, MA-M ו-MA-S לחיפוש לא מקוון. השתמשו בעדכון מהרישומים העדכניים בהגדרות היישום (Ctrl+,) כדי להוריד רשימה חדשה יותר; עותק מקומי ישן יותר לעולם לא מחליף חבילה גדולה יותר.
 
 פרטיות בעיצוב
 זיהוי יצרנים וסיווג מכשירים פועלים מקומית, בלי נתוני שימוש ובלי העלאה אוטומטית של תוצאות סריקה. עדכונים ותכונות רשת אחרות יוצרים חיבורים חיצוניים. בדיקות מהירות מעבירות נתונים שנוצרו דרך speed.killerscan.net. ראו מה מתחבר ומה נשלח.
@@ -1367,7 +1367,7 @@ mDNS و SSDP
 دروازه به‌صورت روتر، سرور DNS یا روتر/DNS برچسب می‌خورد، و فقط وقتی روتر/DNS است که دروازه واقعاً همان DNS پیکربندی‌شده شما باشد، تا یک سرور DNS اختصاصی هرگز اشتباه برچسب نخورد.
 
 توپولوژی شبکه
-F8 دستگاه‌ها را به‌صورت جعبه‌های قابل جابه‌جایی رسم می‌کند، گروه‌بندی‌شده بر اساس نقش، نوع، نشانی یا سازنده. نقشه از نتایج اسکن استنباط می‌شود، نه از کابل‌کشی سوئیچ. کل چیدمان را به‌صورت PNG شفاف، JPG با طرح زمینه یا HTML حاوی SVG مقیاس‌پذیر صادر کنید.
+F8 دستگاه‌ها را به‌صورت جعبه‌های قابل جابه‌جایی رسم می‌کند، گروه‌بندی‌شده بر اساس نقش، نوع، نشانی یا سازنده. سوئیچ‌های مدیریت‌شدنی که به SNMP پاسخ می‌دهند، همراه دستگاه‌های وصل به آن‌ها زیر روتر قرار می‌گیرند. کل چیدمان را به‌صورت PNG شفاف، JPG با طرح زمینه یا HTML حاوی SVG مقیاس‌پذیر صادر کنید.
 
 Keep Alive
 تا شانزده دستگاه را همزمان پایش کنید، هر کدام به‌صورت یک کارت با نمودار تأخیر، اتلاف بسته و گزارش رویداد خودش که دقیقاً نشان می‌دهد چه زمانی قطع و وصل شده است. هر کارت بررسی‌های خودش را دارد: مسیر، DNS مستقیم و معکوس، ping، پورت‌ها و traceroute. همه را یک‌جا در یک تیکت کپی کنید.
@@ -1375,26 +1375,26 @@ Keep Alive
 ترمینال داخلی
 یک ترمینال واقعی درون برنامه، که در صورت وجود PowerShell 7 را اجرا می‌کند، با اعلان KillerShell و یک ماژول KillerScan که اسکن را به اشیایی تبدیل می‌کند که می‌توانید فیلتر کنید و به خط لوله بدهید. کنش‌های دستگاه اینجا باز می‌شوند: ping رنگی، SSH با حسابی که برای آن دستگاه داده‌اید.
 
-تاریخچه و دستگاه‌های قابل اعتماد
-اسکن‌های کامل رابط گرافیکی که دستگاه پیدا می‌کنند ذخیره می‌شوند و با اسکن قبلی همان هدف مقایسه می‌شوند. وقتی دستگاه قابل اعتمادی وجود نداشته باشد، اولین اسکن غیرخالی یک خط پایه قابل اعتماد می‌سازد؛ اسکن‌های بعدی دستگاه‌های ناآشنا را علامت می‌زنند.
+تاریخچه و دستگاه‌های تأییدشده
+مکان‌های ذخیره‌شده تاریخچه اسکن خودشان را نگه می‌دارند. مقایسه‌ها از اسکن‌های قبلی همان هدف در همان شبکه استفاده می‌کنند. اولین اسکن مشخص می‌کند کدام دستگاه‌ها شناخته‌شده‌اند و اسکن‌های بعدی دستگاه‌های ناآشنا را علامت می‌زنند. تأیید دستگاه یک انتخاب جداگانه است.
 
 نمای سرویس‌ها
 F7 به‌جای هر دستگاه، یک ردیف برای هر پورت باز نشان می‌دهد. پیدا کنید کدام دستگاه‌ها یک سرویس ارائه می‌دهند، فهرست را مرتب یا فیلتر کنید و به‌صورت CSV صادر کنید.
 
-نمایه‌ها و اسکن عمیق
-هدف‌ها را به‌صورت نمایه‌های نام‌دار ذخیره کنید، سپس از نوار کناری نمایه‌ها بارگذاری یا اجرا کنید. در صورت تمایل با اسکن عمیق ادامه دهید که پورت‌های 1 تا 1024 به‌علاوه پورت‌های سرویس بیشتر را بررسی می‌کند و اثر انگشت‌های بیشتری جمع می‌کند. KillerSpeed روی نوار کناری در دسترس است.
+مکان‌ها و اسکن عمیق
+هر سایت مشتری را در مکان جداگانه‌ای نگه دارید، با اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه مجزا. هدف‌های ذخیره‌شده را از انتخابگر مکان بارگذاری کنید و سپس اسکن را بزنید. اسکن عمیق پورت‌های 1-1024 به‌علاوه پورت‌های سرویس اضافی را بررسی می‌کند و اثر انگشت‌های بیشتری جمع‌آوری می‌کند. KillerSpeed روی نوار کناری در دسترس است.
 
 اقدام‌های سریع
 روی هر دستگاه راست‌کلیک کنید تا IP، MAC یا نام میزبان آن را کپی کنید یا مستقیم به آن بروید. رابط وب آن را باز کنید، یا RDP یا SSH را مستقیم اجرا کنید و یک نوع دستگاه دستی تعیین کنید که ماندگار می‌ماند.
 
 آماده برای خط فرمان
-چند شبکه را اسکن کنید، یک میزبان را عمیق بررسی کنید، شبکه فعال را بازرسی کنید یا سازنده یک MAC را آفلاین پیدا کنید. نتایج را فیلتر و مرتب کنید، پورت‌ها و انواع دستگاه را انتخاب کنید، حدها و زمان‌های انتظار را تنظیم کنید، پیشرفت را نشان دهید و خروجی جدول، CSV، JSON یا HTML با طرح زمینه را همراه با کدهای خروج قابل اتکا برای خودکارسازی دریافت کنید. همه دستورها را ببینید.
+چند شبکه را اسکن کنید، یک میزبان را عمیق بررسی کنید، شبکه فعال را بازرسی کنید، سازنده یک MAC را آفلاین پیدا کنید، اسکن‌های ذخیره‌شده را بخوانید و مقایسه کنید، پینگ و ردیابی بگیرید، میزبان‌ها را عیب‌یابی و پایش کنید، یا KillerSpeed را اجرا کنید. نتایج را فیلتر و مرتب کنید، پورت‌ها و انواع دستگاه را انتخاب کنید، حدها و زمان‌های انتظار را تنظیم کنید، پیشرفت را نشان دهید و خروجی جدول، CSV، JSON یا HTML با طرح زمینه را همراه با کدهای خروج قابل اتکا برای خودکارسازی دریافت کنید. همه دستورها را ببینید.
 
 صادر کردن
 از «صادر کردن» برای CSV دستگاه‌ها یا HTML تعاملی، CSV سرویس‌ها، PNG/JPG توپولوژی یا HTML با SVG، CSV/HTML/PNG برای Keep Alive، و متن ترمینال از جمله تاریخچه پیمایش استفاده کنید.
 
 پایگاه داده سازندگان
-پایگاه داده سازندگان MAC در Wireshark که همراه برنامه است، ثبت‌های MA-L، MA-M و MA-S را برای جست‌وجوی آفلاین پوشش می‌دهد. برای دانلود فهرست جدیدتر، در «درباره» از «به‌روزرسانی پایگاه داده سازندگان» استفاده کنید؛ یک نسخه محلی قدیمی‌تر نمی‌تواند جای بسته بزرگ‌تر را بگیرد.
+پایگاه داده سازندگان MAC در Wireshark که همراه برنامه است، ثبت‌های MA-L، MA-M و MA-S را برای جست‌وجوی آفلاین پوشش می‌دهد. برای دانلود فهرست جدیدتر از به‌روزرسانی از آخرین رجیستری‌ها در تنظیمات برنامه (Ctrl+,) استفاده کنید؛ نسخه محلی قدیمی‌تر هرگز جای بسته بزرگ‌تر را نمی‌گیرد.
 
 طراحی با حفظ حریم خصوصی
 شناسایی سازنده و دسته‌بندی دستگاه به‌صورت محلی اجرا می‌شوند، بدون تحلیل استفاده و بدون بارگذاری خودکار نتایج اسکن. به‌روزرسانی‌ها و سایر قابلیت‌های شبکه اتصال‌های بیرونی برقرار می‌کنند. آزمون‌های سرعت داده‌های تولیدشده را از طریق speed.killerscan.net منتقل می‌کنند. ببینید چه چیزی متصل می‌شود و چه چیزی ارسال می‌شود.
@@ -1423,7 +1423,7 @@ mDNS اور SSDP
 گیٹ وے کو راؤٹر، DNS سرور، یا راؤٹر/DNS کا لیبل دیا جاتا ہے، اور راؤٹر/DNS صرف تب جب گیٹ وے واقعی آپ کا ترتیب دیا ہوا DNS ہو، تاکہ مخصوص DNS سرور پر کبھی غلط لیبل نہ لگے۔
 
 نیٹ ورک ٹاپولوجی
-F8 ڈیوائسز کو حرکت پذیر باکسز کی شکل میں بناتا ہے، جو کردار، قسم، ایڈریس یا وینڈر کے مطابق گروپ ہوتے ہیں۔ نقشہ اسکین کے نتائج سے اخذ کیا جاتا ہے، سوئچ کی وائرنگ سے نہیں۔ پوری ترتیب کو شفاف PNG، تھیم والے JPG، یا قابلِ پیمائش SVG والے HTML کے طور پر برآمد کریں۔
+F8 ڈیوائسز کو حرکت پذیر باکسز کی شکل میں بناتا ہے، جو کردار، قسم، ایڈریس یا وینڈر کے مطابق گروپ ہوتے ہیں۔ SNMP کا جواب دینے والے منیجڈ سوئچ اپنے ساتھ جڑی ڈیوائسز سمیت راؤٹر کے نیچے آتے ہیں۔ پوری ترتیب کو شفاف PNG، تھیم والے JPG، یا قابلِ پیمائش SVG والے HTML کے طور پر برآمد کریں۔
 
 Keep Alive
 ایک وقت میں سولہ ڈیوائسز کی نگرانی کریں، ہر ایک کارڈ کی صورت میں لیٹنسی گراف، پیکٹ نقصان، اور اپنے ایونٹ لاگ کے ساتھ جو ٹھیک بتاتا ہے کہ ڈیوائس کب بند ہوئی اور کب واپس آئی۔ ہر کارڈ کی اپنی جانچیں ہیں: روٹ، فارورڈ اور ریورس DNS، ping، پورٹس اور ٹریس روٹ۔ سب کچھ سیدھا ٹکٹ میں کاپی کریں۔
@@ -1431,26 +1431,26 @@ Keep Alive
 بلٹ اِن ٹرمینل
 ایپ کے اندر ایک اصل ٹرمینل، جو PowerShell 7 موجود ہو تو اسی پر چلتا ہے، KillerShell کے پرامپٹ اور KillerScan ماڈیول کے ساتھ جو اسکین کو ایسی اشیا میں بدل دیتا ہے جنہیں آپ فلٹر اور پائپ کر سکتے ہیں۔ ڈیوائس کی کارروائیاں یہیں کھلتی ہیں: رنگین ping، اور SSH اس اکاؤنٹ کے ساتھ جو آپ نے اس ڈیوائس کے لیے دیا۔
 
-تاریخ اور قابلِ اعتماد ڈیوائسز
-ڈیوائسز پانے والے مکمل GUI اسکین محفوظ ہوتے ہیں اور اسی ہدف کے پچھلے اسکین سے موازنہ کیا جاتا ہے۔ جب کوئی قابلِ اعتماد ڈیوائس موجود نہ ہو تو پہلا غیر خالی اسکین قابلِ اعتماد بنیادی لائن بناتا ہے؛ بعد کے اسکین نامانوس ڈیوائسز کی نشاندہی کرتے ہیں۔
+تاریخ اور منظور شدہ ڈیوائسز
+محفوظ مقامات اپنی اسکین کی تاریخ خود رکھتے ہیں۔ موازنے اسی نیٹ ورک پر اسی ہدف کے پچھلے اسکینز سے کیے جاتے ہیں۔ پہلا اسکین طے کرتا ہے کہ کون سی ڈیوائسز معلوم ہیں؛ بعد کے اسکین نامانوس ڈیوائسز کو نشان زد کرتے ہیں۔ ڈیوائس کی منظوری ایک الگ انتخاب ہے۔
 
 سروسز ویو
 F7 ہر ڈیوائس کے بجائے ہر کھلے پورٹ کی ایک قطار دکھاتا ہے۔ تلاش کریں کہ کون سی ڈیوائسز کوئی سروس دیتی ہیں، فہرست کو ترتیب دیں یا فلٹر کریں، اور اسے CSV کے طور پر برآمد کریں۔
 
-پروفائلز اور ڈیپ اسکین
-اہداف کو نام والے پروفائلز کے طور پر محفوظ کریں، پھر پروفائلز کی سائیڈ بار سے لوڈ کریں یا چلائیں۔ اختیاری طور پر ڈیپ اسکین چلائیں، جو پورٹس 1-1024 اور اضافی سروس پورٹس جانچتا ہے اور مزید فنگر پرنٹس جمع کرتا ہے۔ KillerSpeed ریل پر دستیاب ہے۔
+مقامات اور ڈیپ اسکین
+ہر کسٹمر سائٹ کو اس کے اپنے مقام میں رکھیں، جس میں الگ محفوظ اسکینز، ڈیوائس کے نام، منظوریاں اور تاریخ ہوتی ہے۔ مقام چننے والے سے محفوظ اہداف لوڈ کریں، پھر اسکین دبائیں۔ ڈیپ اسکین پورٹس 1-1024 کے ساتھ مزید سروس پورٹس بھی جانچتا ہے اور زیادہ فنگر پرنٹس جمع کرتا ہے۔ KillerSpeed ریل پر دستیاب ہے۔
 
 فوری کارروائیاں
 کسی بھی ڈیوائس پر رائٹ کلک کر کے اس کا IP، MAC یا ہوسٹ نیم کاپی کریں، یا سیدھا اس تک پہنچیں۔ اس کا ویب انٹرفیس کھولیں، یا RDP یا SSH براہِ راست شروع کریں، اور ڈیوائس کی قسم ہاتھ سے مقرر کریں جو برقرار رہتی ہے۔
 
 کمانڈ لائن کے لیے تیار
-کئی نیٹ ورکس اسکین کریں، ایک ہوسٹ کی گہری جانچ کریں، فعال نیٹ ورک کا معائنہ کریں، یا آف لائن MAC وینڈر حل کریں۔ نتائج فلٹر اور ترتیب دیں، پورٹس اور ڈیوائس کی اقسام منتخب کریں، حدیں اور ٹائم آؤٹ مقرر کریں، پیش رفت دکھائیں، اور قابلِ بھروسا آٹومیشن ایگزٹ کوڈز کے ساتھ ٹیبل، CSV، JSON یا تھیم والا HTML آؤٹ پٹ حاصل کریں۔ ہر کمانڈ دیکھیں۔
+کئی نیٹ ورکس اسکین کریں، ایک ہوسٹ کا ڈیپ پروب کریں، فعال نیٹ ورک کا معائنہ کریں، MAC وینڈر آف لائن معلوم کریں، محفوظ اسکینز پڑھیں اور ان کا موازنہ کریں، ping، ٹریس، تشخیص اور ہوسٹس کی نگرانی کریں، یا KillerSpeed چلائیں۔ نتائج فلٹر اور ترتیب دیں، پورٹس اور ڈیوائس کی اقسام منتخب کریں، حدیں اور ٹائم آؤٹ مقرر کریں، پیش رفت دکھائیں، اور قابلِ بھروسا آٹومیشن ایگزٹ کوڈز کے ساتھ ٹیبل، CSV، JSON یا تھیم والا HTML آؤٹ پٹ حاصل کریں۔ ہر کمانڈ دیکھیں۔
 
 برآمد
 ڈیوائس CSV یا انٹرایکٹو HTML، سروس CSV، ٹاپولوجی PNG/JPG یا SVG والا HTML، Keep Alive CSV/HTML/PNG، اور اسکرول بیک سمیت ٹرمینل ٹیکسٹ کے لیے برآمد استعمال کریں۔
 
 وینڈر ڈیٹا بیس
-شامل کردہ Wireshark MAC وینڈر ڈیٹا بیس آف لائن تلاش کے لیے MA-L، MA-M اور MA-S اندراجات کا احاطہ کرتا ہے۔ نئی فہرست ڈاؤن لوڈ کرنے کے لیے About میں ""وینڈر ڈیٹا بیس تازہ کریں"" استعمال کریں؛ پرانی مقامی کاپی بڑے بنڈل کی جگہ نہیں لے سکتی۔
+شامل کردہ Wireshark MAC وینڈر ڈیٹا بیس آف لائن تلاش کے لیے MA-L، MA-M اور MA-S اندراجات کا احاطہ کرتا ہے۔ نئی فہرست ڈاؤن لوڈ کرنے کے لیے ایپ کی ترتیبات (Ctrl+,) میں تازہ ترین رجسٹریوں سے اپ ڈیٹ استعمال کریں؛ پرانی مقامی کاپی کبھی بڑے بنڈل کی جگہ نہیں لیتی۔
 
 ڈیزائن میں نجی
 وینڈر کی شناخت اور ڈیوائس کی درجہ بندی مقامی طور پر چلتی ہے، بغیر استعمال کے ڈیٹا اور بغیر اسکین نتائج کے خودکار اپ لوڈ کے۔ اپ ڈیٹس اور دیگر نیٹ ورک فیچرز بیرونی کنکشن بناتے ہیں۔ اسپیڈ ٹیسٹ speed.killerscan.net کے ذریعے تیار کردہ ڈیٹا منتقل کرتے ہیں۔ دیکھیں کیا جڑتا ہے اور کیا بھیجا جاتا ہے۔
@@ -1479,7 +1479,7 @@ mDNS और SSDP
 गेटवे को राउटर, DNS सर्वर या राउटर/DNS लेबल मिलता है, और राउटर/DNS तभी जब गेटवे सच में आपका कॉन्फ़िगर किया हुआ DNS हो, ताकि समर्पित DNS सर्वर को कभी गलत लेबल न मिले।
 
 नेटवर्क टोपोलॉजी
-F8 डिवाइस को खिसकाए जा सकने वाले बॉक्स के रूप में दिखाता है, जो भूमिका, प्रकार, पते या निर्माता के अनुसार समूहित होते हैं। नक्शा स्कैन नतीजों से अनुमानित है, स्विच की केबलिंग से नहीं। पूरी व्यवस्था को पारदर्शी PNG, थीम वाले JPG या स्केलेबल SVG वाले HTML के रूप में निर्यात करें।
+F8 डिवाइस को खिसकाए जा सकने वाले बॉक्स के रूप में दिखाता है, जो भूमिका, प्रकार, पते या निर्माता के अनुसार समूहित होते हैं। SNMP का जवाब देने वाले मैनेज्ड स्विच अपने से जुड़े डिवाइसों के साथ राउटर के नीचे आते हैं। पूरी व्यवस्था को पारदर्शी PNG, थीम वाले JPG या स्केलेबल SVG वाले HTML के रूप में निर्यात करें।
 
 Keep Alive
 एक साथ सोलह डिवाइस तक की निगरानी करें, हर एक कार्ड के रूप में, जिसमें लेटेंसी ग्राफ़, पैकेट हानि और अपना इवेंट लॉग होता है कि ठीक कब वह बंद हुआ और कब लौटा। हर कार्ड में अपनी जाँचें हैं: रूट, फ़ॉरवर्ड और रिवर्स DNS, ping, पोर्ट और ट्रेसरूट। सब कुछ सीधे टिकट में कॉपी करें।
@@ -1487,26 +1487,26 @@ Keep Alive
 बिल्ट-इन टर्मिनल
 ऐप के अंदर असली टर्मिनल, जो जहाँ उपलब्ध हो वहाँ PowerShell 7 चलाता है, KillerShell के प्रॉम्प्ट और एक KillerScan मॉड्यूल के साथ, जो स्कैन को ऐसे ऑब्जेक्ट में बदल देता है जिन्हें आप फ़िल्टर और पाइप कर सकते हैं। डिवाइस की क्रियाएँ यहीं खुलती हैं: रंगीन ping, और उस डिवाइस के लिए दिए गए खाते से SSH।
 
-इतिहास और भरोसेमंद डिवाइस
-डिवाइस खोजने वाले पूरे हुए GUI स्कैन सहेजे जाते हैं और उसी लक्ष्य के पिछले स्कैन से मिलाए जाते हैं। जब कोई भरोसेमंद डिवाइस न हो, तो पहला गैर-खाली स्कैन भरोसेमंद बेसलाइन बनाता है; बाद के स्कैन अनजान डिवाइस को चिह्नित करते हैं।
+इतिहास और स्वीकृत डिवाइस
+सहेजे गए स्थान अपना स्कैन इतिहास अलग रखते हैं। तुलना उसी नेटवर्क पर उसी लक्ष्य के पिछले स्कैन से होती है। पहला स्कैन तय करता है कि कौन-से डिवाइस जाने-पहचाने हैं; बाद के स्कैन अनजान डिवाइस को चिह्नित करते हैं। डिवाइस को स्वीकृत करना अलग चुनाव है।
 
 सेवाओं का दृश्य
 F7 हर डिवाइस के बजाय हर खुले पोर्ट के लिए एक पंक्ति दिखाता है। देखें कि कौन-से डिवाइस कोई सेवा देते हैं, सूची को क्रमबद्ध या फ़िल्टर करें, और उसे CSV के रूप में निर्यात करें।
 
-प्रोफ़ाइल और डीप स्कैन
-लक्ष्यों को नाम वाली प्रोफ़ाइल के रूप में सहेजें, फिर प्रोफ़ाइल साइडबार से उन्हें लोड या चलाएँ। चाहें तो बाद में डीप स्कैन चलाएँ, जो पोर्ट 1-1024 और अतिरिक्त सेवा पोर्ट जाँचता है और ज़्यादा फ़िंगरप्रिंट इकट्ठा करता है। KillerSpeed रेल पर उपलब्ध है।
+स्थान और डीप स्कैन
+हर ग्राहक की साइट को उसके अपने स्थान में रखें, जिसमें अलग सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ और इतिहास हों। स्थान चयनकर्ता से सहेजे गए लक्ष्य लोड करें, फिर स्कैन दबाएँ। डीप स्कैन पोर्ट 1-1024 के साथ अतिरिक्त सेवा पोर्ट जाँचता है और ज़्यादा फ़िंगरप्रिंट जुटाता है। KillerSpeed रेल पर उपलब्ध है।
 
 त्वरित क्रियाएँ
 किसी भी डिवाइस पर राइट-क्लिक करके उसका IP, MAC या होस्टनाम कॉपी करें, या सीधे उस पर जाएँ। उसका वेब UI खोलें, या सीधे RDP या SSH चलाएँ, और हाथ से डिवाइस का प्रकार सेट करें जो बना रहता है।
 
 कमांड लाइन के लिए तैयार
-कई नेटवर्क स्कैन करें, किसी एक होस्ट की गहरी जाँच करें, सक्रिय नेटवर्क देखें, या MAC निर्माता को ऑफ़लाइन पहचानें। नतीजे फ़िल्टर और क्रमबद्ध करें, पोर्ट और डिवाइस प्रकार चुनें, सीमाएँ और टाइमआउट सेट करें, प्रगति दिखाएँ, और भरोसेमंद ऑटोमेशन एग्ज़िट कोड के साथ तालिका, CSV, JSON या थीम वाला HTML आउटपुट पाएँ। हर कमांड देखें।
+कई नेटवर्क स्कैन करें, एक होस्ट की गहराई से जाँच करें, सक्रिय नेटवर्क देखें, MAC का निर्माता ऑफ़लाइन पता करें, सहेजे गए स्कैन पढ़ें और उनकी तुलना करें, पिंग, ट्रेस, निदान और होस्ट की निगरानी करें, या KillerSpeed चलाएँ। नतीजे फ़िल्टर और क्रमबद्ध करें, पोर्ट और डिवाइस प्रकार चुनें, सीमाएँ और टाइमआउट सेट करें, प्रगति दिखाएँ, और भरोसेमंद ऑटोमेशन एग्ज़िट कोड के साथ तालिका, CSV, JSON या थीम वाला HTML आउटपुट पाएँ। हर कमांड देखें।
 
 निर्यात
 डिवाइस CSV या इंटरैक्टिव HTML, सेवा CSV, टोपोलॉजी PNG/JPG या SVG वाला HTML, Keep Alive CSV/HTML/PNG, और स्क्रॉलबैक समेत टर्मिनल टेक्स्ट के लिए निर्यात का इस्तेमाल करें।
 
 निर्माता डेटाबेस
-शामिल Wireshark MAC निर्माता डेटाबेस ऑफ़लाइन खोज के लिए MA-L, MA-M और MA-S पंजीकरण को कवर करता है। नई सूची डाउनलोड करने के लिए About में निर्माता डेटाबेस ताज़ा करें का इस्तेमाल करें; पुरानी लोकल प्रति बड़े बंडल की जगह नहीं ले सकती।
+शामिल Wireshark MAC निर्माता डेटाबेस ऑफ़लाइन खोज के लिए MA-L, MA-M और MA-S पंजीकरण को कवर करता है। नई सूची डाउनलोड करने के लिए ऐप सेटिंग (Ctrl+,) में नवीनतम रजिस्ट्री से अपडेट करें का उपयोग करें; पुरानी स्थानीय प्रति कभी बड़े बंडल की जगह नहीं लेती।
 
 डिज़ाइन से निजी
 निर्माता की पहचान और डिवाइस वर्गीकरण लोकल स्तर पर चलते हैं, बिना किसी उपयोग विश्लेषण या स्कैन नतीजों के स्वचालित अपलोड के। अपडेट और अन्य नेटवर्क सुविधाएँ बाहरी कनेक्शन बनाती हैं। स्पीड टेस्ट speed.killerscan.net के ज़रिए बनाया गया डेटा ट्रांसफ़र करते हैं। देखें कि क्या कनेक्ट होता है और क्या भेजा जाता है।
@@ -1535,7 +1535,7 @@ Peka Gateway & DNS
 Gateway diberi label Router, Server DNS, atau Router/DNS - dan hanya Router/DNS jika gateway memang DNS yang Anda konfigurasikan, sehingga server DNS khusus tidak pernah salah diberi label.
 
 Topologi jaringan
-F8 menggambar perangkat sebagai kotak yang dapat dipindahkan, dikelompokkan menurut peran, jenis, alamat, atau vendor. Peta ini disimpulkan dari hasil pemindaian, bukan dari kabel switch. Ekspor seluruh susunan sebagai PNG transparan, JPG bertema, atau HTML berisi SVG yang dapat diskalakan.
+F8 menggambar perangkat sebagai kotak yang dapat dipindahkan, dikelompokkan menurut peran, jenis, alamat, atau vendor. Switch terkelola yang menjawab SNMP berada di bawah router bersama perangkat yang tersambung ke sana. Ekspor seluruh susunan sebagai PNG transparan, JPG bertema, atau HTML berisi SVG yang dapat diskalakan.
 
 Keep Alive
 Pantau hingga enam belas perangkat sekaligus, masing-masing sebagai kartu dengan grafik latensi, kehilangan paket, dan log kejadiannya sendiri yang mencatat persis kapan perangkat terputus dan kembali. Setiap kartu membawa pemeriksaannya sendiri: rute, DNS maju dan terbalik, ping, port, dan traceroute. Salin semuanya langsung ke tiket.
@@ -1543,26 +1543,26 @@ Pantau hingga enam belas perangkat sekaligus, masing-masing sebagai kartu dengan
 Terminal bawaan
 Terminal sungguhan di dalam aplikasi, menjalankan PowerShell 7 jika tersedia, dengan prompt KillerShell dan modul KillerScan yang mengubah pemindaian menjadi objek yang dapat Anda filter dan pipa. Tindakan perangkat terbuka di sini: ping berwarna, SSH dengan akun yang Anda berikan untuk perangkat itu.
 
-Riwayat & perangkat tepercaya
-Pemindaian GUI yang selesai dan menemukan perangkat disimpan dan dibandingkan dengan pemindaian sebelumnya pada target yang sama. Pemindaian pertama yang tidak kosong membuat baseline tepercaya bila belum ada perangkat tepercaya; pemindaian berikutnya menandai perangkat yang tidak dikenal.
+Riwayat & perangkat yang disetujui
+Lokasi tersimpan menyimpan riwayat pemindaiannya sendiri. Perbandingan memakai pemindaian sebelumnya dari target yang sama di jaringan yang sama. Pemindaian pertama menentukan perangkat mana yang dikenal; pemindaian berikutnya menandai perangkat yang tidak dikenal. Persetujuan perangkat adalah pilihan terpisah.
 
 Tampilan Layanan
 F7 menampilkan satu baris per port terbuka, bukan per perangkat. Temukan perangkat mana yang menawarkan suatu layanan, urutkan atau filter daftar, dan ekspor sebagai CSV.
 
-Profil & pemindaian mendalam
-Simpan target sebagai profil bernama, lalu muat atau jalankan dari bilah samping profil. Secara opsional lanjutkan dengan Pemindaian Mendalam, yang memeriksa port 1-1024 ditambah port layanan lainnya dan mengumpulkan lebih banyak sidik jari. KillerSpeed tersedia di rel.
+Lokasi & pemindaian mendalam
+Simpan setiap situs pelanggan dalam Lokasinya sendiri, dengan pemindaian tersimpan, nama perangkat, persetujuan, dan riwayat yang terpisah. Muat target tersimpan dari pemilih Lokasi, lalu tekan Pindai. Pindai Mendalam memeriksa port 1-1024 ditambah port layanan tambahan dan mengumpulkan lebih banyak sidik jari. KillerSpeed tersedia di rail.
 
 Tindakan cepat
 Klik kanan perangkat mana pun untuk menyalin IP, MAC, atau nama hostnya, atau langsung menuju ke sana. Buka UI web-nya, atau luncurkan RDP atau SSH secara langsung, dan atur jenis perangkat manual yang tetap berlaku.
 
 Siap untuk baris perintah
-Pindai beberapa jaringan, periksa satu host secara mendalam, lihat jaringan aktif, atau selesaikan vendor MAC secara offline. Filter dan urutkan hasil, pilih port dan jenis perangkat, atur batas dan timeout, tampilkan progres, dan hasilkan keluaran tabel, CSV, JSON, atau HTML bertema dengan kode keluar otomatisasi yang andal. Lihat setiap perintah.
+Pindai beberapa jaringan, probe mendalam satu host, periksa jaringan aktif, cari vendor MAC secara offline, baca dan bandingkan pemindaian tersimpan, ping, lacak, diagnosis, dan pantau host, atau jalankan KillerSpeed. Filter dan urutkan hasil, pilih port dan jenis perangkat, atur batas dan timeout, tampilkan progres, dan hasilkan keluaran tabel, CSV, JSON, atau HTML bertema dengan kode keluar otomatisasi yang andal. Lihat setiap perintah.
 
 Ekspor
 Gunakan Ekspor untuk CSV perangkat atau HTML interaktif, CSV layanan, PNG/JPG topologi atau HTML dengan SVG, CSV/HTML/PNG Keep Alive, dan teks terminal termasuk scrollback.
 
 Database vendor
-Database vendor MAC Wireshark yang disertakan mencakup pendaftaran MA-L, MA-M, dan MA-S untuk pencarian offline. Gunakan Segarkan database vendor di Tentang untuk mengunduh daftar yang lebih baru; salinan lokal yang lebih lama tidak dapat menggantikan bundel yang lebih besar.
+Database vendor MAC Wireshark yang disertakan mencakup pendaftaran MA-L, MA-M, dan MA-S untuk pencarian offline. Gunakan Perbarui dari registri terbaru di Pengaturan Aplikasi (Ctrl+,) untuk mengunduh daftar yang lebih baru; salinan lokal yang lebih lama tidak pernah menggantikan bundel yang lebih besar.
 
 Privat sejak desain
 Identifikasi vendor dan klasifikasi perangkat berjalan secara lokal, tanpa analitik penggunaan atau pengunggahan otomatis hasil pemindaian. Pembaruan dan fitur jaringan lainnya membuat koneksi eksternal. Tes kecepatan mentransfer data buatan melalui speed.killerscan.net. Lihat apa yang terhubung dan apa yang dikirim.
@@ -1576,7 +1576,7 @@ ProductFeatures3,Text,mDNS (Bonjour) and SSDP (UPnP) discovery,mDNS (Bonjour) �
 ProductFeatures4,Text,"IEEE OUI vendor ID - MA-L, MA-M and MA-S","IEEE OUI বিক্রেতা শনাক্তকরণ - MA-L, MA-M এবং MA-S","Určení výrobce z IEEE OUI - MA-L, MA-M a MA-S","IEEE-OUI-Herstellerkennung - MA-L, MA-M und MA-S","Identifiant fabricant OUI de l'IEEE - MA-L, MA-M et MA-S","IEEE OUI szállítóazonosító - MA-L, MA-M és MA-S","Identificazione dei produttori OUI IEEE - MA-L, MA-M e MA-S",IEEE OUI ベンダー特定 - MA-L、MA-M、MA-S 対応,"IEEE OUI өндіруші идентификациясы - MA-L, MA-M және MA-S","IEEE OUI-produsent-ID - MA-L, MA-M og MA-S","Ustalanie producenta z IEEE OUI - MA-L, MA-M i MA-S","Identificação de fabricante por OUI do IEEE - MA-L, MA-M e MA-S","Определение производителя по IEEE OUI - MA-L, MA-M и MA-S","IEEE OUI üretici kimliği - MA-L, MA-M ve MA-S","Визначення виробника за IEEE OUI - MA-L, MA-M і MA-S","ID nhà cung cấp IEEE OUI - MA-L, MA-M và MA-S",IEEE OUI 制造商识别 - MA-L、MA-M 与 MA-S,IEEE OUI 製造商識別 - MA-L、MA-M 與 MA-S,"Prepoznavanje proizvajalcev IEEE OUI: MA-L, MA-M in MA-S","ID de fabricante por OUI de IEEE: MA-L, MA-M y MA-S","Tillverkar-ID via IEEE OUI - MA-L, MA-M och MA-S ","IEEE OUI 제조사 식별 - MA-L, MA-M, MA-S",تعرّف على الشركة المصنّعة عبر IEEE OUI - MA-L وMA-M وMA-S,"זיהוי יצרן לפי IEEE OUI: MA-L, MA-M ו-MA-S",شناسایی سازنده IEEE OUI - MA-L، MA-M و MA-S,IEEE OUI وینڈر شناخت - MA-L، MA-M اور MA-S,"IEEE OUI निर्माता पहचान - MA-L, MA-M और MA-S","ID vendor OUI IEEE - MA-L, MA-M, dan MA-S"
 ProductFeatures5,Text,"Weighted classifier: routers, NAS, printers, cameras, IoT, phones and more","ওজনযুক্ত শ্রেণিবিন্যাসকারী: রাউটার, NAS, প্রিন্টার, ক্যামেরা, IoT, ফোন এবং আরও অনেক কিছু","Vážený klasifikátor: routery, NAS, tiskárny, kamery, IoT, telefony a další","Gewichteter Klassifikator: Router, NAS, Drucker, Kameras, IoT, Telefone und mehr","Classificateur pondéré : routeurs, NAS, imprimantes, caméras, IoT, téléphones et plus","Súlyozott osztályozó: útválasztók, NAS, nyomtatók, kamerák, IoT, telefonok és egyebek","Classificatore ponderato: router, NAS, stampanti, telecamere, IoT, telefoni e altro",重み付き分類器: ルーター、NAS、プリンター、カメラ、IoT、スマートフォンなど,"Салмақталған жіктеуіш: маршрутизаторлар, NAS, принтерлер, камералар, IoT, телефондар және басқалары","Vektet klassifiserer: rutere, NAS, skrivere, kameraer, IoT, telefoner og mer","Ważony klasyfikator: routery, NAS, drukarki, kamery, IoT, telefony i inne","Classificador ponderado: roteadores, NAS, impressoras, câmeras, IoT, celulares e mais","Взвешенный классификатор: маршрутизаторы, NAS, принтеры, камеры, IoT, телефоны и не только","Ağırlıklı sınıflandırıcı: yönlendiriciler, NAS'lar, yazıcılar, kameralar, IoT, telefonlar ve daha fazlası","Зважений класифікатор: маршрутизатори, NAS, принтери, камери, IoT, телефони й не тільки","Bộ phân loại có trọng số: router, NAS, máy in, camera, IoT, điện thoại và nhiều hơn nữa",加权分类器：路由器、NAS、打印机、摄像头、IoT、手机等,加權分類器：路由器、NAS、印表機、攝影機、IoT、手機等,"Uteženo razvrščanje: usmerjevalniki, NAS, tiskalniki, kamere, IoT, telefoni in drugo","Clasificador ponderado: routers, NAS, impresoras, cámaras, IoT, teléfonos y más","Viktad klassificering: routrar, NAS, skrivare, kameror, IoT, telefoner med mera ","가중치 분류기: 라우터, NAS, 프린터, 카메라, IoT, 휴대폰 등",مصنّف مرجّح: راوتر وNAS وطابعات وكاميرات وIoT وهواتف وغيرها,"מסווג משוקלל: נתבים, NAS, מדפסות, מצלמות, IoT, טלפונים ועוד",دسته‌بند وزنی: روترها، NAS، چاپگرها، دوربین‌ها، IoT، تلفن‌ها و موارد دیگر,وزنی درجہ بند: راؤٹرز، NAS، پرنٹرز، کیمرے، IoT، فونز اور مزید,"भारित क्लासिफ़ायर: राउटर, NAS, प्रिंटर, कैमरा, IoT, फ़ोन और बहुत कुछ","Pengklasifikasi berbobot: router, NAS, printer, kamera, IoT, ponsel, dan lainnya"
 ProductFeatures6,Text,"Topology, Keep Alive and an embedded terminal beside the device list","টপোলজি, Keep Alive, এবং ডিভাইস তালিকার পাশে একটি এমবেডেড টার্মিনাল","Topologie, Keep Alive a vestavěný terminál vedle seznamu zařízení","Topologie, Keep Alive und ein eingebettetes Terminal neben der Geräteliste","Topologie, Keep Alive et un terminal intégré à côté de la liste des appareils","Topológia, Keep Alive és egy beépített terminál az eszközlista mellett","Topologia, Keep Alive e un terminale integrato accanto all'elenco dei dispositivi",トポロジー、Keep Alive、デバイス一覧の横に組み込まれたターミナル,"Топология, Keep Alive және құрылғылар тізімінің қасындағы кірістірілген терминал","Topologi, Keep Alive og en innebygd terminal ved siden av enhetslisten","Topologia, Keep Alive i wbudowany terminal obok listy urządzeń","Topologia, Keep Alive e um terminal embutido ao lado da lista de dispositivos","Топология, Keep Alive и встроенный терминал рядом со списком устройств","Topoloji, Keep Alive ve cihaz listesinin yanında yerleşik bir terminal","Топологія, Keep Alive та вбудований термінал поруч зі списком пристроїв","Sơ đồ mạng, giữ kết nối (Keep Alive) và một terminal nhúng bên cạnh danh sách thiết bị",拓扑、Keep Alive，以及设备列表旁的内置终端,拓撲圖、Keep Alive，以及裝置清單旁的內嵌終端機,"Topologija, Nadzor povezave in vgrajeni terminal ob seznamu naprav","Topología, Keep Alive y un terminal integrado junto a la lista de dispositivos","Topologi, Keep Alive och en inbyggd terminal vid sidan av enhetslistan ","장치 목록 옆에 토폴로지, 연결 감시, 내장 터미널",المخطط وKeep Alive وطرفية مدمجة بجانب قائمة الأجهزة,"טופולוגיה, Keep Alive וטרמינל מובנה לצד רשימת המכשירים",توپولوژی، Keep Alive و ترمینال داخلی در کنار فهرست دستگاه‌ها,ڈیوائس کی فہرست کے ساتھ ٹاپولوجی، Keep Alive اور بلٹ اِن ٹرمینل,"डिवाइस सूची के बगल में टोपोलॉजी, Keep Alive और एम्बेडेड टर्मिनल","Topologi, Keep Alive, dan terminal tertanam di samping daftar perangkat"
-ProductFeatures7,Text,Scan history with trusted-device baselines and unknown-device alerts,বিশ্বস্ত-ডিভাইস বেসলাইন ও অপরিচিত-ডিভাইস সতর্কতাসহ স্ক্যান ইতিহাস,Historie skenování s výchozími stavy důvěryhodných zařízení a upozorněními na neznámá zařízení,Scanverlauf mit Basislinien für vertrauenswürdige Geräte und Warnungen bei unbekannten Geräten,Historique des scans avec des références d'appareils de confiance et des alertes d'appareils inconnus,Vizsgálati előzmények megbízható eszköz-alapállapotokkal és ismeretlen eszközökre vonatkozó riasztásokkal,Cronologia delle scansioni con basi di dispositivi fidati e avvisi per dispositivi sconosciuti,信頼済みデバイスのベースラインと未知デバイスの通知を備えたスキャン履歴,Сенімді құрылғы негіздемелерімен және белгісіз құрылғы ескертулерімен сканерлеу тарихы,Skannelogg med baselinjer for klarerte enheter og varsler om ukjente enheter,Historia skanów z punktami odniesienia zaufanych urządzeń i alertami o nieznanych urządzeniach,Histórico de varreduras com linhas de base de dispositivos confiáveis e alertas de dispositivos desconhecidos,История сканирований с базовыми линиями доверенных устройств и оповещениями о неизвестных устройствах,Güvenilir cihaz temel çizgileriyle ve bilinmeyen cihaz uyarılarıyla tarama geçmişi,Історія сканувань з базовими лініями довірених пристроїв і сповіщеннями про невідомі пристрої,Lịch sử quét với các chuẩn thiết bị tin cậy và cảnh báo thiết bị không xác định,扫描历史记录，具备受信任设备基线和未知设备提醒,掃描歷史記錄，具備信任裝置基準與未知裝置警示,Zgodovina pregledov z osnovnim seznamom zaupanja in opozorili za neznane naprave,Historial de escaneos con referencias de dispositivos de confianza y alertas de dispositivos desconocidos,Skanningshistorik med betrodda baslinjer och varningar för okända enheter ,신뢰하는 장치 기준선과 알 수 없는 장치 알림이 있는 스캔 기록,سجل الفحص مع خطوط أساس للأجهزة الموثوقة وتنبيهات للأجهزة غير المعروفة,היסטוריית סריקות עם בסיס מכשירים מהימנים והתראות על מכשירים לא מוכרים,تاریخچه اسکن با خط پایه دستگاه‌های قابل اعتماد و هشدار دستگاه‌های ناشناس,قابلِ اعتماد ڈیوائس بنیادی لائنز اور نامعلوم ڈیوائس الرٹس کے ساتھ اسکین کی تاریخ,भरोसेमंद डिवाइस की बेसलाइन और अनजान डिवाइस की चेतावनियों के साथ स्कैन इतिहास,Riwayat pemindaian dengan baseline perangkat tepercaya dan peringatan perangkat tidak dikenal
+ProductFeatures7,Text,Scan history with known-device baselines and unknown-device alerts,পরিচিত-ডিভাইস বেসলাইন ও অপরিচিত-ডিভাইস সতর্কতাসহ স্ক্যান ইতিহাস,Historie skenování s výchozími stavy známých zařízení a upozorněními na neznámá zařízení,Scanverlauf mit Basislinien für bekannte Geräte und Warnungen bei unbekannten Geräten,Historique des scans avec des références d'appareils connus et des alertes d'appareils inconnus,Vizsgálati előzmények ismert eszközök alapállapotával és ismeretlen eszközökre vonatkozó riasztásokkal,Cronologia delle scansioni con basi di dispositivi conosciuti e avvisi per dispositivi sconosciuti,既知デバイスのベースラインと未知デバイスの通知を備えたスキャン履歴,Белгілі құрылғы негіздемелерімен және белгісіз құрылғы ескертулерімен сканерлеу тарихы,Skannelogg med baselinjer for kjente enheter og varsler om ukjente enheter,Historia skanów z punktami odniesienia znanych urządzeń i alertami o nieznanych urządzeniach,Histórico de varreduras com linhas de base de dispositivos conhecidos e alertas de dispositivos desconhecidos,История сканирований с базовыми линиями известных устройств и оповещениями о неизвестных устройствах,Bilinen cihaz temel çizgileriyle ve bilinmeyen cihaz uyarılarıyla tarama geçmişi,Історія сканувань з базовими лініями відомих пристроїв і сповіщеннями про невідомі пристрої,Lịch sử quét với các chuẩn thiết bị đã biết và cảnh báo thiết bị không xác định,扫描历史记录，具备已知设备基线和未知设备提醒,掃描歷史記錄，具備已知裝置基準與未知裝置警示,Zgodovina pregledov z osnovnim seznamom znanih naprav in opozorili za neznane naprave,Historial de escaneos con referencias de dispositivos conocidos y alertas de dispositivos desconocidos,Skanningshistorik med baslinjer för kända enheter och varningar för okända enheter ,알려진 장치 기준선과 알 수 없는 장치 알림이 있는 스캔 기록,سجل الفحص مع خطوط أساس للأجهزة المعروفة وتنبيهات للأجهزة غير المعروفة,היסטוריית סריקות עם בסיס מכשירים מוכרים והתראות על מכשירים לא מוכרים,تاریخچه اسکن با خط پایه دستگاه‌های شناخته‌شده و هشدار دستگاه‌های ناشناس,معلوم ڈیوائس بنیادی لائنز اور نامعلوم ڈیوائس الرٹس کے ساتھ اسکین کی تاریخ,जाने-पहचाने डिवाइस की बेसलाइन और अनजान डिवाइस की चेतावनियों के साथ स्कैन इतिहास,Riwayat pemindaian dengan baseline perangkat yang dikenal dan peringatan perangkat tidak dikenal
 ProductFeatures8,Text,"Export follows the view: CSV, HTML, or the topology as PNG, JPG or HTML with SVG","এক্সপোর্ট ভিউ অনুযায়ী হয়: CSV, HTML, অথবা টপোলজি PNG, JPG বা SVG-সহ HTML হিসেবে","Export sleduje zobrazení: CSV, HTML, nebo topologie jako PNG, JPG či HTML s SVG","Export folgt der Ansicht: CSV, HTML oder die Topologie als PNG, JPG oder HTML mit SVG","L'export suit la vue : CSV, HTML, ou la topologie en PNG, JPG ou HTML avec SVG","Az exportálás a nézetet követi: CSV, HTML, vagy a topológia PNG, JPG vagy SVG-t tartalmazó HTML formátumban","L'esportazione segue la vista: CSV, HTML, o la topologia come PNG, JPG o HTML con SVG",エクスポートはビューに応じて決まる: CSV、HTML、またはトポロジーを PNG、JPG、SVG を含む HTML として,"Экспорт көрініске сай келеді: CSV, HTML немесе топология PNG, JPG не SVG бар HTML түрінде","Eksport følger visningen: CSV, HTML, eller topologien som PNG, JPG eller HTML med SVG","Eksport podąża za widokiem: CSV, HTML, lub topologia jako PNG, JPG czy HTML z SVG","A exportação acompanha a visualização: CSV, HTML ou a topologia em PNG, JPG ou HTML com SVG","Экспорт соответствует виду: CSV, HTML или топология в виде PNG, JPG или HTML с SVG","Görünüme göre dışa aktarma: CSV, HTML veya topoloji PNG, JPG ya da SVG içeren HTML olarak","Експорт відповідає поданню: CSV, HTML або топологія у вигляді PNG, JPG чи HTML з SVG","Xuất dữ liệu theo chế độ xem: CSV, HTML hoặc sơ đồ mạng dưới dạng PNG, JPG hoặc HTML kèm SVG",导出取决于视图：CSV、HTML，或将拓扑导出为 PNG、JPG 或 内含 SVG 的 HTML,匯出依檢視而定：CSV、HTML，或將拓撲圖匯出為 PNG、JPG 或 內含 SVG 的 HTML,"Izvoz glede na pogled: CSV, HTML ali topologija kot PNG, JPG oziroma HTML s SVG","La exportación sigue la vista: CSV, HTML, o la topología como PNG, JPG o HTML con SVG","Exporten följer vyn: CSV, HTML eller topologin som PNG, JPG eller HTML med SVG ","보기에 맞춘 내보내기: CSV, HTML, 또는 PNG, JPG, SVG 포함 HTML 토폴로지",يتبع التصدير العرض الحالي: CSV أو HTML أو المخطط بصيغة PNG أو JPG أو HTML مع SVG,"הייצוא עוקב אחרי התצוגה: CSV, HTML, או הטופולוגיה כ-PNG, JPG או HTML עם SVG",خروجی از نما پیروی می‌کند: CSV، HTML، یا توپولوژی به‌صورت PNG، JPG یا HTML با SVG,برآمد منظر کے مطابق: CSV، HTML، یا ٹاپولوجی بطور PNG، JPG یا SVG والا HTML,"निर्यात दृश्य के अनुसार: CSV, HTML, या टोपोलॉजी PNG, JPG या SVG वाले HTML के रूप में","Ekspor mengikuti tampilan: CSV, HTML, atau topologi sebagai PNG, JPG, atau HTML dengan SVG"
 ProductFeatures9,Text,"KillerSpeed, device diagnostics and traceroute without leaving the app","অ্যাপ ছেড়ে না গিয়ে স্পিড টেস্ট, ডিভাইস ডায়াগনস্টিকস ও ট্রেসরুট","Test rychlosti, diagnostika zařízení a traceroute bez opuštění aplikace","Geschwindigkeitstest, Gerätediagnose und Traceroute, ohne die App zu verlassen","Test de vitesse, diagnostic d'appareil et traceroute sans quitter l'application","Sebességteszt, eszközdiagnosztika és traceroute az alkalmazás elhagyása nélkül","Test di velocità, diagnostica dei dispositivi e traceroute senza uscire dall'app",アプリを離れずに実行できる速度テスト、デバイス診断、traceroute,"Қолданбадан шықпай-ақ жылдамдық сынағы, құрылғы диагностикасы және traceroute","KillerSpeed, enhetsdiagnostikk og traceroute uten å forlate appen","Test szybkości, diagnostyka urządzeń i traceroute bez opuszczania aplikacji","KillerSpeed, diagnóstico de dispositivos e traceroute sem sair do aplicativo","Тест скорости, диагностика устройства и трассировка маршрута, не выходя из приложения","Uygulamadan çıkmadan hız testi, cihaz tanılaması ve traceroute","Тест швидкості, діагностика пристрою й трасування маршруту, не виходячи із застосунку","KillerSpeed, chẩn đoán thiết bị và traceroute mà không cần rời khỏi ứng dụng",无需离开应用即可进行速度测试、设备诊断和 traceroute,不必離開應用程式即可執行速度測試、裝置診斷與 traceroute,"KillerSpeed, diagnostika naprav in sledenje poti znotraj programa","KillerSpeed, diagnóstico de dispositivos y traceroute sin salir de la aplicación","KillerSpeed, enhetsdiagnostik och traceroute utan att lämna appen ","앱을 떠나지 않고 KillerSpeed, 장치 진단, traceroute",KillerSpeed وتشخيص الأجهزة وتتبّع المسار دون مغادرة التطبيق,"KillerSpeed, אבחון מכשירים ו-traceroute בלי לצאת מהיישום",KillerSpeed، عیب‌یابی دستگاه و traceroute بدون خروج از برنامه,ایپ چھوڑے بغیر KillerSpeed، ڈیوائس کی تشخیص اور ٹریس روٹ,"ऐप छोड़े बिना KillerSpeed, डिवाइस डायग्नोस्टिक्स और ट्रेसरूट","KillerSpeed, diagnostik perangkat, dan traceroute tanpa keluar dari aplikasi"
 ProductFeatures10,Text,"Headless command line for scripts, scheduled tasks and RMM","স্ক্রিপ্ট, শিডিউল করা টাস্ক এবং RMM-এর জন্য হেডলেস কমান্ড লাইন","Příkazový řádek bez okna pro skripty, naplánované úlohy a RMM","Fensterlose Befehlszeile für Skripte, geplante Aufgaben und RMM","Ligne de commande sans fenêtre pour les scripts, les tâches planifiées et le RMM","Fej nélküli parancssor szkriptekhez, ütemezett feladatokhoz és RMM-hez","Riga di comando senza interfaccia per script, attività pianificate e RMM",スクリプト、スケジュールされたタスク、RMM 向けのヘッドレスコマンドライン,"Сценарийлерге, жоспарланған тапсырмаларға және RMM жүйелеріне арналған терезесіз пәрмен жолы","Hodeløs kommandolinje for skript, planlagte oppgaver og RMM","Wiersz poleceń bez okna do skryptów, zaplanowanych zadań i RMM","Linha de comando sem janela para scripts, tarefas agendadas e RMM","Безоконный режим командной строки для скриптов, планировщика задач и RMM","Betikler, zamanlanmış görevler ve RMM için penceresiz komut satırı","Безвіконний режим командного рядка для скриптів, планувальника завдань і RMM","Dòng lệnh không giao diện cho script, nhiệm vụ theo lịch và RMM",无窗口命令行，适用于脚本、计划任务与 RMM,無視窗命令列，適用於指令碼、排程工作與 RMM,"Ukazna vrstica brez okna za skripte, načrtovana opravila in RMM","Línea de comandos sin interfaz gráfica para scripts, tareas programadas y RMM","Kommandorad utan fönster för skript, schemalagda uppgifter och RMM ","스크립트, 예약 작업, RMM을 위한 헤드리스 명령줄",سطر أوامر بلا واجهة للنصوص البرمجية والمهام المجدولة وRMM,"שורת פקודה ללא ממשק לסקריפטים, משימות מתוזמנות ו-RMM",خط فرمان بدون رابط برای اسکریپت‌ها، وظایف زمان‌بندی‌شده و RMM,اسکرپٹس، شیڈیولڈ ٹاسکس اور RMM کے لیے ہیڈ لیس کمانڈ لائن,"स्क्रिप्ट, शेड्यूल्ड टास्क और RMM के लिए हेडलेस कमांड लाइन","Baris perintah headless untuk skrip, tugas terjadwal, dan RMM"
