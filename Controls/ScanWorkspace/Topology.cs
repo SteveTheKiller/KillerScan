@@ -84,7 +84,7 @@ namespace KillerScan.Controls
             PrepareTopologyCard();
             UpdateTopologyOrderUi();
             menu.PlacementTarget = TopologyOrderButton;
-            menu.ClearValue(ContextMenu.PlacementRectangleProperty);
+            ScanCards.ForgetPoint(menu);
             menu.Placement =
                 System.Windows.Controls.Primitives.PlacementMode.Top;
             menu.IsOpen = true;
@@ -430,7 +430,7 @@ namespace KillerScan.Controls
 
         private void AddNetworkNode(double x, double y)
         {
-            string subnet = string.IsNullOrWhiteSpace(ActiveSubnet) ? SubnetInput.Text : ActiveSubnet;
+            string subnet = string.IsNullOrWhiteSpace(ActiveSubnet) ? Targets : ActiveSubnet;
             AddNode(x, y, Loc("Str_Topology_Network"), subnet, "PrimaryBrush", null);
         }
 

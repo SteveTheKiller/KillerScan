@@ -233,11 +233,12 @@ namespace KillerScan.Controls
             if (key == Key.Apps && modifiers == ModifierKeys.None || key == Key.F10 && modifiers == ModifierKeys.Shift)
             {
                 var grid = VisibleGrid;
-                PrepareHistoryCard(grid.ContextMenu, grid);
+                if (grid.ContextMenu is not ContextMenu card) return false;
+                PrepareHistoryCard(card, grid);
                 var target = (grid.SelectedItem == null ? null : grid.ItemContainerGenerator.ContainerFromItem(grid.SelectedItem)) as UIElement ?? grid;
-                grid.ContextMenu.PlacementTarget = target;
-                grid.ContextMenu.Placement = PlacementMode.Bottom;
-                grid.ContextMenu.IsOpen = true;
+                card.PlacementTarget = target;
+                card.Placement = PlacementMode.Bottom;
+                card.IsOpen = true;
                 return true;
             }
             // Archived addresses never dispatch live device or export commands to the hidden scan.

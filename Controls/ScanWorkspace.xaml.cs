@@ -39,7 +39,8 @@ namespace KillerScan.Controls
         internal ScanSession Session => _active;
         internal ScanOptions Options => _active.Options;
         public NetworkDevice? SelectedDevice => GetSelectedDevice();
-        public string Targets { get => SubnetInput.Text; set => SubnetInput.Text = value; }
+        // An empty box or line has no text at all on Linux.
+        public string Targets { get => SubnetInput.Text ?? string.Empty; set => SubnetInput.Text = value; }
         public bool IsScanning => _active.IsScanning || _rescanCts != null;
 
         /// <summary>Set when a scan runs to completion, cleared when one starts or is stopped.</summary>
@@ -55,12 +56,15 @@ namespace KillerScan.Controls
             : _scanCompleted ? ScanIndicator.Complete
             : ScanIndicator.Idle;
         public string View => _showTopology ? "topology" : _showServices ? "services" : "devices";
-        public string Status => StatusText.Text;
+        public string Status => StatusText.Text ?? string.Empty;
         /// <summary>The devices from the last scan, for the shell's status tooltip.</summary>
         internal IReadOnlyList<NetworkDevice> ScannedDevices => _active.Devices;
         public double Progress => ScanProgress.Value;
         public bool IsProgressVisible => ScanProgress.Visibility == Visibility.Visible;
-        public ScanWorkspace(string initialTarget = "", bool demo = false)
+        // XAML can only make a control that has a constructor without arguments.
+        public ScanWorkspace() : this("") { }
+
+        public ScanWorkspace(string initialTarget, bool demo = false)
             : this(initialTarget, demo, new NetworkScanner()) { }
 
         internal ScanWorkspace(string initialTarget, bool demo, NetworkScanner scanner)
@@ -73,7 +77,7 @@ namespace KillerScan.Controls
             ProgressVisibilityDescriptor.AddValueChanged(ScanProgress, NotifyFooterChanged);
             PopulateNetworkInfo();
             if (!string.IsNullOrWhiteSpace(initialTarget)) SubnetInput.Text = initialTarget;
-            _active = new ScanSession(SubnetInput.Text, scanner)
+            _active = new ScanSession(Targets, scanner)
             { Status = string.Format(Loc("Str_Status_Ready"), OuiLookup.Count.ToString("N0")) };
             WireSession(_active);
             ApplyLocationHooks();
@@ -146,8 +150,7 @@ namespace KillerScan.Controls
         public void DeepScan() { if (!_disposed) DeepScanAll_Click(this, new RoutedEventArgs()); }
         private void FitToolbarInputs()
         {
-            if (ScanToolbar.ActualWidth <= 0) return;
-            var row = (Panel)SubnetInput.Parent;
+            if (ScanToolbar.ActualWidth <= 0 || SubnetInput.Parent is not Panel row) return;
             double fixedWidth = row.Children.OfType<FrameworkElement>()
                 .Where(c => c != SubnetInput && c != FilterBox && c.Visibility == Visibility.Visible)
                 .Sum(c => c.DesiredSize.Width);
@@ -161,7 +164,7 @@ namespace KillerScan.Controls
         public void FocusTargets() { SubnetInput.Focus(); SubnetInput.SelectAll(); }
         internal FrameworkElement DetachToolbar()
         {
-            ((Panel)ScanToolbar.Parent).Children.Remove(ScanToolbar);
+            if (ScanToolbar.Parent is Panel home) home.Children.Remove(ScanToolbar);
             return ScanToolbar;
         }
         public void FocusFilter()

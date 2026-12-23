@@ -204,11 +204,11 @@ namespace KillerScan.Controls
         private void UpdateTopologyTabStop()
         {
             var nodes = TopologyCanvas.Children.OfType<Border>().Where(b => b.Tag is NetworkDevice).ToList();
-            var current = nodes.FirstOrDefault(b => ((NetworkDevice)b.Tag).IpAddress == _topologyFocusIp) ?? nodes.FirstOrDefault();
+            var current = nodes.FirstOrDefault(b => b.Tag is NetworkDevice device && device.IpAddress == _topologyFocusIp) ?? nodes.FirstOrDefault();
             foreach (var node in nodes) KeyboardNavigation.SetIsTabStop(node, node == current);
         }
 
-        private void TopologyNode_KeyDown(object sender, KeyEventArgs e)
+        private void TopologyNode_KeyDown(object? sender, KeyEventArgs e)
         {
             if (sender is not Border { Tag: NetworkDevice device } border) return;
             var modifiers = CurrentModifiers;

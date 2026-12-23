@@ -51,11 +51,11 @@ namespace KillerScan.Controls
 
         internal FrameworkElement DetachSummary()
         {
-            ((Panel)HistoryDetails.Parent).Children.Remove(HistoryDetails);
+            if (HistoryDetails.Parent is Panel home) home.Children.Remove(HistoryDetails);
             return HistoryDetails;
         }
 
-        internal void UseTableHeaderStyle(Style style)
+        internal void UseTableHeaderStyle(Style? style)
         {
             HistoryChangesGrid.ColumnHeaderStyle = style;
             HistoryAllGrid.ColumnHeaderStyle = style;
@@ -132,46 +132,48 @@ namespace KillerScan.Controls
                 : string.Format(Loc("Str_History_Summary"), comparison!.Added.Count,
                     comparison.Removed.Count, comparison.Changed.Count);
         }
+    }
 
-        private sealed class HistoryChangeRow
+    /// <summary>One device in the changes table. Not inside the page's class, because the Linux build's bindings have to name it.</summary>
+    internal sealed class HistoryChangeRow
+    {
+        public string Change { get; init; } = string.Empty;
+        public string Name { get; init; } = string.Empty;
+        public HistoricalDevice Device { get; init; } = new();
+        public string IpAddress { get; init; } = string.Empty;
+        public string DeviceType { get; init; } = string.Empty;
+
+        public static HistoryChangeRow From(string change, HistoricalDevice device) => new()
         {
-            public string Change { get; init; } = string.Empty;
-            public string Name { get; init; } = string.Empty;
-            public HistoricalDevice Device { get; init; } = new();
-            public string IpAddress { get; init; } = string.Empty;
-            public string DeviceType { get; init; } = string.Empty;
+            Device = device,
+            Change = change,
+            Name = string.IsNullOrWhiteSpace(device.Hostname) ? device.MacAddress : device.Hostname,
+            IpAddress = device.IpAddress,
+            DeviceType = DeviceTypeConverter.Display(device.DeviceType)
+        };
+    }
 
-            public static HistoryChangeRow From(string change, HistoricalDevice device) => new()
-            {
-                Device = device,
-                Change = change,
-                Name = string.IsNullOrWhiteSpace(device.Hostname) ? device.MacAddress : device.Hostname,
-                IpAddress = device.IpAddress,
-                DeviceType = DeviceTypeConverter.Display(device.DeviceType)
-            };
-        }
+    /// <summary>One device in the table of everything a saved scan found.</summary>
+    internal sealed class HistoryDeviceRow
+    {
+        public HistoricalDevice Device { get; init; } = new();
+        public string IpAddress { get; init; } = string.Empty;
+        public string Name { get; init; } = string.Empty;
+        public string MacAddress { get; init; } = string.Empty;
+        public string Vendor { get; init; } = string.Empty;
+        public string DeviceType { get; init; } = string.Empty;
+        public string Ports { get; init; } = string.Empty;
 
-        private sealed class HistoryDeviceRow
+        public static HistoryDeviceRow From(HistoricalDevice device) => new()
         {
-            public HistoricalDevice Device { get; init; } = new();
-            public string IpAddress { get; init; } = string.Empty;
-            public string Name { get; init; } = string.Empty;
-            public string MacAddress { get; init; } = string.Empty;
-            public string Vendor { get; init; } = string.Empty;
-            public string DeviceType { get; init; } = string.Empty;
-            public string Ports { get; init; } = string.Empty;
-
-            public static HistoryDeviceRow From(HistoricalDevice device) => new()
-            {
-                Device = device,
-                IpAddress = device.IpAddress,
-                Name = device.Hostname,
-                MacAddress = device.MacAddress,
-                Vendor = device.Vendor,
-                DeviceType = DeviceTypeConverter.Display(device.DeviceType),
-                // A dash rather than an empty cell: nothing open is a finding, not missing data.
-                Ports = device.OpenPorts.Count == 0 ? "-" : string.Join(", ", device.OpenPorts)
-            };
-        }
+            Device = device,
+            IpAddress = device.IpAddress,
+            Name = device.Hostname,
+            MacAddress = device.MacAddress,
+            Vendor = device.Vendor,
+            DeviceType = DeviceTypeConverter.Display(device.DeviceType),
+            // A dash rather than an empty cell: nothing open is a finding, not missing data.
+            Ports = device.OpenPorts.Count == 0 ? "-" : string.Join(", ", device.OpenPorts)
+        };
     }
 }

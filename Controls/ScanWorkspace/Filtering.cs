@@ -7,10 +7,10 @@ namespace KillerScan.Controls
 {
     public partial class ScanWorkspace
     {
-        private void FilterInput_TextChanged(object sender, TextChangedEventArgs e)
+        private void FilterInput_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_filteredView == null) return;
-            string filter = FilterInput.Text.Trim().ToLowerInvariant();
+            string filter = (FilterInput.Text ?? string.Empty).Trim().ToLowerInvariant();
             FilterToggleButton.SetResourceReference(Control.ForegroundProperty,
                 filter.Length > 0 ? "PrimaryBrush" : "TextBrush");
             FilterToggleButton.FontWeight = filter.Length > 0
@@ -50,7 +50,7 @@ namespace KillerScan.Controls
                 DeviceCount.Text = string.Empty;
                 return;
             }
-            string flt = FilterInput?.Text.Trim() ?? "";
+            string flt = FilterInput?.Text?.Trim() ?? "";
             string tail;
             if (!string.IsNullOrEmpty(flt) && _filteredView != null)
             {

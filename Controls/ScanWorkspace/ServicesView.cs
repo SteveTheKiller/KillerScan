@@ -37,50 +37,52 @@ namespace KillerScan.Controls
                 ServicesGrid.SelectedItems.Add(row);
         }
 
-        private sealed class ServiceRow
+    }
+
+    /// <summary>One open port in the Services table. Not inside the page's class, because the Linux build's bindings have to name it.</summary>
+    internal sealed class ServiceRow
+    {
+        private static readonly Dictionary<int, string> Names = new()
         {
-            private static readonly Dictionary<int, string> Names = new()
-            {
-                [21] = "FTP", [22] = "SSH", [23] = "Telnet", [53] = "DNS", [80] = "HTTP",
-                [88] = "Kerberos", [135] = "Windows RPC", [139] = "NetBIOS", [389] = "LDAP",
-                [443] = "HTTPS", [445] = "SMB", [464] = "Kerberos", [515] = "LPR",
-                [548] = "AFP", [554] = "RTSP", [631] = "IPP", [636] = "LDAPS", [902] = "VMware",
-                [1883] = "MQTT", [2179] = "Hyper-V", [3268] = "AD Global Catalog",
-                [3269] = "AD Global Catalog TLS", [3389] = "RDP", [5000] = "Synology DSM",
-                [5001] = "Synology DSM HTTPS", [5353] = "mDNS", [5357] = "WSD", [8006] = "Proxmox",
-                [8080] = "HTTP Alternate", [8123] = "Home Assistant", [8443] = "HTTPS Alternate",
-                [8883] = "MQTT TLS", [9100] = "Raw Printing", [32400] = "Plex", [62078] = "Apple Sync"
-            };
+            [21] = "FTP", [22] = "SSH", [23] = "Telnet", [53] = "DNS", [80] = "HTTP",
+            [88] = "Kerberos", [135] = "Windows RPC", [139] = "NetBIOS", [389] = "LDAP",
+            [443] = "HTTPS", [445] = "SMB", [464] = "Kerberos", [515] = "LPR",
+            [548] = "AFP", [554] = "RTSP", [631] = "IPP", [636] = "LDAPS", [902] = "VMware",
+            [1883] = "MQTT", [2179] = "Hyper-V", [3268] = "AD Global Catalog",
+            [3269] = "AD Global Catalog TLS", [3389] = "RDP", [5000] = "Synology DSM",
+            [5001] = "Synology DSM HTTPS", [5353] = "mDNS", [5357] = "WSD", [8006] = "Proxmox",
+            [8080] = "HTTP Alternate", [8123] = "Home Assistant", [8443] = "HTTPS Alternate",
+            [8883] = "MQTT TLS", [9100] = "Raw Printing", [32400] = "Plex", [62078] = "Apple Sync"
+        };
 
-            public string Service { get; init; } = string.Empty;
-            public int Port { get; init; }
-            public string DeviceName { get; init; } = string.Empty;
-            public string Hostname { get; init; } = string.Empty;
-            public string IpAddress { get; init; } = string.Empty;
-            /// <summary>
-            /// The raw type, named to match <see cref="NetworkDevice.DeviceType"/> so both grids
-            /// can share one cell template: the color triggers match on these English keys, and
-            /// the template does its own localization on the way to the screen.
-            /// </summary>
-            public string DeviceType { get; init; } = string.Empty;
-            /// <summary>The localized type, for the CSV export, which writes what you can read.</summary>
-            public string DeviceTypeDisplay { get; init; } = string.Empty;
-            public uint IpSortKey { get; init; }
-            /// <summary>Where Open in Browser goes for this port, or null when it is not a web port.</summary>
-            public string? WebAddress { get; init; }
+        public string Service { get; init; } = string.Empty;
+        public int Port { get; init; }
+        public string DeviceName { get; init; } = string.Empty;
+        public string Hostname { get; init; } = string.Empty;
+        public string IpAddress { get; init; } = string.Empty;
+        /// <summary>
+        /// The raw type, named to match <see cref="NetworkDevice.DeviceType"/> so both grids
+        /// can share one cell template: the color triggers match on these English keys, and
+        /// the template does its own localization on the way to the screen.
+        /// </summary>
+        public string DeviceType { get; init; } = string.Empty;
+        /// <summary>The localized type, for the CSV export, which writes what you can read.</summary>
+        public string DeviceTypeDisplay { get; init; } = string.Empty;
+        public uint IpSortKey { get; init; }
+        /// <summary>Where Open in Browser goes for this port, or null when it is not a web port.</summary>
+        public string? WebAddress { get; init; }
 
-            public static ServiceRow From(NetworkDevice device, int port) => new()
-            {
-                WebAddress = BrowserAddress(device, port),
-                Service = Names.TryGetValue(port, out string? name) ? name : $"TCP {port}",
-                Port = port,
-                DeviceName = string.IsNullOrWhiteSpace(device.Hostname) ? device.MacAddress : device.Hostname,
-                Hostname = device.Hostname,
-                IpAddress = device.IpAddress,
-                DeviceType = device.DeviceType,
-                DeviceTypeDisplay = Controls.DeviceTypeConverter.Display(device.DeviceType),
-                IpSortKey = device.IpSortKey
-            };
-        }
+        public static ServiceRow From(NetworkDevice device, int port) => new()
+        {
+            WebAddress = ScanWorkspace.BrowserAddress(device, port),
+            Service = Names.TryGetValue(port, out string? name) ? name : $"TCP {port}",
+            Port = port,
+            DeviceName = string.IsNullOrWhiteSpace(device.Hostname) ? device.MacAddress : device.Hostname,
+            Hostname = device.Hostname,
+            IpAddress = device.IpAddress,
+            DeviceType = device.DeviceType,
+            DeviceTypeDisplay = DeviceTypeConverter.Display(device.DeviceType),
+            IpSortKey = device.IpSortKey
+        };
     }
 }

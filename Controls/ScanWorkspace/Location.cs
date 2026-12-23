@@ -632,7 +632,7 @@ namespace KillerScan.Controls
                 Loc("Str_Btn_Cancel"), Loc("Str_Loc_ExportUsernames"), false) { Owner = Window.GetWindow(this) };
             choice.ShowDialog();
             if (!choice.Confirmed) return;
-            bool usernames = ((CheckBox)choice.FindName("Check1")).IsChecked == true;
+            bool usernames = choice.Check1Checked;
             var dialog = new FileDialog(FileDialogMode.Save)
             {
                 Filter = Loc("Str_Loc_FileFilter") + "|*" + LocationTransfer.Extension,

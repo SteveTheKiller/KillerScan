@@ -144,7 +144,7 @@ namespace KillerScan.Controls
                    .Append("\" stroke=\"").Append(Hex(line.Stroke, "#808080"))
                    .Append("\" stroke-width=\"").Append(line.StrokeThickness.ToString("0.##", ci))
                    .Append("\" stroke-dasharray=\"")
-                   .Append(string.Join(" ", line.StrokeDashArray.Select(dash => (dash * line.StrokeThickness).ToString("0.##", ci))))
+                   .Append(string.Join(" ", (line.StrokeDashArray ?? []).Select(dash => (dash * line.StrokeThickness).ToString("0.##", ci))))
                    .Append("\" opacity=\"")
                    .Append(line.Opacity.ToString("0.##", ci)).Append("\"/>\n");
                 // Curved links draw as a solid curve over their hidden straight line (TopologyLinks.cs).

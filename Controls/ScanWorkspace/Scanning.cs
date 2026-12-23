@@ -162,7 +162,7 @@ namespace KillerScan.Controls
                 if (!_disposed && !completed) LeaveDeletedLocation();
                 if (!_disposed)
                 {
-                    _active.Status = StatusText.Text;
+                    _active.Status = Status;
                     ScanBtn.Content = Loc("Str_Btn_Scan");
                     ScanProgress.Visibility = Visibility.Collapsed;
                     UpdateExportButtonAvailability();

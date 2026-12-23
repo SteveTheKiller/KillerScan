@@ -50,8 +50,7 @@ namespace KillerScan.Controls
             var tooltip = new TextBlock();
             var caption = new Run();
             caption.SetResourceReference(Run.TextProperty, "Str_TT_Export");
-            tooltip.Inlines.Add(caption);
-            tooltip.Inlines.Add(" (" + shortcuts + ")");
+            if (tooltip.Inlines is { } words) { words.Add(caption); words.Add(" (" + shortcuts + ")"); }
             ExportButton.ToolTip = tooltip;
         }
 

@@ -140,7 +140,7 @@ namespace KillerScan.Controls
             _ => ""
         };
 
-        private void TopologySetting_Click(object sender, RoutedEventArgs e)
+        private void TopologySetting_Click(object? sender, RoutedEventArgs e)
         {
             if (sender is not MenuItem { Tag: string tag }) return;
             if (tag == "Links")
@@ -203,7 +203,7 @@ namespace KillerScan.Controls
             TopologyCanvas.Focus();
             UpdateTopologyOrderUi();
             PrepareTopologyCard();
-            var menu = (ContextMenu)TopologyOrderButton.ContextMenu;
+            if (TopologyOrderButton.ContextMenu is not ContextMenu menu) return;
             menu.PlacementTarget = TopologyScrollViewer;
             menu.PlacementRectangle = new Rect(e.GetPosition(TopologyScrollViewer), new Size());
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.RelativePoint;

@@ -149,11 +149,11 @@ namespace KillerScan.Controls
             }
             if (key == Key.Apps && modifiers == ModifierKeys.None || key == Key.F10 && modifiers == ModifierKeys.Shift)
             {
-                ServicesGrid_ContextMenuOpening(ServicesGrid, null!);
-                ServicesGrid.ContextMenu.PlacementTarget = (ServicesGrid.SelectedItem == null ? null :
+                PrepareServiceCard();
+                ServiceCard.PlacementTarget = (ServicesGrid.SelectedItem == null ? null :
                     ServicesGrid.ItemContainerGenerator.ContainerFromItem(ServicesGrid.SelectedItem)) as UIElement ?? ServicesGrid;
-                ServicesGrid.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-                ServicesGrid.ContextMenu.IsOpen = true; return true;
+                ServiceCard.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                ServiceCard.IsOpen = true; return true;
             }
             return false;
         }

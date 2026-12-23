@@ -211,7 +211,7 @@ namespace KillerScan.Controls
             ScanProgress.Visibility = Visibility.Collapsed;
             RefreshDeviceCount();
             UpdateDeepScanButton();
-            _active.Status = StatusText.Text;
+            _active.Status = Status;
             StateChanged?.Invoke(this, EventArgs.Empty);
         }
     }

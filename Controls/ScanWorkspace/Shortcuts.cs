@@ -70,21 +70,21 @@ namespace KillerScan.Controls
             if (!text && _showServices && HandleServiceShortcut(key, modifiers)) { e.Handled = true; return; }
             if (!text && ((key == Key.Apps && modifiers == ModifierKeys.None) || (key == Key.F10 && modifiers == ModifierKeys.Shift)))
             {
-                if (_showTopology && SelectedDevice == null)
+                if (_showTopology && SelectedDevice == null && TopologyOrderButton.ContextMenu is ContextMenu topology)
                 {
                     UpdateTopologyOrderUi();
                     PrepareTopologyCard();
-                    TopologyOrderButton.ContextMenu.PlacementTarget = TopologyCanvas;
-                    TopologyOrderButton.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-                    ((ContextMenu)TopologyOrderButton.ContextMenu).IsOpen = true; e.Handled = true; return;
+                    topology.PlacementTarget = TopologyCanvas;
+                    topology.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                    topology.IsOpen = true; e.Handled = true; return;
                 }
                 PrepareDeviceContextMenu();
                 UIElement? target = _showTopology
                     ? TopologyCanvas.Children.OfType<Border>().FirstOrDefault(border => ReferenceEquals(border.Tag, SelectedDevice))
                     : (ResultsGrid.SelectedItem == null ? null : ResultsGrid.ItemContainerGenerator.ContainerFromItem(ResultsGrid.SelectedItem)) as UIElement;
-                ResultsGrid.ContextMenu.PlacementTarget = target ?? (_showTopology ? (UIElement)TopologyCanvas : ResultsGrid);
-                ResultsGrid.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-                ResultsGrid.ContextMenu.IsOpen = true; e.Handled = true; return;
+                DeviceCard.PlacementTarget = target ?? (_showTopology ? (UIElement)TopologyCanvas : ResultsGrid);
+                DeviceCard.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                DeviceCard.IsOpen = true; e.Handled = true; return;
             }
             if (!text && modifiers == ModifierKeys.None && key == Key.F2) action = () => RenameDevice_Click(this, new RoutedEventArgs());
             else if (!text && modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.B) action = () => TrustDevice_Click(this, new RoutedEventArgs());

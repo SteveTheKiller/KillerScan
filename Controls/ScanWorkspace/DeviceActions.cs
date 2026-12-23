@@ -78,7 +78,7 @@ namespace KillerScan.Controls
         {
             if (sender is not MenuItem parent) return;
             var d = GetSelectedDevice();
-            foreach (object o in parent.Items)
+            foreach (object? o in parent.Items)
             {
                 if (o is not MenuItem mi || mi.Tag is not string type) continue;
                 mi.IsChecked = d != null &&

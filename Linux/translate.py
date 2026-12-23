@@ -4,7 +4,7 @@ import os, re, sys
 sys.dont_write_bytecode=True
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'Kit'))
 import wpf2ava as w
-w.configure(namespaces='xmlns:e="using:KillerScan.Engine"',row='e:NetworkDevice',late_bound={'ServicesGrid'},own_hints={'FilterPlaceholder'},
+w.configure(namespaces='xmlns:e="using:KillerScan.Engine"',row='e:NetworkDevice',own_hints={'FilterPlaceholder'},
  rows={'HistoryList':'svc:ScanHistoryEntry','LocationsList':'local:LocationRow','WatchCardTemplate':'controls:WatchCard','{Binding Checks}':'controls:CheckRow','{Binding Events}':'controls:CardEvent'})
 CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox',
  'PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell',
@@ -12,13 +12,20 @@ CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','O
  'ToolbarButton','CheckBox','RadioButton','ThemeRadio','ThemeCheck','AccentDot','PanelMenuItem','DialogCard','Card','DangerRed','WarningAmber','InfoBlue',
  'ScrollCueBase','ScrollTopCue','ScrollBottomCueBrush','ScrollBottomCue','ScrollLeftCueBrush','ScrollLeftCue','ScrollRightCue'}
 APP={'PaneBevelOverlay','ThemedDataGridColumnHeader','ViewTabButton','CardChip','LinkButton','ViewToolbarButton'}
+def rows_are(body,table,row):
+    """Says what a table's rows are in the cell templates written inside it, so their bindings are compiled."""
+    at=body.index('x:Name="%s"'%table); end=body.index('</c:SharedDataGrid>',at); w.hand['typed table']+=1
+    return body[:at]+body[at:end].replace('<DataTemplate>','<DataTemplate x:DataType="controls:%s">'%row)+body[end:]
 def devices():
     p='Controls/ScanWorkspace'; body=w.control(w.begin(p))
-    # Services rows are another type than devices, so the two pieces both tables share get a late-bound twin there.
+    # Services rows are another type than devices, so the two pieces both tables share get a twin for that type.
     for key in('DeviceTypeCell','DeviceTypeCellStyle'):
         piece=re.search(r'      <(\w+) x:Key="%s".*?\n      </\1>\n'%key,body,re.S).group(0)
-        twin=re.sub(r'\{Binding (DeviceType\w*)',r'{ReflectionBinding \1',piece.replace(key,key.replace('Device','Service'),1).replace(' x:DataType="e:NetworkDevice"','',1)); body=body.replace(piece,piece+twin,1); w.hand['late-bound twin']+=1
+        twin=piece.replace(key,key.replace('Device','Service'),1).replace('x:DataType="e:NetworkDevice"','x:DataType="controls:ServiceRow"',1)
+        if 'controls:ServiceRow' not in twin: raise SystemExit('translate: %s does not say what its rows are'%key)
+        body=body.replace(piece,piece+twin,1); w.hand['twin for services']+=1
     at=body.index('x:Name="ServicesGrid"'); body=body[:at]+body[at:].replace('{StaticResource DeviceTypeCell','{StaticResource ServiceTypeCell')
+    body=rows_are(body,'ServicesGrid','ServiceRow')
     w.write(p+'.axaml',body); w.hooks(p,'KillerScan.Controls','ScanWorkspace')
 def history():
     p='Controls/HistoryWorkspace'; e=w.begin(p)
@@ -26,8 +33,7 @@ def history():
     face=e.ownerDocument.createElement('Border')
     for k in('Background','controls:ThemeMotif.Part','controls:ThemeMotif.BaseBrush'): face.setAttribute(k,e.getAttribute(k)); e.removeAttribute(k)
     content=w.kids(e)[-1]; e.replaceChild(face,content); face.appendChild(content)
-    # Its rows are private classes, which a compiled binding cannot name.
-    w.write(p+'.axaml',re.sub(r'\{Binding (Change|Name|IpAddress|DeviceType|MacAddress|Vendor|Ports)\b',r'{ReflectionBinding \1',w.control(e))); w.hand['late-bound columns']+=1
+    w.write(p+'.axaml',rows_are(rows_are(w.control(e),'HistoryChangesGrid','HistoryChangeRow'),'HistoryAllGrid','HistoryDeviceRow'))
     w.hooks(p,'KillerScan.Controls','HistoryWorkspace',True)
 def watch():
     p='Controls/NetworkToolsWindow'; e=w.begin(p)
