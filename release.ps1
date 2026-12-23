@@ -1,689 +1,281 @@
-# release.ps1 - KillerScan release workflow
-# Builds, signs (Certum via SimplySign, family convention), refreshes the landing page,
-# tags, and publishes a GitHub release.
-# Compatible with Windows PowerShell 5.1 and PowerShell 7.
+#Requires -Version 7
+# release.ps1 - releases the KillerScan version named in KillerScan.csproj.
 #
-# Usage:
-#   .\release.ps1              # full release for the version in the csproj
-#   .\release.ps1 -DryRun      # everything except the site push, tag push and gh release
-#   .\release.ps1 -SkipSign    # unsigned dry run; never push, tag or publish
+#   .\release.ps1                      # the release
+#   .\release.ps1 -DryRun              # a rehearsal: everything up to step 9, signed
+#   .\release.ps1 -DryRun -SkipSign    # the same without signing
 #
-# The MAC vendor list is not refreshed here. build\refresh-oui.ps1 does that before the final
-# test.ps1, so the list that ships is the one that was tested.
+# The steps, their messages, the signing and the publishing come from build\kit\ReleaseSteps.ps1, which is the same in
+# every Killer app. This file holds what only KillerScan needs. Everything has to be committed and on origin first, and
+# nothing leaves this PC before step 10.
 #
-# Chocolatey is NOT pushed from here. .github/workflows/chocolatey-release.yml fires on
-# "release: published", checks the exe against SHA256SUMS.txt and its signature, then packs and
-# pushes; a second push from here would fail on the version it already published.
+# No tests run here. test.ps1 does that, and step 2 reads the result it saved. The MAC vendor list isn't refreshed here
+# either. build\refresh-oui.ps1 does that before the final test.ps1, so the list that ships is the one that was tested.
 #
-# winget is NOT submitted from here. .github/workflows/winget-release.yml fires on
-# "release: published" and runs komac itself, so doing it here too would double-submit.
-# KillerScan.Engine reaches NuGet the same way: .github/workflows/nuget-engine-release.yml
-# packs and publishes it at this version when the release is published. Step 3 packs it here
-# too, so a packaging error stops the release before anything is tagged.
-#
-# The site is NOT deployed from here either. killerscan.net is a manual Cloudflare Pages
-# drop, so this script rewrites scan-landing/ with the real release facts and commits it;
-# you drag the folder into Cloudflare when you are ready. Committing before the tag is what
-# makes the tag match what the site claims.
+# WinGet, Chocolatey and NuGet are left out on purpose. Their workflows in .github/workflows start by themselves when the
+# release is published, so submitting here too would do it twice.
 
 [CmdletBinding()]
 param(
     [switch]$DryRun,
-    # SHA1 thumbprint of the code-signing cert (40 hex chars). Preferred over CertName.
-    [string]$CertThumbprint = "",
-    # Fallback: CN match in the Windows cert store, as in the other Killer release scripts.
-    [string]$CertName = "Open Source Developer Stephen Riley",
+    # SHA1 thumbprint of the code-signing certificate (40 hex characters). Without it the certificate is found by name.
+    [string]$CertThumbprint = '',
+    [string]$CertName = 'Open Source Developer Stephen Riley',
     [switch]$SkipSign
 )
 
 $ErrorActionPreference = 'Stop'
-
-# Unsigned builds always follow the dry-run path, including its no-write guards.
-if ($SkipSign) {
-    $DryRun = $true
-}
-
 Set-Location -Path $PSScriptRoot
+. (Join-Path $PSScriptRoot 'build\kit\ReleaseSteps.ps1')
 
-function Fail([string]$Message) {
-    Write-Host "ERROR: $Message" -ForegroundColor Red
-    exit 1
-}
+# The pages step 8 rewrites, as Git spells them. A rerun accepts an unpushed docs commit that touches only these.
+$factFiles = 'README.md', 'scan-landing/index.html', 'scan-landing/about.html', 'scan-landing/technical.html', 'scan-landing/help.html'
 
-function Step([string]$Message) {
-    Write-Host ""
-    Write-Host "==> $Message" -ForegroundColor Cyan
-}
-
-# Published numbers, such as the landing page's exe size, read the same whatever region the build
-# machine uses; -f would follow the machine's culture.
+# Published sizes read the same whatever region this PC uses. -f would follow the region.
 function Format-Invariant([string]$Format) {
     return [string]::Format([System.Globalization.CultureInfo]::InvariantCulture, $Format, [object[]]$args)
 }
+function Get-Size([string]$Path) { Format-Invariant '{0:N2} MB' ((Get-Item -LiteralPath $Path).Length / 1MB) }
 
-# Landing-page find/replace that refuses to silently do nothing. If a page's markup changes,
-# a plain -replace leaves the stale value behind and the release can still appear successful.
-# Release facts use this helper so a stale site becomes a hard preflight failure instead.
-function Edit-SiteFact {
-    param(
-        [Parameter(Mandatory)][AllowEmptyString()][string]$Text,
-        [Parameter(Mandatory)][string]$Pattern,
-        [Parameter(Mandatory)][AllowEmptyString()][string]$Replacement,
-        [Parameter(Mandatory)][string]$What
-    )
-    if ($Text -notmatch $Pattern) {
-        Fail "Landing page: could not find $What. The markup changed - update its pattern in release.ps1."
-    }
-    return ($Text -replace $Pattern, $Replacement)
-}
-
-# Resolve the repo's default branch instead of hardcoding it, so the same script works across
-# the Killer family. origin/HEAD is the best hint but it can go stale - it keeps naming a
-# branch that was renamed away - so a candidate is only accepted if it still exists on the
-# remote. Order: whatever origin/HEAD claims, then main, then master.
-function Get-DefaultBranch {
-    $remoteHeads = @(git ls-remote --heads origin 2>$null) |
-        ForEach-Object { ($_ -split '\s+')[-1] -replace '^refs/heads/', '' }
-    if (-not $remoteHeads) { return $null }
-
-    $candidates = @()
-    $originHead = git symbolic-ref --quiet refs/remotes/origin/HEAD 2>$null
-    if ($originHead) { $candidates += (($originHead -replace '^refs/remotes/origin/', '').Trim()) }
-    foreach ($c in @('main', 'master')) { if ($candidates -notcontains $c) { $candidates += $c } }
-
-    foreach ($c in $candidates) {
-        if ($c -and $remoteHeads -contains $c) { return $c }
-    }
-    return $null
-}
-
-# --- 1. Read version from the csproj (single source of truth) ---
-Step "Reading version from KillerScan.csproj"
+# ---------------------------------------------------------------------------------------------------------------------
+Step 1    # Reading the version and options
+Assert-ReleaseOptions -DryRun:$DryRun -SkipSign:$SkipSign
 $csproj = Get-Content -Path 'KillerScan.csproj' -Raw
-if ($csproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') {
-    Fail 'No <Version>x.y.z</Version> found in KillerScan.csproj'
-}
+if ($csproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'KillerScan.csproj has no <Version>x.y.z</Version>.' }
 $Version = $Matches[1]
 $Tag = "v$Version"
-Write-Host "Version: $Version (tag $Tag)"
+if ($csproj -notmatch '<ReleaseDate>([0-9]{4}-[0-9]{2}-[0-9]{2})</ReleaseDate>') { Fail 'KillerScan.csproj has no <ReleaseDate>yyyy-MM-dd</ReleaseDate>.' }
+$projectDate = $Matches[1]
+Write-Host "    KillerScan $Tag"
 
-# --- 2. Preflight: clean tree, on the default branch, up to date, tag free ---
-Step "Preflight checks"
-$defaultBranch = Get-DefaultBranch
-if (-not $defaultBranch) { Fail 'Could not determine the default branch from origin' }
-Write-Host "Default branch: $defaultBranch"
+# ---------------------------------------------------------------------------------------------------------------------
+Step 2    # Quick checks
+$repo = Assert-ReleaseRepository -Version $Version -FactFiles $factFiles
+Assert-TestPass -Repository $PSScriptRoot -Helper (Join-Path $PSScriptRoot 'build\docs-only-tests.ps1') -HowToTest 'Run .\test.ps1 first.'
+if (-not $SkipSign) { Assert-SimplySign }
 
-$branch = (git rev-parse --abbrev-ref HEAD).Trim()
-if ($branch -ne $defaultBranch) { Fail "On branch '$branch', expected $defaultBranch" }
-
-$dirty = git status --porcelain
-if ($dirty) { Fail "Working tree is not clean. Commit or stash first:`n$($dirty -join "`n")" }
-
-git fetch origin $defaultBranch --quiet
-if ($LASTEXITCODE -ne 0) { Fail 'Could not fetch the default branch from origin.' }
-$local = (git rev-parse HEAD).Trim()
-$remote = (git rev-parse "origin/$defaultBranch").Trim()
-if ($local -ne $remote) { Fail "Local $defaultBranch and origin/$defaultBranch differ. Push or pull first." }
-
-$existing = git tag --list $Tag
-if ($existing) { Fail "Tag $Tag already exists" }
-
-$remoteTag = git ls-remote --tags origin $Tag
-if ($remoteTag) { Fail "Tag $Tag already exists on origin" }
-
-# CHANGELOG must have a dated section for this version
-$changelog = Get-Content -Path 'CHANGELOG.md' -Raw
-if ($changelog -match [regex]::Escape("## [$Version] - Unreleased")) {
-    Fail "CHANGELOG.md section [$Version] is still marked Unreleased"
-}
-if ($changelog -notmatch [regex]::Escape("## [$Version]")) {
-    Fail "CHANGELOG.md has no [$Version] section"
-}
-
-# The About card shows <ReleaseDate> beside the version so users can tell how old their
-# build is. It is a hand-edited csproj field, so it silently goes stale unless something
-# checks it - that something is here. It must equal the date on this version's CHANGELOG
-# section, which is the date the release actually goes out.
-if ($csproj -notmatch '<ReleaseDate>([0-9]{4}-[0-9]{2}-[0-9]{2})</ReleaseDate>') {
-    Fail 'No <ReleaseDate>yyyy-MM-dd</ReleaseDate> found in KillerScan.csproj'
-}
-$csprojReleaseDate = $Matches[1]
-if ($changelog -notmatch ('## \[' + [regex]::Escape($Version) + '\] - ([0-9]{4}-[0-9]{2}-[0-9]{2})')) {
-    Fail "CHANGELOG.md section [$Version] has no yyyy-MM-dd date"
-}
-$changelogDate = $Matches[1]
-if ($csprojReleaseDate -ne $changelogDate) {
-    Fail "csproj <ReleaseDate> is $csprojReleaseDate but CHANGELOG [$Version] is dated $changelogDate. Bump the csproj."
-}
-Write-Host "Release date: $csprojReleaseDate"
-
-# Every release also ships the Linux package, so its inputs are checked here, before anything is
-# built. The package reads its version from its own csproj, so a mismatch would ship the wrong number.
+# The Linux packages read their version from their own project, so a mismatch would ship the wrong number.
 $linuxCsproj = Get-Content -Path 'Linux\KillerScan.Linux.csproj' -Raw
-if ($linuxCsproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'No <Version> in Linux\KillerScan.Linux.csproj' }
-if ($Matches[1] -ne $Version) { Fail "Linux\KillerScan.Linux.csproj says $($Matches[1]) but KillerScan.csproj says $Version" }
-if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is needed to build the Linux package.' }
-# The package repository is published after the release is public, so its login and signing key are
-# checked here, where -DryRun sees them, instead of failing after the tag.
-try { & (Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Test-PublishReady.ps1') }
+if ($linuxCsproj -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'Linux\KillerScan.Linux.csproj has no <Version>.' }
+if ($Matches[1] -ne $Version) { Fail "Linux\KillerScan.Linux.csproj says $($Matches[1]), but KillerScan.csproj says $Version." }
+if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is needed to build the Linux packages.' }
+
+# These two publish after the release is public, so their logins and keys are checked now.
+$packageRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt'
+try { & (Join-Path $packageRepo 'Test-PublishReady.ps1') }
 catch { Fail "packages.killertools.net could not be published: $($_.Exception.Message)" }
-
-Write-Host 'Preflight OK'
-
-# The Microsoft Store listing installs the versioned installer the Cloudflare Worker serves from
-# the GitHub release. Check the Store credentials and that no submission is in progress now, so a
-# problem stops the release before anything is built or published.
 $storeScript = Join-Path $PSScriptRoot 'store\Submit-StoreRelease.ps1'
 $storeArgs = @{ ProductId = 'XPDCGDNQ2VX925'; PackageUrl = "https://killerscan.net/store/$Version/KillerScan.exe" }
-& $storeScript @storeArgs -PreflightOnly
+try { & $storeScript @storeArgs -PreflightOnly }
+catch { Fail "The Microsoft Store is not ready for a submission: $($_.Exception.Message)" }
 
-# --- 2b. Punctuation ---
-# No en dashes or em dashes in anything we write, translations included - the KillerNotes rule.
-# The one exclusion is the MAC vendor list, which is third-party data and not KillerScan text. The
-# clean-tree preflight guarantees every other candidate is tracked, so git grep sees the complete set.
-Step "Checking punctuation"
-$dashMatches = @(git grep -n -I -P '[\x{2013}\x{2014}]' -- . ':(exclude)Resources/oui.txt' 2>$null)
-$dashGrepExit = $LASTEXITCODE
-if ($dashGrepExit -notin 0, 1) { Fail "Punctuation scan failed with exit code $dashGrepExit" }
-if ($dashMatches.Count) {
-    Write-Host ($dashMatches -join "`n")
-    Fail "En/em dashes found in $($dashMatches.Count) place(s). Use a single hyphen."
-}
-Write-Host 'Punctuation OK'
+# ---------------------------------------------------------------------------------------------------------------------
+Step 3    # Text and package checks
+$releaseDate = Assert-ReleaseDate -Version $Version -ReleaseDate $projectDate
+$notesFile = Join-Path $env:TEMP "KillerScan-$Version-notes.md"
+Save-ReleaseNotes -Version $Version -Path $notesFile
+# The vendor list is someone else's data and has long dashes in it.
+Assert-NoLongDashes -Exclude 'Resources/oui.txt'
 
-# --- 3. Vulnerable package scan (required at every release) ---
-Step "Scanning for vulnerable packages"
-$auditDirectory = Join-Path (Get-Location).Path 'obj/release-validation'
-$null = New-Item -ItemType Directory -Path $auditDirectory -Force
-$priorErrorPreference = $ErrorActionPreference
-try {
-    $ErrorActionPreference = 'Continue'
+# tests\Release.Tests\DependencyAudit.Tests.ps1 runs this function against made-up reports.
+function Assert-NoVulnerablePackages {
+    $evidence = Join-Path (Get-Location).Path 'obj/release-validation'
+    New-Item -ItemType Directory -Path $evidence -Force | Out-Null
     $restore = dotnet restore KillerScan.sln 2>&1 | Out-String
     $restoreExit = $LASTEXITCODE
-} finally { $ErrorActionPreference = $priorErrorPreference }
-[IO.File]::WriteAllText((Join-Path $auditDirectory 'restore.txt'), $restore)
-if ($restoreExit -ne 0) { Fail "Dependency restore failed with exit $restoreExit. See $auditDirectory/restore.txt" }
-try {
-    $ErrorActionPreference = 'Continue'
+    [IO.File]::WriteAllText((Join-Path $evidence 'restore.txt'), $restore)
+    if ($restoreExit -ne 0) { Fail "The package restore failed with exit $restoreExit. See $evidence/restore.txt" }
+
     $scan = dotnet list KillerScan.sln package --vulnerable --include-transitive --format json 2>&1 | Out-String
     $auditExit = $LASTEXITCODE
-} finally { $ErrorActionPreference = $priorErrorPreference }
-[IO.File]::WriteAllText((Join-Path $auditDirectory 'dependency-audit.json'), $scan)
-Write-Host $scan
-if ($auditExit -ne 0) { Fail "Dependency audit failed with exit $auditExit. See $auditDirectory/dependency-audit.json" }
-try { $audit = $scan | ConvertFrom-Json -ErrorAction Stop }
-catch { Fail "Dependency audit returned malformed JSON. See $auditDirectory/dependency-audit.json" }
-if ($audit.version -ne 1 -or -not $audit.projects -or -not $audit.sources -or $audit.problems) {
-    Fail 'Dependency audit is incomplete or reports an audit problem. Resolve before releasing.'
-}
-$auditedProjects = @($audit.projects | ForEach-Object {
-    if (-not $_.path) { Fail 'Dependency audit contains a project without a path.' }
-    $projectPath = if ([IO.Path]::IsPathRooted($_.path)) { $_.path } else { Join-Path (Get-Location).Path $_.path }
-    [IO.Path]::GetFullPath($projectPath)
-})
-foreach ($required in @('KillerScan.csproj', 'Engine/KillerScan.Engine.csproj')) {
-    if ([IO.Path]::GetFullPath((Join-Path (Get-Location).Path $required)) -notin $auditedProjects) {
-        Fail "Dependency audit omitted $required. Resolve before releasing."
+    [IO.File]::WriteAllText((Join-Path $evidence 'dependency-audit.json'), $scan)
+    if ($auditExit -ne 0) { Fail "The vulnerability audit failed with exit $auditExit. See $evidence/dependency-audit.json" }
+    try { $audit = $scan | ConvertFrom-Json -ErrorAction Stop }
+    catch { Fail "The vulnerability audit returned malformed JSON. See $evidence/dependency-audit.json" }
+    if ($audit.version -ne 1 -or -not $audit.projects -or -not $audit.sources -or $audit.problems) {
+        Fail 'The vulnerability audit is incomplete or reports an audit problem.'
     }
-}
-foreach ($project in $audit.projects) {
-    foreach ($framework in $project.frameworks) {
-        if (-not $framework.framework) { Fail 'Dependency audit contains an invalid target framework.' }
-        $packages = @($framework.topLevelPackages) + @($framework.transitivePackages)
-        foreach ($package in $packages) {
+
+    $audited = @(foreach ($project in $audit.projects) {
+        if (-not $project.path) { Fail 'The vulnerability audit has a project without a path.' }
+        [IO.Path]::GetFullPath($project.path, (Get-Location).Path)
+    })
+    foreach ($required in 'KillerScan.csproj', 'Engine/KillerScan.Engine.csproj') {
+        if ([IO.Path]::GetFullPath($required, (Get-Location).Path) -notin $audited) { Fail "The vulnerability audit omitted $required." }
+    }
+    foreach ($framework in $audit.projects.frameworks) {
+        if ($null -eq $framework) { continue }
+        if (-not $framework.framework) { Fail 'The vulnerability audit has a target framework without a name.' }
+        foreach ($package in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
             if ($null -eq $package) { continue }
-            if (-not $package.id -or -not $package.PSObject.Properties['vulnerabilities']) {
-                Fail 'Dependency audit contains incomplete package data.'
-            }
-            if ($package.vulnerabilities) { Fail "Vulnerable package $($package.id) found. Resolve before releasing." }
+            if (-not $package.id -or -not $package.PSObject.Properties['vulnerabilities']) { Fail 'The vulnerability audit has incomplete package data.' }
+            if ($package.vulnerabilities) { Fail "Vulnerable package $($package.id) found. Resolve it before releasing." }
+        }
+    }
+    Write-Host '    Packages: none has a known vulnerability'
+}
+Assert-NoVulnerablePackages
+
+# A page can say an old number of languages or themes, before the word ("fourteen themes") or after it ("Themes: 14").
+# That is worth a warning, not a stop.
+$numbers = @{}
+$words = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen' -split ' '
+for ($i = 0; $i -lt $words.Count; $i++) { $numbers[$words[$i]] = $i + 1 }
+foreach ($ten in @{ Word = 'twenty'; Value = 20 }, @{ Word = 'thirty'; Value = 30 }) {
+    $numbers[$ten.Word] = $ten.Value
+    for ($i = 0; $i -lt 9; $i++) { $numbers["$($ten.Word)-$($words[$i])"] = $ten.Value + $i + 1 }
+}
+$number = "(?:[0-9]+|$(($numbers.Keys | Sort-Object Length -Descending) -join '|'))"
+foreach ($kind in @{ Noun = 'languages'; Folder = 'Strings' }, @{ Noun = 'themes'; Folder = 'Themes' }) {
+    $count = @(Get-ChildItem $kind.Folder -Filter '*.xaml').Count
+    $claim = "(?i)(?<!\b(?:on|across|of|in)\s+)(?<![\w-])(?<said>$number)\s+(?:killer\s+)?$($kind.Noun)\b" +
+        "|(?<!\b$number\s+)\b$($kind.Noun)\b\s*(?:</b>)?\s*[-:,\uFF1A\uFF0C]\s*(?<said>$number)\b"
+    foreach ($page in $factFiles + 'scan-landing/ks-i18n.js') {
+        foreach ($match in [regex]::Matches((Get-Content -LiteralPath $page -Raw), $claim)) {
+            $said = $match.Groups['said'].Value.ToLowerInvariant()
+            $claimed = if ($numbers.ContainsKey($said)) { $numbers[$said] } else { [int]$said }
+            if ($claimed -ne $count) { Write-Host "WARNING: $page says '$($match.Value.Trim())', but $count $($kind.Noun) ship." -ForegroundColor Yellow }
         }
     }
 }
-Write-Host 'Dependency audit completed with no known vulnerable packages.'
 
-# Tests are not run here. Run .\test.ps1 first: it runs every suite once,
-# and a GREEN result means this script only has to build, sign and publish.
-Step "Packing KillerScan.Engine for NuGet"
-$enginePack = Join-Path $env:TEMP "KillerScan.Engine-$Version-pack"
-if (Test-Path $enginePack) { Remove-Item $enginePack -Recurse -Force }
-dotnet pack Engine\KillerScan.Engine.csproj -c Release -o $enginePack -v:minimal
-if ($LASTEXITCODE -ne 0) { Fail 'Engine NuGet pack failed' }
-foreach ($package in "KillerScan.Engine.$Version.nupkg", "KillerScan.Engine.$Version.snupkg") {
-    if (-not (Test-Path (Join-Path $enginePack $package))) { Fail "Engine NuGet pack did not produce $package" }
-}
-Write-Host "Packed KillerScan.Engine $Version (published by nuget-engine-release.yml when the release goes out)"
-
-# --- 4. Clean Release publish (FolderProfile1: net48, win-x64, Costura single exe) ---
-Step "Building Release (publish)"
+# ---------------------------------------------------------------------------------------------------------------------
+Step 4    # Building the Windows app
 if (Test-Path 'bin\Release') { Remove-Item 'bin\Release' -Recurse -Force }
-
 $msbuild = $null
 $vsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 if (Test-Path $vsWhere) {
     $vsPath = & $vsWhere -latest -requires Microsoft.Component.MSBuild -property installationPath 2>$null
-    if ($vsPath) {
-        $candidate = Join-Path $vsPath "MSBuild\Current\Bin\MSBuild.exe"
-        if (Test-Path $candidate) { $msbuild = $candidate }
-    }
+    if ($vsPath -and (Test-Path "$vsPath\MSBuild\Current\Bin\MSBuild.exe")) { $msbuild = "$vsPath\MSBuild\Current\Bin\MSBuild.exe" }
 }
-if ($msbuild) {
-    & $msbuild 'KillerScan.csproj' /t:Publish /p:PublishProfile=FolderProfile1 /p:Configuration=Release /m /nologo /v:m
-} else {
-    & dotnet publish 'KillerScan.csproj' /p:PublishProfile=FolderProfile1 -c Release
-}
-if ($LASTEXITCODE -ne 0) { Fail 'Build failed' }
+# Built with the publish profile but not published, because publishing also zips the source, and step 7 does that. A
+# publish only copies this same exe.
+$buildArgs = 'KillerScan.csproj', '/t:Build', '/p:PublishProfile=FolderProfile1', '/p:Configuration=Release'
+if ($msbuild) { & $msbuild @buildArgs /m /nologo /v:m }
+else { dotnet build @buildArgs }
+if ($LASTEXITCODE -ne 0) { Fail 'The build failed.' }
+$built = Join-Path $PSScriptRoot 'bin\Release\net48\win-x64\KillerScan.exe'
+if (-not (Test-Path $built)) { Fail "The build made no $built." }
+$fileVersion = (Get-Item $built).VersionInfo.FileVersion
+if ($fileVersion -notlike "$Version*") { Fail "KillerScan.exe says it is version $fileVersion, not $Version." }
+# Costura puts every managed library inside the exe, so the exe is the whole download. A small one means that did not happen.
+if ((Get-Item $built).Length -lt 1.5MB) { Fail "KillerScan.exe is only $(Get-Size $built), so its libraries are not inside it. Check FodyWeavers.xml." }
+Write-Host "    KillerScan.exe $fileVersion, $(Get-Size $built) before signing"
 
-$publishDir = 'bin\Release\net48\publish'
-$exe = Join-Path $publishDir 'KillerScan.exe'
-if (-not (Test-Path $exe)) { Fail "Expected output not found: $exe" }
+$outDir = Join-Path $PSScriptRoot 'bin\Release\net48\publish'
+New-Item -ItemType Directory -Force $outDir | Out-Null
+$exe = Join-Path $outDir 'KillerScan.exe'
+Copy-Item -LiteralPath $built -Destination $exe
 
-# Sanity check: built file version matches the csproj version
-$fileVersion = (Get-Item $exe).VersionInfo.FileVersion
-Write-Host "Built KillerScan.exe FileVersion $fileVersion"
-if ($fileVersion -notlike "$Version*") {
-    Fail "Built FileVersion $fileVersion does not match csproj version $Version"
-}
+# ---------------------------------------------------------------------------------------------------------------------
+Step 5    # Signing and verifying
+if ($SkipSign) { Write-Host '    -SkipSign: KillerScan.exe is NOT signed. Do not release this build.' -ForegroundColor Red }
+else { Invoke-CodeSign -Path $exe -Description 'KillerScan' -Url 'https://killerscan.net' -CertThumbprint $CertThumbprint -CertName $CertName }
 
-# --- 5. Single-exe check ---
-# Costura embeds every managed dependency, so the exe alone is the release asset
-# (the site links to releases/latest/download/KillerScan.exe).
-# NOTE: this is the PRE-signature size, used only for the Costura sanity check. The figure
-# published on the landing page is recomputed after signing (step 7), because Authenticode
-# adds ~10KB and the site would otherwise advertise a size the downloaded file does not have.
-Step "Verifying single-exe packaging"
-$exeSize = (Get-Item $exe).Length
-$unsignedMB = Format-Invariant '{0:N2} MB' ($exeSize / 1MB)
-if ($exeSize -lt 1.5MB) {
-    Fail "KillerScan.exe is only $unsignedMB - Costura does not appear to have embedded the dependencies. Check Fody/FodyWeavers.xml."
-}
-Write-Host "KillerScan.exe is $unsignedMB (unsigned)"
-
-# --- 6. Sign (Certum via SimplySign, same flow as the other Killer release scripts) ---
-if ($SkipSign) {
-    Write-Host ""
-    Write-Host 'SkipSign: KillerScan.exe will be UNSIGNED - do not release this build' -ForegroundColor Red
-} else {
-    Step "Signing KillerScan.exe"
-    $ssProc = Get-Process -Name 'SimplySignDesktop' -ErrorAction SilentlyContinue
-    if (-not $ssProc) {
-        Write-Warning 'SimplySign Desktop does not appear to be running.'
-        Write-Host 'Start it and wait for Connected, then press Enter to continue (Ctrl+C aborts).'
-        $null = Read-Host
-    }
-
-    # PATH first (covers shells where ProgramFiles(x86) is not in the environment), then the SDK kit dir.
-    $signtool = (Get-Command signtool -ErrorAction SilentlyContinue).Source
-    if (-not $signtool) {
-        $kitBase = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
-        if (-not (Test-Path $kitBase)) { $kitBase = 'C:\Program Files (x86)\Windows Kits\10\bin' }
-        if (Test-Path $kitBase) {
-            $signtool = Get-ChildItem "$kitBase\*\x64\signtool.exe" -Recurse -ErrorAction SilentlyContinue |
-                        Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
-        }
-    }
-    if (-not $signtool) { Fail 'signtool.exe not found. Install the Windows SDK.' }
-    Write-Host "signtool: $signtool"
-
-    $certArgs = if ($CertThumbprint) { @('/sha1', $CertThumbprint) } else { @('/n', $CertName) }
-
-    # TSA endpoints - tried in order; first success wins.
-    $tsaList = @(
-        'http://timestamp.digicert.com',
-        'http://timestamp.sectigo.com',
-        'http://ts.ssl.com'
-    )
-    $signedOk = $false
-    foreach ($tsa in $tsaList) {
-        Write-Host "Trying TSA: $tsa"
-        & $signtool sign /fd sha256 /tr $tsa /td sha256 @certArgs /d 'KillerScan' /du 'https://killerscan.net' /v $exe
-        if ($LASTEXITCODE -eq 0) { $signedOk = $true; break }
-        Write-Warning "TSA $tsa failed (exit $LASTEXITCODE). Trying next..."
-        Start-Sleep -Seconds 3
-    }
-    if (-not $signedOk) { Fail 'Signing failed on all TSA endpoints. Is SimplySign Desktop connected?' }
-
-    # Post-sign gate: abort if the chain does not validate to a trusted root.
-    & $signtool verify /pa /v $exe
-    if ($LASTEXITCODE -ne 0) { Fail 'signtool verify FAILED - the signed exe does not pass trust validation. DO NOT RELEASE.' }
-    Write-Host 'Signed, timestamped, and chain-verified' -ForegroundColor Green
-}
-
-# --- 7. Signed exe facts ---
-# Size and hash both come from the exe in its FINAL, signed state - this is the file people
-# actually download, so it is what the landing page and SHA256SUMS.txt must describe.
-Step "Measuring the signed exe"
-$exeMB    = Format-Invariant '{0:N2} MB' ((Get-Item $exe).Length / 1MB)
-Write-Host "Signed KillerScan.exe is $exeMB"
-$exeHash  = (Get-FileHash $exe -Algorithm SHA256).Hash
-
-# --- 7a. Linux package ---
-# Built and checked before the landing page, which lists its checksum. The name carries no version,
-# so the site's download link never goes stale.
-Step "Building the Linux package"
-try { & (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $publishDir }
+# ---------------------------------------------------------------------------------------------------------------------
+Step 6    # Building the other packages
+# Their names carry no version, so the links on the site never go stale.
+Substep 'Linux'
+try { & (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $outDir }
 catch { Fail $_.Exception.Message }
-$deb = Join-Path $publishDir 'KillerScan-linux-amd64.deb'
-$rpm = Join-Path $publishDir 'KillerScan-linux-x86_64.rpm'
-$tgz = Join-Path $publishDir 'KillerScan-linux-x86_64.tar.gz'
-$appImage = Join-Path $publishDir 'KillerScan-x86_64.AppImage'
-foreach ($f in $deb, $rpm, $tgz, $appImage) { if (-not (Test-Path $f)) { Fail "Linux package not produced: $f" } }
-$debMB   = Format-Invariant '{0:N2} MB' ((Get-Item $deb).Length / 1MB)
-$debHash = (Get-FileHash $deb -Algorithm SHA256).Hash
-$rpmMB   = Format-Invariant '{0:N2} MB' ((Get-Item $rpm).Length / 1MB)
-$rpmHash = (Get-FileHash $rpm -Algorithm SHA256).Hash
-$tgzMB   = Format-Invariant '{0:N2} MB' ((Get-Item $tgz).Length / 1MB)
-$tgzHash = (Get-FileHash $tgz -Algorithm SHA256).Hash
-$appImageMB   = Format-Invariant '{0:N2} MB' ((Get-Item $appImage).Length / 1MB)
-$appImageHash = (Get-FileHash $appImage -Algorithm SHA256).Hash
+$deb = Join-Path $outDir 'KillerScan-linux-amd64.deb'
+$rpm = Join-Path $outDir 'KillerScan-linux-x86_64.rpm'
+$tgz = Join-Path $outDir 'KillerScan-linux-x86_64.tar.gz'
+$appImage = Join-Path $outDir 'KillerScan-x86_64.AppImage'
+foreach ($file in $deb, $rpm, $tgz, $appImage) { if (-not (Test-Path $file)) { Fail "This package was not made: $file" } }
 
-# --- 7b. Landing page + README release info ---
-# This comes before the source bundle: the README's corresponding-source link must already name
-# this release when the bundle is made, or the zip would carry the previous release's README.
-# killerscan.net is a MANUAL Cloudflare Pages drop, so nothing here deploys. The hero block
-# (version, released, size, sha256), the verEgg footer on every page, and the README's GPL3
-# source-zip link all carry release facts the script already knows, so they are rewritten and
-# committed BEFORE the tag - the tag always matches what the site and README claim. Drag
-# scan-landing/ into Cloudflare when you are ready.
-# ReadAllText/WriteAllText keep the files BOM-less UTF-8 (PS 5.1 Set-Content -Encoding UTF8 adds a BOM).
-Step "Updating scan-landing and README release info"
-# One source of truth: preflight already proved this project date matches the CHANGELOG.
-# Using today's clock date here could make the site disagree with the app when preparation
-# and publication happen on different days.
-$releaseDate = $csprojReleaseDate
-$hashLower   = $exeHash.ToLower()
-$siteDir     = Join-Path (Get-Location).Path 'scan-landing'
+# nuget-engine-release.yml packs and publishes the engine once the release is out. This shows now that it can be packed.
+Substep 'KillerScan.Engine for NuGet'
+$enginePack = Join-Path $env:TEMP "KillerScan.Engine-$Version-pack"
+if (Test-Path $enginePack) { Remove-Item $enginePack -Recurse -Force }
+dotnet pack Engine\KillerScan.Engine.csproj -c Release -o $enginePack -v:minimal
+if ($LASTEXITCODE -ne 0) { Fail 'Packing KillerScan.Engine for NuGet failed.' }
+foreach ($package in "KillerScan.Engine.$Version.nupkg", "KillerScan.Engine.$Version.snupkg") {
+    if (-not (Test-Path (Join-Path $enginePack $package))) { Fail "Packing KillerScan.Engine made no $package." }
+}
 
-$indexPath = Join-Path $siteDir 'index.html'
-$indexRaw  = [System.IO.File]::ReadAllText($indexPath)
-$indexNew  = Edit-SiteFact $indexRaw '(<span class="k"[^>]*>version</span>&nbsp;<span class="v">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan v$Version") 'the hero version'
-$indexNew  = Edit-SiteFact $indexNew '(<span class="k"[^>]*>released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}' ('${1}' + $releaseDate) 'the hero released date'
-# The checksums dialog lists every download. The block between its two markers is rewritten whole,
-# so a file added or dropped here never leaves a stale row behind. A hash is two lines of 32. The
-# source zip is made after this commit, so it is listed in SHA256SUMS.txt on the release instead.
-function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
-    $h = $Hash.ToLower()
-    return '<div class="sum"><span class="sum-file">' + $File + '</span><span class="sum-meta">' + $Meta +
-        '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
+# ---------------------------------------------------------------------------------------------------------------------
+Step 7    # Source zip and checksums
+# The landing site is left out: it isn't app source, and the exe's own hash on it can't be right inside the source the
+# exe is built from.
+$srcZip = Join-Path $outDir "KillerScan-$Version-src.zip"
+Save-SourceZip -Name 'KillerScan' -Version $Version -Commit $repo.Commit -Path $srcZip -Exclude 'scan-landing'
+$downloads = @($exe, $deb, $rpm, $tgz, $appImage, $srcZip)
+# The update button in the app (Services/UpdateService.cs) checks its download against the line that starts with
+# KillerScan.exe and takes the last word as the hash. The first line names the release, so an older signed list can't
+# take an AppImage back a version (Linux/Kit/LinuxUpdateRules.cs, SignedReleaseIsNewer).
+$sumsLines = @("Version  $Version") + @(foreach ($file in $downloads) {
+    $name = Split-Path $file -Leaf
+    "$($name.PadRight($file -eq $exe ? 26 : 30)) $((Get-FileHash $file -Algorithm SHA256).Hash)"
+})
+$sumsFile = Join-Path $outDir 'SHA256SUMS.txt'
+Set-Content -Path $sumsFile -Encoding ascii -Value ($sumsLines -join "`r`n")
+Write-Host "    $($sumsLines -join "`n    ")"
+$assets = $downloads + @(Save-SumsSignature $sumsFile -SkipSign:$SkipSign)
+
+# ---------------------------------------------------------------------------------------------------------------------
+Step 8    # README and landing page facts
+$pages = [ordered]@{}
+foreach ($page in $factFiles) { $pages[$page] = [IO.File]::ReadAllText((Join-Path $PSScriptRoot $page)) }
+$readme, $index = $factFiles[0, 1]
+$pages[$readme] = Edit-SiteFact $pages[$readme] '/releases/download/v[0-9]+\.[0-9]+\.[0-9]+/KillerScan-[0-9]+\.[0-9]+\.[0-9]+-src\.zip' `
+    "/releases/download/$Tag/KillerScan-$Version-src.zip" 'the source link in README.md'
+$pages[$index] = Edit-SiteFact $pages[$index] '(<span class="k"[^>]*>version</span>&nbsp;<span class="v">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan $Tag") 'the version in index.html'
+$pages[$index] = Edit-SiteFact $pages[$index] '(<span class="k"[^>]*>released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}' ('${1}' + $releaseDate) 'the release date in index.html'
+
+# The list between the two markers is written whole, so a download that comes or goes never leaves an old row behind.
+function Get-SumRow([string]$Path, [string]$Label) {
+    $hash = (Get-FileHash $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+    '<div class="sum"><span class="sum-file">' + (Split-Path $Path -Leaf) + '</span><span class="sum-meta">' + $Label + ', ' + (Get-Size $Path) +
+        '</span><span class="v hash">' + $hash.Substring(0, 32) + '<br>' + $hash.Substring(32, 32) + '</span></div>'
 }
 $sumRows = @(
-    (Format-SumRow 'KillerScan.exe' "Windows 10/11 x64, $exeMB" $exeHash),
-    (Format-SumRow 'KillerScan-linux-amd64.deb' "Debian, Ubuntu x64, $debMB" $debHash),
-    (Format-SumRow 'KillerScan-linux-x86_64.rpm' "Fedora, openSUSE Leap 16, Tumbleweed x64, $rpmMB" $rpmHash),
-    (Format-SumRow 'KillerScan-linux-x86_64.tar.gz' "Any Linux x64, $tgzMB" $tgzHash),
-    (Format-SumRow 'KillerScan-x86_64.AppImage' "Any Linux x64, no install, $appImageMB" $appImageHash)
+    Get-SumRow $exe 'Windows 10/11 x64'
+    Get-SumRow $deb 'Debian, Ubuntu x64'
+    Get-SumRow $rpm 'Fedora, openSUSE Leap 16, Tumbleweed x64'
+    Get-SumRow $tgz 'Any Linux x64'
+    Get-SumRow $appImage 'Any Linux x64, no install'
 ) -join "`n"
-$indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
-$indexNew  = Edit-SiteFact $indexNew '(<p class="sums-ver">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan v$Version") 'the checksums version'
+$pages[$index] = Edit-SiteFact $pages[$index] '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list in index.html'
+$pages[$index] = Edit-SiteFact $pages[$index] '(<p class="sums-ver">)KillerScan v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerScan $Tag") 'the checksums version in index.html'
 
-# README: the GPL3 corresponding-source link must point at THIS release's zip.
-$readmePath = Join-Path (Get-Location).Path 'README.md'
-$readmeRaw  = [System.IO.File]::ReadAllText($readmePath)
-$readmeNew  = Edit-SiteFact $readmeRaw '/releases/download/v[0-9]+\.[0-9]+\.[0-9]+/KillerScan-[0-9]+\.[0-9]+\.[0-9]+-src\.zip' "/releases/download/$Tag/KillerScan-$Version-src.zip" 'the README corresponding-source link'
+foreach ($page in $factFiles -like '*.html') {
+    $pages[$page] = Edit-SiteFact $pages[$page] '(id="verEgg"[^>]*>)v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + $Tag) "the footer version in $page"
+}
+$commit = Save-ReleaseFacts -Version $Version -Commit $repo.Commit -Pages $pages -DryRun:$DryRun
 
-# Validate every footer even during DryRun. That makes DryRun a real markup compatibility
-# check without writing to the working tree.
-$footerUpdates = @{}
-foreach ($page in 'index.html', 'about.html', 'technical.html', 'help.html') {
-    $p   = Join-Path $siteDir $page
-    $raw = if ($page -eq 'index.html') { $indexNew } else { [System.IO.File]::ReadAllText($p) }
-    $footerUpdates[$p] = Edit-SiteFact $raw '(id="verEgg"[^>]*>)v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "v$Version") "the verEgg footer version in $page"
+# ---------------------------------------------------------------------------------------------------------------------
+Step 9    # Last stop before publishing
+Stop-Rehearsal -Name 'KillerScan' -Version $Version -Assets $assets -DryRun:$DryRun
+
+# ---------------------------------------------------------------------------------------------------------------------
+Step 10    # Pushing the commits and the tag
+Publish-Commits -Name 'KillerScan' -Version $Version -Branch $repo.Branch -Commit $commit
+
+# ---------------------------------------------------------------------------------------------------------------------
+Step 11    # Creating the GitHub release
+New-GitHubRelease -Name 'KillerScan' -Version $Version -NotesFile $notesFile -Assets $assets
+
+# ---------------------------------------------------------------------------------------------------------------------
+Step 12    # Adding the Linux packages to packages.killertools.net
+$publishPackages = Join-Path $packageRepo 'Publish-Release.ps1'
+Invoke-AfterRelease -What 'packages.killertools.net' -Retry "& '$publishPackages' -Repo KillerScan -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -Action {
+    & $publishPackages -Repo KillerScan -Tag $Tag -Deb $deb -Rpm $rpm
 }
 
-# DryRun must not touch the working tree. Writing here would leave the tree dirty, and the
-# preflight on the NEXT (real) run would then fail on the very files this run modified.
-if ($DryRun) {
-    Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
-    Write-Host "  version  : KillerScan v$Version"
-    Write-Host "  released : $releaseDate"
-    Write-Host "  checksums: KillerScan.exe $exeMB, .deb $debMB, .rpm $rpmMB, .tar.gz $tgzMB, AppImage $appImageMB"
-    Write-Host "  verEgg   : v$Version on index, about, technical, help"
-    Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
-    Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
-} else {
-    foreach ($p in $footerUpdates.Keys) {
-        $raw = [System.IO.File]::ReadAllText($p)
-        $new = $footerUpdates[$p]
-        if ($new -ne $raw) { [System.IO.File]::WriteAllText($p, $new) }
-    }
+# ---------------------------------------------------------------------------------------------------------------------
+Step 13    # Refreshing thekiller.net
+Update-TheKillerSite
 
-    if ($readmeNew -ne $readmeRaw) { [System.IO.File]::WriteAllText($readmePath, $readmeNew) }
+# ---------------------------------------------------------------------------------------------------------------------
+Step 14    # Submitting to the Microsoft Store
+# The Store downloads the installer from killerscan.net/store, which serves it from the GitHub release.
+Invoke-AfterRelease -What 'The Microsoft Store submission' -Retry "& '$storeScript' -ProductId $($storeArgs.ProductId) -PackageUrl $($storeArgs.PackageUrl)" -Action {
+    & $storeScript @storeArgs
 }
 
-# Claim checks for counts written by hand in prose. These are non-fatal documentation warnings,
-# but they cover both number orders ("six themes" and "Themes - six") across the README, pages,
-# and translated site copy, matching the newer KillerShell release workflow.
-$numberWords = @{
-    1 = 'one'; 2 = 'two'; 3 = 'three'; 4 = 'four'; 5 = 'five'; 6 = 'six'; 7 = 'seven'
-    8 = 'eight'; 9 = 'nine'; 10 = 'ten'; 11 = 'eleven'; 12 = 'twelve'; 13 = 'thirteen'
-    14 = 'fourteen'; 15 = 'fifteen'; 16 = 'sixteen'
-}
-
-function Test-CountClaim {
-    param([string]$Label, [int]$Actual, [string]$Noun, [string[]]$Paths)
-
-    $word = $numberWords[$Actual]
-    foreach ($p in $Paths) {
-        if (-not (Test-Path $p)) { continue }
-        $text = [System.IO.File]::ReadAllText($p)
-        $name = Split-Path $p -Leaf
-        $num = '([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen)'
-        $numAny = $num.Replace('(', '(?:')
-        $patterns = @(
-            "(?i)(?<!\b(?:on|across|of|in)\s+)\b$num\s+(?:killer\s+)?$Noun\b",
-            "(?i)(?<!\b$numAny\s+)\b$Noun\b\s*(?:</b>)?\s*[-:,：]\s*$num\b"
-        )
-        foreach ($pat in $patterns) {
-            foreach ($m in [regex]::Matches($text, $pat)) {
-                $said = $m.Groups[1].Value
-                $ok = if ($said -match '^[0-9]+$') { [int]$said -eq $Actual } else { $said.ToLower() -eq $word }
-                if (-not $ok) {
-                    Write-Warning "$name claims '$($m.Value.Trim())' but the repo ships $Actual ($Label). Fix it before releasing."
-                }
-            }
-        }
-    }
-}
-
-$siteFiles = @('index.html', 'about.html', 'technical.html', 'help.html', 'ks-i18n.js') |
-             ForEach-Object { Join-Path $siteDir $_ }
-$docFiles = @($readmePath) + $siteFiles
-
-$localeCount = (Get-ChildItem (Join-Path $PSScriptRoot 'Strings') -Filter '*.xaml' -ErrorAction SilentlyContinue).Count
-if ($localeCount -gt 0) { Test-CountClaim 'Strings\*.xaml' $localeCount 'languages' $docFiles }
-
-$themeCount = (Get-ChildItem (Join-Path $PSScriptRoot 'Themes') -Filter '*.xaml' -ErrorAction SilentlyContinue |
-               Where-Object { $_.BaseName -ne 'Defaults' }).Count
-if ($themeCount -gt 0) { Test-CountClaim 'Themes\*.xaml' $themeCount 'themes' $docFiles }
-
-if ($DryRun) {
-    Write-Host "DryRun: would commit and push scan-landing + README for v$Version"
-} else {
-    $siteDirty = git status --porcelain scan-landing README.md
-    if ($siteDirty) {
-        git add -- @docFiles
-        if ($LASTEXITCODE -ne 0) { Fail 'Could not stage the landing page and README release info.' }
-        git commit --only @docFiles -m "v${Version} - docs: update site and README release info" --quiet
-        if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README release commit failed' }
-        git push origin $defaultBranch --quiet
-        if ($LASTEXITCODE -ne 0) { Fail 'Landing page / README commit failed to push' }
-        Write-Host "scan-landing and README updated to v$Version and pushed"
-        Write-Host 'Remember: killerscan.net does NOT auto-deploy. Drag scan-landing/ into Cloudflare Pages.' -ForegroundColor Yellow
-    } else {
-        Write-Host 'scan-landing and README already current'
-    }
-}
-
-# --- 7c. Source bundle (GPL3 family convention) ---
-# The Publish target bundled once already, before the README commit above. bundle-source.ps1
-# replaces that zip, so the published bundle is built from the same tracked files the tag holds.
-Step "Bundling source"
-& (Join-Path $PSScriptRoot 'build\bundle-source.ps1') -ProjectDir $PSScriptRoot -Version $Version -AppName 'KillerScan' -PublishDir $publishDir
-$srcZip = Join-Path $publishDir "KillerScan-$Version-src.zip"
-if (-not (Test-Path $srcZip)) { Fail "Source bundle not produced: $srcZip (is git installed and is this a repo?)" }
-$srcZipMB = Format-Invariant '{0:N2} MB' ((Get-Item $srcZip).Length / 1MB)
-Write-Host "Source bundle: $srcZip ($srcZipMB)"
-
-# --- 7d. Checksums (SHA256SUMS.txt) ---
-# The in-app updater (Services/UpdateService.cs DownloadAsync) downloads this asset from the release,
-# next to the exe, and verifies the download against it. WITHOUT it the Update button falls
-# back to just opening the releases page. The updater matches the line starting with
-# KillerScan.exe and takes the LAST whitespace token as the hash, so the padded columns
-# below are fine. Upload it with the exe - gh release create does that in step 10.
-Step "Writing SHA256SUMS.txt"
-$srcHash  = (Get-FileHash $srcZip -Algorithm SHA256).Hash
-$sumsFile = Join-Path $publishDir 'SHA256SUMS.txt'
-# A Linux AppImage update takes only a signed list that names the release it is offered, so an older signed list can't
-# take an app back a version (KillerUI Linux/Kit/LinuxUpdateRules.cs SignedReleaseIsNewer).
-$sumsLines = @(
-    "Version  $Version",
-    ('{0,-26} {1}' -f 'KillerScan.exe', $exeHash),
-    ('{0,-30} {1}' -f 'KillerScan-linux-amd64.deb', $debHash),
-    ('{0,-30} {1}' -f 'KillerScan-linux-x86_64.rpm', $rpmHash),
-    ('{0,-30} {1}' -f 'KillerScan-linux-x86_64.tar.gz', $tgzHash),
-    ('{0,-30} {1}' -f 'KillerScan-x86_64.AppImage', $appImageHash),
-    ('{0,-30} {1}' -f (Split-Path $srcZip -Leaf), $srcHash)
-)
-Set-Content -Path $sumsFile -Value $sumsLines -Encoding ascii
-Write-Host ($sumsLines -join "`n")
-
-# Sign SHA256SUMS.txt with the package key, the one that signs packages.killertools.net. A Linux AppImage update takes
-# only a binary detached signature with SHA-512 (KillerUI Linux/Kit/ReleaseSignature.cs), so there is no --armor and the
-# digest is named. The passphrase is the generic Credential Manager entry KillerTools.PackageSigningPassphrase and reaches
-# WSL's gpg on stdin, never on a command line or in the environment. The helpers are copied from KillerPDF's release.ps1.
-$packageKey = '4E56189FB92F45E209477D2434EB09426BAF83A0'
-function ConvertTo-WslPath([string]$Path) {
-    $full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
-    '/mnt/' + $full.Substring(0, 1).ToLowerInvariant() + $full.Substring(2).Replace('\', '/')
-}
-# A good signature from any key in WSL's keyring is not enough: gpg's VALIDSIG line ends with the signing key's primary
-# fingerprint, and that has to be the package key's.
-function Assert-PackageSignature([string]$Signature, [string]$Data, [string]$Key, [string]$Failure) {
-    $ErrorActionPreference = 'Continue'    # Windows PowerShell 5.1 would stop on gpg's normal stderr text
-    $status = & wsl.exe --exec gpg --batch --status-fd 1 --verify (ConvertTo-WslPath $Signature) (ConvertTo-WslPath $Data) 2> $null
-    $verified = $LASTEXITCODE -eq 0
-    $signer = @($status | Where-Object { $_ -match '^\[GNUPG:\] VALIDSIG ' } | ForEach-Object { ($_ -split ' ')[-1] })
-    if (-not $verified -or $signer.Count -ne 1 -or $signer[0] -ne $Key) { throw $Failure }
-}
-if (-not ('KillerTools.PackageSecret' -as [type])) {
-    Add-Type -Namespace KillerTools -Name PackageSecret -MemberDefinition @'
-[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-private struct CREDENTIAL
-{
-    public int Flags; public int Type; public System.IntPtr TargetName; public System.IntPtr Comment;
-    public long LastWritten; public int CredentialBlobSize; public System.IntPtr CredentialBlob;
-    public int Persist; public int AttributeCount; public System.IntPtr Attributes;
-    public System.IntPtr TargetAlias; public System.IntPtr UserName;
-}
-[System.Runtime.InteropServices.DllImport("advapi32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
-private static extern bool CredReadW(string target, int type, int flags, out System.IntPtr credential);
-[System.Runtime.InteropServices.DllImport("advapi32.dll")]
-private static extern void CredFree(System.IntPtr credential);
-public static string Read(string target)
-{
-    System.IntPtr handle;
-    if (!CredReadW(target, 1, 0, out handle)) return null;
-    try
-    {
-        var credential = (CREDENTIAL)System.Runtime.InteropServices.Marshal.PtrToStructure(handle, typeof(CREDENTIAL));
-        var bytes = new byte[credential.CredentialBlobSize];
-        System.Runtime.InteropServices.Marshal.Copy(credential.CredentialBlob, bytes, 0, bytes.Length);
-        return System.Text.Encoding.Unicode.GetString(bytes);
-    }
-    finally { CredFree(handle); }
-}
-'@
-}
-$sigFile = "$sumsFile.sig"
-if ($SkipSign) {
-    Remove-Item -LiteralPath $sigFile -ErrorAction SilentlyContinue
-    Write-Host "-SkipSign: SHA256SUMS.txt is not signed with the package key." -ForegroundColor Yellow
-} else {
-    $passphrase = [KillerTools.PackageSecret]::Read('KillerTools.PackageSigningPassphrase')
-    if (-not $passphrase) { throw 'The package key''s passphrase is not in Credential Manager as KillerTools.PackageSigningPassphrase.' }
-    Remove-Item -LiteralPath $sigFile -ErrorAction SilentlyContinue
-    try {
-        $passphrase | & wsl.exe --exec gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --digest-algo SHA512 `
-            --local-user $packageKey --detach-sign --output (ConvertTo-WslPath $sigFile) (ConvertTo-WslPath $sumsFile)
-    } finally { $passphrase = $null }
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $sigFile)) { throw 'Signing SHA256SUMS.txt with the package key failed.' }
-    Assert-PackageSignature $sigFile $sumsFile $packageKey 'The new SHA256SUMS.txt.sig is not the package key''s signature.'
-    Write-Host "SHA256SUMS.txt signed with the package key: $sigFile" -ForegroundColor Green
-}
-
-# --- 8. Release notes from the CHANGELOG section ---
-Step "Extracting release notes from CHANGELOG.md"
-$lines = Get-Content -Path 'CHANGELOG.md'
-$notes = New-Object System.Collections.Generic.List[string]
-$inSection = $false
-foreach ($line in $lines) {
-    if ($line -match "^## \[$([regex]::Escape($Version))\]") { $inSection = $true; continue }
-    if ($inSection -and $line -match '^## \[') { break }
-    if ($inSection) { $notes.Add($line) }
-}
-if ($notes.Count -eq 0) { Fail "Could not extract [$Version] notes from CHANGELOG.md" }
-$notesFile = Join-Path $env:TEMP "KillerScan-$Version-notes.md"
-$notes -join "`r`n" | Set-Content -Path $notesFile -Encoding UTF8
-Write-Host "Notes written to $notesFile ($($notes.Count) lines)"
-
-if ($DryRun) {
-    Step "DryRun: stopping before tag and release"
-    Write-Host "Would create tag $Tag, push it, and publish a release with:"
-    Write-Host "  KillerScan.exe ($exeMB)"
-    Write-Host "  KillerScan-linux-amd64.deb ($debMB)"
-    Write-Host "  KillerScan-linux-x86_64.rpm ($rpmMB)"
-    Write-Host "  KillerScan-linux-x86_64.tar.gz ($tgzMB)"
-    Write-Host "  KillerScan-x86_64.AppImage ($appImageMB)"
-    Write-Host "  $(Split-Path $srcZip -Leaf) ($srcZipMB)"
-    Write-Host "  SHA256SUMS.txt"
-    if (-not $SkipSign) { Write-Host "  SHA256SUMS.txt.sig" }
-    exit 0
-}
-
-# --- 9. Tag and push ---
-Step "Tagging $Tag"
-git tag -a $Tag -m "KillerScan $Tag"
-if ($LASTEXITCODE -ne 0) { Fail 'Tag creation failed. Nothing was pushed or published.' }
-git push origin $Tag
-if ($LASTEXITCODE -ne 0) { Fail 'Tag push failed' }
-
-# --- 10. GitHub release ---
-# Publishing this release is also what fires .github/workflows/winget-release.yml, which
-# submits to winget-pkgs via komac. Do NOT add a komac call here - it would double-submit.
-Step "Creating GitHub release"
-gh release create $Tag $exe $deb $rpm $tgz $appImage $srcZip $sumsFile $sigFile --title "KillerScan $Tag" --notes-file $notesFile --verify-tag
-if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed' }
-
-Step "Publishing the Linux packages to packages.killertools.net"
-# The shared Killer Tools package repository. Like the Store step, a failure here is reported with
-# the retry command, because the release is already public.
-$packageRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Publish-Release.ps1'
-try { & $packageRepo -Repo KillerScan -Tag $Tag -Deb $deb -Rpm $rpm }
-catch {
-    Write-Host "WARNING: packages.killertools.net was not updated: $($_.Exception.Message)" -ForegroundColor Yellow
-    Write-Host "Retry only this step with:" -ForegroundColor Yellow
-    Write-Host "  & '$packageRepo' -Repo KillerScan -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -ForegroundColor Yellow
-}
-
-Step "Refreshing thekiller.net software page"
-gh workflow run deploy.yml --repo SteveTheKiller/thekiller-site
-if ($LASTEXITCODE -ne 0) {
-    Write-Warning 'The release is published, but thekiller.net refresh could not be started. Run: gh workflow run deploy.yml --repo SteveTheKiller/thekiller-site'
-}
-
-Step "Submitting $Tag to the Microsoft Store"
-# The GitHub release is already published, so a Store failure is reported with the exact retry
-# command rather than failing the release.
-try { & $storeScript @storeArgs }
-catch {
-    Write-Host "WARNING: The Microsoft Store submission did not finish: $($_.Exception.Message)" -ForegroundColor Yellow
-    Write-Host "Retry only the Store step with:" -ForegroundColor Yellow
-    Write-Host "  & '$storeScript' -ProductId $($storeArgs.ProductId) -PackageUrl $($storeArgs.PackageUrl)" -ForegroundColor Yellow
-}
-
-Step "Done"
-Write-Host "Release $Tag published:"
-gh release view $Tag --json url --jq '.url'
-Write-Host ""
-Write-Host "  winget: submitted automatically by .github/workflows/winget-release.yml" -ForegroundColor Yellow
-Write-Host "  choco : pushed automatically by .github/workflows/chocolatey-release.yml" -ForegroundColor Yellow
-Write-Host "  site  : scan-landing/ is committed and current - drag it into Cloudflare Pages to deploy." -ForegroundColor Yellow
+# ---------------------------------------------------------------------------------------------------------------------
+Step 15    # What is live, and what is left
+Show-ReleaseResult -Name 'KillerScan' -Version $Version -Url "https://github.com/SteveTheKiller/KillerScan/releases/tag/$Tag" `
+    -Live 'WinGet, Chocolatey and NuGet started by themselves on GitHub. A failure shows on the Actions tab.' `
+    -ByHand "Upload the landing page to Cloudflare Pages:  $PSScriptRoot\scan-landing"

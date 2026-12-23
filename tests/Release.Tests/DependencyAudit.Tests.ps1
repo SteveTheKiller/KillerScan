@@ -1,13 +1,16 @@
+#Requires -Version 7
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$ScratchRoot)
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$source = Get-Content -LiteralPath (Join-Path $repo 'release.ps1') -Raw
-$start = $source.IndexOf('Step "Scanning for vulnerable packages"')
-$end = $source.IndexOf('Step "Packing KillerScan.Engine for NuGet"', $start)
-if ($start -lt 0 -or $end -le $start) { throw 'The dependency gate boundaries are missing.' }
-$gate = [scriptblock]::Create($source.Substring($start, $end - $start))
+$release = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $repo 'release.ps1'), [ref]$null, [ref]$null)
+$gate = $release.Find({ param($node)
+    $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Assert-NoVulnerablePackages'
+}, $false)
+$used = @($release.EndBlock.Statements | Where-Object { $_.Extent.Text -eq 'Assert-NoVulnerablePackages' })
+if (-not $gate -or $used.Count -ne 1) { throw 'release.ps1 no longer checks its packages with Assert-NoVulnerablePackages.' }
+. ([scriptblock]::Create($gate.Extent.Text))
 $folder = Join-Path ([IO.Path]::GetFullPath($ScratchRoot)) ('dependency-audit-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $folder
 $nativeFailure = Join-Path $folder 'native-failure.cmd'
@@ -35,7 +38,6 @@ foreach ($case in $cases) {
     Push-Location $caseFolder
     try {
         $calls = [Collections.Generic.List[string]]::new()
-        function Step { }
         function Fail([string]$message) { throw $message }
         function dotnet {
             $calls.Add(($args -join ' '))
@@ -46,14 +48,13 @@ foreach ($case in $cases) {
         }
         $rejected = $false
         $reason = ''
-        try { & $gate | Out-Null } catch { $rejected = $true; $reason = $_.Exception.Message }
+        try { Assert-NoVulnerablePackages | Out-Null } catch { $rejected = $true; $reason = $_.Exception.Message }
         if ($rejected -ne $case.Reject) { throw ($case.Name + ': dependency gate returned the wrong verdict.') }
-        if ($ErrorActionPreference -ne 'Stop') { throw 'The gate did not restore the caller error preference.' }
         if ($case.Reject -and $reason -notmatch $case.Reason) { throw ($case.Name + ': wrong rejection reason: ' + $reason) }
         if ($case.Restore -ne 0 -and $calls.Count -ne 1) { throw 'Restore failure reached the audit command.' }
         if ($case.Restore -eq 0 -and $calls.Count -ne 2) { throw 'The gate did not execute restore and audit exactly once.' }
-        if ($source -match '--format json' -and -not (Test-Path -LiteralPath 'obj/release-validation/restore.txt')) { throw 'Restore diagnostics were not retained.' }
-        if ($case.Restore -eq 0 -and $source -match '--format json' -and -not (Test-Path -LiteralPath 'obj/release-validation/dependency-audit.json')) { throw 'Audit output was not retained.' }
+        if (-not (Test-Path -LiteralPath 'obj/release-validation/restore.txt')) { throw 'Restore diagnostics were not retained.' }
+        if ($case.Restore -eq 0 -and -not (Test-Path -LiteralPath 'obj/release-validation/dependency-audit.json')) { throw 'Audit output was not retained.' }
         if ($case.Native -and (Get-Content -LiteralPath 'obj/release-validation/restore.txt' -Raw) -notmatch 'fixture native stderr') { throw 'Native restore stderr was not retained.' }
         if ($case.NativeAudit -and (Get-Content -LiteralPath 'obj/release-validation/dependency-audit.json' -Raw) -notmatch 'fixture native stderr') { throw 'Native audit stderr was not retained.' }
         Write-Output ('PASS: ' + $case.Name)
