@@ -6,35 +6,33 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.1] - 2026-12-22
 
-2.0.1 brings an AppImage, the update check, Alt+drag and high contrast to Linux. It also fixes a crash there after a font is installed, the file picker giving up on a folder while the computer is busy, Ctrl+Shift+0 doing nothing, and text that is missing or reads the wrong way in right-to-left languages.
+2.0.1 adds a Linux AppImage that updates itself, fixes a Linux crash after a font is installed, and asks before closing while a scan is running.
 
 ### Fixed
-- On Linux, KillerScan no longer crashes the first time it starts after a font is installed, and Arabic, Persian and Urdu text no longer disappears when a Windows font such as Segoe UI is installed.
-- Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
-- The file picker no longer gives up on a folder because the computer was busy before the read started, and a name too long for its place ends in "..." instead of being cut off mid-letter. Its small pictures are sharp on a scaled display. Photos taken with the phone upright are no longer on their side. On Windows, a picture that is only in OneDrive or another synced folder isn't downloaded just to show it.
-- Resizing a window with Alt and the right mouse button keeps the edge on the pointer across monitors with different scaling.
-- In Arabic, Hebrew, Persian and Urdu, the What's new notes read left to right like the English they are written in, a name too long for its place shows its beginning first, even a tab named with only a date and time, and Alt+Shift+Right in the sidebar's menu keeps its plus sign and brackets in place. On Linux, About's description and author name keep their spaces and quotes in place.
-- The theme menu's rows in 98SE have room between them, and a damaged Trash Polka picture is drawn again once instead of on every start.
-- On Linux, a picture too thin or too large to shrink no longer closes KillerScan when the file picker shows it, the picker keeps folders apart when their names differ only in capitals, film grain has no gaps above 100% size, KillerScan's name in a title bar is level with the text beside it, and About shows the right release date and leaves out the certificate line, since a Linux program has none.
-- On Linux, pointing at a device's type shows why it got that type instead of an empty box, Tab into a results table lands on a row, starting a scan closes the Location card, and a right-click works again after the window was moved.
-- On Linux with X11, an open KillerScan window no longer stops the desktop from signing out or shutting down, and a window that was closed on a screen you've since unplugged opens on one that's connected.
+- On Linux, KillerScan no longer crashes the first time it starts after a font is installed. A picture too thin or too large to shrink no longer closes it when the file picker shows that picture.
+- On Linux with X11, an open KillerScan window no longer stops the desktop from signing out or shutting down. A window closed on a screen you've since unplugged opens on one that's connected.
+- The file picker no longer gives up on a folder because the computer is busy. Its pictures are sharp on scaled displays, phone photos are upright, and on Windows it no longer downloads a picture from OneDrive just to show it.
+- On Linux, Arabic, Persian and Urdu text no longer disappears when a Windows font such as Segoe UI is installed. In every right-to-left language, long names show their beginning first and the English What's new notes read left to right.
 - On Linux with Wayland, screen readers find KillerScan, and closing a dialog that a held shortcut opened no longer opens it again. Screen readers say an icon button's name along with its shortcut, instead of the shortcut alone.
+- On Linux, a right-click works again after the window was moved, Tab into a results table lands on a row, and pointing at a device's type shows why it got that type. The file picker keeps folders apart when their names differ only in capitals.
+- Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
+- Resizing a window with Alt and the right mouse button keeps the edge on the pointer across monitors with different scaling.
+- On Linux, About shows the right release date and film grain has no gaps above 100% size. The theme menu's rows in 98SE have room between them.
 
 ### Changed
+- KillerScan asks before it closes, updates or installs its portable copy while a scan, a Keep Alive watch or something in the terminal is running, and says what will stop.
+- On Windows, updating and uninstalling no longer use PowerShell, except for the first update from 2.0.0 and uninstalling a copy updated from it. If an update doesn't go through, KillerScan opens again and says so.
 - Refreshed the bundled MAC vendor database to 59,220 assignments.
-- The shadow where a list scrolls under its header and tabs is softer in Light.
-- The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11, and a mouse click hides it.
 - Right-clicking a text box opens the same card as the other menus, with Undo and Redo on it, and it works on Linux too.
-- KillerScan asks before it closes, exits from the tray, updates or installs its portable copy while a scan, a Keep Alive watch or something in the terminal is running, and says what will stop.
-- On Windows, updating and uninstalling no longer use PowerShell, so both also work where PowerShell is locked down. The first update from 2.0.0 still uses it, and so does uninstalling a copy that was updated from 2.0.0. If an update doesn't go through, KillerScan opens again and says so, and About says when it couldn't check for one.
+- The keyboard focus ring is an accent ring with thin black and white edges, and a mouse click hides it. The shadow under a list's header is softer in Light.
 
 ### Added
-- A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
-- On Linux, Close to system tray is in App Settings on desktops that have a tray, and the tray menu's rows have icons that suit a light or dark menu. If the tray goes away, the window comes back.
+- A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing. It updates itself, taking only releases signed with the Killer Tools package key.
+- On Linux, KillerScan checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
+- On Linux, Close to system tray is in App Settings on desktops that have a tray. If the tray goes away, the window comes back.
 - On Linux, right-clicking KillerScan's icon in the dock or panel offers Scan, Keep Alive, Scan History and KillerSpeed, even while the app is closed. The AppImage and the .tar.gz have the list once they have been started.
-- On Linux, KillerScan checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it and has the system bring later versions, and one unpacked from the .tar.gz opens the release page.
-- On Linux, Alt+drag moves any of KillerScan's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
-- On Linux, while the desktop asks for high contrast, KillerScan shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
+- On Linux, KillerScan shows the Black theme while the desktop asks for high contrast, then goes back to your own theme.
+- On Linux, Alt+drag moves any KillerScan window from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
 - On Linux, the file picker shows the desktop's own file icons and disk names, and KillerScan follows the desktop's settings for wheel speed, drag distance and animations.
 
 ## [2.0.0] - 2026-12-17
