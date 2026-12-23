@@ -34,7 +34,6 @@ internal static class SiteShots
         // The app's own demo mode (KillerScan.exe --demo): fabricated network, scripted terminal, demo Keep Alive.
         DemoData.Enabled = true;
         App.SetSetting("TabsAtBottom", "1");
-        App.SetSetting("HistorySidebarWidth", "210");
         ThemeManager.Apply(Theme.TrashPolka);
         ThemeManager.ApplyAccent(Theme.TrashPolka, Accent.Red);
 

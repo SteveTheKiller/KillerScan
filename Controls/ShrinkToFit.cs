@@ -40,11 +40,16 @@ namespace KillerScan.Controls
         private static readonly DependencyProperty AttachedProperty = DependencyProperty.RegisterAttached(
             "Attached", typeof(bool), typeof(ShrinkToFit), new PropertyMetadata(false));
 
-        // Bound to the element's own Text and FontFamily, so a change refits without any static hook.
+        // Bound to the element's own Text, FontFamily and text mode, so a change refits without any static hook.
         private static readonly DependencyProperty TextWatchProperty = DependencyProperty.RegisterAttached(
             "TextWatch", typeof(object), typeof(ShrinkToFit), new PropertyMetadata(null, OnWatchedChanged));
         private static readonly DependencyProperty FamilyWatchProperty = DependencyProperty.RegisterAttached(
             "FamilyWatch", typeof(object), typeof(ShrinkToFit), new PropertyMetadata(null, OnWatchedChanged));
+#if NET48
+        // Only WPF has two text modes, and going to or from 100% app size switches between them.
+        private static readonly DependencyProperty ModeWatchProperty = DependencyProperty.RegisterAttached(
+            "ModeWatch", typeof(object), typeof(ShrinkToFit), new PropertyMetadata(null, OnWatchedChanged));
+#endif
 
         private static void OnMinScaleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -57,6 +62,10 @@ namespace KillerScan.Controls
                     new Binding(nameof(TextBlock.Text)) { Source = text, Mode = BindingMode.OneWay });
                 BindingOperations.SetBinding(text, FamilyWatchProperty,
                     new Binding(nameof(TextBlock.FontFamily)) { Source = text, Mode = BindingMode.OneWay });
+#if NET48
+                BindingOperations.SetBinding(text, ModeWatchProperty,
+                    new Binding { Path = new PropertyPath(TextOptions.TextFormattingModeProperty), Source = text, Mode = BindingMode.OneWay });
+#endif
             }
             Fit(text);
         }
@@ -72,17 +81,27 @@ namespace KillerScan.Controls
                 text.SetValue(BaseSizeProperty, text.FontSize);
             double baseSize = BaseSize(text);
             double width = text.ActualWidth;
-            double scale = 1;
+            double size = baseSize;
             if (width > 0 && !string.IsNullOrEmpty(text.Text))
             {
-                double natural = new FormattedText(text.Text, CultureInfo.CurrentCulture, text.FlowDirection,
-                    new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch),
-                    baseSize, Brushes.Black, VisualTreeHelper.GetDpi(text).PixelsPerDip).WidthIncludingTrailingWhitespace;
-                // Half a unit of slack so a shrunk line is not trimmed by its own rounding.
-                if (natural > width) scale = Math.Max(Math.Min(1, GetMinScale(text)), (width - 0.5) / natural);
+                double natural = Natural(text, baseSize);
+                if (natural > width)
+                {
+                    double smallest = baseSize * Math.Min(1, GetMinScale(text));
+                    // Half a unit of slack so a shrunk line is not trimmed by its own rounding.
+                    size = Math.Max(smallest, baseSize * (width - 0.5) / natural);
+                    // Display mode rounds every letter to whole pixels, so its width doesn't follow the size evenly.
+                    while (size > smallest && Natural(text, size) > width) size = Math.Max(smallest, size - 0.1);
+                }
             }
-            double size = baseSize * scale;
             if (Math.Abs(text.FontSize - size) > 0.01) text.SetCurrentValue(TextBlock.FontSizeProperty, size);
         }
+
+        // Measured in the mode the text is drawn in: the same line is wider in Display mode than in Ideal.
+        private static double Natural(TextBlock text, double size) =>
+            new FormattedText(text.Text, CultureInfo.CurrentCulture, text.FlowDirection,
+                new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch),
+                size, Brushes.Black, null, TextOptions.GetTextFormattingMode(text),
+                VisualTreeHelper.GetDpi(text).PixelsPerDip).WidthIncludingTrailingWhitespace;
     }
 }

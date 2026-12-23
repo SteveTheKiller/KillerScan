@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
-2.0.2 fixes scrolling with a fast mouse wheel on Windows.
+2.0.2 fixes cut-off dates in Scan History and scrolling with a fast mouse wheel on Windows.
 
 ### Fixed
+- On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerScan is busy.
 
 ## [2.0.1] - 2026-12-22

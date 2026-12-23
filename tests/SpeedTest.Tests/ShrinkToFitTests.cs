@@ -62,6 +62,22 @@ internal static class ShrinkToFitTests
         for (int i = 0; i < 3; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); }
         Require(!weak.IsAlive, "A discarded row is released, not held by the shrink behavior.");
 
+        // The window draws in Display mode at 100% app size, where whole-pixel letters run wider than the same text
+        // under a scale. WPF measures the drawn line here, so a row that could still shrink is never cut off.
+        double drawn = Drawn(Row(text, 1000, TextFormattingMode.Display));
+        for (double share = 0.86; share <= 1.02; share += 0.01)
+        {
+            var row = Row(text, Math.Round(drawn * share), TextFormattingMode.Display);
+            Require(Drawn(row) <= row.ActualWidth || row.FontSize <= 13 * 0.85 + 0.01,
+                $"A Display row shrinks until it fits: {Drawn(row):0.##} of {row.ActualWidth:0.##} at size {row.FontSize:0.##}.");
+        }
+
+        // Going back to 100% app size changes how wide the text draws and not how wide the row is.
+        var zoomed = Row(text, drawn - 2);
+        TextOptions.SetTextFormattingMode((Border)zoomed.Parent, TextFormattingMode.Display);
+        ((Border)zoomed.Parent).UpdateLayout();
+        Require(Drawn(zoomed) <= zoomed.ActualWidth, "A change of text mode refits the row.");
+
         // Setting the limit twice attaches once: one layout pass still yields one fit.
         var twice = Row(text, natural * 0.93);
         ShrinkToFit.SetMinScale(twice, 1.0);
@@ -77,11 +93,22 @@ internal static class ShrinkToFitTests
         return new WeakReference(block);
     }
 
-    private static TextBlock Row(string text, double width)
+    // How wide WPF draws the whole line at the size it has now.
+    private static double Drawn(TextBlock block)
+    {
+        block.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double width = block.DesiredSize.Width;
+        block.InvalidateMeasure();
+        ((Border)block.Parent).UpdateLayout();
+        return width;
+    }
+
+    private static TextBlock Row(string text, double width, TextFormattingMode mode = TextFormattingMode.Ideal)
     {
         var block = new TextBlock { Text = text, FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
         ShrinkToFit.SetMinScale(block, 0.85);
         var host = new Border { Width = width, Child = block };
+        TextOptions.SetTextFormattingMode(host, mode);
         host.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         host.Arrange(new Rect(host.DesiredSize));
         host.UpdateLayout();

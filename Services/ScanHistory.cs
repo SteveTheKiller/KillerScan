@@ -11,6 +11,11 @@ namespace KillerScan.Services
     internal sealed class ScanHistoryEntry
     {
         public DateTimeOffset ScannedAt { get; set; }
+
+        /// <summary>The date the history list shows, in the Windows region's format. A binding's own StringFormat
+        /// would write it the US way in every region, because WPF formats by the element's Language.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string When => ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentCulture);
         public string Target { get; set; } = string.Empty;
 
         /// <summary>A name the user gave this run ("LAN", "Guest Wi-Fi"), or empty. Lets one

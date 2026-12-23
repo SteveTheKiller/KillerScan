@@ -423,8 +423,11 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel>
-                                <!-- The saved date identifies the entry; the target is supporting detail. -->
-                                <TextBlock Text="{Binding ScannedAt, StringFormat={}{0:g}}" FontSize="13" FontWeight="SemiBold"
+                                <!-- The saved date identifies the entry; the target is supporting detail. The date is
+                                     drawn in Ideal mode at every app size, as it already was at any size but 100%:
+                                     the window's Display mode spaces this font by whole pixels, which makes the
+                                     date a fifth wider than the default sidebar was measured for. -->
+                                <TextBlock Text="{Binding When}" FontSize="13" FontWeight="SemiBold" TextOptions.TextFormattingMode="Ideal"
                                            TextTrimming="CharacterEllipsis" controls:ShrinkToFit.MinScale="0.85">
                                     <TextBlock.Style>
                                         <!-- Resting colour is a Setter, not an attribute on the
