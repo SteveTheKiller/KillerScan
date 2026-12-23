@@ -30,6 +30,15 @@
     if (!d.mcp_check) d.mcp_check = f[2];
     if (!d.mcp_version) d.mcp_version = f[3];
   });
+  // The theme button's own label, which only the six newest languages carry. The names are the app's.
+  var trashPolka = {
+    ru: 'Треш-полька', it: 'Polka spazzatura', hu: 'Szemétpolka', pl: 'Śmieciowa polka', cs: 'Odpadková polka', es: 'Polca basura',
+    de: 'Müllpolka', fr: 'Polka poubelle', tr: 'Çöp Polka', zh: '垃圾波爾卡', 'zh-cn': '垃圾波尔卡', bn: 'আবর্জনা পোলকা', ja: 'トラッシュポルカ',
+    kk: 'Треш-полька', vi: 'Polka rác', uk: 'Треш-полька', nb: 'Søppelpolka', pt: 'Polca lixo', sl: 'Smetna polka', sv: 'Skräppolka', ko: '트래시 폴카'
+  };
+  Object.keys(trashPolka).forEach(function (lang) {
+    if (I18N[lang]) I18N[lang].ui_theme_trashpolka = trashPolka[lang];
+  });
   // Swedish and Korean left the Report an issue subtitle in English.
   var issues = { sv: 'GitHub-ärenden', ko: 'GitHub 이슈' };
   Object.keys(issues).forEach(function (lang) {
