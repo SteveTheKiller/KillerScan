@@ -567,8 +567,10 @@ public class Window : Avalonia.Controls.Window
         if (!e.Cancel) CloseWhatHangsOnIt();
     }
     /// <summary>Closes the window's menus, popups and tooltips. Wayland wants them gone before the window goes, and labwc
-    /// ends the whole session over one left open. Closing does it by itself; call it before Hide.</summary>
+    /// ends the whole session over one left open. Closing and Hide do it by themselves.</summary>
     internal void CloseWhatHangsOnIt() { KillerFamily.Compat.ContextMenu.CloseOn(this); Popup.CloseOn(this); OpenTips.CloseOn(this); }
+    /// <summary>GNOME ends the app's connection over a tooltip that outlives its window, and the app is then running but dead.</summary>
+    public override void Hide() { CloseWhatHangsOnIt(); base.Hide(); }
     static Window() => OpenTips.Watch();
     protected virtual void OnStateChanged(EventArgs e) => StateChanged?.Invoke(this, e);
     public event EventHandler? StateChanged;
@@ -640,11 +642,19 @@ internal static class ResizeEdge
 internal static class OpenTips
 {
     private static readonly List<Avalonia.Controls.Control> Shown = [];
-    internal static void Watch() => Avalonia.Controls.ToolTip.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
+    internal static void Watch()
     {
-        Shown.Remove(owner);
-        if (change.NewValue is true) Shown.Add(owner);
-    });
+        Avalonia.Controls.ToolTip.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((owner, change) =>
+        {
+            Shown.Remove(owner);
+            if (change.NewValue is true) Shown.Add(owner);
+        });
+        // The pointer was resting when the window hid, and the tip's delay runs on. Wayland throws on a tip without a window.
+        Avalonia.Controls.ToolTip.ToolTipOpeningEvent.AddClassHandler<Avalonia.Controls.Control>((owner, opening) =>
+        {
+            if (TopLevel.GetTopLevel(owner) is { IsVisible: false }) opening.Cancel = true;
+        });
+    }
     internal static void CloseOn(TopLevel window)
     {
         foreach (var owner in Shown.ToArray())

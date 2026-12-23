@@ -34,7 +34,8 @@ internal sealed partial class CloseToTray
     private CloseToTray(Window window, string appName, Func<string, string> loc, Func<bool> isEnabled, Func<bool>? canExit)
     {
         (_window, _appName, _loc, _isEnabled, _canExit) = (window, appName, loc, isEnabled, canExit);
-        _icon = new(appName, new Uri("avares://KillerScan/Resources/ks-icon.png"), ShowWindow, Exit);
+        _icon = new(appName, new Uri("avares://KillerScan/Resources/ks-icon.png"), ShowWindow, Exit,
+            openGlyph: "\uE8A7", exitGlyph: "\uE7E8");   // the ones on the Windows card's tiles
         // The icon stays while the window is open, so its menu follows a language change there too.
         void Relabel() { if (_hasIcon) ShowIcon(); }
         KillerScan.Services.LocaleManager.LocaleChanged += Relabel;
