@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - A Linux AppImage, KillerScan-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
 - On Linux, Close to system tray is in App Settings on desktops that have a tray, and the tray menu's rows have icons that suit a light or dark menu. If the tray goes away, the window comes back.
+- On Linux, right-clicking KillerScan's icon in the dock or panel offers Scan, Keep Alive, Scan History and KillerSpeed, even while the app is closed. The AppImage and the .tar.gz have the list once they have been started.
 - On Linux, KillerScan checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it and has the system bring later versions, and one unpacked from the .tar.gz opens the release page.
 - On Linux, Alt+drag moves any of KillerScan's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerScan shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.

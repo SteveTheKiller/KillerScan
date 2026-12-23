@@ -50,6 +50,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <EmbeddedResource Include="Package\KillerScan.desktop" LogicalName="KillerScan.desktop" />
+    <EmbeddedResource Include="..\Resources\ks-icon.png" LogicalName="killerscan.png" />
     <EmbeddedResource Include="Terminal\KillerPrompt.bash;Terminal\start.bash" LogicalName="KillerScan.Terminal.%(Filename)%(Extension)" />
     <AssemblyMetadata Include="ReleaseDate" Value="$(ReleaseDate)" />
   </ItemGroup>

@@ -124,6 +124,24 @@ public partial class App : Application
         if (Option("ink") is { } ink) { DrawInk(ink); Environment.Exit(0); }
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = Features.Cli.CliRunner.UiScanIndex(Args) is var at and >= 0 ? new Shell.MainWindow(string.Join(",", Args.Skip(at + 1)), true) : new Shell.MainWindow();
         base.OnFrameworkInitializationCompleted();
+        if (OperatingSystem.IsLinux()) _ = Task.Run(KeepMenuEntry);
+    }
+
+    /// <summary>Gives a copy run from a folder or an AppImage the menu entry its dock list and icon come from (MenuEntry.cs).</summary>
+    private static void KeepMenuEntry()
+    {
+        // Run through the shared runtime, as in development, the program is dotnet and no copy of KillerScan.
+        if (Environment.ProcessPath is not { } program || Path.GetFileName(program) != "KillerScan") return;
+        string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } own ? own
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
+        // A terminal can name other folders and leave out the system's, where a package's own entry is.
+        string shared = Environment.GetEnvironmentVariable("XDG_DATA_DIRS") + ":/usr/local/share:/usr/share";
+        using var packaged = new StreamReader(typeof(App).Assembly.GetManifestResourceStream("KillerScan.desktop")!);
+        using var icon = new MemoryStream();
+        using (var picture = typeof(App).Assembly.GetManifestResourceStream("killerscan.png")!) picture.CopyTo(icon);
+        // An AppImage runs from a folder that is gone when it ends, so the command is the AppImage file.
+        MenuEntry.Keep(home, shared.Split(':', StringSplitOptions.RemoveEmptyEntries), packaged.ReadToEnd(),
+            MenuEntry.Quoted(LinuxUpdate.AppImage() ?? program), icon.ToArray());
     }
 }
 

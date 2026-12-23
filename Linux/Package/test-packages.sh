@@ -11,6 +11,26 @@ for f in "$package" "$rpmfile" "$tarball" "$appimage"; do [ -f "$f" ] || { echo 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
+# The right-click list on the dock or taskbar icon: every action starts this package's program, has an icon, and has
+# its name in each of the app's languages. KillerSpeed is a product name, the same in all of them.
+languages=$(ls "$(dirname "$0")"/../../Strings/*.xaml | wc -l)
+actions() {
+    local id block names arguments count=0
+    for id in $(sed -n 's/^Actions=//p' "$1" | tr ';' ' '); do
+        block=$(sed -n "/^\[Desktop Action $id\]$/,/^$/p" "$1")
+        case $id in
+            scan) arguments=--uiscan ;;
+            keep-alive|history|speed) arguments="--show $id" ;;
+            *) fail "$3: the dock list has an action nothing here knows, $id" ;;
+        esac
+        grep -qxF "Exec=$2 $arguments" <<< "$block" || fail "$3: the action $id does not run $2 $arguments"
+        grep -q '^Icon=.' <<< "$block" || fail "$3: the action $id has no icon"
+        names=$languages; [ "$id" != speed ] || names=1
+        [ "$(grep -cE '^Name(\[[a-zA-Z_]+\])?=.' <<< "$block")" = "$names" ] || fail "$3: the action $id is not named in all $languages languages"
+        count=$((count + 1))
+    done
+    [ "$count" = 4 ] || fail "$3: the dock list has $count actions instead of 4"
+}
 
 dpkg-deb --contents "$package" > "$work/contents"
 if awk '$2 != "root/root"' "$work/contents" | grep -q .; then fail "a packaged file does not belong to root"; fi
@@ -30,9 +50,10 @@ dpkg-deb --extract "$package" "$root"
 app=$root/opt/KillerScan
 [ "$(readlink "$root/usr/bin/killerscan")" = /opt/KillerScan/KillerScan ] || fail "killerscan is not on the PATH"
 entry=$root/usr/share/applications/KillerScan.desktop
-program=$(sed -n 's/^Exec=//p' "$entry")
+program=$(sed -n '/^\[Desktop Action/q; s/^Exec=//p' "$entry")
 [ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
-[ -f "$root/usr/share/icons/hicolor/256x256/apps/$(sed -n 's/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+[ -f "$root/usr/share/icons/hicolor/256x256/apps/$(sed -n '/^\[Desktop Action/q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+actions "$entry" "$program" "the packages"   # the RPM's copy is compared with this one below
 [ -s "$root/usr/share/doc/killerscan/copyright" ] || fail "the license is missing"
 for part in skiasharp harfbuzzsharp ilcompiler; do
     ls "$root/usr/share/doc/killerscan" | grep -qi "$part.*notices" || fail "the third-party notices for $part are missing"
@@ -100,6 +121,7 @@ squash=$work/squashfs-root
 for f in $(cd "$app" && ls); do cmp -s "$app/$f" "$squash/usr/lib/killerscan/$f" || fail "$f differs between the AppImage and the .deb"; done
 aentry=$squash/KillerScan.desktop
 grep -qx 'Exec=KillerScan' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+actions "$aentry" KillerScan "the AppImage"
 grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
 [ -f "$squash/killerscan.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
 [ -s "$squash/usr/share/doc/killerscan/copyright" ] && [ -s "$squash/usr/share/doc/killerscan/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"

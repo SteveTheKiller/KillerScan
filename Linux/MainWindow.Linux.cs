@@ -78,6 +78,13 @@ public partial class MainWindow
         // A mistyped number is ignored, like an unknown theme, so the app still starts.
         if (App.Option("scale") is { } scale && double.TryParse(scale, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double size)) ApplyAppScale(size);
         if (App.Option("view") is { } view) ShowScanView(view);
+        // What the right-click list on the dock or taskbar icon opens (Package/KillerScan.desktop).
+        switch (App.Option("show"))
+        {
+            case "keep-alive": Watch_Click(this, new RoutedEventArgs()); break;
+            case "history": HistoryButton_Click(this, new RoutedEventArgs()); break;
+            case "speed": StartSpeedTest(); break;
+        }
         if (App.Option("select") is { } n && int.TryParse(n, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int row)) ((DataGrid)work.FindName("ResultsGrid")!).SelectedIndex = row;
         if (App.Option("filter") is { } f) { work.FocusFilter(); ((TextBox)work.FindName("FilterInput")!).Text = f; }
 #if !KSNATIVE || KSDRIVER
