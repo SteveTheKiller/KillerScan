@@ -302,7 +302,7 @@ namespace KillerScan.Services
             {
                 IDisposable held;
                 // The app has closed by now, so whatever keeps this from starting has to end in the earlier version opening again.
-                try { held = computer.Lock(Path.GetDirectoryName(target)!); }
+                try { held = Lock(); }
                 catch (Exception error)
                 {
                     return Kept(report, error is Win32Exception { NativeErrorCode: InstallerExitCodes.Busy }
@@ -312,14 +312,8 @@ namespace KillerScan.Services
                 {
                     try
                     {
-                        if (Hash(target) != _original || !Hash(_fresh).Equals(request.Sha256, StringComparison.OrdinalIgnoreCase))
-                            throw new IOException("A file changed while the update waited for the app to close.");
-                        var attributes = File.GetAttributes(target);
-                        if ((attributes & FileAttributes.ReadOnly) != 0) File.SetAttributes(target, attributes & ~FileAttributes.ReadOnly);
-                        WhileLocked(() => File.Replace(_fresh, target, _old), () => File.Exists(target) && File.Exists(_fresh));
-                        var image = Hash(target).Equals(request.Sha256, StringComparison.OrdinalIgnoreCase) ? computer.Inspect(target) : null;
-                        if (image is not { Product: true, Signed: true }) throw new SecurityException("The new version didn't pass its check after it was put in place.");
-                        TryDelete(_old);
+                        // Another window's update may have put this same version in place while this one waited.
+                        if (!IsNew(target)) PutInPlace();
                     }
                     catch (Exception error)
                     {
@@ -338,6 +332,32 @@ namespace KillerScan.Services
                             "Windows may still list the earlier version. Installing " + computer.AppName + " " + request.Version + " again puts that right.");
                     return UpdateStatus.Done;
                 }
+            }
+
+            /// <summary>Another window's update has the folder only while it swaps, so a taken one is asked for again, once a second.</summary>
+            private IDisposable Lock()
+            {
+                for (int tries = 0; ; tries++)
+                {
+                    try { return computer.Lock(Path.GetDirectoryName(target)!); }
+                    catch (Win32Exception error) when (tries < LockedTries && error.NativeErrorCode == InstallerExitCodes.Busy)
+                    {
+                        computer.Sleep(TimeSpan.FromSeconds(1));
+                    }
+                }
+            }
+
+            private bool IsNew(string path) => Hash(path).Equals(request.Sha256, StringComparison.OrdinalIgnoreCase);
+
+            private void PutInPlace()
+            {
+                if (Hash(target) != _original || !IsNew(_fresh)) throw new IOException("A file changed while the update waited for the app to close.");
+                var attributes = File.GetAttributes(target);
+                if ((attributes & FileAttributes.ReadOnly) != 0) File.SetAttributes(target, attributes & ~FileAttributes.ReadOnly);
+                WhileLocked(() => File.Replace(_fresh, target, _old), () => File.Exists(target) && File.Exists(_fresh));
+                var image = IsNew(target) ? computer.Inspect(target) : null;
+                if (image is not { Product: true, Signed: true }) throw new SecurityException("The new version didn't pass its check after it was put in place.");
+                TryDelete(_old);
             }
 
             private string Kept(StringBuilder report, string reason)
