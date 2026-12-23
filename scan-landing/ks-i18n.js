@@ -14860,7 +14860,7 @@ Object.assign(I18N["sv"] || (I18N["sv"] = {}), {
  "f_actions_t": "Snabbåtgärder",
  "f_classify_d": "En viktad poängsättare kombinerar värdnamn, tillverkare, öppna portar, bannrar, mDNS och SSDP till en kvalificerad gissning på typ:<br>Router, switch/AP, NAS, skrivare, kamera, hypervisor, telefon, IoT och mer.",
  "f_classify_t": "Enhetsklassificering",
- "f_cli_d": "Skanna flera nätverk, djupsonda en värd, granska det aktiva nätverket, slå upp en MAC-tillverkare offline, läs och jämför sparade skanningar, pinga, spåra, diagnostisera och övervaka värdar, eller kör KillerSpeed. Filtrera och sortera resultaten, välj portar och enhetstyper, ange gränser och tidsgränser, visa förlopp och skriv ut tabell, CSV, JSON eller HTML med tema, med pålitliga slutkoder för automatisering. <a href=\"help.html#command-line\">Se alla kommandon.</a>",
+ "f_cli_d": "Skanna flera nätverk, djupsondera en värd, granska det aktiva nätverket, slå upp en MAC-tillverkare offline, läs och jämför sparade skanningar, pinga, spåra, diagnostisera och övervaka värdar, eller kör KillerSpeed. Filtrera och sortera resultaten, välj portar och enhetstyper, ange gränser och tidsgränser, visa förlopp och skriv ut tabell, CSV, JSON eller HTML med tema, med pålitliga slutkoder för automatisering. <a href=\"help.html#command-line\">Se alla kommandon.</a>",
  "f_cli_t": "Redo för kommandoraden",
  "f_discover_d": "KillerScan läser ARP-cachen, kör parallella ICMP-prober med en TCP-reserv och läser ARP igen för att hitta enheter som blockerar ping men svarar på ARP. Brandväggar, enheter i viloläge och nätverksisolering kan hindra upptäckten.",
  "f_discover_t": "Hitta värdar",
