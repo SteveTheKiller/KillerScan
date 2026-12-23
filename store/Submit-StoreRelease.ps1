@@ -144,7 +144,7 @@ if (-not (Test-Path -LiteralPath $listingScript)) { throw "Store listing updater
 $listingArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $listingScript,
     '-App', 'KillerScan', '-ListingsOnly', '-StoreProductId', $ProductId, '-StoreDirectory', $PSScriptRoot)
 if (-not $DryRun) { $listingArgs += '-DraftOnly' }
-& powershell @listingArgs
+& pwsh @listingArgs
 if ($LASTEXITCODE -ne 0) { throw 'Store listing sync failed. The installer was not submitted.' }
 
 if ($package.packageUrl -eq $PackageUrl) {
