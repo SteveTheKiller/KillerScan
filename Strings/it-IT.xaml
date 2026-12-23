@@ -373,8 +373,6 @@ Le tue impostazioni non verranno rimosse.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Disinstalla</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Disinstallare KillerScan da questo computer?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">La disinstallazione non ha potuto richiedere i privilegi di amministratore:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan è stato disinstallato.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan è ancora aperto. Chiudi tutte le finestre di KillerScan, poi scegli Riprova.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Riprova</sys:String>

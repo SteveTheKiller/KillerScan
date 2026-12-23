@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">अनइंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan को इस कंप्यूटर से अनइंस्टॉल करें?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">अनइंस्टॉल व्यवस्थापक पहुँच का अनुरोध नहीं कर सका:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan अनइंस्टॉल हो गया है।</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan अभी खुला है। KillerScan की हर विंडो बंद करें, फिर दोबारा कोशिश करें चुनें।</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">दोबारा कोशिश करें</sys:String>

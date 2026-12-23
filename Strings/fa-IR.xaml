@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">حذف نصب</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan از این رایانه حذف نصب شود؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">حذف نصب نتوانست دسترسی مدیر را درخواست کند:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan حذف نصب شد.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan هنوز باز است. همه پنجره‌های KillerScan را ببندید، سپس «تلاش دوباره» را انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">تلاش دوباره</sys:String>

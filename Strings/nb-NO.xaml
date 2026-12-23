@@ -363,8 +363,6 @@ Innstillingene dine fjernes ikke.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Avinstaller</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Avinstallere KillerScan fra denne datamaskinen?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Avinstalleringen kunne ikke be om administratortilgang:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan er avinstallert.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan er fortsatt åpen. Lukk alle KillerScan-vinduer, og velg deretter Prøv igjen.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Prøv igjen</sys:String>

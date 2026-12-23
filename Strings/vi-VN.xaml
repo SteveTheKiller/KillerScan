@@ -324,8 +324,6 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Gỡ cài đặt</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Gỡ cài đặt KillerScan khỏi máy tính này?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Trình gỡ cài đặt không thể yêu cầu quyền quản trị:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">Đã gỡ cài đặt KillerScan.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan vẫn đang mở. Hãy đóng mọi cửa sổ KillerScan, rồi chọn Thử lại.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Thử lại</sys:String>

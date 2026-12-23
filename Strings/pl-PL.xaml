@@ -331,8 +331,6 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Dezinstalacja</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odinstalować KillerScan z tego komputera?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Dezinstalacja nie mogła uzyskać uprawnień administratora:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan został odinstalowany.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan jest nadal otwarty. Zamknij wszystkie okna KillerScan, a następnie wybierz Spróbuj ponownie.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Spróbuj ponownie</sys:String>

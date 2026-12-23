@@ -363,8 +363,6 @@ Your settings will not be removed.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Uninstall</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Uninstall KillerScan from this computer?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Uninstall could not request administrator access:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan has been uninstalled.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan is still open. Close every KillerScan window, then choose Try again.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Try again</sys:String>

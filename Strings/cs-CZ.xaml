@@ -344,8 +344,6 @@ Vaše nastavení nebude odstraněno.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Odinstalace</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odinstalovat KillerScan z tohoto počítače?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Odinstalace nemohla vyžádat oprávnění správce:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan byl odinstalován.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan je stále otevřený. Zavřete všechna okna KillerScan a potom vyberte Zkusit znovu.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Zkusit znovu</sys:String>

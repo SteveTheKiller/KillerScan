@@ -357,8 +357,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">アンインストール</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">このコンピューターから KillerScan をアンインストールしますか?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">アンインストールで管理者権限を要求できませんでした:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan はアンインストールされました。</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan がまだ開いています。KillerScan のウィンドウをすべて閉じてから、「再試行」を選択してください。</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">再試行</sys:String>

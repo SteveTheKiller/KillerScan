@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Орнатуды жою</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan қолданбасын осы компьютерден жою керек пе?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Жою әкімші құқығын сұрай алмады:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan жойылды.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan әлі ашық. KillerScan терезелерінің барлығын жауып, содан кейін Қайталау түймесін басыңыз.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Қайталау</sys:String>

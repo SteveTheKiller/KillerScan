@@ -362,7 +362,6 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Install_Failed" xml:space="preserve">Installationen misslyckades:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Avinstallera</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Vill du avinstallera KillerScan från den här datorn?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Avinstallationen kunde inte begära administratörsåtkomst:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan har avinstallerats.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan är fortfarande öppet. Stäng alla KillerScan-fönster och välj sedan Försök igen.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Försök igen</sys:String>

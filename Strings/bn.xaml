@@ -346,8 +346,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">আনইনস্টল</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">এই কম্পিউটার থেকে KillerScan আনইনস্টল করবেন?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">আনইনস্টল প্রশাসক অনুমতি চাইতে পারেনি:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan আনইনস্টল করা হয়েছে।</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan এখনও খোলা আছে। KillerScan-এর সব উইন্ডো বন্ধ করুন, তারপর ‘আবার চেষ্টা করুন’ বোতামে ক্লিক করুন।</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">আবার চেষ্টা করুন</sys:String>

@@ -363,8 +363,6 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Copot</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Copot KillerScan dari komputer ini?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Pencopotan tidak dapat meminta akses administrator:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan telah dicopot.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan masih terbuka. Tutup semua jendela KillerScan, lalu pilih Coba lagi.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Coba lagi</sys:String>

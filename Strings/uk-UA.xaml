@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Видалення</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Видалити KillerScan із цього комп'ютера?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Не вдалося запросити доступ адміністратора для видалення:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan видалено.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan досі відкрито. Закрийте всі вікна KillerScan, потім виберіть Повторити.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Повторити</sys:String>

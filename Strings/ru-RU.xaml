@@ -362,8 +362,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Удаление</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Удалить KillerScan с этого компьютера?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Не удалось запросить права администратора для удаления:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan был удален.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan все еще открыт. Закройте все окна KillerScan, затем выберите Повторить.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Повторить</sys:String>

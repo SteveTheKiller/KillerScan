@@ -320,8 +320,6 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Odstrani</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Odstranim KillerScan iz tega računalnika?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Za odstranitev ni bilo mogoče zahtevati skrbniških pravic:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan je odstranjen.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan je še vedno odprt. Zaprite vsa okna KillerScan, nato izberite Poskusi znova.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Poskusi znova</sys:String>

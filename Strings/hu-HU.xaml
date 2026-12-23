@@ -373,8 +373,6 @@ A beállítások nem törlődnek.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Eltávolítás</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">Eltávolítja a KillerScant erről a számítógépről?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">A KillerScan eltávolítva.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">A KillerScan még meg van nyitva. Zárja be a KillerScan összes ablakát, majd kattintson az „Újra” gombra.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Újra</sys:String>

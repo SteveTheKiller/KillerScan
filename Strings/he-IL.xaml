@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">הסרת התקנה</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">להסיר את KillerScan מהמחשב הזה?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">הסרת ההתקנה לא הצליחה לבקש הרשאת מנהל:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan הוסר.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan עדיין פתוח. סגרו את כל חלונות KillerScan ואז בחרו בנסיון חוזר.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">נסיון חוזר</sys:String>

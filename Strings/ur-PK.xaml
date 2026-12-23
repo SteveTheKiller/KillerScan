@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">ان انسٹال کریں</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan کو اس کمپیوٹر سے ان انسٹال کریں؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">ان انسٹال منتظم کی رسائی طلب نہیں کر سکا:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan ان انسٹال کر دیا گیا ہے۔</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan ابھی کھلا ہے۔ KillerScan کی ہر ونڈو بند کریں، پھر "دوبارہ کوشش کریں" چنیں۔</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">دوبارہ کوشش کریں</sys:String>

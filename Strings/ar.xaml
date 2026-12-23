@@ -363,8 +363,6 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">إلغاء التثبيت</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">هل تريد إلغاء تثبيت KillerScan من هذا الكمبيوتر؟</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">تعذر طلب وصول المسؤول لإلغاء التثبيت:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">تم إلغاء تثبيت KillerScan.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">لا يزال KillerScan مفتوحًا. أغلق كل نوافذ KillerScan، ثم اختر إعادة المحاولة.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">إعادة المحاولة</sys:String>

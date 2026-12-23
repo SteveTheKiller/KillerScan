@@ -346,8 +346,6 @@ Ayarlarınız silinmeyecek.</sys:String>
 {0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">Kaldırma</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">KillerScan bu bilgisayardan kaldırılsın mı?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">Kaldırma işlemi yönetici izni isteyemedi:
-{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan kaldırıldı.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan hâlâ açık. Tüm KillerScan pencerelerini kapatın, ardından Yeniden dene seçeneğini seçin.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Yeniden dene</sys:String>

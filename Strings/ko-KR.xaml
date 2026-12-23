@@ -362,7 +362,6 @@
     <sys:String x:Key="Str_Install_Failed" xml:space="preserve">설치하지 못했습니다.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Title">제거</sys:String>
     <sys:String x:Key="Str_Uninstall_Confirm">이 컴퓨터에서 KillerScan을 제거하시겠습니까?</sys:String>
-    <sys:String x:Key="Str_Uninstall_NoAdmin" xml:space="preserve">제거 프로그램에서 관리자 권한을 요청할 수 없습니다.&#10;{0}</sys:String>
     <sys:String x:Key="Str_Uninstall_Done">KillerScan을 제거했습니다.</sys:String>
     <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan이 아직 열려 있습니다. KillerScan 창을 모두 닫은 다음 다시 시도를 선택하세요.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">다시 시도</sys:String>
