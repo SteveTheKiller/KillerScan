@@ -43,7 +43,7 @@ public partial class MainWindow
             if (at is StyledElement e && Wpf.GetInChrome(e)) return true;
         return false;
     }
-    private void MainWindow_SourceInitialized(object? sender, EventArgs e) { }
+    private void MainWindow_SourceInitialized(object? sender, EventArgs e) => KillerFamily.Windowing.WorkAreaFit.Fit(this);
     private void MinimizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeBtn_Click(object? sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     private void CloseBtn_Click(object? sender, RoutedEventArgs e) => Close();

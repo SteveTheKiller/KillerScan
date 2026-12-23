@@ -164,5 +164,89 @@ namespace KillerScan.Controls
         }
     }
 }
-namespace KillerFamily.Windowing { /// <summary>The compositor keeps a window on its screen.</summary>
-    internal static class WorkAreaFit { internal static void Fit(Window _, bool keepMargin = true) { } } }
+namespace KillerFamily.Windowing
+{
+    using Avalonia;
+    using Avalonia.Controls;
+    using Window = Avalonia.Controls.Window;   // the kit has its own
+
+    /// <summary>
+    /// Brings back a window that opened out of reach, such as one saved on a screen that is unplugged now. On X11 not
+    /// every desktop does. One that can still be dragged stays where it is, and Wayland places every window itself.
+    /// </summary>
+    internal static class WorkAreaFit
+    {
+        /// <summary>A screen in pixels, the part of it no panel covers, and its scale.</summary>
+        internal readonly record struct Monitor(PixelRect Bounds, PixelRect Work, double Scale);
+
+        /// <summary>The screens a window can be moved between, none where the desktop places it. Tests stand in for it.</summary>
+        internal static Func<Window, IReadOnlyList<Monitor>> Monitors = window => window.TryGetPlatformHandle()?.HandleDescriptor == "XID"
+            ? [.. window.Screens.All.Select(s => new Monitor(s.Bounds, s.WorkingArea, s.Scaling))] : [];
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Window, Avalonia.Threading.DispatcherTimer> Waiting = new();
+
+        /// <summary>
+        /// A desktop that brings windows back itself gets the time to do it, so the two don't both move one: the window has
+        /// to be still for half a second first, counted from when the app is done starting. After that it is left alone.
+        /// </summary>
+        internal static void Fit(Window window, bool keepMargin = true)
+        {
+            if (!Waiting.TryGetValue(window, out var timer))
+            {
+                // Background, so that a move the desktop already made is known before this looks.
+                timer = new(Avalonia.Threading.DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(500) };
+                Waiting.Add(window, timer);
+                timer.Tick += (_, _) => { timer.Stop(); BringBack(window); };
+                window.PositionChanged += (_, _) => Again();
+                window.PropertyChanged += (_, e) =>
+                {
+                    if (e.Property == TopLevel.ClientSizeProperty) Again();
+                    // One that opened maximized shows its own place only when it is restored.
+                    else if (e.Property == Window.WindowStateProperty) Start();
+                };
+            }
+            Start();
+
+            void Again() { if (timer.IsEnabled) Start(); }
+            void Start()
+            {
+                timer.Stop();
+                timer.Start();
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (timer.IsEnabled) { timer.Stop(); timer.Start(); } }, Avalonia.Threading.DispatcherPriority.Background);
+            }
+        }
+
+        private static void BringBack(Window window)
+        {
+            if (!window.IsVisible || window.WindowState != WindowState.Normal) return;
+            var size = window.ClientSize * window.RenderScaling;
+            var at = new PixelRect(window.Position, new PixelSize((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height)));
+            var screens = Monitors(window);
+            if (screens.Count == 0 || screens.Any(s => Reachable(at, s))) return;
+            var screen = screens.MinBy(s => Distance(at, s.Bounds));
+            // The size is the app's own units, so on another screen it covers that screen's scale in pixels.
+            double width = window.ClientSize.Width, height = window.ClientSize.Height;
+            if (window.SizeToContent == SizeToContent.Manual)
+            {
+                double wide = Math.Max(window.MinWidth, Math.Min(width, screen.Work.Width / screen.Scale));
+                double high = Math.Max(window.MinHeight, Math.Min(height, screen.Work.Height / screen.Scale));
+                if (wide != width) window.Width = width = wide;
+                if (high != height) window.Height = height = high;
+            }
+            window.Position = new(
+                Math.Max(screen.Work.X, Math.Min(at.X, screen.Work.Right - (int)Math.Ceiling(width * screen.Scale))),
+                Math.Max(screen.Work.Y, Math.Min(at.Y, screen.Work.Bottom - (int)Math.Ceiling(height * screen.Scale))));
+        }
+
+        /// <summary>Whether enough of the title bar is on the screen to drag, as WindowPlacement asks on Windows.</summary>
+        private static bool Reachable(PixelRect window, Monitor screen) =>
+            Math.Min(window.Right, screen.Bounds.Right) - Math.Max(window.X, screen.Bounds.X) >= 40 * screen.Scale
+            && window.Y >= screen.Bounds.Y - 8 * screen.Scale && window.Y <= screen.Bounds.Bottom - 40 * screen.Scale;
+
+        private static double Distance(PixelRect a, PixelRect b)
+        {
+            double across = Math.Max(0, Math.Max(b.X - a.Right, a.X - b.Right)), down = Math.Max(0, Math.Max(b.Y - a.Bottom, a.Y - b.Bottom));
+            return across * across + down * down;
+        }
+    }
+}

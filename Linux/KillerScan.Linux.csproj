@@ -54,6 +54,7 @@
     <EmbeddedResource Include="..\Resources\ks-icon.png" LogicalName="killerscan.png" />
     <EmbeddedResource Include="Terminal\KillerPrompt.bash;Terminal\start.bash" LogicalName="KillerScan.Terminal.%(Filename)%(Extension)" />
     <AssemblyMetadata Include="ReleaseDate" Value="$(ReleaseDate)" />
+    <InternalsVisibleTo Include="LinuxWindowPlace" />
   </ItemGroup>
   <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
        Kit is KillerUI's Linux/Kit, copied: change it there first. -->

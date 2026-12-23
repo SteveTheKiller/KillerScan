@@ -41,8 +41,8 @@ namespace System.Windows
         public static double HorizontalScrollBarHeight => 17;
         public static double MinimumHorizontalDragDistance => KillerFamily.Accessibility.DesktopInput.Current.DragDistance;
         public static double MinimumVerticalDragDistance => KillerFamily.Accessibility.DesktopInput.Current.DragDistance;
-        // The compositor places windows, so any saved place is on the screen. A saved size that is too big is cut down
-        // by the window itself once it opens and knows its screen (Window.FitScreen).
+        // Any saved place is taken: Wayland places windows itself, and on X11 WorkAreaFit brings back one that opens out
+        // of reach. A saved size that is too big is cut down once the window knows its screen (Window.FitScreen).
         public static double VirtualScreenLeft => -100000;
         public static double VirtualScreenTop => -100000;
         public static double VirtualScreenWidth => 200000;
