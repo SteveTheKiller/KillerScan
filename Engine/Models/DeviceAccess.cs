@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace KillerScan.Engine
 {
     /// <summary>What a scan actually saw at an endpoint. None of these means a login would work.</summary>
-    [JsonConverter(typeof(JsonStringEnumConverter))]
+    [JsonConverter(typeof(JsonStringEnumConverter<AccessEvidence>))]
     public enum AccessEvidence
     {
         /// <summary>The port accepted a connection. The protocol is a guess from the port number.</summary>
@@ -17,7 +17,7 @@ namespace KillerScan.Engine
     }
 
     /// <summary>What the endpoint said about signing in, for the root address only.</summary>
-    [JsonConverter(typeof(JsonStringEnumConverter))]
+    [JsonConverter(typeof(JsonStringEnumConverter<AccessLogin>))]
     public enum AccessLogin
     {
         /// <summary>Nothing either way. A 200 page or an open port does not mean no login is needed.</summary>
@@ -33,9 +33,13 @@ namespace KillerScan.Engine
     {
         /// <summary>http, https, ssh, rdp or tcp.</summary>
         public string Protocol { get; set; } = "tcp";
+        /// <summary>The TCP port the service listens on.</summary>
         public int Port { get; set; }
+        /// <summary>What the scan saw there, from a bare open port to an answer in the protocol itself.</summary>
         public AccessEvidence Evidence { get; set; }
+        /// <summary>The HTTP status the root address answered with, such as 200 or 401. Null when no web answer was recorded.</summary>
         public int? HttpStatus { get; set; }
+        /// <summary>Whether the root address asked for a login, as far as the scan could tell.</summary>
         public AccessLogin Login { get; set; }
         /// <summary>The scheme a 401 asked for, such as Basic or NTLM. Realms and other values are not kept.</summary>
         public string AuthScheme { get; set; } = string.Empty;

@@ -11,10 +11,19 @@ using System.Text.RegularExpressions;
 
 namespace KillerScan.Engine
 {
+    /// <summary>
+    /// Finds the devices in one or more IPv4 ranges, reads what each says about itself, and works out what kind of
+    /// device it is. A scan reports through the events while it runs and returns the finished list at the end.
+    /// </summary>
     public class NetworkScanner
     {
         private readonly IScanDiscovery _discovery;
+
+        /// <summary>A scanner that asks the network itself for mDNS and SSDP answers.</summary>
         public NetworkScanner() : this(new MulticastScanDiscovery()) { }
+
+        /// <summary>A scanner that gets its mDNS and SSDP answers from <paramref name="discovery"/>, such as a test
+        /// that must not touch the network.</summary>
         public NetworkScanner(IScanDiscovery discovery) => _discovery = discovery ?? throw new ArgumentNullException(nameof(discovery));
         private static readonly SemaphoreSlim NativeMacSlots = new(8);
 
@@ -177,16 +186,27 @@ namespace KillerScan.Engine
         // have a unique MAC, so a low ceiling is safe; 2 tolerates the odd multi-homed NIC.
         private const int MaxIpsPerMac = 2;
 
+        /// <summary>Clears this computer's DNS cache, so the names a scan finds are current. Scans that look names up
+        /// do it themselves before they start.</summary>
         public static void FlushLocalDnsCache() => NetworkPlatform.Current.FlushDnsCache();
 
         /// <summary>Stage changes. The host turns each one into text in its own language.</summary>
         public event Action<ScanStatus>? StatusChanged;
+
+        /// <summary>How far a range scan has come, from 0 to 100. Finding the hosts takes it to 40, and looking at each
+        /// of them does the rest.</summary>
         public event Action<int>? ProgressChanged;
+
+        /// <summary>Raised by a range scan for each device once its type is known, while the rest of the scan goes on.
+        /// A device comes a second time when its MAC address turns out to be different.</summary>
         public event Action<NetworkDevice>? DeviceFound;
 
         /// <summary>Raised the moment an address answers a liveness ping, before any probing, so a
         /// window can list it right away. <see cref="DeviceFound"/> later carries the full device.</summary>
         public event Action<string>? HostAnswered;
+
+        /// <summary>Raises <see cref="DeviceFound"/>. A derived scanner that brings its own devices, such as one in a
+        /// test, calls this for each of them.</summary>
         protected void ReportDeviceFound(NetworkDevice device) => DeviceFound?.Invoke(device);
 
         /// <summary>
@@ -196,11 +216,11 @@ namespace KillerScan.Engine
         public static Func<string, string?>? ManualTypeLookup { get; set; }
 
         /// <summary>
-        /// The adapter this scanner's probes are sent from, or null to let Windows pick the
-        /// route. While set, targets outside the adapter's network are refused.
+        /// The adapter this scanner's probes are sent from, or null to let the system pick the
+        /// route. While set, a target the adapter can't reach is refused (<see cref="ScanBinding.Reaches(IPAddress)"/>).
+        /// A different adapter means a different network, so the multicast names and services a
+        /// scan collected are dropped with the change.
         /// </summary>
-        /// <summary>The adapter scans go out of. A different one means a different network, so the
-        /// multicast names and services a scan collected are dropped with the change.</summary>
         public ScanBinding? Binding
         {
             get => _binding;
@@ -312,6 +332,13 @@ namespace KillerScan.Engine
         public virtual Task<List<NetworkDevice>> ScanSubnetAsync(string cidr, CancellationToken ct, bool fullScan = true) =>
             ScanSubnetAsync(cidr, ct, new ScanOptions(), fullScan);
 
+        /// <summary>
+        /// Scans every address of one or more targets, separated by commas, with only the checks
+        /// <paramref name="options"/> allows, and returns the devices found in address order. A full scan tries each
+        /// device's ports and reads what its services say. With <paramref name="fullScan"/> off, it only finds the
+        /// devices and their names, vendors and types. Throws <see cref="ArgumentException"/> before sending anything
+        /// when a target can't be read, covers too many addresses, or can't be reached from <see cref="Binding"/>.
+        /// </summary>
         public virtual async Task<List<NetworkDevice>> ScanSubnetAsync(
             string cidr, CancellationToken ct, ScanOptions options, bool fullScan = true)
         {
@@ -1128,11 +1155,20 @@ namespace KillerScan.Engine
         // per host) on purpose - it targets one host on demand, not a whole /24.
         // Reuses the last full scan's multicast (mDNS/SSDP) results for naming.
         // -------------------------------------------------------------------
+
+        /// <summary>Takes a close look at one IPv4 address with every check on: ports 1 to 1024 and the known service
+        /// ports above them, then what each service says. It takes far longer than a scan spends on a device.</summary>
         public virtual Task<NetworkDevice> DeepProbeHostAsync(
             string ip, CancellationToken ct, int portConcurrency = 256,
             bool flushLocalDnsCache = true) =>
             DeepProbeHostAsync(ip, ct, new ScanOptions(), portConcurrency, flushLocalDnsCache);
 
+        /// <summary>
+        /// Takes a close look at one IPv4 address with only the checks <paramref name="options"/> allows. It returns a
+        /// device even when nothing answered. <paramref name="portConcurrency"/> is how many ports are tried at once.
+        /// Turn <paramref name="flushLocalDnsCache"/> off when several addresses are looked at in a row. The event
+        /// handlers aren't called.
+        /// </summary>
         public virtual async Task<NetworkDevice> DeepProbeHostAsync(
             string ip, CancellationToken ct, ScanOptions options, int portConcurrency = 256,
             bool flushLocalDnsCache = true)
@@ -1722,9 +1758,6 @@ namespace KillerScan.Engine
         // failures are swallowed -- missing data just means weaker scoring.
         // ===================================================================
 
-        /// <summary>
-        /// Fetch HTTP title + Server header from the first responsive web port.
-        /// </summary>
         // Ports where a deep rescan should speak TLS rather than plain HTTP when it finds
         // a web service on a non-standard port.
         private static readonly int[] TlsLikelyPorts = [443, 8443, 8006, 902, 5001, 9443, 4443, 10000, 8834];
@@ -1737,6 +1770,11 @@ namespace KillerScan.Engine
         /// <summary>True when a deep fingerprint may send HTTP or TLS bytes to this extra port.</summary>
         public static bool IsPayloadSafe(int port) => !RawServicePorts.Contains(port);
 
+        /// <summary>
+        /// Reads the root page of the device's open web ports, up to the first one with a title or a Server header, and
+        /// stores what it finds in <paramref name="device"/>. With <paramref name="deep"/> it also tries up to 12 other
+        /// open ports, but never one that would print what it receives. No credentials are sent.
+        /// </summary>
         public static Task ProbeHttpAsync(NetworkDevice device, IPAddress addr, bool deep = false, CancellationToken ct = default) =>
             ProbeHttpAsync(device, addr, deep, everyPort: false, ct);
 

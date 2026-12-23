@@ -9,11 +9,15 @@ namespace KillerScan.Engine
     {
         /// <summary>The attached network in CIDR form, e.g. "192.168.1.0/24".</summary>
         public string Subnet = "";
+        /// <summary>This computer's own IPv4 address on that network.</summary>
         public string LocalIp = "";
+        /// <summary>The router that leads out of the network, as an IPv4 address. Empty when there is none.</summary>
         public string Gateway = "";
+        /// <summary>The first IPv4 DNS server the adapter is set to use. Empty when it has none.</summary>
         public string Dns = "";
         /// <summary>"Wi-Fi", "Ethernet", or the raw interface type for anything else.</summary>
         public string InterfaceLabel = "";
+        /// <summary>True when the computer is on this network over Wi-Fi.</summary>
         public bool Wireless;
         /// <summary>The adapter's hardware description, e.g. "Realtek PCIe GbE Family Controller".</summary>
         public string AdapterName = "";

@@ -31,13 +31,27 @@ namespace KillerScan.Engine
         /// exception's text is not ours to translate.</summary>
         public readonly struct Status
         {
+            /// <summary>The resource key of the sentence to show, such as "Str_Db_Updated".</summary>
             public readonly string Key;
+
+            /// <summary>The counts to put into the sentence, in order. Empty when it has none.</summary>
             public readonly int[] Args;
+
+            /// <summary>The exception text to put into the sentence when saving failed. Null for every other message.</summary>
             public readonly string? Detail;
+
+            /// <summary>A message that needs no exception text, with the counts it mentions.</summary>
             public Status(string key, params int[] args) { Key = key; Args = args; Detail = null; }
+
+            /// <summary>A message that quotes an exception's own text.</summary>
             public Status(string key, string detail) { Key = key; Args = []; Detail = detail; }
         }
 
+        /// <summary>
+        /// Downloads the current vendor list, saves it and starts using it. Returns whether the list in use is now
+        /// current, how many address blocks it holds, and the message to show. When the download is blocked,
+        /// smaller than the list in use or can't be saved, the result is false and the old list stays in use.
+        /// </summary>
         public static async Task<(bool ok, int count, Status status)> UpdateAsync(IProgress<Status>? progress = null)
         {
 #if !NET

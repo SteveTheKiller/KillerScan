@@ -9,15 +9,22 @@ using System.Threading.Tasks;
 
 namespace KillerScan.Engine
 {
-    // Network-wide service discovery, run once per scan. mDNS (Bonjour) and SSDP (UPnP) are
-    // multicast, so a few queries reach the whole LAN at once; responses are mapped back to hosts
-    // by source IP. Everything is best-effort and wrapped in try/catch - a parse error or a blocked
-    // socket just yields no data, never a crash.
+    /// <summary>
+    /// Network-wide service discovery, run once per scan. mDNS (Bonjour) and SSDP (UPnP) are
+    /// multicast, so a few queries reach the whole LAN at once; responses are mapped back to hosts
+    /// by source IP. Everything is best-effort: a parse error or a blocked socket just yields no
+    /// data, never an exception.
+    /// </summary>
     public static class MulticastDiscovery
     {
+        /// <summary>What one device announced about itself over mDNS.</summary>
         public sealed class MdnsInfo
         {
-            public string Name = "";                 // device's .local name (for the Hostname fallback)
+            /// <summary>The device's own name without the .local ending, used as its host name when DNS has none.
+            /// Empty when it announced no name.</summary>
+            public string Name = "";
+
+            /// <summary>The services the device offers, in lower case, such as "living room._googlecast._tcp.local".</summary>
             public readonly HashSet<string> Services = new(StringComparer.OrdinalIgnoreCase);
         }
 
@@ -37,7 +44,6 @@ namespace KillerScan.Engine
             "_device-info._tcp.local", "_smb._tcp.local", "_afpovertcp._tcp.local",
         ];
 
-        /// <summary>Multicast-query mDNS, collect responses for ~listenMs, map source IP -> services + name.</summary>
         // Sends this socket's multicast queries out of the adapter that owns the address.
         private static void SendOn(UdpClient udp, IPAddress local)
         {
@@ -45,6 +51,9 @@ namespace KillerScan.Engine
             catch (SocketException) { }
         }
 
+        /// <summary>Asks the network for the common mDNS service types, listens for about <paramref name="listenMs"/>
+        /// milliseconds, and returns each device's name and services by its IPv4 address. Canceling only ends the
+        /// listening early: what has arrived by then is still returned.</summary>
         public static async Task<Dictionary<string, MdnsInfo>> CollectMdnsAsync(CancellationToken ct, int listenMs = 1500)
         {
             var map = new Dictionary<string, MdnsInfo>(StringComparer.OrdinalIgnoreCase);

@@ -64,9 +64,17 @@ namespace KillerScan.Engine
     /// </summary>
     public sealed class UnsupportedNetworkPlatform : INetworkPlatform
     {
+        /// <summary>Always empty, so a scan starts without any hosts the system already knows.</summary>
         public IReadOnlyDictionary<string, string> ReadNeighborCache() => new Dictionary<string, string>();
+
+        /// <summary>Always an empty string, which the scanner takes as "no MAC address known".</summary>
         public string ResolveMac(IPAddress address) => string.Empty;
+
+        /// <summary>Does nothing, so a scan may show names the system has cached.</summary>
         public void FlushDnsCache() { }
+
+        /// <summary>Always null, which callers take as "no route known". A scan bound to an adapter then reaches
+        /// that adapter's own network only.</summary>
         public (string Interface, string NextHop)? BestRoute(IPAddress address) => null;
     }
 }

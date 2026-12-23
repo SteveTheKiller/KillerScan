@@ -26,6 +26,8 @@ namespace KillerScan.Engine
             return string.Equals(routeInterface, InterfaceName, StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>True when a bound scan may send to <paramref name="address"/>, for callers that don't need to
+        /// know which adapter would carry it instead.</summary>
         public bool Reaches(IPAddress address) => Reaches(address, out _);
 
         /// <summary>Why a bound scan cannot reach a target, in plain English for logs and the CLI.</summary>

@@ -6,18 +6,45 @@ namespace KillerScan.Engine
     /// </summary>
     public sealed record ScanOptions
     {
+        /// <summary>Reads the hosts this computer already has in its ARP table. Sends nothing.</summary>
         public bool NeighborCache { get; init; } = true;
+
+        /// <summary>Asks for MAC addresses over ARP, which also finds hosts on the local network that ignore pings.</summary>
         public bool Arp { get; init; } = true;
+
+        /// <summary>Pings every address, and keeps the time to live of the reply as a hint at the system.</summary>
         public bool Icmp { get; init; } = true;
+
+        /// <summary>Tries ports 445, 3389, 80, 443 and 22 on an address that doesn't answer a ping, to find hosts
+        /// behind a firewall.</summary>
         public bool TcpLiveness { get; init; } = true;
+
+        /// <summary>Asks DNS for the name of each host found.</summary>
         public bool ReverseDns { get; init; } = true;
+
+        /// <summary>Asks the whole network once for mDNS (Bonjour) names and services.</summary>
         public bool Mdns { get; init; } = true;
+
+        /// <summary>Asks the whole network once for SSDP (UPnP) devices.</summary>
         public bool Ssdp { get; init; } = true;
+
+        /// <summary>Tries to connect to the known service ports of each host. A deep scan tries far more. The web,
+        /// certificate and SSH checks need the open ports this finds.</summary>
         public bool Ports { get; init; } = true;
+
+        /// <summary>Reads the root page on open web ports: its title, its server and whether it wants a login.</summary>
         public bool Http { get; init; } = true;
+
+        /// <summary>Reads who the certificate on an open TLS port was issued to.</summary>
         public bool Tls { get; init; } = true;
+
+        /// <summary>Reads the line an SSH server on port 22 sends first. Never tries to log in.</summary>
         public bool Ssh { get; init; } = true;
+
+        /// <summary>Asks each host for its description over SNMP, and switches for the port each device is on.</summary>
         public bool Snmp { get; init; } = true;
+
+        /// <summary>Asks each host for its Windows computer name over NetBIOS.</summary>
         public bool Netbios { get; init; } = true;
 
         /// <summary>
@@ -33,6 +60,8 @@ namespace KillerScan.Engine
             "ports", "http", "tls", "ssh", "snmp", "netbios"
         });
 
+        /// <summary>Whether the check with this name from <see cref="Features"/> is on. Throws
+        /// <see cref="ArgumentException"/> for a name that isn't in the list.</summary>
         public bool IsEnabled(string feature) => feature switch
         {
             "neighbor-cache" => NeighborCache, "arp" => Arp, "icmp" => Icmp,
@@ -42,6 +71,8 @@ namespace KillerScan.Engine
             _ => throw new ArgumentException("Unknown scan feature: " + feature, nameof(feature))
         };
 
+        /// <summary>A copy of these options with one check from <see cref="Features"/> turned on or off. Throws
+        /// <see cref="ArgumentException"/> for a name that isn't in the list.</summary>
         public ScanOptions WithFeature(string feature, bool enabled) => feature switch
         {
             "neighbor-cache" => this with { NeighborCache = enabled },

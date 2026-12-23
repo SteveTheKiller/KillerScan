@@ -66,6 +66,8 @@ namespace KillerScan.Engine
             }
         }
 
+        /// <summary>Reads the vendor list now, so the first lookup doesn't have to wait for it. Does nothing once
+        /// a list is loaded.</summary>
         public static void Load() => _ = Current;
 
         /// <summary>Re-reads the database from disk (used after an in-app refresh).</summary>
@@ -142,6 +144,8 @@ namespace KillerScan.Engine
             }
         }
 
+        /// <summary>The company a MAC address is registered to, taken from the smallest address block that contains
+        /// it. The address may use colons, dashes or no separators. Empty when it is too short or not in the list.</summary>
         public static string GetVendor(string macAddress)
         {
             var table = Current.Table;
@@ -156,6 +160,7 @@ namespace KillerScan.Engine
             return table.TryGetValue(hex[..6], out var v6) ? v6 : string.Empty;
         }
 
+        /// <summary>How many registered address blocks the list in use holds. Reading it loads the list if needed.</summary>
         public static int Count => Current.Table.Count;
     }
 }

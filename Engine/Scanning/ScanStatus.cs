@@ -21,6 +21,7 @@ namespace KillerScan.Engine
     /// </summary>
     public readonly struct ScanStatus
     {
+        /// <summary>Reports that a scan has reached a stage, with the number and the targets that stage is about.</summary>
         public ScanStatus(ScanStage stage, int count = 0, string label = "")
         {
             Stage = stage;
@@ -28,8 +29,15 @@ namespace KillerScan.Engine
             Label = label;
         }
 
+        /// <summary>How far the scan has come. It also decides what <see cref="Count"/> counts.</summary>
         public ScanStage Stage { get; }
+
+        /// <summary>The number that goes with the stage: addresses to search while discovering, and hosts or devices
+        /// after that.</summary>
         public int Count { get; }
+
+        /// <summary>The scan's targets in short form, such as "192.168.9.0/24 +2", while discovering. Empty in the
+        /// later stages.</summary>
         public string Label { get; }
 
         /// <summary>English text for hosts without their own strings, such as the CLI and tests.</summary>

@@ -22,6 +22,12 @@ namespace KillerScan.Engine.SpeedTest
     {
         private const int BufferSize = 64 * 1024;
 
+        /// <summary>
+        /// Runs one whole test: the latency of the idle connection, then the download, then the upload, each direction
+        /// after its own warmup. <paramref name="progress"/> hears about every latency sample and, during a transfer,
+        /// about ten times a second. Throws <see cref="SpeedTestException"/> with the reason when the test can't be
+        /// finished, and <see cref="OperationCanceledException"/> when it is canceled.
+        /// </summary>
         public async Task<SpeedTestResult> RunAsync(SpeedTestOptions options,
             IProgress<SpeedTestProgress>? progress, CancellationToken token)
         {

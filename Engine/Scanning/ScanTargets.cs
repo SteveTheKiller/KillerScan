@@ -6,18 +6,33 @@ using System.Text.RegularExpressions;
 namespace KillerScan.Engine
 {
     /// <summary>Why a target string could not be turned into an address list.</summary>
-    public enum TargetError { None, Empty, Invalid, TooLarge }
+    public enum TargetError
+    {
+        /// <summary>Nothing is wrong: the targets were read and can be scanned.</summary>
+        None,
+        /// <summary>There was nothing to read, only blanks or separators.</summary>
+        Empty,
+        /// <summary>One of the targets isn't an address, a CIDR block or a range.</summary>
+        Invalid,
+        /// <summary>The targets together cover more than <see cref="ScanTargets.MaxAddresses"/> addresses.</summary>
+        TooLarge,
+    }
 
     /// <summary>Result of parsing the subnet box. Never throws - a bad token comes back as
     /// <see cref="Error"/> plus the offending text in <see cref="Detail"/>, so the UI can say
     /// which piece is wrong instead of surfacing a raw exception.</summary>
     public sealed class ScanTargetResult
     {
+        /// <summary>Every address to scan, once each, in the order the targets were given. Empty after an error.</summary>
         public List<IPAddress> Addresses { get; } = [];
         /// <summary>Cleaned target tokens, in the order given, e.g. ["192.168.9.0/24", "192.168.10.10-50"].</summary>
         public List<string> Targets { get; } = [];
+        /// <summary>What was wrong with the text, or <see cref="TargetError.None"/>.</summary>
         public TargetError Error { get; set; }
+        /// <summary>What to show with the error: the piece that couldn't be read, or how many addresses the targets
+        /// cover when that is too many. Empty otherwise.</summary>
         public string Detail { get; set; } = "";
+        /// <summary>True when <see cref="Addresses"/> can be scanned.</summary>
         public bool Ok => Error == TargetError.None;
 
         /// <summary>Short caption for the status bar: "192.168.9.0/24 +2".</summary>
@@ -48,6 +63,8 @@ namespace KillerScan.Engine
 
         private static readonly char[] Separators = [',', ';', '\n', '\r', '\t'];
 
+        /// <summary>Reads the text and lists the addresses it covers. The first piece that can't be read, or too many
+        /// addresses in all, ends it with <see cref="ScanTargetResult.Error"/> set and no addresses.</summary>
         public static ScanTargetResult Parse(string? input)
         {
             var res = new ScanTargetResult();

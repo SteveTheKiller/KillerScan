@@ -41,6 +41,8 @@ namespace KillerScan.Engine
         private static readonly TimeSpan StaleTimeout = TimeSpan.FromSeconds(8.5);
         private const int PollMs = 50;
 
+        /// <summary>The kernel's neighbor table for every adapter, from /proc/net/arp. Empty when that file can't
+        /// be read.</summary>
         public IReadOnlyDictionary<string, string> ReadNeighborCache() => ReadNeighbors(null);
 
         IReadOnlyDictionary<string, string> IAdapterPlatform.ReadNeighborCacheOn(ScanBinding binding) => ReadNeighbors(binding.InterfaceName);
@@ -191,6 +193,8 @@ namespace KillerScan.Engine
             catch (System.ComponentModel.Win32Exception) { }
         }
 
+        /// <summary>The adapter and next hop the kernel would use for an IPv4 address, VPN routes included. The next
+        /// hop is empty when the address is on the adapter's own network. Null for IPv6 and when there is no route.</summary>
         public (string Interface, string NextHop)? BestRoute(IPAddress address) => Route(address);
 
         /// <summary>

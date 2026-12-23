@@ -16,6 +16,8 @@ namespace KillerScan.Engine
         private readonly string _community;
         private readonly int _port;
 
+        /// <summary>Prepares a client for one device, which it will ask with the given read community. Nothing is
+        /// sent until <see cref="GetAsync"/> or <see cref="WalkAsync"/> is called.</summary>
         public Snmp(IPAddress address, string community, int port = 161)
         {
             _address = address ?? throw new ArgumentNullException(nameof(address));
@@ -41,6 +43,8 @@ namespace KillerScan.Engine
                 }
             }
 
+            /// <summary>The value read as UTF-8 text, for names and descriptions, without the spaces around it or
+            /// the zero bytes some agents add at the end.</summary>
             public string Text => Encoding.UTF8.GetString(Value).TrimEnd('\0').Trim();
 
             /// <summary>True when the agent said there is no such value, or the walk ran past the end.</summary>

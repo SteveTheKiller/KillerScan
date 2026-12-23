@@ -28,6 +28,7 @@ namespace KillerScan.Engine
         [DllImport("iphlpapi.dll")]
         private static extern uint GetBestRoute(uint destination, uint source, out ForwardRow route);
 
+        /// <summary>Starts watching for network changes, so adapter names are read again after one.</summary>
         public WindowsNetworkPlatform()
         {
             // An adapter renamed, or an index reused after a VPN reconnects, would otherwise keep
@@ -116,6 +117,8 @@ namespace KillerScan.Engine
             return new Dictionary<string, string>();
         }
 
+        /// <summary>Asks for one address's MAC with Windows' SendARP and waits for the answer. An address nobody
+        /// uses holds the call for about 4 seconds and then gives an empty string.</summary>
         public string ResolveMac(IPAddress address) => ResolveMacFrom(address, null);
 
         string IAdapterPlatform.ResolveMacOn(IPAddress address, ScanBinding binding) => ResolveMacFrom(address, binding.LocalAddress);
@@ -141,12 +144,16 @@ namespace KillerScan.Engine
             return string.Empty;
         }
 
+        /// <summary>Clears the DNS cache Windows keeps for every program, as ipconfig /flushdns does. A failure is
+        /// ignored, because the scan works without it.</summary>
         public void FlushDnsCache()
         {
             try { DnsFlushResolverCache(); }
             catch { }
         }
 
+        /// <summary>The adapter and next hop Windows' routing table gives for an IPv4 address. The next hop is empty
+        /// when the address is on the adapter's own network. Null for IPv6 and when there is no route.</summary>
         public (string Interface, string NextHop)? BestRoute(IPAddress address)
         {
             if (address.AddressFamily != AddressFamily.InterNetwork) return null;

@@ -4,8 +4,12 @@ using System.Net.Sockets;
 
 namespace KillerScan.Engine
 {
+    /// <summary>Single checks against one address: a ping, a traceroute, a TCP connection and the route to it. The
+    /// app's Keep Alive view and network tools use them.</summary>
     public static class ConnectionChecks
     {
+        /// <summary>Reads a list of IP addresses separated by commas, semicolons or line breaks, and drops
+        /// repeats. False when any piece isn't an address, or when there are none or more than 16.</summary>
         public static bool TryTargets(string text, out IPAddress[] addresses)
         {
             var parts = text.Split([',', ';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
@@ -22,6 +26,8 @@ namespace KillerScan.Engine
         /// <summary>Test seam: replaces the real ping, as ScanSource.PingOverride does for scans.</summary>
         internal static Func<IPAddress, Task<long?>>? PingOverride;
 
+        /// <summary>Pings an address once and returns the round trip in milliseconds, or null when no answer came
+        /// within 1.2 seconds or the ping couldn't be sent.</summary>
         public static async Task<long?> PingAsync(IPAddress address)
         {
             if (PingOverride is { } fake) return await fake(address).ConfigureAwait(false);
@@ -38,8 +44,11 @@ namespace KillerScan.Engine
         /// <summary>One traceroute hop: who answered, and how long it took.</summary>
         public readonly struct Hop(int ttl, IPAddress? address, long? latency, bool arrived)
         {
+            /// <summary>How many hops from this computer the router is, starting at 1.</summary>
             public int Ttl { get; } = ttl;
+            /// <summary>The router or host that answered, or null when this hop stayed silent.</summary>
             public IPAddress? Address { get; } = address;
+            /// <summary>The round trip to this hop in milliseconds, or null when it stayed silent.</summary>
             public long? Latency { get; } = latency;
             /// <summary>True once a hop is the destination itself, so the caller stops walking.</summary>
             public bool Arrived { get; } = arrived;
@@ -115,6 +124,8 @@ namespace KillerScan.Engine
         // Windows does not fill it in on a TTL-expired notice, so the measured time stands in.
         internal static long HopLatency(bool arrived, long reported, long measured) => arrived || reported > 0 ? reported : measured;
 
+        /// <summary>True when the port accepts a TCP connection within 1.5 seconds. False when it refuses or stays
+        /// silent. The connection is closed again without sending anything.</summary>
         public static async Task<bool> TcpAsync(IPAddress address, int port, CancellationToken token)
         {
             using var client = new TcpClient(address.AddressFamily);
@@ -127,6 +138,8 @@ namespace KillerScan.Engine
             catch (TimeoutException) { return false; }
         }
 
+        /// <summary>Waits up to 1.5 seconds for a task that can't be canceled itself, such as a name lookup, then
+        /// throws <see cref="TimeoutException"/>. The task is only left behind, not stopped.</summary>
         public static async Task BoundedAsync(Task task, CancellationToken token)
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -143,6 +156,8 @@ namespace KillerScan.Engine
             token.ThrowIfCancellationRequested();
         }
 
+        /// <summary>Waits up to 1.5 seconds for a task that can't be canceled itself and returns its result, or
+        /// throws <see cref="TimeoutException"/>. The task is only left behind, not stopped.</summary>
         public static async Task<T> BoundedAsync<T>(Task<T> task, CancellationToken token)
         {
             await BoundedAsync((Task)task, token).ConfigureAwait(false);
@@ -154,17 +169,36 @@ namespace KillerScan.Engine
             NetworkPlatform.Current.BestRoute(address);
     }
 
+    /// <summary>The running tally for one address that is checked again and again, such as a Keep Alive target.</summary>
     public sealed class ConnectionSample
     {
+        /// <summary>The address being checked, as the caller wrote it.</summary>
         public string Address { get; }
+
+        /// <summary>How many checks have been recorded, answered or not.</summary>
         public int Sent { get; private set; }
+
+        /// <summary>How many of the checks got an answer.</summary>
         public int Received { get; private set; }
+
+        /// <summary>The newest round trip in milliseconds, or null when the newest check got no answer.</summary>
         public long? Latest { get; private set; }
+
+        /// <summary>The mean round trip of the answered checks in milliseconds, or 0 while none has been answered.</summary>
         public double Average => Received == 0 ? 0 : (double)_total / Received;
+
+        /// <summary>The share of checks that got no answer, from 0 to 100.</summary>
         public double Loss => Sent == 0 ? 0 : 100.0 * (Sent - Received) / Sent;
+
+        /// <summary>When the address last started or stopped answering. The first check counts as a change.</summary>
         public DateTimeOffset? Changed { get; private set; }
         private long _total;
+
+        /// <summary>Starts an empty tally for an address.</summary>
         public ConnectionSample(string address) => Address = address;
+
+        /// <summary>Adds one check: its round trip in milliseconds, or null for no answer. Returns true when the
+        /// address has just started or stopped answering, and for the first check.</summary>
         public bool Record(long? latency, DateTimeOffset time)
         {
             bool changed = Sent == 0 || Latest.HasValue != latency.HasValue;

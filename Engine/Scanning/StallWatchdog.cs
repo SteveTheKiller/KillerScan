@@ -14,6 +14,8 @@ namespace KillerScan.Engine
         private string _step = "starting";
         private bool _done;
 
+        /// <summary>Starts the clock right away. When <paramref name="limit"/> passes without a new step,
+        /// <paramref name="onStall"/> gets the name of the last one, on a background thread.</summary>
         public StallWatchdog(TimeSpan limit, Action<string> onStall)
         {
             _limit = limit;
@@ -54,6 +56,7 @@ namespace KillerScan.Engine
             _onStall(step);
         }
 
+        /// <summary>Disarms the watchdog and lets go of its timer.</summary>
         public void Dispose()
         {
             Disarm();
