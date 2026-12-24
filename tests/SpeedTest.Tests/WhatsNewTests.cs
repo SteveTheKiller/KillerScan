@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using KillerScan.Services;
+using KillerScan.Shell;
 
 /// <summary>
 /// The What's new card (Shell/WhatsNew.cs) shows the running version's changelog once after an
@@ -19,7 +20,17 @@ internal static class WhatsNewTests
         AnyOtherLevelTwoHeadingEndsTheVersion();
         NewerComparesVersionsNotText();
         CardAndStringsAreThere();
-        Console.WriteLine("PASS: What's new card regression suite (6 selected).");
+        AnUndatedVersionIsUnreleased();
+        Console.WriteLine("PASS: What's new card regression suite (7 selected).");
+    }
+
+    private static void AnUndatedVersionIsUnreleased()
+    {
+        const string log = "# Log\n\n## [2.0.2] - Unreleased\n\n- New.\n\n## [2.0.1] - 2026-12-22\n\n- It said Unreleased once.\n\n## [1.1.3]\n\n- Old.\n";
+        foreach (var (version, unreleased) in new[] { ("2.0.2", true), ("2.0.1", false), ("1.1.3", false), ("3.0.0", false) })
+            Require(WhatsNewBuild.SaysUnreleased(log, version) == unreleased, version + (unreleased ? " is unreleased." : " counts as released."));
+        Require(!WhatsNewBuild.SaysUnreleased("", "2.0.2"), "A build with no changelog counts as released.");
+        Require(WhatsNewBuild.IsUnreleased(typeof(AppInfo).Assembly, "0.0.1"), "A build with its debug file beside it is a test build, whatever its changelog says.");
     }
 
     private static void CurrentVersionHasNotes()

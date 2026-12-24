@@ -57,9 +57,60 @@ internal static class WhatsNewCardTests
             Save(window, shots, "whatsnew-" + theme.ToString().ToLowerInvariant());
         }
         ThemeManager.Apply(Theme.Dark);
+        // A demo run never shows the card, and this suite is one until here. Nothing scans while it's off.
+        bool demo = DemoData.Enabled;
+        DemoData.Enabled = false;
+        try { ATestBuildNeverUsesUpTheReleasedCard(window, version); }
+        finally { DemoData.Enabled = demo; }
         window.Close();
         if (Failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, Failures));
         Console.WriteLine("PASS: the What's new header is the title bar on Dark, Light and Trash Polka, and 98SE drops its logo under the caption band.");
+        Console.WriteLine("PASS: a test build shows its card once and leaves the released app's card to be shown, once, whichever runs first.");
+    }
+
+    // This run is a test build itself: its debug file is beside it. Each start below is the app's own check at startup,
+    // which looks once per process, so the flag it keeps for that is put back first.
+    private static void ATestBuildNeverUsesUpTheReleasedCard(MainWindow window, string version)
+    {
+        var overlay = (UIElement)window.FindName("WhatsNewOverlay");
+        const string older = "1.0.0", released = "WhatsNewSeen", unreleased = "WhatsNewSeenUnreleased";
+        bool Shows(string method, params object[] arguments)
+        {
+            typeof(MainWindow).GetMethod("CloseWhatsNew", Any)!.Invoke(window, null);
+            Pump(500);
+            overlay.Visibility = Visibility.Collapsed;
+            typeof(MainWindow).GetField("_whatsNewChecked", Any)!.SetValue(window, false);
+            typeof(MainWindow).GetMethod(method, Any)!.Invoke(window, arguments);
+            return overlay.Visibility == Visibility.Visible;
+        }
+        bool TestBuildShows() => Shows("ShowWhatsNewAfterUpdate");
+        bool ReleasedShows() => Shows("ShowWhatsNewOnce", false);
+        void Want(bool condition, string what) { if (!condition) Failures.Add(what); }
+
+        App.SetSetting(released, older);
+        App.RemoveSetting(unreleased);
+        Want(TestBuildShows(), "A test build shows its version's card.");
+        Want(App.GetSetting(released) == older, $"A test build left \"{App.GetSetting(released)}\" as the version the released app has shown, want \"{older}\".");
+        if (typeof(MainWindow).GetMethod("ShowWhatsNewOnce", Any) == null) { Failures.Add("The card doesn't tell a test build from a released one."); return; }
+        Want(!TestBuildShows(), "A test build shows its card only once.");
+        Want(ReleasedShows(), "The released app shows its card after a test build of the same version ran.");
+        Want(App.GetSetting(released) == version, "The released app records its version.");
+        Want(!ReleasedShows(), "The released app shows its card only once.");
+
+        App.RemoveSetting(unreleased);
+        Want(!TestBuildShows(), "A test build stays quiet when the released app already showed the version.");
+
+        // The first start on a PC with no earlier version: nothing is new to a released app, and a test build decides nothing for it.
+        App.RemoveSetting(released);
+        Want(TestBuildShows() || App.GetSetting(unreleased) == version, "A test build's first start counts as seen for test builds.");
+        Want(App.GetSetting(released) == null, "A test build's first start leaves the released app's mark empty.");
+
+        App.SetSetting(released, older);
+        App.RemoveSetting(unreleased);
+        App.SetSetting("ShowWhatsNew", "0");
+        Want(!TestBuildShows() && App.GetSetting(unreleased) == version && App.GetSetting(released) == older, "Turned off, a test build records only its own mark.");
+        Want(!ReleasedShows() && App.GetSetting(released) == version, "Turned off, the released app still counts the version as seen.");
+        App.RemoveSetting("ShowWhatsNew");
     }
 
     private static void Check(MainWindow window, Theme theme)
