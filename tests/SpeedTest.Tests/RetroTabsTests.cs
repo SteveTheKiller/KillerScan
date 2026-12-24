@@ -54,12 +54,13 @@ internal static class RetroTabsTests
         var tabs = new ViewTab[3];
         for (int i = 0; i < 3; i++)
         {
-            tabs[i] = new ViewTab(() => { }, () => false) { Child = new Grid(), RenderTransformOrigin = new Point(0.5, 0.5) };
+            bool selected = i == 1;
+            tabs[i] = new ViewTab(() => { }, () => selected) { Child = new Grid(), RenderTransformOrigin = new Point(0.5, 0.5) };
             tabs[i].RenderTransform = bottom ? flip : Transform.Identity;
             strip.Children.Add(tabs[i]);
         }
-        RetroTabs.ApplyBand(band, strip, retro: true, bottom);
-        for (int i = 0; i < 3; i++) RetroTabs.StyleTab(tabs[i], retro: true, active: i == 1, bottom);
+        RetroTabs.ApplyBand(band, strip, retro: true, bottom, RetroTabs.StripScale.One);
+        for (int i = 0; i < 3; i++) RetroTabs.StyleTab(tabs[i], retro: true, active: i == 1, bottom, RetroTabs.StripScale.One);
         band.Measure(new Size(Width, Height));
         band.Arrange(new Rect(0, 0, Width, Height));
         var bitmap = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);
@@ -93,7 +94,7 @@ internal static class RetroTabsTests
             At(150, 29, Page, "the selected tab's face running through the page's join rows");
             At(100, 28, Light, "the selected tab's white left edge meeting the page line");
             At(50, 28, Light, "the page's white top line under an inactive tab");
-            At(50, 29, clear, "the page row below the line, outside every tab");
+            At(50, 29, Color.FromRgb(0xdf, 0xdf, 0xdf), "the page's #dfdfdf row under its white line, outside every tab");
             At(50, 27, Behind, "an inactive tab stopping above the page line");
             // Win98 cuts the top corners on the diagonal (Steve 2026-11-29): the strip shows through the corner.
             At(100, 0, clear, "the selected tab's cut top-left corner");
@@ -116,17 +117,16 @@ internal static class RetroTabsTests
         }
 
         // Leaving 98SE: nothing the retro styling set survives on a tab or in the band.
-        RetroTabs.ApplyBand(band, strip, retro: false, bottom);
-        for (int i = 0; i < 3; i++) RetroTabs.StyleTab(tabs[i], retro: false, active: i == 1, bottom);
+        RetroTabs.ApplyBand(band, strip, retro: false, bottom, RetroTabs.StripScale.One);
+        for (int i = 0; i < 3; i++) RetroTabs.StyleTab(tabs[i], retro: false, active: i == 1, bottom, RetroTabs.StripScale.One);
         for (int i = 0; i < 3; i++)
         {
             Require(!tabs[i].RetroTopEdges && !tabs[i].RetroBottomEdges, "Another theme draws no Win98 edges.");
             Require(tabs[i].Margin == new Thickness(0) && Panel.GetZIndex(tabs[i]) == 0, "Another theme's tabs keep their cells, none in front.");
         }
         Require(strip.Margin == new Thickness(0), "Another theme's strip has no 98SE inset.");
-        foreach (var child in band.Children)
-            if (child is Border line && line.Tag is string)
-                Require(line.Visibility == Visibility.Collapsed, "Another theme shows no page join line.");
+        foreach (UIElement child in band.Children)
+            if (child != strip) Require(child.Visibility == Visibility.Collapsed, "Another theme shows no page join line.");
     }
 
     private static void Require(bool condition, string message)

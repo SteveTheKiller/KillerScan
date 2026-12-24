@@ -131,7 +131,7 @@ namespace KillerScan.Shell
             int count = _viewTabStrip.Children.Count;
             double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
             // The selected Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
-            double overhang = RetroTabs.Overhang * scale;
+            double overhang = RetroTabs.Overhang * System.Math.Max(1, _stripScale.Line) * scale;
             double right = ScaleHost.ActualWidth - _titleToolsWidest - TitleTabGap - overhang;
             double each = System.Math.Min(TitleTabMax * scale, (right - _titleBarWidest - TitleTabGap - overhang) / count);
             if (count == 0 || each < TitleTabMin * scale) return false;

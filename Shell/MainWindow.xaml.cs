@@ -96,7 +96,12 @@ namespace KillerScan.Shell
             // The tab tuck follows the monitor's scaling, known once the window is on screen and again
             // when it moves to another monitor (WorkspaceTabs.ApplyTabTuck, KillerUI TabTuck).
             Loaded += (_, _) => ApplyTabTuck();
-            DpiChanged += (_, _) => ApplyTabTuck();
+            DpiChanged += (_, _) =>
+            {
+                // 98SE's page edge keeps the pens it made for the last monitor until its thickness changes.
+                if (ThemeManager.Current == Services.Theme.SE98) { RaisePageBevel(false); RaisePageBevel(true); }
+                ApplyTabTuck();
+            };
 
             Loaded += (_, _) =>
             {

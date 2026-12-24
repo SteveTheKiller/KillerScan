@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away. Right-click menus open at the pointer, and submenus right beside their menu.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
+- In the 98SE theme with the tabs on top, the open tab runs into its page without a light line between them at any display scale or app size, and the first tab keeps its left edge after you switch to the theme.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed

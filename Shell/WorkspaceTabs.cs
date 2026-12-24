@@ -43,7 +43,9 @@ namespace KillerScan.Shell
         // The strip sits in a band that carries KillerShell's TabBandShadow (Controls/FilePane.xaml):
         // a shadow rising from the pane, darkest at the pane's edge and feathered out at both
         // ends, so the tabs read as sitting in front of it. The active tab's opaque face covers it.
-        private readonly Grid _viewTabBand = new() { UseLayoutRounding = true };
+        // Unclipped: laid out a fraction of a pixel short, as it is at app sizes like 110%, a plain grid cuts the selected
+        // 98SE tab off at the band's foot, above the last of the page's edge it covers.
+        private readonly Grid _viewTabBand = new KillerFamily.Layout.UnclippedGrid { UseLayoutRounding = true };
         private readonly Border _viewTabBandShadow = new() { IsHitTestVisible = false, RenderTransformOrigin = GradientPoint.At(0.5, 0.5) };
 
         private void BuildTabBandShadow()
@@ -322,7 +324,7 @@ namespace KillerScan.Shell
             // 98SE: the selected Terminal tab opens into the terminal's screen, so it wears the screen and its text,
             // with the tabs above the page or below it.
             bool retroTerminal = retro && active && tab.View == "terminal";
-            RetroTabs.StyleTab(tab, retro, active, bottom, retroTerminal ? "TerminalBackgroundBrush" : face);
+            RetroTabs.StyleTab(tab, retro, active, bottom, _stripScale, retroTerminal ? "TerminalBackgroundBrush" : face);
             if (retroTerminal) tab.SetResourceReference(TextElement.ForegroundProperty, "TerminalForegroundBrush");
             if (retro) { ApplyTabInsets(tab); return; }
             if (active)
@@ -403,9 +405,18 @@ namespace KillerScan.Shell
             PlaceTabBand();
             // Darkest against the pane: at the band's foot for a top strip, its head for a bottom one.
             _viewTabBandShadow.RenderTransform = _tabsAtBottom ? FlipVertical : Transform.Identity;
-            RetroTabs.ApplyBand(_viewTabBand, _viewTabStrip, Services.ThemeManager.Current == Services.Theme.SE98, _tabsAtBottom);
+            _stripScale = StripScaleNow();
+            RetroTabs.ApplyBand(_viewTabBand, _viewTabStrip, Services.ThemeManager.Current == Services.Theme.SE98, _tabsAtBottom, _stripScale);
             UpdateWorkspaceNavigation();
+            // 98SE insets the strip in a band that keeps its size, so nothing else narrows it to match: too wide, it was
+            // cut at its left end, and the first tab had no left edge until the window was resized.
+            FitTabBand();
         }
+
+        private RetroTabs.StripScale _stripScale = RetroTabs.StripScale.One;
+
+        private RetroTabs.StripScale StripScaleNow() =>
+            new(VisualTreeHelper.GetDpi(_viewTabBand).DpiScaleY, _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1);
 
         /// <summary>
         /// KillerShell's TabSideCorners (Shell/Tabs.cs): the pane keeps its full radius on the side
@@ -435,12 +446,25 @@ namespace KillerScan.Shell
         /// tab (KillerPDF) tucks 1px: its last row must be the pane's border row, because its foot
         /// curves out along that row (TabSurfaceBorder.DrawFlare). Off whole device rows, by app size
         /// and Windows scaling together, it tucks one stroke more, or the pane's border shows as a
-        /// line under the active tab (KillerUI TabTuck, Steve 2026-11-28). 98SE keeps the 2px tuck
-        /// its own edges are cut for. Runs again on app size, Loaded and DpiChanged.
+        /// line under the active tab (KillerUI TabTuck, Steve 2026-11-28). 98SE tucks the page's two
+        /// edge lines, which its own edges are cut for (RetroTabs.StripScale), and below the page the
+        /// kit's 2px. Runs again on app size, Loaded and DpiChanged.
         /// </summary>
         private void ApplyTabTuck()
         {
             double tuck = 2;
+            if (Services.ThemeManager.Current == Services.Theme.SE98 && !_tabsAtBottom)
+            {
+                var scale = StripScaleNow();
+                tuck = scale.Tuck;
+                if (!scale.Same(_stripScale))
+                {
+                    _stripScale = scale;
+                    RetroTabs.ApplyBand(_viewTabBand, _viewTabStrip, true, false, scale);
+                    foreach (var tab in _viewTabs.Values) StyleViewTab(tab);
+                    FitTabBand();
+                }
+            }
             if (Services.ThemeManager.Current != Services.Theme.SE98)
             {
                 double stroke = _tabsAtBottom ? DevicesPane.BorderThickness.Bottom : DevicesPane.BorderThickness.Top;
@@ -761,19 +785,19 @@ namespace KillerScan.Shell
             set => SetValue(RetroTopEdgesProperty, value);
         }
 
+        private RetroTabs.StripScale _retroScale = RetroTabs.StripScale.One;
+        /// <summary>How the strip's units land on the screen, for the 98SE edges.</summary>
+        internal RetroTabs.StripScale RetroScale
+        {
+            set { if (_retroScale.Same(value)) return; _retroScale = value; InvalidateVisual(); }
+        }
+
         protected override void OnRender(DrawingContext dc)
         {
             if (!RetroTopEdges) { base.OnRender(dc); return; }
-            // The face is clipped to the cut corners first, so the strip shows through them.
-            var clip = RetroTabs.TopEdgesClip(this);
-            if (clip != null) dc.PushClip(clip);
-            base.OnRender(dc);
-            if (clip != null) dc.Pop();
-            // A selected tab that reaches the band's right end stands on the page's right edge, so its right side runs
-            // straight down into the page's instead of stepping into a top edge that is not there.
-            bool flush = Parent is FrameworkElement strip && VisualTreeHelper.GetParent(strip) is FrameworkElement band
-                && Math.Abs(TranslatePoint(new Point(RenderSize.Width, 0), band).X - band.ActualWidth) < 1;
-            RetroTabs.DrawTopEdges(dc, this, _isActive(), flush);
+            // A selected tab with no foot curve on a side stands on the page's own edge there (StyleViewTab), so its side
+            // runs straight down into the page's instead of stepping into a top edge that is not there.
+            RetroTabs.DrawTopEdges(dc, this, Background, _retroScale, _isActive(), first: !FlareLeft, last: !FlareRight);
         }
 
         protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new ViewTabPeer(this);
