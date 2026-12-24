@@ -14,7 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan. On Windows too, a scan that finds as many devices as the last one is announced, and so is the app size when you change it.
 - On Linux, a scan's JSON output gives the confidence in a device's type in words such as Medium, as on Windows, instead of numbers. What a scan saw on an open port is in words too.
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
-- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away.
+- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away. Right-click menus open at the pointer, and submenus right beside their menu.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
