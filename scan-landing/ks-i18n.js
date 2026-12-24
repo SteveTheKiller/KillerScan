@@ -13393,7 +13393,7 @@ I18N.sl = {
   "f_install_t": "Namestitev ali prenosni način",
   "f_install_d": "Zaženi .exe neposredno ali uporabi gumb Namesti. Privzeta je namestitev za enega uporabnika; namestitev za vse zahteva skrbniško dovoljenje. Potreben je .NET Framework 4.8. Samostojna pogovorna okna za namestitev in odstranitev uporabljajo črno-oranžne barve KillerScan.",
   "f_themes_t": "Teme in nastavitve",
-  "f_themes_d": "Štirinajst tem s sprotnim preklopom. Temna, Svetla, Črna, 98SE in Smetna polka ponujajo po osem poudarjenih barv, skupaj 49 videzov, ter barve vrst naprav glede na temo. KillerScan si zapomni temo, barvo, jezik in velikost programa. V meniju tem lahko vklopiš ali izklopiš filmsko zrno.",
+  "f_themes_d": "Štirinajst tem s sprotnim preklopom. Temna, Svetla, Črna, 98SE in Smetna polka ponujajo po osem poudarjenih barv, skupaj 49 videzov, ter barve vrst naprav glede na temo. KillerScan si zapomni temo, barvo, jezik in velikost programa. V meniju tem lahko vklopiš ali izklopiš filmsko zrnatost.",
   "mcp_hero": "Preglej omrežje prek agenta po svoji izbiri.",
   "page_technical_title": "KillerScan: Tehnične podrobnosti",
   "page_technical_description": "Delovanje programa KillerScan: pregled omrežja ter prepoznavanje proizvajalca in vrste vsake naprave.",
