@@ -635,6 +635,11 @@ internal static class TopologyTests
             }
             Check(theme.ToString());
             Save(RealAppHost.Capture(_window), "Topology-" + theme);
+            if (theme == Theme.SE98)   // its white pane is a picture while film grain is on
+            {
+                Require(FilmGrain.Enabled && Svg().Contains("background: #FFFFFF;"), theme + ": the exported page is white, with film grain on.");
+                Require(!Svg().Contains("fill=\"#101010\""), theme + ": the exported cards keep their own color, with film grain on.");
+            }
             foreach (Accent accent in accents)
             {
                 AppDoors.Accent(_window, accent);

@@ -667,11 +667,14 @@ namespace KillerScan.Controls
                 if (!ReferenceEquals(border.Background, kept.Brush)) border.Background = kept.Brush;
                 return;
             }
+            // A field with film grain in its brush (GrainTexture) would show one speck stretched over the tab here, so
+            // the fade runs to the field's color and the tab takes the brush itself at the end.
+            static Brush Flat(Brush b) => b is ImageBrush && GrainTexture.PlainColor(b) is Color c ? new SolidColorBrush(c) : b;
             var area = new RectangleGeometry(new Rect(0, 0, 1, 1));
             var overlay = new DrawingGroup { Opacity = progress };
-            overlay.Children.Add(new GeometryDrawing { Brush = content, Geometry = area });
+            overlay.Children.Add(new GeometryDrawing { Brush = Flat(content), Geometry = area });
             var layers = new DrawingGroup();
-            layers.Children.Add(new GeometryDrawing { Brush = menu, Geometry = area });
+            layers.Children.Add(new GeometryDrawing { Brush = Flat(menu), Geometry = area });
             layers.Children.Add(overlay);
             // Freezing this drawing would recursively freeze its borrowed theme brushes.
             var brush = new DrawingBrush(layers);

@@ -237,11 +237,10 @@ namespace KillerScan.Controls
                  + "</style>\n</head>\n<body>\n" + svg + "\n</body>\n</html>\n";
         }
 
-        /// <summary>A brush as #rrggbb, or the fallback when it is not a plain colour.</summary>
+        /// <summary>A brush as #rrggbb, or the fallback when it stands for no one color. 98SE's white pane does, with
+        /// film grain on it too.</summary>
         private static string Hex(Brush? brush, string fallback) =>
-            brush is SolidColorBrush solid
-                ? $"#{solid.Color.R:X2}{solid.Color.G:X2}{solid.Color.B:X2}"
-                : fallback;
+            GrainTexture.PlainColor(brush) is Color color ? $"#{color.R:X2}{color.G:X2}{color.B:X2}" : fallback;
 
         private static string Escape(string? text) => string.IsNullOrEmpty(text)
             ? string.Empty
