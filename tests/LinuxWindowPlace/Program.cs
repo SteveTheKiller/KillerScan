@@ -2,15 +2,20 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using KillerFamily.Shell;
 using KillerFamily.Windowing;
 using KillerScan.Services;
 using MainWindow = KillerScan.Shell.MainWindow;
 
 // Where KillerScan's own window opens on Linux under X11, from the place it saved: one saved on a screen that is gone
-// comes back onto one that's connected, and one that can still be dragged stays. No window shows on a desktop.
+// comes back onto one that's connected, and one that can still be dragged stays. Also where its rail's menus open, in both
+// reading directions. No window shows on a desktop.
 // Run Linux/translate.py first. The test runs on Linux only, with a home folder of its own:
 //   dotnet run --project tests/LinuxWindowPlace/LinuxWindowPlace.csproj --artifacts-path <scratch>
 internal static class Program
@@ -51,10 +56,70 @@ internal static class Program
                 foreach (bool closed in new[] { false, true })
                     ComesBack(wayland, maximized, closed);
         foreach (bool maximized in new[] { true, false }) AsksOverIt(maximized);
+        OpensBesideTheRail(Locale.EnUS, "from the left edge");
+        OpensBesideTheRail(Locale.FaIR, "from the right edge, in Persian");
 
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed;
     }
+
+    // The rail's theme and language menus and its history card open in the content pane, eight pixels from the rail. The rail is
+    // on the right in a language that reads right to left.
+    private static void OpensBesideTheRail(Locale language, string where)
+    {
+        KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700,0");
+        var window = new MainWindow();
+        window.Show();
+        LocaleManager.Apply(language);
+        Wait(1500);
+        foreach (var (name, what) in new[] { ("ThemeButton", "the theme menu"), ("LangButton", "the language menu"), ("HistoryButton", "the history card") })
+        {
+            var button = window.FindControl<Button>(name)!;
+            if (name != "HistoryButton") button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            else
+            {
+                // The card opens on a right-click.
+                var middle = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value;
+                window.MouseDown(middle, MouseButton.Right);
+                window.MouseUp(middle, MouseButton.Right);
+            }
+            Wait(600);
+            var menu = name != "ThemeButton" ? button.ContextMenu! : (ContextMenu)typeof(MainWindow).GetField("_themeContextMenu",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window)!;
+            Beside($"{what} opens 8 pixels {where}", window, menu, language == Locale.FaIR, $"{name}-{language}");
+            menu.Close();
+            Wait(200);
+        }
+        LocaleManager.Apply(Locale.EnUS);
+        window.Close();
+        Wait(200);
+    }
+
+    private static void Beside(string what, MainWindow window, Control menu, bool rightToLeft, string shot)
+    {
+        Rect pane = OnScreen(window.FindControl<Control>("DevicesPane")!);
+        // The menu's own frame, without the room its shadow takes.
+        Rect card = menu.GetVisualDescendants().OfType<Control>().FirstOrDefault(part => part.Name == "MenuRoot") is { } root ? OnScreen(root) : default;
+        double gap = rightToLeft ? pane.Right - card.Right : card.Left - pane.Left;
+        bool ok = card.Width > 0 && Math.Abs(gap - 8) <= 1 && card.Left >= pane.Left && card.Right <= pane.Right;
+        if (!ok) _failed++;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" (the menu is {card.Left} to {card.Right}, the pane {pane.Left} to {pane.Right})"));
+
+        // Set KS_SURFACE_SHOTS to a scratch folder to keep a picture of the window with the menu over it.
+        if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
+        var top = TopLevel.GetTopLevel(menu)!;
+        using var picture = new RenderTargetBitmap(new PixelSize((int)window.Width, (int)window.Height));
+        using (var draw = picture.CreateDrawingContext())
+        {
+            draw.DrawImage(window.CaptureRenderedFrame()!, new Rect(window.ClientSize));
+            if (top != window) draw.DrawImage(top.CaptureRenderedFrame()!, OnScreen(top).Translate(new Vector(-window.Position.X, -window.Position.Y)));
+        }
+        picture.Save(Path.Combine(folder, shot + ".png"), PngBitmapEncoderOptions.Default);
+    }
+
+    // A control's own left side is its right one on screen when it reads right to left.
+    private static Rect OnScreen(Visual shown) =>
+        new Rect(shown.PointToScreen(default).ToPoint(1), shown.PointToScreen(new Point(shown.Bounds.Width, shown.Bounds.Height)).ToPoint(1)).Normalize();
 
     // The tray icon's Exit, for a minimized window on X11 with something running: the question has to be on screen, over the
     // window it belongs to, and a No leaves the window as it was before it was minimized.
