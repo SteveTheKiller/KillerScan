@@ -51,23 +51,47 @@ internal static class CursorTheme
     }
 
     private static bool _placing;
+    private static readonly Avalonia.AttachedProperty<Avalonia.Point> PointerProperty =
+        Avalonia.AvaloniaProperty.RegisterAttached<Avalonia.Controls.TopLevel, Avalonia.Point>("Pointer", typeof(CursorTheme));
 
-    /// <summary>Every tooltip that opens at the pointer opens below the desktop's arrow (TipOffset), unless its control
-    /// says where. It also asks GNOME's portal for the pointer theme and size, once. Calling it again does nothing.</summary>
+    /// <summary>Every tooltip that opens at the pointer opens below the desktop's arrow (TipOffset), or 4 above the pointer
+    /// where there is no room below, unless its control says where. It also asks GNOME's portal for the pointer theme and
+    /// size, once. Calling it again does nothing.</summary>
     internal static void PlaceTips()
     {
         if (_placing) return;
         _placing = true;
         AskPortal();
-        double? last = null;
+        Avalonia.Input.InputElement.PointerMovedEvent.AddClassHandler<Avalonia.Controls.TopLevel>((window, e) =>
+        {
+            if (Avalonia.Controls.TopLevel.GetTopLevel(e.Source as Avalonia.Visual) == window) window.SetValue(PointerProperty, e.GetPosition(window));
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+
+        // Avalonia's own pointer placement keeps the distance for below when it goes above, so the tooltip covered the pointer
+        // and took the press meant for its control. Around a rectangle that holds the pointer it is clear of it both ways.
+        // Wayland wants that rectangle inside the window: what would reach past the bottom is an offset instead.
+        Avalonia.Point pointer = default;
+        double top = 0, bottom = 0, past = 0;
+        Avalonia.Controls.Primitives.PopupPositioning.CustomPopupPlacementCallback place = tip =>
+        {
+            double from = Math.Max(0, top - past);
+            tip.AnchorRectangle = new Avalonia.Rect(pointer.X, from, 1, Math.Max(1, bottom - past - from));
+            tip.Anchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.BottomLeft;
+            tip.Gravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight;
+            tip.Offset = new Avalonia.Point(tip.Offset.X, past);
+        };
         Avalonia.Controls.ToolTip.ToolTipOpeningEvent.AddClassHandler<Avalonia.Controls.Control>((control, _) =>
         {
-            double now = control.GetValue(Avalonia.Controls.ToolTip.VerticalOffsetProperty);
-            bool ours = !control.IsSet(Avalonia.Controls.ToolTip.VerticalOffsetProperty) || now == last;
-            if (!ours || Avalonia.Controls.ToolTip.GetPlacement(control) != Avalonia.Controls.PlacementMode.Pointer) return;
-            double scale = Avalonia.Controls.TopLevel.GetTopLevel(control)?.RenderScaling ?? 1;
-            last = TipOffset(scale);
-            control.SetCurrentValue(Avalonia.Controls.ToolTip.VerticalOffsetProperty, last.Value);
+            if (Avalonia.Controls.TopLevel.GetTopLevel(control) is not { } window) return;
+            bool ours = Avalonia.Controls.ToolTip.GetCustomPopupPlacementCallback(control) == place;
+            if (!ours && (control.IsSet(Avalonia.Controls.ToolTip.VerticalOffsetProperty)
+                || Avalonia.Controls.ToolTip.GetPlacement(control) != Avalonia.Controls.PlacementMode.Pointer)) return;
+            pointer = window.GetValue(PointerProperty);
+            (top, bottom) = (pointer.Y - 4, pointer.Y + TipOffset(window.RenderScaling));
+            past = Math.Max(0, bottom - (window.ClientSize.Height - 1));
+            if (ours) return;
+            control.SetCurrentValue(Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty, place);
+            control.SetCurrentValue(Avalonia.Controls.ToolTip.PlacementProperty, Avalonia.Controls.PlacementMode.Custom);
         });
     }
 
