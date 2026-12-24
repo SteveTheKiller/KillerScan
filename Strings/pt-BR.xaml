@@ -175,6 +175,9 @@
     <sys:String x:Key="Str_Theme_Delirium">Delírio</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Luto</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polca lixo</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Ícones Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">Mostra os ícones Killer em arquivos e pastas. Desative para usar os do Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">Mostra os ícones Killer em arquivos e pastas. Desative para usar os do tema da sua área de trabalho.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Granulação de filme</sys:String>
 
     <!-- About overlay -->

@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed
+- The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the device table and the text boxes, and the gray surfaces stay clean.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons.
 

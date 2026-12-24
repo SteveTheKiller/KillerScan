@@ -34,6 +34,12 @@ namespace KillerScan.Shell
             if (sender is CheckBox check) FilmGrain.Set(check.IsChecked == true);
         }
 
+        // The Killer icons in the file picker, or the system's own (Icons/KillerIcons.cs).
+        private void KillerIconsCheck_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox check) KillerIcons.Set(check.IsChecked == true);
+        }
+
         // Alt+Shift+G: Film Grain on or off, kept in step with the theme menu's check box.
         private void ToggleFilmGrain()
         {
@@ -572,6 +578,11 @@ namespace KillerScan.Shell
             {
                 filmGrain.IsChecked = FilmGrain.Enabled;
                 filmGrain.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(Loc("Str_Theme_FilmGrain"), "Alt+Shift+G");
+            }
+            if (FindName("KillerIconsCheck") is CheckBox killerIcons)
+            {
+                killerIcons.IsChecked = KillerIcons.Enabled;
+                killerIcons.ToolTip = Loc(KillerIcons.TipKey);
             }
             _syncingThemeRadios = true;
             try

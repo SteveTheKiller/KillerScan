@@ -175,6 +175,9 @@
     <sys:String x:Key="Str_Theme_Delirium">הזיה</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">אבל</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">פולקת אשפה</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">סמלי Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">מציג את סמלי Killer לקבצים ולתיקיות. כשזה כבוי, מוצגים הסמלים של Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">מציג את סמלי Killer לקבצים ולתיקיות. כשזה כבוי, מוצגים הסמלים של ערכת הנושא בשולחן העבודה.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">גרגר פילם</sys:String>
 
     <!-- About overlay -->

@@ -845,7 +845,7 @@ internal static partial class HistoryUiTests
         Require((bool)Property(accepted, "Confirmed")!, "The actual Delete scans button explicitly confirms.");
     }
 
-    // Family rule: the hover rows, the accent pills, the first row and Film Grain sit 8px from
+    // Family rule: the hover rows, the accent pills, the first row and the last switch sit 8px from
     // the theme card's outer edge on every side. Measured from the live open menu's layout.
     private static void CheckThemeMenuInset(MainWindow window, ContextMenu menu, string path)
     {
@@ -859,12 +859,14 @@ internal static partial class HistoryUiTests
         var radios = ((Panel)window.FindName("ThemeRadios")).Children.OfType<RadioButton>().ToArray();
         var first = Bounds(Hover(radios[0]));
         var grain = Bounds(Hover((CheckBox)window.FindName("FilmGrainCheck")));
+        var last = Bounds(Hover((CheckBox)window.FindName("KillerIconsCheck")));
         var pill = Bounds((FrameworkElement)window.FindName("AccentStripDot0"));
         var lastPill = Bounds((FrameworkElement)window.FindName("AccentStripDot7"));
         double w = card.ActualWidth, h = card.ActualHeight;
-        string report = $"row L{first.Left} T{first.Top}, pill T{pill.Top} R{w - pill.Right}, grain L{grain.Left} R{w - grain.Right} B{h - grain.Bottom}, card {w}x{h}";
+        string report = $"row L{first.Left} T{first.Top}, pill T{pill.Top} R{w - pill.Right}, grain L{grain.Left} R{w - grain.Right} B{grain.Bottom}, icons L{last.Left} T{last.Top} R{w - last.Right} B{h - last.Bottom}, card {w}x{h}";
         Require(Math.Abs(first.Left - 8) < 0.5 && Math.Abs(first.Top - 8) < 0.5 && Math.Abs(grain.Left - 8) < 0.5
-                && Math.Abs(h - grain.Bottom - 8) < 0.5 && Math.Abs(w - grain.Right - 8) < 0.5,
+                && Math.Abs(w - grain.Right - 8) < 0.5 && last.Top >= grain.Bottom - 0.5 && Math.Abs(last.Left - 8) < 0.5
+                && Math.Abs(h - last.Bottom - 8) < 0.5 && Math.Abs(w - last.Right - 8) < 0.5,
             "The theme rows sit 8px from the card's left, top, right and bottom edges: " + report + ".");
         Require(pill.Width > 0 && Math.Abs(pill.Top - 8) < 0.5 && Math.Abs(w - pill.Right - 8) < 0.5 && Math.Abs(w - lastPill.Right - 8) < 0.5,
             "The accent pills sit 8px from the card's top and right edges: " + report + ".");

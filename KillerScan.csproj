@@ -102,6 +102,8 @@
          closed hand while it is carried. -->
     <Resource Include="Resources\open_hand.cur" />
     <Resource Include="Resources\closed_hand.cur" />
+    <!-- The file picker's icons (Icons\KillerIcons.cs). -->
+    <Resource Include="Resources\icons\**\*.png" />
   </ItemGroup>
 
   <!-- GPL3 source bundle: produces <AppName>-<Version>-src.zip in the publish folder every time you Publish. -->

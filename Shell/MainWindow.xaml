@@ -329,6 +329,11 @@
                             <CheckBox x:Name="FilmGrainCheck" Content="{DynamicResource Str_Theme_FilmGrain}"
                                       Style="{StaticResource ThemeCheck}" Margin="0"
                                       Click="FilmGrainCheck_Click"/>
+                            <!-- The Killer icons for files and folders in the file picker, or the system's own
+                                 (Icons/KillerIcons.cs). -->
+                            <CheckBox x:Name="KillerIconsCheck" Content="{DynamicResource Str_Theme_KillerIcons}"
+                                      Style="{StaticResource ThemeCheck}" Margin="0"
+                                      Click="KillerIconsCheck_Click"/>
                         </StackPanel>
                     </Grid>
                 </Grid>

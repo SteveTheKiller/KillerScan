@@ -41,13 +41,14 @@ internal static class ReleaseUiTests
         Start(window, "release-ui");
         Section("themes", Themes);
         Section("film grain", FilmGrainOff);
+        Section("killer icons", KillerIconSwitch);
         Section("locales", Locales);
         Section("language menu", LanguageMenu);
         Section("scan options", () => ScanOptionsUiChecks.Run(_window, _workspace));
         Section("services", Services);
         Section("devices", Devices);
         Section("topology", Topology);
-        Console.WriteLine("PASS: every theme and accent, Film Grain off, 28 locales, the language menu, scan options, service and device cards, and topology on the real app.");
+        Console.WriteLine("PASS: every theme and accent, Film Grain off, the icon switch, 28 locales, the language menu, scan options, service and device cards, and topology on the real app.");
         Console.WriteLine("Release UI shots: " + _output);
     }
 
@@ -208,6 +209,27 @@ internal static class ReleaseUiTests
         Press(true);
         if (!start) Press(false);
         AppDoors.Tab(_window, "scan");
+    }
+
+    // The theme menu's switch between the Killer icons and Windows' own in the file picker. It also finds a picture that is
+    // missing from KillerScan's program file, which would show as Windows' icon without an error.
+    private static void KillerIconSwitch()
+    {
+        var check = _window.FindName("KillerIconsCheck") as CheckBox;
+        Require(check != null, "The theme menu has a switch for the Killer icons.");
+        bool start = KillerIcons.Enabled;
+        foreach (bool on in new[] { !start, start })
+        {
+            check!.IsChecked = on;
+            check.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+            Require(KillerIcons.Enabled == on, "The switch turned the Killer icons " + (on ? "on." : "off."));
+            foreach (var (path, isFolder) in new[] { (@"C:\Scans", true), (@"C:\", true), ("Office.pdf", false), ("Office.csv", false), ("Office.html", false) })
+            {
+                var killer = KillerIcons.For(path, isFolder, 16);
+                Require(on ? killer != null && ReferenceEquals(ShellIcons.Small(path, isFolder), killer) : killer == null && ShellIcons.Small(path, isFolder) != null,
+                    path + " has " + (on ? "its Killer icon." : "Windows' icon."));
+            }
+        }
     }
 
     private static bool Drawn(UIElement element)

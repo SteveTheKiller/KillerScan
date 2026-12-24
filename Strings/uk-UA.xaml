@@ -175,6 +175,9 @@
     <sys:String x:Key="Str_Theme_Delirium">Марення</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Жалоба</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Треш-полька</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Значки Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">Показує значки Killer для файлів і папок. Якщо вимкнути, будуть значки Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">Показує значки Killer для файлів і папок. Якщо вимкнути, будуть значки з теми робочого столу.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Зернистість плівки</sys:String>
 
     <!-- About overlay -->
