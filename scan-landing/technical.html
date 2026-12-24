@@ -14,6 +14,7 @@
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="ks.css?v=20261223-rtl">
 <link rel="stylesheet" href="landing-scale.css?v=1">
+<link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .page-hero { text-align: center; padding: 44px 16px 8px; }
 .page-hero .wm-logo { height: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
@@ -128,7 +129,7 @@
 <div class="shell">
 <aside class="sidebar">
 <div class="sb-tabs"><span class="on" data-i18n="nav_tech">Technical</span></div>
-<nav class="outline">
+<details class="contents"><summary>Contents</summary></details><nav class="outline">
 <a href="#stack" class="on" data-i18n="tk_164">Tech stack</a>
 <a href="#install" data-i18n="tk_165">Install &amp; data</a>
 <a href="#pipeline" data-i18n="tk_166">The scan pipeline</a>
@@ -514,7 +515,7 @@
 <script src="ks-i18n-linux.js?v=6"></script>
 <script src="ks-i18n-201.js?v=2"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="ks.js?v=20261223-rtl"></script>
+<script src="ks.js?v=20261223-phone"></script>
 <script>
 // COLLAPSIBLE OUTLINE. The page has eleven sections and thirteen subsections, and listing
 // all twenty-four flat made the sidebar a wall you had to read to navigate.
