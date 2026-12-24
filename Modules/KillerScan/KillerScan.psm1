@@ -81,7 +81,7 @@ function Invoke-KsText {
             ([System.Management.Automation.ErrorCategory]::NotSpecified), $Arguments[0])
     }
     # The app's own sentence about a scan that ran out of time, for the command to pass on as its warning.
-    $script:KsStopped = if ($code -eq 4) { $stderr -split '\r?\n' | Where-Object { $_ -like 'Stopped at *' } | Select-Object -First 1 }
+    $script:KsStopped = if ($code -eq 4) { $stderr -split '\r?\n' | Where-Object { $_ -like 'Operation timed out after *' } | Select-Object -First 1 }
     if ($stderr) { Write-Verbose $stderr }
     $stdout.Trim()
 }

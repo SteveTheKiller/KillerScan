@@ -1043,7 +1043,8 @@ namespace KillerScan.Features.Cli
                 ScanStage.ResolvingHosts => $"{percent}% through, while it was looking up names",
                 _ => $"{percent}% through, while it was checking the devices it found",
             };
-            string text = $"Stopped at the {timeout} second limit, {doing}. It had found {(found == 0 ? "no" : found.ToString())} device{(found == 1 ? "" : "s")} by then.";
+            // The first words are the ones a timeout has always had, for whoever looks for them (KillerMCP does).
+            string text = $"Operation timed out after {Seconds(timeout)}, {doing}. It had found {(found == 0 ? "no" : found.ToString())} device{(found == 1 ? "" : "s")} by then.";
             if (notChecked.Count > 0)
                 text += (notChecked.Count == 1 ? (found == 1 ? " It" : " 1 of them") + " wasn't checked yet, so its details are missing: "
                         : $" {notChecked.Count} of them weren't checked yet, so their details are missing: ")

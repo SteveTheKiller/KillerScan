@@ -44,7 +44,7 @@ internal static class CliScanTimeoutTests
             Require(clock.ElapsedMilliseconds < 9000, $"The scan ran {clock.ElapsedMilliseconds} ms past a 2 second limit.");
             Require(text.Contains("192.0.2.5") && text.Contains("192.0.2.9"), "The devices found by then are printed; got \"" + text.Trim() + "\". stderr: " + err);
             Require(code == 4, $"A scan stopped at its limit ends with exit code 4, not {code}.");
-            Require(err.Contains("2 second limit") && err.Contains("2 devices") && err.Contains("%"), "The status says why it stopped, how far it got and what it found: " + err);
+            Require(err.Contains("Operation timed out after 2 seconds, ") && err.Contains("2 devices") && err.Contains("%"), "The status says why it stopped, how far it got and what it found: " + err);
             Require(err.Contains("1 of them") && err.Contains("192.0.2.9") && !err.Contains("192.0.2.5"), "The status names only the device it hadn't checked: " + err);
             Require(!err.Contains("KillerScan complete"), "A stopped scan is not called complete: " + err);
 
@@ -56,7 +56,7 @@ internal static class CliScanTimeoutTests
             Require(code == 4 && text.Length == 0 && File.Exists(report), $"A quiet stopped scan still writes its export (exit {code}): {err}");
             string html = File.ReadAllText(report);
             Require(html.Contains("192.0.2.5") && html.Contains("Partial scan"), "The report lists the device and calls itself a partial scan.");
-            Require(err.Contains("2 second limit") && err.Contains("1 device "), "/quiet doesn't hide that the list isn't complete: " + err);
+            Require(err.Contains("Operation timed out after 2 seconds, ") && err.Contains("1 device "), "/quiet doesn't hide that the list isn't complete: " + err);
 
             Answer((_, _) => false);
             (code, text, err) = Scan("192.0.2.1-12", "/json", "/fail-empty", "/timeout", "1");
