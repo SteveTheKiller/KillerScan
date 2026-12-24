@@ -19,6 +19,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
+### Changed
+- The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons.
+
 ## [2.0.1] - 2026-12-22
 
 2.0.1 adds a Linux AppImage that updates itself, fixes a Linux crash after a font is installed, and asks before closing while a scan is running.
