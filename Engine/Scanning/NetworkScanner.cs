@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http;
@@ -207,7 +208,84 @@ namespace KillerScan.Engine
 
         /// <summary>Raises <see cref="DeviceFound"/>. A derived scanner that brings its own devices, such as one in a
         /// test, calls this for each of them.</summary>
-        protected void ReportDeviceFound(NetworkDevice device) => DeviceFound?.Invoke(device);
+        protected void ReportDeviceFound(NetworkDevice device)
+        {
+            _found.Finished[device.IpAddress] = device;
+            DeviceFound?.Invoke(device);
+        }
+
+        // What the current range scan has found, kept while it runs so that FoundSoFar can tell. Each scan starts its own.
+        private sealed class Findings(HashSet<string> targets)
+        {
+            public readonly HashSet<string> Targets = targets;
+            public readonly ConcurrentDictionary<string, (IPAddress Addr, string Mac)> Hosts = new();
+            public readonly ConcurrentDictionary<string, byte> Answered = new();
+            public readonly ConcurrentDictionary<string, NetworkDevice> Finished = new();
+            /// <summary>The MAC addresses the scan ruled a next hop's, once it has.</summary>
+            public volatile HashSet<string> Borrowed = [];
+        }
+        private volatile Findings _found = new([]);
+
+        /// <summary>
+        /// The devices the latest range scan has found up to now, in address order. A host that cancels a scan, at a time
+        /// limit for example, gets with it what the scan would otherwise take along. Call it once the canceled scan has ended.
+        /// <paramref name="notChecked"/> names the devices the scan had found but not looked at yet: those have only an
+        /// address, a MAC address with its vendor, and what they announced about themselves.
+        /// </summary>
+        public List<NetworkDevice> FoundSoFar(out List<string> notChecked)
+        {
+            var found = _found;
+            var mdns = _mdns;
+            var ssdp = _ssdp;
+            var hosts = found.Hosts.ToDictionary(host => host.Key, host => host.Value.Mac);
+            // Replies the scan had collected and not merged yet.
+            var announcing = new HashSet<string>(mdns.Keys.Concat(ssdp.Keys).Where(found.Targets.Contains));
+            foreach (string ip in announcing.Concat(found.Finished.Keys))
+                if (!hosts.ContainsKey(ip)) hosts[ip] = string.Empty;
+            // The rules the end of a scan applies. A MAC on many addresses is the next hop's: nobody else keeps it, and
+            // an address with nothing else to show for itself is no device.
+            var borrowed = BorrowedMacs(hosts.Values);
+            borrowed.UnionWith(found.Borrowed);
+            var devices = new List<NetworkDevice>();
+            var waiting = new List<NetworkDevice>();
+            foreach (var host in hosts)
+            {
+                bool Foreign(string address) => host.Key != GatewayIp && borrowed.Contains(address);
+                bool shared = Foreign(host.Value);
+                string mac = shared ? string.Empty : host.Value;
+                if (found.Finished.TryGetValue(host.Key, out var device))
+                {
+                    if (Foreign(device.MacAddress) || device.MacAddress.Length == 0 && mac.Length > 0)
+                    {
+                        device.MacAddress = mac;
+                        device.Vendor = mac.Length > 0 ? ResolveVendor(mac) : string.Empty;
+                        Finish(device);
+                    }
+                    devices.Add(device);
+                    continue;
+                }
+                if (shared && !found.Answered.ContainsKey(host.Key) && !announcing.Contains(host.Key)) continue;
+                device = new NetworkDevice { IpAddress = host.Key, MacAddress = mac, Vendor = mac.Length > 0 ? ResolveVendor(mac) : string.Empty };
+                if (mdns.TryGetValue(host.Key, out var info))
+                {
+                    device.MdnsServices = DeviceText.Services(info.Services);
+                    device.Hostname = info.Name ?? string.Empty;
+                }
+                if (ssdp.TryGetValue(host.Key, out var server)) device.SsdpServer = server;
+                Finish(device);
+                devices.Add(device);
+                waiting.Add(device);
+            }
+            notChecked = [.. waiting.OrderBy(device => device.IpSortKey).Select(device => device.IpAddress)];
+            return [.. devices.OrderBy(device => device.IpSortKey)];
+        }
+
+        /// <summary>The MAC addresses that more hosts share than a real one can: a next hop's, not theirs.</summary>
+        private static HashSet<string> BorrowedMacs(IEnumerable<string> macs) => new(macs
+            .Where(mac => !string.IsNullOrEmpty(mac))
+            .GroupBy(mac => mac)
+            .Where(group => group.Count() > MaxIpsPerMac)
+            .Select(group => group.Key));
 
         /// <summary>
         /// A manual device type keyed by MAC address. When it returns a value, that type wins over
@@ -368,7 +446,10 @@ namespace KillerScan.Engine
 
             // Phase 1: Fast ping sweep + ARP cache
             StatusChanged?.Invoke(new ScanStatus(ScanStage.Discovering, addresses.Count, label));
-            var discoveredHosts = new System.Collections.Concurrent.ConcurrentDictionary<string, (IPAddress Addr, string Mac)>();
+            var addressSet = new HashSet<string>(addresses.Select(a => a.ToString()));
+            var found = new Findings(addressSet);
+            _found = found;
+            var discoveredHosts = found.Hosts;
 
             // Grab existing ARP cache first (catches IoT devices). It starts arp.exe, so it runs on the
             // pool: this is still the synchronous start of the scan, on the caller's UI thread.
@@ -386,7 +467,6 @@ namespace KillerScan.Engine
             IReadOnlyDictionary<string, string> arpCache = options.NeighborCache
                 ? await ReadCacheAsync() : new Dictionary<string, string>();
             int cacheBefore = arpCache.Count;
-            var addressSet = new HashSet<string>(addresses.Select(a => a.ToString()));
             foreach (var entry in arpCache)
             {
                 if (addressSet.Contains(entry.Key))
@@ -408,7 +488,7 @@ namespace KillerScan.Engine
             // A host that answers a ping is announced and, on a full scan, probed right away rather
             // than after discovery: the list fills while the recovery passes are still running.
             // Only a ping answer counts; a cached or ARP-only entry can still be filtered below.
-            var announced = new System.Collections.Concurrent.ConcurrentDictionary<string, byte>();
+            var announced = found.Answered;
             var earlyProbes = new System.Collections.Concurrent.ConcurrentDictionary<string, Task<NetworkDevice>>();
             var probeSemaphore = new SemaphoreSlim(20);
             async Task<NetworkDevice> ProbeNowAsync(IPAddress addr)
@@ -701,11 +781,8 @@ namespace KillerScan.Engine
             // (e.g. Fortinet) would otherwise stamp every device with the wrong vendor and device type.
             // A real LAN gives each host a unique MAC, so a MAC shared across several IPs is an artifact:
             // blank it and let the port/fingerprint signals classify those hosts instead.
-            var bogusMacs = new HashSet<string>(discoveredHosts.Values
-                .Where(h => !string.IsNullOrEmpty(h.Mac))
-                .GroupBy(h => h.Mac)
-                .Where(g => g.Count() > MaxIpsPerMac)
-                .Select(g => g.Key));
+            var bogusMacs = BorrowedMacs(discoveredHosts.Values.Select(h => h.Mac));
+            found.Borrowed = bogusMacs;
             int filteredArpHosts = 0;
             if (bogusMacs.Count > 0)
             {

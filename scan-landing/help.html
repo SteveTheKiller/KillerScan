@@ -376,7 +376,7 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 <tr><td><code>/quick</code></td><td data-i18n="tk_cli_quick">Run discovery, hostname, MAC, vendor, and lightweight device classification without the full port and fingerprint probe.</td></tr>
 <tr><td><code>/location name|id</code>, <code>/skip check,...</code>, <code>/adapter name|ip</code></td><td data-i18n="tk_cli_scope">Apply a saved Location's device names and types, turn individual checks off, or send every probe from one adapter. A scan with <code>/location</code> is recorded in that Location's history; a probe saves nothing.</td></tr>
 <tr><td><code>/count N</code>, <code>/interval N</code>, <code>/max-seconds N</code>,<br><code>/max-hops N</code>, <code>/ports p,p</code></td><td data-i18n="tk_cli_netopts">Ping takes 1 to 20 checks and watch takes 1 to 60 rounds, 4 by default for both. Watch waits 1 to 60 seconds between rounds and can stop after 1 to 600 seconds with the samples so far. Trace stops at 1 to 64 hops, 30 by default, and diagnose tries the listed TCP ports.</td></tr>
-<tr><td><code>/progress</code>, <code>/timeout N</code></td><td data-i18n="tk_cli_progress">Report status every five percent or cancel after a deadline.</td></tr>
+<tr><td><code>/progress</code>, <code>/timeout N</code></td><td data-i18n="tk_cli_progress">Report status every five percent, or stop after N seconds. A scan that runs out of time still gives you the devices it found.</td></tr>
 <tr><td><code>/filter text</code>, <code>/type text</code>, <code>/vendor-filter text</code>, <code>/ports p,p</code></td><td data-i18n="tk_cli_filters">Keep only matching devices. The general filter searches displayed values and every collected fingerprint.</td></tr>
 <tr><td><code>/sort field</code>, <code>/descending</code>, <code>/limit N</code></td><td data-i18n="tk_cli_sorting">Order by IP, hostname, MAC, vendor, type or open-port count, reverse it if wanted, then cap the result count.</td></tr>
 <tr><td><code>/format kind</code></td><td data-i18n="tk_cli_format">Select table, CSV, JSON or interactive HTML. The shorthand flags <code>/table</code>, <code>/csv</code>, <code>/json</code> and <code>/html</code> do the same.</td></tr>
@@ -409,9 +409,10 @@ killerscan <span class="arg">/scan 192.168.50.0/24 10.0.0.10-20</span></div>
 <span class="prompt">Start-Process -Wait</span> killerscan <span class="arg">-ArgumentList '/scan 192.168.50.0/24 /export hosts.csv'</span></div>
 <table class="spec-table exit-table"><tr><th data-i18n="tk_cli_exit">Exit code</th><th data-i18n="tk_cli_meaning">Meaning</th></tr>
 <tr><td><code>0</code></td><td data-i18n="tk_cli_exit0">The scan and any requested export completed successfully.</td></tr>
-<tr><td><code>1</code></td><td data-i18n="tk_cli_exit1">The scan or export failed, the scan was canceled, or /timeout ran out.</td></tr>
+<tr><td><code>1</code></td><td data-i18n="tk_cli_exit1">The scan or export failed, or the scan was canceled.</td></tr>
 <tr><td><code>2</code></td><td data-i18n="tk_cli_exit2">A required value or scan target was missing or invalid.</td></tr>
 <tr><td><code>3</code></td><td data-i18n="tk_cli_exit3">No device was left after filtering with /fail-empty, the vendor or saved scan was not found, or the target never answered a ping, trace, diagnose or watch.</td></tr>
+<tr><td><code>4</code></td><td data-i18n="tk_cli_exit4">The scan ran out of time (<code>/timeout</code>). The output has the devices it found by then, and the message names the ones it hadn't checked yet.</td></tr>
 </table>
 </div></div></div>
 
@@ -627,6 +628,7 @@ window.addEventListener('resize', fit);
 <script src="ks-i18n-topology.js?v=1"></script>
 <script src="ks-i18n-linux.js?v=6"></script>
 <script src="ks-i18n-201.js?v=2"></script>
+<script src="ks-i18n-202.js?v=1"></script>
 <script src="cli-help-i18n.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="ks.js?v=20261224-grain"></script>

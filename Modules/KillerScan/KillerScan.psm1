@@ -43,10 +43,11 @@ function ConvertTo-KsArgument {
 }
 
 # Runs the app with stdout and stderr kept apart: stdout is the data, stderr is status
-# and diagnostics. Exit codes are 0 success, 1 failure, cancel or timeout, 2 bad usage
-# and 3 empty or not found. Codes listed in -Answer are results rather than failures
-# (3 from /vendor means an unknown maker); anything else becomes a terminating error
-# that keeps the exit code in Exception.Data['ExitCode'] and the app's own message.
+# and diagnostics. Exit codes are 0 success, 1 failure, cancel or timeout, 2 bad usage,
+# 3 empty or not found and 4 a scan stopped at its time limit, with the devices it had
+# found. Codes listed in -Answer are results rather than failures (3 from /vendor means
+# an unknown maker); anything else becomes a terminating error that keeps the exit code
+# in Exception.Data['ExitCode'] and the app's own message.
 function Invoke-KsText {
     param([string[]]$Arguments, [int[]]$Answer = @(0))
 
@@ -79,6 +80,8 @@ function Invoke-KsText {
         throw (New-Object System.Management.Automation.ErrorRecord $exception, "KillerScanExit$code",
             ([System.Management.Automation.ErrorCategory]::NotSpecified), $Arguments[0])
     }
+    # The app's own sentence about a scan that ran out of time, for the command to pass on as its warning.
+    $script:KsStopped = if ($code -eq 4) { $stderr -split '\r?\n' | Where-Object { $_ -like 'Stopped at *' } | Select-Object -First 1 }
     if ($stderr) { Write-Verbose $stderr }
     $stdout.Trim()
 }
@@ -163,7 +166,8 @@ function scan {
         # command line already does the thorough scan, so there is no deep switch.
         [switch]$Quick,
 
-        # Seconds to allow the whole scan.
+        # Seconds to allow the whole scan. When they run out, the devices found by then still
+        # come back, with a warning that the scan isn't complete.
         [int]$Timeout,
 
         # A fabricated network for screenshots and tests. Nothing is scanned.
@@ -194,7 +198,9 @@ function scan {
     # No /quiet: it suppresses stdout, which is where the JSON is. Status goes to stderr.
     $arguments += '/json'
 
-    Invoke-KsJson $arguments | ForEach-Object { ConvertTo-KsDevice $_ }
+    Invoke-KsJson $arguments -Answer 0, 4 | ForEach-Object { ConvertTo-KsDevice $_ }
+    # The devices look like a whole scan's, so this says that they aren't.
+    if ($script:KsStopped) { Write-Warning $script:KsStopped }
 }
 
 <#

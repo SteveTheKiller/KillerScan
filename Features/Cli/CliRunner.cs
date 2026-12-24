@@ -864,10 +864,13 @@ namespace KillerScan.Features.Cli
             watchdog.Step("loading the vendor list");
             OuiLookup.Load();
             using var cts = new CancellationTokenSource();
-            if (timeout > 0) cts.CancelAfter(TimeSpan.FromSeconds(timeout));
             void OnCancel(object? sender, ConsoleCancelEventArgs e) { e.Cancel = true; cts.Cancel(); }
             try { Console.CancelKeyPress += OnCancel; } catch { }
 
+            // How far the scan came, for the message of one that stops at its time limit.
+            ScanStage? stage = null;
+            int percent = 0;
+            string? stopped = null;
             var scanner = new NetworkScanner
             {
                 ManualTypes = mac => location?.Overrides.Get(mac),
@@ -875,7 +878,8 @@ namespace KillerScan.Features.Cli
                 Binding = binding
             };
             AttachProgress(scanner, err, terminalProgress, progress && !quiet);
-            scanner.StatusChanged += _ => watchdog.Disarm();
+            scanner.StatusChanged += status => { stage = status.Stage; watchdog.Disarm(); };
+            scanner.ProgressChanged += reached => percent = Math.Max(percent, reached);
             string target = probe ? positionals[0] : demo ? demoScan!.Subnet : parsed!.Summary;
             string suffix = probe ? "..." : $" ({(demo ? 254 : parsed!.Addresses.Count):N0} addresses)...";
             string verb = probe ? "deep-probing " : "scanning ";
@@ -916,16 +920,30 @@ namespace KillerScan.Features.Cli
                     var deadline = Task.Delay(TimeSpan.FromSeconds(timeout));
                     if (Task.WhenAny(operation, deadline).GetAwaiter().GetResult() != operation)
                     {
+                        var (reached, doing) = (percent, stage);
                         cts.Cancel();
+                        // The canceled scan lets go of its devices first, so nothing changes them while they're written.
+                        bool ended = Task.WhenAny(operation, Task.Delay(StopWait)).GetAwaiter().GetResult() == operation;
                         spinner?.Dispose(); spinner = null;
-                        err.WriteLine(PaintErr($"Operation timed out after {timeout} seconds.", AnsiBad));
-                        return 1;
+                        if (probe)
+                        {
+                            err.WriteLine(PaintErr($"Operation timed out after {Seconds(timeout)}.", AnsiBad));
+                            return 1;
+                        }
+                        // The last device can come in while the limit runs out, and then it is a whole scan.
+                        if (!ended || operation.Status != TaskStatus.RanToCompletion)
+                        {
+                            var soFar = scanner.FoundSoFar(out var notChecked);
+                            stopped = StoppedEarly(timeout, reached, doing, soFar.Count, notChecked);
+                            if (location?.Info is { } unrecorded) stopped += $" The run isn't in the history of {unrecorded.Name}, because it isn't a whole scan.";
+                            operation = Task.FromResult(soFar);
+                        }
                     }
                 }
                 devices = operation.GetAwaiter().GetResult();
                 // What each discovery phase found, so a report of a wrong count says which pass
                 // lost the hosts. Stderr, so it never lands in an exported or piped result.
-                if (!quiet && !probe && scanner.DiscoverySummary.Length > 0)
+                if (!quiet && !probe && stopped == null && scanner.DiscoverySummary.Length > 0)
                 {
                     err.WriteLine("Discovery: " + scanner.DiscoverySummary + ".");
                     if (scanner.DiscoveryDetail.Length > 0)
@@ -935,7 +953,7 @@ namespace KillerScan.Features.Cli
             catch (OperationCanceledException)
             {
                 spinner?.Dispose(); spinner = null;
-                err.WriteLine(PaintErr(timeout > 0 ? $"Operation timed out after {timeout} seconds." : "Operation canceled.", AnsiBad));
+                err.WriteLine(PaintErr("Operation canceled.", AnsiBad));
                 return 1;
             }
             finally
@@ -944,8 +962,9 @@ namespace KillerScan.Features.Cli
                 try { Console.CancelKeyPress -= OnCancel; } catch { }
             }
 
-            // History and the Known list get everything the scan found, before display filters.
-            if (location != null && !probe && !demo)
+            // History and the Known list get everything the scan found, before display filters. A scan that stopped
+            // early is recorded by neither, as in the window: a device it never reached would read as gone.
+            if (location != null && !probe && !demo && stopped == null)
             {
                 string adapter = binding?.InterfaceName ?? string.Empty;
                 ScanNetwork network;
@@ -972,13 +991,15 @@ namespace KillerScan.Features.Cli
             // only because the /export extension picked it - the FILE gets that format, but raw
             // CSV on a live console helps nobody. An EXPLICIT /csv, /json or /format choice is
             // honored on stdout as-is (that is the scripting contract), just without colors.
-            string body = Render(format, devices, label, theme, noHeader);
+            string body = Render(format, devices, label, theme, noHeader, stopped == null ? ScanCompletion.Complete : ScanCompletion.Partial);
             bool showTable = _outAnsi && (format == "table" || formatFromExtension);
             // On a live console, device-chosen text (a hostname with ESC sequences) must not reach
             // the terminal as control codes, so an explicit format is shown with them written as
             // \xNN. Line breaks and tabs stay. Redirected output and exported files are untouched.
             if (!quiet)
                 @out.WriteLine(showTable ? Table(devices, !noHeader, ansi: true) : _outAnsi ? ConsoleSafe(body) : body);
+            // Said even with /quiet: it is the one thing the rows can't show.
+            if (stopped != null) err.WriteLine(PaintErr(stopped, AnsiBad));
             if (exportPath != null)
             {
                 try
@@ -994,11 +1015,40 @@ namespace KillerScan.Features.Cli
             if (!quiet)
             {
                 err.WriteLine($"{devices.Count} matching device{(devices.Count == 1 ? "" : "s")}.");
-                err.WriteLine(PaintErr("KillerScan complete.", AnsiGood));
+                if (stopped == null) err.WriteLine(PaintErr("KillerScan complete.", AnsiGood));
                 // Interactive consoles only.
                 if (_errAnsi) (err is LogWriter log ? log.Console : err).WriteLine(PaintErr("Press ENTER to exit", AnsiDim));
             }
-            return devices.Count == 0 && failEmpty ? 3 : 0;
+            return stopped != null ? StoppedAtLimit : devices.Count == 0 && failEmpty ? 3 : 0;
+        }
+
+        /// <summary>Exit code of a scan that reached /timeout: the rows are what it had found by then.</summary>
+        internal const int StoppedAtLimit = 4;
+
+        // How long a scan canceled at its limit gets to end before its devices are read anyway.
+        private static readonly TimeSpan StopWait = TimeSpan.FromSeconds(2);
+
+        private static string Seconds(int count) => count == 1 ? "1 second" : count + " seconds";
+
+        /// <summary>What a scan that reached /timeout says: how far it came, what it had found, and which of those
+        /// devices it hadn't checked yet.</summary>
+        private static string StoppedEarly(int timeout, int percent, ScanStage? stage, int found, List<string> notChecked)
+        {
+            const int named = 10;
+            string doing = stage switch
+            {
+                null => "before it could send anything",
+                ScanStage.Discovering => $"{percent}% through, while it was still looking for devices",
+                ScanStage.ResolvingMacs => $"{percent}% through, while it was reading MAC addresses",
+                ScanStage.ResolvingHosts => $"{percent}% through, while it was looking up names",
+                _ => $"{percent}% through, while it was checking the devices it found",
+            };
+            string text = $"Stopped at the {timeout} second limit, {doing}. It had found {(found == 0 ? "no" : found.ToString())} device{(found == 1 ? "" : "s")} by then.";
+            if (notChecked.Count > 0)
+                text += (notChecked.Count == 1 ? (found == 1 ? " It" : " 1 of them") + " wasn't checked yet, so its details are missing: "
+                        : $" {notChecked.Count} of them weren't checked yet, so their details are missing: ")
+                    + string.Join(", ", notChecked.Take(named)) + (notChecked.Count > named ? $" and {notChecked.Count - named} more" : "") + ".";
+            return text + " A longer /timeout scans the whole range.";
         }
 
         private static async Task<List<NetworkDevice>> ProbeAsListAsync(
@@ -1046,11 +1096,12 @@ namespace KillerScan.Features.Cli
         }
 
         internal static string Render(string format, List<NetworkDevice> devices, string label,
-                                     string theme, bool noHeader) => format switch
+                                     string theme, bool noHeader, ScanCompletion completion = ScanCompletion.Complete) => format switch
         {
             "csv" => Csv(devices, !noHeader),
             "json" => JsonSerializer.Serialize(devices, new JsonSerializerOptions { WriteIndented = true }),
-            "html" => ReportExport.BuildHtml(devices, label, theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98" : theme.ToLowerInvariant()),
+            "html" => ReportExport.BuildSnapshotHtml(devices, label, theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98" : theme.ToLowerInvariant(),
+                DateTimeOffset.Now, completion),
             _ => Table(devices, !noHeader),
         };
 
@@ -1154,7 +1205,8 @@ namespace KillerScan.Features.Cli
             "  /quick                 discovery only; skip fingerprinting and the full port pass",
             "  /full                  the default: fingerprinting and the full port pass",
             "  /progress              write status and progress every 5% to stderr",
-            "  /timeout <seconds>     cancel the operation after a deadline",
+            "  /timeout <seconds>     stop after this long",
+            "                        scan: prints the devices found so far and returns exit code 4",
             "  /filter <text>         keep rows matching any displayed or fingerprint field",
             "  /type <text>           keep matching device types",
             "  /vendor-filter <text>  keep matching vendors",
@@ -1207,7 +1259,8 @@ namespace KillerScan.Features.Cli
             "  killerscan history /location Office /json",
             "  killerscan history 1 /compare   killerscan history 2 /export run.html /theme trashpolka", "",
             $"Several targets may be separate or comma-delimited; overlaps are deduplicated and the ceiling is {ScanTargets.MaxAddresses:N0} addresses.",
-            "Ctrl+C cancels. Exit codes: 0 success, 1 failure/cancel/timeout, 2 usage, 3 empty/not found.",
+            "Ctrl+C cancels. Exit codes: 0 success, 1 failure/cancel/timeout, 2 usage, 3 empty/not found,",
+            "4 scan stopped at /timeout with the devices found so far.",
 #if NET48
             "Because this is a GUI-subsystem EXE, cmd scripts should use `start /wait`; PowerShell",
             "scripts should use `Start-Process -Wait` when they need the exit code."

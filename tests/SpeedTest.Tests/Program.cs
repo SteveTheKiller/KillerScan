@@ -177,6 +177,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--refused-scan", "--demo" })) { RealAppHost.Run(RefusedScanTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--cli-progress" })) { CliProgressTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-watch-deadline" })) { CliWatchDeadlineTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--cli-scan-timeout" })) { CliScanTimeoutTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-json" })) { CliJsonTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-history" })) { CliHistoryTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--text-breaks" })) { TextBreakTests.Run(); return 0; }
@@ -210,6 +211,7 @@ internal static class Program
                 await Run("HTML report columns sort from the keyboard and expose aria-sort", ReportSortTests.Run);
                 await Run("network and vendor /json match their text output", () => { CliJsonTests.Run(); return Task.CompletedTask; });
                 await Run("watch /max-seconds is a hard cap", () => { CliWatchDeadlineTests.Run(); return Task.CompletedTask; });
+                await Run("a scan that reaches /timeout keeps what it found", () => { CliScanTimeoutTests.Run(); return Task.CompletedTask; });
                 await Run("history lists, exports and compares saved runs read-only", () => { CliHistoryTests.Run(); return Task.CompletedTask; });
                 await Run("PATH registration adds and removes only the install folder", CommandLinePathTests.Run);
                 await Run("Device actions start Windows tools by full path", () => { SystemToolsTests.Run(); return Task.CompletedTask; });
