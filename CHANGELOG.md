@@ -15,7 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a scan's JSON output gives the confidence in a device's type in words such as Medium, as on Windows, instead of numbers. What a scan saw on an open port is in words too.
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
-- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away. Right-click menus open at the pointer, and submenus right beside their menu.
+- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - In the 98SE theme with the tabs on top, the open tab runs into its page without a light line between them at any display scale or app size, and the first tab keeps its left edge after you switch to the theme.
