@@ -646,7 +646,7 @@ I18N["ar"] = {
  "ak_kn": "مفكرة مشفّرة مفتوحة المصدر لأنظمة Windows وLinux وAndroid",
  "ak_kd": "تقويم مشفّر مفتوح المصدر لأنظمة Windows وLinux وAndroid",
  "ak_kb": "منصة تشخيص وإصلاح مفتوحة المصدر لنظام Windows",
- "ak_kst": "ألبوم لقطات شاشة مشفّر مفتوح المصدر لنظامي Windows وLinux",
+ "ak_kst": "ألبوم لقطات شاشة مشفّر وكاميرا افتراضية مفتوحا المصدر لنظامي Windows وLinux",
  "page_about_description": "حول KillerScan وصانعه Steve the Killer، وهو فني ميداني سئم من عدم معرفة ما في الشبكة.",
  "mcp_hero": "افحص الشبكة من وكيل الذكاء الاصطناعي الذي تفضّله.",
  "mcp_arch_title": "كيف يعمل",

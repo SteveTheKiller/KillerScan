@@ -646,7 +646,7 @@ I18N["he"] = {
  "ak_kn": "פנקס רשימות מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android",
  "ak_kd": "לוח שנה מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android",
  "ak_kb": "סביבת עבודה לאבחון ותיקון בקוד פתוח ל-Windows",
- "ak_kst": "אלבום צילומי מסך מוצפן בקוד פתוח ל-Windows ול-Linux",
+ "ak_kst": "אלבום צילומי מסך מוצפן ומצלמה וירטואלית בקוד פתוח ל-Windows ול-Linux",
  "page_about_description": "אודות KillerScan ויוצרו, Steve the Killer, טכנאי שטח שנמאס לו לא לדעת מה נמצא ברשת.",
  "mcp_hero": "בדקו את הרשת מהסוכן שבחרתם.",
  "mcp_arch_title": "איך זה עובד",

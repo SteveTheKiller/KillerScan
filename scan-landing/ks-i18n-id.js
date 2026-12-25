@@ -646,7 +646,7 @@ I18N["id"] = {
  "ak_kn": "Notepad terenkripsi sumber terbuka untuk Windows, Linux, dan Android",
  "ak_kd": "Kalender terenkripsi sumber terbuka untuk Windows, Linux, dan Android",
  "ak_kb": "Meja kerja diagnosis dan perbaikan sumber terbuka untuk Windows",
- "ak_kst": "Album tangkapan layar terenkripsi sumber terbuka untuk Windows dan Linux",
+ "ak_kst": "Album tangkapan layar terenkripsi dan kamera virtual sumber terbuka untuk Windows dan Linux",
  "page_about_description": "Tentang KillerScan dan pembuatnya, Steve the Killer, teknisi lapangan yang bosan tidak tahu apa yang ada di jaringan.",
  "mcp_hero": "Periksa jaringan dari agen pilihan Anda.",
  "mcp_arch_title": "Cara kerjanya",
