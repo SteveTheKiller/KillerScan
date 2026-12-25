@@ -1,11 +1,20 @@
 # Written by KillerScan before every terminal it opens, so an edit here is lost.
 # The prompt you can edit is KillerPrompt.bash, next to this file.
 
-__ks_token=$KS_TOKEN __ks_run=$KS_RUN
-unset KS_TOKEN KS_RUN
+__ks_token=$KS_TOKEN __ks_run=$KS_RUN __ks_exe=${KS_EXE:-killerscan}
+unset KS_TOKEN KS_RUN KS_EXE
 
 # Without a UTF-8 locale bash counts the prompt's characters wrong and wraps early.
 case ${LC_ALL:-${LC_CTYPE:-$LANG}} in *[Uu][Tt][Ff]*) ;; *) unset LC_ALL; export LC_CTYPE=C.UTF-8 ;; esac
+
+# The short commands the Windows terminal has too, each one KillerScan's own command line: scan 10.0.0.0/24 --quick
+# They come before your .bashrc, so your own command of the same name wins. The word function keeps an alias out of it.
+for __ks_name in scan probe vendor locations trace diagnose netinfo:network scanhistory:history pinghost:ping; do
+    eval "function ${__ks_name%:*} { \"\$__ks_exe\" ${__ks_name#*:} \"\$@\"; }"
+done
+unset __ks_name
+# Linux has a watch of its own, which runs a command again and again. Only an address is KillerScan's.
+function watch { case $1 in [0-9]*.[0-9]*.[0-9]*.[0-9]*) "$__ks_exe" watch "$@" ;; *) command watch "$@" ;; esac; }
 
 [ -f ~/.bashrc ] && . ~/.bashrc
 [ "$KS_PROMPT" != 0 ] && [ -f "$KS_PROMPT_FILE" ] && . "$KS_PROMPT_FILE"

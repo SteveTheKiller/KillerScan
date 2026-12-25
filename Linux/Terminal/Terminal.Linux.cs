@@ -58,7 +58,8 @@ namespace KillerScan.Shell
             string start = Path.Combine(PromptDir, "start.bash");
             WriteIfDifferent(start, ReadResource("KillerScan.Terminal.start.bash"));
             string Set(string name, string value) => QuoteArgument(name + "=" + value) + " ";
-            return "env " + Set("KS_TOKEN", token) + Set("KS_STATE", PromptPalettePath) + Set("KS_PROMPT_FILE", PromptScriptPath)
+            // The AppImage and an unpacked copy aren't on PATH, so the short commands are told where this copy is.
+            return "env " + Set("KS_TOKEN", token) + Set("KS_EXE", Environment.ProcessPath ?? "killerscan") + Set("KS_STATE", PromptPalettePath) + Set("KS_PROMPT_FILE", PromptScriptPath)
                 + (string.IsNullOrEmpty(run) ? "" : Set("KS_RUN", run)) + "bash --rcfile " + QuoteArgument(start) + " -i";
         }
     }
