@@ -52,7 +52,12 @@ app=$root/opt/KillerScan
 entry=$root/usr/share/applications/KillerScan.desktop
 program=$(sed -n '/^\[Desktop Action/q; s/^Exec=//p' "$entry")
 [ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
-[ -f "$root/usr/share/icons/hicolor/256x256/apps/$(sed -n '/^\[Desktop Action/q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+# Panels and menus take the picture of their own size, and one that is missing is shrunk from the next larger one.
+for size in 16 22 24 32 48 64 128 256; do
+    icon=$root/usr/share/icons/hicolor/${size}x$size/apps/$(sed -n '/^\[Desktop Action/q; s/^Icon=//p' "$entry").png
+    # A PNG says its width and height behind sixteen bytes.
+    [ -f "$icon" ] && [ "$(od -An -tx1 -N24 "$icon" | tr -d ' \n')" = "89504e470d0a1a0a0000000d49484452$(printf '%08x%08x' "$size" "$size")" ] || fail "the menu entry's icon is missing or is not $size pixels wide"
+done
 actions "$entry" "$program" "the packages"   # the RPM's copy is compared with this one below
 [ -s "$root/usr/share/doc/killerscan/copyright" ] || fail "the license is missing"
 for part in skiasharp harfbuzzsharp ilcompiler; do

@@ -31,7 +31,21 @@ install -m 644 "$work"/published/*.so "$app/"
 ln -s /opt/KillerScan/KillerScan "$root/usr/bin/killerscan"
 # The window tells the desktop it is "KillerScan", and the menu entry is found by that name.
 install -D -m 644 "$source/Linux/Package/KillerScan.desktop" "$root/usr/share/applications/KillerScan.desktop"
-install -D -m 644 "$source/Resources/ks-icon.png" "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png"
+# The app's icon has a picture for each of these sizes but 22, which only Linux panels use. They are PNGs in there already.
+icons=$root/usr/share/icons/hicolor
+for size in 16 22 24 32 48 64 128 256; do mkdir -p "$icons/${size}x$size/apps"; done
+python3 - "$source/Resources/ks-icon.ico" "$icons" 16 24 32 48 64 128 256 <<'EOF'
+import struct, sys
+ico = open(sys.argv[1], "rb").read()
+entries = [struct.unpack_from("<BBBBHHII", ico, 6 + 16 * i) for i in range(struct.unpack_from("<H", ico, 4)[0])]
+pictures = {entry[0] or 256: ico[entry[7]:entry[7] + entry[6]] for entry in entries}
+for size in sys.argv[3:]:
+    open(f"{sys.argv[2]}/{size}x{size}/apps/killerscan.png", "wb").write(pictures[int(size)])
+EOF
+cp "$source/Linux/Package/killerscan-22.png" "$icons/22x22/apps/killerscan.png"
+chmod 644 "$icons"/*/apps/killerscan.png
+# The biggest one goes beside the program in the tarball and the AppImage. Linux/MenuEntry.cs takes the same one.
+icon=$icons/256x256/apps/killerscan.png
 
 install -m 644 "$source/LICENSE" "$doc/copyright"
 install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$doc/"
@@ -122,7 +136,7 @@ cp -a "$root/opt" "$root/usr" %{buildroot}/
 /opt/KillerScan
 /usr/bin/killerscan
 /usr/share/applications/KillerScan.desktop
-/usr/share/icons/hicolor/256x256/apps/killerscan.png
+/usr/share/icons/hicolor/*/apps/killerscan.png
 %doc /usr/share/doc/killerscan
 EOF
 rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killerscan.spec" > "$work/rpm.log" 2>&1 \
@@ -137,7 +151,7 @@ tree=$work/tar/KillerScan
 mkdir -p "$tree"
 cp -a "$app/." "$tree/"
 # No menu entry: its Exec has to be a full path, and the tarball runs from wherever it is unpacked.
-cp -a "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png" "$tree/"
+cp -a "$icon" "$tree/"
 cp -a "$doc" "$tree/doc"
 tarball=killerscan-${version}-linux-x86_64.tar.gz
 tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" KillerScan
@@ -161,7 +175,7 @@ install -m 644 "$source/third_party/AppImage/LICENSE.txt" "$appdir/usr/share/doc
 sed -e 's|^Exec=/opt/KillerScan/KillerScan|Exec=KillerScan|' -e '/^\[Desktop Entry\]$/a X-AppImage-Version='"$version" \
     "$root/usr/share/applications/KillerScan.desktop" > "$appdir/KillerScan.desktop"
 cp -a "$appdir/KillerScan.desktop" "$appdir/usr/share/applications/KillerScan.desktop"
-cp -a "$root/usr/share/icons/hicolor/256x256/apps/killerscan.png" "$appdir/killerscan.png"
+cp -a "$icon" "$appdir/killerscan.png"
 ln -s killerscan.png "$appdir/.DirIcon"
 tr -d '\r' < "$source/Linux/Package/AppRun" > "$appdir/AppRun"
 chmod 755 "$appdir/AppRun"

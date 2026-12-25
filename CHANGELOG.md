@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a scan's JSON output gives the confidence in a device's type in words such as Medium, as on Windows, instead of numbers. What a scan saw on an open port is in words too.
 - On Linux, a device's card opened with the Menu key stays open when you let go of the key, and a submenu, such as the list of saved scans to load, opens beside its menu instead of over it.
 - On Linux, the mouse wheel scrolls as far as on Windows, and screen readers say Unknown for a device without a name, MAC address or vendor. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
-- On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again.
+- On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away, and the language menu moves along when you pick one of them. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
@@ -29,7 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the device table and the text boxes, and the gray surfaces stay clean.
-- The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons.
+- The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added
 - On Linux, the terminal has the short commands it has on Windows: `scan`, `probe`, `vendor`, `netinfo`, `locations`, `scanhistory`, `pinghost`, `trace`, `diagnose` and `watch`. They print text and take the command line's options. Linux's own `watch` still runs for everything but an address.
