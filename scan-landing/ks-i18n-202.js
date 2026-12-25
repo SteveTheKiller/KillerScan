@@ -1,5 +1,5 @@
 // KillerScan 2.0.2: what a command line scan does at its /timeout, in every language: the /timeout row and the exit codes
-// 1 and 4 in help.html. And the terminal's short commands on Linux. The English text is in the page. Load after ks-i18n-201.js,
+// 1 and 4 in help.html. And the terminal's short commands on Linux, and Autohide rail. The English text is in the page. Load after ks-i18n-201.js,
 // whose older texts these replace or add to.
 (function () {
   var keys = ["tk_cli_progress", "tk_cli_exit1", "tk_cli_exit4"];
@@ -176,5 +176,38 @@
   };
   Object.keys(linuxCommands).forEach(function (lang) {
     if (I18N[lang]) I18N[lang].tk_cmd_linux = linuxCommands[lang];
+  });
+
+  var autohideRail = {
+    "ru": "Щёлкните полосу значков правой кнопкой и выберите <b>Автоматически скрывать значки</b>, чтобы при свёрнутой боковой панели скрывались и значки. Они возвращаются поверх результатов, когда мышь останавливается у этого края.",
+    "it": "Fai clic destro sulla guida icone e scegli <b>Nascondi icone automaticamente</b> per nascondere anche le icone quando la barra laterale è compressa. Tornano sopra i risultati quando il mouse si ferma su quel bordo.",
+    "hu": "Kattints jobb gombbal az ikonsávra, és válaszd az <b>Ikonok automatikus elrejtése</b> lehetőséget, hogy összecsukott oldalsávnál az ikonok is eltűnjenek. Az eredmények fölött jönnek vissza, amikor az egér megáll annál a szélnél.",
+    "pl": "Kliknij pasek ikon prawym przyciskiem i wybierz <b>Automatycznie ukrywaj ikony</b>, aby przy zwiniętym panelu bocznym ukryć także ikony. Wracają nad wyniki, gdy mysz zatrzyma się przy tej krawędzi.",
+    "cs": "Klikněte pravým tlačítkem na lištu ikon a zvolte <b>Automaticky skrývat ikony</b>. Při sbaleném postranním panelu se pak skryjí i ikony a vrátí se přes výsledky, když se myš zastaví u toho okraje.",
+    "es": "Haz clic derecho en el riel de iconos y elige <b>Ocultar iconos automáticamente</b> para ocultar también los iconos con la barra lateral contraída. Vuelven a aparecer sobre los resultados cuando el ratón se detiene en ese borde.",
+    "de": "Klicke mit der rechten Maustaste auf die Symbolleiste und wähle <b>Symbole automatisch ausblenden</b>, um bei eingeklappter Seitenleiste auch die Symbole auszublenden. Sie kommen über den Ergebnissen zurück, wenn die Maus an diesem Rand stehen bleibt.",
+    "fr": "Faites un clic droit sur le rail d'icônes et choisissez <b>Masquer automatiquement les icônes</b> pour masquer aussi les icônes quand la barre latérale est repliée. Elles reviennent par-dessus les résultats quand la souris s'arrête sur ce bord.",
+    "tr": "Simge rayına sağ tıklayıp <b>Simgeleri otomatik gizle</b> seçeneğini seçin; kenar çubuğu daraltıldığında simgeler de gizlenir. Fare o kenarda durduğunda sonuçların üzerine geri gelirler.",
+    "zh": "在圖示欄上按右鍵並選擇 <b>自動隱藏圖示</b>，側邊欄收合時圖示也會隱藏。滑鼠停在該邊緣時，圖示會滑回結果上方。",
+    "zh-cn": "右键单击图标导轨并选择 <b>自动隐藏图标</b>，侧边栏折叠时图标也会隐藏。鼠标停在该边缘时，图标会滑回到结果上方。",
+    "bn": "আইকন রেইলে ডান ক্লিক করে <b>আইকন আপনাআপনি লুকান</b> বেছে নিলে সাইডবার গুটানো থাকলে আইকনগুলোও লুকিয়ে যায়। মাউস ওই কিনারায় থামলে সেগুলো ফলাফলের উপরে ফিরে আসে।",
+    "ja": "アイコンレールを右クリックして <b>アイコンを自動的に隠す</b> を選ぶと、サイドバーを折りたたんだときにアイコンも隠れます。マウスをその端で止めると、結果の上に戻ってきます。",
+    "kk": "Белгіше жолағын тінтуірдің оң жағымен басып, <b>Белгішелерді автоматты жасыру</b> таңдаңыз. Сонда бүйір панелі жиылғанда белгішелер де жасырылады, ал тінтуір сол жиекте тоқтаса, нәтижелердің үстіне қайта шығады.",
+    "vi": "Nhấp chuột phải vào thanh biểu tượng và chọn <b>Tự động ẩn biểu tượng</b> để ẩn cả các biểu tượng khi thanh bên được thu gọn. Chúng trở lại phía trên kết quả khi chuột dừng ở cạnh đó.",
+    "uk": "Клацніть смугу значків правою кнопкою й виберіть <b>Автоматично ховати піктограми</b>, щоб зі згорнутою бічною панеллю ховалися й піктограми. Вони повертаються поверх результатів, коли миша зупиняється біля цього краю.",
+    "nb": "Høyreklikk på ikonrekken og velg <b>Skjul ikonene automatisk</b> for å skjule ikonene også når sidepanelet er skjult. De kommer tilbake over resultatene når musen hviler ved den kanten.",
+    "pt": "Clique com o botão direito na barra de ícones e escolha <b>Ocultar ícones automaticamente</b> para ocultar também os ícones com a barra lateral recolhida. Eles voltam sobre os resultados quando o mouse para nessa borda.",
+    "sl": "Z desno tipko kliknite stolpec ikon in izberite <b>Samodejno skrij ikone</b>, da se ob strnjeni stranski vrstici skrijejo tudi ikone. Nad rezultate se vrnejo, ko se miška ustavi ob tistem robu.",
+    "sv": "Högerklicka på ikonlisten och välj <b>Dölj ikonerna automatiskt</b> för att dölja även ikonerna när sidofältet är ihopfällt. De kommer tillbaka över resultaten när musen vilar vid den kanten.",
+    "ko": "아이콘 막대를 마우스 오른쪽 단추로 클릭하고 <b>아이콘 자동 숨기기</b>를 선택하면 사이드바를 접었을 때 아이콘도 숨겨집니다. 마우스를 그 가장자리에 멈추면 결과 위로 다시 나타납니다.",
+    "ar": "انقر بزر الفأرة الأيمن على شريط الأيقونات واختر <b>إخفاء الأيقونات تلقائيًا</b> لتختفي الأيقونات أيضًا عند طي الشريط الجانبي. وتعود فوق النتائج عندما تتوقف الفأرة عند تلك الحافة.",
+    "he": "לחצו לחיצה ימנית על סרגל הסמלים ובחרו <b>הסתרה אוטומטית של הסמלים</b> כדי שגם הסמלים יוסתרו כשסרגל הצד מכווץ. הם חוזרים מעל התוצאות כשהעכבר נעצר בקצה הזה.",
+    "fa": "روی نوار نمادها کلیک راست کنید و <b>پنهان کردن خودکار نمادها</b> را برگزینید تا وقتی نوار کناری جمع است نمادها هم پنهان شوند. وقتی ماوس در آن لبه بایستد، نمادها روی نتایج برمی‌گردند.",
+    "ur": "آئیکن ریل پر دائیں کلک کریں اور <b>آئیکنز خودکار طور پر چھپائیں</b> چنیں، تو سائیڈ بار سمٹی ہونے پر آئیکنز بھی چھپ جاتے ہیں۔ ماؤس اس کنارے پر رکے تو وہ نتائج کے اوپر واپس آ جاتے ہیں۔",
+    "hi": "आइकन रेल पर दायाँ क्लिक करके <b>आइकन अपने आप छिपाएँ</b> चुनें, तो साइडबार सिमटा होने पर आइकन भी छिप जाते हैं। माउस उस किनारे पर रुके, तो वे नतीजों के ऊपर लौट आते हैं।",
+    "id": "Klik kanan rail ikon dan pilih <b>Sembunyikan ikon otomatis</b> untuk ikut menyembunyikan ikon saat bilah samping diciutkan. Ikon kembali di atas hasil ketika tetikus berhenti di tepi itu."
+  };
+  Object.keys(autohideRail).forEach(function (lang) {
+    if (I18N[lang]) I18N[lang].tk_views_autohide = autohideRail[lang];
   });
 })();
