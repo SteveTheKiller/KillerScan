@@ -32,6 +32,7 @@ internal static class WindowParts
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
         FailedUpdateIsTold();
+        AppImageUpdateIsTold();
         PackageUpdateIsTold();   // the last one, because from then on this program is no longer the one on the disk
     }
 
@@ -340,11 +341,43 @@ internal static class WindowParts
             Program.Check("a package update under an open window is told", false, $"the test has to run as its own program, and this one is {program}");
             return;
         }
-        var (ask, handler) = (LinuxUpdate.Ask, UpdateService.Handler);
-        DemoData.Enabled = false;   // the demo window asks nobody for a new version
+        var ask = LinuxUpdate.Ask;
         try
         {
             LinuxUpdate.Ask = (name, _) => name == "dpkg-query" ? "killerscan: /opt/KillerScan/KillerScan\n" : null;
+            UpdateIsTold("a package update under an open window is told", "--only-upgrade killerscan", program, () => File.Copy(program, program + ".new", true));
+        }
+        finally { LinuxUpdate.Ask = ask; }
+    }
+
+    // The same for an AppImage that another window updated. The program runs from the folder the AppImage mounted, which stays
+    // as it was, so only the AppImage file itself shows it.
+    private static void AppImageUpdateIsTold()
+    {
+        string image = System.IO.Path.Combine(Environment.GetEnvironmentVariable("HOME")!, "KillerScan-x86_64.AppImage");
+        File.WriteAllText(image, "the version that runs");
+        var running = LinuxUpdate.AppImage;
+        try
+        {
+            LinuxUpdate.AppImage = () => image;
+            LinuxUpdate.FailedSwapTold = false;   // or Update goes to the release page
+            KillerScan.RunningCopy.Remember();
+            UpdateIsTold("an AppImage update under an open window is told", "v9.9.9", image, () => File.WriteAllText(image + ".new", "the version another window downloaded"));
+        }
+        finally
+        {
+            LinuxUpdate.AppImage = running;
+            KillerScan.RunningCopy.Remember();
+        }
+    }
+
+    // Presses Update in About before and after the new version, which download leaves beside the program, is moved to where the program is.
+    private static void UpdateIsTold(string what, string offer, string program, Action download)
+    {
+        var handler = UpdateService.Handler;
+        DemoData.Enabled = false;   // the demo window asks nobody for a new version
+        try
+        {
             UpdateService.Handler = new NewerRelease();
             KillerScan.App.SetSetting("CheckForUpdatesOnStartup", "0");
             var window = Open(1000, 700);
@@ -362,16 +395,16 @@ internal static class WindowParts
             }
 
             string before = Pressed();
-            File.Copy(program, program + ".new", true);
+            download();
             File.Move(program + ".new", program, true);
             string after = Pressed();
-            Program.Check("a package update under an open window is told", before.Contains("--only-upgrade killerscan") && after.Contains("was updated while this window was open") && !after.Contains("--only-upgrade"),
+            Program.Check(what, before.Contains(offer) && after.Contains("was updated while this window was open") && !after.Contains(offer),
                 $"before the update it said {before}, and after it {after}");
             Close(window);
         }
         finally
         {
-            (LinuxUpdate.Ask, UpdateService.Handler) = (ask, handler);
+            UpdateService.Handler = handler;
             DemoData.Enabled = true;
         }
     }

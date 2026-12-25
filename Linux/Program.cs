@@ -86,6 +86,7 @@ public partial class App : Application
         KillerScan.Controls.TextInputMenu.Register();   // the right-click card of every text box
         // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.
         LinuxUpdate.AppImageAsset = "KillerScan-x86_64.AppImage";
+        RunningCopy.Remember();
         // What the desktop says about motion, its pointer and its icons, as Windows' settings do there.
         KillerFamily.Accessibility.DesktopMotion.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
