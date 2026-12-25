@@ -30,6 +30,9 @@ internal static class Program
         if (!OperatingSystem.IsLinux()) { Console.WriteLine("This test runs on Linux only."); return 2; }
         string home = Directory.CreateTempSubdirectory("ks-window-place").FullName;
         foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME" }) Environment.SetEnvironmentVariable(name, home);
+        // No desktop to ask either. Told that there is no tray, the app would bring its own window up after five seconds,
+        // which this test never shows, and that one takes the keyboard from the window under test.
+        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=" + Path.Combine(home, "no-bus"));
         try { return Run(args.Contains("--parts")); }
         finally { Directory.Delete(home, true); }
     }

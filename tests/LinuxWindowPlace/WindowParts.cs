@@ -39,7 +39,6 @@ internal static class WindowParts
         var window = new MainWindow();
         window.Show();
         Program.Wait(1500);
-        Until(() => window.IsActive);   // the platform says so late on a busy computer, and it takes the keyboard back to the window
         return window;
     }
 
