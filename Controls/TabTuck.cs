@@ -12,8 +12,8 @@ using System.Windows.Media;
 // tucks one stroke further, so the tab's own fill covers the stroke.
 //
 // The device scale is the strip's own transform times Windows scaling. KillerPDF first keyed this
-// off app size alone, and a 4K monitor at 150% with the app at 100% still showed the line
-// (Steve 2026-11-28). Measuring the strip's transform means no app has to pass its scale in.
+// off app size alone, and a 4K monitor at 150% with the app at 100% still showed the line.
+// Measuring the strip's transform means no app has to pass its scale in.
 //
 // Rules:
 //   - OffWholeRows(strip) measures the strip as it sits in its window. A strip that is not in a

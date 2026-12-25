@@ -24,7 +24,7 @@ namespace KillerScan.Controls
 
         protected override void OnRender(DrawingContext drawingContext)
         {
-            // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do (Steve 2026-11-28).
+            // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
         }
@@ -52,7 +52,7 @@ namespace KillerScan.Controls
             // curve, in the extra row the pane tucks under off 100%.
             // A flaring side ends on the row its curve starts on, and the curve carries the line on from there. Drawn
             // to the tab's last row and painted over below the curve, the side still showed off 100%, a straight line
-            // running on down beside the curve (KillerPDF 1.9.8, Steve 2026-11-27).
+            // running on down beside the curve (KillerPDF 1.9.8).
             double fw = Math.Round(outer.Width), fh = Math.Round(outer.Height);
             bool curves = BorderBrush != null && b.Left > 0 && b.Right > 0;
             double leftStop = curves && FlareLeft && CurveStart(r.TopLeft, fw, fh) is double ls ? ls : outer.Height;
@@ -82,7 +82,7 @@ namespace KillerScan.Controls
         /// <summary>
         /// The active tab's foot curves out into the pane's top edge on both sides (KillerPDF #528),
         /// so the outline runs from the tab into the pane's border without a hard corner. The curve is
-        /// the top corner turned over, with the same radius (KillerPDF 1.9.8, Steve 2026-11-27): the
+        /// the top corner turned over, with the same radius (KillerPDF 1.9.8): the
         /// old four-row pixel staircase read as a straight diagonal.
         /// </summary>
         /// <remarks>
@@ -100,11 +100,11 @@ namespace KillerScan.Controls
             Brush edge = BorderBrush is SolidColorBrush ? border : DividerBrush ?? border;
             // The face inside the curve lies outside the tab. A theme's painted face (Trash Polka's ink, ThemeMotif) is
             // clipped to the tab's own rectangle and paints nothing there, so the pane's top line under the next tab
-            // showed through and ran on to the tab's side (KillerPDF, Steve 2026-11-26). Out there the face takes a
+            // showed through and ran on to the tab's side (KillerPDF). Out there the face takes a
             // solid color: the tab's own when it has one or is mid-blend, otherwise the content face it is laid over.
             // An inked face takes the ink's own ground (the color the tab's ink is laid on), not the plain pane color: the
             // pane color is the surface with no ink at all, and on Trash Polka it showed as a flat gray wedge inside each
-            // curve, lighter than the inked bar and tab around it (Steve, 2026-11-27, bottom tabs at 125%).
+            // curve, lighter than the inked bar and tab around it (bottom tabs at 125%).
             Brush? outside = Background is SolidColorBrush || (_blend is { } blend && ReferenceEquals(Background, blend.Brush))
                 ? Background
                 : InkGround() ?? ContentBackground as SolidColorBrush ?? TryFindResource("ContentPaneBrush") as SolidColorBrush ?? Background;
@@ -120,7 +120,7 @@ namespace KillerScan.Controls
                 // the foot and otherwise showed as a dot past the curve where the pane tucks further under.
                 // The pane color goes down first as one shape over the side column and beside it. Filled apart, the two met
                 // mid-pixel off 100% and the strip showed through the seam: a dark line down the side below the curve's
-                // start (KillerPDF 1.9.8, Steve 2026-11-27). The tab's own face is then laid over the side column.
+                // start (KillerPDF 1.9.8). The tab's own face is then laid over the side column.
                 Geometry faceArea = new CombinedGeometry(GeometryCombineMode.Exclude, f.Quarter, f.Hole);
                 Geometry column = new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole);
                 if (outside != null)
@@ -129,7 +129,7 @@ namespace KillerScan.Controls
                 if (Background != null) dc.DrawGeometry(Background, null, column);
                 dc.DrawGeometry(edge, null, f.Stroke);
                 // The strip's shadow (FootShade) lies over the pane's line but under the tab, so the line it lands on
-                // reads darker than the curve drawn here: a bright step where they met (Steve, 2026-11-27). The curve
+                // reads darker than the curve drawn here: a bright step where they met. The curve
                 // takes that shadow on toward its foot, none where it leaves the side and the line's own at the landing.
                 if (shade.A > 0)
                 {
@@ -183,7 +183,7 @@ namespace KillerScan.Controls
             // Past the landing, where the pane tucks under the strip, the tab's face runs on to its last row over the
             // pane's line and the strip's shadow. Beside the tab it runs on the same way out to where the curve lands:
             // stopping at the tab's side left the shadow there as a dark stub sticking out of the line over the curve
-            // (Steve, 2026-11-27, bottom tabs at 125%).
+            // (bottom tabs at 125%).
             var past = new RectangleGeometry(dir > 0
                 ? new Rect(side + 1, foot, Math.Max(0, center.X - side - 1), Math.Max(0, h - foot))
                 : new Rect(center.X, foot, Math.Max(0, side - center.X), Math.Max(0, h - foot)));
@@ -201,7 +201,7 @@ namespace KillerScan.Controls
         /// worked out: off 100% the pane tucks a stroke further under the strip (DualPane.SetPaneMargin) and the app size is
         /// a zoom with layout rounding off, so the line sits a fraction of a device row from any whole unit. A curve
         /// placed in whole units landed half a row off it, a blocky ear one pixel above the line at each foot
-        /// (Steve, 2026-11-27, bottom tabs at 125%).
+        /// (bottom tabs at 125%).
         /// </summary>
         public FrameworkElement? FootEdge
         {
@@ -359,7 +359,7 @@ namespace KillerScan.Controls
         /// <summary>
         /// How far the face's ink and grain reach out past each side, under the foot's curves (negative, for a Margin).
         /// The face beside the tab inside each curve is face too: a solid fill there showed as a flat patch in the middle
-        /// of the textured ink and grain around it (Steve, 2026-11-27). The child is clipped to the face plus those two
+        /// of the textured ink and grain around it. The child is clipped to the face plus those two
         /// stretches, so nothing else of it shows.
         /// </summary>
         public Thickness FaceBleed => (Thickness)GetValue(FaceBleedProperty);
