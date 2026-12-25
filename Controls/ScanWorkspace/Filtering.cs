@@ -7,6 +7,10 @@ namespace KillerScan.Controls
 {
     public partial class ScanWorkspace
     {
+        /// <summary>The box says what it filters while it's empty and the keyboard is elsewhere.</summary>
+        private void ShowFilterHint() => FilterHint.Visibility = string.IsNullOrEmpty(FilterInput.Text) && !FilterInput.IsKeyboardFocusWithin
+            ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+
         private void FilterInput_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_filteredView == null) return;

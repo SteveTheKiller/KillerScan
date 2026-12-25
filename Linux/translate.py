@@ -4,7 +4,7 @@ import os, re, sys
 sys.dont_write_bytecode=True
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'Kit'))
 import wpf2ava as w
-w.configure(namespaces='xmlns:e="using:KillerScan.Engine"',row='e:NetworkDevice',own_hints={'FilterPlaceholder'},
+w.configure(namespaces='xmlns:e="using:KillerScan.Engine"',row='e:NetworkDevice',
  rows={'HistoryList':'svc:ScanHistoryEntry','LocationsList':'local:LocationRow','WatchCardTemplate':'controls:WatchCard','{Binding Checks}':'controls:CheckRow','{Binding Events}':'controls:CardEvent'})
 CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','OutlineButton','BareButton','DarkTextBox','TextBox','DialogPickerTextBox','ComboBox','ComboBoxItem','DarkComboItem','DarkComboBox',
  'PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell',

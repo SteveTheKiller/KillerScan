@@ -110,6 +110,12 @@ namespace KillerScan.Controls
             };
             ScanToolbar.SizeChanged += (_, _) => FitToolbarInputs();
             ShownDescriptor.AddValueChanged(FilterBox, FitToolbarOnShown);
+            // The filter's sunken 98SE edge is around the whole box, icon and all, and not around the field in it as well.
+            foreach (string edge in new[] { "InputBevelLightThickness", "InputBevelDarkThickness", "InputBevel2LightThickness", "InputBevel2DarkThickness" })
+                FilterInput.Resources[edge] = new Thickness(0);
+            FilterInput.TextChanged += (_, _) => ShowFilterHint();
+            FilterInput.IsKeyboardFocusWithinChanged += (_, _) => ShowFilterHint();
+            ShowFilterHint();
             // A language switch changes these buttons' widths without resizing the bar.
             ScanBtn.SizeChanged += (_, _) => FitToolbarInputs();
             LocationButton.SizeChanged += (_, _) => FitToolbarInputs();
@@ -148,16 +154,28 @@ namespace KillerScan.Controls
         internal event Action? ScanRefused;
         public void Stop() { _active.Cts?.Cancel(); _rescanCts?.Cancel(); }
         public void DeepScan() { if (!_disposed) DeepScanAll_Click(this, new RoutedEventArgs()); }
-        private void FitToolbarInputs()
+        internal void FitToolbarInputs()
         {
             if (ScanToolbar.ActualWidth <= 0 || SubnetInput.Parent is not Panel row) return;
             double fixedWidth = row.Children.OfType<FrameworkElement>()
                 .Where(c => c != SubnetInput && c != FilterBox && c.Visibility == Visibility.Visible)
                 .Sum(c => c.DesiredSize.Width);
-            double available = Math.Max(0, ScanToolbar.ActualWidth - fixedWidth - SubnetInput.Margin.Left - SubnetInput.Margin.Right);
+            double room = ScanToolbar.ActualWidth, unit = 1;
+            if (FilterBox.Parent is Panel tools && tools != row)
+            {
+                // The shell keeps the filter at the title bar's far end, where the scan bar is only as wide as what is in it.
+                // Measured by its own width, the target box got narrower each time it was fitted and never wide again. So the
+                // room goes up to the filter's far edge, which stays put while the boxes change. The app size scales the scan
+                // bar and not the filter: unit is one of the filter's pixels in the scan bar's.
+                if (!ScanToolbar.IsVisible || !tools.IsVisible || tools.ActualWidth <= 0) return;
+                room = tools.TranslatePoint(new Point(tools.ActualWidth, 0), ScanToolbar).X;
+                unit = (room - tools.TranslatePoint(new Point(0, 0), ScanToolbar).X) / tools.ActualWidth;
+                fixedWidth += (FilterToggleButton.DesiredSize.Width + FilterBox.Margin.Left + FilterBox.Margin.Right) * unit;
+            }
+            double available = Math.Max(0, room - fixedWidth - SubnetInput.Margin.Left - SubnetInput.Margin.Right);
             bool filtering = FilterBox.Visibility == Visibility.Visible;
-            double filterWidth = filtering ? Math.Min(150, Math.Max(60, (available - 100) / 2)) : 0;
-            SubnetInput.Width = Math.Max(40, Math.Min(220, available - filterWidth - (filtering ? 6 : 0)));
+            double filterWidth = filtering ? Math.Min(150, Math.Max(60, (available - 100) / 2 / unit)) : 0;
+            SubnetInput.Width = Math.Max(40, Math.Min(220, available - filterWidth * unit - (filtering ? 6 : 0)));
             if (filtering) FilterBox.Width = filterWidth;
         }
 

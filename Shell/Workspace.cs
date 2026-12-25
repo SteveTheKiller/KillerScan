@@ -158,6 +158,11 @@ namespace KillerScan.Shell
                     TakeOut(part);
                     TitleTools.Children.Add(part);
                 }
+                // The target box and the filter share the title bar's room, which changes with the window, and with the views
+                // that have no filter.
+                TitleBarGrid.SizeChanged += (_, _) => _scanWorkspace.FitToolbarInputs();
+                TitleTools.SizeChanged += (_, _) => _scanWorkspace.FitToolbarInputs();
+                TitleTools.IsVisibleChanged += (_, _) => Dispatcher.BeginInvoke(new Action(_scanWorkspace.FitToolbarInputs), System.Windows.Threading.DispatcherPriority.Loaded);
                 var networkDetails = new StackPanel();
                 foreach (var label in new[] { _scanWorkspace.LocalIpLabel, _scanWorkspace.GatewayLabel, _scanWorkspace.DnsLabel, _scanWorkspace.InterfaceLabel })
                 {

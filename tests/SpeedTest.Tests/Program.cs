@@ -175,6 +175,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--sidebar-dates", "--demo" })) { RealAppHost.Run(SidebarDateTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--menu-wheel", "--demo" })) { RealAppHost.Run(MenuWheelTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--refused-scan", "--demo" })) { RealAppHost.Run(RefusedScanTests.Run, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--filter-box", "--demo" })) { RealAppHost.Run(FilterBoxTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--cli-progress" })) { CliProgressTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-watch-deadline" })) { CliWatchDeadlineTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-scan-timeout" })) { CliScanTimeoutTests.Run(); return 0; }
