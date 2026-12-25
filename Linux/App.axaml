@@ -2,7 +2,7 @@
   <Application.Styles><SimpleTheme/><StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Simple.xaml"/>
     <!-- The stock grid fills the space beside its scrollbars with a gray of its own, and a template outranks a plain style, so these carry a condition. -->
     <Style Selector=":is(DataGrid):not(:never) /template/ Rectangle#BottomLeftCorner"><Setter Property="Fill" Value="{DynamicResource ScrollTrackBrush}"/></Style>
-    <Style Selector=":is(DataGrid):not(:never) /template/ Rectangle#BottomRightCorner"><Setter Property="Fill" Value="{DynamicResource ScrollTrackBrush}"/></Style>
+    <Style Selector=":is(DataGrid):not(:never) /template/ Rectangle#PART_BottomRightCorner"><Setter Property="Fill" Value="{DynamicResource ScrollTrackBrush}"/></Style>
   </Application.Styles>
   <Application.Resources>
     <ResourceDictionary>

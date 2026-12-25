@@ -13,6 +13,6 @@
     <ProjectReference Include="..\..\Linux\KillerScan.Linux.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
+    <Compile Include="Program.cs;WindowParts.cs" />
   </ItemGroup>
 </Project>

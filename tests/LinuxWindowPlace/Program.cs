@@ -15,25 +15,32 @@ using MainWindow = KillerScan.Shell.MainWindow;
 
 // Where KillerScan's own window opens on Linux under X11, from the place it saved: one saved on a screen that is gone
 // comes back onto one that's connected, and one that can still be dragged stays. Also where its rail's menus open, in both
-// reading directions. No window shows on a desktop.
+// reading directions, and the window's parts that once differed from Windows (WindowParts.cs). No window shows on a desktop.
 // Run Linux/translate.py first. The test runs on Linux only, with a home folder of its own:
 //   dotnet run --project tests/LinuxWindowPlace/LinuxWindowPlace.csproj --artifacts-path <scratch>
+// With -- --parts it checks the parts alone.
 internal static class Program
 {
     private static int _failed;
 
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         // On Windows the settings would be the real ones of whoever runs this.
         if (!OperatingSystem.IsLinux()) { Console.WriteLine("This test runs on Linux only."); return 2; }
         string home = Directory.CreateTempSubdirectory("ks-window-place").FullName;
         foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME" }) Environment.SetEnvironmentVariable(name, home);
-        try { return Run(); }
+        try { return Run(args.Contains("--parts")); }
         finally { Directory.Delete(home, true); }
     }
 
-    private static int Run()
+    internal static void Check(string what, bool ok, string found)
+    {
+        if (!ok) _failed++;
+        Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" ({found})"));
+    }
+
+    private static int Run(bool partsOnly)
     {
         // What Linux/Program.cs does before it opens the window. Demo mode reads no saved scans and looks for no update.
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
@@ -45,6 +52,9 @@ internal static class Program
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
             .With(new FontManagerOptions { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI" })
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
+
+        WindowParts.Run();
+        if (partsOnly) return Result();
 
         Opens("saved on its screen", "200,100,1000,700,0", 200, 100);
         Opens("saved half off the side", "1400,100,1000,700,0", 1400, 100);
@@ -58,7 +68,11 @@ internal static class Program
         foreach (bool maximized in new[] { true, false }) AsksOverIt(maximized);
         OpensBesideTheRail(Locale.EnUS, "from the left edge");
         OpensBesideTheRail(Locale.FaIR, "from the right edge, in Persian");
+        return Result();
+    }
 
+    private static int Result()
+    {
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed;
     }
@@ -95,7 +109,7 @@ internal static class Program
         Wait(200);
     }
 
-    private static void Beside(string what, MainWindow window, Control menu, bool rightToLeft, string shot)
+    internal static void Beside(string what, MainWindow window, Control menu, bool rightToLeft, string shot)
     {
         Rect pane = OnScreen(window.FindControl<Control>("DevicesPane")!);
         // The menu's own frame, without the room its shadow takes.
@@ -118,7 +132,7 @@ internal static class Program
     }
 
     // A control's own left side is its right one on screen when it reads right to left.
-    private static Rect OnScreen(Visual shown) =>
+    internal static Rect OnScreen(Visual shown) =>
         new Rect(shown.PointToScreen(default).ToPoint(1), shown.PointToScreen(new Point(shown.Bounds.Width, shown.Bounds.Height)).ToPoint(1)).Normalize();
 
     // The tray icon's Exit, for a minimized window on X11 with something running: the question has to be on screen, over the
@@ -202,14 +216,16 @@ internal static class Program
         var window = new MainWindow();
         window.Show();
         Wait(1500);
-        bool ok = window.Position == new PixelPoint(x, y) && window.Width == 1000 && window.Height == 700;
+        bool Placed() => window.Position == new PixelPoint(x, y) && window.Width == 1000 && window.Height == 700;
+        WindowParts.Until(Placed);
+        bool ok = Placed();
         if (!ok) _failed++;
         Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" (at {window.Position}, {window.Width} x {window.Height}, not {x}, {y})"));
         window.Close();
         Wait(200);
     }
 
-    private static void Wait(int milliseconds)
+    internal static void Wait(int milliseconds)
     {
         var frame = new DispatcherFrame();
         DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(milliseconds));

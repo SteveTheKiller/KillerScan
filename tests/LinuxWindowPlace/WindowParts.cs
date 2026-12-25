@@ -1,0 +1,299 @@
+using Avalonia;
+using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using KillerScan.Controls;
+using KillerScan.Engine;
+using KillerScan.Services;
+using MainWindow = KillerScan.Shell.MainWindow;
+
+// Parts of the Linux window that once differed from the Windows one, each checked on the real window.
+internal static class WindowParts
+{
+    internal static void Run()
+    {
+        FadesIn();
+        var window = Open(640, 420);
+        CornerMatchesTheScrollBars(window);
+        FilterSaysWhatItIs(window);
+        WheelMovesAsOnWindows(window);
+        BlankCellsAreReadAsUnknown(window);
+        SwitchComesBeforeDismiss(window);
+        MenuKeysOpenTheCard(window);
+        Close(window);
+        SubmenusOpenOnTheirSide();
+        OpenLanguageMenuChangesSides();
+        FailedUpdateIsTold();
+    }
+
+    private static MainWindow Open(int width, int height)
+    {
+        KillerScan.App.SetSetting("WindowPlacement", $"200,100,{width},{height},0");
+        var window = new MainWindow();
+        window.Show();
+        Program.Wait(1500);
+        Until(() => window.IsActive);   // the platform says so late on a busy computer, and it takes the keyboard back to the window
+        return window;
+    }
+
+    private static void Close(MainWindow window)
+    {
+        window.Close();
+        Program.Wait(200);
+    }
+
+    // Waits until something has happened, however busy the computer is. What never happens fails its check.
+    internal static void Until(Func<bool> done)
+    {
+        for (int step = 0; step < 100 && !done(); step++) Program.Wait(50);
+    }
+
+    // The window's content comes up from nothing in a moment, as on Windows, and always ends fully drawn.
+    private static void FadesIn()
+    {
+        KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700,0");
+        var window = new MainWindow();
+        var content = window.FindControl<Control>("RootGrid")!;
+        var seen = new List<double>();
+        content.PropertyChanged += (_, e) => { if (e.Property == Visual.OpacityProperty) seen.Add(content.Opacity); };
+        window.Show();
+        Until(() => seen.Any(value => value < 1) && content.Opacity == 1);
+        Program.Check("the window fades in", seen.Any(value => value < 1) && content.Opacity == 1, $"opacity went {string.Join(", ", seen.Select(value => value.ToString("0.##")))}");
+        Close(window);
+    }
+
+    // The square between the device table's two scroll bars has their color, not one of the toolkit's.
+    private static void CornerMatchesTheScrollBars(MainWindow window)
+    {
+        var corner = Table(window).GetVisualDescendants().OfType<Rectangle>().FirstOrDefault(part => part.Name == "PART_BottomRightCorner");
+        window.TryFindResource("ScrollTrackBrush", window.ActualThemeVariant, out object? track);
+        Program.Check("the corner between the scroll bars has their color", corner is { IsEffectivelyVisible: true } && corner.Bounds.Width > 0 && track is IBrush && Same(corner.Fill, (IBrush)track),
+            $"it is {corner?.Fill}, the scroll bars {track}, shown {corner?.IsEffectivelyVisible}");
+    }
+
+    // The empty filter box says what it filters until it's typed in or has the keyboard.
+    private static void FilterSaysWhatItIs(MainWindow window)
+    {
+        var page = Page(window);
+        var box = page.FindControl<TextBox>("FilterInput")!;
+        string words = (string)KillerScan.App.Current!.FindResource("Str_FilterPlaceholder")!;
+        bool Shown() => ((Visual)box.Parent!).GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text == words && text.IsEffectivelyVisible && text.Bounds.Width > 20);
+
+        page.FocusFilter();
+        Until(() => { box.Focus(); return box.IsKeyboardFocusWithin && !Shown(); });
+        bool typing = Shown();
+        page.FindControl<TextBox>("SubnetInput")!.Focus();
+        Until(Shown);
+        bool empty = Shown();
+        box.Text = "printer";
+        Until(() => !Shown());
+        bool filled = Shown();
+        page.ClearFilter();
+        Program.Check("the empty filter box says what it is", !typing && empty && !filled, $"the hint shows with the keyboard in it {typing}, empty {empty}, with text {filled}");
+    }
+
+    // One notch of the wheel moves the device table, and any other view, 40 pixels for each of the desktop's three lines.
+    private static void WheelMovesAsOnWindows(MainWindow window)
+    {
+        var bar = Table(window).GetVisualDescendants().OfType<ScrollBar>().First(part => part.Name == "PART_VerticalScrollbar");
+        double before = bar.Value;
+        Turn(window, Table(window), -1);
+        double down = bar.Value - before;
+        Turn(window, Table(window), 1);
+        Program.Check("a notch of the wheel moves the device table 120 pixels", bar.Maximum > 120 && down == 120 && bar.Value == before,
+            $"down {down}, back at {bar.Value}, {bar.Maximum} to scroll");
+
+        var view = new ScrollViewer { Content = new Border { Height = 3000 } };
+        var other = new Window { Width = 300, Height = 200, Content = view };
+        other.Show();
+        Program.Wait(200);
+        Turn(other, view, -1);
+        Program.Check("a notch of the wheel moves any other view 120 pixels", view.Offset.Y == 120, $"it moved {view.Offset.Y}");
+        other.Close();
+    }
+
+    private static void Turn(Window window, Control over, int notches)
+    {
+        window.MouseWheel(over.TranslatePoint(new Point(over.Bounds.Width / 2, over.Bounds.Height / 2), window)!.Value, new Vector(0, notches));
+        Program.Wait(300);
+    }
+
+    // A device without a name has an empty cell, which a screen reader reads as unknown instead of the row's type name.
+    private static void BlankCellsAreReadAsUnknown(MainWindow window)
+    {
+        string unknown = (string)KillerScan.App.Current!.FindResource("Str_Dev_Unknown")!;
+        var read = new List<string>();
+        int blank = 0, named = 0;
+        foreach (var cell in Table(window).GetVisualDescendants().OfType<DataGridCell>().Where(cell => cell.IsEffectivelyVisible && cell.DataContext is NetworkDevice))
+        {
+            var device = (NetworkDevice)cell.DataContext!;
+            int column = Array.IndexOf(cell.GetVisualParent()!.GetVisualChildren().OfType<DataGridCell>().ToArray(), cell);
+            if (column != 1) continue;
+            string name = ControlAutomationPeer.CreatePeerForElement(cell).GetName();
+            if (string.IsNullOrEmpty(device.Hostname)) { blank++; if (name != unknown) read.Add($"a blank one \"{name}\""); }
+            else { named++; if (name == unknown) read.Add($"{device.Hostname} \"{name}\""); }
+        }
+        Program.Check("a blank host name is read as unknown", blank > 0 && named > 0 && read.Count == 0, $"{blank} blank, {named} named, read {string.Join(", ", read.Distinct())}");
+    }
+
+    // The bar that offers a Location: Tab goes from Switch, the main choice, to Dismiss, and then leaves the bar.
+    private static void SwitchComesBeforeDismiss(MainWindow window)
+    {
+        var page = Page(window);
+        var bar = page.FindControl<Border>("LocationSuggestion")!;
+        bar.IsVisible = true;
+        Program.Wait(200);
+        page.FindControl<Button>("LocationSuggestionSwitch")!.Focus(NavigationMethod.Tab);
+        string first = Focused(window);
+        window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
+        string second = Focused(window);
+        window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
+        bool left = window.FocusManager!.GetFocusedElement() is Visual now && now != bar && !bar.IsVisualAncestorOf(now);
+        Program.Check("Tab goes from Switch to Dismiss and on", first == "LocationSuggestionSwitch" && second == "LocationSuggestionDismiss" && left,
+            $"it went from {first} to {second}, then to {Focused(window)}");
+        bar.IsVisible = false;
+    }
+
+    private static string Focused(Window window) => window.FocusManager!.GetFocusedElement() is Control { } on ? on.Name is { Length: > 0 } name ? name : on.GetType().Name : "nothing";
+
+    // The Menu key and Shift+F10 open the selected device's card.
+    private static void MenuKeysOpenTheCard(MainWindow window)
+    {
+        var card = Table(window).ContextMenu!;
+        foreach (var (name, key, physical, held) in new[] { ("the Menu key", Key.Apps, PhysicalKey.ContextMenu, RawInputModifiers.None), ("Shift+F10", Key.F10, PhysicalKey.F10, RawInputModifiers.Shift) })
+        {
+            Table(window).SelectedIndex = 1;
+            Table(window).Focus();
+            Until(() => Table(window).IsKeyboardFocusWithin);
+            window.KeyPress(key, held, physical, null);
+            Until(() => card.IsOpen);
+            bool pressed = card.IsOpen;
+            window.KeyRelease(key, held, physical, null);
+            Program.Wait(500);
+            Program.Check($"{name} opens the device's card", pressed && card.IsOpen, $"open after the press {pressed}, after letting go {card.IsOpen}");
+            card.Close();
+            Until(() => !card.IsOpen);
+        }
+    }
+
+    // A submenu opens beside its menu: on its right, and on its left in a language read from right to left.
+    private static void SubmenusOpenOnTheirSide()
+    {
+        var window = Open(1000, 700);
+        var gaps = new List<double>();
+        foreach (var language in new[] { Locale.EnUS, Locale.FaIR })
+        {
+            LocaleManager.Apply(language);
+            Program.Wait(1200);
+            var outer = new KillerFamily.Compat.MenuItem { Header = "Outer" };
+            outer.Items.Add(new KillerFamily.Compat.MenuItem { Header = "Inner" });
+            var menu = new KillerFamily.Compat.ContextMenu { PlacementTarget = window.FindControl<Control>("DevicesPane")!, Placement = PlacementMode.Center };
+            menu.Items.Add(outer);
+            menu.IsOpen = true;
+            Until(() => menu.IsOpen && outer.Bounds.Width > 0);
+            Program.Wait(500);
+            outer.IsSubMenuOpen = true;
+            var row = (Control)outer.Items[0]!;
+            Until(() => row.IsEffectivelyVisible && row.Bounds.Width > 0);
+            Program.Wait(300);
+            Rect first = Program.OnScreen(outer), inner = Program.OnScreen(row);
+            gaps.Add(language == Locale.EnUS ? inner.Left - first.Right : first.Left - inner.Right);
+            menu.Close();
+            Program.Wait(200);
+        }
+        // As on Windows, its card starts 2 pixels inside the row it belongs to, and its own rows 5 pixels inside the card.
+        Program.Check("a submenu opens beside its menu on either side", gaps[0] == 3 && gaps[1] == 3, $"{gaps[0]} pixels to the right in English, {gaps[1]} to the left in Persian");
+        LocaleManager.Apply(Locale.EnUS);
+        Close(window);
+    }
+
+    // A language read from right to left, picked in the open language menu, takes the menu to the rail's new side with it.
+    private static void OpenLanguageMenuChangesSides()
+    {
+        var window = Open(1000, 700);
+        var button = window.FindControl<Button>("LangButton")!;
+        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var menu = button.ContextMenu!;
+        RadioButton? pick = null;
+        Until(() => (pick = menu.GetVisualDescendants().OfType<RadioButton>().FirstOrDefault(row => row.Tag as string == nameof(Locale.FaIR))) != null);
+        pick!.IsChecked = true;
+        Program.Wait(1500);
+        Program.Beside("the open language menu moves beside the rail's new side", window, menu, true, "LangButton-moved");
+        menu.Close();
+        Program.Wait(200);
+        LocaleManager.Apply(Locale.EnUS);
+        Close(window);
+    }
+
+    // After an update that couldn't put the new AppImage in place, the old copy says so when it opens again, once.
+    private static void FailedUpdateIsTold()
+    {
+        string folder = Directory.CreateTempSubdirectory("ks-appimage-").FullName, image = System.IO.Path.Combine(folder, "KillerScan.AppImage");
+        var (appImage, start) = (LinuxUpdate.AppImage, LinuxUpdate.Start);
+        try
+        {
+            System.Diagnostics.ProcessStartInfo? helper = null;
+            LinuxUpdate.AppImage = () => image;
+            LinuxUpdate.Start = info => { helper = info; return true; };
+            File.WriteAllText(image, "#!/bin/sh\n");
+            if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(image, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+            UpdateService.StartSwap(System.IO.Path.Combine(folder, "gone"), "9.9.9");   // a download that isn't there can't take the old one's place
+            using (var ended = System.Diagnostics.Process.Start("true")!) { ended.WaitForExit(); helper!.ArgumentList[3] = ended.Id.ToString(); }
+            helper.RedirectStandardError = true;
+            using (var swap = System.Diagnostics.Process.Start(helper)!) swap.WaitForExit(10_000);
+
+            string first = Told(), second = Told();
+            Program.Check("an update that failed is told when the old copy opens again, once", first.Contains("v9.9.9") && first.Contains("v" + AppInfo.Version) && second == "nothing",
+                $"it said {first}, then {second}");
+        }
+        finally
+        {
+            (LinuxUpdate.AppImage, LinuxUpdate.Start) = (appImage, start);
+            Directory.Delete(folder, true);
+        }
+    }
+
+    // Opens the app's window the way a start does and reads the dialog it puts up.
+    private static string Told()
+    {
+        string said = "nothing";
+        DemoData.Enabled = false;   // the demo window keeps such messages to itself
+        try
+        {
+            KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700,0");
+            KillerScan.App.SetSetting("CheckForUpdatesOnStartup", "0");   // no question to GitHub from a test
+            var window = new MainWindow();
+            // The dialog holds the window until it's closed, so it's read and closed from a timer.
+            using var reads = DispatcherTimer.Run(() =>
+            {
+                foreach (var dialog in window.OwnedWindows.Where(dialog => dialog.IsVisible).ToArray())
+                {
+                    string words = string.Join(" / ", dialog.GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsEffectivelyVisible && text.Text?.Length > 1).Select(text => text.Text));
+                    if (words.Length == 0) continue;
+                    said = words;
+                    dialog.Close();
+                }
+                return true;
+            }, TimeSpan.FromMilliseconds(100));
+            window.Show();
+            Program.Wait(2500);
+            Close(window);
+        }
+        finally { DemoData.Enabled = true; }
+        return said;
+    }
+
+    private static ScanWorkspace Page(MainWindow window) => window.GetVisualDescendants().OfType<ScanWorkspace>().First();
+
+    private static DataGrid Table(MainWindow window) => Page(window).FindControl<DataGrid>("ResultsGrid")!;
+
+    private static bool Same(IBrush? one, IBrush? other) =>
+        ReferenceEquals(one, other) || one is ISolidColorBrush a && other is ISolidColorBrush b && a.Color == b.Color && a.Opacity == b.Opacity;
+}

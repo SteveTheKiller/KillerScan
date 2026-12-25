@@ -27,7 +27,11 @@ public partial class MainWindow
             else BeginMoveDrag(e);
         };
         InitializeSystemMenu();
-        Loaded += (_, _) => Report();
+        Loaded += (_, _) =>
+        {
+            Report();
+            Dispatcher.BeginInvoke(new Action(TellFailedUpdate), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        };
         FooterLink.AddClickHandler(VersionLabel, (_, _) => { ShortcutsOverlay.Visibility = System.Windows.Visibility.Collapsed; ShowAboutOverlay(); });
         // A row gets its own card and its own opening handler, as the Windows list's row style gives it.
         LocationsList.ContainerPrepared += (_, e) =>
@@ -36,6 +40,17 @@ public partial class MainWindow
             e.Container.ContextMenu = ScanCards.Menu();
             e.Container.ContextMenuOpening += LocationRow_ContextMenuOpening;
         };
+    }
+    // After an update that couldn't put the new AppImage in place, the old copy says so as it opens, in the words the Windows app uses.
+    private void TellFailedUpdate()
+    {
+        if (DemoData.Enabled || !LinuxUpdate.TakeFailedSwap(out string? version)) return;
+        LinuxUpdate.FailedSwapTold = true;
+        string still = string.Format(Loc("Str_UpdateResult_StillOn"), "v" + AppInfo.Version), page = Loc("Str_UpdateResult_Page"), close = Loc("Str_Sys_Close");
+        var dialog = version == null ? new ConfirmDialog(still, "", page, close) : new ConfirmDialog(string.Format(Loc("Str_UpdateResult_Failed"), "v" + version), still, page, close);
+        dialog.Owner = this;
+        dialog.ShowDialog();
+        if (dialog.Confirmed) WebLink.Open(UpdateService.ReleasesUrl);
     }
     private static bool InChrome(Visual? at)
     {
@@ -60,7 +75,7 @@ public partial class MainWindow
         BeginResizeDrag(WindowEdge.SouthEast, e.Pressed);
     }
     private ColumnDefinition SidebarCol => ScaleHost.ColumnDefinitions.First(column => !column.Width.IsStar);   // it changes ends with the sidebar
-    private void FadeInContent() => RootGrid.Opacity = 1;
+    private void FadeInContent() => StartupFade.In(RootGrid);
     private void ApplyGrainTexture() => GrainTexture.Apply(this, "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush");
     private static void ApplyThemeBorder(Window _) { }   // the window draws its own frame here
     private void QueueCenterLabels(IEnumerable<Control> buttons) { }
