@@ -24,6 +24,9 @@ public static class WheelNotch
     {
         if (_registered) return;
         _registered = true;
+        // WPF's view takes the mouse anywhere on it, Avalonia's only where something is drawn. Between two lines of text the wheel
+        // would go to whatever lies behind the view.
+        ScrollContentPresenter.BackgroundProperty.OverrideDefaultValue<ScrollContentPresenter>(Brushes.Transparent);
         // On the way down each view's place is noted, and on the way up, once Avalonia is done, the one that moved goes on.
         InputElement.PointerWheelChangedEvent.AddClassHandler<ScrollContentPresenter>((view, _) => Before.GetOrCreateValue(view).Value = view.Offset, RoutingStrategies.Tunnel, true);
         InputElement.PointerWheelChangedEvent.AddClassHandler<ScrollContentPresenter>(GoOn, RoutingStrategies.Bubble, true);
