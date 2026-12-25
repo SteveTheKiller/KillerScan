@@ -5,7 +5,7 @@
     "program": "tests/KillerScan.Engine.Tests/Program.cs",
     "ci": [
       "--vendor-db", "--vendor-snapshot", "--subnet", "--fingerprint-cancellation", "--http-redirects",
-      "--mac-cancellation", "--arp-sweep", "--discovery-recovery", "--partial-scan", "--snmp", "--upload-accounting", "--scan-options", "--safe-probes", "--netbios", "--mdns",
+      "--mac-cancellation", "--arp-sweep", "--discovery-recovery", "--partial-scan", "--snmp", "--upload-accounting", "--speed-test-tls", "--scan-options", "--safe-probes", "--netbios", "--mdns",
       "--api-contract", "--dns-budget", "--hostname-ptr", "--binding", "--recognition", "--access",
       "--http-large-pages", "--port-check-cancellation", "--switch-map"
     ],

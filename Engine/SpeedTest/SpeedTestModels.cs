@@ -67,8 +67,7 @@ namespace KillerScan.Engine.SpeedTest
         Timeout,
         /// <summary>The endpoint couldn't be reached, for example because its name or the network is down.</summary>
         EndpointUnavailable,
-        /// <summary>The secure connection was refused, for example over an untrusted certificate. Only .NET Framework
-        /// tells this apart; newer .NET reports <see cref="EndpointUnavailable"/>.</summary>
+        /// <summary>The secure connection was refused, for example over an untrusted certificate.</summary>
         TlsFailure,
         /// <summary>The endpoint answered with an HTTP error, given in <see cref="SpeedTestException.StatusCode"/>.</summary>
         HttpError,

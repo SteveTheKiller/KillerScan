@@ -671,6 +671,11 @@ namespace KillerScan.Engine.SpeedTest
                         ? SpeedTestFailureKind.Timeout : SpeedTestFailureKind.EndpointUnavailable;
                     return new SpeedTestException(kind, "The speed-test endpoint could not be reached.", error);
                 }
+#if NET
+                // .NET's own client has no WebException inside; it says here what went wrong.
+                if (inner is HttpRequestException { HttpRequestError: HttpRequestError.SecureConnectionError })
+                    return new SpeedTestException(SpeedTestFailureKind.TlsFailure, "The speed-test endpoint could not be reached.", error);
+#endif
             }
             return new SpeedTestException(error is HttpRequestException ? SpeedTestFailureKind.EndpointUnavailable : SpeedTestFailureKind.TransferFailed,
                 "The speed-test transfer failed.", error);

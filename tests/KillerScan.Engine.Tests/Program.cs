@@ -23,6 +23,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--snmp" })) { await SnmpTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--switch-map" })) { await SwitchMapTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--upload-accounting" })) { await UploadAccountingTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--speed-test-tls" })) { await SpeedTestTlsTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--scan-options" })) { await ScanOptionsTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--safe-probes" })) { await SafeProbeTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--netbios" })) { await NetbiosTests.Run(); return 0; }
@@ -63,6 +64,7 @@ internal static class Program
             await Run("Large and stalled root pages keep their title and Server header", EngineBehaviorTests.HttpLargePages);
             await Run("Stop cancels the wait for a stalled HTTP fingerprint", EngineBehaviorTests.HttpFingerprintCancellation);
             await Run("Stop cancels the wait for a stalled TLS fingerprint", EngineBehaviorTests.TlsFingerprintCancellation);
+            await Run("A speed test tells a bad certificate from a missing server", SpeedTestTlsTests.Run);
             Console.WriteLine("PASS: " + _passed + " engine regression checks.");
             return 0;
         }
