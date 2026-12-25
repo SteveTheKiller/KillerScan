@@ -11,12 +11,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. The device table scrolls as far with a menu open, where it barely moved.
+- Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, and reads a button by its caption instead of its tooltip. On Windows too, a scan that finds as many devices as the last one is announced, and so is the app size when you change it.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none. It says how far it got and which devices it hadn't checked yet, and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Linux, a scan's JSON output gives the confidence in a device's type in words such as Medium, as on Windows, instead of numbers. What a scan saw on an open port is in words too.
+- On Linux, a device's card opened with the Menu key stays open when you let go of the key, and a submenu, such as the list of saved scans to load, opens beside its menu instead of over it.
+- On Linux, the mouse wheel scrolls as far as on Windows, and screen readers say Unknown for a device without a name, MAC address or vendor. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
+- On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again.
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
-- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
+- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away, and the language menu moves along when you pick one of them. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - In the 98SE theme with the tabs on top, the open tab runs into its page without a light line between them at any display scale or app size, and the first tab keeps its left edge after you switch to the theme.
@@ -26,6 +30,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the device table and the text boxes, and the gray surfaces stay clean.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons.
+
+### Added
+- On Linux, the terminal has the short commands it has on Windows: `scan`, `probe`, `vendor`, `netinfo`, `locations`, `scanhistory`, `pinghost`, `trace`, `diagnose` and `watch`. They print text and take the command line's options. Linux's own `watch` still runs for everything but an address.
 
 ## [2.0.1] - 2026-12-22
 
