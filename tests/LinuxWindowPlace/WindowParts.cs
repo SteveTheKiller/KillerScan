@@ -31,6 +31,7 @@ internal static class WindowParts
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
         FailedUpdateIsTold();
+        PackageUpdateIsTold();   // the last one, because from then on this program is no longer the one on the disk
     }
 
     private static MainWindow Open(int width, int height)
@@ -269,24 +270,80 @@ internal static class WindowParts
             KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700,0");
             KillerScan.App.SetSetting("CheckForUpdatesOnStartup", "0");   // no question to GitHub from a test
             var window = new MainWindow();
-            // The dialog holds the window until it's closed, so it's read and closed from a timer.
-            using var reads = DispatcherTimer.Run(() =>
-            {
-                foreach (var dialog in window.OwnedWindows.Where(dialog => dialog.IsVisible).ToArray())
-                {
-                    string words = string.Join(" / ", dialog.GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsEffectivelyVisible && text.Text?.Length > 1).Select(text => text.Text));
-                    if (words.Length == 0) continue;
-                    said = words;
-                    dialog.Close();
-                }
-                return true;
-            }, TimeSpan.FromMilliseconds(100));
+            using var reads = ReadDialogs(window, words => said = words);
             window.Show();
             Program.Wait(2500);
             Close(window);
         }
         finally { DemoData.Enabled = true; }
         return said;
+    }
+
+    // A dialog holds the window until it's closed, so it's read and closed from a timer.
+    private static IDisposable ReadDialogs(MainWindow window, Action<string> read) => DispatcherTimer.Run(() =>
+    {
+        foreach (var dialog in window.OwnedWindows.Where(dialog => dialog.IsVisible).ToArray())
+        {
+            string words = string.Join(" / ", dialog.GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsEffectivelyVisible && text.Text?.Length > 1).Select(text => text.Text));
+            if (words.Length == 0) continue;
+            read(words);
+            dialog.Close();
+        }
+        return true;
+    }, TimeSpan.FromMilliseconds(100));
+
+    // Update gives a packaged copy its package manager's command. Once that command has put the new version in place, a window
+    // that is still open says so, instead of giving the same command again. The upgrade is real: like dpkg and rpm, this test
+    // moves another file to where its own program is.
+    private static void PackageUpdateIsTold()
+    {
+        string program = Environment.ProcessPath!;
+        if (System.IO.Path.GetFileName(program) != "LinuxWindowPlace")
+        {
+            Program.Check("a package update under an open window is told", false, $"the test has to run as its own program, and this one is {program}");
+            return;
+        }
+        var (ask, handler) = (LinuxUpdate.Ask, UpdateService.Handler);
+        DemoData.Enabled = false;   // the demo window asks nobody for a new version
+        try
+        {
+            LinuxUpdate.Ask = (name, _) => name == "dpkg-query" ? "killerscan: /opt/KillerScan/KillerScan\n" : null;
+            UpdateService.Handler = new NewerRelease();
+            KillerScan.App.SetSetting("CheckForUpdatesOnStartup", "0");
+            var window = Open(1000, 700);
+            string said = "nothing";
+            using var reads = ReadDialogs(window, words => said = words);
+            typeof(MainWindow).GetMethod("ShowAboutOverlay", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(window, null);
+            var update = window.FindControl<Button>("AboutUpdateButton")!;
+            Until(() => update.IsEffectivelyVisible && update.IsEffectivelyEnabled);
+            string Pressed()
+            {
+                said = "nothing";
+                update.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Until(() => said != "nothing");
+                return said;
+            }
+
+            string before = Pressed();
+            File.Copy(program, program + ".new", true);
+            File.Move(program + ".new", program, true);
+            string after = Pressed();
+            Program.Check("a package update under an open window is told", before.Contains("--only-upgrade killerscan") && after.Contains("was updated while this window was open") && !after.Contains("--only-upgrade"),
+                $"before the update it said {before}, and after it {after}");
+            Close(window);
+        }
+        finally
+        {
+            (LinuxUpdate.Ask, UpdateService.Handler) = (ask, handler);
+            DemoData.Enabled = true;
+        }
+    }
+
+    // GitHub's answer that there is a newer version.
+    private sealed class NewerRelease : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token) =>
+            Task.FromResult(new HttpResponseMessage { Content = new StringContent("""{"tag_name":"v9.9.9","draft":false,"prerelease":false}"""), RequestMessage = request });
     }
 
     private static ScanWorkspace Page(MainWindow window) => window.GetVisualDescendants().OfType<ScanWorkspace>().First();
