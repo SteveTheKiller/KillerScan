@@ -746,6 +746,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importovat</sys:String>
     <sys:String x:Key="Str_Topology_Order">Pořadí</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Postranní panel</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Automaticky skrývat ikony</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Strana</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Karty pracovní plochy</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Umístění</sys:String>

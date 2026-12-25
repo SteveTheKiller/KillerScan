@@ -729,6 +729,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Card_Import">Nhập</sys:String>
     <sys:String x:Key="Str_Topology_Order">Thứ tự</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Thanh bên</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Tự động ẩn biểu tượng</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Phía</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Thẻ vùng làm việc</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Vị trí</sys:String>

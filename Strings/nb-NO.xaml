@@ -790,6 +790,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importer</sys:String>
     <sys:String x:Key="Str_Topology_Order">Rekkefølge</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidepanel</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Skjul ikonene automatisk</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Side</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Faner i arbeidsområdet</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Plassering</sys:String>

@@ -792,6 +792,7 @@
     <sys:String x:Key="Str_Card_Import">आयात करें</sys:String>
     <sys:String x:Key="Str_Topology_Order">क्रम</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">साइडबार</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">आइकन अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">ओर</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">वर्कस्पेस टैब</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">स्थिति</sys:String>

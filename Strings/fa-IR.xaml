@@ -792,6 +792,7 @@
     <sys:String x:Key="Str_Card_Import">درون‌ریزی</sys:String>
     <sys:String x:Key="Str_Topology_Order">ترتیب</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">نوار کناری</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">سمت</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">زبانه‌های فضای کار</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">قرار دادن</sys:String>

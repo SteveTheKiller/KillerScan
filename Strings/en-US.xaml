@@ -793,6 +793,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Card_Import">Import</sys:String>
     <sys:String x:Key="Str_Topology_Order">Order</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidebar</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Autohide rail</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Side</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Workspace tabs</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Place</sys:String>

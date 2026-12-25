@@ -28,6 +28,7 @@ internal static class WindowParts
         SwitchComesBeforeDismiss(window);
         MenuKeysOpenTheCard(window);
         Close(window);
+        RailHidesAndComesBack();
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
         FailedUpdateIsTold();
@@ -47,6 +48,42 @@ internal static class WindowParts
     {
         window.Close();
         Program.Wait(200);
+    }
+
+    // Autohide rail: the window opens without its icons, and they come over the results when the mouse rests at that edge.
+    private static void RailHidesAndComesBack()
+    {
+        KillerScan.App.SetSetting("SidebarRailAutohide", "1");
+        foreach (string side in new[] { "Left", "Right" })
+        {
+            KillerScan.App.SetSetting("SidebarSide", side);
+            var window = Open(1000, 700);
+            var strip = window.FindControl<Control>("SidebarToggleStrip")!;
+            Rect Pane() => Program.OnScreen(window.FindControl<Control>("DevicesPane")!);
+            var alone = Pane();
+            double edge = side == "Left" ? alone.Left - window.Position.X : window.Position.X + window.Width - alone.Right;
+            Program.Check($"the rail on the {side} starts away", strip.Opacity == 0 && edge < 8, $"opacity {strip.Opacity}, the results are {edge} from the edge");
+            double x = side == "Left" ? 2 : window.Width - 2;
+            window.MouseMove(new Point(x, 301)); window.MouseMove(new Point(x, 300));
+            Until(() => strip.Opacity == 1);
+            Program.Wait(400);
+            var rail = Program.OnScreen(strip);
+            double from = side == "Left" ? rail.Left - window.Position.X : window.Position.X + window.Width - rail.Right;
+            Program.Check($"the rail on the {side} comes out over the results", strip.Opacity == 1 && Math.Abs(from) <= 2 && Pane() == alone, $"opacity {strip.Opacity}, {from} from the edge, results {alone} became {Pane()}");
+            window.MouseMove(new Point(500, 300));
+            Until(() => strip.Opacity == 0);
+            Program.Check($"the rail on the {side} goes again", strip.Opacity == 0 && Pane() == alone, $"opacity {strip.Opacity}");
+            // Open and folded again.
+            var toggle = window.FindControl<Button>("SidebarToggleBtn")!;
+            toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Program.Wait(600);
+            Program.Check($"the sidebar on the {side} opens beside the results", strip.Opacity == 1 && Pane().Width < alone.Width - 100, $"results {Pane()}");
+            toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Program.Wait(400);
+            Until(() => strip.Opacity == 0);
+            Program.Check($"the sidebar on the {side} folds and the rail goes with it", strip.Opacity == 0 && Pane() == alone, $"opacity {strip.Opacity}, results {alone} became {Pane()}");
+            Close(window);
+        }
+        KillerScan.App.SetSetting("SidebarRailAutohide", "0");
+        KillerScan.App.SetSetting("SidebarSide", "Left");
     }
 
     // Waits until something has happened, however busy the computer is. What never happens fails its check.

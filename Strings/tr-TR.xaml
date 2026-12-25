@@ -748,6 +748,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Card_Import">İçe aktar</sys:String>
     <sys:String x:Key="Str_Topology_Order">Sıra</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Kenar çubuğu</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Simgeleri otomatik gizle</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Taraf</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Çalışma alanı sekmeleri</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Konum</sys:String>

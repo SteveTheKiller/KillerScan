@@ -792,6 +792,7 @@
     <sys:String x:Key="Str_Card_Import">ייבוא</sys:String>
     <sys:String x:Key="Str_Topology_Order">סדר</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">סרגל צד</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">הסתרה אוטומטית של הסמלים</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">צד</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">כרטיסיות סביבת העבודה</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">הצבה</sys:String>

@@ -23,8 +23,8 @@ namespace KillerScan.Shell
             {
                 case "history-csv": _historyWorkspace?.ExportCsv(); break;
                 case "history-menu":
-                    if (_scanWorkspace?.FindName("ExportButton") is FrameworkElement target)
-                        _historyWorkspace?.ShowExportMenu(target);
+                    if (_scanWorkspace?.FindName("ExportButton") is FrameworkElement target
+                        && _historyWorkspace?.ShowExportMenu(target) is { } card) Autohide.KeepFor(card);
                     break;
                 case "watch-csv":  SaveWatch("csv"); break;
                 case "watch-html": SaveWatch("html"); break;

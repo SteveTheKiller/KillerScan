@@ -36,6 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added
+- The sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the results when the mouse rests at that edge.
 - On Linux, the terminal has the short commands it has on Windows: `scan`, `probe`, `vendor`, `netinfo`, `locations`, `scanhistory`, `pinghost`, `trace`, `diagnose` and `watch`. They print text and take the command line's options. Linux's own `watch` still runs for everything but an address.
 
 ## [2.0.1] - 2026-12-22

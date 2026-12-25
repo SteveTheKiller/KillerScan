@@ -792,6 +792,7 @@
     <sys:String x:Key="Str_Card_Import">استيراد</sys:String>
     <sys:String x:Key="Str_Topology_Order">الترتيب</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">الشريط الجانبي</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">إخفاء الأيقونات تلقائيًا</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">الجانب</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">علامات تبويب مساحة العمل</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">وضع</sys:String>

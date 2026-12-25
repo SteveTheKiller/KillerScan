@@ -774,6 +774,7 @@
     <sys:String x:Key="Str_Card_Import">Импорт</sys:String>
     <sys:String x:Key="Str_Topology_Order">Порядок</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Боковая панель</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматически скрывать значки</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Сторона</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Вкладки рабочей области</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Положение</sys:String>

@@ -749,6 +749,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importieren</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordnung</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Seitenleiste</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Symbole automatisch ausblenden</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Seite</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Arbeitsbereich-Tabs</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Position</sys:String>

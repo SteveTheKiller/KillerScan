@@ -748,6 +748,7 @@
     <sys:String x:Key="Str_Card_Import">আমদানি</sys:String>
     <sys:String x:Key="Str_Topology_Order">ক্রম</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">সাইডবার</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">আইকন আপনাআপনি লুকান</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">পাশ</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">ওয়ার্কস্পেস ট্যাব</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">অবস্থান</sys:String>

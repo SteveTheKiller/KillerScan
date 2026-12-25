@@ -148,8 +148,12 @@ namespace KillerScan.Controls
             return string.Join(Environment.NewLine, lines) + Environment.NewLine;
         }
 
-        internal void ShowExportMenu(FrameworkElement target)
-            => CreateExportMenu(target).IsOpen = true;
+        internal ContextMenu ShowExportMenu(FrameworkElement target)
+        {
+            var card = CreateExportMenu(target);
+            card.IsOpen = true;
+            return card;
+        }
 
         private ContextMenu CreateExportMenu(FrameworkElement target)
         {

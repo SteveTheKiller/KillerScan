@@ -764,6 +764,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importa</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordine</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barra laterale</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Nascondi icone automaticamente</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Lato</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Schede dell'area di lavoro</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Posizione</sys:String>

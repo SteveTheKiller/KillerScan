@@ -19,7 +19,8 @@ internal static class SidebarPlacementTests
         var railMenu = CheckEmptyRailMenu(window);
         var toggle = (Button)window.FindName("SidebarToggleBtn");
         var choices = Segments(railMenu);
-        Require(choices.Length == 2, "The sidebar offers only left and right placement.");
+        Require(choices.Length == 3 && choices[2].Uid == "RailAutohide" && !IsOn(choices[2]),
+            "The sidebar offers left and right placement, then Autohide rail, which is off.");
         Require(System.Windows.Automation.AutomationProperties.GetAcceleratorKey(choices[0]) == "Alt+Shift+Left"
             && System.Windows.Automation.AutomationProperties.GetAcceleratorKey(choices[1]) == "Alt+Shift+Right",
             "Sidebar choices advertise the established family keyboard shortcuts.");
@@ -84,7 +85,7 @@ internal static class SidebarPlacementTests
         {
             band.ContextMenu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
             Segments(band.ContextMenu)[bottom ? 1 : 0].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-            foreach (var choice in choices)
+            foreach (var choice in choices.Take(2))   // the sides, not Autohide rail
             {
                 choice.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                 Layout(window);

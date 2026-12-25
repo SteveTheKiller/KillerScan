@@ -733,6 +733,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importuj</sys:String>
     <sys:String x:Key="Str_Topology_Order">Kolejność</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Pasek boczny</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Automatycznie ukrywaj ikony</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Strona</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Karty obszaru roboczego</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Położenie</sys:String>

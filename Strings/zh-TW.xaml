@@ -748,6 +748,7 @@
     <sys:String x:Key="Str_Card_Import">匯入</sys:String>
     <sys:String x:Key="Str_Topology_Order">排序</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">側邊欄</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">自動隱藏圖示</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">位置</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">工作區索引標籤</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">位置</sys:String>

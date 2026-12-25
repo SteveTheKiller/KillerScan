@@ -792,6 +792,7 @@
     <sys:String x:Key="Str_Card_Import">درآمد کریں</sys:String>
     <sys:String x:Key="Str_Topology_Order">ترتیب</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">سائیڈ بار</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">آئیکنز خودکار طور پر چھپائیں</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">طرف</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">ورک اسپیس ٹیبز</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">لگائیں</sys:String>

@@ -748,6 +748,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importar</sys:String>
     <sys:String x:Key="Str_Topology_Order">Orden</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barra lateral</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ocultar iconos automáticamente</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Lado</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Pestañas del área de trabajo</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Posición</sys:String>

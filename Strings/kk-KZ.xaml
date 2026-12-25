@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Card_Import">Импорттау</sys:String>
     <sys:String x:Key="Str_Topology_Order">Рет</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Бүйірлік панель</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Белгішелерді автоматты жасыру</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Жақ</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Жұмыс аймағының қойындылары</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Орын</sys:String>

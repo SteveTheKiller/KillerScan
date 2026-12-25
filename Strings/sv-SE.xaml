@@ -791,6 +791,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importera</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordning</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidofält</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Dölj ikonerna automatiskt</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Sida</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Arbetsytans flikar</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Placering</sys:String>

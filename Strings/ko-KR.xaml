@@ -791,6 +791,7 @@
     <sys:String x:Key="Str_Card_Import">가져오기</sys:String>
     <sys:String x:Key="Str_Topology_Order">순서</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">사이드바</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">아이콘 자동 숨기기</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">쪽</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">작업 영역 탭</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">배치</sys:String>

@@ -792,6 +792,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Card_Import">Impor</sys:String>
     <sys:String x:Key="Str_Topology_Order">Urutan</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Bilah samping</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Sembunyikan ikon otomatis</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Sisi</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Tab ruang kerja</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Tempatkan</sys:String>

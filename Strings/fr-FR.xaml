@@ -748,6 +748,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importer</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordre</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Panneau latéral</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Masquer automatiquement les icônes</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Côté</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Onglets de l'espace de travail</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Position</sys:String>

@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Card_Import">Імпорт</sys:String>
     <sys:String x:Key="Str_Topology_Order">Порядок</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Бічна панель</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматично ховати піктограми</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Бік</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Вкладки робочої області</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Положення</sys:String>

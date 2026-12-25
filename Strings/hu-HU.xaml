@@ -764,6 +764,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Card_Import">Importálás</sys:String>
     <sys:String x:Key="Str_Topology_Order">Sorrend</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Oldalsáv</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ikonok automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Oldal</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Munkaterület lapjai</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">Hely</sys:String>

@@ -210,7 +210,7 @@
             </Grid.ColumnDefinitions>
 
         <!-- Chrome strip behind the pane, so the side margins carry the grain like the other bars -->
-        <Border Grid.Row="1" Grid.ColumnSpan="2" Background="{DynamicResource BackgroundBrush}"
+        <Border x:Name="RailGround" Grid.Row="1" Grid.ColumnSpan="2" Background="{DynamicResource BackgroundBrush}"
                 controls:ThemeMotif.Part="Chrome" controls:ThemeMotif.BaseBrush="BackgroundBrush">
             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
                 <Border.Background><ImageBrush x:Name="GrainBrush" TileMode="Tile"

@@ -759,6 +759,7 @@
     <sys:String x:Key="Str_Card_Import">インポート</sys:String>
     <sys:String x:Key="Str_Topology_Order">並び順</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">サイドバー</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">アイコンを自動的に隠す</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">位置</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">ワークスペースのタブ</sys:String>
     <sys:String x:Key="Str_Layout_TabsPlace">配置</sys:String>

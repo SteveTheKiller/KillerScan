@@ -101,7 +101,7 @@ namespace KillerScan.Shell
 
         private void InitSidebar()
         {
-            // The sidebar card: its title over a Left and a Right tile, the side in use checked.
+            // The sidebar card: its title over a Left and a Right tile, the side in use checked, and Autohide rail.
             var menu = ScanCards.Menu();
             menu.Placement = PlacementMode.MousePoint;
             _sidebarCard = menu;
@@ -123,10 +123,14 @@ namespace KillerScan.Shell
                 _sidebarWidthSaved = true;
             }
             ApplySidebarState();
+            InitRailAutohide();   // SidebarAutohide.cs
         }
 
         private void SelectSidebarSide(bool right, bool save = true)
         {
+            // An autohide rail goes back into its column first, and leaves again from the new side.
+            bool railOut = _railAutohide?.IsOut == true;
+            ShowRail();
             if (_sidebarRight != right)
             {
                 var first = ScaleHost.ColumnDefinitions[0];
@@ -145,6 +149,7 @@ namespace KillerScan.Shell
             FlyoutPlacement.UsePane(DevicesPane, RootGrid, right ? SidebarSide.Right : SidebarSide.Left);
             UpdateSidebarSideMenu();
             RefreshSidebarTheme();
+            if (railOut) HideRail(shown: true);
         }
 
         private void SidebarSideShortcut(bool right)
@@ -166,7 +171,9 @@ namespace KillerScan.Shell
                 new KillerFamily.Controls.CardTile((side == SidebarSide.Right) != mirrored ? "" : "", Loc(side.StringKey()),
                     (side == SidebarSide.Right) != mirrored ? "Alt+Shift+Right" : "Alt+Shift+Left",
                     () => SelectSidebarSide(side == SidebarSide.Right))
-                { Id = "Side" + side, Checked = side == (_sidebarRight ? SidebarSide.Right : SidebarSide.Left) }).ToList()));
+                { Id = "Side" + side, Checked = side == (_sidebarRight ? SidebarSide.Right : SidebarSide.Left) })
+                .Append(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide)
+                { Id = "RailAutohide", Checked = RailAutohides }).ToList()));
         }
 
         private ContextMenu? _sidebarCard;
@@ -176,9 +183,7 @@ namespace KillerScan.Shell
         {
             SidebarClip.Margin = _sidebarRight ? new Thickness(RailW, 0, 0, 0) : new Thickness(0, 0, RailW, 0);
             SidebarResizeGrip.Margin = SidebarClip.Margin;
-            ScaleHost.Resources.Remove("DevicesPaneMargin");
-            if (_sidebarRight && Application.Current.TryFindResource("DevicesPaneMargin") is Thickness inset)
-                ScaleHost.Resources["DevicesPaneMargin"] = new Thickness(inset.Right, inset.Top, inset.Left, inset.Bottom);
+            ApplyPaneInset();
             ApplySidebarState();
         }
 
@@ -285,8 +290,14 @@ namespace KillerScan.Shell
             if (e.Property == FlowDirectionProperty) UpdateSidebarChevron();
         }
 
+        private int _sidebarSlide;
+
         private void ApplySidebarState(bool animate = false)
         {
+            int slide = ++_sidebarSlide;
+            bool railOut = _railAutohide?.IsOut == true;
+            double from = RailAway ? RailW : SidebarCol.ActualWidth;
+            ShowRail();
             UpdateSidebarChevron();
             SidebarToggleBtn.SetResourceReference(ToolTipProperty,
                 _sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar");
@@ -312,6 +323,7 @@ namespace KillerScan.Shell
                 HistorySidebar.ClearValue(WidthProperty);
                 HistorySidebar.HorizontalAlignment = HorizontalAlignment.Stretch;
                 if (_sidebarCollapsed) HistorySidebar.Visibility = Visibility.Collapsed;
+                HideRail(shown: railOut);
                 return;
             }
 
@@ -323,7 +335,7 @@ namespace KillerScan.Shell
 
             var anim = new GridLengthAnimation
             {
-                From = SidebarCol.ActualWidth,
+                From = from,
                 To = target,
                 Duration = new Duration(TimeSpan.FromMilliseconds(160)),
                 EasingFunction = new QuadraticEase
@@ -331,11 +343,13 @@ namespace KillerScan.Shell
             };
             anim.Completed += (_, _) =>
             {
+                if (slide != _sidebarSlide) return;   // the sidebar was set another way meanwhile
                 SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
                 SidebarCol.Width = new GridLength(target);
                 HistorySidebar.ClearValue(WidthProperty);
                 HistorySidebar.HorizontalAlignment = HorizontalAlignment.Stretch;
                 if (_sidebarCollapsed) HistorySidebar.Visibility = Visibility.Collapsed;
+                HideRail(shown: true);
             };
             SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, anim);
         }
