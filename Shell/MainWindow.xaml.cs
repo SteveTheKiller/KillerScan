@@ -53,6 +53,8 @@ namespace KillerScan.Shell
             // Family standard: rail flyouts hug the results pane's lower-left corner. That is
             // inside the window, above the footer, and just to the right of the icon rail.
             FlyoutPlacement.UsePane(DevicesPane, RootGrid);
+            FlyoutPlacement.CloseOnSecondClick(LangMenu, LangButton);   // before the button's own handler, so here and not in XAML
+            LangButton.ContextMenuOpening += RailLanguage_Opening;
             _portableBadge = (TextBlock)FindName("PortableBadge")!;
             // In code, not XAML: the markup compiler drops kfc:FooterLink.Click without an error.
             // The kit's About.cs takes mouse button arguments; FooterLink's Click also comes from Enter and Space.

@@ -175,6 +175,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--shrink-to-fit" })) { await ShrinkToFitTests.Run(); Console.WriteLine("PASS: shrink-to-fit regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-dates", "--demo" })) { RealAppHost.Run(SidebarDateTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--menu-wheel", "--demo" })) { RealAppHost.Run(MenuWheelTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--menu-second-click", "--demo" })) { RealAppHost.Run(MenuSecondClickTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--refused-scan", "--demo" })) { RealAppHost.Run(RefusedScanTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--filter-box", "--demo" })) { RealAppHost.Run(FilterBoxTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--cli-progress" })) { CliProgressTests.Run(); return 0; }

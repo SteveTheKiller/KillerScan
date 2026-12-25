@@ -590,6 +590,7 @@ namespace KillerScan.Shell
                 _themeContextMenu.Items.Add(new MenuItem { Header = content, StaysOpenOnClick = true, Style = (Style)FindResource("PanelMenuItem") });
 #endif
                 _themeContextMenu.PreviewMouseWheel += Menu_ForwardWheelToGrid;
+                FlyoutPlacement.CloseOnSecondClick(_themeContextMenu, ThemeButton);
             }
 
             if (_themeContextMenu == null) return;
