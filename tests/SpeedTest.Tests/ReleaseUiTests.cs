@@ -161,24 +161,21 @@ internal static class ReleaseUiTests
         Console.WriteLine($"  {states} theme/accent states.");
     }
 
-    // Windows 98: an eighteen-pixel caption, 16 by 14 drawn caption buttons, and the gray face under the toolbar.
+    // 98SE: a caption that holds the whole scan bar, with 16 by 14 drawn caption buttons in the middle of it.
     private static void CheckClassicCaption()
     {
         var maximize = (Button)_window.FindName("MaximizeBtn");
         var captionRoot = (Grid)_window.FindName("RootGrid");
         var captionBox = maximize.TransformToAncestor(captionRoot).TransformBounds(new Rect(maximize.RenderSize));
         var tools = (FrameworkElement)_window.FindName("TitleToolbarHost");
-        var toolsBox = tools.TransformToAncestor(_window).TransformBounds(new Rect(tools.RenderSize));
-        Require(tools.TransformToAncestor(captionRoot).TransformBounds(new Rect(tools.RenderSize)).Top >= 18,
-            "The scan toolbar sits below the original Windows 98 caption instead of being clipped inside it.");
-        var image = RealAppHost.Capture(_window);
-        var face = MostCommon(image, toolsBox);
-        Require(face == Color.FromRgb(192, 192, 192),
-            "The classic client toolbar uses the Windows 98 gray face, without a black gap: " + face + ".");
-        Require(Math.Abs(captionRoot.RowDefinitions[0].ActualHeight - 18) < 0.1 &&
-            Math.Abs(captionBox.Top - 2) < 0.1 && Math.Abs(captionBox.Bottom - 16) < 0.1 && Math.Abs(captionBox.Width - 16) < 0.1,
-            "Windows 98 has an eighteen-pixel caption with 16 by 14 caption buttons 2px in from its top and bottom: caption "
-                + captionRoot.RowDefinitions[0].ActualHeight + ", button " + captionBox.Top + " to " + captionBox.Bottom + ", width " + captionBox.Width + ".");
+        var toolsBox = tools.TransformToAncestor(captionRoot).TransformBounds(new Rect(tools.RenderSize));
+        double caption = captionRoot.RowDefinitions[0].ActualHeight;
+        Require(toolsBox.Top >= 1 && toolsBox.Bottom <= caption - 1,
+            "The scan toolbar stands inside the 98SE caption with room over and under it: " + toolsBox.Top + " to " + toolsBox.Bottom + " of " + caption + ".");
+        Require(Math.Abs(caption - 27) < 0.1 && Math.Abs(captionBox.Height - 14) < 0.1 && Math.Abs(captionBox.Width - 16) < 0.1 &&
+            Math.Abs(captionBox.Top + captionBox.Bottom - caption) < 1.1,
+            "98SE has a 27px caption with 16 by 14 caption buttons in the middle of it: caption "
+                + caption + ", button " + captionBox.Top + " to " + captionBox.Bottom + ", width " + captionBox.Width + ".");
         Require(maximize.Content is FrameworkElement, "98SE caption buttons use the established drawn classic glyphs, not modern font glyphs.");
         Require(((UIElement)_window.FindName("ClassicMinimizeGlyph")).Visibility == Visibility.Visible &&
             ((UIElement)_window.FindName("ClassicMaximizeGlyph")).Visibility == Visibility.Visible &&
@@ -596,19 +593,6 @@ internal static class ReleaseUiTests
         var menu = ScanOptionsUiChecks.OpenRealSettings(chevron);
         Save(RealAppHost.Capture(menu), name + "-menu");
         AppDoors.Close(menu);
-    }
-
-    // The most common color in a box of the window's picture (DIPs scaled to the picture's pixels).
-    private static Color MostCommon(BitmapSource image, Rect box)
-    {
-        double scale = image.PixelWidth / _window.ActualWidth;
-        int x = Math.Max(0, (int)(box.Left * scale)), y = Math.Max(0, (int)(box.Top * scale));
-        int w = Math.Min(image.PixelWidth - x, (int)(box.Width * scale)), h = Math.Min(image.PixelHeight - y, (int)(box.Height * scale));
-        Require(w > 0 && h > 0, "The toolbar has an area on the picture.");
-        var pixels = new int[w * h];
-        image.CopyPixels(new Int32Rect(x, y, w, h), pixels, w * 4, 0);
-        int top = pixels.GroupBy(p => p).OrderByDescending(g => g.Count()).First().Key;
-        return Color.FromRgb((byte)(top >> 16), (byte)(top >> 8), (byte)top);
     }
 
     private static string Loc(string key) => Application.Current.TryFindResource(key) as string ?? key;

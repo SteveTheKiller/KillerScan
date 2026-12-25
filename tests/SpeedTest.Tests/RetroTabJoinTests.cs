@@ -36,9 +36,9 @@ internal static class RetroTabJoinTests
             AppDoors.AppSize(window, size);
             Relayout(window);
             RealAppHost.Pump(500);
-            // The tabs share the scan bar's row while they fit it, and there no tab stands on the page's edge.
+            // The tabs share the title bar with the scan bar while they fit it, and there no tab stands on the page's edge.
             bool ownRow = !(bool)Field(window, "_tabsInTitle");
-            string where = $"At {display * 100:0}% display and {size * 100:0}% app size, {(ownRow ? "in their own row" : "beside the scan bar")},";
+            string where = $"At {display * 100:0}% display and {size * 100:0}% app size, {(ownRow ? "in their own row" : "in the title bar")},";
 
             var tab = ((System.Windows.Controls.Panel)Field(window, "_viewTabStrip")).Children.OfType<ViewTab>().First();
             var page = (FrameworkElement)window.FindName("DevicesPane");

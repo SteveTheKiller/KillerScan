@@ -175,6 +175,7 @@ namespace KillerScan.Shell
             _edgeShown = edge;
             if (edge) WindowFrame.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty, "WindowEdgeThickness");
             else WindowFrame.BorderThickness = new Thickness(0);
+            SyncDragStrip();
         }
 
         // Last edge state applied, so the per-move WM_WINDOWPOSCHANGED path costs a bool compare.

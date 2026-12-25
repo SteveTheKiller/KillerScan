@@ -141,7 +141,7 @@ I18N["id"] = {
  "tk_views_title": "Lima tampilan",
  "tk_svc_title": "Tampilan Layanan",
  "tk_views_intro": "Lima tab di sepanjang halaman adalah tampilan permanen, bukan jendela yang datang dan pergi. Masing-masing menyimpan statusnya sendiri saat Anda bekerja di tampilan lain, sehingga berpindah dari pemindaian ke gambar topologi dan kembali tidak membuang apa pun.",
- "tk_views_intro_p2": "Klik kanan tab untuk menempatkannya di atas atau di bawah (Alt+Shift+Atas dan Alt+Shift+Bawah). Dengan tab di atas dan jendela yang cukup lebar, tab pindah ke bilah judul; Tab di bilah judul pada menu jendela (Alt+Spasi) mematikannya. Pada 98SE, tab berada di baris bilah pemindaian. Pada jendela yang sempit, tab memakai barisnya sendiri.",
+ "tk_views_intro_p2": "Klik kanan tab untuk menempatkannya di atas atau di bawah (Alt+Shift+Atas dan Alt+Shift+Bawah). Dengan tab di atas dan jendela yang cukup lebar, tab pindah ke bilah judul; Tab di bilah judul pada menu jendela (Alt+Spasi) mematikannya. Pada jendela yang sempit, tab memakai barisnya sendiri.",
  "tk_views_col_view": "Tampilan",
  "tk_views_col_for": "Fungsinya",
  "tk_views_scan": "Perangkat",

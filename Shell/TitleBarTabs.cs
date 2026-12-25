@@ -5,16 +5,15 @@ using System.Windows.Media;
 using System.Windows.Threading;
 
 // ============================================================
-// Tabs in the title bar (Steve 2026-11-28). With the tabs on top, the window card's "Tabs in title
+// Tabs in the title bar. With the tabs on top, the window card's "Tabs in title
 // bar" tile moves the five view tabs out of their own row and into the title bar's free space,
 // right-aligned before the window buttons, with their feet tucked into the pane's top edge just
 // below, so the active tab still runs into its page. The tabs keep their icon there, all one width
 // (TitleTabMax at most, which fits the longest English title with its icon), and always leave at
-// least TitleTabGrab of empty title bar to drag the window by (Steve 2026-11-29).
-// A navy Win98 caption has no tabs in it, so on 98SE the same setting puts them in the scan bar's
-// row under the caption instead, right-aligned before the device filter, with their feet on the
-// page (Steve 2026-11-29). There is nothing to drag there, so that row keeps no TitleTabGrab.
-// When the bar or row is too short for that, or the tabs are at the bottom, they sit in their own
+// least TitleTabGrab of empty title bar to drag the window by.
+// 98SE does the same with its own gray tabs (RetroTabs.cs): the scan bar rides in its caption too,
+// and the open tab stands 2px under the caption's top and runs into the page (KillerUI TitleTabs).
+// When the bar is too short for that, or the tabs are at the bottom, they sit in their own
 // row as before; the setting stays on and they come back up once the window is wide enough again.
 // ============================================================
 namespace KillerScan.Shell
@@ -93,7 +92,6 @@ namespace KillerScan.Shell
         {
             left = 0; width = 0;
             if (!_tabsInTitleSetting || _tabsAtBottom) return false;
-            if (Services.ThemeManager.Current == Services.Theme.SE98) return ScanRowTabsFit(out left, out width);
             if (TitleBarGrid.ActualWidth <= 0 || !TitleLeftStack.IsVisible || !CaptionButtons.IsVisible) return false;
             if (TitleToolbarHost.IsVisible) _titleBarWidest = System.Math.Max(_titleBarWidest, TitleToolbarHost.ActualWidth);
             if (TitleTools.IsVisible) _titleToolsWidest = System.Math.Max(_titleToolsWidest, TitleTools.ActualWidth + TitleTools.Margin.Right);
@@ -109,50 +107,25 @@ namespace KillerScan.Shell
             double right = buttons - _titleToolsWidest - TitleTabGap;
             int count = _viewTabStrip.Children.Count;
             double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
-            double each = System.Math.Min(TitleTabMax * scale, (right - leftEnd - TitleTabGrab) / count);
+            // The open Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
+            double overhang = Services.ThemeManager.Current == Services.Theme.SE98
+                ? RetroTabs.Overhang * _stripScale.Line * scale : 0;
+            double each = System.Math.Min(TitleTabMax * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
             if (count == 0 || each < TitleTabMin * scale) return false;
-            left = right - each * count;
+            left = right - each * count - 2 * overhang;
             width = each / scale;
             return true;
         }
 
-        /// <summary>
-        /// 98SE: the tabs fit the scan bar's row (ScaleHost row 0, Theme.cs PlaceClassicToolbar) between the scan bar and
-        /// the device filter at TitleTabMin or wider. Left is in ScaleHost, which the app size does not scale.
-        /// </summary>
-        private bool ScanRowTabsFit(out double left, out double width)
-        {
-            left = 0; width = 0;
-            if (ScaleHost.ActualWidth <= 0 || !ReferenceEquals(TitleToolbarHost.Parent, ScaleHost)) return false;
-            // The scan bar stretches across the row until the tabs join it, so its desired width is what it fills.
-            if (TitleToolbarHost.IsVisible)
-                _titleBarWidest = System.Math.Max(_titleBarWidest, TitleToolbarHost.DesiredSize.Width - TitleToolbarHost.Margin.Right);
-            if (TitleTools.IsVisible) _titleToolsWidest = System.Math.Max(_titleToolsWidest, TitleTools.ActualWidth + TitleTools.Margin.Right);
-            int count = _viewTabStrip.Children.Count;
-            double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
-            // The selected Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
-            double overhang = RetroTabs.Overhang * System.Math.Max(1, _stripScale.Line) * scale;
-            double right = ScaleHost.ActualWidth - _titleToolsWidest - TitleTabGap - overhang;
-            double each = System.Math.Min(TitleTabMax * scale, (right - _titleBarWidest - TitleTabGap - overhang) / count);
-            if (count == 0 || each < TitleTabMin * scale) return false;
-            left = right - each * count - overhang;
-            width = each / scale;
-            return true;
-        }
-
-        private bool TabsInScanRow => _tabsInTitle && Services.ThemeManager.Current == Services.Theme.SE98;
-
-        /// <summary>Moves the band between its own row in the workspace, the title bar and 98SE's scan bar row.</summary>
+        /// <summary>Moves the band between its own row in the workspace and the title bar.</summary>
         private void PlaceTabBand()
         {
-            Panel target = !_tabsInTitle ? WorkspaceHost : TabsInScanRow ? ScaleHost : TitleBarGrid;
+            Panel target = _tabsInTitle ? TitleBarGrid : WorkspaceHost;
             if (!ReferenceEquals(_viewTabBand.Parent, target))
             {
                 (_viewTabBand.Parent as Panel)?.Children.Remove(_viewTabBand);
                 target.Children.Add(_viewTabBand);
             }
-            if (TabsInScanRow) Grid.SetColumnSpan(_viewTabBand, 2);
-            else _viewTabBand.ClearValue(Grid.ColumnSpanProperty);
             if (_tabsInTitle)
             {
                 Grid.SetRow(_viewTabBand, 0);
@@ -165,14 +138,6 @@ namespace KillerScan.Shell
                 _viewTabBand.HorizontalAlignment = HorizontalAlignment.Stretch;
                 _viewTabBand.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
             }
-            AlignScanRowToolbar();
-        }
-
-        /// <summary>98SE: with the tabs in its row the scan bar keeps to its own width, so they never sit over it.</summary>
-        private void AlignScanRowToolbar()
-        {
-            if (ReferenceEquals(TitleToolbarHost.Parent, ScaleHost))
-                TitleToolbarHost.HorizontalAlignment = TabsInScanRow ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
         }
 
         // SystemMenu.cs hook: the tile takes the Move and Size row's free spot. It dims with the tabs at the

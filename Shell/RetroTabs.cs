@@ -143,8 +143,10 @@ namespace KillerScan.Shell
             double inset = Math.Round(Overhang * scale.Line * scale.Display) / scale.Display;
             double x = (inset + at.X) * unit, y = at.Y * unit;
             double left = Math.Round(x), right = Math.Round(x + tab.RenderSize.Width * unit), top = active ? 0 : Step * line;
-            // A tab that stops short of the row does so by the same step above and below.
-            double page = scale.PageTop(tab.RenderSize.Height + 2 * at.Y);
+            // The page starts under the strip's whole row, whose height the page's own edge goes by too (PageEdge). A closed
+            // tab's height and steps are each rounded by themselves at a larger app size, and added up they came out a line
+            // off: its face covered the page's white line, or left a gap above it.
+            double page = scale.PageTop(RowHeight(tab));
             if (right - left < 6 * line || page - top < 2 * line) return;
             using var exact = new Unsnapped(dc);
             // The selected tab covers the page's two edge lines, and the top of what the page holds where the app size
@@ -189,6 +191,14 @@ namespace KillerScan.Shell
             Px(light, right - line, page, right, page + line);                          // page top, outer
             Px(inner, right - 2 * line, page + line, right, page + 2 * line);           // page top, inner
         }
+
+        /// <summary>The height of the row the strip gives this tab. WPF draws a tab before the strip has its own size.</summary>
+        private static double RowHeight(FrameworkElement tab) =>
+#if NET48 || WINDOWS
+            LayoutInformation.GetLayoutSlot(tab).Height;
+#else
+            VisualTreeHelper.GetParent(tab) is FrameworkElement strip ? strip.RenderSize.Height : tab.RenderSize.Height;
+#endif
 
         private static readonly Brush InnerLight = new SolidColorBrush(Color.FromRgb(0xDF, 0xDF, 0xDF));
 

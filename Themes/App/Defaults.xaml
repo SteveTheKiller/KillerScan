@@ -33,7 +33,7 @@
     <!-- Scan and its chevron are one split button: square where they meet, ControlCornerRadius outside. -->
     <CornerRadius x:Key="ScanSplitLeftCorners">4,0,0,4</CornerRadius>
     <CornerRadius x:Key="ScanSplitRightCorners">0,4,4,0</CornerRadius>
-    <!-- The scan bar's inset after the wordmark; 98SE puts the bar in its own row and has none. -->
+    <!-- The scan bar's inset after the wordmark; 98SE's title is plain text and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
     <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>
     <!-- The info panel sits 8 inside the card's border on both sides with an 18px chin, as KillerPDF's About (Steve 2026-11-29). -->

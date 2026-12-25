@@ -4,14 +4,15 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <!-- The 18px Win98 caption keeps its icon 2px in, as before the logo took the family key. -->
+    <!-- The Win98 caption keeps its icon 2px in, as before the logo took the family key. -->
     <Thickness x:Key="TitleLogoMargin">2,0,0,0</Thickness>
-    <Thickness x:Key="ScanTitleToolbarMargin">0,2,42,2</Thickness>
+    <!-- The scan bar stands in the middle of the caption, whose title row is not pushed down as the other themes' is. -->
+    <Thickness x:Key="ScanTitleToolbarMargin">12,0,0,0</Thickness>
     <Thickness x:Key="ScanToolbarInset">0</Thickness>
     <CornerRadius x:Key="ScanSplitLeftCorners">0</CornerRadius>
     <CornerRadius x:Key="ScanSplitRightCorners">0</CornerRadius>
-    <!-- Win98's caption buttons sit 2px in from the top and right of the caption (Shell/Theme.cs SizeTitleBar). -->
-    <Thickness x:Key="ScanCaptionButtonsMargin">0,2,2,0</Thickness>
+    <!-- Win98's caption buttons sit 2px in from the right, in the middle of the caption (Shell/Theme.cs SizeTitleBar). -->
+    <Thickness x:Key="ScanCaptionButtonsMargin">0,0,2,0</Thickness>
     <!-- Plain white, as a Win98 list view. With Film Grain on, the theme's FieldGrainOpacity puts the grain on it
          (Themes/98SE.xaml, Controls/GrainTexture.cs). -->
     <SolidColorBrush x:Key="ScanContentPaneBrush" Color="#ffffff" po:Freeze="True"/>
@@ -48,9 +49,9 @@
     <GridLength x:Key="RailColumnWidth">20</GridLength>
     <sys:Double x:Key="RailWidth">20</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0</Thickness>
-    <!-- Win98 leaves 7 face columns between a tab page's G K edge and the window frame's G K (Steve's
-         Windows 98 System Properties shot); at 2 the two edges read as one zebra stripe (Steve 2026-11-29). -->
-    <Thickness x:Key="DevicesPaneMargin">0,0,7,0</Thickness>
+    <!-- Win98 leaves 7 face columns between a tab page's gray and black edge and the window frame's; at 2 the two edges
+         read as one zebra stripe. The frame's own 2 (WindowFramePadding) count, so 5 are left for the page. -->
+    <Thickness x:Key="DevicesPaneMargin">0,0,5,0</Thickness>
     <!-- Theme and language menu rows: KillerShell's 98SE spacing (its Themes/98SE.xaml), 4 px above
          and below each label with a 4 px gap, in place of the family's packed 1 px rows. The language
          rows take the same 4 px (Shell/Theme.cs swaps LanguageRowPadding in for their top and bottom). -->

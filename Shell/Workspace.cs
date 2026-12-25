@@ -149,8 +149,7 @@ namespace KillerScan.Shell
                 // view forward has just announced it already.
                 _scanWorkspace.ScanRefused += () => { if (!broughtForward) _announcedStatus = null; broughtForward = false; };
                 // After RegisterViewToolbar, whose FitToTitleBar writes a local margin: the inset
-                // after the wordmark is the theme's, and 98SE, where the bar sits in its own row
-                // under the caption, has none, so the Location button starts at the page's edge.
+                // after the wordmark is the theme's, and 98SE, whose title is plain text, has none.
                 scanToolbar.SetResourceReference(FrameworkElement.MarginProperty, "ScanToolbarInset");
                 // The filter lives in the title bar's right end, like KillerShell's search.
                 foreach (var part in new FrameworkElement[] { _scanWorkspace.FilterToggleButton, _scanWorkspace.FilterBox })

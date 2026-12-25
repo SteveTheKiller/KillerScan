@@ -76,8 +76,8 @@ namespace KillerScan.Shell
         ///     wordmark and subtitle collapse and PlainTitle takes over. This is not cosmetic
         ///     preference: the wordmark's two runs are TextBrush and PrimaryBrush, which on 98SE
         ///     are black and navy - both invisible on the navy caption.
-        ///   - A Win98 caption is 18px, not 32. The row height and WindowChrome.CaptionHeight have
-        ///     to move together or the draggable strip stops matching the bar you can see.
+        ///   - A Win98 caption's buttons keep their own size in the middle of a bar that is as tall as
+        ///     the scan bar it holds (SizeTitleBar).
         /// </summary>
         private void ApplyFlatChrome()
         {
@@ -116,33 +116,32 @@ namespace KillerScan.Shell
             }
 
             SizeTitleBar();
-            PlaceClassicToolbar(flat);
             SnapScanBarButtons();
             UpdateCaptionGlyphs();
         }
 
         private double _titleBarHeight = 29;
 
-        /// <summary>
-        /// The family's 29px bar (TitleBarHeight) everywhere but the 18px Win98 caption. Outside 98SE the scan bar
-        /// and the view tabs ride in the bar and grow with the app size, so the bar grows with them, to whole pixels
-        /// (Steve 2026-11-29: at 125% Scan was 28.75px tall in a 29px bar and the address box touched both edges).
-        /// 98SE moves both to their own rows, so its caption stays fixed. The row, the draggable caption and the
-        /// window buttons move together, or the strip you can drag stops matching the bar you can see.
-        /// </summary>
         private const double Win98CaptionButtonWidth = 16, Win98CaptionButtonHeight = 14;
 
+        /// <summary>
+        /// The family's 29px bar (TitleBarHeight), and on 98SE a caption just taller than the scan bar's buttons, with 2px
+        /// over and under them. The scan bar and the view tabs ride in the bar and grow with the app size, so the bar grows
+        /// with them, to whole pixels: at 125% Scan was 28.75px tall in a 29px bar and the address box touched both edges.
+        /// The row, the draggable caption and the window buttons move together, or the strip you can drag stops matching the
+        /// bar you can see.
+        /// </summary>
         private void SizeTitleBar()
         {
             bool flat = ThemeManager.Current == Services.Theme.SE98;
             double bar = TryFindResource("TitleBarHeight") is double b && b > 0 ? b : 29;
             // The view bar's tallest control, the address box, always keeps at least a pixel over and under it: touching the
-            // bar's edge it ran over the pane's border below (Steve 2026-11-29). At 70% the plain 29 times the size is short.
+            // bar's edge it ran over the pane's border below. At 70% the plain 29 times the size is short.
             // The view bar's own height times the size, since layout rounds the scaled host down past the box's last fraction.
             double scale = _appScale > 0 ? _appScale : 1;
-            double content = !flat && TitleToolbarHost.IsVisible && _workspaceToolbar.ActualHeight > 0
+            double content = TitleToolbarHost.IsVisible && _workspaceToolbar.ActualHeight > 0
                 ? Math.Ceiling(_workspaceToolbar.ActualHeight * scale - 0.01) + 2 : 0;
-            double h = flat ? 18 : Math.Max(Math.Round(bar * scale), content);
+            double h = Math.Max(flat ? Math.Round(ScanBarButtonHeight * scale) + 4 : Math.Round(bar * scale), content);
             // Trash Polka pins its ink to the window and repaints a surface only when its size changes. A taller bar moves
             // everything under it down without resizing some of it, like the active tab in its own row, whose ink then
             // sat 7px off the page's at 124%. So every surface repaints once the new bar is laid out.
@@ -153,12 +152,10 @@ namespace KillerScan.Shell
             // The title bar's tabs are sized from the bar (WorkspaceTabs.cs ApplyTabInsets).
             if (changed && _tabsInTitle)
                 foreach (var tab in _viewTabs.Values) ApplyTabInsets(tab);
-            if (FindName("RootGrid") is Grid root && root.RowDefinitions.Count > 0)
-                root.RowDefinitions[0].Height = new GridLength(h);
-            var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
-            chrome?.CaptionHeight = h;
-            // The window's own value outranks the theme's. Win98's caption buttons are 16x14, 2px in from the top and
-            // bottom of its 18px caption (ScanCaptionButtonsMargin), where the kit's 20x18 fill it edge to edge.
+            if (RootGrid.RowDefinitions.Count > 0) RootGrid.RowDefinitions[0].Height = new GridLength(h);
+            SyncDragStrip();
+            // The window's own value outranks the theme's. Win98's caption buttons are 16x14 in the middle of the bar, where
+            // the kit's 20x18 fill a caption of their own height edge to edge.
             if (flat)
             {
                 Resources["CaptionButtonHeight"] = Win98CaptionButtonHeight;
@@ -169,6 +166,18 @@ namespace KillerScan.Shell
                 Resources["CaptionButtonHeight"] = h;
                 Resources.Remove("CaptionButtonWidth");
             }
+        }
+
+        /// <summary>
+        /// Ends the strip that drags the window where the title bar ends. Windows counts it from the foot of the edge that
+        /// resizes the window, so that edge comes off and the frame the bar stands inside goes on. Without this it ran down
+        /// into the page, where a click on the top of a column header took hold of the window instead of sorting.
+        /// </summary>
+        private void SyncDragStrip()
+        {
+            var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
+            if (chrome != null)
+                chrome.CaptionHeight = Math.Max(0, WindowFrame.BorderThickness.Top + RootGrid.Margin.Top + _titleBarHeight - chrome.ResizeBorderThickness.Top);
         }
 
         /// <summary>
@@ -205,9 +214,9 @@ namespace KillerScan.Shell
                 }
             QueueCenterLabels(labelled);
             if (_scanWorkspace == null) return;
-            // 98SE puts the filter at the scan bar's right end, so it takes the bar's 23px square. In the other themes it
-            // stays the caption's 26px button.
-            double filterHeight = flat ? Math.Round(ScanBarButtonHeight * scale) / scale : 26;
+            // On 98SE the filter is a button like the scan bar's, 23px square. In the other themes it stays the caption's
+            // 26px button. The app size doesn't change it.
+            double filterHeight = flat ? ScanBarButtonHeight : 26;
             if (_scanWorkspace.FindName("FilterToggleButton") is FrameworkElement filter)
             {
                 filter.Height = filterHeight;
@@ -220,10 +229,6 @@ namespace KillerScan.Shell
                 box.Height = filterHeight;
                 box.Margin = flat ? new Thickness(4, 0, 0, 0) : new Thickness(0, 2, 6, 2);
             }
-            // On 98SE the filter's right edge lines up with the page's, as Win98 lines a dialog's buttons up with its tab
-            // page, rather than standing on the frame, where its edge and the frame's read as one zebra stripe.
-            double pageInset = flat && ScaleHost.TryFindResource("DevicesPaneMargin") is Thickness inset ? inset.Right : 0;
-            TitleTools.Margin = flat ? new Thickness(0, 0, pageInset, 0) : new Thickness(0, 0, 6, 0);
         }
 
         // Controls/ScanWorkspace.xaml: the scan bar's buttons.
@@ -457,48 +462,6 @@ namespace KillerScan.Shell
             return null;
         }
 #endif
-
-        private Panel? _toolbarCaptionParent, _filterCaptionParent;
-
-        private void PlaceClassicToolbar(bool classic)
-        {
-            if (classic) ScaleHost.SetResourceReference(Panel.BackgroundProperty, "BackgroundBrush");
-            else ScaleHost.ClearValue(Panel.BackgroundProperty);
-            _toolbarCaptionParent ??= TitleToolbarHost.Parent as Panel;
-            _filterCaptionParent ??= TitleTools.Parent as Panel;
-            Move(TitleToolbarHost, _toolbarCaptionParent, first: false);
-            Move(TitleTools, _filterCaptionParent, first: true);
-
-            void Move(FrameworkElement control, Panel? captionParent, bool first)
-            {
-                Panel? destination = classic ? ScaleHost : captionParent;
-                if (destination == null || ReferenceEquals(control.Parent, destination)) return;
-                (control.Parent as Panel)?.Children.Remove(control);
-                if (!classic && first) destination.Children.Insert(0, control);
-                else destination.Children.Add(control);
-                Grid.SetRow(control, 0);
-                Grid.SetColumn(control, 0);
-                Grid.SetColumnSpan(control, 2);
-                control.HorizontalAlignment = classic && first ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
-                // ScaleHost turns text to Ideal and layout rounding off at a fractional app size (AppScale.cs). In the
-                // caption the bar keeps the window's Display text and rounding, which its buttons are centered for; under
-                // ScaleHost's, Location sat 1.5px high at 125% and Scan and Location 1px low at 110% on 98SE. So the bar
-                // keeps the window's text and rounding wherever it sits.
-                if (classic)
-                {
-                    TextOptions.SetTextFormattingMode(control, TextOptions.GetTextFormattingMode(this));
-                    TextOptions.SetTextRenderingMode(control, TextOptions.GetTextRenderingMode(this));
-                    control.UseLayoutRounding = UseLayoutRounding;
-                }
-                else
-                {
-                    control.ClearValue(TextOptions.TextFormattingModeProperty);
-                    control.ClearValue(TextOptions.TextRenderingModeProperty);
-                    control.ClearValue(UseLayoutRoundingProperty);
-                }
-            }
-            AlignScanRowToolbar();
-        }
 
         /// <summary>
         /// The theme draws the pane as Win32's sunken edge (MainWindow.xaml, the four PaneBevel
