@@ -31,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - The red of delete buttons, errors and a card's X is easier to read: lighter in most dark themes, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
-- Gray buttons such as Cancel stand out from the pane, card or window behind them in every theme. In most themes, they had the same color as the pane they were on.
+- Gray buttons such as Cancel stand out from the pane, card or window behind them, and every button changes under the mouse, in every theme. In most themes, gray buttons had the same color as the pane they were on, and some buttons hardly changed.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed
