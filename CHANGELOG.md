@@ -9,7 +9,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 2.0.2 fixes cut-off dates in Scan History and fast mouse wheel scrolling on Windows, and has the Orca screen reader speak KillerScan's messages on Linux.
 
 ### Fixed
-- On Linux, KillerScan no longer crashes as it opens for the first time after you installed a font.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. On Linux, the wheel scrolls as far as it does on Windows.
