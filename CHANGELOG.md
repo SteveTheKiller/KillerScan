@@ -15,7 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with X11, the window opens where you closed it instead of in the top left corner.
 - On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
-- On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
+- On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
 - On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers, as on Windows.
 - On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and the tooltip of a button at the bottom of the screen no longer covers the button.
@@ -29,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
 - The red of delete buttons, errors and a card's X is easier to read: lighter in most dark themes, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
+- Gray buttons such as Cancel stand out from the pane, card or window behind them in every theme. In most themes, they had the same color as the pane they were on.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed
