@@ -66,6 +66,11 @@ internal static class CursorTheme
         {
             if (Avalonia.Controls.TopLevel.GetTopLevel(e.Source as Avalonia.Visual) == window) window.SetValue(PointerProperty, e.GetPosition(window));
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        // A window that opens under a resting mouse never hears that it moved, only what it's over once that is drawn.
+        Avalonia.Input.InputElement.PointerEnteredEvent.AddClassHandler<Avalonia.Input.InputElement>((over, e) =>
+        {
+            if (Avalonia.Controls.TopLevel.GetTopLevel(over) is { } window) window.SetValue(PointerProperty, e.GetPosition(window));
+        }, Avalonia.Interactivity.RoutingStrategies.Direct, true);
 
         // Avalonia's own pointer placement keeps the distance for below when it goes above, so the tooltip covered the pointer
         // and took the press meant for its control. Around a rectangle that holds the pointer it is clear of it both ways.
