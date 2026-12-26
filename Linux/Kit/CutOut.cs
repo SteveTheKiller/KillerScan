@@ -30,10 +30,17 @@ internal static class CutOut
         });
         TopLevel.ClientSizeProperty.Changed.AddClassHandler<TopLevel>((top, _) => Soon(top));
         TopLevel.ActualTransparencyLevelProperty.Changed.AddClassHandler<TopLevel>((top, _) => Soon(top));
-        // A theme can have other corners.
-        Control.LoadedEvent.AddClassHandler<TopLevel>((top, _) => { top.ResourcesChanged -= Again; top.ResourcesChanged += Again; Soon(top); });
+        // Something in it can show up, move or grow while the window keeps its size, and a theme can have other corners.
+        Control.LoadedEvent.AddClassHandler<TopLevel>((top, _) =>
+        {
+            if (!SeeThrough(top)) return;
+            top.LayoutUpdated -= Moved; top.LayoutUpdated += Moved;
+            top.ResourcesChanged -= Again; top.ResourcesChanged += Again;
+            Soon(top);
+        });
     }
 
+    private static void Moved(object? sender, EventArgs e) { if (sender is TopLevel top) Soon(top); }
     private static void Again(object? sender, ResourcesChangedEventArgs e) { if (sender is TopLevel top) Soon(top); }
     private static bool SeeThrough(TopLevel top) => top is PopupRoot || top.TransparencyLevelHint.Contains(WindowTransparencyLevel.Transparent);
 
