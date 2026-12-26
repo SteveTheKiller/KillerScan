@@ -186,6 +186,7 @@ namespace KillerScan.Controls
             // The window closes the menu on its way to handing the press to the button. What is posted meanwhile runs once that press
             // is done with, so only the press that closed the menu finds this set.
             bool closing = false, rightClosed = false;
+            menu.Opener = button;
             menu.Closed += (_, _) =>
             {
                 closing = true;

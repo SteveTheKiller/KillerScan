@@ -7,8 +7,14 @@ using Avalonia.VisualTree;
 namespace KillerFamily.Compat;
 
 /// <summary>WPF's context menu: opened by IsOpen, placed against PlacementTarget, kept up by StaysOpen.</summary>
-public class ContextMenu : Avalonia.Controls.ContextMenu
+public class ContextMenu : Avalonia.Controls.ContextMenu, Avalonia.Rendering.ICustomHitTest
 {
+    /// <summary>A menu with a window of its own fills it, the see-through room for the shadow included, where a press would otherwise
+    /// reach nothing. A menu drawn in the app's window leaves that room to what is under it.</summary>
+    bool Avalonia.Rendering.ICustomHitTest.HitTest(Point point) => _own != null && new Rect(Bounds.Size).Contains(point);
+    private Avalonia.Controls.Primitives.PopupRoot? _own;
+    /// <summary>The button this menu belongs to, where that is not the control it is placed against.</summary>
+    internal Avalonia.Controls.Control? Opener { get; set; }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.ContextMenu, Avalonia.Controls.Control> Owners = new();
     private System.Windows.ResourceDictionary? _resources;
     static ContextMenu()
@@ -48,9 +54,8 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
         {
             if (e.Source is Avalonia.Controls.MenuItem { StaysOpenOnClick: false, ItemCount: 0, Parent: null } && !StaysOpen) IsOpen = false;
         }, handledEventsToo: true);
-        Avalonia.Controls.Primitives.PopupRoot? own = null;
-        base.Opened += (_, _) => { own = TopLevel.GetTopLevel(this) as Avalonia.Controls.Primitives.PopupRoot; own?.AddHandler(PointerPressedEvent, PressedBeside, RoutingStrategies.Tunnel); };
-        base.Closed += (_, _) => { own?.RemoveHandler(PointerPressedEvent, PressedBeside); own = null; };
+        base.Opened += (_, _) => { _own = TopLevel.GetTopLevel(this) as Avalonia.Controls.Primitives.PopupRoot; _own?.AddHandler(PointerPressedEvent, PressedBeside, RoutingStrategies.Tunnel); };
+        base.Closed += (_, _) => { _own?.RemoveHandler(PointerPressedEvent, PressedBeside); _own = null; };
     }
     /// <summary>The room for the shadow around the card belongs to the menu's own window, which gets every press there, also one on
     /// a button that is seen through it. It is a press outside the menu: the menu closes, and another button under it is clicked.</summary>
@@ -62,7 +67,7 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
         e.Handled = true;
         PixelPoint at = Avalonia.VisualExtensions.PointToScreen(own, e.GetPosition(own));
         var kind = e.GetCurrentPoint(own).Properties.PointerUpdateKind;
-        var opener = (Avalonia.Controls.Control?)(Owners.TryGetValue(this, out var owner) ? owner : PlacementTarget);
+        var opener = Opener ?? (Avalonia.Controls.Control?)(Owners.TryGetValue(this, out var owner) ? owner : PlacementTarget);
         Close();
         if (IsOpen) return;
         if (kind == PointerUpdateKind.RightButtonPressed)
