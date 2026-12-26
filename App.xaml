@@ -235,10 +235,15 @@
                                 <Border x:Name="TabNewGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
                                         Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <!-- 98SE's raised edge on hover, as on ToolbarButton. 0 on every other theme. -->
+                                <Border x:Name="tbLight" IsHitTestVisible="False" BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolBevelLightThickness}"/>
+                                <Border x:Name="tbDark" IsHitTestVisible="False" BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource ToolBevelDarkThickness}"/>
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="nb" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                    <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
+                                    <Setter TargetName="tbDark" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
+                                    <Setter TargetName="nb" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
                                     <Setter TargetName="TabNewGrain" Property="Visibility" Value="Visible"/>
                                     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 </Trigger>
@@ -408,7 +413,7 @@
                                      then outranks it, and the current view keeps its fill while the
                                      pointer is over it. -->
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                    <Setter Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
                                     <Setter TargetName="ToolbarGrain" Property="Visibility" Value="Visible"/>
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
