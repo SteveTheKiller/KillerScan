@@ -9,9 +9,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 2.0.2 fixes cut-off dates in Scan History and fast mouse wheel scrolling on Windows, and has the Orca screen reader speak KillerScan's messages on Linux.
 
 ### Fixed
+- On Linux, KillerScan no longer crashes as it opens for the first time after you installed a font.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. On Linux, the wheel scrolls as far as it does on Windows.
+- On Linux with X11, the window opens where you closed it instead of in the top left corner.
+- On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, and reads a button by its caption instead of its tooltip. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
@@ -20,7 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away, and the language menu moves along when you pick one of them. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
-- On Windows, a second click on the theme or language icon closes its menu instead of opening it again.
+- A second click on the theme or language icon closes its menu instead of opening it again.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On Linux, a speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.

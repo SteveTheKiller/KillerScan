@@ -644,21 +644,23 @@ namespace KillerScan.Terminal
 
         private static readonly Dictionary<int, GlyphTypeface?> _sysFaceCache = [];
 
+#if NET48
         // Every installed family's regular face, resolved once. Looking a codepoint up is then a map
         // check per face rather than building a Typeface for every font, inside OnRender, each time
         // output shows a codepoint not seen before.
-        private static readonly Lazy<List<(string Name, GlyphTypeface Face)>> _systemFaces = new(() =>
+        private static readonly Lazy<List<GlyphTypeface>> _systemFaces = new(() =>
         {
-            var faces = new List<(string, GlyphTypeface)>();
+            var faces = new List<GlyphTypeface>();
             foreach (var fam in Fonts.SystemFontFamilies)
                 try
                 {
                     if (new Typeface(fam, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal).TryGetGlyphTypeface(out var face))
-                        faces.Add((fam.Source ?? string.Empty, face));
+                        faces.Add(face);
                 }
                 catch { /* a face that will not resolve is just not a candidate */ }
             return faces;
         });
+#endif
 
         private static GlyphTypeface? SystemFaceFor(int cp)
         {
@@ -670,13 +672,15 @@ namespace KillerScan.Terminal
             {
                 if (cp is >= 0xE000 and <= 0xF8FF)
                 {
-
-                    foreach (var (name, face) in _systemFaces.Value)
+                    // Only a Nerd Font has these pictures. Every terminal looks for one as it opens, so the name comes
+                    // first: with thousands of fonts installed, loading them all holds the window for seconds.
+                    foreach (var fam in Fonts.SystemFontFamilies)
                     {
+                        string name = fam.Source ?? string.Empty;
                         if (name.IndexOf("Nerd Font", StringComparison.OrdinalIgnoreCase) < 0
                             && name.IndexOf("NerdFont", StringComparison.OrdinalIgnoreCase) < 0
                             && !name.EndsWith(" NF", StringComparison.OrdinalIgnoreCase)) continue;
-                        if (face.CharacterToGlyphMap.ContainsKey(cp)) { found = face; break; }
+                        if (TryFaceFor(fam, cp, out found)) break;
                     }
 #if !NET48
                     if (found == null) TryFaceFor(new FontFamily("avares://KillerScan/Fonts/#Killer Icons"), cp, out found);
@@ -688,9 +692,16 @@ namespace KillerScan.Terminal
                     foreach (var name in new[] { "Segoe UI Symbol", "Segoe UI Emoji", "Segoe UI" })
                         if (TryFaceFor(new FontFamily(name), cp, out found)) break;
 
+#if NET48
                     if (found == null)
-                        foreach (var (_, face) in _systemFaces.Value)
+                        foreach (var face in _systemFaces.Value)
                             if (face.CharacterToGlyphMap.ContainsKey(cp)) { found = face; break; }
+#else
+                    // The system knows which font has a character without loading the others.
+                    if (found == null && Avalonia.Media.FontManager.Current.TryMatchCharacter(cp, Avalonia.Media.FontStyle.Normal, Avalonia.Media.FontWeight.Normal,
+                            Avalonia.Media.FontStretch.Normal, null, null, out var match)
+                        && Avalonia.Media.FontManager.Current.TryGetGlyphTypeface(match, out var system) && system.CharacterToGlyphMap.ContainsKey(cp)) found = system;
+#endif
                 }
             }
             catch { found = null; }

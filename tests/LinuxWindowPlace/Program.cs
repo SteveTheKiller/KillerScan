@@ -28,12 +28,26 @@ internal static class Program
     {
         // On Windows the settings would be the real ones of whoever runs this.
         if (!OperatingSystem.IsLinux()) { Console.WriteLine("This test runs on Linux only."); return 2; }
+        // The system's font library sees the environment this program was started with, never a change made since. So it starts itself
+        // again with its own home folder and the fonts in it.
+        if (Environment.GetEnvironmentVariable("KS_WINDOW_PLACE") is { } ready)
+        {
+            WindowParts.ManyFontsFolder = Path.Combine(ready, "fonts");
+            return Run(args.Contains("--parts"));
+        }
         string home = Directory.CreateTempSubdirectory("ks-window-place").FullName;
+        Environment.SetEnvironmentVariable("KS_WINDOW_PLACE", home);
         foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME" }) Environment.SetEnvironmentVariable(name, home);
         // No desktop to ask either. Told that there is no tray, the app would bring its own window up after five seconds,
         // which this test never shows, and that one takes the keyboard from the window under test.
         Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=" + Path.Combine(home, "no-bus"));
-        try { return Run(args.Contains("--parts")); }
+        try
+        {
+            WindowParts.InstallManyFonts(Path.Combine(home, "fonts"));
+            using var again = System.Diagnostics.Process.Start(Environment.ProcessPath!, args);
+            again.WaitForExit();
+            return again.ExitCode;
+        }
         finally { Directory.Delete(home, true); }
     }
 

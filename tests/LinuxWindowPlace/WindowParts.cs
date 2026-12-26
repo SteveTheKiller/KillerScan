@@ -28,6 +28,9 @@ internal static class WindowParts
         SwitchComesBeforeDismiss(window);
         MenuKeysOpenTheCard(window);
         Close(window);
+        ClosedWindowKeepsItsPlace();
+        SecondClickClosesTheMenu();
+        TerminalLoadsOnlyItsFonts();
         RailHidesAndComesBack();
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
@@ -219,6 +222,118 @@ internal static class WindowParts
             card.Close();
             Until(() => !card.IsOpen);
         }
+    }
+
+    // A window that closes saves where it was last, so the next one opens there.
+    private static void ClosedWindowKeepsItsPlace()
+    {
+        foreach (bool maximized in new[] { false, true })
+        {
+            var window = Open(1000, 700);
+            window.Position = new PixelPoint(260, 140);
+            Program.Wait(200);
+            if (maximized) { window.WindowState = WindowState.Maximized; Program.Wait(300); }
+            Close(window);
+            string? saved = KillerScan.App.GetSetting("WindowPlacement");
+            Program.Check($"a {(maximized ? "maximized" : "moved")} window saves its place as it closes", saved == $"260,140,1000,700,{(maximized ? 1 : 0)}", $"it saved {saved}");
+        }
+    }
+
+    // A second click on a rail icon closes its menu. Menus are drawn in the window itself here. On a real screen each is a window of
+    // its own, whose room for the shadow lies over part of the icons, and this can't show what a click there does.
+    private static void SecondClickClosesTheMenu()
+    {
+        var window = Open(1000, 700);
+        ContextMenu? Theme() => (ContextMenu?)typeof(MainWindow).GetField("_themeContextMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window);
+        ContextMenu? Language() => window.FindControl<Button>("LangButton")!.ContextMenu;
+        foreach (var language in new[] { Locale.EnUS, Locale.FaIR })
+        {
+            LocaleManager.Apply(language);
+            Program.Wait(1200);
+            string there = language == Locale.EnUS ? "" : ", in Persian";
+            foreach (var (name, what, menu) in new[] { ("ThemeButton", "theme", (Func<ContextMenu?>)Theme), ("LangButton", "language", Language) })
+                foreach (var button in name == "LangButton" ? new[] { MouseButton.Left, MouseButton.Right } : [MouseButton.Left])
+                {
+                    var states = new List<bool>();
+                    for (int click = 0; click < 3; click++)
+                    {
+                        Click(name, button);
+                        states.Add(menu()?.IsOpen == true);
+                    }
+                    Program.Check($"a second {(button == MouseButton.Left ? "click" : "right-click")} on the {what} icon closes its menu{there}", states.SequenceEqual([true, false, true]),
+                        $"open after each click: {string.Join(", ", states)}");
+                    menu()?.Close();
+                    Program.Wait(300);
+                }
+            Click("ThemeButton", MouseButton.Left);
+            bool first = Theme()?.IsOpen == true;
+            Click("LangButton", MouseButton.Left);
+            Program.Check($"a click on another icon opens that one's menu{there}", first && Theme()?.IsOpen == false && Language()?.IsOpen == true,
+                $"the theme menu was open {first}, then {Theme()?.IsOpen}, the language menu {Language()?.IsOpen}");
+            Language()?.Close();
+            Program.Wait(300);
+        }
+        LocaleManager.Apply(Locale.EnUS);
+        Close(window);
+
+        void Click(string name, MouseButton button)
+        {
+            var icon = window.FindControl<Control>(name)!;
+            var at = icon.TranslatePoint(new Point(icon.Bounds.Width / 2, icon.Bounds.Height / 2), window)!.Value;
+            window.MouseMove(at);
+            window.MouseDown(at, button);
+            window.MouseUp(at, button);
+            Program.Wait(400);
+        }
+    }
+
+    private const int ManyFonts = 120;
+    internal static string ManyFontsFolder = "";
+
+    // Fonts nobody needs, each a family of its own: copies of the app's font under other names.
+    internal static void InstallManyFonts(string folder, [System.Runtime.CompilerServices.CallerFilePath] string source = "")
+    {
+        Directory.CreateDirectory(folder);
+        byte[] whole = File.ReadAllBytes(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(source)!, "../../Fonts/KillerSansUI-Regular.ttf")), own = System.Text.Encoding.BigEndianUnicode.GetBytes("Killer Sans UI");
+        var places = new List<int>();
+        for (int at = whole.AsSpan().IndexOf(own); at >= 0;)
+        {
+            places.Add(at);
+            int next = whole.AsSpan(at + own.Length).IndexOf(own);
+            at = next < 0 ? -1 : at + own.Length + next;
+        }
+        for (int number = 0; number < ManyFonts; number++)
+        {
+            byte[] name = System.Text.Encoding.BigEndianUnicode.GetBytes($"Spare font {number:000}");   // as long as the font's own name
+            foreach (int at in places) name.CopyTo(whole, at);
+            File.WriteAllBytes(System.IO.Path.Combine(folder, $"spare-{number:000}.ttf"), whole);
+        }
+    }
+
+    // The terminal needs two or three fonts, and never loads all that are installed to find them. With two thousand the window
+    // stood still for eleven seconds.
+    private static void TerminalLoadsOnlyItsFonts()
+    {
+        int installed = FontManager.Current.SystemFonts.Count(family => family.Name.StartsWith("Spare font", StringComparison.Ordinal));
+        var window = Open(1000, 700);
+        int before = Loaded();
+        Table(window).Focus();
+        window.KeyPress(Key.F10, RawInputModifiers.None, PhysicalKey.F10, null);
+        window.KeyRelease(Key.F10, RawInputModifiers.None, PhysicalKey.F10, null);
+        KillerScan.Terminal.TerminalControl? terminal = null;
+        Until(() => (terminal = window.GetVisualDescendants().OfType<KillerScan.Terminal.TerminalControl>().FirstOrDefault(shown => shown.IsEffectivelyVisible)) != null);
+        Program.Wait(300);
+        int opened = Loaded() - before;
+        Program.Check("the terminal opens without loading every installed font", installed == ManyFonts && terminal != null && opened < 5, $"it loaded {opened} of {installed} spare fonts, shown {terminal != null}");
+
+        // A character that none of the terminal's own fonts has: a snowman is in DejaVu Sans, which these systems come with.
+        var find = typeof(KillerScan.Terminal.TerminalControl).GetMethod("SystemFaceFor", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
+        var face = (GlyphTypeface?)find.Invoke(null, [0x2603]);
+        Program.Check("a rare character is drawn from the font that has it, without loading the others", face?.CharacterToGlyphMap.ContainsGlyph(0x2603) == true && Loaded() - before < 5,
+            $"found in {face?.FamilyName ?? "none"}, {Loaded() - before} spare fonts loaded");
+        Close(window);
+
+        static int Loaded() => File.ReadLines("/proc/self/maps").Where(line => line.Contains(ManyFontsFolder)).Select(line => line[line.IndexOf('/')..]).Distinct().Count();
     }
 
     // A submenu opens beside its menu: on its right, and on its left in a language read from right to left.
