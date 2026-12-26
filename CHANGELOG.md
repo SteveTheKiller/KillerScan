@@ -30,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
-- The red of delete buttons, errors and a card's X is easier to read: lighter in most dark themes, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
+- The red of delete buttons, errors and a card's X is easier to read: lighter in most dark themes, and darker in Light and 98SE.
 - Gray buttons such as Cancel stand out from the pane, card or window behind them, and every button changes under the mouse, in every theme. In most themes, gray buttons had the same color as the pane they were on, and some buttons hardly changed.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
@@ -38,6 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there. The device table has more room.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the device table and the text boxes, and the gray surfaces stay clean.
+- The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added

@@ -130,9 +130,15 @@ namespace KillerScan.Shell
             // title stays centred in the whole tab; it is only as wide as the title when the title fits.
             var label = new Border
             {
-                ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(20, 0, 20, 0), Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { title } }
+                ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center,
+                Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { title } }
             };
+            // The open tab's name stands on a marker stroke where the theme has ink. The stroke reaches past the words.
+            var mark = new KillerFamily.Theming.MarkerBack { Margin = new Thickness(-7, -3, -8, -3), Visibility = Visibility.Collapsed };
+            mark.SetResourceReference(KillerFamily.Theming.MarkerBack.WordsProperty, key);
+            var name = new Grid { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(20, 0, 20, 0) };
+            name.Children.Add(mark);
+            name.Children.Add(label);
             // Icon at the tab's left edge, title centred in the whole tab.
             var content = new Grid { VerticalAlignment = VerticalAlignment.Center };
             content.Children.Add(new Glyph
@@ -140,7 +146,7 @@ namespace KillerScan.Shell
                 Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
             });
-            content.Children.Add(label);
+            content.Children.Add(name);
             // The grain layer sits under the content; only the active tab shows it, because its
             // opaque fill hides the row's shared grain.
             var grainLayer = new Border { IsHitTestVisible = false, Opacity = 0, Margin = new Thickness(-14, -6, -16, -6) };
@@ -158,7 +164,7 @@ namespace KillerScan.Shell
                 Margin = new Thickness(-4, 0, -6, -5), SnapsToDevicePixels = true, Visibility = Visibility.Collapsed,
                 OpacityMask = AccentLineMask
             };
-            accentLine.SetResourceReference(Border.BackgroundProperty, "TabActiveRingBrush");
+            accentLine.SetResourceReference(Border.BackgroundProperty, "TabFootLineBrush");
             Panel.SetZIndex(accentLine, 7);
             var body = new Grid();
             body.Children.Add(grainLayer);
@@ -187,7 +193,7 @@ namespace KillerScan.Shell
             {
                 Child = body, Padding = new Thickness(14, 6, 16, 6), MinWidth = 0,
                 Cursor = Cursors.Hand, Focusable = true, Tag = view, View = view,
-                Grain = grainLayer, Shade = shadeLayer, Caption = content, AccentLine = accentLine, Ink = inkLayer, HoverLine = hoverLine
+                Grain = grainLayer, Shade = shadeLayer, Caption = content, Mark = mark, AccentLine = accentLine, Ink = inkLayer, HoverLine = hoverLine
             };
             // KillerShell's FilePane.TabFootEdge and TabFootShade: the foot's curves land on the pane's measured edge line
             // at every app size and take on the strip's shadow where they land.
@@ -312,7 +318,7 @@ namespace KillerScan.Shell
             bool active = tab.View == _workspaceView;
             bool bottom = _tabsAtBottom;
             Border grain = tab.Grain, ink = tab.Ink;
-            tab.AccentLine.Visibility = Visibility.Collapsed;
+            tab.AccentLine.Visibility = tab.Mark.Visibility = Visibility.Collapsed;
             ShowTabHoverLine(tab, tab.IsMouseOver);
             Controls.ThemeMotif.SetPart(ink, Controls.MotifPart.None);
             ink.Visibility = Visibility.Collapsed;
@@ -345,7 +351,7 @@ namespace KillerScan.Shell
                 // KillerPDF's tab: 8px tops (TabCornerRadius), outlined in the pane's own border, which the foot curves
                 // out into, with the accent line along the foot.
                 tab.SetResourceReference(Border.CornerRadiusProperty, "TabCornerRadius");
-                tab.AccentLine.Visibility = Visibility.Visible;
+                tab.AccentLine.Visibility = tab.Mark.Visibility = Visibility.Visible;
                 tab.SetResourceReference(Border.BackgroundProperty, face);
                 // Trash Polka: a tab on the page paints the page's pinned piece, so the ink runs through the join with
                 // no seam. The column header has no ink, so a tab joined to it stays without ink too.
@@ -776,10 +782,11 @@ namespace KillerScan.Shell
         internal string View { get; init; } = string.Empty;
 
         // The tab's layers, all in its child: the film grain, the list's scroll shadow, the icon with the title, the
-        // open tab's line, the Trash Polka ink and the line under the pointer.
+        // stroke behind the open tab's name, the open tab's line, the Trash Polka ink and the line under the pointer.
         internal Border Grain { get; init; } = new();
         internal Border Shade { get; init; } = new();
         internal FrameworkElement Caption { get; init; } = new();
+        internal KillerFamily.Theming.MarkerBack Mark { get; init; } = new();
         internal Border AccentLine { get; init; } = new();
         internal Border Ink { get; init; } = new();
         internal Border HoverLine { get; init; } = new();

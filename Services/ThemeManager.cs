@@ -1639,6 +1639,7 @@ namespace KillerScan.Services
             // PrimaryButton's text and hover tint again, for a SurfaceToggle that is on, which is filled with the accent in every theme.
             combined["ToggleOnTextBrush"] = ColorContrast.ToggleOnText(combined);
             combined["ToggleOnHoverTintBrush"] = ColorContrast.AccentHoverTint(combined, "PrimaryFillBrush", "ToggleOnTextBrush");
+            KillerFamily.Theming.InkTheme.Finish(combined);   // Light writes its accents in highlighter ink
             // The Devices table's Type cell on a selected row, unless the theme states its own (Trash Polka): SelectionFg
             // where it reads on the row's fill, else the color of the row's other cells. SelectionFg is picked for the
             // bright SelectionBg, so a dark one can vanish on RowSelectedBrush.

@@ -10,9 +10,9 @@ using System.Xml;
 using KillerFamily.Theming;
 
 /// <summary>
-/// Light with the Yellow or Orange accent draws a thin gray outline around accent text. Text laid
-/// out while another theme was showing has to pick the outline up when the user switches to one of
-/// those, not only text created after the switch.
+/// Light writes its accents in highlighter ink: accent text is dark without an outline, and a heading stands on
+/// a marker stroke. A heading laid out while another theme was showing has to pick the stroke up when the user
+/// switches to Light, not only one created after the switch, and lose it on the way back.
 /// </summary>
 internal static class AccentOutlineThemeTests
 {
@@ -26,7 +26,7 @@ internal static class AccentOutlineThemeTests
         thread.Start();
         thread.Join();
         if (failure != null) throw failure;
-        Console.WriteLine("PASS: accent outline follows theme switches (1 selected).");
+        Console.WriteLine("PASS: Light's marker strokes follow theme switches (1 selected).");
     }
 
     private static void Check()
@@ -51,7 +51,7 @@ internal static class AccentOutlineThemeTests
         app.Resources = (ResourceDictionary)XamlReader.Parse(dictionary, context);
         AccentShadow.Initialize();
 
-        if (SystemParameters.HighContrast) { Console.WriteLine("SKIP: Windows High Contrast draws no accent outline."); return; }
+        if (SystemParameters.HighContrast) { Console.WriteLine("SKIP: Windows High Contrast draws no marker strokes."); return; }
         // A real window, off every monitor: a theme switch only reaches text in a window's tree.
         _host = new StackPanel();
         var window = new Window { Content = _host, Left = -10000, Top = -10000, Width = 300, Height = 200,
@@ -69,22 +69,32 @@ internal static class AccentOutlineThemeTests
         {
             KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
             var early = Lay(new TextBlock { Text = "Keep the latest" });
-            Require(early.Effect == null, $"Dark/{accent}: accent text has no outline.");
+            var earlyHeading = Lay(Heading("Scan History"));
+            Require(early.Effect == null && earlyHeading.Background == null, $"Dark/{accent}: accent text has no outline and no stroke.");
 
             KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Light, accent);
             Pump();
-            Require(early.Effect is AccentShadow.Outline, $"Light/{accent}: accent text laid out under Dark picks up the outline after the switch.");
-            var late = Lay(new TextBlock { Text = "Head office" });
-            Require(late.Effect is AccentShadow.Outline, $"Light/{accent}: accent text laid out under Light has the outline.");
-            Save($"accent-outline-light-{accent}");
+            Require(early.Effect == null, $"Light/{accent}: accent text has no outline.");
+            Require(early.Foreground is System.Windows.Media.SolidColorBrush { Color: { R: 0x24, G: 0x23, B: 0x1C } }, $"Light/{accent}: accent text is dark.");
+            Require(earlyHeading.Background != null, $"Light/{accent}: a heading laid out under Dark picks up its stroke after the switch.");
+            var lateHeading = Lay(Heading("Locations"));
+            Require(lateHeading.Background != null, $"Light/{accent}: a heading laid out under Light has its stroke.");
+            Save($"accent-stroke-light-{accent}");
 
             KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
             Pump();
-            Require(early.Effect == null && late.Effect == null, $"Dark/{accent}: switching back drops the outline.");
+            Require(earlyHeading.Background == null && lateHeading.Background == null, $"Dark/{accent}: switching back drops the stroke.");
         }
     }
 
-    // With KS_SURFACE_SHOTS set, the outlined text is saved at 4x on the Light page for a look.
+    private static TextBlock Heading(string words)
+    {
+        var text = new TextBlock { Text = words, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Left };
+        Marker.SetEnabled(text, true);
+        return text;
+    }
+
+    // With KS_SURFACE_SHOTS set, the text is saved at 4x on the Light page for a look.
     private static void Save(string name)
     {
         string? folder = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");

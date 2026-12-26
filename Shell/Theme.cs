@@ -607,8 +607,8 @@ namespace KillerScan.Shell
             [(Accent.Red, "#DD504B"), (Accent.Orange, "#E8962C"), (Accent.Yellow, "#EAD900"), (Accent.Green, "#1EA54C"),
              (Accent.Teal, "#1FB8A8"), (Accent.Blue, "#4580D9"), (Accent.Purple, "#B982E3"), (Accent.Magenta, "#FF52C9")];
         private static readonly (Accent Accent, string Hex)[] LightStripColors =
-            [(Accent.Red, "#931A1A"), (Accent.Orange, "#C7710F"), (Accent.Yellow, "#EAD900"), (Accent.Green, "#1B5E20"),
-             (Accent.Teal, "#0D827E"), (Accent.Blue, "#18608E"), (Accent.Purple, "#5A1690"), (Accent.Magenta, "#A60070")];
+            [(Accent.Red, "#FF6F61"), (Accent.Orange, "#FF9F33"), (Accent.Yellow, "#FFE81A"), (Accent.Green, "#6BE45C"),
+             (Accent.Teal, "#38DCCB"), (Accent.Blue, "#5CC4FF"), (Accent.Purple, "#BB80FF"), (Accent.Magenta, "#FF7AD0")];
         private static readonly (Accent Accent, string Hex)[] BlackStripColors =
             [(Accent.Red, "#FF2929"), (Accent.Orange, "#FF910A"), (Accent.Yellow, "#FFEB00"), (Accent.Green, "#00FF66"),
              (Accent.Teal, "#0AFFE7"), (Accent.Blue, "#298DFF"), (Accent.Purple, "#B829FF"), (Accent.Magenta, "#FF2BBD")];
