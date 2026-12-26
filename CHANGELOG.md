@@ -23,6 +23,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away, and the language menu moves along when you pick one of them. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
+- On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
+- Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On Linux, a speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
