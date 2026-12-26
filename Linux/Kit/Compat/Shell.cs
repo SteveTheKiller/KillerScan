@@ -424,7 +424,8 @@ public class DrawnBorder : PeeredDecorator, Avalonia.Rendering.ICustomHitTest
     protected Point TranslatePoint(Point point, Visual to) => ShellExtensions.TranslatePoint(this, point, to);
     protected Style? FocusVisualStyle { set { } }
     protected bool SnapsToDevicePixels { set { } }
-    protected virtual HitTestResult? HitTestCore(PointHitTestParameters at) => new(this);
+    /// <summary>Avalonia asks about points outside the border too, and a yes there puts it over whatever lies beside it.</summary>
+    protected virtual HitTestResult? HitTestCore(PointHitTestParameters at) => new Rect(RenderSize).Contains(at.HitPoint) ? new(this) : null;
     bool Avalonia.Rendering.ICustomHitTest.HitTest(Point point) => HitTestCore(new(point)) != null;
     protected virtual void OnRender(DrawingContext dc)
     {
