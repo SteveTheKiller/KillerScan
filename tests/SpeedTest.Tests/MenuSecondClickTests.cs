@@ -15,7 +15,26 @@ internal static class MenuSecondClickTests
     {
         Check(window, "ThemeButton", AppDoors.ThemeMenu(window));
         Check(window, "LangButton", AppDoors.LanguageMenu(window));
-        Console.WriteLine("PASS: the press that closes the theme or language menu doesn't open it again.");
+        CheckRail(window);
+        Console.WriteLine("PASS: the press that closes the theme or language menu, or the rail's card, doesn't open it again.");
+    }
+
+    // A right click on the theme icon opens the rail's own card. Its release is what opens a card, so the second one is left alone.
+    private static void CheckRail(MainWindow window)
+    {
+        var button = (Button)window.FindName("ThemeButton");
+        var card = ((FrameworkElement)window.FindName("SidebarToggleStrip")).ContextMenu;
+        // These two travel down through the rail. The events named after a button are raised on each element by itself.
+        bool Down(int time) => Press(button, UIElement.PreviewMouseDownEvent, time, MouseButton.Right);
+        bool Up(int time) => Press(button, UIElement.PreviewMouseUpEvent, time, MouseButton.Right);
+        Down(2000);
+        if (Up(2050)) throw new InvalidOperationException("The first right click on the rail opens nothing.");
+        card.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent, card));
+        Press(card, Mouse.PreviewMouseDownOutsideCapturedElementEvent, 3000, MouseButton.Right);
+        Down(3000);
+        if (!Up(3050)) throw new InvalidOperationException("The second right click on the rail opens its card again.");
+        Down(4000);
+        if (Up(4050)) throw new InvalidOperationException("The third right click on the rail opens nothing.");
     }
 
     private static void Check(MainWindow window, string name, ContextMenu menu)
@@ -29,9 +48,9 @@ internal static class MenuSecondClickTests
             throw new InvalidOperationException($"{name}: the next press doesn't reach the button.");
     }
 
-    private static bool Press(UIElement on, RoutedEvent routed, int time)
+    private static bool Press(UIElement on, RoutedEvent routed, int time, MouseButton which = MouseButton.Left)
     {
-        var args = new MouseButtonEventArgs(Mouse.PrimaryDevice, time, MouseButton.Left) { RoutedEvent = routed };
+        var args = new MouseButtonEventArgs(Mouse.PrimaryDevice, time, which) { RoutedEvent = routed };
         on.RaiseEvent(args);
         return args.Handled;
     }

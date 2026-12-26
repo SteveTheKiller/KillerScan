@@ -245,14 +245,17 @@ internal static class WindowParts
     {
         var window = Open(1000, 700);
         ContextMenu? Theme() => (ContextMenu?)typeof(MainWindow).GetField("_themeContextMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window);
-        ContextMenu? Language() => window.FindControl<Button>("LangButton")!.ContextMenu;
+        ContextMenu? Sidebar() => window.FindControl<Border>("SidebarToggleStrip")!.ContextMenu;
+        ContextMenu? Language() =>window.FindControl<Button>("LangButton")!.ContextMenu;
         foreach (var language in new[] { Locale.EnUS, Locale.FaIR })
         {
             LocaleManager.Apply(language);
             Program.Wait(1200);
             string there = language == Locale.EnUS ? "" : ", in Persian";
-            foreach (var (name, what, menu) in new[] { ("ThemeButton", "theme", (Func<ContextMenu?>)Theme), ("LangButton", "language", Language) })
-                foreach (var button in name == "LangButton" ? new[] { MouseButton.Left, MouseButton.Right } : [MouseButton.Left])
+            // A right click on the theme icon opens the rail's own card.
+            foreach (var (name, what, menu, buttons) in new[] { ("ThemeButton", "theme", (Func<ContextMenu?>)Theme, new[] { MouseButton.Left }),
+                ("LangButton", "language", Language, [MouseButton.Left, MouseButton.Right]), ("ThemeButton", "theme", Sidebar, [MouseButton.Right]) })
+                foreach (var button in buttons)
                 {
                     var states = new List<bool>();
                     for (int click = 0; click < 3; click++)

@@ -25,7 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
-- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again.
+- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - On Linux, a speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.

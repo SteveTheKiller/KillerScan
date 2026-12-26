@@ -106,6 +106,7 @@ namespace KillerScan.Shell
             menu.Placement = PlacementMode.MousePoint;
             _sidebarCard = menu;
             SidebarToggleStrip.ContextMenu = menu;
+            FlyoutPlacement.CloseOnSecondRightClick(SidebarToggleStrip);
             SidebarToggleBtn.ToolTipOpening += (_, _) =>
                 SidebarToggleBtn.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(Loc(_sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar"),
                     "F9");
