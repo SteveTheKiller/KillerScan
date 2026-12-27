@@ -17,7 +17,7 @@
     <bugTrackerUrl>https://github.com/SteveTheKiller/KillerScan/issues</bugTrackerUrl>
     <tags>network scanner ip arp lan wifi portable</tags>
     <summary>Open-source network scanner for Windows with device discovery, port scanning, service identification and live monitoring.</summary>
-    <description>Fast local network scanner for Windows, built for field techs. One click maps the subnet - IP, hostname, MAC, vendor, device type, and open ports - with no admin console and no subscription.
+    <description>Fast local network scanner for Windows, built for field techs. One click maps the subnet and shows each device's IP, hostname, MAC, vendor, device type, and open ports. There is no admin console and no subscription.
 
 - ARP cache + parallel ping sweep discovery; a second ARP pass catches phones and devices that block ICMP
 - TCP port scan across 30+ common service ports with active fingerprinting: HTTP title, SSH banner, TLS cert, NetBIOS, SNMP, ICMP TTL
@@ -28,7 +28,7 @@
 - Permanent Devices, Services, Topology, Keep Alive and Terminal views, each keeping its own state
 - Topology (F8) infers how the network fits together, with movable multi-select device boxes, four arrangements, hierarchy, radial, ring and grid layouts, settings for box size, orientation, fonts and connection lines, Ctrl+wheel zoom, and full-resolution transparent PNG, JPG or HTML with SVG export
 - Keep Alive (F11) watches up to 16 devices at once as status cards with latency sparklines, packet loss, per-device checks and event logs
-- Embedded terminals run PowerShell 7, ping and SSH with KillerShell's prompt and the KillerScripts module carried inside the EXE
+- Embedded terminals run PowerShell 7 where it is installed, otherwise Windows PowerShell, plus ping and SSH, with KillerShell's prompt and the KillerScripts module carried inside the EXE
 - A speed test (F4) runs in the terminal with KillerScan's own engine against speed.killerscan.net, asking before any data is sent
 - Deep Scan checks discovered hosts on ports 1-1024 plus additional service ports and collects more fingerprints; Locations (Ctrl+Shift+P) keep each site's saved scans, which remember their targets and can follow with Deep Scan
 - Scan history (Ctrl+H) compares runs for added, missing and changed devices, or shows a saved run in full, with trusted-device baselines, unknown-device alerts, and retention by age, by count or without a limit
