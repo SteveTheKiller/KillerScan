@@ -40,12 +40,11 @@ using System.Collections.Generic;
 //     where the page begins (ClassicTab). The open one is 2px wider than its place on each side
 //     (ClassicOverhang), which the app passes to Fit as before. With nothing but the title in it the
 //     caption has the theme's own height again, and WindowChrome's CaptionHeight follows.
-//   - 98SE's title bar grows with the app size as one piece: its height, the icon, the title, the
-//     tabs, a search or address box and every button in it, all by BarScale, so nothing in it has
-//     another size than its neighbors or the page. Put one LayoutTransform of BarScale on the parts
-//     of the bar (on Linux only a Grid takes one). The buttons then draw their edges and marks on
-//     whole pixels themselves (RetroCaptionFace.cs). In the other themes only the tabs in the bar grow,
-//     and the bar with them. A theme change has to set all of it again.
+//   - The title bar grows with the app size as one piece, in every theme: its height, the icon, the
+//     title, the tabs, a search or address box and every button in it, all by BarScale, so nothing in
+//     it has another size than its neighbors or the page. TitleBarSize.Grow does all of it in one call,
+//     and in 98SE it makes the buttons fill the bar too. They draw their edges and marks on whole
+//     pixels themselves (RetroCaptionFace.cs). A theme change has to call it again.
 //
 // ---- Wiring it up -------------------------------------------------------------------------
 //   1. Copy this file unchanged. The namespace is shared on purpose, like TabTuck, and nothing in
@@ -90,8 +89,8 @@ namespace KillerFamily.Windowing
         /// <summary>How tall a tab is in a title bar of this height.</summary>
         public static double Height(double titleBar) => Math.Max(0, titleBar - Clear);
 
-        /// <summary>The size of what rides in the title bar at this app size. In 98SE that is all of the bar, its name and
-        /// its buttons too, and in the other themes the tabs.</summary>
+        /// <summary>The size of the title bar and everything in it at this app size: the icon, the name, the tabs and the
+        /// buttons.</summary>
         /// <param name="classic">98SE. It has the same answer at the moment, and every bar says which one it is.</param>
         public static double BarScale(double appSize, bool classic) => appSize > 0 ? appSize : 1;
 
