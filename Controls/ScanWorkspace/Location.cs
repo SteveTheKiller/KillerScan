@@ -94,6 +94,7 @@ namespace KillerScan.Controls
                 {
                     var confirm = new ConfirmDialog(Loc("Str_Loc_DiscardTitle"), message, Loc("Str_Loc_DiscardConfirm"), Loc("Str_Btn_Cancel"))
                         { Owner = Window.GetWindow(this) };
+                    confirm.Destructive();
                     confirm.ShowDialog();
                     discard = confirm.Confirmed;
                 }
@@ -673,6 +674,7 @@ namespace KillerScan.Controls
             string name = LocationService.Find(info.Id)?.Name ?? info.Name;
             var confirm = new ConfirmDialog(Loc("Str_Loc_DeleteTitle"), string.Format(Loc("Str_Loc_DeleteDetail"), name),
                 Loc("Str_Loc_DeleteButton"), Loc("Str_Btn_Cancel")) { Owner = Window.GetWindow(this) };
+            confirm.Destructive();
             confirm.ShowDialog();
             if (!confirm.Confirmed) return;
             bool deleted;

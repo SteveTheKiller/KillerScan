@@ -138,7 +138,7 @@
                     <Button x:Name="CancelButton" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="OkButton" Content="OK" Click="OK_Click" IsDefault="True"
-                            Style="{StaticResource OutlineButton}" MinWidth="86"/>
+                            Style="{StaticResource PrimaryButton}" MinWidth="86"/>
                 </StackPanel>
             </Grid>
         </Grid>

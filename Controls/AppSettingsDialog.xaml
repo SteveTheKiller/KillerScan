@@ -179,7 +179,7 @@
                          the column's foot, so it lines up with the bottom of the left column; if the rows
                          above ever outgrow that column, the window grows instead of overlapping them. -->
                     <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,8,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
-                            Style="{StaticResource OutlineButton}" IsDefault="True" IsCancel="True"
+                            Style="{StaticResource PrimaryButton}" IsDefault="True" IsCancel="True"
                             MinWidth="80" HorizontalAlignment="Right"/>
                 </DockPanel>
                 </Grid>

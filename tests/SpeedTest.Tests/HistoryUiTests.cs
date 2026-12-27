@@ -784,6 +784,17 @@ internal static partial class HistoryUiTests
         // A floor against an accidentally truncated catalog. The Profiles and toolbar-style rows left
         // with those features on 2026-10-26, so it sits below the count from before then.
         Require(rows.Length >= 60, "The list and map include the added contextual shortcuts: " + rows.Length + ".");
+        // One layer button is on, the layer the map shows, and a second click on it leaves it on.
+        var layers = ((System.Collections.IDictionary)typeof(MainWindow).GetField("_kbLayerBtns", Instance)!.GetValue(window)!).Values
+            .OfType<System.Windows.Controls.Primitives.ToggleButton>().ToArray();
+        Require(layers.Length == 6 && layers[0].IsChecked == true && layers.Count(b => b.IsChecked == true) == 1,
+            "The keyboard map opens with its first layer button on.");
+        for (int click = 1; click <= 2; click++)
+        {
+            layers[2].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Require(layers[2].IsChecked == true && layers.Count(b => b.IsChecked == true) == 1,
+                "Click " + click + " on a layer button shows that layer and leaves only its button on.");
+        }
     }
 
     private static void CheckHistorySettingsMenu(MainWindow window, Application app, string output)
@@ -834,6 +845,8 @@ internal static partial class HistoryUiTests
         var confirmation = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, null)!;
         Require(((TextBlock)confirmation.FindName("DetailText")).Text == string.Format((string)app.FindResource("Str_History_RemoveConfirm"), 7),
             "The actual removal dialog names its deletion count and permanent effect.");
+        Require(((Button)confirmation.FindName("OkButton")).TryFindResource("OutlineTextBrush") is SolidColorBrush words
+            && words.Color == ((SolidColorBrush)app.FindResource("DangerRed")).Color, "The removal dialog's Delete is red.");
         ((UIElement)confirmation.FindName("RootBorder")).Opacity = 1;
         var surface = (FrameworkElement)confirmation.Content;
         surface.Measure(new Size(400, double.PositiveInfinity));

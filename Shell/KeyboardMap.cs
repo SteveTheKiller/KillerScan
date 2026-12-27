@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
@@ -16,7 +17,7 @@ namespace KillerScan.Shell
         private KbLayer _kbLayer = KbLayer.Base;
         private bool _kbHooked;
         private readonly Dictionary<string, (Border Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
-        private readonly Dictionary<KbLayer, Button> _kbLayerBtns = [];
+        private readonly Dictionary<KbLayer, ToggleButton> _kbLayerBtns = [];
 
         private static readonly (KbLayer Layer, string Caption)[] KbLayerTabs =
         [
@@ -167,15 +168,14 @@ namespace KillerScan.Shell
             var tabRow = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 10) };
             foreach (var (layer, caption) in KbLayerTabs)
             {
-                var b = new Button
+                var b = new ToggleButton
                 {
                     Content = layer == KbLayer.Base ? Loc("Str_KS_Base") : caption,
                     FontSize = 11,
                     Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 0, 8, 0),
                 };
-                // The family's own outline button rather than WPF's default chrome, which would
-                // put a Windows-styled button on a themed card and ignore 98SE entirely.
-                b.SetResourceReference(StyleProperty, "OutlineButton");
+                // The kit's gray button that stays on or off, with 98SE's raised and sunken edge.
+                b.SetResourceReference(StyleProperty, "SurfaceToggle");
                 var l = layer;
                 b.Click += (_, _2) => SetKbLayer(l);
                 _kbLayerBtns[layer] = b;
@@ -300,11 +300,7 @@ namespace KillerScan.Shell
                 if (_kbKeys.TryGetValue(m, out var vis))
                     vis.Cap.SetResourceReference(Border.BorderBrushProperty,
                         System.Array.IndexOf(KbLayerMods[layer], m) >= 0 ? "PrimaryBrush" : "CardBorderBrush");
-            foreach (var kv in _kbLayerBtns)
-            {
-                kv.Value.SetResourceReference(ForegroundProperty, kv.Key == layer ? "PrimaryBrush" : "MutedTextBrush");
-                kv.Value.SetResourceReference(Control.BorderBrushProperty, kv.Key == layer ? "PrimaryBrush" : "CardBorderBrush");
-            }
+            foreach (var kv in _kbLayerBtns) kv.Value.IsChecked = kv.Key == layer;
         }
 
         /// <summary>Maps the live modifier state to a layer while the map shows, so holding a

@@ -82,6 +82,7 @@ namespace KillerScan.Shell
             if (owner != null) dialog.Owner = owner;
             dialog.OkButton.Width = double.NaN;
             dialog.OkButton.MinWidth = 80;
+            dialog.Destructive();
             return dialog;
         }
 
