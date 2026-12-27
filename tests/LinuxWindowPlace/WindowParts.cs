@@ -12,6 +12,7 @@ using Avalonia.VisualTree;
 using KillerScan.Controls;
 using KillerScan.Engine;
 using KillerScan.Services;
+using Cursors = KillerFamily.Compat.Cursors;
 using MainWindow = KillerScan.Shell.MainWindow;
 
 // Parts of the Linux window that once differed from the Windows one, each checked on the real window.
@@ -29,6 +30,7 @@ internal static class WindowParts
         MenuKeysOpenTheCard(window);
         Close(window);
         ClosedWindowKeepsItsPlace();
+        EdgesSizeTheWindow();
         SecondClickClosesTheMenu();
         TerminalLoadsOnlyItsFonts();
         RailHidesAndComesBack();
@@ -52,6 +54,47 @@ internal static class WindowParts
     {
         window.Close();
         Program.Wait(200);
+    }
+
+    // Every edge and corner sizes the window and shows its arrows, in both reading directions. The grip pulls the corner it stands in.
+    private static void EdgesSizeTheWindow()
+    {
+        var window = Open(1000, 700);
+        foreach (var language in new[] { Locale.EnUS, Locale.FaIR })
+        {
+            LocaleManager.Apply(language);
+            Program.Wait(1200);
+            string there = language == Locale.EnUS ? "" : ", in Persian";
+            double w = window.Bounds.Width, h = window.Bounds.Height;
+            foreach (var (what, at, arrows) in new[]
+            {
+                ("left edge", new Point(2, 300), Cursors.SizeWE), ("right edge", new Point(w - 2, 300), Cursors.SizeWE),
+                ("top edge", new Point(w / 2, 1), Cursors.SizeNS), ("bottom edge", new Point(w / 2, h - 2), Cursors.SizeNS),
+                ("top left corner", new Point(1, 1), Cursors.SizeNWSE), ("top right corner", new Point(w - 1, 1), Cursors.SizeNESW),
+                ("bottom left corner", new Point(2, h - 2), Cursors.SizeNESW), ("bottom right corner", new Point(w - 2, h - 2), Cursors.SizeNWSE),
+            })
+            {
+                window.MouseMove(at);
+                Program.Check($"the {what} sizes the window{there}", window.Cursor == arrows, $"the pointer is {window.Cursor?.ToString() ?? "the usual arrow"}");
+            }
+            window.MouseMove(new Point(w / 2, h / 2));
+            Program.Check($"the middle of the window doesn't size it{there}", window.Cursor == null, $"the pointer is {window.Cursor}");
+
+            // The inner part of the grip lies past the edge, so there it answers for itself.
+            var grip = window.FindControl<Canvas>("ResizeGripDots")!;
+            var inner = grip.TranslatePoint(new Point(3, 3), window)!.Value;
+            window.MouseMove(inner);
+            bool left = inner.X < w / 2;
+            Program.Check($"the grip pulls its own corner{there}", left == (language == Locale.FaIR) && grip.Cursor == (left ? Cursors.SizeNESW : Cursors.SizeNWSE),
+                $"it stands {(left ? "left" : "right")} at {inner}, its pointer is {grip.Cursor}");
+        }
+        // A maximized window has no edges to pull.
+        LocaleManager.Apply(Locale.EnUS);
+        window.WindowState = WindowState.Maximized;
+        Program.Wait(400);
+        window.MouseMove(new Point(2, 300));
+        Program.Check("a maximized window's edge doesn't size it", window.Cursor == null, $"the pointer is {window.Cursor}");
+        Close(window);
     }
 
     // Autohide rail: the window opens without its icons, and they come over the results when the mouse rests at that edge.

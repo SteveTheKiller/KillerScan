@@ -28,6 +28,10 @@ public partial class MainWindow
             else BeginMoveDrag(e);
         };
         InitializeSystemMenu();
+        // The edges size the window, as wide as in MainWindow.xaml, whose own line for it isn't translated.
+        System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome { ResizeBorderThickness = new Thickness(8) });
+        // Read on every hover, so the arrows follow a language switch.
+        ResizeGripDots.PointerEntered += (_, _) => ResizeGripDots.Cursor = GripCorner == WindowEdge.SouthWest ? Cursors.SizeNESW : Cursors.SizeNWSE;
         Loaded += (_, _) =>
         {
             Report();
@@ -73,8 +77,10 @@ public partial class MainWindow
     {
         if (WindowState != WindowState.Normal || e.Pressed == null) return;
         e.Handled = true;
-        BeginResizeDrag(WindowEdge.SouthEast, e.Pressed);
+        BeginResizeDrag(GripCorner, e.Pressed);
     }
+    // In a language that reads right to left the grip stands in the bottom left corner.
+    private WindowEdge GripCorner => ResizeGripDots.FlowDirection == FlowDirection.RightToLeft ? WindowEdge.SouthWest : WindowEdge.SouthEast;
     private ColumnDefinition SidebarCol => ScaleHost.ColumnDefinitions.First(column => !column.Width.IsStar);   // it changes ends with the sidebar
     private void FadeInContent() => StartupFade.In(RootGrid);
     private void ApplyGrainTexture() => GrainTexture.Apply(this, "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush");
