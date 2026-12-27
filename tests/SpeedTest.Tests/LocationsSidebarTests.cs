@@ -58,6 +58,43 @@ internal static class LocationsSidebarTests
         Console.WriteLine("PASS: the Locations sidebar lists, marks and opens Locations.");
     }
 
+    // Another list fades in while the panel stays open. Closing the panel in between, before or after the fade ends, must not leave the wrong list or an empty one.
+    internal static void RunSwitching(MainWindow window)
+    {
+        var history = (ListBox)window.FindName("HistoryList");
+        var locations = (ListBox)window.FindName("LocationsList");
+        var wrong = new System.Collections.Generic.List<string>();
+        void Press(string button) => ((Button)window.FindName(button)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        void Shows(ListBox list, string when)
+        {
+            RealAppHost.Pump(1000);
+            var other = list == history ? locations : history;
+            if (!list.IsVisible || list.Opacity != 1 || other.IsVisible)
+                wrong.Add($"{when}: {list.Name} is {(list.IsVisible ? "there" : "hidden")} at opacity {list.Opacity:0.##} and {other.Name} is {(other.IsVisible ? "there" : "hidden")}.");
+        }
+
+        Require(KillerScan.Controls.Anim.Enabled, "The fades are on.");
+        if (!history.IsVisible) Press("HistoryButton");
+        Shows(history, "History opened");
+        Press("LocationsButton");
+        Shows(locations, "Locations opened over it");
+        Press("SidebarToggleBtn");
+        RealAppHost.Pump(1000);
+        Require(!locations.IsVisible, "The arrow closes the panel.");
+        Press("HistoryButton");
+        Shows(history, "The panel closed and opened with History");
+
+        Press("LocationsButton");
+        Press("SidebarToggleBtn");
+        Press("HistoryButton");
+        Shows(history, "All of that within one fade");
+        Press("LocationsButton");
+        Press("HistoryButton");
+        Shows(history, "Locations and straight back");
+        Require(wrong.Count == 0, string.Join(" ", wrong));
+        Console.WriteLine("PASS: the sidebar shows the list its heading names.");
+    }
+
     private static void CheckDemoLocations()
     {
         DemoData.Enabled = true;

@@ -230,12 +230,15 @@ namespace KillerScan.Shell
             if (!fade)
             {
                 outgoing.Visibility = Visibility.Collapsed;
+                // A list that faded out before is still held at 0 by that fade.
+                incoming.BeginAnimation(OpacityProperty, null);
                 incoming.Opacity = 1;
                 incoming.Visibility = Visibility.Visible;
                 return;
             }
             Anim.FadeOut(outgoing, () =>
             {
+                if (_sidebarSection != section) return;   // another list was asked for meanwhile
                 outgoing.Visibility = Visibility.Collapsed;
                 incoming.Visibility = Visibility.Visible;
                 Anim.FadeIn(incoming);
