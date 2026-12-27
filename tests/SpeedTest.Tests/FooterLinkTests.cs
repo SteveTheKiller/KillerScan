@@ -77,10 +77,12 @@ internal static class FooterLinkTests
         }
 
         int installDialogs = 0;
+        var seen = new HashSet<ConfirmDialog>();
         var closer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(50) };
         closer.Tick += (_, _) =>
         {
-            foreach (var dialog in Application.Current.Windows.OfType<ConfirmDialog>().ToList()) { installDialogs++; dialog.Close(); }
+            // A prompt that was told to close stays for as long as it fades out, so each one counts once.
+            foreach (var dialog in Application.Current.Windows.OfType<ConfirmDialog>().Where(seen.Add).ToList()) { installDialogs++; dialog.Close(); }
         };
         closer.Start();
 

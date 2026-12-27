@@ -845,8 +845,15 @@ internal static partial class HistoryUiTests
         var confirmation = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, null)!;
         Require(((TextBlock)confirmation.FindName("DetailText")).Text == string.Format((string)app.FindResource("Str_History_RemoveConfirm"), 7),
             "The actual removal dialog names its deletion count and permanent effect.");
-        Require(((Button)confirmation.FindName("OkButton")).TryFindResource("OutlineTextBrush") is SolidColorBrush words
-            && words.Color == ((SolidColorBrush)app.FindResource("DangerRed")).Color, "The removal dialog's Delete is red.");
+        // 98SE keeps the gray button and has red words on it. Every other theme fills the button.
+        string redPart = confirmation.TryFindResource("UseDialogCaption") is true ? "OutlineTextBrush" : "PrimaryButtonFaceBrush";
+        var delete = ((Button)confirmation.FindName("OkButton")).TryFindResource(redPart) switch
+        {
+            SolidColorBrush plain => plain.Color,
+            GradientBrush shaded => shaded.GradientStops[0].Color,
+            _ => Colors.Transparent,
+        };
+        Require(delete.R > 2 * delete.G && delete.R > 2 * delete.B, $"The removal dialog's Delete is red, not {delete}.");
         Require(((Button)confirmation.FindName("CancelButton")).IsDefault && !((Button)confirmation.FindName("OkButton")).IsDefault,
             "Enter answers Cancel, because pruned scans can't be brought back.");
         ((UIElement)confirmation.FindName("RootBorder")).Opacity = 1;
