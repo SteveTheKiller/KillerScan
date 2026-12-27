@@ -93,6 +93,8 @@ internal static class RealAppHost
             }
         });
         thread.SetApartmentState(ApartmentState.STA);
+        // A hung app must not keep the test alive after the limit below has failed it.
+        thread.IsBackground = true;
         thread.Start();
         if (!thread.Join(TimeSpan.FromMinutes(minutes))) throw new TimeoutException($"The real app checks did not finish within {minutes} minutes.");
         if (failure != null) throw new InvalidOperationException("Real app check failed.", failure);
