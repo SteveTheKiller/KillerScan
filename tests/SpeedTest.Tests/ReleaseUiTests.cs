@@ -179,12 +179,15 @@ internal static class ReleaseUiTests
             Math.Abs(captionBox.Top + captionBox.Bottom - caption) < 1.1,
             "98SE has a 27px caption with 16 by 14 caption buttons in the middle of it: caption "
                 + caption + ", button " + captionBox.Top + " to " + captionBox.Bottom + ", width " + captionBox.Width + ".");
-        Require(maximize.Content is FrameworkElement, "98SE caption buttons use the established drawn classic glyphs, not modern font glyphs.");
-        Require(((UIElement)_window.FindName("ClassicMinimizeGlyph")).Visibility == Visibility.Visible &&
-            ((UIElement)_window.FindName("ClassicMaximizeGlyph")).Visibility == Visibility.Visible &&
-            ((UIElement)_window.FindName("ClassicCloseGlyph")).Visibility == Visibility.Visible &&
-            ((UIElement)_window.FindName("MaximizeGlyph")).Visibility == Visibility.Collapsed,
-            "98SE displays its drawn minimize, maximize and close symbols and hides modern glyphs.");
+        foreach (string name in new[] { "MinimizeGlyph", "MaximizeGlyph", "CloseGlyph" })
+        {
+            DependencyObject at = (DependencyObject)_window.FindName(name);
+            while (at is not System.Windows.Controls.ContentPresenter) at = System.Windows.Media.VisualTreeHelper.GetParent(at);
+            var glyph = (UIElement)at;
+            while (at is not System.Windows.Controls.Button) at = System.Windows.Media.VisualTreeHelper.GetParent(at);
+            Require((glyph.Opacity == 0 || !glyph.IsVisible) &&AppDoors.Descendants(at).OfType<KillerScan.Controls.RetroCaptionFace>().Any(face => face.IsVisible),
+                "98SE draws Windows 98's mark in place of the modern " + name + ".");
+        }
     }
 
     // Alt+Shift+G turns Film Grain off; then no tiled grain layer may draw on any scan view. It goes back on after.

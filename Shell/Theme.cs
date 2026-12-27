@@ -536,14 +536,8 @@ namespace KillerScan.Shell
         private void UpdateCaptionGlyphs()
         {
             if (MaximizeGlyph == null) return;
-            bool classic = ThemeManager.Current == Services.Theme.SE98;
-            bool restored = WindowState == WindowState.Maximized;
-            MaximizeGlyph.Text = ((char)(restored ? 0xE923 : 0xE922)).ToString();
-            foreach (var glyph in new UIElement[] { MinimizeGlyph, MaximizeGlyph, CloseGlyph })
-                glyph.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
-            ClassicMinimizeGlyph.Visibility = ClassicCloseGlyph.Visibility = classic ? Visibility.Visible : Visibility.Collapsed;
-            ClassicMaximizeGlyph.Visibility = classic && !restored ? Visibility.Visible : Visibility.Collapsed;
-            ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;
+            // On 98SE the kit reads the glyph and draws Windows 98's mark in its place (Controls/RetroCaptionFace.cs).
+            MaximizeGlyph.Text = ((char)(WindowState == WindowState.Maximized ? 0xE923 : 0xE922)).ToString();
         }
 
         // KillerShell's accent pills: AccentDot borders (AccentSwatchCornerRadius) stretched down
