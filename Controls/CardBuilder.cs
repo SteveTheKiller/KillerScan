@@ -134,7 +134,7 @@ namespace KillerFamily.Controls
     /// <summary>
     /// An icon the kit draws because the icon font has none like it, 16 by 16 like the glyphs beside it. It is worked out in
     /// the screen's own pixels at every scale, so its straight lines are never blurred and are as thick as a glyph's. On a
-    /// card tile set CardTile.Drawing. As a menu row's icon, put one in MenuItem.Icon: it has the color of the text around it
+    /// card tile set CardTile.Drawing. In XAML use DrawnIconHolder. As a menu row's icon, put one in MenuItem.Icon: it has the color of the text around it
     /// until BorderBrush says another.
     /// </summary>
     public sealed class DrawnIcon : BorderBase
@@ -398,6 +398,16 @@ namespace KillerFamily.Controls
                         Layer(() => Figure(turn(shaft, line), turn(shaft + line, line), turn(shaft + line, foot), turn(shaft, foot)));
                     }
                 }
+                else if (_drawing == IconDrawing.ZippedFolder && box < 16)
+                {
+                    // Too few pixels for a pull and a tab: they would fill, and the folder would be darker than the icons beside it.
+                    int edge = Whole(2), end = Whole(13), teeth = Whole(5.5);
+                    Block(edge, 0, end - edge + line, line);
+                    Block(edge, line, line, box - 2 * line);
+                    Block(end, line, line, box - 2 * line);
+                    Block(edge, box - line, end - edge + line, line);
+                    for (int n = 0; (n + 2) * line <= box - line; n++) Block(teeth + n % 2 * line, (n + 1) * line, line, line);
+                }
                 else if (_drawing == IconDrawing.ZippedFolder)
                 {
                     int left2 = Whole(2), tab = Whole(12), right = Whole(15), hang = Whole(5), wall = tab + (right - tab - line) / 2, teeth = Whole(5), pull = Whole(4);
@@ -559,6 +569,34 @@ namespace KillerFamily.Controls
 #if NET48 || WINDOWS
         private static readonly GuidelineSet NoGuides = (GuidelineSet)new GuidelineSet().GetAsFrozen();
 #endif
+    }
+
+    /// <summary>
+    /// A DrawnIcon that can be written in XAML: &lt;kit:DrawnIconHolder Drawing="EyeOff" Size="14"/&gt;. It has the color of the
+    /// text around it, and no margin or alignment of its own, so a style can give it the place of the glyphs beside it.
+    /// </summary>
+    public sealed class DrawnIconHolder : Decorator
+    {
+        public static readonly DependencyProperty DrawingProperty = DependencyProperty.Register(
+            nameof(Drawing), typeof(IconDrawing), typeof(DrawnIconHolder), new PropertyMetadata(IconDrawing.None, (on, _) => ((DrawnIconHolder)on).Fill()));
+
+        /// <summary>How wide and high the icon is, like a glyph's font size.</summary>
+        public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
+            nameof(Size), typeof(double), typeof(DrawnIconHolder), new PropertyMetadata(16.0, (on, _) => ((DrawnIconHolder)on).Fill()));
+
+        public IconDrawing Drawing
+        {
+            get => (IconDrawing)GetValue(DrawingProperty)!;
+            set => SetValue(DrawingProperty, value);
+        }
+
+        public double Size
+        {
+            get => (double)GetValue(SizeProperty)!;
+            set => SetValue(SizeProperty, value);
+        }
+
+        private void Fill() => Child = Drawing == IconDrawing.None ? null : new DrawnIcon(Drawing, Size);
     }
 
     /// <summary>
