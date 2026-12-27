@@ -58,7 +58,7 @@ namespace KillerScan.Controls
             // column is on show, Reset width once this one was resized, Reset columns once anything moved.
             var tiles = new List<CardTile>();
             if (key != null && shown > 1)
-                tiles.Add(new CardTile("", Loc("Str_ColCard_Hide"), null, () => SetColumnShown(column!, false)) { Id = "HideColumn" });
+                tiles.Add(new CardTile("", Loc("Str_ColCard_Hide"), null, () => SetColumnShown(column!, false)) { Id = "HideColumn", Drawing = IconDrawing.EyeOff });
             if (key != null && WidthChanged(key))
                 tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth" });
             if (LayoutChanged())
