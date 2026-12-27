@@ -93,7 +93,7 @@ namespace KillerScan.Controls
                 Tile("Rescan", "", Loc(count > 1 ? "Str_Ctx_RescanMany" : "Str_Ctx_RescanOne"), "Ctrl+R",
                     () => Run(RescanSelected_Click), count > 0 && _rescanCts == null && _active.Cts == null),
                 Tile("Rename", "\uE8AC", Loc("Str_Rename_Title"), "F2", () => Run(RenameDevice_Click), one, Loc("Str_Card_Rename")),
-                Tile("ClearName", "", Loc("Str_Rename_Clear"), "Ctrl+Alt+N", () => Run(ClearDeviceName_Click), named),
+                Tile("ClearName", "", Loc("Str_Rename_Clear"), "Ctrl+Alt+N", () => Run(ClearDeviceName_Click), named) with { Glyph = "\uE75C" },
             };
             var type = new List<CardTile>
             {
@@ -102,7 +102,7 @@ namespace KillerScan.Controls
                     with { Glyph = "", Checked = trusted, GlyphColor = trusted ? ApprovedLight : UnapprovedLight },
                 ScanCards.Flyout("", Loc("Str_Ctx_SetType"), null, [], one)
                     with { Id = "SetType", Mirror = true, Enabled = one, Flyout = null, FlyoutTiles = [TypeTiles(device)] },
-                Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Mirror = true },
+                Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Glyph = "\uE75C", Mirror = true },
             };
             var why = new List<CardTile> { Tile("WhyType", "", Loc("Str_Rec_Menu"), "Ctrl+I", () => Run(WhyType_Click), one) };
             // A clear tile with nothing to clear is left off the card, not shown faded (Steve 2026-11-29).
