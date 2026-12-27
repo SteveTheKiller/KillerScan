@@ -828,9 +828,14 @@ namespace KillerScan.Controls
                 double dark = Darkness(out_ - 0.5) * strength;
                 double alpha = 1 - (1 - dark) / (1 - beyond);
                 beyond = dark;
-                // Toward its foot it fades, where the pane's own shadow takes over.
-                var ink = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(0, tab.Top + (end - tab.Top) / 3), EndPoint = GradientPoint.Px(0, end) };
-                ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(255 * alpha), 0, 0, 0), 0));
+                // Beside the tab only: it sets in along the corners, so none lies above the tab and nothing is cut straight where
+                // a strip ends level with it. Toward its foot it fades, where the pane's own shadow takes over.
+                var ink = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(0, tab.Top), EndPoint = GradientPoint.Px(0, end) };
+                Color plain = Color.FromArgb((byte)Math.Round(255 * alpha), 0, 0, 0);
+                double set = Math.Min(0.5, Math.Max(8, Math.Max(left, right)) / (end - tab.Top));
+                ink.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 0));
+                ink.GradientStops.Add(new GradientStop(plain, set));
+                ink.GradientStops.Add(new GradientStop(plain, Math.Max(set, 1.0 / 3)));
                 ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(56 * alpha), 0, 0, 0), 1));
                 ink.Freeze();
                 dc.DrawGeometry(null, new Pen(ink, 2 * out_) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, outline);
