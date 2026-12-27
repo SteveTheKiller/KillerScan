@@ -88,6 +88,15 @@ namespace KillerFamily.Controls
         ZippedFolder,
         /// <summary>Text with a line through it.</summary>
         Strikethrough,
+        /// <summary>Groups of notes: a stack of notes.</summary>
+        Groups,
+        /// <summary>Where groups are managed: the stack of notes with a pencil.</summary>
+        GroupsEdit,
+        /// <summary>Line numbers: a 1 and a 2 in a gutter, and lines of text beside it.</summary>
+        LineNumbers,
+        /// <summary>Copy a link: the Copy icon's two pages with a chain in front. On 16 of the screen's pixels or fewer the chain
+        /// would be a smudge, so there it is the two pages alone.</summary>
+        CopyLink,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -424,6 +433,80 @@ namespace KillerFamily.Controls
                     Layer(() => Block(stem, Whole(1), line, foot - Whole(1)));
                     Layer(() => Block(0, struck, box, line));
                 }
+                else if (_drawing is IconDrawing.Groups or IconDrawing.GroupsEdit)
+                {
+                    // The edges of two notes behind a third, which has writing on it. For the pencil the note stops short at its lower right.
+                    bool edit = _drawing == IconDrawing.GroupsEdit;
+                    int near = Whole(7), head = Whole(5), foot = Whole(15), rest = foot - head;
+                    if (!edit)
+                    {
+                        Block(0, head, box, rest);
+                        Block(line, head + line, box - 2 * line, rest - 2 * line);
+                    }
+                    else
+                    {
+                        Block(0, head, box, line);
+                        Block(0, head + line, line, rest - line);
+                        Block(line, foot - line, near - line, line);
+                        Block(box - line, head + line, line, line);
+                    }
+                    Block(Whole(1), head - 2 * line, box - 2 * Whole(1), line);
+                    Block(Whole(3), head - 4 * line, box - 2 * Whole(3), line);
+                    int free = (rest - 4 * line) / 3;   // above, between and below the two lines of writing
+                    Block(Whole(3), head + line + free, edit ? Whole(5) : box - 2 * Whole(3), line);
+                    Block(Whole(3), foot - 2 * line - free, edit ? Whole(3) : Whole(6), line);
+                    if (edit)
+                    {
+                        into = others;
+                        double half = 1.35 * unit * Math.Sqrt(0.5);
+                        Point Pen(double across, double under, int side) => At(across * unit + side * half, under * unit + side * half);
+                        Figure(Pen(15, 8, -1), Pen(15, 8, 1), Pen(10.2, 12.8, 1), At(8.2 * unit, 14.8 * unit), Pen(10.2, 12.8, -1));
+                    }
+                }
+                else if (_drawing == IconDrawing.LineNumbers)
+                {
+                    // The numbers of the numbered list, a line down the page, and text of four lengths.
+                    int second = Whole(8), gutter = Whole(5), from = Whole(8);
+                    Figure(At(line, line), At(2 * line, line), At(2 * line, 5 * line), At(3 * line, 5 * line), At(3 * line, 6 * line), At(0, 6 * line),
+                        At(0, 5 * line), At(line, 5 * line), At(line, 3 * line), At(0, 3 * line), At(0, 2 * line), At(line, 2 * line));
+                    foreach (var (column, row, cells) in new[] { (0, 1, 2), (2, 2, 1), (1, 3, 1), (0, 4, 1), (0, 5, 3) }) Block(column * line, second + row * line, cells * line, line);
+                    Block(gutter, 0, line, box);
+                    foreach (var (under, shorter) in new[] { (2, 0), (5, 3), (10, 1), (13, 4) }) Block(from, Whole(under), box - from - (shorter == 0 ? 0 : Whole(shorter)), line);
+                }
+                else if (_drawing == IconDrawing.CopyLink)
+                {
+                    // The Copy glyph's two pages. The chain covers the lower part of the front one, and at 16 pixels or fewer there is none.
+                    bool chained = box > 16;
+                    // So many lines would be darker than the glyphs beside it if one and a half pixels became two.
+                    line = gap = Math.Max(1, (int)Math.Floor(unit + 0.49));
+                    int back = Whole(1), page = Whole(5), head = Whole(3), end = Whole(15), backFoot = Whole(13);
+                    int chain = box - Whole(10), deep = 2 * Whole(2.5) + line, chainTop = box - deep, stop = chained ? chainTop - gap : box, backEnd = chained ? Math.Min(page, chain - gap) : page;
+                    int wider = line > unit ? 1 : 0, fold = Whole(4) + wider;   // where a line is rounded up the folded corner would fill
+                    double slant = Math.Sqrt(2) * line, cut = 7.71 * unit - wider, corner = end - 3.29 * unit - wider;
+                    Figure(At(back, 0), At(cut, 0), At(cut + head, head), At(cut + head - slant, head), At(cut + line - slant, line), At(back + line, line),
+                        At(back + line, backFoot - line), At(backEnd, backFoot - line), At(backEnd, backFoot), At(back, backFoot));
+                    Figure(At(page, head), At(corner, head), At(end, head + end - corner), At(end, stop), At(end - line, stop), At(end - line, head + end - line - corner + slant),
+                        At(corner + line - slant, head + line), At(page + line, head + line), At(page + line, stop), At(page, stop));
+                    Layer(() => Block(end - fold, head + line, line, fold - line));
+                    Layer(() => Block(end - fold, head + fold - line, fold, line));
+                    if (!chained) Block(page + line, box - line, end - page - 2 * line, line);
+                    else
+                    {
+                        // Two links with round ends, open toward each other, and the bar that joins them.
+                        double round = deep / 2.0, middle = chainTop + round;
+                        int half = (box - chain - line) / 2;
+                        void Link(double edge, int way)
+                        {
+                            Point Bow(double turn, double far) => At(edge + way * (round - far * Math.Cos(turn)), middle + far * Math.Sin(turn));
+                            double Turn(int i) => (i / 12.0 - 1) * Math.PI / 2;
+                            Figure([At(edge + way * half, chainTop), .. Enumerable.Range(0, 25).Select(i => Bow(Turn(i), round)), At(edge + way * half, box), At(edge + way * half, box - line),
+                                .. Enumerable.Range(0, 25).Select(i => Bow(Turn(24 - i), round - line)), At(edge + way * half, chainTop + line)]);
+                        }
+                        Link(chain, 1);
+                        Link(box, -1);
+                        Block(chain + 2 * line, chainTop + (deep - line) / 2, box - chain - 4 * line, line);
+                    }
+                }
                 else if (_drawing == IconDrawing.MapBlocks)
                 {
                     int edge = Whole(1), foot = box - edge, wall = Whole(8), floor = Whole(7), inset = 2 * line;
@@ -459,7 +542,7 @@ namespace KillerFamily.Controls
                 bool pale = Pale(TryFindResource("TextBrush")) || Pale(ink);
                 drawingContext.DrawGeometry(new SolidColorBrush(pale ? Color.FromRgb(0xFF, 0x3B, 0x30) : Color.FromRgb(0xD4, 0, 0)), null, tinted);
             }
-            else if (_drawing is IconDrawing.Spelling or IconDrawing.Plug) drawingContext.DrawGeometry(ink, null, tinted);
+            else if (_drawing is IconDrawing.Spelling or IconDrawing.Plug or IconDrawing.GroupsEdit) drawingContext.DrawGeometry(ink, null, tinted);
             else if (_drawing == IconDrawing.MapBlocks)
             {
                 drawingContext.PushOpacity(0.43);

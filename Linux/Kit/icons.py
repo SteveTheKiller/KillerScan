@@ -453,6 +453,20 @@ G.update({0xED0E:noteplus,0xEC50:heldfolder,0xEC8F:upanddown,0xF158:cube,0xF19D:
 G.update({0xEC15:caster,0xE977:pcscreen,0xE770:laptop,0xF0B9:fivenet,0xE95E:heartbeat,0xE736:openbook,0xE777:backtostart,0xE9F9:barsheet,0xEBC6:laptopscreen,0xEDA8:waves})
 G.update({0xE77B:person1,0xECA5:tilewall,0xE90A:quoted,0xE73A:ticked,0xE902:people3,0xE90F:spanner,0xF570:nocolor,0xE9A6:wholeview,0xF12B:tabfolder,0xF3B1:leave,
  0xE8AB:swaparrows,0xF7ED:addwindow,0xE839:wiredscreen})
+def screenbrush(p):
+    rects(p,(0,256,128,1408),(128,256,1920,384),(1792,384,1920,1216),(128,1280,960,1408),(896,128,1024,256),(640,0,1280,128))
+    poly(p,[(868,1023)]+circ(1720,1592,200,135,-45)+[(1150,740)]); poly(p,[(1225,1198),(1326,1097)]+circ(1720,1592,72,-45,135),True); poly(p,[(1042,1015),(1143,914),(1235,1005),(1133,1107)],True)
+    poly(p,circ(896,768,256,-90,95)+bend((640,768),(640,640),(512,640))+[(256,640),(256,512)]); poly(p,circ(896,768,128,-90,180)+bend((768,768),(768,700),(734,640)),True)
+def braces(p):
+    for x,s in((1280,1),(768,-1)):
+        q=lambda cx,cy,a0,a1:poly(p,[(x+s*(a-1280),b) for a,b in circ(cx,cy,384,a0,a1)+circ(cx,cy,256,a1,a0)])
+        q(1280,1664,0,90); q(1920,1408,180,270); q(1920,768,90,180); q(1280,512,-90,0)
+        for y0,y1 in((1408,1664),(512,768)): rect(p,*sorted((x+s*256,x+s*384))[:1],y0,max(x+s*256,x+s*384),y1)
+def eraseall(p):
+    poly(p,[(1115,256),(1408,256),(1408,128),(453,128),(114,468),(64,592),(114,717),(1216,1818),(1946,1088)]); poly(p,[(1216,1638),(538,960),(1088,410),(1766,1088)],True)
+    poly(p,[(933,256),(998,320),(448,870),(206,627),(192,592),(206,557),(506,256)],True)
+    for x,y in[(1792,y) for y in(128,384,640,1408,1664)]+[(x,1920) for x in range(0,2048,256)]+[(0,y) for y in(896,1152,1408,1664)]+[(1536,128)]: rect(p,x,y,x+128,y+128)
+G.update({0xE771:screenbrush,0xE943:braces,0xED62:eraseall})
 fb=FontBuilder(U,isTTF=True); order=['.notdef']+['u%X'%c for c in G]; fb.setupGlyphOrder(order); fb.setupCharacterMap({c:'u%X'%c for c in G})
 gl={'.notdef':TTGlyphPen(None).glyph()}
 for c,f in G.items(): p=TTGlyphPen(None); f(p); gl['u%X'%c]=p.glyph()
