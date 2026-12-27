@@ -310,10 +310,9 @@ namespace KillerScan.Shell
             // With the tabs on top the shade is the tab's whole colour in the shadow, so it reaches into the feet's curves
             // like the grain and ink: stopping at the face left each foot light beside a dark tab, a square corner.
             tab.Shade.Margin = _tabsAtBottom ? new Thickness(-pad.Left, -pad.Top, -pad.Right, -pad.Bottom) : reach;
-            // Above the page the accent line runs along the tab's foot. Below it that is where tab and page meet, and
-            // nothing crosses that, so there the line runs along the tab's outer edge. The tab is drawn upside down there.
-            tab.AccentLine.VerticalAlignment = tab.HoverLine.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
-            tab.AccentLine.Margin = _tabsAtBottom ? new Thickness(10 - pad.Left, 1 - pad.Top, 10 - pad.Right, 0) : new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
+            // The accent line runs along the tab's foot, inside the tab, where it meets its page. A tab below the page is
+            // drawn upside down, so its foot is at the page there too.
+            tab.AccentLine.Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
             tab.Ink.Margin = reach;
             tab.HoverLine.Margin = tab.AccentLine.Margin;
         }

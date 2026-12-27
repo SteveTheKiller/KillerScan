@@ -39,6 +39,16 @@ internal static class BottomTabTests
                 }
             }
         }
+        AppDoors.Key(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift);
+        AppDoors.Theme(window, Theme.Dark);
+        foreach (double size in new[] { 1.0, 1.25 })
+        {
+            AppDoors.AppSize(window, size);
+            window.Width = 1000 * size;   // too narrow for the title bar, so the tabs stand on their page
+            AppDoors.Tab(window, "services");
+            RealAppHost.Pump(1200);
+            CheckOnTop(window, size, wrong);
+        }
         if (wrong.Count > 0) throw new InvalidOperationException(string.Join(" | ", wrong));
         Console.WriteLine("PASS: the open tab at the bottom is its page's own surface.");
     }
@@ -63,14 +73,24 @@ internal static class BottomTabTests
 
         // The tab between its icon and its name, from the join to just inside its foot.
         var clear = new Rect(at.Left + 38 * size, at.Top + 2, 16 * size, at.Height - 7 * size);
-        double face = Mean(shot, clear);
+        double face = Mean(shot, new Rect(clear.Left, clear.Top + 4 * size, clear.Width, clear.Height - 4 * size));   // below the accent line
         double apart = page.Min(p => Math.Abs(p - face));
         Console.WriteLine($"{where}: tab {face:0.0}, rows {string.Join(" and ", page.Select(p => p.ToString("0.0")))}.");
-        if (apart > 3.5)   // film grain alone moves it by two or so wrong.Add($"{where}: the open tab's face is {face:0.0} and its page is {page[0]:0.0} or {page[1]:0.0}");
+        // Film grain alone moves it by two or so.
+        if (apart > 3.5) wrong.Add($"{where}: the open tab's face is {face:0.0} and its page is {page[0]:0.0} or {page[1]:0.0}");
 
-        // Every line of the tab is as bright as the rest of it. A line across the join or a fade down the face isn't.
+        double[] glow = AccentRows(shot, at);
+        if (theme == Theme.Dark)
+        {
+            int line = Array.IndexOf(glow, glow.Max());
+            Console.WriteLine($"{where}: the accent line is {line} px under the join.");
+            if (glow.Max() < 20 || line > 3) wrong.Add($"{where}: the accent line is {line} px under the join, not on it");
+        }
+
+        // Every line of the tab is as bright as the rest of it, but for the accent line. A seam or a fade down the face isn't.
         for (int y = (int)Math.Ceiling(clear.Top); y < (int)clear.Bottom; y++)
         {
+            if (glow[Math.Min(glow.Length - 1, y - (int)Math.Round(at.Top))] > 8) continue;
             double line = Mean(shot, new Rect(at.Left + 34 * size, y, at.Width * 0.5 - 70 * size, 1));
             if (Math.Abs(line - face) > 9) { wrong.Add($"{where}: a line {y - at.Top:0} px under the join is {line:0.0} on a face of {face:0.0}"); break; }
         }
@@ -82,6 +102,28 @@ internal static class BottomTabTests
         if (Darkest(at.Right - 3, at.Right + 1) > 160) wrong.Add($"{where}: the open tab has no frame on its right");
         double foot = Enumerable.Range((int)at.Bottom - 4, 6).Min(y => Mean(shot, new Rect(at.Left + 20, y, 40, 1)));
         if (foot > 160) wrong.Add($"{where}: the open tab has no frame at its foot");
+    }
+
+    /// <summary>With the tabs on top the accent line runs along the open tab's foot, where it meets its page too.</summary>
+    private static void CheckOnTop(MainWindow window, double size, List<string> wrong)
+    {
+        var shot = RealAppHost.Capture(window);
+        var strip = (Panel)typeof(MainWindow).GetField("_viewTabStrip", Any)!.GetValue(window)!;
+        var tab = strip.Children.OfType<FrameworkElement>().Single(t => (string)t.Tag == "services");
+        double[] glow = AccentRows(shot, tab.TransformToAncestor(window).TransformBounds(new Rect(tab.RenderSize)));
+        int over = glow.Length - 1 - Array.IndexOf(glow, glow.Max());
+        Console.WriteLine($"Dark {size:P0}, tabs on top: the accent line is {over} px over the join.");
+        if (glow.Max() < 20 || over > 3) wrong.Add($"Dark {size:P0}, tabs on top: the accent line is {over} px over the join, not on it");
+    }
+
+    /// <summary>How orange each row of a tab is, beside its name. The tests run with the orange accent.</summary>
+    private static double[] AccentRows(BitmapSource shot, Rect tab)
+    {
+        double scale = shot.PixelWidth / shot.Width;
+        int x = (int)Math.Round((tab.Left + tab.Width * 0.3) * scale), y = (int)Math.Round(tab.Top * scale), w = (int)(12 * scale), h = (int)Math.Round(tab.Height * scale);
+        var pixels = new byte[w * h * 4];
+        new FormatConvertedBitmap(shot, PixelFormats.Bgra32, null, 0).CopyPixels(new Int32Rect(x, y, w, h), pixels, w * 4, 0);
+        return Enumerable.Range(0, h).Select(row => Enumerable.Range(0, w).Average(i => (double)pixels[(row * w + i) * 4 + 2] - pixels[(row * w + i) * 4])).ToArray();
     }
 
     /// <summary>The average brightness of a part of the picture, 0 to 255. A row's text is left out.</summary>
