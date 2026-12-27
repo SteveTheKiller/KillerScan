@@ -131,6 +131,69 @@ internal static class CardEditTests
         Console.WriteLine("PASS: a customizable card's drawer, Reset and X all work from the keyboard.");
     }
 
+    /// <summary>
+    /// Esc leaves editing and puts the card back as it was when the pencil opened it. The next Esc closes the card, as it
+    /// does on any card. The key goes to the card itself, so this needs no keyboard focus and runs on a hidden desktop.
+    /// </summary>
+    internal static void RunEscape()
+    {
+        // Closing the first pass's window would otherwise shut the test's app down before the second.
+        Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        foreach (string? before in new[] { null, "v2:find|copy|paste|delete/spare" })
+        {
+            string? saved = before;
+            var edit = new CardEdit(() => saved, value => saved = value) { DefaultHidden = t => t.Id == "spare", EditTip = EditTip, DoneTip = DoneTip, ResetTip = ResetTip };
+            var card = CardBuilder.Menu();
+            var host = new Border { Width = 640, Height = 420 };
+            var window = new Window { Content = host, Width = 800, Height = 600, Left = -20000, Top = -20000, ShowInTaskbar = false, WindowStyle = WindowStyle.None };
+            window.Show();
+            try
+            {
+                var strip = Build(card, edit);
+                card.PlacementTarget = host;
+                card.Placement = PlacementMode.Bottom;
+                card.IsOpen = true;
+                Pump();
+                var driver = Descendants(strip).Select(d => d.GetValue(CardBuilder.EditDriverProperty) as CardBuilder.EditDriver).First(d => d != null)!;
+                var order = driver.Order();
+                Descendants(strip).OfType<Button>().First(b => AutomationProperties.GetName(b) == EditTip).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Pump(400);
+                Require(CardBuilder.IsEditing(card), "The pencil opens editing.");
+
+                var copy = Descendants(strip).OfType<Button>().First(b => b.IsVisible && AutomationProperties.GetName(b) == "Copy");
+                var at = copy.PointToScreen(new Point(copy.ActualWidth / 2, copy.ActualHeight / 2));
+                Require(driver.Press(at), "The mouse takes hold of Copy.");
+                driver.Release(at);
+                Pump(400);
+                Require(saved != before && !driver.Order().Contains("copy"), $"A click hides Copy: {saved}.");
+
+                Escape(card);
+                Require(!CardBuilder.IsEditing(card), "Esc leaves editing.");
+                Require(card.IsOpen, "The first Esc leaves the card open.");
+                Require(saved == before, $"Esc saves nothing: {saved ?? "nothing"} instead of {before ?? "nothing"}.");
+                Require(driver.Order().SequenceEqual(order), $"The card is as it was: {string.Join(", ", driver.Order())}.");
+                Escape(card);
+                Require(!card.IsOpen, "The next Esc closes the card.");
+            }
+            finally
+            {
+                card.IsOpen = false;
+                card.StaysOpen = false;
+                window.Close();
+            }
+        }
+        Console.WriteLine("PASS: Esc leaves a card's editing without saving it, and closes the card after that.");
+    }
+
+    private static void Escape(ContextMenu card)
+    {
+        var source = PresentationSource.FromVisual(card)!;
+        var preview = new KeyEventArgs(Keyboard.PrimaryDevice, source, Environment.TickCount, Key.Escape) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+        card.RaiseEvent(preview);
+        if (!preview.Handled) card.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, Environment.TickCount, Key.Escape) { RoutedEvent = Keyboard.KeyDownEvent });
+        Pump(400);
+    }
+
     private static Border Build(ContextMenu card, CardEdit edit)
     {
         card.Items.Clear();

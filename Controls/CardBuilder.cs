@@ -1087,10 +1087,21 @@ namespace KillerFamily.Controls
 
             void ResetLayout() { order.Clear(); order.AddRange(defaultOrder); Persist(); Rebuild(); }
 
+            // What was saved when the pencil opened editing. Every move is saved as it is made, so Esc puts this back.
+            string? savedBefore = null;
+            void CancelEditing()
+            {
+                order.Clear();
+                order.AddRange(LoadOrder(savedBefore));
+                edit.Save(savedBefore);
+                SetEditing(false);
+            }
+
             void SetEditing(bool on, bool animate = true)
             {
                 EndDrag();
                 SetCursor(null);
+                if (on && !editing) savedBefore = edit.Load();
                 // Another grid on the card that is being edited ends first, since the card has one edit flag.
                 if (on)
                     foreach (var other in grids.Where(g => g.Key != edit.Key).Select(g => g.Value).ToList())
@@ -1099,7 +1110,7 @@ namespace KillerFamily.Controls
                 card.SetValue(IsEditingProperty, on);
                 card.StaysOpen = true;
                 lingering = !on;
-                // The pencil opens editing; while editing it steps aside and the drawer's X is the one way out.
+                // The pencil opens editing; while editing it steps aside, and the drawer's X or Esc is the way out.
                 pencil.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
                 HotDone(false);
                 Rebuild();
@@ -1541,8 +1552,17 @@ namespace KillerFamily.Controls
                         Aim(Ring()[0]);
                         e.Handled = true;
                     }
+                    // Editing leaves the card open until the next click, and WPF's own Esc stops at such a card.
+                    else if (e.Key == Key.Escape && lingering)
+                    {
+                        lingering = false;
+                        card.StaysOpen = false;
+                        card.IsOpen = false;
+                        e.Handled = true;
+                    }
                     return;
                 }
+                if (e.Key == Key.Escape) { CancelEditing(); FocusOn(pencil); e.Handled = true; return; }
                 if (e.Key == Key.Tab) { Step((Keyboard.Modifiers & ModifierKeys.Shift) != 0); e.Handled = true; return; }
                 // On a card tile the root's handler moves it; here only the drawer's spots, where the cursor is.
                 if (e.Key is not (Key.Enter or Key.Space) || cursor is null) return;
