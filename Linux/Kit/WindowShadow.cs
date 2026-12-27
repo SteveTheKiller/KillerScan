@@ -26,6 +26,8 @@ internal static class WindowShadow
                 new Avalonia.Styling.Setter(WindowDrawnDecorations.TemplateProperty, new Template()),
             },
         };
+        // Without the room, the window's edge was the end of everything in it. Grain that is wider than its footer would reach into the shadow.
+        window.ClipToBounds = true;
         // Not Full: with it, the desktop may put a title bar of its own on top. A window that fills the screen has no shadow.
         window.WindowDecorations = Avalonia.Controls.WindowDecorations.BorderOnly;
     }
