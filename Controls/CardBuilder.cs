@@ -58,6 +58,14 @@ namespace KillerFamily.Controls
         FlipVertical,
         /// <summary>Settings of something that is kept over time: the Settings gear with the History icon's hands in its middle.</summary>
         GearClock,
+        /// <summary>A numbered list, or line numbers: two lines that begin with a 1 and a 2.</summary>
+        NumberedLines,
+        /// <summary>A line that bends: an arc with a handle at both ends.</summary>
+        ArcLine,
+        /// <summary>Half a turn: a page whose letter stands on its head.</summary>
+        UpsideDown,
+        /// <summary>As wide as what is in it: an arrow both ways between two edges.</summary>
+        FitWidth,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -161,6 +169,10 @@ namespace KillerFamily.Controls
                     figures.BeginFigure(corners[0], true, true);
                     foreach (var corner in corners.Skip(1)) figures.LineTo(corner, false, false);
                 }
+                // A place in the icon's box, in pixels from its corner, and a rectangle there.
+                Point At(double across, double under) => new((Math.Round(x) + across - x) / unit, (Math.Round(y) + under - y) / unit);
+                void Block(double from, double under, double across, double tall) =>
+                    Figure(At(from, under), At(from + across, under), At(from + across, under + tall), At(from, under + tall));
                 if (_drawing == IconDrawing.GearClock)
                 {
                     // The gear is the Settings glyph's, in units of a sixteenth. Its second figure is the hole that leaves the outline.
@@ -175,9 +187,49 @@ namespace KillerFamily.Controls
                     Figure(Teeth(8.1, 5.94, 11.54, 19.8));
                     Figure(Teeth(7.12, 5.07, 7.1, 14.15));
                     // One hand up and one down to the right, as in the History icon. The upright one is on whole pixels.
-                    double handX = Math.Round(x) + Whole(8) - x, handY = Math.Round(y) + Whole(8) - y, reach = 2.85 * unit, bend = 0.29 * line, side = Math.Sqrt(0.5) * line;
-                    Point At(double across, double under) => new((handX + across) / unit, (handY + under) / unit);
-                    Figure(At(-line, -Whole(4)), At(0, -Whole(4)), At(0, bend), At(reach, bend + reach), At(reach - side, bend + reach + side), At(-line, bend + Math.Sqrt(2) * line - line));
+                    double reach = 2.85 * unit, bend = 0.29 * line, side = Math.Sqrt(0.5) * line;
+                    int axis = Whole(8);
+                    Figure(At(axis - line, axis - Whole(4)), At(axis, axis - Whole(4)), At(axis, axis + bend), At(axis + reach, axis + bend + reach), At(axis + reach - side, axis + bend + reach + side),
+                        At(axis - line, axis + bend + Math.Sqrt(2) * line - line));
+                }
+                else if (_drawing == IconDrawing.NumberedLines)
+                {
+                    // The numbers are made of squares as large as a line is thick, so they are sharp at every scale.
+                    int second = Whole(8), from = Whole(6);
+                    Figure(At(line, line), At(2 * line, line), At(2 * line, 5 * line), At(3 * line, 5 * line), At(3 * line, 6 * line), At(0, 6 * line),
+                        At(0, 5 * line), At(line, 5 * line), At(line, 3 * line), At(0, 3 * line), At(0, 2 * line), At(line, 2 * line));
+                    Block(from, 3 * line, box - from, line);
+                    foreach (var (column, row, cells) in new[] { (0, 1, 2), (2, 2, 1), (1, 3, 1), (0, 4, 1), (0, 5, 3) }) Block(column * line, second + row * line, cells * line, line);
+                    Block(from, second + 3 * line, box - from, line);
+                }
+                else if (_drawing == IconDrawing.ArcLine)
+                {
+                    int end = Whole(3), under = Whole(11), peak = Whole(3);
+                    double half = box / 2.0, reach = half - (end - line) / 2;
+                    Point Bow(double degrees, double thick) => At(half + (reach - thick) * Math.Cos(degrees * Math.PI / 180), under - (under - peak - thick) * Math.Sin(degrees * Math.PI / 180));
+                    Figure([.. Enumerable.Range(0, 37).Select(i => Bow(i * 5, 0)), .. Enumerable.Range(0, 37).Select(i => Bow(180 - i * 5, line))]);
+                    Block(0, under, end, end);
+                    Block(box - end, under, end, end);
+                }
+                else if (_drawing == IconDrawing.UpsideDown)
+                {
+                    int side = Whole(2), bar = Whole(6);
+                    double half = box / 2.0, high4 = 4 * unit, low = 11.6 * unit, tip = 10.1 * unit;
+                    Block(side, 0, box - 2 * side, box);
+                    Block(side + line, line, box - 2 * (side + line), box - 2 * line);
+                    // The letter, with the hole above its bar. In is how far a leg's inner edge is from the middle at a height.
+                    double In(double at) => 2.4 * unit * (tip - at) / (tip - high4);
+                    Figure(At(half - 3.6 * unit, high4), At(half - In(high4), high4), At(half - In(bar), bar), At(half + In(bar), bar), At(half + In(high4), high4), At(half + 3.6 * unit, high4),
+                        At(half + 0.6 * unit, low), At(half - 0.6 * unit, low));
+                    Figure(At(half - In(bar + line), bar + line), At(half + In(bar + line), bar + line), At(half, tip));
+                }
+                else if (_drawing == IconDrawing.FitWidth)
+                {
+                    int end = Whole(3), head = Whole(3), from = 2 * line, half = box / 2;
+                    Block(0, end, line, box - 2 * end);
+                    Block(box - line, end, line, box - 2 * end);
+                    Figure(At(from, half), At(from + head, half - head), At(from + head, half - line), At(box - from - head, half - line), At(box - from - head, half - head),
+                        At(box - from, half), At(box - from - head, half + head), At(box - from - head, half + line), At(from + head, half + line), At(from + head, half + head));
                 }
                 else
                 {
