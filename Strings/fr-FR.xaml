@@ -794,7 +794,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Base de données des fabricants</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Détection des commutateurs</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Communauté SNMP</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Les analyses complètes lisent les tables de ports des commutateurs avec cette communauté en lecture seule, pour que la carte de topologie montre à quel commutateur chaque appareil est branché.</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Lit les commutateurs administrables pour montrer sur quel port se trouve chaque appareil. Laissez public, sauf si vos commutateurs utilisent un autre mot.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Branché sur {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} n'est pas installé.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Aucun programme de terminal n'est installé.</sys:String>

@@ -794,7 +794,7 @@
     <sys:String x:Key="Str_Settings_VendorDb">厂商数据库</sys:String>
     <sys:String x:Key="Str_Settings_Switches">交换机发现</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 团体名</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">完整扫描使用此只读团体名读取交换机的端口表，让拓扑图显示每台设备连接在哪台交换机上。</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">读取网管型交换机，显示每台设备在哪个端口上。除非您的交换机使用其他名称，否则保留 public。</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">连接到 {0}，{1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">未安装 {0}。</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">未安装终端程序。</sys:String>

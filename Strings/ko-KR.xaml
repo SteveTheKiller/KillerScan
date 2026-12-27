@@ -837,7 +837,7 @@
     <sys:String x:Key="Str_Settings_VendorDb">제조업체 데이터베이스</sys:String>
     <sys:String x:Key="Str_Settings_Switches">스위치 검색</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP 커뮤니티</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">전체 스캔은 이 읽기 전용 커뮤니티로 스위치의 포트 표를 읽어, 토폴로지 맵에 각 장치가 연결된 스위치를 표시합니다.</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">관리형 스위치를 읽어 각 장치가 어느 포트에 있는지 보여 줍니다. 스위치에서 다른 단어를 쓰지 않는다면 public으로 두세요.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">연결 위치: {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0}이(가) 설치되어 있지 않습니다.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">설치된 터미널 프로그램이 없습니다.</sys:String>

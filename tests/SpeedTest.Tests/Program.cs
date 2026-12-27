@@ -164,6 +164,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--theme-dump" })) { HistoryUiTests.Isolated = ThemeDumpTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--stand-in-theme" })) { HistoryUiTests.Isolated = StandInThemeTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--bottom-tabs", "--demo" })) { RealAppHost.Run(BottomTabTests.Run, minutes: 9); return 0; }
+            if (args.SequenceEqual(new[] { "--switch-setting", "--demo" })) { RealAppHost.Run(SwitchSettingTests.Run, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--tab-names", "--demo" })) { RealAppHost.Run(TabNameTests.Run, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--animations", "--demo" })) { RealAppHost.Run(AnimationsTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--dialog-fade" })) { HistoryUiTests.Isolated = DialogFadeTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

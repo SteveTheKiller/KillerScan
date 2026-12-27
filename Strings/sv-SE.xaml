@@ -837,7 +837,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Tillverkardatabas</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Switchidentifiering</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-community</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Fullständiga genomsökningar läser switcharnas porttabeller med denna skrivskyddade community, så att topologikartan visar vilken switch varje enhet är ansluten till.</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Läser hanterade switchar för att visa vilken port varje enhet sitter på. Låt det stå public om inte dina switchar använder ett annat ord.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Ansluten till {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} är inte installerat.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Inget terminalprogram är installerat.</sys:String>

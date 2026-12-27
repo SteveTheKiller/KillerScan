@@ -794,7 +794,7 @@
     <sys:String x:Key="Str_Settings_VendorDb">প্রস্তুতকারক ডেটাবেস</sys:String>
     <sys:String x:Key="Str_Settings_Switches">সুইচ শনাক্তকরণ</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP কমিউনিটি</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">পূর্ণ স্ক্যান এই রিড-অনলি কমিউনিটি দিয়ে সুইচের পোর্ট টেবিল পড়ে, তাই টপোলজি মানচিত্রে দেখা যায় প্রতিটি ডিভাইস কোন সুইচে যুক্ত।</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">প্রতিটি ডিভাইস কোন পোর্টে আছে তা দেখাতে ম্যানেজড সুইচ পড়ে। আপনার সুইচে অন্য শব্দ না থাকলে public-ই রাখুন।</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">{0}-এ যুক্ত, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} ইনস্টল করা নেই।</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">কোনো টার্মিনাল প্রোগ্রাম ইনস্টল করা নেই।</sys:String>

@@ -39,6 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. The title bar keeps its size when you enlarge the app. Film Grain works in that theme too, on the white areas.
+- App Settings says what the SNMP community is for, under Switch discovery.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added

@@ -836,7 +836,7 @@
     <sys:String x:Key="Str_Settings_VendorDb">База виробників</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Виявлення комутаторів</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Спільнота SNMP</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Повне сканування читає таблиці портів комутаторів із цією спільнотою лише для читання, щоб карта топології показувала, до якого комутатора під’єднано кожен пристрій.</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Читає керовані комутатори, щоб показати, на якому порту кожен пристрій. Залиште public, якщо ваші комутатори не використовують інше слово.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Під’єднано до {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} не встановлено.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Не встановлено жодної програми термінала.</sys:String>

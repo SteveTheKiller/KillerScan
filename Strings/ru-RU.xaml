@@ -820,7 +820,7 @@
     <sys:String x:Key="Str_Settings_VendorDb">База производителей</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Обнаружение коммутаторов</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-сообщество</sys:String>
-    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Полное сканирование читает таблицы портов коммутаторов с этим сообществом только для чтения, чтобы карта топологии показывала, к какому коммутатору подключено каждое устройство.</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">Читает управляемые коммутаторы, чтобы показать, на каком порту каждое устройство. Оставьте public, если ваши коммутаторы не используют другое слово.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Подключено к {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} не установлен.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Не установлена ни одна программа терминала.</sys:String>
