@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -21,6 +22,7 @@ namespace KillerScan.Controls
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); };
             Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
             this.SetResourceReference(TabShade.StrengthProperty, "PaneShadowOpacity");
+            this.SetResourceReference(TabShade.StripProperty, "BackgroundBrush");
         }
 
         protected override void OnRender(DrawingContext drawingContext)
@@ -733,12 +735,30 @@ namespace KillerScan.Controls
     public sealed class TabShade : BorderBase
     {
         /// <summary>How far the shadow reaches.</summary>
-        public const int Reach = 8;
+        public const int Reach = 12;
 
         /// <summary>The theme's pane shadow, 0 for none.</summary>
         internal static readonly DependencyProperty StrengthProperty = DependencyProperty.RegisterAttached(
             "Strength", typeof(double), typeof(TabShade), new PropertyMetadata(0.0, (d, _) => (d as UIElement)?.InvalidateVisual()));
-        internal static double StrengthOf(DependencyObject tab) => tab.GetValue(StrengthProperty) is double strength ? strength : 0;
+        internal static double StrengthOf(DependencyObject tab) => tab.GetValue(StrengthProperty) is double strength ? strength * OnStrip(tab.GetValue(StripProperty) as Brush) : 0;
+
+        /// <summary>The window's own surface, which the shadow falls onto.</summary>
+        internal static readonly DependencyProperty StripProperty = DependencyProperty.RegisterAttached(
+            "Strip", typeof(Brush), typeof(TabShade), new PropertyMetadata(null, (d, _) => (d as UIElement)?.InvalidateVisual()));
+
+        /// <summary>A nearly black surface has little light to lose, so a shadow on it has to take more of it to be seen: up to
+        /// half as much again on the darkest themes, nothing extra from a middle gray on.</summary>
+        internal static double OnStrip(Brush? surface)
+        {
+            double light = surface switch
+            {
+                SolidColorBrush solid => Light(solid.Color),
+                LinearGradientBrush gradient when gradient.GradientStops.Count > 0 => gradient.GradientStops.Average(stop => Light(stop.Color)),
+                _ => 1
+            };
+            return 1 + 0.55 * Math.Max(0, Math.Min(1, (0.35 - light) / 0.2));
+        }
+        private static double Light(Color color) => (0.299 * color.R + 0.587 * color.G + 0.114 * color.B) / 255;
 
         /// <summary>How far above the tab's own foot the pane starts.</summary>
         public double Foot { get; set; } = 1;
@@ -747,6 +767,7 @@ namespace KillerScan.Controls
         {
             IsHitTestVisible = false;
             this.SetResourceReference(StrengthProperty, "PaneShadowOpacity");
+            this.SetResourceReference(StripProperty, "BackgroundBrush");
         }
 
         protected override void OnRender(DrawingContext drawingContext)
@@ -807,17 +828,18 @@ namespace KillerScan.Controls
                 double dark = Darkness(out_ - 0.5) * strength;
                 double alpha = 1 - (1 - dark) / (1 - beyond);
                 beyond = dark;
-                // Toward its foot it fades to half, where the pane's own shadow takes over.
-                var ink = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(0, end - Reach), EndPoint = GradientPoint.Px(0, end) };
+                // Toward its foot it fades, where the pane's own shadow takes over.
+                var ink = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(0, tab.Top + (end - tab.Top) / 3), EndPoint = GradientPoint.Px(0, end) };
                 ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(255 * alpha), 0, 0, 0), 0));
-                ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(127 * alpha), 0, 0, 0), 1));
+                ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(56 * alpha), 0, 0, 0), 1));
                 ink.Freeze();
                 dc.DrawGeometry(null, new Pen(ink, 2 * out_) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, outline);
             }
             dc.Pop();
         }
 
-        // Half of the shadow at the edge and next to nothing at Reach, as the pane's own blur falls off.
-        private static double Darkness(double distance) => 0.5 * Math.Exp(-distance * distance / 18) * (1 - distance / (2 * Reach));
+        // Nearly all of the shadow at the edge and next to nothing at Reach. A blur would only have half of it at the edge,
+        // which can't be seen on a dark strip.
+        private static double Darkness(double distance) => 0.9 * Math.Exp(-distance * distance / 45) * (1 - distance / (2 * Reach));
     }
 }
