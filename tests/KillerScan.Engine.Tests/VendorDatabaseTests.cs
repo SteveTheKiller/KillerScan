@@ -28,6 +28,10 @@ internal static class VendorDatabaseTests
             try { VendorDbUpdater.PublishDatabase(path, "00000C\tReplacement vendor\n", (stream, bytes) => stream.Write(bytes, 0, 4)); }
             catch (IOException) { failed = true; }
             Require(failed && File.ReadAllBytes(path).SequenceEqual(original), "A silently truncated sibling is rejected before publication.");
+            // Only Windows refuses to replace a file somebody has open. Linux swaps it, and the reader keeps the old one.
+#if NET
+            if (OperatingSystem.IsWindows())
+#endif
             using (var locked = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
                 failed = false;
