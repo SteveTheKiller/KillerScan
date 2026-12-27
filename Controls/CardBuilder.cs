@@ -66,6 +66,10 @@ namespace KillerFamily.Controls
         UpsideDown,
         /// <summary>As wide as what is in it: an arrow both ways between two edges.</summary>
         FitWidth,
+        /// <summary>Record: a red dot in a ring. The ring has the glyph's color, and the dot stays red in every theme.</summary>
+        RecordDot,
+        /// <summary>A map of blocks told apart by color: one filled, one half filled, and one empty.</summary>
+        MapBlocks,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -111,10 +115,11 @@ namespace KillerFamily.Controls
         private readonly IconDrawing _drawing;
         private (double X, double Y, double Unit) _drawn;
 
-        public DrawnIcon(IconDrawing drawing)
+        /// <param name="size">How wide and high it is, like a glyph's font size.</param>
+        public DrawnIcon(IconDrawing drawing, double size = 16)
         {
             _drawing = drawing;
-            Width = Height = 16;
+            Width = Height = size;
             IsHitTestVisible = false;
             // A mirrored card would turn the picture and its mirror image around.
             FlowDirection = FlowDirection.LeftToRight;
@@ -149,7 +154,8 @@ namespace KillerFamily.Controls
         protected override void OnRender(DrawingContext drawingContext)
         {
             _drawn = At();
-            var (x, y, unit) = _drawn;
+            var (x, y, pixels) = _drawn;
+            double unit = pixels * Width / 16;   // a sixteenth of the icon, in the screen's pixels
             if (_drawing == IconDrawing.None || BorderBrush is not { } ink || !(unit > 0)) return;
             int Whole(double units) => Math.Max(1, (int)Math.Floor(units * unit + 0.501));
             // At 100% a half is 6 by 11 and stands 1 from the mirror, which is 1 thick and 2 longer than it at both ends.
@@ -159,18 +165,21 @@ namespace KillerFamily.Controls
             bool down = _drawing == IconDrawing.FlipVertical;
             if (down) (left, top) = (Math.Round(x) + (box - tall) / 2, Math.Round(y) + (box - along) / 2);
             // Along is the way across the mirror. Turned on its side the whole picture is the other one.
-            Point Px(double a, double b) => new((left + (down ? b : a) - x) / unit, (top + (down ? a : b) - y) / unit);
+            Point Px(double a, double b) => new((left + (down ? b : a) - x) / pixels, (top + (down ? a : b) - y) / pixels);
 
-            var shape = new StreamGeometry();
+            // Tinted is the part that isn't in the glyph's full color.
+            StreamGeometry shape = new(), tinted = new();
+            using (var others = tinted.Open())
             using (var figures = shape.Open())
             {
+                var into = figures;
                 void Figure(params Point[] corners)
                 {
-                    figures.BeginFigure(corners[0], true, true);
-                    foreach (var corner in corners.Skip(1)) figures.LineTo(corner, false, false);
+                    into.BeginFigure(corners[0], true, true);
+                    foreach (var corner in corners.Skip(1)) into.LineTo(corner, false, false);
                 }
                 // A place in the icon's box, in pixels from its corner, and a rectangle there.
-                Point At(double across, double under) => new((Math.Round(x) + across - x) / unit, (Math.Round(y) + under - y) / unit);
+                Point At(double across, double under) => new((Math.Round(x) + across - x) / pixels, (Math.Round(y) + under - y) / pixels);
                 void Block(double from, double under, double across, double tall) =>
                     Figure(At(from, under), At(from + across, under), At(from + across, under + tall), At(from, under + tall));
                 if (_drawing == IconDrawing.GearClock)
@@ -182,7 +191,7 @@ namespace KillerFamily.Controls
                         {
                             bool atTip = i % 4 is 1 or 2;
                             double turn = (i / 4 * 45 + 22.5 + (atTip ? tipHalf : rootHalf) * (i % 4 < 2 ? -1 : 1)) * Math.PI / 180, far = (atTip ? tip : root) * unit;
-                            return new Point((middleX + far * Math.Cos(turn)) / unit, (middleY + far * Math.Sin(turn)) / unit);
+                            return new Point((middleX + far * Math.Cos(turn)) / pixels, (middleY + far * Math.Sin(turn)) / pixels);
                         })];
                     Figure(Teeth(8.1, 5.94, 11.54, 19.8));
                     Figure(Teeth(7.12, 5.07, 7.1, 14.15));
@@ -231,6 +240,27 @@ namespace KillerFamily.Controls
                     Figure(At(from, half), At(from + head, half - head), At(from + head, half - line), At(box - from - head, half - line), At(box - from - head, half - head),
                         At(box - from, half), At(box - from - head, half + head), At(box - from - head, half + line), At(from + head, half + line), At(from + head, half + head));
                 }
+                else if (_drawing == IconDrawing.RecordDot)
+                {
+                    double half = box / 2.0;
+                    void Circle(double far) => Figure([.. Enumerable.Range(0, 90).Select(i => At(half + far * Math.Cos(i * Math.PI / 45), half + far * Math.Sin(i * Math.PI / 45)))]);
+                    Circle(half);
+                    Circle(half - line);
+                    into = others;
+                    Circle(5 * unit);
+                }
+                else if (_drawing == IconDrawing.MapBlocks)
+                {
+                    int edge = Whole(1), foot = box - edge, wall = Whole(8), floor = Whole(7), inset = 2 * line;
+                    Block(0, edge, box, foot - edge);
+                    Block(line, edge + line, wall - line, foot - edge - 2 * line);
+                    Block(wall + line, edge + line, box - wall - 2 * line, floor - edge - line);
+                    Block(wall + line, floor + line, box - wall - 2 * line, foot - floor - 2 * line);
+                    // Each block has as much room around it as a line is thick.
+                    Block(inset, edge + inset, wall - inset - line, foot - edge - 2 * inset);
+                    into = others;
+                    Block(wall + inset, edge + inset, box - wall - 2 * inset, floor - edge - inset - line);
+                }
                 else
                 {
                     double mirror = wide + gap, image = mirror + line + gap, foot = over + high;
@@ -247,10 +277,24 @@ namespace KillerFamily.Controls
             drawingContext.PushGuidelineSet(NoGuides);
 #endif
             drawingContext.DrawGeometry(ink, null, shape);
+            if (_drawing == IconDrawing.RecordDot)
+            {
+                // Where words are pale the ground is dark, so the red is a bright one. White on a dark hover color is pale too.
+                bool pale = Pale(TryFindResource("TextBrush")) || Pale(ink);
+                drawingContext.DrawGeometry(new SolidColorBrush(pale ? Color.FromRgb(0xFF, 0x3B, 0x30) : Color.FromRgb(0xD4, 0, 0)), null, tinted);
+            }
+            else if (_drawing == IconDrawing.MapBlocks)
+            {
+                drawingContext.PushOpacity(0.43);
+                drawingContext.DrawGeometry(ink, null, tinted);
+                drawingContext.Pop();
+            }
 #if NET48 || WINDOWS
             drawingContext.Pop();
 #endif
         }
+
+        private static bool Pale(object? brush) => brush is SolidColorBrush { Color: var c } && 0.299 * c.R + 0.587 * c.G + 0.114 * c.B > 150;
 
 #if NET48 || WINDOWS
         private static readonly GuidelineSet NoGuides = (GuidelineSet)new GuidelineSet().GetAsFrozen();
