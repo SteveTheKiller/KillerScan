@@ -742,6 +742,10 @@ internal static class TitleBarTabsTests
             Failures.Add($"{when}: the address box has {input.Top - cap.Top:0.##} over and {cap.Bottom - input.Bottom:0.##} under it in the caption, want at least 1 each.");
         if (Math.Abs(close.Height - 14) > 0.01 || Math.Abs(close.Top + close.Bottom - cap.Top - cap.Bottom) > 1.01)
             Failures.Add($"{when}: the window buttons are {close.Height:0.##} tall, {close.Top - cap.Top:0.##} under the caption's top and {cap.Bottom - close.Bottom:0.##} over its foot, want 14 in the middle.");
+        // The device filter stands in the row of the window buttons and is one of them: same height, same line.
+        var filter = (FrameworkElement)scan.FindName("FilterToggleButton");
+        if (filter.IsVisible && Bounds(filter, window) is var f && (Math.Abs(f.Top - close.Top) > 0.01 || Math.Abs(f.Bottom - close.Bottom) > 0.01))
+            Failures.Add($"{when}: the device filter runs from {f.Top:0.##} to {f.Bottom:0.##}, the close button from {close.Top:0.##} to {close.Bottom:0.##}.");
         if (Math.Abs(window.ActualWidth - 2 - page.Right - 7) > 0.01) Failures.Add($"{when}: the page ends {window.ActualWidth - 2 - page.Right:0.##} short of the frame's bevel, want 7.");
         DragEndsWithTheBar(window, when, cap);
     }

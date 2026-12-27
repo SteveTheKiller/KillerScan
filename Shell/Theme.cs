@@ -216,13 +216,23 @@ namespace KillerScan.Shell
                 if (_watchWorkspace?.FindName(name) is Control button) labelled.Add(button);
             QueueCenterLabels(labelled);
             if (_scanWorkspace == null) return;
-            // On 98SE the filter is a button like the scan bar's, 23px square. In the other themes it stays the caption's
-            // 26px button. The app size doesn't change it.
+            // On 98SE the filter is one of the window buttons it stands beside, as KillerShell's search button is: their
+            // style, size and line. In the other themes it stays a 26px button of its own.
             double filterHeight = flat ? ScanBarButtonHeight : 26;
-            if (_scanWorkspace.FindName("FilterToggleButton") is FrameworkElement filter)
+            if (_scanWorkspace.FindName("FilterToggleButton") is Button filter)
             {
-                filter.Height = filterHeight;
-                filter.Width = filterHeight;
+                filter.SetResourceReference(StyleProperty, flat ? "ChromeButton" : "BareButton");
+                if (flat)
+                {
+                    filter.SetResourceReference(HeightProperty, "CaptionButtonHeight");
+                    filter.SetResourceReference(WidthProperty, "CaptionButtonWidth");
+                    filter.SetResourceReference(FontSizeProperty, "CaptionSearchGlyphSize");
+                }
+                else
+                {
+                    filter.Height = filter.Width = filterHeight;
+                    filter.ClearValue(FontSizeProperty);
+                }
                 filter.Margin = flat ? new Thickness(0) : new Thickness(0, 2, 6, 2);
                 filter.VerticalAlignment = VerticalAlignment.Center;
             }
