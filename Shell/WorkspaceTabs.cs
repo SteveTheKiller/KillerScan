@@ -79,7 +79,7 @@ namespace KillerScan.Shell
         {
             // A left-aligned grid would shrink to its labels, so the strip takes the band's width up to the cap.
             double room = _viewTabBand.ActualWidth - _viewTabStrip.Margin.Left - _viewTabStrip.Margin.Right;
-            double fit = Math.Min(room, ViewTabMaxWidth * _viewTabStrip.Children.Count);
+            double fit = Math.Min(room, Math.Max(ViewTabMaxWidth, WidestTabName()) * _viewTabStrip.Children.Count);
             // In the title bar the width comes from the bar's free space (Shell/TitleBarTabs.cs), not the band's.
             if (_tabsInTitle) { room = 1; fit = _titleTabWidth * _viewTabStrip.Children.Count; }
             if (room > 0 && (double.IsNaN(_viewTabStrip.Width) || Math.Abs(_viewTabStrip.Width - fit) > 0.01)) _viewTabStrip.Width = fit;
@@ -89,6 +89,31 @@ namespace KillerScan.Shell
             if (atEdge == _stripAtRightEdge) return;
             _stripAtRightEdge = atEdge;
             UpdateWorkspaceNavigation();
+        }
+
+        // The icon at a tab's start and the gap after it. The name stays clear of both.
+        private const double TabIconRoom = 20;
+
+        /// <summary>How wide a tab must be to show the longest of the names in the current language. All tabs are one width.</summary>
+        private double WidestTabName()
+        {
+            double widest = 0;
+            foreach (UIElement child in _viewTabStrip.Children)
+                if (child is ViewTab tab)
+                    widest = Math.Max(widest, tab.Title.ActualWidth + TabIconRoom + tab.Padding.Left + tab.Padding.Right
+                        + tab.BorderThickness.Left + tab.BorderThickness.Right);
+            return Math.Ceiling(widest) + 1;
+        }
+
+        /// <summary>
+        /// The name stands in the middle of the whole tab. In a tab too narrow for that it moves toward the icon, because the
+        /// other side has nothing to keep clear of, and only a name longer than all of that is cut.
+        /// </summary>
+        private static void PlaceTabName(Grid content, Grid name, TextBlock title)
+        {
+            double free = Math.Floor(content.ActualWidth - TabIconRoom - title.ActualWidth);
+            var margin = new Thickness(TabIconRoom, 0, Math.Max(0, Math.Min(TabIconRoom, free)), 0);
+            if (name.Margin != margin) name.Margin = margin;
         }
 
         private void BuildWorkspaceNavigation()
@@ -126,8 +151,8 @@ namespace KillerScan.Shell
             title.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
             // A title too long for the tab (a narrow window, a long translation) fades out on the right and scrolls to its
             // end while the pointer is on the tab, as KillerPDF's do (#528). The horizontal StackPanel lays the title out
-            // at full length so the scroll never runs out of letters. The clip clears the icon on both sides, so the
-            // title stays centred in the whole tab; it is only as wide as the title when the title fits.
+            // at full length so the scroll never runs out of letters. The clip is only as wide as the title when the
+            // title fits, and PlaceTabName centres it.
             var label = new Border
             {
                 ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center,
@@ -136,7 +161,7 @@ namespace KillerScan.Shell
             // The open tab's name stands on a marker stroke where the theme has ink. The stroke reaches past the words.
             var mark = new KillerFamily.Theming.MarkerBack { Margin = new Thickness(-7, -3, -8, -3), Visibility = Visibility.Collapsed };
             mark.SetResourceReference(KillerFamily.Theming.MarkerBack.WordsProperty, key);
-            var name = new Grid { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(20, 0, 20, 0) };
+            var name = new Grid { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(TabIconRoom, 0, TabIconRoom, 0) };
             name.Children.Add(mark);
             name.Children.Add(label);
             // Icon at the tab's left edge, title centred in the whole tab.
@@ -147,6 +172,9 @@ namespace KillerScan.Shell
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
             });
             content.Children.Add(name);
+            content.SizeChanged += (_, _) => PlaceTabName(content, name, title);
+            // Another language or theme gives the name another length, and every tab is as wide as the longest needs.
+            title.SizeChanged += (_, _) => { PlaceTabName(content, name, title); FitTabBand(); QueueTitleTabs(); };
             // The grain layer sits under the content; only the active tab shows it, because its
             // opaque fill hides the row's shared grain.
             var grainLayer = new Border { IsHitTestVisible = false, Opacity = 0, Margin = new Thickness(-14, -6, -16, -6) };
@@ -193,7 +221,7 @@ namespace KillerScan.Shell
             {
                 Child = body, Padding = new Thickness(14, 6, 16, 6), MinWidth = 0,
                 Cursor = Cursors.Hand, Focusable = true, Tag = view, View = view,
-                Grain = grainLayer, Shade = shadeLayer, Caption = content, Mark = mark, AccentLine = accentLine, Ink = inkLayer, HoverLine = hoverLine
+                Grain = grainLayer, Shade = shadeLayer, Caption = content, Title = title, Mark = mark, AccentLine = accentLine, Ink = inkLayer, HoverLine = hoverLine
             };
             // KillerShell's FilePane.TabFootEdge and TabFootShade: the foot's curves land on the pane's measured edge line
             // at every app size and take on the strip's shadow where they land.
@@ -786,6 +814,7 @@ namespace KillerScan.Shell
         internal Border Grain { get; init; } = new();
         internal Border Shade { get; init; } = new();
         internal FrameworkElement Caption { get; init; } = new();
+        internal TextBlock Title { get; init; } = new();
         internal KillerFamily.Theming.MarkerBack Mark { get; init; } = new();
         internal Border AccentLine { get; init; } = new();
         internal Border Ink { get; init; } = new();

@@ -9,8 +9,8 @@ using System.Windows.Threading;
 // bar" tile moves the five view tabs out of their own row and into the title bar's free space,
 // right-aligned before the window buttons, with their feet tucked into the pane's top edge just
 // below, so the active tab still runs into its page. The tabs keep their icon there, all one width
-// (TitleTabMax at most, which fits the longest English title with its icon), and always leave at
-// least TitleTabGrab of empty title bar to drag the window by.
+// (TitleTabMax at most, or as much as the longest name in the language needs, so no name is cut),
+// and always leave at least TitleTabGrab of empty title bar to drag the window by.
 // 98SE does the same with its own gray tabs (RetroTabs.cs): the scan bar rides in its caption too,
 // and the open tab stands 2px under the caption's top and runs into the page (KillerUI TitleTabs).
 // When the bar is too short for that, or the tabs are at the bottom, they sit in their own
@@ -110,8 +110,10 @@ namespace KillerScan.Shell
             // The open Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
             double overhang = Services.ThemeManager.Current == Services.Theme.SE98
                 ? RetroTabs.Overhang * _stripScale.Line * scale : 0;
-            double each = System.Math.Min(TitleTabMax * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
-            if (count == 0 || each < TitleTabMin * scale) return false;
+            // A tab is never narrower than the longest name in this language needs, and grows past the usual width for it.
+            double name = WidestTabName();
+            double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
+            if (count == 0 || each < System.Math.Max(TitleTabMin, name) * scale) return false;
             left = right - each * count - 2 * overhang;
             width = each / scale;
             return true;

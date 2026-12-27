@@ -78,8 +78,8 @@ internal static class TitleBarTabsTests
                 // The width in the band's own units, which carry the app size. The height in the window's pixels: the bar
                 // grows with the app size to whole pixels, and the tab stays 2px shorter than it.
                 double w = tab.ActualWidth, h = Bounds(tab, window).Height, want = Bounds(title, window).Height - 2;
-                if (w > TitleTabMax + 0.5 || w < TitleTabMin - 0.5)
-                    Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
+                if (w > widestTab + 0.5 || w < TitleTabMin - 0.5)
+                    Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside {TitleTabMin} to {widestTab}.");
                 // The title bar's tabs keep their icon and stand tall in the bar, as Steve asked (2026-11-29).
                 if (!Glyph(tab).IsVisible) Failures.Add($"{when}: {tab.Tag} has no icon in the title bar.");
                 // Layout rounds in the band's own units, so a fractional app size can land half a pixel off.
@@ -211,8 +211,16 @@ internal static class TitleBarTabsTests
         object english = ipColumn.Header;
         AppDoors.Language(window, Locale.De);
         if (Equals(ipColumn.Header, english)) Failures.Add($"picking Deutsch left the device grid's IP header as {english}.");
-        InTitle("in German");
+        // German's Keep Alive is long, and no name is cut, so its tabs are wider and need a wider bar than English ones.
+        if (ReferenceEquals(band.Parent, title)) Failures.Add("in German at 1700 wide the tabs are in a title bar too short for their names.");
+        window.Width = 1900;
+        Pump(500);
+        widestTab = 210;
+        InTitle("in German at 1900 wide");
+        widestTab = TitleTabMax;
+        window.Width = 1700;
         AppDoors.Language(window, Locale.EnUS);
+        Pump(500);
         if (!Equals(ipColumn.Header, english)) Failures.Add($"picking English again left the IP header as {ipColumn.Header}, want {english}.");
         InTitle("after a language change following a wider bar");
         // The scan bar widening on its own (a longer label or Location name) re-runs the fit without a window resize.
@@ -307,7 +315,7 @@ internal static class TitleBarTabsTests
             if (last > end - TitleTabGap + 0.5) Failures.Add($"{when}: the tabs end at {last:0.#}, over what starts at {end:0.#}.");
             // Each tab's slot; the selected one draws past its slot by the overhang.
             double slot = strip.ActualWidth / strip.Children.Count;
-            if (slot > TitleTabMax + 0.5 || slot < TitleTabMin - 0.5) Failures.Add($"{when}: each tab is {slot:0.#} wide, outside {TitleTabMin} to {TitleTabMax}.");
+            if (slot > widestTab + 0.5 || slot < TitleTabMin - 0.5) Failures.Add($"{when}: each tab is {slot:0.#} wide, outside {TitleTabMin} to {widestTab}.");
             // The open tab stands 2px under the caption's top and covers the page's two edge lines; the closed ones stand 2px
             // lower and end where the page begins, to the pixel the app size rounds them to. Every title stands at one
             // height, whole.
@@ -399,12 +407,16 @@ internal static class TitleBarTabsTests
         AppDoors.Tab(window, "scan");
         window.Width = 1700;
         InCaption("98SE back to 1700 wide");
-        // Longer names, and scripts whose letters stand taller than Latin ones.
+        // Longer names, and scripts whose letters stand taller than Latin ones. The longest names need a wider caption.
+        window.Width = 2000;
+        widestTab = 240;
         foreach (var language in new[] { Locale.RuRU, Locale.JaJP, Locale.HiIN })
         {
             AppDoors.Language(window, language);
             InCaption("98SE in " + language);
         }
+        widestTab = TitleTabMax;
+        window.Width = 1700;
         AppDoors.Language(window, Locale.EnUS);
         InCaption("98SE in English again");
         AppDoors.Key(window, System.Windows.Input.Key.Down, altShift);
@@ -727,6 +739,8 @@ internal static class TitleBarTabsTests
 
     // Shell/TitleBarTabs.cs: the narrowest and widest a tab goes in the title bar, and the gap before the device filter.
     private const double TitleTabMin = 120, TitleTabMax = 150, TitleTabGap = 8;
+    // The widest a tab may be right now: a language with a long name gets wider tabs.
+    private static double widestTab = TitleTabMax;
 
     private static Grid Content(FrameworkElement tab) => (Grid)((Grid)((Border)tab).Child).Children[2];
     private static FrameworkElement Glyph(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[0];
