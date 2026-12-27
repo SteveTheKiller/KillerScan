@@ -527,12 +527,11 @@ namespace KillerScan.Shell
 
         private void ApplyWorkspaceScale(double scale)
         {
-            // The title bar grows with what rides in it (Theme.cs SizeTitleBar), before the tabs size to it.
+            // The title bar grows with what rides in it, except in 98SE (Theme.cs SizeTitleBar), before the tabs size to it.
             SizeTitleBar();
-            _workspaceToolbar.LayoutTransform = new ScaleTransform(scale, scale);
+            ScaleTitleBarParts();
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
-            _viewTabBand.LayoutTransform = new ScaleTransform(scale, scale);
-            SnapScanBarButtons();
+            DressScanBarButtons();
             // A title-bar tab's padding follows the app size (WorkspaceTabs.cs ApplyTabInsets).
             foreach (var tab in _viewTabs.Values) ApplyTabInsets(tab);
             ResetTitleTabWidths();

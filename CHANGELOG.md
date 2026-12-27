@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
 - On Linux, every edge and corner of the window sizes it. Only the grip in the bottom corner did, and in Arabic, Hebrew, Persian and Urdu it pulled the opposite corner. After Size or Move in the window's menu, the arrow keys do it too.
+- With the tabs at the bottom, the open tab is as bright as the list it belongs to. It turned dark whenever the list had more to scroll.
 - The tabs show their whole names in every language. Keep Alive was cut off in the title bar, and longer translations of it were cut off everywhere.
 - Enter answers Cancel when a prompt is about to discard Temporary results or permanently delete saved scans.
 - On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
@@ -37,7 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
-- In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. Film Grain works in that theme too, on the white areas.
+- In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. The title bar keeps its size when you enlarge the app. Film Grain works in that theme too, on the white areas.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added

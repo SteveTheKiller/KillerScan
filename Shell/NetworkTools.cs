@@ -30,7 +30,7 @@ namespace KillerScan.Shell
                 var bar = _watchWorkspace.DetachToolbar();
                 bar.Margin = new Thickness(8, 0, 0, 0);
                 RegisterViewToolbar("watch", bar);
-                SnapScanBarButtons();
+                DressScanBarButtons();
                 // Start the first demo visit automatically; later visits preserve its samples.
                 if (DemoData.Enabled) _watchWorkspace.RestartWith(DemoWatchTargets());
             }

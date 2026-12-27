@@ -106,10 +106,11 @@ namespace KillerScan.Shell
                 + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? TitleTools.ActualWidth + TitleTools.Margin.Right : 0);
             double right = buttons - _titleToolsWidest - TitleTabGap;
             int count = _viewTabStrip.Children.Count;
-            double scale = _viewTabBand.LayoutTransform is ScaleTransform s && s.ScaleX > 0 ? s.ScaleX : 1;
+            // The size the band has in the title bar, whichever it has now.
+            double scale = BarScale;
             // The open Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
             double overhang = Services.ThemeManager.Current == Services.Theme.SE98
-                ? RetroTabs.Overhang * _stripScale.Line * scale : 0;
+                ? RetroTabs.Overhang * new RetroTabs.StripScale(VisualTreeHelper.GetDpi(_viewTabBand).DpiScaleY, scale).Line * scale : 0;
             // A tab is never narrower than the longest name in this language needs, and grows past the usual width for it.
             double name = WidestTabName();
             double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
@@ -139,6 +140,23 @@ namespace KillerScan.Shell
                 Grid.SetRow(_viewTabBand, _tabsAtBottom ? 4 : 2);
                 _viewTabBand.HorizontalAlignment = HorizontalAlignment.Stretch;
                 _viewTabBand.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+            }
+            ScaleTitleBarParts();
+        }
+
+        /// <summary>The size of the title bar and what rides in it: the app's, and in 98SE always 1 (KillerUI TitleTabs).</summary>
+        private double BarScale =>
+            KillerFamily.Windowing.TitleTabs.BarScale(_appScale, Services.ThemeManager.Current == Services.Theme.SE98);
+
+        /// <summary>The scan bar, and the tabs while they are up there, take the title bar's size. In their own row the tabs
+        /// take the page's. Called when the app size, the theme or the tabs' place changes.</summary>
+        private void ScaleTitleBarParts()
+        {
+            Scale(_workspaceToolbar, BarScale);
+            Scale(_viewTabBand, _tabsInTitle ? BarScale : _appScale > 0 ? _appScale : 1);
+            static void Scale(FrameworkElement part, double to)
+            {
+                if (!(part.LayoutTransform is ScaleTransform now && now.ScaleX == to)) part.LayoutTransform = new ScaleTransform(to, to);
             }
         }
 
