@@ -36,7 +36,7 @@
                                 <!-- The Keep Alive tab's icon at the left, drawn as CardBuilder.HeaderGlyph draws every card's:
                                      the card is for the watched host that was right-clicked. -->
                                 <DockPanel Margin="4,2,4,6">
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="24" Width="32" Height="32"
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE95E;" FontFamily="Segoe MDL2 Assets" FontSize="24" Width="32" Height="32"
                                                TextAlignment="Center" LineHeight="32" LineStackingStrategy="BlockLineHeight" Margin="0,0,10,0"
                                                VerticalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
                                     <StackPanel VerticalAlignment="Center">
@@ -60,7 +60,7 @@
                                                 Tag="{DynamicResource Str_Card_Check}" AutomationProperties.Name="{DynamicResource Str_Diag_Refresh}" AutomationProperties.AcceleratorKey="F3">
                                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Diag_Refresh}"/><Run Text="  (F3)"/></TextBlock></Button.ToolTip>
                                         </Button>
-                                        <Button Style="{StaticResource CardQuickButton}" CommandParameter="Reset" Content="&#xE72C;"
+                                        <Button Style="{StaticResource CardQuickButton}" CommandParameter="Reset" Content="&#xE777;"
                                                 Tag="{DynamicResource Str_Card_Reset}" AutomationProperties.Name="{DynamicResource Str_Watch_ResetStats}" AutomationProperties.AcceleratorKey="Ctrl+R">
                                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Watch_ResetStats}"/><Run Text="  (Ctrl+R)"/></TextBlock></Button.ToolTip>
                                         </Button>

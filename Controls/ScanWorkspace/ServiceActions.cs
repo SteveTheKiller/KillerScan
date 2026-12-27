@@ -80,7 +80,7 @@ namespace KillerScan.Controls
                 new(glyph, caption, keys, () => RunServiceMenuAction(id, this, new RoutedEventArgs()), mirror, enabled) { Id = id, Shown = shown };
             var open = new[]
             {
-                Tile("Browser", "", Loc("Str_Ctx_OpenBrowser"), "Enter", Offered("Browser"), Loc("Str_Card_Browser")),
+                Tile("Browser", "\uE774", Loc("Str_Ctx_OpenBrowser"), "Enter", Offered("Browser"), Loc("Str_Card_Browser")),
                 Tile("Ssh", "", Loc("Str_Ctx_Ssh"), "Ctrl+S", Offered("Ssh")),
                 Tile("Rdp", "", Loc("Str_Ctx_Rdp"), "Ctrl+D", Offered("Rdp")),
                 Tile("SshAs", "", Loc("Str_Ctx_SshAs"), "Ctrl+Shift+S", Offered("SshAs")),
@@ -89,14 +89,14 @@ namespace KillerScan.Controls
             {
                 Tile("CopyEndpoint", "", Loc("Str_Services_CopyEndpoint"), "Ctrl+Shift+C", Allowed("CopyEndpoint"), Loc("Str_Card_Endpoint")),
                 Tile("CopyService", "", Loc("Str_Services_CopyName"), "Ctrl+Shift+Y", Allowed("CopyService"), Loc("Str_Services_Service"), mirror: true),
-                Tile("CopyPort", "", Loc("Str_Services_CopyPort"), "Ctrl+Alt+P", Allowed("CopyPort"), Loc("Str_Card_Port")),
-                Tile("CopyIp", "", Loc("Str_Ctx_CopyIp"), "Ctrl+C", Allowed("CopyIp")),
-                Tile("CopyHost", "", Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", Allowed("CopyHost")),
+                Tile("CopyPort", "\uE8C8", Loc("Str_Services_CopyPort"), "Ctrl+Alt+P", Allowed("CopyPort"), Loc("Str_Card_Port")),
+                Tile("CopyIp", "\uE8C8", Loc("Str_Ctx_CopyIp"), "Ctrl+C", Allowed("CopyIp")),
+                Tile("CopyHost", "\uE8C8", Loc("Str_Ctx_CopyHost"), "Ctrl+Alt+C", Allowed("CopyHost")),
             };
             var list = new[]
             {
                 Tile("SelectAll", "", Loc("Str_Ctx_SelectAll"), "Ctrl+A", Allowed("SelectAll")),
-                Tile("Export", "", Loc("Str_Export_ServicesCsv"), "Ctrl+E", Allowed("Export")),
+                Tile("Export", "\uE9F9", Loc("Str_Export_ServicesCsv"), "Ctrl+E", Allowed("Export")),
             };
             // Customizable: Browser, SSH, RDP, Copy endpoint, Copy IP and Select all show, two full rows; SSH as, the other
             // copies and Export start in the drawer.

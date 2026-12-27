@@ -135,7 +135,7 @@ namespace KillerScan.Controls
                     () => Apply(none.WithFeature("neighbor-cache", true).WithFeature("arp", true).WithFeature("icmp", true)
                         .WithFeature("tcp-liveness", true)), false, editable())
                     { Id = "Discovery", Shown = Loc("Str_Options_Discovery") },
-                new("", Loc("Str_Options_Defaults"), null, () => Apply(new ScanOptions()), false, editable())
+                new("\uE777", Loc("Str_Options_Defaults"), null, () => Apply(new ScanOptions()), false, editable())
                     { Id = "Defaults", Shown = Loc("Str_Card_Reset") },
             };
             if (adapters != null)

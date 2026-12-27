@@ -212,7 +212,7 @@ namespace KillerScan.Shell
                 export.ClearValue(FrameworkElement.VerticalAlignmentProperty);
                 export.Margin = new Thickness(0, 0, 0, 10);
                 export.FontSize = 15;
-                export.Content = "\uE896";
+                export.Content = "\uEDE1";
                 export.SetResourceReference(StyleProperty, "RailButton");
                 export.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, "Str_TT_Export");
                 RailButtons.Children.Insert(0, export);

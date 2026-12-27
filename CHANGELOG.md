@@ -24,6 +24,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
 - On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
+- With Windows high contrast on, every table row and device type can be read in the 98SE and Light themes.
+- Esc leaves a card you're customizing and puts it back as it was. A device's tooltip on the topology map goes away when a shortcut changes the view or opens a dialog.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.
@@ -41,6 +43,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. The whole title bar grows when you enlarge the app, and its window buttons are drawn sharp at every size. Film Grain works in that theme too, on the white areas.
+- Some tabs, cards and device types have icons that say better what they are, such as a heartbeat for Keep Alive, a web of nodes for Topology and a globe for Open in Browser.
 - App Settings says what the SNMP community is for, under Switch discovery.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 

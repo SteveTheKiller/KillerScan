@@ -37,7 +37,7 @@ namespace KillerScan.Shell
                 new[]
                 {
                     new KillerFamily.Controls.CardTile("", Loc("Str_History_Settings"), "Ctrl+Alt+R", () => HistorySettings_Click(this, new RoutedEventArgs()))
-                        { Id = "Settings" },
+                        { Id = "Settings", Drawing = KillerFamily.Controls.IconDrawing.GearClock },
                 }));
         }
 

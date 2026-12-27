@@ -77,7 +77,7 @@ namespace KillerScan.Controls
             var card = ScanCards.Prepare(menu);
             // The Topology tab's own icon, and no subtitle: the card holds more than the orders.
             card.Items.Add(ScanCards.Header(card, Loc("Str_Topology_Settings"),
-                icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush")));
+                icon: KillerFamily.Controls.CardBuilder.HeaderGlyph("\uF0B9", "PrimaryBrush")));
             var order = new[]
             {
                 (TopologyOrder.Role, "Str_Topology_ByRole", "Ctrl+1", ""), (TopologyOrder.Type, "Str_Topology_ByType", "Ctrl+2", ""),
@@ -97,7 +97,7 @@ namespace KillerScan.Controls
                         { Id = name + value, Checked = _topologyOptions[name] == value }).ToList();
                     layout.Add(new KillerFamily.Controls.CardTile(name == "Pattern" ? "" : "", Loc("Str_Topology_" + name), null, null)
                         { Id = name, FlyoutTiles = [tiles] });
-                    if (name == "LinkStyle") layout[^1] = layout[^1] with { Glyph = "" };
+                    if (name == "LinkStyle") layout[^1] = layout[^1] with { Glyph = "\uEDA8" };
                     continue;
                 }
                 int glyph = name switch { "NodeScale" => 0xE799, "FontSize" => 0xE8E9, _ => 0xE8D2 };
@@ -118,7 +118,7 @@ namespace KillerScan.Controls
             layout.Add(new KillerFamily.Controls.CardTile("", Loc("Str_Topology_Links"), null,
                 () => TopologySetting_Click(new MenuItem { Tag = "Links" }, new RoutedEventArgs()))
                 { Id = "Links", Checked = _topologyOptions["Links"] == "On" });
-            layout.Add(new KillerFamily.Controls.CardTile("", Loc("Str_Topology_Reset"), null,
+            layout.Add(new KillerFamily.Controls.CardTile("\uE777", Loc("Str_Topology_Reset"), null,
                 () => TopologyReset_Click(this, new RoutedEventArgs())) { Id = "Reset" });
 
             // The three picture formats, the same three the export button offers in this view. Each says what it

@@ -25,15 +25,15 @@ namespace KillerScan.Controls
         private static readonly (string Type, string Key, string Glyph)[] DeviceTypes =
         [
             ("Router", "Str_Dev_Router", ""), ("Switch/AP", "Str_Dev_SwitchAP", ""),
-            ("Network", "Str_Dev_Network", ""), ("Windows", "Str_Dev_Windows", ""),
+            ("Network", "Str_Dev_Network", ""), ("Windows", "Str_Dev_Windows", "\uE977"),
             ("Windows Server", "Str_Dev_WindowsServer", ""), ("Linux/SSH", "Str_Dev_LinuxSSH", ""),
             ("Server", "Str_Dev_Server", ""), ("Printer", "Str_Dev_Printer", ""),
-            ("Smart TV", "Str_Dev_SmartTV", ""), ("Apple TV", "Str_Dev_AppleTV", ""),
-            ("Media Streamer", "Str_Dev_MediaStreamer", ""), ("Apple Device", "Str_Dev_AppleDevice", ""),
+            ("Smart TV", "Str_Dev_SmartTV", "\uEC15"), ("Apple TV", "Str_Dev_AppleTV", ""),
+            ("Media Streamer", "Str_Dev_MediaStreamer", ""), ("Apple Device", "Str_Dev_AppleDevice", "\uE770"),
             ("Mobile", "Str_Dev_Mobile", ""), ("IoT", "Str_Dev_IoT", ""),
             ("NAS", "Str_Dev_NAS", ""), ("Camera", "Str_Dev_Camera", ""),
             ("Hypervisor", "Str_Dev_Hypervisor", ""), ("Home Assistant", "Str_Dev_HomeAssistant", ""),
-            ("DNS Server", "Str_Dev_DNSServer", ""), ("Web Device", "Str_Dev_WebDevice", ""),
+            ("DNS Server", "Str_Dev_DNSServer", "\uE736"), ("Web Device", "Str_Dev_WebDevice", ""),
             ("Other", "Str_Dev_Other", ""),
         ];
 
@@ -70,10 +70,10 @@ namespace KillerScan.Controls
 
             var connect = new List<CardTile>
             {
-                Tile("Browser", "", Loc("Str_Ctx_OpenBrowser"), "Enter", () => Run(OpenBrowser_Click), one, Loc("Str_Card_Browser")),
+                Tile("Browser", "\uE774", Loc("Str_Ctx_OpenBrowser"), "Enter", () => Run(OpenBrowser_Click), one, Loc("Str_Card_Browser")),
                 Tile("Ping", "", Loc("Str_Ctx_Ping"), "Ctrl+P", () => Run(PingDevice_Click), one),
                 Tile("Diagnose", "", Loc("Str_Sc_Diagnostics"), "F3", () => Run(Diagnose_Click), one, Loc("Str_Card_Diagnose")),
-                Tile("Watch", "", Loc("Str_View_KeepAlive"), "F11", () => Run(Watch_Click), one),
+                Tile("Watch", "\uE95E", Loc("Str_View_KeepAlive"), "F11", () => Run(Watch_Click), one),
                 Tile("Rdp", "", Loc("Str_Ctx_Rdp"), "Ctrl+D", () => Run(RdpDevice_Click), one),
                 Tile("Ssh", "", Loc("Str_Ctx_Ssh"), "Ctrl+S", () => Run(SshDevice_Click), one),
             };
@@ -92,7 +92,7 @@ namespace KillerScan.Controls
             {
                 Tile("Rescan", "", Loc(count > 1 ? "Str_Ctx_RescanMany" : "Str_Ctx_RescanOne"), "Ctrl+R",
                     () => Run(RescanSelected_Click), count > 0 && _rescanCts == null && _active.Cts == null),
-                Tile("Rename", "", Loc("Str_Rename_Title"), "F2", () => Run(RenameDevice_Click), one, Loc("Str_Card_Rename")),
+                Tile("Rename", "\uE8AC", Loc("Str_Rename_Title"), "F2", () => Run(RenameDevice_Click), one, Loc("Str_Card_Rename")),
                 Tile("ClearName", "", Loc("Str_Rename_Clear"), "Ctrl+Alt+N", () => Run(ClearDeviceName_Click), named),
             };
             var type = new List<CardTile>

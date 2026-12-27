@@ -45,7 +45,7 @@ namespace KillerScan.Terminal
                 new[]
                 {
                     Tile("CopyAll", "", "Str_Term_CopyAll", "Ctrl+Shift+Y", CopyAll, true, "Str_Card_CopyAll"),
-                    Tile("Clear", "", "Str_Term_Clear", "Ctrl+Shift+L", ClearScreen, true, "Str_Card_Clear"),
+                    Tile("Clear", "\uE75C", "Str_Term_Clear", "Ctrl+Shift+L", ClearScreen, true, "Str_Card_Clear"),
                     Tile("Font", "", "Str_Term_Font", null, ChooseFont),
                 }));
         }

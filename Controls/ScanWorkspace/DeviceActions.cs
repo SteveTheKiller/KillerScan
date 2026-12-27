@@ -133,7 +133,7 @@ namespace KillerScan.Controls
         // The same glyphs the device menu uses for Open in Browser, SSH and Remote Desktop.
         private static int AccessGlyph(AccessEndpoint endpoint) => endpoint.Protocol switch
         {
-            "http" or "https" => 0xE8A7,
+            "http" or "https" => 0xE774,
             "ssh" => 0xE756,
             "rdp" => 0xE7F4,
             _ => 0xE8C8,

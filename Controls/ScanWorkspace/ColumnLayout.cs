@@ -52,7 +52,7 @@ namespace KillerScan.Controls
             card.PlacementTarget = ResultsGrid;
             card.Placement = PlacementMode.MousePoint;
             card.Items.Add(ScanCards.Header(card, key == null ? Loc("Str_ColCard_Columns") : column!.Header?.ToString() ?? key,
-                key == null ? null : Loc("Str_ColCard_Meta"), icon: CardBuilder.HeaderGlyph("", "PrimaryBrush")));
+                key == null ? null : Loc("Str_ColCard_Meta"), icon: CardBuilder.HeaderGlyph("\uE8A9", "PrimaryBrush")));
 
             // A tile that would do nothing is left off, not dimmed (Steve 2026-11-29): Hide column while another
             // column is on show, Reset width once this one was resized, Reset columns once anything moved.
@@ -62,7 +62,7 @@ namespace KillerScan.Controls
             if (key != null && WidthChanged(key))
                 tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth" });
             if (LayoutChanged())
-                tiles.Add(new CardTile("", Loc("Str_ColCard_ResetAll"), null, ResetColumns) { Id = "ResetColumns" });
+                tiles.Add(new CardTile("\uE777", Loc("Str_ColCard_ResetAll"), null, ResetColumns) { Id = "ResetColumns" });
             var rows = map.Values.OrderBy(c => c.DisplayIndex).Select(c =>
             {
                 bool on = c.Visibility == Visibility.Visible;

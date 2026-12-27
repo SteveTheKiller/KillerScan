@@ -99,7 +99,7 @@ namespace KillerScan.Shell
             {
                 new KillerFamily.Controls.CardTile("", Loc("Str_Loc_Open"), "Enter", () => OpenLocation(row)) { Id = "Open", Shown = Loc("Str_Card_Open") },
                 new KillerFamily.Controls.CardTile("", Loc("Str_Loc_Edit"), "F2", () => _scanWorkspace?.RenameLocation(row.Info)) { Id = "Edit", Shown = Loc("Str_Card_Edit") },
-                new KillerFamily.Controls.CardTile("", Loc("Str_Loc_Export"), null, () => _scanWorkspace?.ExportLocation(row.Info)) { Id = "Export", Shown = Loc("Str_Card_Export") },
+                new KillerFamily.Controls.CardTile("\uEDE1", Loc("Str_Loc_Export"), null, () => _scanWorkspace?.ExportLocation(row.Info)) { Id = "Export", Shown = Loc("Str_Card_Export") },
             }));
         }
         private void NewLocation_Click(object sender, RoutedEventArgs e) => _scanWorkspace?.NewLocation();

@@ -119,10 +119,10 @@ namespace KillerScan.Shell
         private void BuildWorkspaceNavigation()
         {
             _tabsAtBottom = App.GetSetting("TabsAtBottom") != "0";
-            AddViewTab("scan", "Str_View_Devices", "", "F6 / Ctrl+T", () => ShowScanView("devices"));
+            AddViewTab("scan", "Str_View_Devices", "\uEBC6", "F6 / Ctrl+T", () => ShowScanView("devices"));
             AddViewTab("services", "Str_Services_Title", "", "F7", () => ShowScanView("services"));
-            AddViewTab("topology", "Str_View_Topology", "", "F8", () => ShowScanView("topology"));
-            AddViewTab("watch", "Str_View_KeepAlive", "", "F11", () => Watch_Click(this, new RoutedEventArgs()));
+            AddViewTab("topology", "Str_View_Topology", "\uF0B9", "F8", () => ShowScanView("topology"));
+            AddViewTab("watch", "Str_View_KeepAlive", "\uE95E", "F11", () => Watch_Click(this, new RoutedEventArgs()));
             AddViewTab("terminal", "Str_Workspace_Terminal", "", "F10 / Ctrl+Shift+T", NewTerminalView);
             // Above the pane and its sunken-edge layers, so the active tab's fill covers the pane
             // border where the two join.

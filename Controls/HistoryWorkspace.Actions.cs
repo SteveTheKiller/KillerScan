@@ -74,13 +74,13 @@ namespace KillerScan.Controls
             [
                 Tile("export", "\uE9F9", "Str_Export_Csv", "Ctrl+E", "export", _entry != null && VisibleGrid.Items.Count > 0),
                 Tile("export-html", "\uE943", "Str_Export_Html", "Ctrl+Shift+E", "export-html", _entry != null && VisibleGrid.Items.Count > 0),
-                Tile("changes", "\uE8FD", "Str_History_ViewChanges", "Ctrl+Shift+H", "changes", _entry != null && _showAll),
-                Tile("all", "\uE772", "Str_History_ViewAll", "Ctrl+Shift+H", "all", _entry != null && !_showAll),
+                Tile("changes", "\uE8AB", "Str_History_ViewChanges", "Ctrl+Shift+H", "changes", _entry != null && _showAll),
+                Tile("all", "\uEBC6", "Str_History_ViewAll", "Ctrl+Shift+H", "all", _entry != null && !_showAll),
             ]);
             groups.Add(
             [
                 Tile("sidebar", "\uE81C", "Str_History_Title", "Ctrl+H", "sidebar", true),
-                Tile("current", "\uE772", "Str_View_Devices", "F6", "current", true),
+                Tile("current", "\uEBC6", "Str_View_Devices", "F6", "current", true),
             ]);
             // A row's card is customizable: Copy details, HTML export, History and Devices start in the drawer, so it
             // opens on two full rows. The pane background's smaller card, without the copy tiles, keeps its own

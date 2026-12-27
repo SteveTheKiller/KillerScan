@@ -237,7 +237,7 @@
                                     <Border x:Name="raisedDark" IsHitTestVisible="False"
                                             BorderBrush="{DynamicResource FrameOuterDarkBrush}"
                                             BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-                                    <TextBlock x:Name="ico" Text="&#xE896;" FontFamily="Segoe MDL2 Assets"
+                                    <TextBlock x:Name="ico" Text="&#xEDE1;" FontFamily="Segoe MDL2 Assets"
                                                FontSize="15" Foreground="{DynamicResource TextBrush}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
