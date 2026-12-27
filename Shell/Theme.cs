@@ -629,7 +629,6 @@ namespace KillerScan.Shell
         // 7 gap from the divider, the 26px pill, its 2px right margin: no slack, so the pill's
         // right edge lands 8px inside the card (the content's 5 plus the 1px border).
         private const double AccentStripWidth = 35;
-        private const double AccentStripSlideMs = 180;
         private Border[] StripDots =>
             [AccentStripDot0, AccentStripDot1, AccentStripDot2, AccentStripDot3, AccentStripDot4, AccentStripDot5, AccentStripDot6, AccentStripDot7];
 
@@ -704,9 +703,9 @@ namespace KillerScan.Shell
                 if (dot.RenderTransform is ScaleTransform scale)
                 {
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(100)));
+                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(Anim.HoverMs)));
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(100)));
+                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(Anim.HoverMs)));
                 }
                 dot.Effect = pop
                     ? new DropShadowEffect
@@ -725,12 +724,13 @@ namespace KillerScan.Shell
                 if (animate && _stripOpen && _stripFamily != current)
                 {
                     var target = current;
-                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(90));
+                    // Out and back in take one fade together.
+                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(Anim.FadeMs / 2));
                     fadeOut.Completed += (_, _) =>
                     {
                         PopulateAccentStrip(target);
                         AccentStrip.BeginAnimation(OpacityProperty,
-                            new DoubleAnimation(0, 1, Anim.Length(90)));
+                            new DoubleAnimation(0, 1, Anim.Length(Anim.FadeMs / 2)));
                     };
                     AccentStrip.BeginAnimation(OpacityProperty, fadeOut);
                 }
@@ -751,7 +751,7 @@ namespace KillerScan.Shell
             }
             double from = double.IsNaN(AccentStripHost.Width) ? AccentStripHost.ActualWidth : AccentStripHost.Width;
             var animation = new DoubleAnimation(from, show ? AccentStripWidth : 0,
-                Anim.Length(AccentStripSlideMs))
+                Anim.Length(Anim.TileMs))
             {
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };

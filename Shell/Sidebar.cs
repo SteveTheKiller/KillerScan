@@ -338,9 +338,8 @@ namespace KillerScan.Shell
             {
                 From = from,
                 To = target,
-                Duration = Anim.Length(160),
-                EasingFunction = new QuadraticEase
-                { EasingMode = _sidebarCollapsed ? EasingMode.EaseIn : EasingMode.EaseOut }
+                Duration = Anim.Length(Anim.FoldMs),
+                EasingFunction = Anim.FoldEase
             };
             anim.Completed += (_, _) =>
             {
