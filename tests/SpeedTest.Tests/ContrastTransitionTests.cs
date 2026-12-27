@@ -94,6 +94,7 @@ internal static class ContrastTransitionTests
                 }
             Require(types == 15, "The Light theme has fifteen device type colors; found " + types + ".");
             Require(ReferenceEquals(app.TryFindResource("GridRowAltBrush"), Brushes.Black), "Every other table row takes the contrast window color.");
+            Require(ReferenceEquals(app.TryFindResource("InputDialogTitleBrush"), Brushes.Black), "A dialog's title strip takes the contrast window color, as its text takes the contrast text color.");
             HighContrastResources.Refresh(false, Brushes.Black, Brushes.White, Brushes.Yellow, Brushes.Black);
             Require(ReferenceEquals(app.TryFindResource("TypeDns"), theme["TypeDns"]), "The theme's type colors come back.");
             Console.WriteLine("PASS: device types are written in the contrast text color.");

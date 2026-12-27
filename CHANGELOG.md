@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
 - On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
-- With Windows high contrast on, every table row and device type can be read in the 98SE and Light themes.
+- With Windows high contrast on, every table row, device type and dialog title can be read in the 98SE and Light themes.
 - Esc leaves a card you're customizing and puts it back as it was. A device's tooltip on the topology map goes away when a shortcut changes the view or opens a dialog.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.

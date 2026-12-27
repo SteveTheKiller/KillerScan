@@ -68,7 +68,7 @@ namespace KillerScan
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
                 "TypeCamera", "TypeDns", "TypeHa", "TypeHypervisor", "TypeIot", "TypeLinux", "TypeMedia", "TypeMobile", "TypeNas",
                 "TypePrinter", "TypeRouter", "TypeServer", "TypeSmarttv", "TypeSwitch", "TypeWindows");
-            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ExportButtonBackground");
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ExportButtonBackground", "InputDialogTitleBrush");
         }
 
         protected override void OnStartup(StartupEventArgs e)
