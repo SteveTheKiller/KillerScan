@@ -187,6 +187,7 @@ namespace KillerScan.Controls
         }
         public void FocusFilter()
         {
+            if (FilterBox.Visibility != Visibility.Visible) Anim.FadeIn(FilterBox);
             FilterBox.Visibility = Visibility.Visible;
             FilterInput.Focus();
             FilterInput.SelectAll();

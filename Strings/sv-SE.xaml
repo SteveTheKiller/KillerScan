@@ -833,6 +833,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animeringar</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Tillverkardatabas</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Switchidentifiering</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-community</sys:String>

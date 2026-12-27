@@ -801,6 +801,7 @@
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">アニメーション</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">ベンダーデータベース</sys:String>
     <sys:String x:Key="Str_Settings_Switches">スイッチの検出</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP コミュニティ</sys:String>

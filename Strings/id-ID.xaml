@@ -834,6 +834,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Pengaturan Aplikasi</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasi</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Database vendor</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Penemuan switch</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Komunitas SNMP</sys:String>

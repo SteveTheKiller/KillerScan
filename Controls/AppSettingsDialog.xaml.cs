@@ -11,6 +11,7 @@ namespace KillerScan.Controls
     internal partial class AppSettingsDialog : Window
     {
         private string Loc(string key) => TryFindResource(key) as string ?? key;
+        private bool _leaving;
 
         internal AppSettingsDialog()
         {
@@ -25,6 +26,7 @@ namespace KillerScan.Controls
                 Anim.FadeIn(RootBorder);
                 ShowShortcutsBox.Focus();
             };
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
             // Ctrl+, opens this window, so pressing it again closes it, the way Escape does.
             PreviewKeyDown += (_, e) =>
             {

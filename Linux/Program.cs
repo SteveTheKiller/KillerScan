@@ -59,6 +59,7 @@ public partial class App : Application
     {
         Mark("toolkit up");
         AppTheme.Configure();
+        KillerScan.Controls.AnimationSwitch.Start();
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)
@@ -87,8 +88,6 @@ public partial class App : Application
         // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.
         LinuxUpdate.AppImageAsset = "KillerScan-x86_64.AppImage";
         RunningCopy.Remember();
-        // What the desktop says about motion, its pointer and its icons, as Windows' settings do there.
-        KillerFamily.Accessibility.DesktopMotion.Watch();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
         CursorTheme.PlaceTips();

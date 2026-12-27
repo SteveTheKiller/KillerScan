@@ -592,7 +592,7 @@ namespace KillerScan.Controls
                 && !LocationCatalog.Matching(LocationService.Items, gatewayMac).Any(item => item.Id == _location.Info?.Id);
             _suggestedGateway = LocationInfo.NormalizeMac(gatewayMac);
             _suggested = show && matches.Count == 1 ? matches[0] : null;
-            LocationSuggestion.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            ShowSuggestionBar(show);
             if (!show) return;
             LocationSuggestionText.Text = matches.Count == 1
                 ? string.Format(Loc("Str_Loc_Suggest"), matches[0].Name)
@@ -604,24 +604,45 @@ namespace KillerScan.Controls
                 .RaiseAutomationEvent(System.Windows.Automation.Peers.AutomationEvents.LiveRegionChanged);
         }
 
+        private int _suggestionFade;
+
+        // The bar floats over the table, so it fades in and out and nothing under it moves.
+        internal void ShowSuggestionBar(bool show)
+        {
+            int fade = ++_suggestionFade;
+            bool shown = LocationSuggestion.Visibility == Visibility.Visible;
+            if (show)
+            {
+                LocationSuggestion.IsHitTestVisible = true;
+                if (shown && LocationSuggestion.Opacity == 1) return;
+                LocationSuggestion.Visibility = Visibility.Visible;
+                Anim.FadeIn(LocationSuggestion);
+                return;
+            }
+            // In a tab that isn't on screen there is nothing to see, so the bar goes at once there too.
+            if (!shown || !Anim.Enabled || !LocationSuggestion.IsVisible) { LocationSuggestion.Visibility = Visibility.Collapsed; return; }
+            LocationSuggestion.IsHitTestVisible = false;
+            Anim.FadeOut(LocationSuggestion, () => { if (fade == _suggestionFade) LocationSuggestion.Visibility = Visibility.Collapsed; });
+        }
+
         // After a Location change or a language change the banner may no longer apply, or
         // reads in the old language, so it is worked out again from the last gateway seen.
         private void RefreshLocationSuggestion()
         {
             if (_lastGatewayMac.Length > 0) ShowLocationSuggestion(_lastGatewayMac);
-            else LocationSuggestion.Visibility = Visibility.Collapsed;
+            else ShowSuggestionBar(false);
         }
 
         private void LocationSuggestionSwitch_Click(object sender, RoutedEventArgs e)
         {
             if (_suggested == null) return;
-            if (SetLocation(LocationService.Get(_suggested))) LocationSuggestion.Visibility = Visibility.Collapsed;
+            if (SetLocation(LocationService.Get(_suggested))) ShowSuggestionBar(false);
         }
 
         private void LocationSuggestionDismiss_Click(object sender, RoutedEventArgs e)
         {
             if (_suggestedGateway.Length > 0) DismissedGateways.Add(_suggestedGateway);
-            LocationSuggestion.Visibility = Visibility.Collapsed;
+            ShowSuggestionBar(false);
         }
 
         private void ExportLocation() { if (_location.Info is { } info) ExportLocation(info); }

@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">एनिमेशन</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">विक्रेता डेटाबेस</sys:String>
     <sys:String x:Key="Str_Settings_Switches">स्विच खोज</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP कम्युनिटी</sys:String>

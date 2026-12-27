@@ -775,6 +775,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animacje</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Baza producentów</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Wykrywanie przełączników</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Społeczność SNMP</sys:String>

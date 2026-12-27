@@ -83,6 +83,7 @@ namespace KillerScan.Controls
             OkButton.Content = confirmText;
             CancelButton.Content = cancelText;
 
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);
@@ -149,14 +150,19 @@ namespace KillerScan.Controls
             };
         }
 
+        // Answered and fading out. A second key or click in that time doesn't change the answer.
+        private bool _leaving;
+
         private void OK_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             Confirmed = true;
             Close();
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             Confirmed = false;
             Close();
         }

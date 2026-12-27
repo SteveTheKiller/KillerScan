@@ -67,6 +67,7 @@ namespace KillerScan
             Controls.TextInputMenu.Register();   // the right-click card of every text box
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
             Services.AppTheme.Configure();
+            Controls.AnimationSwitch.Start();
             base.OnStartup(e);
             // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
             // Before the helpers below, so the uninstall and install prompts turn too.

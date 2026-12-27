@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Settings_Title">הגדרות היישום</sys:String>
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">הנפשות</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">מסד נתוני יצרנים</sys:String>
     <sys:String x:Key="Str_Settings_Switches">גילוי מתגים</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">קהילת SNMP</sys:String>

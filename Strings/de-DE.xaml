@@ -791,6 +791,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animationen</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Herstellerdatenbank</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Switch-Erkennung</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP-Community</sys:String>

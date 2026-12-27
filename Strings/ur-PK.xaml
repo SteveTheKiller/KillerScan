@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Settings_Title">ایپ کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Settings_Startup">آغاز</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">برتاؤ</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">اینیمیشنز</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">وینڈر ڈیٹا بیس</sys:String>
     <sys:String x:Key="Str_Settings_Switches">سوئچ کی دریافت</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP کمیونٹی</sys:String>

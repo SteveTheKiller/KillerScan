@@ -771,6 +771,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Hoạt ảnh</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Cơ sở dữ liệu nhà sản xuất</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Phát hiện bộ chuyển mạch</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Cộng đồng SNMP</sys:String>

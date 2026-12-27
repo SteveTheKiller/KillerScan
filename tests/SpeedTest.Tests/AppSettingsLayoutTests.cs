@@ -121,6 +121,7 @@ internal static class AppSettingsLayoutTests
         Require(update.Name.LocalName == "Button" && (string?)update.Attribute("Style") == "{StaticResource SurfaceButton}",
             "The vendor database update is not a SurfaceButton.");
         Require(left.Elements().Any(e => (string?)e.Attribute(X + "Name") == "CloseToTrayBox"), "Behavior lacks Close to system tray.");
+        Require(left.Elements().Any(e => (string?)e.Attribute(X + "Name") == "AnimationsBox"), "Behavior lacks Animations.");
         Require(!body.Descendants().Any(e => e.Name.LocalName == "Border"), "The settings are boxed in again.");
         Require(!dialog.Descendants().Any(e => e.Name.LocalName == "Style" && (string?)e.Attribute(X + "Key") == "SettingsBox"),
             "The SettingsBox style is back.");

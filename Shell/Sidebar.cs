@@ -317,7 +317,7 @@ namespace KillerScan.Shell
             }
             UpdateSidebarRailTags();
 
-            if (!animate)
+            if (!animate || !Anim.Enabled)
             {
                 SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
                 SidebarCol.Width = new GridLength(target);
@@ -338,7 +338,7 @@ namespace KillerScan.Shell
             {
                 From = from,
                 To = target,
-                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
+                Duration = Anim.Length(160),
                 EasingFunction = new QuadraticEase
                 { EasingMode = _sidebarCollapsed ? EasingMode.EaseIn : EasingMode.EaseOut }
             };

@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">پویانمایی‌ها</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">پایگاه داده سازندگان</sys:String>
     <sys:String x:Key="Str_Settings_Switches">شناسایی سوئیچ‌ها</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">کامیونیتی SNMP</sys:String>

@@ -788,6 +788,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animace</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Databáze výrobců</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Zjišťování switchů</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">Komunita SNMP</sys:String>

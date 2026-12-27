@@ -14,6 +14,7 @@ namespace KillerScan.Controls
         private readonly HistoryRetention _initial;
         private readonly Func<HistoryRetention, bool> _apply;
         private string Loc(string key) => TryFindResource(key) as string ?? key;
+        private bool _leaving;   // answered and fading out, so a second key or click changes nothing
 
         internal HistorySettingsDialog(HistoryRetention initial, Func<HistoryRetention, bool> apply)
         {
@@ -36,6 +37,7 @@ namespace KillerScan.Controls
             TitleIcon.Source = frames[0];
             TaskbarIdentity.Track(this);
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
 
         private void Mode_Changed(object sender, RoutedEventArgs e)
@@ -57,6 +59,7 @@ namespace KillerScan.Controls
 
         private void OK_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             var policy = ReadPolicy();
             if (policy == null)
             {

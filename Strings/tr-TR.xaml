@@ -790,6 +790,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasyonlar</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">Üretici veritabanı</sys:String>
     <sys:String x:Key="Str_Settings_Switches">Anahtar keşfi</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP topluluğu</sys:String>

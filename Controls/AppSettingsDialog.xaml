@@ -139,6 +139,10 @@
                               ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
                         <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
                     </CheckBox>
+                    <CheckBox x:Name="AnimationsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_Settings_Animations}">
+                        <TextBlock Text="{DynamicResource Str_Settings_Animations}" TextWrapping="Wrap"/>
+                    </CheckBox>
 
                     <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
                     <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"

@@ -15,6 +15,7 @@ namespace KillerScan.Controls
         public TerminalFontDialog(string font, double size)
         {
             InitializeComponent();
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             if (TryFindResource("DialogPlainTitleVisibility") is Visibility.Visible)
             {
@@ -71,7 +72,8 @@ namespace KillerScan.Controls
             Preview.FontFamily = new FontFamily(SelectedFont);
             Preview.FontSize = SelectedSize;
         }
-        private void OK_Click(object sender, RoutedEventArgs e) => DialogResult = true;
+        private bool _leaving;   // answered and fading out, so a second key or click changes nothing
+        private void OK_Click(object sender, RoutedEventArgs e) { if (!_leaving) DialogResult = true; }
         private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {

@@ -24,7 +24,7 @@ internal static class StartupFadeTests
                 {
                     var content = new Border { Width = 40, Height = 40, Background = Brushes.Orange, Opacity = 0 };
                     start.Invoke(null, new object[] { content });
-                    if (stalled && SystemParameters.ClientAreaAnimation)
+                    if (stalled)
                         content.BeginAnimation(UIElement.OpacityProperty,
                             new DoubleAnimation(0, 0, new Duration(TimeSpan.FromHours(1))));
                     var frame = new DispatcherFrame();

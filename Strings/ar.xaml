@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Settings_Title">إعدادات التطبيق</sys:String>
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">الحركات</sys:String>
     <sys:String x:Key="Str_Settings_VendorDb">قاعدة بيانات الشركات المصنّعة</sys:String>
     <sys:String x:Key="Str_Settings_Switches">اكتشاف المحوّلات</sys:String>
     <sys:String x:Key="Str_Settings_SnmpCommunity">مجتمع SNMP</sys:String>

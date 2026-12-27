@@ -52,14 +52,30 @@ namespace KillerScan.Shell
             if (_syncingThemeRadios) return;
             if (sender is RadioButton rb && rb.Tag is string name && Enum.TryParse<Theme>(name, out var theme))
             {
-                ThemeManager.Apply(theme);
-                ApplyThemeBorder(this);   // retint the DWM frame border to the new palette
-                ApplyFlatChrome();
-                UpdateAccentStrip(animate: true);
-                RefreshWorkspaceLocale();
-                UpdateSidebarFades();
-                RefreshSidebarWidth();   // a theme's font can need a wider panel for the dates
+                CrossFade(() =>
+                {
+                    ThemeManager.Apply(theme);
+                    ApplyThemeBorder(this);   // retint the DWM frame border to the new palette
+                    ApplyFlatChrome();
+                    UpdateAccentStrip(animate: true);
+                    RefreshWorkspaceLocale();
+                    UpdateSidebarFades();
+                    RefreshSidebarWidth();   // a theme's font can need a wider panel for the dates
+                });
             }
+        }
+
+        /// <summary>Changes the window's look and fades the old one into the new one.</summary>
+        private void CrossFade(Action change)
+        {
+            void Change()
+            {
+                change();
+                // Trash Polka draws a new accent's ink on worker threads. The picture of the new look waits for it.
+                ThemeMotif.FinishComposes();
+            }
+            if (Content is FrameworkElement page) ThemeTransition.CrossFade(page, Change);
+            else Change();
         }
 
         /// <summary>
@@ -524,10 +540,13 @@ namespace KillerScan.Shell
         {
             if (sender is Border b && b.Tag is string name && Enum.TryParse<Accent>(name, out var accent))
             {
-                ThemeManager.ApplyAccent(ThemeManager.Saved, accent);
-                UpdateThemeSwatchSelection();   // ring colors follow the accent
-                RingAccentStrip();
-                RefreshWorkspaceLocale();
+                CrossFade(() =>
+                {
+                    ThemeManager.ApplyAccent(ThemeManager.Saved, accent);
+                    UpdateThemeSwatchSelection();   // ring colors follow the accent
+                    RingAccentStrip();
+                    RefreshWorkspaceLocale();
+                });
             }
         }
 
@@ -709,9 +728,9 @@ namespace KillerScan.Shell
                 if (dot.RenderTransform is ScaleTransform scale)
                 {
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                        new DoubleAnimation(pop ? 1.06 : 1, TimeSpan.FromMilliseconds(100)));
+                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(100)));
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                        new DoubleAnimation(pop ? 1.03 : 1, TimeSpan.FromMilliseconds(100)));
+                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(100)));
                 }
                 dot.Effect = pop
                     ? new DropShadowEffect
@@ -722,6 +741,7 @@ namespace KillerScan.Shell
 
         private void UpdateAccentStrip(bool animate)
         {
+            animate &= Anim.Enabled;
             var current = ThemeManager.Saved;
             bool show = ThemeManager.SupportsAccents(current);
             if (show)
@@ -729,12 +749,12 @@ namespace KillerScan.Shell
                 if (animate && _stripOpen && _stripFamily != current)
                 {
                     var target = current;
-                    var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(90));
+                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(90));
                     fadeOut.Completed += (_, _) =>
                     {
                         PopulateAccentStrip(target);
                         AccentStrip.BeginAnimation(OpacityProperty,
-                            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(90)));
+                            new DoubleAnimation(0, 1, Anim.Length(90)));
                     };
                     AccentStrip.BeginAnimation(OpacityProperty, fadeOut);
                 }
@@ -755,7 +775,7 @@ namespace KillerScan.Shell
             }
             double from = double.IsNaN(AccentStripHost.Width) ? AccentStripHost.ActualWidth : AccentStripHost.Width;
             var animation = new DoubleAnimation(from, show ? AccentStripWidth : 0,
-                TimeSpan.FromMilliseconds(AccentStripSlideMs))
+                Anim.Length(AccentStripSlideMs))
             {
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
