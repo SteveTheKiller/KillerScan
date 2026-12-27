@@ -76,6 +76,18 @@ namespace KillerFamily.Controls
         Spelling,
         /// <summary>The PC's power: a mains plug with its cord.</summary>
         Plug,
+        /// <summary>A bar put out of sight: a window whose top bar is only dashes.</summary>
+        HideBar,
+        // The next four are in the icon font of Windows 11, as ED1A, E7C2, F012 and EDE0. Nothing proves them for Windows 10,
+        // where a missing one is an empty box, so they are drawn. Don't go back to the font for them.
+        /// <summary>Hidden: a crossed-out eye.</summary>
+        EyeOff,
+        /// <summary>Move: an arrow each way.</summary>
+        MoveArrows,
+        /// <summary>A zip archive: a folder with a zipper.</summary>
+        ZippedFolder,
+        /// <summary>Text with a line through it.</summary>
+        Strikethrough,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -175,6 +187,7 @@ namespace KillerFamily.Controls
 
             // Tinted is a second part, for another color or for lines that overlap the first.
             StreamGeometry shape = new(), tinted = new();
+            var layers = new List<StreamGeometry>();
             using (var others = tinted.Open())
             using (var figures = shape.Open())
             {
@@ -183,6 +196,15 @@ namespace KillerFamily.Controls
                 {
                     into.BeginFigure(corners[0], true, true);
                     foreach (var corner in corners.Skip(1)) into.LineTo(corner, false, false);
+                }
+                // A part of its own, for a drawing with many lines that cross. Inside one shape a crossing would be a hole.
+                void Layer(Action draw)
+                {
+                    var layer = new StreamGeometry();
+                    var before = into;
+                    using (var own = layer.Open()) { into = own; draw(); }
+                    into = before;
+                    layers.Add(layer);
                 }
                 // A place in the icon's box, in pixels from its corner, and a rectangle there.
                 Point At(double across, double under) => new((Math.Round(x) + across - x) / pixels, (Math.Round(y) + under - y) / pixels);
@@ -324,6 +346,84 @@ namespace KillerFamily.Controls
                     into = others;
                     Block(cord, foot, line, box - foot);
                 }
+                else if (_drawing == IconDrawing.HideBar)
+                {
+                    int bar = Whole(1), foot = Whole(15), under = Whole(6), dash = Whole(2), corner = dash + line;
+                    Block(0, under, box, foot - under);
+                    Block(line, under + line, box - 2 * line, foot - under - 2 * line);
+                    // The outer dashes go around the corner, and the inner two have the same room on every side.
+                    int apart = (box - 2 * corner - 2 * dash) / 3;
+                    foreach (int end in new[] { 0, box - line }) Block(end, bar, line, dash);
+                    Block(line, bar, dash, line);
+                    Block(box - corner, bar, dash, line);
+                    Block(corner + apart, bar, dash, line);
+                    Block(box - corner - apart - dash, bar, dash, line);
+                }
+                else if (_drawing == IconDrawing.EyeOff)
+                {
+                    // Part of a circle, as thick as a line inside its edge. Angles go clockwise from the right.
+                    void Arc(double centerX, double centerY, double far, double begin, double end) => Layer(() =>
+                    {
+                        Point On(double turn, double r) => At(centerX * unit + r * Math.Cos(turn * Math.PI / 180), centerY * unit + r * Math.Sin(turn * Math.PI / 180));
+                        Figure([.. Enumerable.Range(0, 73).Select(i => On(begin + (end - begin) * i / 72, far * unit)), .. Enumerable.Range(0, 73).Select(i => On(end + (begin - end) * i / 72, far * unit - line))]);
+                    });
+                    double lid = Math.Asin(0.8) * 180 / Math.PI;
+                    Arc(8, 14, 10, 270 - lid, 270 + lid);
+                    Arc(8, 2, 10, 90, 90 + lid);
+                    Arc(8, 8, 4, 90, 365);
+                    Layer(() => Figure([.. Enumerable.Range(0, 36).Select(i => i * Math.PI / 18).Select(turn => At((8 + Math.Cos(turn)) * unit, (8 + Math.Sin(turn)) * unit))]));
+                    // The sign for no. Its line ends inside the ring.
+                    Arc(12.5, 12.5, 3.5, 0, 360);
+                    double root = Math.Sqrt(0.5) * line / 2, reach = 3 * Math.Sqrt(0.5) * unit, middle = 12.5 * unit;
+                    Layer(() => Figure(At(middle - reach + root, middle - reach - root), At(middle + reach + root, middle + reach - root), At(middle + reach - root, middle + reach + root), At(middle - reach - root, middle - reach + root)));
+                }
+                else if (_drawing == IconDrawing.MoveArrows)
+                {
+                    // One arrow, turned three times around the middle of its shaft.
+                    int shaft = Whole(7), far = 2 * shaft + line, foot = Whole(5);
+                    double root = Math.Sqrt(0.5) * line, arm = 2.8 * unit;
+                    foreach (var turn in new Func<double, double, Point>[] { (a, b) => At(a, b), (a, b) => At(a, far - b), (a, b) => At(b, a), (a, b) => At(far - b, a) })
+                    {
+                        double middle = far / 2.0;
+                        Layer(() => Figure(turn(middle, 0), turn(middle + arm, arm), turn(middle + arm - root, arm + root), turn(middle, 2 * root), turn(middle - arm + root, arm + root), turn(middle - arm, arm)));
+                        Layer(() => Figure(turn(shaft, line), turn(shaft + line, line), turn(shaft + line, foot), turn(shaft, foot)));
+                    }
+                }
+                else if (_drawing == IconDrawing.ZippedFolder)
+                {
+                    int left2 = Whole(2), tab = Whole(12), right = Whole(15), hang = Whole(5), wall = tab + (right - tab - line) / 2, teeth = Whole(5), pull = Whole(4);
+                    Block(left2, 0, right - left2, line);
+                    Block(left2, line, line, box - 2 * line);
+                    Block(left2, box - line, wall + line - left2, line);
+                    // The folder's tab at its upper right, and the wall below it.
+                    Block(tab, line, line, hang - line);
+                    Block(right - line, line, line, hang - line);
+                    Block(tab, hang, right - tab, line);
+                    Block(wall, hang + line, line, box - hang - 2 * line);
+                    // The zipper: its pull, and teeth that take turns.
+                    int across = 2 * (teeth - pull) + 2 * line;
+                    Block(pull, line, line, hang - 2 * line);
+                    Block(pull + across - line, line, line, hang - 2 * line);
+                    Block(pull, hang - line, across, line);
+                    for (int n = 0; hang + (n + 1) * line <= box - line; n++) Block(teeth + n % 2 * line, hang + n * line, line, line);
+                }
+                else if (_drawing == IconDrawing.Strikethrough)
+                {
+                    int foot = Whole(14), stem = Whole(8), end = Whole(7), struck = Whole(9), mean = Whole(5);
+                    void Bowl(double from, double to, double head, double bottom, double begin, double finish) => Layer(() =>
+                    {
+                        double rx = (to - from) / 2, ry = (bottom - head) / 2;
+                        Point On(double turn, double thick) => At(from + rx + (rx - thick) * Math.Cos(turn * Math.PI / 180), head + ry + (ry - thick) * Math.Sin(turn * Math.PI / 180));
+                        Figure([.. Enumerable.Range(0, 73).Select(i => On(begin + (finish - begin) * i / 72, 0)), .. Enumerable.Range(0, 73).Select(i => On(finish + (begin - finish) * i / 72, line))]);
+                    });
+                    // The a: a hook over a bowl that hangs from the line. The b: a stem and a bowl.
+                    Bowl(Whole(1), end, mean, mean + 6 * unit, 205, 360);
+                    Bowl(0.6 * unit, end, struck, foot, 0, 360);
+                    Layer(() => Block(end - line, mean + Whole(2), line, foot - mean - Whole(2)));
+                    Bowl(stem, box, mean, foot, 0, 360);
+                    Layer(() => Block(stem, Whole(1), line, foot - Whole(1)));
+                    Layer(() => Block(0, struck, box, line));
+                }
                 else if (_drawing == IconDrawing.MapBlocks)
                 {
                     int edge = Whole(1), foot = box - edge, wall = Whole(8), floor = Whole(7), inset = 2 * line;
@@ -352,6 +452,7 @@ namespace KillerFamily.Controls
             drawingContext.PushGuidelineSet(NoGuides);
 #endif
             drawingContext.DrawGeometry(ink, null, shape);
+            foreach (var layer in layers) drawingContext.DrawGeometry(ink, null, layer);
             if (_drawing == IconDrawing.RecordDot)
             {
                 // Where words are pale the ground is dark, so the red is a bright one. White on a dark hover color is pale too.
