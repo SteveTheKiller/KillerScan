@@ -89,6 +89,9 @@
                 <!-- KillerPDF's logo block: TitleLogoMargin and its TitleLogoTransform, never an app inset. -->
                 <StackPanel x:Name="TitleLeftStack" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                             RenderTransform="{DynamicResource TitleLogoTransform}">
+                    <!-- In 98SE the icon and the name grow with the app (Shell/TitleBarTabs.cs, ScaleTitleBarParts). -->
+                    <Grid x:Name="TitleNameHost" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <icons:AppIcon x:Name="TitleIcon" Width="27" Height="27"
                             VerticalAlignment="Center" Margin="0,0,7,0"
                             WindowChrome.IsHitTestVisibleInChrome="True"
@@ -110,6 +113,8 @@
                                ToolTip="{DynamicResource Str_TT_AppSize}"
                                FontFamily="Segoe UI" FontWeight="Bold" FontSize="11"
                                Foreground="{DynamicResource ChromeTextBrush}"/>
+                    </StackPanel>
+                    </Grid>
                     <!-- Typewriter wordmark with KillerPDF-style soft shadow: a blurred dark copy behind the
                          crisp text, faded by WordmarkShadowOpacity (off on 98SE).
                          Rolling the wheel over it drives the app-wide size (AppScale.cs). The
@@ -149,7 +154,9 @@
                      the wordmark and the window controls only. -->
 
                 <!-- Window Controls (Segoe MDL2 glyphs, matched to KillerPDF) -->
-                <!-- As tall as the bar, but on 98SE, whose small buttons stand in the middle of it, two pixels in. -->
+                <!-- As tall as the bar, but on 98SE, whose small buttons stand in the middle of it, two pixels in. There
+                     they grow with the app too (Shell/TitleBarTabs.cs, ScaleTitleBarParts). -->
+                <Grid x:Name="CaptionButtonsHost" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <StackPanel x:Name="CaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                             Margin="{DynamicResource ScanCaptionButtonsMargin}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
@@ -190,6 +197,7 @@
                         </Grid>
                     </Button>
                 </StackPanel>
+                </Grid>
             </Grid>
         </Border>
 

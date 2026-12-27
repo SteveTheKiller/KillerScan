@@ -103,8 +103,8 @@ namespace KillerScan.Shell
                     titleEnd = System.Math.Max(titleEnd, fe.TranslatePoint(new Point(fe.ActualWidth + fe.Margin.Right, 0), TitleBarGrid).X);
             double leftEnd = titleEnd + TitleToolbarHost.Margin.Left + _titleBarWidest + TitleToolbarHost.Margin.Right;
             double buttons = CaptionButtons.TranslatePoint(new Point(0, 0), TitleBarGrid).X
-                + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? TitleTools.ActualWidth + TitleTools.Margin.Right : 0);
-            double right = buttons - _titleToolsWidest - TitleTabGap;
+                + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? (TitleTools.ActualWidth + TitleTools.Margin.Right) * CaptionScale : 0);
+            double right = buttons - _titleToolsWidest * CaptionScale - TitleTabGap;
             int count = _viewTabStrip.Children.Count;
             // The size the band has in the title bar, whichever it has now.
             double scale = BarScale;
@@ -144,14 +144,20 @@ namespace KillerScan.Shell
             ScaleTitleBarParts();
         }
 
-        /// <summary>The size of the title bar and what rides in it: the app's, and in 98SE always 1 (KillerUI TitleTabs).</summary>
+        /// <summary>The size of the title bar and what rides in it (KillerUI TitleTabs).</summary>
         private double BarScale =>
             KillerFamily.Windowing.TitleTabs.BarScale(_appScale, Services.ThemeManager.Current == Services.Theme.SE98);
 
-        /// <summary>The scan bar, and the tabs while they are up there, take the title bar's size. In their own row the tabs
-        /// take the page's. Called when the app size, the theme or the tabs' place changes.</summary>
+        /// <summary>The size of the name and the window buttons. Only 98SE's title bar grows as one piece.</summary>
+        private double CaptionScale => Services.ThemeManager.Current == Services.Theme.SE98 ? BarScale : 1;
+
+        /// <summary>The scan bar, and the tabs while they are up there, take the title bar's size, and in 98SE the icon, the
+        /// name and the window buttons do too. In their own row the tabs take the page's. Called when the app size, the
+        /// theme or the tabs' place changes.</summary>
         private void ScaleTitleBarParts()
         {
+            Scale(TitleNameHost, CaptionScale);
+            Scale(CaptionButtonsHost, CaptionScale);
             Scale(_workspaceToolbar, BarScale);
             Scale(_viewTabBand, _tabsInTitle ? BarScale : _appScale > 0 ? _appScale : 1);
             static void Scale(FrameworkElement part, double to)

@@ -145,7 +145,6 @@ namespace KillerScan.Shell
         /// The family's 29px bar (TitleBarHeight), and on 98SE a caption just taller than the scan bar's buttons, with 2px
         /// over and under them. The scan bar and the view tabs ride in the bar and grow with the app size, so the bar grows
         /// with them, to whole pixels: at 125% Scan was 28.75px tall in a 29px bar and the address box touched both edges.
-        /// On 98SE none of them grows, and the caption keeps Windows 98's size.
         /// The row, the draggable caption and the window buttons move together, or the strip you can drag stops matching the
         /// bar you can see.
         /// </summary>
@@ -159,7 +158,7 @@ namespace KillerScan.Shell
             double scale = BarScale;
             double content = TitleToolbarHost.IsVisible && _workspaceToolbar.ActualHeight > 0
                 ? Math.Ceiling(_workspaceToolbar.ActualHeight * scale - 0.01) + 2 : 0;
-            double h = Math.Max(flat ? Math.Round(ScanBarButtonHeight * scale) + 4 : Math.Round(bar * scale), content);
+            double h = Math.Max(flat ? Math.Round(ScanBarButtonHeight * scale) + Math.Round(4 * scale) :Math.Round(bar * scale), content);
             // Trash Polka pins its ink to the window and repaints a surface only when its size changes. A taller bar moves
             // everything under it down without resizing some of it, like the active tab in its own row, whose ink then
             // sat 7px off the page's at 124%. So every surface repaints once the new bar is laid out.
@@ -201,19 +200,37 @@ namespace KillerScan.Shell
         /// <summary>
         /// Centers the labels of the scan bar's buttons and of Keep Alive's Start and Stop, which sit in the same bar, and
         /// sizes the device filter for the theme.
+        /// 98SE's push buttons draw their bevel on whole device pixels, so a button scaled to a fractional height (23px
+        /// at 110% is 25.3) shows 25 rows while its text centers on 25.3, and Scan and Location read a row low. On 98SE the
+        /// scan bar's buttons take the nearest whole height at the app size instead. Layout rounding works in the bar's own
+        /// units, under its scale, and would round that height straight back to 23, so those buttons go without it there.
+        /// The other themes have no bevel there and keep their 23px.
         /// </summary>
         private void DressScanBarButtons()
         {
             bool flat = ThemeManager.Current == Services.Theme.SE98;
+            double scale = BarScale;
             var labelled = new List<Control>();
             foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
                 if (_scanWorkspace?.FindName(name) is Control button)
                 {
-                    button.Height = ScanBarButtonHeight;
+                    button.Height = flat ? Math.Round(ScanBarButtonHeight * scale) / scale : ScanBarButtonHeight;
+                    if (flat && scale != 1) button.UseLayoutRounding = false;
+                    else button.ClearValue(UseLayoutRoundingProperty);
                     labelled.Add(button);
                 }
+            // Keep Alive's Start and Stop stretch to the bar's height, 22px on 98SE. Their bevel needs whole device rows as
+            // the scan bar's does, or at 125% its bottom edge lands on half a row and smears, so on 98SE at a fractional size
+            // CenterLabel trims the stretched height to whole rows once layout has made it.
             foreach (string name in new[] { "StartButton", "StopButton" })
-                if (_watchWorkspace?.FindName(name) is Control button) labelled.Add(button);
+                if (_watchWorkspace?.FindName(name) is Control button)
+                {
+                    button.ClearValue(HeightProperty);
+                    button.ClearValue(VerticalAlignmentProperty);
+                    if (flat && scale != 1) { button.UseLayoutRounding = false; _wholeRowHeights.Add(button); }
+                    else { button.ClearValue(UseLayoutRoundingProperty); _wholeRowHeights.Remove(button); }
+                    labelled.Add(button);
+                }
             QueueCenterLabels(labelled);
             if (_scanWorkspace == null) return;
             // On 98SE the filter is one of the window buttons it stands beside, as KillerShell's search button is: their
@@ -255,7 +272,7 @@ namespace KillerScan.Shell
         /// layout pass, since a new label, theme, app size or bar height all move the face, and the move is a render
         /// transform, which never starts another layout pass. The scan bar's arrow is placed the same way.
         /// </summary>
-        private readonly HashSet<Control> _centeredLabels = new();
+        private readonly HashSet<Control> _centeredLabels = new(), _wholeRowHeights = new();
         private readonly Dictionary<Control, string> _labelPlacedFor = new();
 
 #if NET48
@@ -273,6 +290,16 @@ namespace KillerScan.Shell
         private void CenterLabel(Control button)
         {
             if (Content is not Visual root || !button.IsVisible || !root.IsAncestorOf(button)) return;
+            if (_wholeRowHeights.Contains(button) && double.IsNaN(button.Height) && button.ActualHeight > 0)
+            {
+                // The stretched height to whole device rows, held at the slot's top, which the bar keeps on a whole row.
+                var place = button.TransformToVisual(root);
+                double rows = (place.Transform(new Point(0, button.ActualHeight)).Y - place.Transform(new Point()).Y)
+                    * (PresentationSource.FromVisual(root)?.CompositionTarget?.TransformToDevice.M22 ?? 1);
+                button.VerticalAlignment = VerticalAlignment.Top;
+                button.Height = button.ActualHeight * Math.Round(rows) / rows;
+                return;
+            }
             var label = FindLabel(button);
             if (label == null || string.IsNullOrEmpty(label.Text)) return;
             var presenter = FindPresenter(button);

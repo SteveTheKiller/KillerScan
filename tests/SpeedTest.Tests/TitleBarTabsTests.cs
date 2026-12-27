@@ -344,7 +344,7 @@ internal static class TitleBarTabsTests
                 Failures.Add($"98SE: the fit remembers a scan bar {barWidest:0.#} and filter {toolsWidest:0.#} wide, 98SE's are {bar:0.#} and {filter:0.#}.");
         }
         ScanBarCentered(window, shots, "98SE");
-        BarFits98(window, "98SE");
+        BarFits98(window, "98SE", 1);
         CheckTile(window, enabled: true, on: true, "98SE");
         Save(window, shots, "title-tabs-98se-1700");
         MenuRows98(window, shots);
@@ -361,22 +361,26 @@ internal static class TitleBarTabsTests
             if (view == "topology") Save(window, shots, "title-tabs-98se-topology");
         }
         window.Width = 2400;
-        foreach (double scale in new[] { 2.0, 1.5, 1.25, 1.1 })
+        // At 200% a window no wider than the screen may have no room for the tabs up there, but the bar grows all the same.
+        AppDoors.AppSize(window, 2);
+        BarFits98(window, "98SE at 200%", 2);
+        Save(window, shots, "title-tabs-98se-200");
+        foreach (double scale in new[] { 1.5, 1.25, 1.1 })
         {
             AppDoors.AppSize(window, scale);
             InCaption($"98SE at {scale * 100:0}%");
             ScanBarCentered(window, shots, $"98SE at {scale * 100:0}%");
-            BarFits98(window, $"98SE at {scale * 100:0}%");
+            BarFits98(window, $"98SE at {scale * 100:0}%", scale);
             Save(window, shots, $"title-tabs-98se-{scale * 100:0}");
         }
-        // Another theme picked at a larger size grows the bar at once, and 98SE picked there puts it back.
+        // Another theme picked at a larger size gives the window buttons their own size back, and 98SE picked there grows them.
         AppDoors.AppSize(window, 1.25);
         AppDoors.Theme(window, Theme.Light);
         InTitle("Light picked at 125%");
         BarFits(window, "Light picked at 125%", 1.25);
         AppDoors.Theme(window, Theme.SE98);
         InCaption("98SE picked at 125%");
-        BarFits98(window, "98SE picked at 125%");
+        BarFits98(window, "98SE picked at 125%", 1.25);
         window.Width = 1700;
         foreach (double scale in new[] { 1.05, 1.15, 1.2 })
         {
@@ -388,13 +392,13 @@ internal static class TitleBarTabsTests
         window.Width = 1000;
         // Too narrow for both, the tabs take their own row and the scan bar stays up, as in the other themes.
         InRow("98SE 1000 wide", 2);
-        BarFits98(window, "98SE 1000 wide");
+        BarFits98(window, "98SE 1000 wide", 1);
         PageLineWhole(window, "98SE 1000 wide");
         Save(window, shots, "title-tabs-98se-1000");
         foreach (double scale in new[] { 1.5, 1.25, 1.1 })
         {
             AppDoors.AppSize(window, scale);
-            BarFits98(window, $"98SE 1000 wide at {scale * 100:0}%");
+            BarFits98(window, $"98SE 1000 wide at {scale * 100:0}%", scale);
             PageLineWhole(window, $"98SE 1000 wide at {scale * 100:0}%");
             Save(window, shots, $"title-tabs-98se-1000-{scale * 100:0}");
         }
@@ -429,7 +433,7 @@ internal static class TitleBarTabsTests
         InCaption("98SE in English again");
         AppDoors.Key(window, System.Windows.Input.Key.Down, altShift);
         InRow("98SE tabs at the bottom", 4);
-        BarFits98(window, "98SE tabs at the bottom");
+        BarFits98(window, "98SE tabs at the bottom", 1);
         Save(window, shots, "title-tabs-98se-bottom");
         AppDoors.Key(window, System.Windows.Input.Key.Up, altShift);
         InCaption("98SE tabs back on top");
@@ -721,27 +725,31 @@ internal static class TitleBarTabsTests
     /// <summary>
     /// 98SE: the caption stands inside the 4px frame and holds the scan bar, wherever the tabs are: the bar's 23px buttons
     /// with 2px over and under them, the address box clear of both edges, and Windows 98's 16 by 14 window buttons in the
-    /// middle. The page keeps its 7 gray columns to the frame's bevel. All of the caption keeps its size at every app size.
+    /// middle. The page keeps its 7 gray columns to the frame's bevel. The caption grows with the app as one piece: its
+    /// height, the icon, the scan bar's buttons and the window buttons, all by the same factor.
     /// </summary>
-    private static void BarFits98(MainWindow window, string when)
+    private static void BarFits98(MainWindow window, string when, double scale)
     {
         Pump(300);
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
         Rect cap = Bounds((FrameworkElement)window.FindName("TitleBarGrid"), window), page = Bounds((FrameworkElement)window.FindName("DevicesPane"), window);
         Rect input = Bounds((FrameworkElement)scan.FindName("SubnetInput"), window), button = Bounds((FrameworkElement)scan.FindName("ScanBtn"), window);
         Rect close = Bounds(((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last(), window);
-        double want = 27, over = button.Top - cap.Top, under = cap.Bottom - button.Bottom;
-        if (Math.Abs(button.Height - 23) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want 23.");
+        double want = 27 * scale, over = button.Top - cap.Top, under = cap.Bottom - button.Bottom;
+        if (Math.Abs(button.Height - Math.Round(23 * scale)) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want {Math.Round(23 * scale)}.");
+        Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
+        if (Math.Abs(icon.Height - 16 * scale) > 0.6) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {16 * scale:0.##}.");
+        if (Math.Abs(close.Width - 16 * scale) > 0.6) Failures.Add($"{when}: the close button is {close.Width:0.##} wide, want {16 * scale:0.##}.");
         Console.WriteLine($"{when}: caption {cap.Left:0.##},{cap.Top:0.##} to {cap.Right:0.##},{cap.Bottom:0.##} of {window.ActualWidth}, Scan {button.Height:0.##} tall with {over:0.##} over and " +
             $"{under:0.##} under, address box {input.Height:0.##} with {input.Top - cap.Top:0.##} and {cap.Bottom - input.Bottom:0.##}, close button {close.Height:0.##} at {close.Top - cap.Top:0.##}, page to {page.Right:0.##}.");
         if (Math.Abs(cap.Left - 4) > 0.01 || Math.Abs(cap.Top - 4) > 0.01 || Math.Abs(window.ActualWidth - cap.Right - 4) > 0.01)
             Failures.Add($"{when}: the caption runs from {cap.Left:0.##},{cap.Top:0.##} to {cap.Right:0.##} of {window.ActualWidth}, want 4px of frame on each side.");
-        if (Math.Abs(cap.Height - want) > 0.01) Failures.Add($"{when}: the caption is {cap.Height:0.##} tall, want {want}.");
-        if (Math.Abs(over - 2) > 1 || Math.Abs(under - 2) > 1) Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the caption, want 2 each.");
+        if (Math.Abs(cap.Height - want) > 1 || Math.Abs(cap.Height - Math.Round(cap.Height)) > 0.01) Failures.Add($"{when}: the caption is {cap.Height:0.##} tall, want {want:0.##} in whole pixels.");
+        if (Math.Abs(over - 2 * scale) > 1 || Math.Abs(under - 2 * scale) > 1) Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the caption, want {2 * scale:0.##} each.");
         if (input.Top - cap.Top < 1 || cap.Bottom - input.Bottom < 1)
             Failures.Add($"{when}: the address box has {input.Top - cap.Top:0.##} over and {cap.Bottom - input.Bottom:0.##} under it in the caption, want at least 1 each.");
-        if (Math.Abs(close.Height - 14) > 0.01 || Math.Abs(close.Top + close.Bottom - cap.Top - cap.Bottom) > 1.01)
-            Failures.Add($"{when}: the window buttons are {close.Height:0.##} tall, {close.Top - cap.Top:0.##} under the caption's top and {cap.Bottom - close.Bottom:0.##} over its foot, want 14 in the middle.");
+        if (Math.Abs(close.Height - 14 * scale) > 0.6 ||Math.Abs(close.Top + close.Bottom - cap.Top - cap.Bottom) > 1.01)
+            Failures.Add($"{when}: the window buttons are {close.Height:0.##} tall, {close.Top - cap.Top:0.##} under the caption's top and {cap.Bottom - close.Bottom:0.##} over its foot, want {14 * scale:0.##} in the middle.");
         // The device filter stands in the row of the window buttons and is one of them: same height, same line.
         var filter = (FrameworkElement)scan.FindName("FilterToggleButton");
         if (filter.IsVisible && Bounds(filter, window) is var f && (Math.Abs(f.Top - close.Top) > 0.01 || Math.Abs(f.Bottom - close.Bottom) > 0.01))

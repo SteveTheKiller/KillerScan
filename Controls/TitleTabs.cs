@@ -10,7 +10,11 @@ using System;
 //   - A tab is 2px shorter than the title bar, so it stands clear of the bar's top: 27px in the
 //     family's 29px bar. Its foot still tucks into the page below (TabTuck).
 //   - A tab is 165px at most. It shrinks to 120px as the title bar fills up, and to 100px once it
-//     is crowded.
+//     is crowded. A longer name fades out and scrolls under the pointer (TabTitleScroll).
+//   - KillerBench's tabs are named after tools, and several can be too long for that. It passes Fit
+//     the width its longest open name needs. Its tabs are then that wide, up to 240px, and don't
+//     get narrower than their names, so tabs go into the overflow menu sooner. Two of them always
+//     show while each gets 165px, even if that cuts a name.
 //   - A search box or the like beside the tabs gives up its room between those two steps: first the
 //     tabs go to 120px, then the box gets narrower, then the tabs go to 100px. Room tells the app
 //     how much the tabs ask for. The box is the app's own, and so is how far it shrinks or folds.
@@ -35,10 +39,12 @@ using System;
 //     where the page begins (ClassicTab). The open one is 2px wider than its place on each side
 //     (ClassicOverhang), which the app passes to Fit as before. With nothing but the title in it the
 //     caption has the theme's own height again, and WindowChrome's CaptionHeight follows.
-//   - 98SE's title bar keeps its size at every app size, like the title bar of a Windows 98 program,
-//     and so do its buttons and whatever else rides in it. Only the page and the footer grow. In the
-//     other themes the tabs in the bar grow with the app, and the bar with them. BarScale says which.
-//     A theme change has to set it again, and a strip in its own row grows with the page.
+//   - 98SE's title bar grows with the app size as one piece: its height, the icon, the title, the
+//     tabs, a search or address box and every button in it, all by BarScale, so nothing in it has
+//     another size than its neighbors or the page. Put one LayoutTransform of BarScale on the parts
+//     of the bar (on Linux only a Grid takes one). The buttons then draw their edges and marks on
+//     whole pixels themselves (RetroCaptionFace.cs). In the other themes only the tabs in the bar grow,
+//     and the bar with them. A theme change has to set all of it again.
 //
 // ---- Wiring it up -------------------------------------------------------------------------
 //   1. Copy this file unchanged. The namespace is shared on purpose, like TabTuck, and nothing in
@@ -71,6 +77,8 @@ namespace KillerFamily.Windowing
         /// <summary>The widest a tab gets, the narrowest while anything else in the title bar can still give up room, and
         /// the narrowest of all.</summary>
         public const double Widest = 165, Narrowest = 120, Crowded = 100;
+        /// <summary>The widest a tab gets for the sake of its name, in an app that passes one to Fit.</summary>
+        public const double Named = 240;
         /// <summary>The empty title bar left to drag the window by.</summary>
         public const double Grab = 120;
         /// <summary>The space between the strip and the caption buttons.</summary>
@@ -81,8 +89,10 @@ namespace KillerFamily.Windowing
         /// <summary>How tall a tab is in a title bar of this height.</summary>
         public static double Height(double titleBar) => Math.Max(0, titleBar - Clear);
 
-        /// <summary>The size of what rides in the title bar at this app size: 98SE's stays as it is, the others' grows.</summary>
-        public static double BarScale(double appSize, bool classic) => classic || !(appSize > 0) ? 1 : appSize;
+        /// <summary>The size of what rides in the title bar at this app size. In 98SE that is all of the bar, its name and
+        /// its buttons too, and in the other themes the tabs.</summary>
+        /// <param name="classic">98SE. It has the same answer at the moment, and every bar says which one it is.</param>
+        public static double BarScale(double appSize, bool classic) => appSize > 0 ? appSize : 1;
 
         /// <summary>98SE: how far the open tab runs over the page, how much lower a closed one stands, and how much wider
         /// than its place the open one is on each side.</summary>
@@ -111,17 +121,20 @@ namespace KillerFamily.Windowing
         /// <param name="button">Width of the new tab button, 0 without one.</param>
         /// <param name="overflow">Width of the overflow button, which takes its room only when not every tab fits. 0 for
         /// a strip without an overflow menu, where either all tabs fit or the strip goes in its own row.</param>
-        public static bool Fit(double from, double to, int tabs, double before, double button, double overflow, out TitleTabStrip strip)
+        /// <param name="name">The tab width the longest open name needs, for an app whose names have to stay readable. 0 for
+        /// the family's widths.</param>
+        public static bool Fit(double from, double to, int tabs, double before, double button, double overflow, out TitleTabStrip strip, double name = 0)
         {
             strip = default;
             int open = Math.Max(1, tabs);
             double forAll = to - from - Math.Max(0, before) - Math.Max(0, button), forSome = forAll - overflow;
-            bool all = open * Crowded <= forAll;
+            double needed = Math.Min(Named, name), least = Math.Max(Crowded, needed);
+            bool all = open * least <= forAll || open == 1 && Crowded <= forAll || open == 2 && 2 * Widest <= forAll;
             if (!all && !(overflow > 0 && Crowded <= forSome)) return false;
 
             double room = all ? forAll : forSome;
-            strip.Shown = all ? open : Math.Max(1, (int)(room / Crowded));
-            strip.TabWidth = Math.Min(Widest, room / strip.Shown);
+            strip.Shown = all ? open : Math.Max(room >= 2 * Widest ? 2 : 1, (int)(room / least));
+            strip.TabWidth = Math.Min(Math.Max(Widest, needed), room / strip.Shown);
             strip.Width = strip.TabWidth * strip.Shown + to - from - room;
             strip.Left = to - strip.Width;
             return true;
