@@ -162,7 +162,6 @@ internal static class InkTheme
         void Give(string key, object? value) { if (!theme.Contains(key)) theme[key] = value; }
         Give("AccentFillBrush", theme["PrimaryBrush"]);        // a flat accent fill; the ink on Light
         Give("OutlineFillBrush", theme[theme["MarkerBrush"] is SolidColorBrush ? "MarkerBrush" : "OutlineBtnBrush"]);   // a fill in the outline's own color
-        Give("AccentEdgeBrush", Brushes.Transparent);         // the edge an ink button gets under the pointer
         Give("AccentPressTintBrush", new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
         bool ink = theme["MarkerBrush"] is SolidColorBrush;
         // What a link has under it: a thick line of ink on Light, elsewhere whatever the app gives it.
@@ -173,7 +172,15 @@ internal static class InkTheme
         theme["TabFootLineBrush"] = ink ? Brushes.Transparent : theme["TabActiveRingBrush"];
         if (!ink) return;
         theme["PrimaryFillBrush"] = theme["PrimaryButtonFaceBrush"] = theme["PrimaryFillBaseBrush"];
-        theme["OutlineHoverBrush"] = theme["OutlinePressedFillBrush"] = theme["OutlineHoverFillBaseBrush"];
+        theme["OutlineHoverBrush"] = theme["OutlineHoverFillBaseBrush"];
+        // Under the pointer a button is its fill and nothing else: no edge around it in the dark color of the thin accents
+        // or of the words. Pressed, an outline button is as pale as a filled one is under the pointer.
+        if (theme["OutlineHoverFillBaseBrush"] is SolidColorBrush full && theme["AccentHoverTintBrush"] is SolidColorBrush { Color: var over })
+        {
+            byte Pale(byte of, byte with) => (byte)(of + (with - of) * over.A / 255);
+            theme["OutlinePressedFillBrush"] = new SolidColorBrush(Color.FromRgb(Pale(full.Color.R, over.R), Pale(full.Color.G, over.G), Pale(full.Color.B, over.B)));
+        }
+        theme["ChipHoverEdgeBrush"] = theme["ChipEdgeBrush"];
         if (theme["CaptionHoverBrush"] is GradientBrush) theme["CaptionHoverBrush"] = theme["OutlineHoverFillBaseBrush"];
         theme["ToggleOnTextBrush"] = theme["OnPrimaryBrush"];
         theme["PrimaryButtonHoverTintBrush"] = theme["ToggleOnHoverTintBrush"] = theme["AccentHoverTintBrush"];
