@@ -70,6 +70,10 @@ namespace KillerFamily.Controls
         RecordDot,
         /// <summary>A map of blocks told apart by color: one filled, one half filled, and one empty.</summary>
         MapBlocks,
+        /// <summary>Trust taken back: the Trust shield with a line through it.</summary>
+        ShieldOff,
+        /// <summary>Spelling: the letters abc over a check mark. The icon font of Windows 10 before version 2004 has none.</summary>
+        Spelling,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -167,7 +171,7 @@ namespace KillerFamily.Controls
             // Along is the way across the mirror. Turned on its side the whole picture is the other one.
             Point Px(double a, double b) => new((left + (down ? b : a) - x) / pixels, (top + (down ? a : b) - y) / pixels);
 
-            // Tinted is the part that isn't in the glyph's full color.
+            // Tinted is a second part, for another color or for lines that overlap the first.
             StreamGeometry shape = new(), tinted = new();
             using (var others = tinted.Open())
             using (var figures = shape.Open())
@@ -249,6 +253,60 @@ namespace KillerFamily.Controls
                     into = others;
                     Circle(5 * unit);
                 }
+                else if (_drawing == IconDrawing.ShieldOff)
+                {
+                    // The outline is that of the Trust glyph, 15 wide, and the line goes from corner to corner of the box.
+                    double wide15 = Whole(15), middle = wide15 / 2, across = wide15 / 15, root = Math.Sqrt(0.5) * line, clear = 3.2 * root;
+                    // The right half as bends of three points, counted from the middle, so many pixels inside the outline.
+                    List<(double X, double Y)> Half(int inside)
+                    {
+                        double x1 = inside / across, y1 = inside / unit;
+                        (double X, double Y)[] p = [(0, y1), (1.5 - 0.4 * x1, y1), (2.8 - 0.58 * x1, 0.84 + 0.82 * y1), (4.7 - 0.6 * x1, 2 + 0.87 * y1), (7.5 - x1, 2 + 0.98 * y1),
+                            (7.5 - x1, 4), (7.5 - x1, 6), (7.5 - x1, 11.6 - 0.7 * y1), (0, 16 - 1.18 * y1)];
+                        return [.. from bend in new[] { 0, 2, 4, 6 } from i in Enumerable.Range(0, 12) let t = i / 12.0
+                            select ((1 - t) * (1 - t) * p[bend].X + 2 * t * (1 - t) * p[bend + 1].X + t * t * p[bend + 2].X, (1 - t) * (1 - t) * p[bend].Y + 2 * t * (1 - t) * p[bend + 1].Y + t * t * p[bend + 2].Y), p[8]];
+                    }
+                    // What an outline has on one side of the line, clear of it, from end to end. Side is 1 for above it and -1 for below.
+                    List<Point> Part(int inside, int side)
+                    {
+                        var half = Half(inside);
+                        var all = half.Select(p => (X: middle + p.X * across, Y: p.Y * unit)).Concat(half.Skip(1).Take(half.Count - 2).Reverse().Select(p => (X: middle - p.X * across, Y: p.Y * unit))).ToList();
+                        double Over((double X, double Y) p) => side * (p.X - p.Y) - clear;
+                        List<Point> kept = [];
+                        int start = Enumerable.Range(0, all.Count).First(i => Over(all[i]) < 0 && Over(all[(i + 1) % all.Count]) >= 0);
+                        for (int i = start; i < start + all.Count; i++)
+                        {
+                            var (from, to) = (all[i % all.Count], all[(i + 1) % all.Count]);
+                            double a = Over(from), b = Over(to);
+                            if (a >= 0) kept.Add(At(from.X, from.Y));
+                            if (a >= 0 != b >= 0) kept.Add(At(from.X + (to.X - from.X) * a / (a - b), from.Y + (to.Y - from.Y) * a / (a - b)));
+                        }
+                        return kept;
+                    }
+                    foreach (int side in new[] { 1, -1 }) Figure([.. Part(0, side), .. Enumerable.Reverse(Part(line, side))]);
+                    double first = 0.5 * unit, last = 15.5 * unit;
+                    Figure(At(first, first), At(first + root, first), At(last, last - root), At(last, last), At(last - root, last), At(first, first + root));
+                }
+                else if (_drawing == IconDrawing.Spelling)
+                {
+                    int wide4 = Whole(4), low = Whole(7), mean = Whole(2);
+                    double ry = (low - mean) / 2.0, rx = wide4 / 2.0;
+                    // A bowl from one angle to another, as thick as a stem.
+                    void Bowl(int from, double begin, double end)
+                    {
+                        Point On(double turn, double thick) => At(from + rx + (rx - thick) * Math.Cos(turn * Math.PI / 180), mean + ry + (ry - thick) * Math.Sin(turn * Math.PI / 180));
+                        Figure([.. Enumerable.Range(0, 37).Select(i => On(begin + (end - begin) * i / 36, 0)), .. Enumerable.Range(0, 37).Select(i => On(end + (begin - end) * i / 36, line))]);
+                    }
+                    Bowl(Whole(1), 0, 360);
+                    Bowl(Whole(6), 0, 360);
+                    Bowl(Whole(11), 45, 315);
+                    double root = Math.Sqrt(0.5) * line, turnX = 7 * unit, turnY = 15.2 * unit, heel = 3.7 * unit, tip = 6.2 * unit;
+                    Figure(At(turnX - heel, turnY - heel), At(turnX, turnY), At(turnX + tip, turnY - tip), At(turnX + tip - root, turnY - tip - root), At(turnX, turnY - 2 * root), At(turnX - heel + root, turnY - heel - root));
+                    // The stems overlap the bowls, so they are a shape of their own.
+                    into = others;
+                    Block(Whole(1) + wide4 - line, mean, line, low - mean);
+                    Block(Whole(6), 0, line, low);
+                }
                 else if (_drawing == IconDrawing.MapBlocks)
                 {
                     int edge = Whole(1), foot = box - edge, wall = Whole(8), floor = Whole(7), inset = 2 * line;
@@ -283,6 +341,7 @@ namespace KillerFamily.Controls
                 bool pale = Pale(TryFindResource("TextBrush")) || Pale(ink);
                 drawingContext.DrawGeometry(new SolidColorBrush(pale ? Color.FromRgb(0xFF, 0x3B, 0x30) : Color.FromRgb(0xD4, 0, 0)), null, tinted);
             }
+            else if (_drawing == IconDrawing.Spelling) drawingContext.DrawGeometry(ink, null, tinted);
             else if (_drawing == IconDrawing.MapBlocks)
             {
                 drawingContext.PushOpacity(0.43);
