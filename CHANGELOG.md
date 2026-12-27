@@ -12,33 +12,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. On Linux, the wheel scrolls as far as it does on Windows.
-- On Linux with X11, the window opens where you closed it instead of in the top left corner.
-- On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
-- Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
-- On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers, as on Windows.
-- On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and the tooltip of a button at the bottom of the screen no longer covers the button.
-- On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them.
-- On Linux, closing another KillerScan window no longer takes the keyboard from the box you're typing in. A maximized window that was minimized comes back maximized from the tray icon.
-- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open right beside it instead of a menu's width away, and the language menu moves along when you pick one of them. Right-click menus open at the pointer, and submenus right beside their menu. A period behind a name or a number no longer jumps to its right.
-- On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
+- On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
+- On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
+- On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
-- Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
+- Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
+- On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and a tooltip at the bottom of the screen no longer covers its button. With X11 and no compositor, menus and dialogs no longer have a white box around them.
+- On Linux in Arabic, Hebrew, Persian and Urdu, menus open beside the sidebar, at the pointer or beside their own menu, instead of away from it. A period behind a name or a number no longer jumps to its right.
+- On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
+- Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
-- On Linux, a speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
-- In the 98SE theme, the open tab runs into its page without a light line between them, the closed ones meet the page's edge, and the window's gray border is even on every side.
-- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray.
-- The red of delete buttons, errors and a card's X is easier to read: lighter in most dark themes, and darker in Light and 98SE.
-- Gray buttons such as Cancel stand out from the pane, card or window behind them, and every button changes under the mouse, in every theme. In most themes, gray buttons had the same color as the pane they were on, and some buttons hardly changed.
+- Buttons are easier to see in every theme. Gray ones such as Cancel stand out from what is behind them, every button changes under the mouse, and the red of delete buttons and errors is easier to read.
+- In the 98SE theme, the open tab runs into its page without a light line between them, and the window's gray border is even on every side. On KDE Plasma, the tray menu's icons no longer turn gray when the desktop switches from dark to light.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed
-- The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
-- In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there. The device table has more room.
-- Film Grain works in the 98SE theme too. It's on the white areas, such as the device table and the text boxes, and the gray surfaces stay clean.
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
+- The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
+- In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. Film Grain works in that theme too, on the white areas.
 - The app icon has the same outline, blood lines and shadow as the other Killer apps' new icons. On Linux, the .deb and .rpm bring a picture for each common size, so menus and panels no longer shrink the big one.
 
 ### Added
