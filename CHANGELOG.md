@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
+- On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.
 - On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and a tooltip at the bottom of the screen no longer covers its button. With X11 and no compositor, menus and dialogs no longer have a white box around them.
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus open beside the sidebar, at the pointer or beside their own menu, instead of away from it. A period behind a name or a number no longer jumps to its right.
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
