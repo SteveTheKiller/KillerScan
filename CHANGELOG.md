@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
-2.0.2 fixes cut-off dates in Scan History and fast mouse wheel scrolling on Windows, and has the Orca screen reader speak KillerScan's messages on Linux.
+2.0.2 fixes cut-off dates in Scan History on Windows and an app that stopped responding when a dialog opened on Linux with Wayland, and has the Orca screen reader speak KillerScan's messages.
 
 ### Fixed
+- On Linux with Wayland, KillerScan keeps responding after a dialog opens. If the mouse was moving at that moment, no click or key worked anymore until you ended the app.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - On Linux, the device table shows whole IP addresses in a narrow window or an enlarged app. Their last digits were cut off there, so different devices looked like the same one.
