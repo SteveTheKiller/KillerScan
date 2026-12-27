@@ -72,6 +72,33 @@ internal static class ContrastTransitionTests
 
         CheckBorderCommand(notification);
         CheckSharedBorderCommand(notification);
+        CheckDeviceTypes();
+    }
+
+    // The type column is dark ink in the Light and 98SE themes, which can't be read on a contrast theme's black window.
+    private static void CheckDeviceTypes()
+    {
+        var app = Application.Current;
+        var theme = new ResourceDictionary { Source = new Uri("/KillerScan;component/Themes/Light.xaml", UriKind.Relative) };
+        app.Resources.MergedDictionaries.Add(theme);
+        KillerScan.App.AddContrastNames();
+        try
+        {
+            HighContrastResources.Refresh(true, Brushes.Black, Brushes.White, Brushes.Yellow, Brushes.Black);
+            int types = 0;
+            foreach (object key in theme.Keys)
+                if (key is string name && name.StartsWith("Type", StringComparison.Ordinal) && theme[key] is Brush)
+                {
+                    types++;
+                    Require(ReferenceEquals(app.TryFindResource(name), Brushes.White), name + " takes the contrast text color.");
+                }
+            Require(types == 15, "The Light theme has fifteen device type colors; found " + types + ".");
+            Require(ReferenceEquals(app.TryFindResource("GridRowAltBrush"), Brushes.Black), "Every other table row takes the contrast window color.");
+            HighContrastResources.Refresh(false, Brushes.Black, Brushes.White, Brushes.Yellow, Brushes.Black);
+            Require(ReferenceEquals(app.TryFindResource("TypeDns"), theme["TypeDns"]), "The theme's type colors come back.");
+            Console.WriteLine("PASS: device types are written in the contrast text color.");
+        }
+        finally { app.Resources.MergedDictionaries.Remove(theme); }
     }
 
     private static void CheckBorderCommand(FieldInfo notification)

@@ -59,8 +59,21 @@ namespace KillerScan
             Controls.TabTitleScroll.PlayWhenShown(clip);
         };
 
+        /// <summary>
+        /// The colors only KillerScan has, for Windows high contrast: a device type is written in the contrast text color
+        /// like the rest of its row, and 98SE's export button takes the window's.
+        /// </summary>
+        internal static void AddContrastNames()
+        {
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
+                "TypeCamera", "TypeDns", "TypeHa", "TypeHypervisor", "TypeIot", "TypeLinux", "TypeMedia", "TypeMobile", "TypeNas",
+                "TypePrinter", "TypeRouter", "TypeServer", "TypeSmarttv", "TypeSwitch", "TypeWindows");
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ExportButtonBackground");
+        }
+
         protected override void OnStartup(StartupEventArgs e)
         {
+            AddContrastNames();
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
