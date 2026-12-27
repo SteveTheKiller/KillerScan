@@ -105,6 +105,9 @@ namespace KillerScan.Shell
             tab.RetroTopEdges = retro && !bottom;
             tab.RetroBottomEdges = retro && bottom;
             tab.RetroScale = scale;
+            // The list's white face carries on into the open tab below it, where a white left edge can't be seen, so its
+            // left side is the page's own gray rule.
+            tab.PageEdgeLeft = retro && bottom && active;
             Panel.SetZIndex(tab, retro && active ? 1 : 0);
             if (!retro) { tab.Margin = new Thickness(0); return; }
             tab.CornerRadius = new CornerRadius(0);

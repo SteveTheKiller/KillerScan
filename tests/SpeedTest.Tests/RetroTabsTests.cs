@@ -79,7 +79,8 @@ internal static class RetroTabsTests
         At(150, 15, Page, "the selected tab's face");
         At(50, 15, Behind, "an inactive tab's face");
         At(250, 15, Behind, "the other inactive tab's face");
-        At(100, 15, Light, "the selected tab's white left edge, two pixels into its neighbour");
+        // Below the page the tab wears the list's white face, so its left edge is the page's own gray rule there.
+        At(100, 15, bottom ? Shade : Light, "the selected tab's left edge, two pixels into its neighbour");
         At(202, 15, Shade, "the selected tab's #808080 right edge");
         At(203, 15, Dark, "the selected tab's black right edge, two pixels into its neighbour");
         At(2, 15, Light, "the first tab's white left edge, two pixels in from the band");
@@ -113,7 +114,7 @@ internal static class RetroTabsTests
             At(50, 26, Shade, "an inactive tab's #808080 foot, a step up");
             At(50, 27, Dark, "an inactive tab's black foot, a step up");
             At(50, 29, clear, "the strip below an inactive tab");
-            At(100, 0, Light, "the selected tab's white left edge running up into the page");
+            At(100, 0, Shade, "the selected tab's gray left edge running up into the page");
         }
 
         // Leaving 98SE: nothing the retro styling set survives on a tab or in the band.
