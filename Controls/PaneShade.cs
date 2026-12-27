@@ -186,7 +186,8 @@ namespace KillerScan.Controls
             bool level = Math.Abs(start.Y - end.Y) < Math.Abs(start.X - end.X);
             double foot = level ? start.Y : start.X, away = level ? far.Y : far.X, length = level ? height : width, across = level ? width : height;
             double low = level ? Math.Min(start.X, end.X) : Math.Min(start.Y, end.Y), high = level ? Math.Max(start.X, end.X) : Math.Max(start.Y, end.Y);
-            if (low < -near || high > across + near) return null;
+            // A tab can stick out past the page's side, as long as it stands on the page too. One that is all beside it is a neighbor's.
+            if (high <= near || low >= across - near) return null;
             double edge = Math.Abs(foot) <= near && away < 0 ? 0 : Math.Abs(foot - length) <= near && away > length ? length : double.NaN;
             if (double.IsNaN(edge)) return null;
             // A strip that scrolls shows only a part of the tab, or nothing. The far side of a tab that shows whole keeps its shadow.
@@ -194,8 +195,9 @@ namespace KillerScan.Controls
             if (high <= from + 0.5 || low >= to - 0.5) return null;
             if (from <= low + 0.5) from = double.NegativeInfinity;
             if (to >= high - 0.5) to = double.PositiveInfinity;
-            // The foot goes onto the page's edge itself, so tab and page are one shape.
-            return new Stand(from, to, level ? new Point(start.X, edge) : new Point(edge, start.Y), level ? new Point(end.X, edge) : new Point(edge, end.Y),
+            // The foot goes onto the page's edge itself, so tab and page are one shape. What sticks out ends where the tab does.
+            double? under = low < -0.5 || high > across + 0.5 ? Math.Max(0, edge == 0 ? foot : length - foot) : null;
+            return new Stand(under,from, to, level ? new Point(start.X, edge) : new Point(edge, start.Y), level ? new Point(end.X, edge) : new Point(edge, end.Y),
                 Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve);
         }
 
@@ -214,8 +216,9 @@ namespace KillerScan.Controls
             return (from, to);
         }
 
-        /// <summary>From and To are where a scrolling strip cuts the tab off, or endless where it doesn't.</summary>
-        private sealed record Stand(double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve)
+        /// <summary>From and To are where a scrolling strip cuts the tab off, or endless where it doesn't. Under is how far the foot of a tab that
+        /// sticks out past the page's side laps over the page's line, or null for a tab that stands wholly on the page.</summary>
+        private sealed record Stand(double? Under, double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve)
         {
             /// <summary>A tab above the page, whose top faces the light.</summary>
             public bool Lit => Level && First;
@@ -244,8 +247,17 @@ namespace KillerScan.Controls
                     Part(drawingContext, shadow, both, new Rect(middle, strip.Top, strip.Right - middle, strip.Height), high, -tab.Tall, mirrored ? tab.StartCorner : tab.EndCorner, -1);
                 }
                 else Part(drawingContext, shadow, both, strip, 0, 0, 0, 0);
-                var place = new RectangleGeometry(strip);
-                parts = parts is null ? place : new CombinedGeometry(GeometryCombineMode.Union, parts, place);
+                Rect place = strip;
+                if (tab.Under is { } lap)
+                {
+                    // Under the foot of what sticks out there is no page, so the shadow goes on there. The light doesn't reach it.
+                    double deep = lap + Reach;
+                    var under = tab.Level ? new Rect(strip.Left, tab.First ? strip.Bottom : strip.Top - deep, strip.Width, deep) : new Rect(tab.First ? strip.Right : strip.Left - deep, strip.Top, deep, strip.Height);
+                    Part(drawingContext, shadow, both, under, 0, 0, 0, 0);
+                    place.Union(under);
+                }
+                var shown = new RectangleGeometry(place);
+                parts = parts is null ? shown : new CombinedGeometry(GeometryCombineMode.Union, parts, shown);
             }
             if (parts is not null)
                 drawingContext.PushClip(new CombinedGeometry(GeometryCombineMode.Exclude, new RectangleGeometry(new Rect(-Everywhere, -Everywhere, 2 * Everywhere, 2 * Everywhere)), parts));
@@ -332,11 +344,12 @@ namespace KillerScan.Controls
             return shape;
         }
 
-        /// <summary>The tab from one end of its foot around to the other, and a little way into the page.</summary>
+        /// <summary>The tab from one end of its foot around to the other, and a little way into the page, or as far as its foot goes when a part of
+        /// it stands beside the page.</summary>
         private static StreamGeometry Outline(Stand tab)
         {
             Vector along = tab.End - tab.Start;
-            double wide = along.Length, into = 2;
+            double wide = along.Length, into = tab.Under ?? 2;
             along /= wide;
             Vector up = tab.Level ? new Vector(0, tab.First ? -1 : 1) : new Vector(tab.First ? -1 : 1, 0);
             Point At(double a, double b) => tab.Start + along * a + up * b;
