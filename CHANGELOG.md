@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
+- On Linux, the device table shows whole IP addresses in a narrow window or an enlarged app. Their last digits were cut off there, so different devices looked like the same one.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. On Linux, the wheel scrolls as far as it does on Windows.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
@@ -32,7 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
 - A translation file opened with `--lang-file` loads even when it has texts KillerScan no longer uses, and a message names them. One such text used to keep the whole file out.
 - Buttons are easier to see in every theme. The main one, such as OK, is filled with the accent color, others such as Cancel are gray, and Delete is red. Every button changes under the mouse, and errors are easier to read.
-- In the 98SE theme, the open tab runs into its page without a light line between them, and the window's gray border is even on every side. On KDE Plasma, the tray menu's icons no longer turn gray when the desktop switches from dark to light.
+- In the 98SE theme, the open tab runs into its page without a light line between them, and the window's gray border is even on every side. On Linux, tooltips in its enlarged title bar show all their words. On KDE Plasma, the tray menu's icons no longer turn gray when the desktop switches from dark to light.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed

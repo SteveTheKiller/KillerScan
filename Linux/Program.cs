@@ -92,7 +92,12 @@ public partial class App : Application
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
         CursorTheme.PlaceTips();
         IconTheme.Watch();
-        ContentControl.ContentProperty.Changed.AddClassHandler<ToolTip>((tip, _) => KillerFamily.Layout.TooltipTextConverter.SetWrapContent(tip, true));
+        ContentControl.ContentProperty.Changed.AddClassHandler<ToolTip>((tip, _) =>
+        {
+            KillerFamily.Layout.TooltipTextConverter.SetWrapContent(tip, true);
+            // 98SE's scan bar buttons go without it above 100% app size, and a tooltip would take that over from its button.
+            tip.UseLayoutRounding = true;
+        });
         KillerFamily.Accessibility.AccessibleControls.Initialize();
         KillerFamily.Theming.AccentShadow.Initialize();
         KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);

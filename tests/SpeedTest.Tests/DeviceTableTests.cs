@@ -53,6 +53,23 @@ internal static class DeviceTableTests
                 "The MAC column cannot be dragged or restored narrower than a full address.");
             Console.WriteLine("PASS: device table MAC addresses are never cut off.");
 
+            // Nor is an IP address, in a window too narrow for every column. One without its last digit is another device's.
+            var longest = new NetworkDevice { IpAddress = "192.168.150.123", MacAddress = "DC:A6:32:8E:4F:B8", Vendor = "Raspberry Pi Trading Ltd", DeviceType = "Workstation" };
+            workspace.LoadSnapshot("192.168.150.0/24", [longest]);
+            window.Width = 560;
+            Pump();
+            var ip = (DataGridColumn)workspace.FindName("ColIp");
+            var address = Descendants(ip.GetCellContent(longest)).OfType<TextBlock>().Single(part => part.Text == longest.IpAddress);
+            address.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double wanted = address.DesiredSize.Width;
+            address.InvalidateMeasure();
+            Pump();
+            Require(address.ActualWidth + 0.5 >= wanted, $"The IP cell shows the whole address: {address.ActualWidth:0.0} of {wanted:0.0} px.");
+            window.Width = 1200;
+            workspace.LoadSnapshot("192.0.2.0/24", [device]);
+            Pump();
+            Console.WriteLine("PASS: device table IP addresses are never cut off.");
+
             DeviceCardCorners(workspace, grid, device);
             SelectedTypeText(workspace, grid);
         }

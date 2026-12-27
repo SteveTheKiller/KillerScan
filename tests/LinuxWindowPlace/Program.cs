@@ -70,6 +70,7 @@ internal static class Program
             .With(new FontManagerOptions { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI" })
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
 
+        AddressesShowWhole();
         WindowParts.Run();
         if (partsOnly) return Result();
 
@@ -122,6 +123,24 @@ internal static class Program
             Wait(200);
         }
         LocaleManager.Apply(Locale.EnUS);
+        window.Close();
+        Wait(200);
+    }
+
+    // Avalonia's table takes the room it lacks from its columns, down to their smallest width. An address without its last digit is
+    // another device's address.
+    private static void AddressesShowWhole()
+    {
+        using var workspace = new KillerScan.Controls.ScanWorkspace("192.168.150.0/24", false);
+        var window = new Window { Content = workspace, Width = 560, Height = 500 };
+        window.Show();
+        workspace.LoadSnapshot("192.168.150.0/24", [new() { IpAddress = "192.168.150.123", MacAddress = "DC:A6:32:8E:4F:B8", Vendor = "Raspberry Pi Trading Ltd", DeviceType = "Workstation" }]);
+        Wait(800);
+        var grid = workspace.FindControl<DataGrid>("ResultsGrid")!;
+        var column = grid.Columns[0];
+        var address = grid.GetVisualDescendants().OfType<TextBlock>().Single(part => part.Text == "192.168.150.123");
+        double wanted = Math.Ceiling(address.TextLayout.WidthIncludingTrailingWhitespace);
+        Check("a narrow window shows the whole IP address", address.Bounds.Width >= wanted && column.ActualWidth >= wanted + 16, $"{address.Bounds.Width} of {wanted}, in a column of {column.ActualWidth}");
         window.Close();
         Wait(200);
     }
