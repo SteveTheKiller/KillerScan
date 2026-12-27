@@ -46,7 +46,11 @@ namespace KillerFamily.Controls
     /// <summary>One quick button on a card strip: an MDL2 glyph over a short caption. Tip is the
     /// full action name; Gesture, when the action has a shortcut, is added to the tooltip (the
     /// family shortcut rule).</summary>
-    public sealed record CardAction(string Glyph, string Caption, string Tip, string? Gesture, Action Run, bool Enabled = true);
+    public sealed record CardAction(string Glyph, string Caption, string Tip, string? Gesture, Action Run, bool Enabled = true)
+    {
+        /// <summary>An icon the kit draws in the glyph's place, as on a tile (CardTile.Drawing).</summary>
+        public IconDrawing Drawing { get; init; }
+    }
 
     /// <summary>The icons that Segoe MDL2 Assets doesn't have and the kit draws itself (DrawnIcon).</summary>
     public enum IconDrawing
@@ -86,6 +90,9 @@ namespace KillerFamily.Controls
         MoveArrows,
         /// <summary>Size: an arrow from corner to corner with a head at both ends. The font's own Size icon doesn't say resize.</summary>
         ResizeArrow,
+        /// <summary>Full screen: four corners that point outward. The font's own icon is an arrow like the one for Size, and the two
+        /// stand side by side on the window card.</summary>
+        FourCorners,
         /// <summary>A zip archive: a folder with a zipper.</summary>
         ZippedFolder,
         /// <summary>Text with a line through it.</summary>
@@ -409,6 +416,16 @@ namespace KillerFamily.Controls
                     Layer(() => Block(tip - head, near, head, line));
                     Layer(() => Block(tip - line, near, line, head));
                     Layer(() => Figure(At(inset, box - inset - half), At(box - inset - half, inset), At(box - inset, inset + half), At(inset + half, box - inset)));
+                }
+                else if (_drawing == IconDrawing.FourCorners)
+                {
+                    int near = Whole(1), tip = box - near, arm = Whole(4);
+                    foreach (int column in new[] { near, tip - line })
+                        foreach (int row in new[] { near, tip - line })
+                        {
+                            Layer(() => Block(column == near ? near : tip - arm, row, arm, line));
+                            Layer(() => Block(column, row == near ? near : tip - arm, line, arm));
+                        }
                 }
                 else if (_drawing == IconDrawing.ZippedFolder && box < 16)
                 {
@@ -816,6 +833,7 @@ namespace KillerFamily.Controls
                 if (!string.IsNullOrEmpty(a.Gesture)) AutomationProperties.SetAcceleratorKey(b, a.Gesture);
                 var run = a.Run;
                 b.Click += (_, _) => { Close(b); run(); };
+                if (a.Drawing != IconDrawing.None) ShowDrawing(b, a.Drawing);
                 grid.Children.Add(b);
             }
             // No inset: with the card's 7px padding and border, a tile's hover sits 8px from the edge (family rule).
