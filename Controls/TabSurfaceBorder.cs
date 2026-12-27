@@ -19,7 +19,7 @@ namespace KillerScan.Controls
         {
             // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
             // foot is measured after every layout pass while the tab is shown.
-            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); };
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); PlaceRetroTop(); };
             Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
             PaneShade.Follow(this);
         }
@@ -39,6 +39,7 @@ namespace KillerScan.Controls
 
         protected override void OnRender(DrawingContext drawingContext)
         {
+            if (RetroTop) { DrawRetroTopEdges(drawingContext); return; }
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
@@ -248,7 +249,7 @@ namespace KillerScan.Controls
         private (double Foot, double Row) Landing(double h)
             => double.IsNaN(_footLine) ? (h, 1) : (_footLine, _footRow);
 
-        private void OnLayoutUpdated(object? sender, EventArgs e) => MeasureFoot();
+        private void OnLayoutUpdated(object? sender, EventArgs e) { MeasureFoot(); PlaceRetroTop(); }
 
         /// <summary>Finds the pane's line in the tab's units, and re-lays the tab when it moved.</summary>
         private void MeasureFoot()
@@ -383,7 +384,7 @@ namespace KillerScan.Controls
         private bool Flares(out CornerRadius r, out Thickness b)
         {
             r = CornerRadius; b = BorderThickness;
-            return !RetroBottomEdges && (r.TopLeft > 0 || r.TopRight > 0) && r.BottomLeft <= 0 && r.BottomRight <= 0
+            return !RetroBottomEdges && !RetroTopEdges && (r.TopLeft > 0 || r.TopRight > 0) && r.BottomLeft <= 0 && r.BottomRight <= 0
                    && b.Top > 0 && b.Left > 0 && b.Right > 0;
         }
 
@@ -456,7 +457,7 @@ namespace KillerScan.Controls
             {
                 CornerRadius r = CornerRadius;
                 Thickness b = BorderThickness, p = Padding;
-                bool rounded = !RetroBottomEdges && (r.TopLeft > 0 || r.TopRight > 0) &&
+                bool rounded = !RetroBottomEdges && !RetroTopEdges && (r.TopLeft > 0 || r.TopRight > 0) &&
                                r.BottomLeft <= 0 && r.BottomRight <= 0 && b.Top > 0;
                 double w = arranged.Width - b.Left - b.Right, h = arranged.Height - b.Top - b.Bottom;
                 if (!(rounded && w > 0 && h > 0))
@@ -574,15 +575,134 @@ namespace KillerScan.Controls
             dc.Pop();
         }
 
+        // Where a 98SE top tab stands on the screen, in pixels: its corner, one of its units, and the top edge of the page.
+        private (double X, double Y, double Unit, double PageTop) _retroAt = (0, 0, 1, double.NaN);
+
+        /// <summary>The strip moves with the window's width and the page with the app size, without the tab being laid out
+        /// again, so this runs after every layout pass, as MeasureFoot does.</summary>
+        private void PlaceRetroTop()
+        {
+            if (!RetroTop) return;
+            (double X, double Y, double Unit, double PageTop) at;
+            try
+            {
+                if (PresentationSource.FromVisual(this) is not { RootVisual: { } root }) return;
+                double dpi = VisualTreeHelper.GetDpi(this).DpiScaleX;
+                GeneralTransform toRoot = TransformToVisual(root);
+                Point corner = toRoot.Transform(new Point(0, 0)), across = toRoot.Transform(new Point(1, 0));
+                // From right to left the tab is mirrored, and its left edge is the one on the right.
+                double way = across.X < corner.X ? -1 : 1, top = double.NaN;
+                if (FootEdge is { } page && PresentationSource.FromVisual(page) != null)
+                    top = Math.Round(page.TransformToAncestor(root).Transform(new Point(0, 0)).Y * dpi, 3);
+                at = (Math.Round(corner.X * dpi * way, 3), Math.Round(corner.Y * dpi, 3), Math.Round((across.X - corner.X) * way * dpi, 5), top);
+            }
+            catch (InvalidOperationException) { return; }   // not in the same tree yet
+            if (at.Equals(_retroAt) || !(at.Unit > 0)) return;
+            _retroAt = at;
+            InvalidateVisual();
+        }
+
+        /// <summary>
+        /// 98SE with the tabs above the page, as Windows 98 draws its property sheets: raised, white along the left and the
+        /// top, #808080 and black down the right, both top corners cut. The face is the tab's own Background. The open tab
+        /// reaches two lines past its place on each side, over its neighbors, and where FootEdge names the page it covers
+        /// the page's two raised edge lines and runs into it; a closed one ends where the page begins.
+        /// </summary>
+        /// <remarks>
+        /// Everything is drawn on whole pixels in the page's own lines, whatever the display's scale and the app size.
+        /// A template with the theme's TabMargin and TabActiveMargin keeps what they say: how low a closed tab stands, and
+        /// that the open one stays inside the strip on the side without a negative margin. A template without margins gives
+        /// this border the tab's whole place, and the closed tab stands two lines lower by itself.
+        /// </remarks>
+        private void DrawRetroTopEdges(DrawingContext dc)
+        {
+            var (x, y, unit, pageTop) = _retroAt;
+            // One of the page's edge lines, in pixels.
+            double line = Math.Max(1, Math.Round(unit));
+            bool open = UsesContentBackground;
+            Thickness m = Margin;
+            bool whole = m.Left == 0 && m.Right == 0 && m.Top == 0;
+            double leftOver = open && (whole || m.Left < 0) ? 2 * line : 0, rightOver = open && (whole || m.Right < 0) ? 2 * line : 0;
+            // The place is where the tab would be without its negative margins. A layout that is rounded to whole pixels rounds the margins too.
+            static double Place(double edge, double margin) => Math.Round(edge + (Math.Abs(edge - Math.Round(edge)) < 0.01 ? Math.Round(margin) : margin));
+            double left = Place(x, -Math.Min(0, m.Left) * unit) - leftOver;
+            double right = Place(x + RenderSize.Width * unit, Math.Min(0, m.Right) * unit) + rightOver;
+            double end = Math.Round(y + RenderSize.Height * unit), page = Math.Round(pageTop);
+            // A page anywhere else (the tab is mid-move, or it stands in another strip) isn't this tab's.
+            bool joins = !double.IsNaN(pageTop) && Math.Abs(page - end) <= 6 * line;
+            if (!joins) page = end;
+            // Without a page to measure, the open tab reaches just over the page's two edge lines.
+            if (open && FootEdge is null) { joins = true; page = end - 2 * line; }
+            double top = Math.Round(y) + (whole && !open ? 2 * line : 0), foot = joins && open ? page + 2 * line : page;
+            if (right - left < 6 * line || page - top < 3 * line) return;
 #if NET48 || WINDOWS
+            // Snapping would move an edge that is on a whole pixel already by as much as the tab's own edge is off one.
+            dc.PushGuidelineSet(NoGuides);
+#endif
+            void Px(Brush? b, double l, double t, double r, double e)
+            {
+                if (b != null && r > l && e > t) dc.DrawRectangle(b, null, new Rect((l - x) / unit, (t - y) / unit, (r - l) / unit, (e - t) / unit));
+            }
+            Brush? face = Background, light = Find("BevelLightBrush"), inner = Find("BevelInnerLightBrush");
+            Brush? shadow = Find("BevelDarkBrush"), dark = Find("BevelOuterDarkBrush");
+
+            // The top row loses two pixels at each end and the row under it one, so the strip shows outside the diagonal.
+            Px(face, left + 2 * line, top, right - 2 * line, top + line);
+            Px(face, left + line, top + line, right - line, top + 2 * line);
+            Px(face, left, top + 2 * line, right, foot);
+
+            Px(light, left + 2 * line, top, right - 2 * line, top + line);              // top, outer
+            Px(light, left + line, top + line, left + 2 * line, top + 2 * line);        // left corner
+            Px(inner, left + 2 * line, top + line, right - 2 * line, top + 2 * line);   // top, inner
+            Px(dark, right - 2 * line, top + line, right - line, top + 2 * line);       // right corner
+            Px(light, left, top + 2 * line, left + line, foot);                         // left, outer
+            Px(inner, left + line, top + 2 * line, left + 2 * line, foot);              // left, inner
+            if (!open || !joins)
+            {
+                Px(shadow, right - 2 * line, top + 2 * line, right - line, foot);       // right, inner
+                Px(dark, right - line, top + 2 * line, right, foot);                    // right, outer
+            }
+            else
+            {
+                // The right edge meets the page's two top lines on a stairstep, outer to outer and inner to inner.
+                Px(dark, right - line, top + 2 * line, right, page);                    // right, outer
+                Px(shadow, right - 2 * line, top + 2 * line, right - line, page + line);// right, inner
+                Px(light, right - line, page, right, page + line);                      // page top, outer
+                Px(inner, right - 2 * line, page + line, right, page + 2 * line);       // page top, inner
+            }
+#if NET48 || WINDOWS
+            dc.Pop();
+#endif
+            Brush? Find(string key) => TryFindResource(key) as Brush;
+        }
+
+#if NET48 || WINDOWS
+        private static readonly GuidelineSet NoGuides = (GuidelineSet)new GuidelineSet().GetAsFrozen();
+
         public static readonly DependencyProperty RetroBottomEdgesProperty = DependencyProperty.Register(
             nameof(RetroBottomEdges), typeof(bool), typeof(TabSurfaceBorder),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+        public static readonly DependencyProperty RetroTopEdgesProperty = DependencyProperty.Register(
+            nameof(RetroTopEdges), typeof(bool), typeof(TabSurfaceBorder),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsArrange | FrameworkPropertyMetadataOptions.AffectsRender));
 #else
         // Typed, because the tab's template binds to it.
         public static readonly StyledProperty<bool> RetroBottomEdgesProperty = AvaloniaProperty.Register<TabSurfaceBorder, bool>(nameof(RetroBottomEdges));
-        static TabSurfaceBorder() => AffectsRender<TabSurfaceBorder>(RetroBottomEdgesProperty);
+        public static readonly StyledProperty<bool> RetroTopEdgesProperty = AvaloniaProperty.Register<TabSurfaceBorder, bool>(nameof(RetroTopEdges));
+        static TabSurfaceBorder() => AffectsRender<TabSurfaceBorder>(RetroBottomEdgesProperty, RetroTopEdgesProperty);
 #endif
+        /// <summary>
+        /// 98SE's tab above the page, with both top corners cut (the theme's TabRetroTopEdges). The template then has no
+        /// bevel borders of its own. RetroBottomEdges wins where a strip sets both.
+        /// </summary>
+        public bool RetroTopEdges
+        {
+            get => GetValue(RetroTopEdgesProperty) is true;
+            set => SetValue(RetroTopEdgesProperty, value);
+        }
+
+        private bool RetroTop => RetroTopEdges && !RetroBottomEdges;
+
         public bool RetroBottomEdges
         {
             get => GetValue(RetroBottomEdgesProperty) is true;
@@ -710,8 +830,9 @@ namespace KillerScan.Controls
         {
             base.OnPropertyChanged(e);
             if (e.Property == CornerRadiusProperty || e.Property == BorderThicknessProperty || e.Property == FlareLeftProperty
-                || e.Property == FlareRightProperty || e.Property == RetroBottomEdgesProperty)
+                || e.Property == FlareRightProperty || e.Property == RetroBottomEdgesProperty || e.Property == RetroTopEdgesProperty)
                 UpdateFaceBleed();
+            if (e.Property == RetroTopEdgesProperty) PlaceRetroTop();
             if (e.Property != ThemeMotif.PartProperty || e.NewValue is not MotifPart part || part == MotifPart.None) return;
             ClearValue(ThemeMotif.PartProperty);
             ClearValue(ThemeMotif.BaseBrushProperty);

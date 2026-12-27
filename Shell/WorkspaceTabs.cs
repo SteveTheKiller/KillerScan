@@ -789,17 +789,6 @@ namespace KillerScan.Shell
         internal Border Ink { get; init; } = new();
         internal Border HoverLine { get; init; } = new();
 
-        /// <summary>98SE with the tabs above the page: the Win98 tab RetroTabs.DrawTopEdges
-        /// draws, since the kit's TabSurfaceBorder only knows the bottom strip's edges.</summary>
-        public static readonly DependencyProperty RetroTopEdgesProperty = DependencyProperty.Register(
-            nameof(RetroTopEdges), typeof(bool), typeof(ViewTab),
-            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
-        public bool RetroTopEdges
-        {
-            get => GetValue(RetroTopEdgesProperty) is true;
-            set => SetValue(RetroTopEdgesProperty, value);
-        }
-
         private RetroTabs.StripScale _retroScale = RetroTabs.StripScale.One;
         /// <summary>How the strip's units land on the screen, for the 98SE edges.</summary>
         internal RetroTabs.StripScale RetroScale
@@ -810,6 +799,7 @@ namespace KillerScan.Shell
         protected override void OnRender(DrawingContext dc)
         {
             if (!RetroTopEdges) { base.OnRender(dc); return; }
+            // Drawn here, because the kit's own Win98 top edges don't know a tab on the page's left or right edge.
             // A selected tab with no foot curve on a side stands on the page's own edge there (StyleViewTab), so its side
             // runs straight down into the page's instead of stepping into a top edge that is not there.
             RetroTabs.DrawTopEdges(dc, this, Background, _retroScale, _isActive(), first: !FlareLeft, last: !FlareRight);
