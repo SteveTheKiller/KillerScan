@@ -106,6 +106,16 @@ namespace KillerFamily.Windowing
         public static (double Top, double Bottom) ClassicTab(double tab, bool open) =>
             open ? (Clear, ClassicBar(tab) + ClassicFoot) : (Clear + ClassicStep, ClassicBar(tab));
 
+        /// <summary>98SE: the size of the window's buttons, and of the others beside them, in a caption this tall. They fill it,
+        /// with Clear over and under them, and are 2 wider than tall: 20 by 18 in a caption of 22, as the theme has them.
+        /// Everything comes out in whole pixels, with as many over a button as under it.</summary>
+        /// <param name="pixels">Pixels for one unit of the bar, the display's scale and the app size together.</param>
+        public static (double Width, double Height) ClassicButton(double bar, double pixels)
+        {
+            double edge = Math.Floor(Clear * pixels + 0.5), tall = Math.Max(edge, Math.Floor(bar * pixels + 0.5) - 2 * edge);
+            return ((tall + edge) / pixels, tall / pixels);
+        }
+
         /// <summary>Whether the strip shows at all with this many tabs.</summary>
         public static bool Shows(int tabs, bool fixedViews = false) => tabs > (fixedViews ? 0 : 1);
 
