@@ -34,7 +34,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
 - Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.
-- A translation file opened with `--lang-file` loads even when it has texts KillerScan no longer uses, and a message names them. One such text used to keep the whole file out.
 - Buttons are easier to see in every theme. The main one, such as OK, is filled with the accent color, others such as Cancel are gray, and Delete is red. Every button changes under the mouse, and errors are easier to read.
 - In the 98SE theme, the open tab runs into its page without a light line between them, and the window's gray border is even on every side. On Linux, tooltips in its enlarged title bar show all their words. On KDE Plasma, the tray menu's icons no longer turn gray when the desktop switches from dark to light.
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
