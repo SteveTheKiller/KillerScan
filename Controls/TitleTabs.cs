@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 // ============================================================
 // TABS IN THE TITLE BAR
@@ -12,9 +13,9 @@ using System;
 //   - A tab is 165px at most. It shrinks to 120px as the title bar fills up, and to 100px once it
 //     is crowded. A longer name fades out and scrolls under the pointer (TabTitleScroll).
 //   - KillerBench's tabs are named after tools, and several can be too long for that. It passes Fit
-//     the width its longest open name needs. Its tabs are then that wide, up to 240px, and don't
-//     get narrower than their names, so tabs go into the overflow menu sooner. Two of them always
-//     show while each gets 165px, even if that cuts a name.
+//     the width each open name needs. Room that is left once every tab shows then goes to the names
+//     that need it, up to 240px a tab and most of it to the longest. A tab never leaves the bar for
+//     that: as many show as with short names, and in a full bar they are as wide.
 //   - A search box or the like beside the tabs gives up its room between those two steps: first the
 //     tabs go to 120px, then the box gets narrower, then the tabs go to 100px. Room tells the app
 //     how much the tabs ask for. The box is the app's own, and so is how far it shrinks or folds.
@@ -77,7 +78,7 @@ namespace KillerFamily.Windowing
         /// <summary>The widest a tab gets, the narrowest while anything else in the title bar can still give up room, and
         /// the narrowest of all.</summary>
         public const double Widest = 165, Narrowest = 120, Crowded = 100;
-        /// <summary>The widest a tab gets for the sake of its name, in an app that passes one to Fit.</summary>
+        /// <summary>The widest a tab gets for the sake of its name, in an app that passes the names' widths to Fit.</summary>
         public const double Named = 240;
         /// <summary>The empty title bar left to drag the window by.</summary>
         public const double Grab = 120;
@@ -121,23 +122,42 @@ namespace KillerFamily.Windowing
         /// <param name="button">Width of the new tab button, 0 without one.</param>
         /// <param name="overflow">Width of the overflow button, which takes its room only when not every tab fits. 0 for
         /// a strip without an overflow menu, where either all tabs fit or the strip goes in its own row.</param>
-        /// <param name="name">The tab width the longest open name needs, for an app whose names have to stay readable. 0 for
-        /// the family's widths.</param>
-        public static bool Fit(double from, double to, int tabs, double before, double button, double overflow, out TitleTabStrip strip, double name = 0)
+        public static bool Fit(double from, double to, int tabs, double before, double button, double overflow, out TitleTabStrip strip)
         {
             strip = default;
             int open = Math.Max(1, tabs);
             double forAll = to - from - Math.Max(0, before) - Math.Max(0, button), forSome = forAll - overflow;
-            double needed = Math.Min(Named, name), least = Math.Max(Crowded, needed);
-            bool all = open * least <= forAll || open == 1 && Crowded <= forAll || open == 2 && 2 * Widest <= forAll;
+            bool all = open * Crowded <= forAll;
             if (!all && !(overflow > 0 && Crowded <= forSome)) return false;
 
             double room = all ? forAll : forSome;
-            strip.Shown = all ? open : Math.Max(room >= 2 * Widest ? 2 : 1, (int)(room / least));
-            strip.TabWidth = Math.Min(Math.Max(Widest, needed), room / strip.Shown);
+            strip.Shown = all ? open : (int)(room / Crowded);
+            strip.TabWidth = Math.Min(Widest, room / strip.Shown);
             strip.Width = strip.TabWidth * strip.Shown + to - from - room;
             strip.Left = to - strip.Width;
             return true;
+        }
+
+        /// <summary>
+        /// The same fit for an app whose names have to stay readable. When every tab shows, the room left in the stretch goes
+        /// to the tabs whose names need more than they have, in proportion to what each lacks. The strip's Width and Left
+        /// include it.
+        /// </summary>
+        /// <param name="names">The width each open tab needs to show its whole name.</param>
+        /// <param name="widths">Each tab's own width, in the same order.</param>
+        public static bool Fit(double from, double to, IReadOnlyList<double> names, double before, double button, double overflow, out TitleTabStrip strip, out double[] widths)
+        {
+            widths = new double[names.Count];
+            if (!Fit(from, to, names.Count, before, button, overflow, out strip)) return false;
+            double lacking = 0;
+            foreach (double name in names) lacking += Lacks(name, strip.TabWidth);
+            double left = strip.Shown < names.Count ? 0 : Math.Min(lacking, Math.Max(0, to - from - strip.Width));
+            for (int tab = 0; tab < widths.Length; tab++) widths[tab] = strip.TabWidth + (lacking > 0 ? left * Lacks(names[tab], strip.TabWidth) / lacking : 0);
+            strip.Width += left;
+            strip.Left -= left;
+            return true;
+
+            static double Lacks(double name, double has) => Math.Max(0, Math.Min(Named, name) - has);
         }
     }
 }
