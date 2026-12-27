@@ -262,7 +262,14 @@ internal static class TrashPolkaSurfaceTests
             string name = entry.Key;
             var seam = entry.Value;
             double step = seam.InkStep;
-            if (Captures.TryGetValue(name.Replace("-bottom", "-top"), out var page))
+            string top = name.Replace("-bottom", "-top");
+            // With a Keep Alive card over that spot in the other view nothing tells a stroke that ends at the join from a seam.
+            if (Frames.TryGetValue(name, out var tab) && Frames.TryGetValue(top, out var open) && open.Cards.Any(c => c.Contains(Inset(tab.Tab, 8))))
+            {
+                Console.WriteLine($"{name}: a Keep Alive card covers the page to compare the join with, the ink steps {step:F1}.");
+                continue;
+            }
+            if (Captures.TryGetValue(top, out var page))
             {
                 double own = seam.Step(page.On) - seam.Step(page.Off);
                 if (!double.IsNaN(own)) step -= own;
