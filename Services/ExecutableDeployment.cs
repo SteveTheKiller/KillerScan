@@ -110,19 +110,22 @@ namespace KillerScan.Services
             IntPtr module = GetModuleHandleW(IntPtr.Zero);
             if (module == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
             string mapped = MappedName(module);
-            var handle = CreateFileW(@"\\?\GLOBALROOT" + mapped, 0x80000000 /* GENERIC_READ */, 1 /* FILE_SHARE_READ */,
+            // The handle is closed on every path except the one that hands it to the stream.
+            SafeFileHandle? handle = CreateFileW(@"\\?\GLOBALROOT" + mapped, 0x80000000 /* GENERIC_READ */, 1 /* FILE_SHARE_READ */,
                 IntPtr.Zero, 3 /* OPEN_EXISTING */, 0, IntPtr.Zero);
-            if (handle.IsInvalid) { int code = Marshal.GetLastWin32Error(); handle.Dispose(); throw new Win32Exception(code); }
             try
             {
+                if (handle.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
                 // Compare file identities, never path strings. The mapped name keeps the form the exe
                 // was started through, 8.3 short names included (winget runs installers from a short
                 // TEMP such as C:\Users\ADMINI~1\...), while a final path is always the long one.
                 if (!SameFile(handle, @"\\?\GLOBALROOT" + MappedName(module)))
                     throw new SecurityException("The running image changed while it was being opened.");
-                return new FileStream(handle, FileAccess.Read);
+                var stream = new FileStream(handle, FileAccess.Read);
+                handle = null;
+                return stream;
             }
-            catch { handle.Dispose(); throw; }
+            finally { handle?.Dispose(); }
         }
 
         private static string FinalNtPath(SafeFileHandle handle)

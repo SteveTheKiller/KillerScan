@@ -26,6 +26,8 @@ internal static class UpdateTrustRegressionTests
         OnlyAnOfflineRevocationServerEarnsTheCacheOnlyRetry();
         EveryInstallLeaseIsScopedToItsFolder();
         PerUserHelperRecordsTheInstalledCopyBeforeCheckingTheDownload();
+        AnotherPersonCannotHoldTheInstallLock();
+        TheSignerIsTheOneThatWasVerified();
         Console.WriteLine("PASS update trust holds every signer check to the full release publisher name.");
     }
 
@@ -160,6 +162,48 @@ internal static class UpdateTrustRegressionTests
             Require(capture < downloadCheck, "The installed copy's identity is captured before the download is opened.");
         }
         finally { if (File.Exists(path + ".recovery.txt")) File.Delete(path + ".recovery.txt"); }
+    }
+
+    // Whoever may open the lock can hold it, and then no install, update or uninstall starts.
+    private static void AnotherPersonCannotHoldTheInstallLock()
+    {
+        string product = "KillerScan-LockTest-" + Guid.NewGuid().ToString("N");
+        using (KillerFamily.Deployment.InstallerExitCodes.Acquire(product))
+        using (var opened = System.Threading.Mutex.OpenExisting(@"Global\KillerTools-Install-" + product, System.Security.AccessControl.MutexRights.ReadPermissions))
+        {
+            var security = opened.GetAccessControl();
+            Require(security.AreAccessRulesProtected, "The install lock has access rules of its own.");
+            var allowed = security.GetAccessRules(true, true, typeof(System.Security.Principal.SecurityIdentifier))
+                .Cast<System.Security.AccessControl.MutexAccessRule>().Select(rule => rule.IdentityReference.Value).OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            using var me = System.Security.Principal.WindowsIdentity.GetCurrent();
+            // The person installing, Windows itself (SYSTEM) and administrators.
+            var wanted = new[] { me.User!.Value, "S-1-5-18", "S-1-5-32-544" }.OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            Require(allowed.SequenceEqual(wanted), "The install lock opens for " + string.Join(", ", allowed.Except(new[] { me.User.Value })) + " and the person installing.");
+        }
+    }
+
+    // Another file put in the checked one's place must not lend its name to the check, nor lose the one that was checked.
+    private static void TheSignerIsTheOneThatWasVerified()
+    {
+        string dotnet = Path.Combine(Environment.GetEnvironmentVariable("ProgramW6432") ?? Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet", "dotnet.exe");
+        string signed = Path.Combine(Path.GetTempPath(), "KillerScan-signer-" + Guid.NewGuid().ToString("N") + ".exe");
+        File.Copy(dotnet, signed);
+        try
+        {
+            var before = CodeSignature.Inspect(signed);
+            Require(before.valid && before.publisher.Contains("O=Microsoft Corporation") && before.thumb.Length == 40, "A signed file gives its signer: " + before);
+            bool swapped = false;
+            var during = CodeSignature.Inspect(signed, () => { File.Copy(typeof(UpdateTrustRegressionTests).Assembly.Location, signed, true); swapped = true; });
+            Require(swapped && during == before, "The signer comes from the check, not from the file that took its place: " + during);
+            var after = CodeSignature.Inspect(signed);
+            Require(!after.valid && after.subject == "(not signed)" && after.publisher.Length == 0, "An unsigned file has no signer: " + after);
+            // A file that was changed after signing still carries a certificate, but nothing may call it valid or unsigned.
+            byte[] bytes = File.ReadAllBytes(dotnet);
+            bytes[bytes.Length / 3] ^= 1;
+            File.WriteAllBytes(signed, bytes);
+            Require(!CodeSignature.Inspect(signed).valid && !CodeSignature.MayReplace(signed, dotnet), "A file changed after signing accepts no update.");
+        }
+        finally { File.Delete(signed); }
     }
 
     // Reverses ImmutablePowerShell.Arguments: the script travels gzip-compressed inside Base64.

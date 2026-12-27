@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 2.0.2 fixes cut-off dates in Scan History on Windows and an app that stopped responding when a dialog opened on Linux with Wayland, and has the Orca screen reader speak KillerScan's messages.
 
+### Security
+- On a Windows PC several people use, another person's account can't block KillerScan's installs, updates and uninstall anymore. Who signed an update now comes from Windows' own check of it, not from a second look at the file.
+
 ### Fixed
 - On Linux with Wayland, KillerScan keeps responding after a dialog opens. If the mouse was moving at that moment, no click or key worked anymore until you ended the app.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
