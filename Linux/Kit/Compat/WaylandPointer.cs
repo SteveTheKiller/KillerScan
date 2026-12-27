@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Avalonia.Input.Raw;
 
-namespace KillerScan.Services;
+namespace KillerFamily.Compat;
 
 /// <summary>Lets go of a mouse button whose release never comes. Under Wayland the desktop takes the pointer when the
 /// title bar is pressed to move the window, and it keeps the release for itself. Avalonia 12 goes on counting that
@@ -15,14 +15,14 @@ internal static class WaylandPointer
     private const RawInputModifiers Buttons = RawInputModifiers.LeftMouseButton | RawInputModifiers.RightMouseButton
         | RawInputModifiers.MiddleMouseButton | RawInputModifiers.XButton1MouseButton | RawInputModifiers.XButton2MouseButton;
 
-    /// <summary>Call once on the UI thread, when the app starts.</summary>
+    /// <summary>Call once on the UI thread, when the app starts under Wayland.</summary>
     internal static void Start()
     {
         // Every name is written out in place, so the native build keeps these members.
         var manager = Type.GetType("Avalonia.Input.InputManager, Avalonia.Base")?.GetProperty("Instance", Hidden)?.GetValue(null);
         if (Type.GetType("Avalonia.Input.InputManager, Avalonia.Base")?.GetProperty("PreProcess", Hidden) is { } events && manager != null
             && events.GetValue(manager) is IObservable<RawInputEventArgs> input) input.Subscribe(new Watcher());
-        else System.Diagnostics.Trace.WriteLine("KillerScan: a button stays held after a window move, Avalonia's input manager has changed.");
+        else System.Diagnostics.Trace.WriteLine("A button stays held after a window move, Avalonia's input manager has changed.");
     }
 
     private sealed class Watcher : IObserver<RawInputEventArgs>
