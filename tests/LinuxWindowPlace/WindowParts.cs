@@ -31,6 +31,7 @@ internal static class WindowParts
         Close(window);
         ClosedWindowKeepsItsPlace();
         EdgesSizeTheWindow();
+        ArrowKeysSizeAndMoveTheWindow();
         SecondClickClosesTheMenu();
         TerminalLoadsOnlyItsFonts();
         RailHidesAndComesBack();
@@ -94,6 +95,43 @@ internal static class WindowParts
         Program.Wait(400);
         window.MouseMove(new Point(2, 300));
         Program.Check("a maximized window's edge doesn't size it", window.Cursor == null, $"the pointer is {window.Cursor}");
+        Close(window);
+    }
+
+    // After Size and Move on the window card the arrow keys do it, as on Windows. Enter keeps it, and Esc puts the window back.
+    private static void ArrowKeysSizeAndMoveTheWindow()
+    {
+        var window = Open(1000, 700);
+        void Press(Key key, PhysicalKey physical, RawInputModifiers held = RawInputModifiers.None)
+        {
+            window.KeyPress(key, held, physical, null);
+            window.KeyRelease(key, held, physical, null);
+            Program.Wait(60);
+        }
+        ContextMenu? Card() => typeof(MainWindow).GetField("_sysMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(window) as ContextMenu;
+        void Choose(string tile)
+        {
+            Press(Key.Space, PhysicalKey.Space, RawInputModifiers.Alt);
+            Until(() => Card() is { IsOpen: true });
+            Program.Wait(300);
+            var press = Card()!.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text == tile));
+            Program.Check($"the window card has {tile}", press != null, "it doesn't");
+            press?.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Until(() => Card()?.IsOpen != true);
+        }
+        var (size, place) = (window.ClientSize, window.Position);
+        Choose("Size");
+        Press(Key.Right, PhysicalKey.ArrowRight);
+        Press(Key.Down, PhysicalKey.ArrowDown);
+        Press(Key.Down, PhysicalKey.ArrowDown, RawInputModifiers.Control);
+        Program.Check("the arrow keys size the window, a pixel at a time with Ctrl", window.ClientSize == new Size(size.Width + 10, size.Height + 11), $"{size} became {window.ClientSize}");
+        Press(Key.Escape, PhysicalKey.Escape);
+        Program.Check("Esc puts its size back", window.ClientSize == size, $"{size} became {window.ClientSize}");
+        Choose("Move");
+        Press(Key.Left, PhysicalKey.ArrowLeft);
+        Press(Key.Enter, PhysicalKey.Enter);
+        Press(Key.Left, PhysicalKey.ArrowLeft);   // the window has its keys again
+        Program.Check("the arrow keys move the window until Enter", window.Position == place.WithX(place.X - 10), $"{place} became {window.Position}");
         Close(window);
     }
 

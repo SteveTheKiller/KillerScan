@@ -17,7 +17,7 @@ public partial class MainWindow
         };
         AddHandler(KeyDownEvent, (_, e) =>
         {
-            if (e.Key == Key.Escape && _armedCommand != 0) { Arm(0); e.Handled = true; }
+            if (_armedCommand != 0 && ArmedKey(e.Key, e.KeyModifiers)) e.Handled = true;
             else if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.Alt) { e.Handled = true; ShowSystemMenu(new Point(8, 36), true); }
         }, RoutingStrategies.Tunnel);
         // Wayland only lets a window move or resize while a button is held, so Move and Size take hold at the next press.
@@ -35,9 +35,30 @@ public partial class MainWindow
         }, RoutingStrategies.Tunnel);
     }
 
+    private (double Width, double Height, PixelPoint At) _beforeArmed;
+
+    /// <summary>The arrow keys move or size the window, one pixel at a time with Ctrl. Enter keeps it and Esc puts it back.
+    /// On Wayland a window can't place itself, so there Move needs the mouse.</summary>
+    private bool ArmedKey(Key key, KeyModifiers held)
+    {
+        if (key is Key.Enter or Key.Escape)
+        {
+            if (key == Key.Escape) (Width, Height, Position) = _beforeArmed;
+            Arm(0);
+            return true;
+        }
+        int step = held.HasFlag(KeyModifiers.Control) ? 1 : 10;
+        int across = key == Key.Left ? -step : key == Key.Right ? step : 0, down = key == Key.Up ? -step : key == Key.Down ? step : 0;
+        if (across == 0 && down == 0) return false;
+        if (_armedCommand == SC_MOVE) Position += new PixelVector(across, down);
+        else (Width, Height) = (Math.Max(MinWidth, Bounds.Width + across), Math.Max(MinHeight, Bounds.Height + down));
+        return true;
+    }
+
     private void Arm(int command)
     {
         _armedCommand = command;
+        if (command != 0) _beforeArmed = (Bounds.Width, Bounds.Height, Position);
         if (command == 0) ClearValue(CursorProperty);
         else Cursor = new Avalonia.Input.Cursor(command == SC_MOVE ? StandardCursorType.SizeAll : StandardCursorType.BottomRightCorner);
     }
