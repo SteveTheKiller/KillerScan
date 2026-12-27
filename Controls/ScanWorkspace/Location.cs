@@ -92,9 +92,8 @@ namespace KillerScan.Controls
                 if (ConfirmDiscard != null) discard = ConfirmDiscard(message);
                 else
                 {
-                    var confirm = new ConfirmDialog(Loc("Str_Loc_DiscardTitle"), message, Loc("Str_Loc_DiscardConfirm"), Loc("Str_Btn_Cancel"))
-                        { Owner = Window.GetWindow(this) };
-                    confirm.Destructive();
+                    var confirm = CreateDiscardConfirmation();
+                    confirm.Owner = Window.GetWindow(this);
                     confirm.ShowDialog();
                     discard = confirm.Confirmed;
                 }
@@ -103,6 +102,14 @@ namespace KillerScan.Controls
             if (clear) ClearResults();
             EnterLocation(data);
             return true;
+        }
+
+        /// <summary>Asks before Temporary results go. They are saved nowhere, so Enter answers Cancel.</summary>
+        internal ConfirmDialog CreateDiscardConfirmation()
+        {
+            var confirm = new ConfirmDialog(Loc("Str_Loc_DiscardTitle"), Loc("Str_Loc_DiscardTemporary"), Loc("Str_Loc_DiscardConfirm"), Loc("Str_Btn_Cancel"));
+            confirm.DefaultToCancel();
+            return confirm;
         }
 
         private bool _inCatalog;

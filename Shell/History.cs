@@ -82,7 +82,7 @@ namespace KillerScan.Shell
             if (owner != null) dialog.Owner = owner;
             dialog.OkButton.Width = double.NaN;
             dialog.OkButton.MinWidth = 80;
-            dialog.Destructive();
+            dialog.DefaultToCancel();   // pruned scans can't be brought back
             return dialog;
         }
 

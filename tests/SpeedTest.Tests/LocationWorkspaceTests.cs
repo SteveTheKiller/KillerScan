@@ -142,6 +142,9 @@ internal static class LocationWorkspaceTests
         Require(!workspace.SetLocation(a) && workspace.Location == temporary && workspace.Session.Devices.Count == 1 &&
                 asked == (string)Application.Current.FindResource("Str_Loc_DiscardTemporary"),
             "Leaving unsaved Temporary results asks first, and No keeps them.");
+        var question = workspace.CreateDiscardConfirmation();
+        Require(((System.Windows.Controls.Button)question.FindName("CancelButton")).IsDefault && !((System.Windows.Controls.Button)question.FindName("OkButton")).IsDefault,
+            "Enter answers Cancel, because discarded results can't be brought back.");
         Require(workspace.SetLocation(LocationData.Temporary()) && workspace.Session.Devices.Count == 1,
             "Picking Temporary scan while already in one changes nothing.");
         workspace.ConfirmDiscard = _ => true;

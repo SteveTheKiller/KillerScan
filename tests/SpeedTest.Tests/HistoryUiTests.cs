@@ -847,6 +847,8 @@ internal static partial class HistoryUiTests
             "The actual removal dialog names its deletion count and permanent effect.");
         Require(((Button)confirmation.FindName("OkButton")).TryFindResource("OutlineTextBrush") is SolidColorBrush words
             && words.Color == ((SolidColorBrush)app.FindResource("DangerRed")).Color, "The removal dialog's Delete is red.");
+        Require(((Button)confirmation.FindName("CancelButton")).IsDefault && !((Button)confirmation.FindName("OkButton")).IsDefault,
+            "Enter answers Cancel, because pruned scans can't be brought back.");
         ((UIElement)confirmation.FindName("RootBorder")).Opacity = 1;
         var surface = (FrameworkElement)confirmation.Content;
         surface.Measure(new Size(400, double.PositiveInfinity));
