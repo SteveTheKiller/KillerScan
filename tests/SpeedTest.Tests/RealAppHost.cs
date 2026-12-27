@@ -76,6 +76,9 @@ internal static class RealAppHost
                     throw new InvalidOperationException("The app started without --demo, so it would show this machine's real network. Pass --demo after the test switch.");
                 Window = main;
                 if (!Window.IsLoaded || !Window.IsVisible) throw new InvalidOperationException("The main window did not open.");
+                // In the app every click and key runs inside the dispatcher, which gives its code this context. The check
+                // calls the same code from outside it, where answers from a worker would come back on the worker's thread.
+                SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
                 check(Window);
             }
             catch (Exception ex) { failure = ex; }
