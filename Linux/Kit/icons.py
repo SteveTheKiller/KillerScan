@@ -204,9 +204,15 @@ def undo(p): line(p,(420,1850),(420,1150),(1120,1150)); stroke(p,(440,1170),(760
 G.update({0xE8B5:barIn,0xEDE1:barOut,0xE8A9:grid22,0xE7A7:undo,0xE8FD:lambda p:[(rect(p,128,y-60,248,y+60),rect(p,448,y-60,1920,y+60)) for y in(1640,1230,820,410)]})
 # The sidebar's icons are outlines. Cell (column, row) of the 16 by 16 grid is 128 units.
 def cell(p,x,y,w=1,h=1): rect(p,x*128,2048-(y+h)*128,(x+w)*128,2048-y*128)
-def calendar16(p):
-    box(p,0,128,2048,1792); cell(p,1,4,14); [cell(p,x,1,1,2) for x in(3,12)]
-    [cell(p,x,y) for y,xs in((7,(6,9,12)),(9,(3,6,9,12)),(11,(3,6,9,12)),(13,(3,6,9))) for x in xs]
+# A calendar's leaf with its two rings is one outline: from separate pieces, FreeType's automatic hinting puts a gray line above it.
+def leaf16(p):
+    at=lambda *q:[(x*128,2048-y*128) for x,y in q]
+    poly(p,at((0,1),(3,1),(3,0),(4,0),(4,1),(12,1),(12,0),(13,0),(13,1),(16,1),(16,15),(0,15)))
+    poly(p,at((1,2),(3,2),(3,3),(4,3),(4,2),(12,2),(12,3),(13,3),(13,2),(15,2),(15,4),(1,4)),True); hole(p,1,5,14,9)
+def hole(p,x,y,w,h): rect(p,x*128,2048-(y+h)*128,(x+w)*128,2048-y*128,True)
+def calendar16(p): leaf16(p); [cell(p,x,y) for y,xs in((6,(6,9,12)),(8,(3,6,9,12)),(10,(3,6,9,12)),(12,(3,6,9))) for x in xs]
+def week16(p): leaf16(p); [cell(p,x,6,1,7) for x in(3,6,9,12)]
+def day16(p): leaf16(p); cell(p,3,6,10); cell(p,3,8,10,5); hole(p,4,9,8,3)
 def gearline(p):
     def teeth(tip,root,a,b): return [(1024+r*math.cos(math.radians(k*45+22.5+d)),1024+r*math.sin(math.radians(k*45+22.5+d))) for k in range(8) for d,r in((-b,root),(-a,tip),(a,tip),(b,root))]
     poly(p,teeth(1037,760,11.54,19.8)); poly(p,teeth(911,649,7.1,14.15),True); ring(p,1024,1024,376,112)
@@ -219,7 +225,7 @@ def languages(p):
     line(p,(130,30),(480,880),(830,30),w=120); stroke(p,(270,300),(690,300),110)
     stroke(p,(1480,1330),(1480,1180),120); line(p,(960,900),(960,1110),(1990,1110),(1990,900),w=110)
     stroke(p,(1180,820),(1790,820),110); line(p,(1790,820),(1480,640),(1480,60),(1280,60),w=120); stroke(p,(940,440),(2010,440),110)
-G.update({0xE787:calendar16,0xE713:gearline,0xE790:paletteline,0xF2B7:languages})
+G.update({0xE787:calendar16,0xE8C0:week16,0xE8BF:day16,0xE713:gearline,0xE790:paletteline,0xF2B7:languages})
 # Marlett's four triangles, at its own characters: left, right, up, down.
 G.update({0x33:lambda p:poly(p,[(1312,1536),(800,1024),(1312,512)]),0x34:lambda p:poly(p,[(736,1536),(1248,1024),(736,512)]),0x35:lambda p:poly(p,[(512,736),(1024,1248),(1536,736)]),0x36:lambda p:poly(p,[(512,1312),(1024,800),(1536,1312)])})
 # KillerShot's capture, editor and library icons.
