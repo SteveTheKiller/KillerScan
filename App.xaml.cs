@@ -78,6 +78,7 @@ namespace KillerScan
             KillerFamily.Theming.AccentShadow.Initialize();
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
             Controls.TextInputMenu.Register();   // the right-click card of every text box
+            Controls.TooltipOwner.Register();   // a tooltip goes when its view does
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
             Services.AppTheme.Configure();
             Controls.AnimationSwitch.Start();
