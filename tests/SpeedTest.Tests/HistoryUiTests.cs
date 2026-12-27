@@ -26,7 +26,6 @@ internal static partial class HistoryUiTests
     private const BindingFlags Instance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
     private const BindingFlags Static = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
     private static int _checks;
-    [DllImport("advapi32.dll")] private static extern int RegOverridePredefKey(IntPtr key, IntPtr replacement);
     private sealed class TestApplication : KillerScan.App { protected override void OnStartup(StartupEventArgs e) { } }
     private static object? Call(object target, string name, params object?[] args) => target.GetType().GetMethod(name, Instance)!.Invoke(target, args);
     private static object? Field(object target, string name) => target.GetType().GetField(name, Instance)!.GetValue(target);
@@ -74,16 +73,9 @@ internal static partial class HistoryUiTests
     private static void CheckUi(bool settingsOnly, bool tableOnly, bool menusOnly, bool lifecycleOnly)
     {
         // Settings writes are redirected for this isolated test process, never to the user's app key.
-        string scratch = "Software\\KillerScan-HistoryTests-" + Guid.NewGuid().ToString("N");
-        using var registry = Registry.CurrentUser.CreateSubKey(scratch);
-        var currentUser = new IntPtr(unchecked((int)0x80000001));
-        Require(RegOverridePredefKey(currentUser, registry.Handle.DangerousGetHandle()) == 0, "Isolate registry settings.");
-        try { Capture(settingsOnly, tableOnly, menusOnly, lifecycleOnly); }
-        finally
-        {
-            RegOverridePredefKey(currentUser, IntPtr.Zero);
-            registry.Dispose(); Registry.CurrentUser.DeleteSubKeyTree(scratch);
-        }
+        using var settings = new TestSettingsKey("HistoryTests");
+        settings.TakeOver();
+        Capture(settingsOnly, tableOnly, menusOnly, lifecycleOnly);
     }
 
     private static void Capture(bool settingsOnly, bool tableOnly, bool menusOnly, bool lifecycleOnly)

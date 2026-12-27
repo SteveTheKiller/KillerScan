@@ -27,7 +27,6 @@ using KillerScan.Shell;
 /// </summary>
 internal static class RealAppHost
 {
-    [DllImport("advapi32.dll")] private static extern int RegOverridePredefKey(IntPtr key, IntPtr replacement);
     [DllImport("user32.dll")] private static extern IntPtr GetThreadDesktop(int threadId);
     [DllImport("kernel32.dll")] private static extern int GetCurrentThreadId();
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
@@ -42,9 +41,7 @@ internal static class RealAppHost
         Exception? failure = null;
         var thread = new Thread(() =>
         {
-            string scratch = "Software\\KillerScan-RealApp-" + Guid.NewGuid().ToString("N");
-            var currentUser = new IntPtr(unchecked((int)0x80000001));
-            using var registry = Registry.CurrentUser.CreateSubKey(scratch);
+            using var settings = new TestSettingsKey("RealApp");
             string locations = Path.Combine(Path.GetTempPath(), "KillerScan-real-locations-" + Guid.NewGuid().ToString("N"));
             string motif = Path.Combine(Path.GetTempPath(), "KillerScan-real-motif-" + Guid.NewGuid().ToString("N"));
             try
@@ -52,8 +49,7 @@ internal static class RealAppHost
                 string desktop = DesktopName();
                 if (string.Equals(desktop, "Default", StringComparison.OrdinalIgnoreCase))
                     throw new InvalidOperationException("The real app opens a real window: run this on a hidden desktop (scratch hidden-run.ps1), never the Default one.");
-                if (RegOverridePredefKey(currentUser, registry.Handle.DangerousGetHandle()) != 0)
-                    throw new InvalidOperationException("Could not isolate the app's settings.");
+                settings.TakeOver();
                 KillerScan.Services.LocationService.Root = locations;
                 // A fresh account has no Trash Polka cache yet, and the user's own one stays untouched. The app's idle
                 // prewarm starts this exe as the cache builder, which Program hands to the app's builder like KillerScan.exe.
@@ -84,8 +80,7 @@ internal static class RealAppHost
             catch (Exception ex) { failure = ex; }
             finally
             {
-                RegOverridePredefKey(currentUser, IntPtr.Zero);
-                try { Registry.CurrentUser.DeleteSubKeyTree(scratch); } catch { }
+                settings.Dispose();
                 Dispatcher.CurrentDispatcher.InvokeShutdown();
                 // A prewarm child may still hold the motif folder for a moment; a leftover temp folder is harmless.
                 foreach (string folder in new[] { locations, motif })
