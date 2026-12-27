@@ -84,6 +84,8 @@ namespace KillerFamily.Controls
         EyeOff,
         /// <summary>Move: an arrow each way.</summary>
         MoveArrows,
+        /// <summary>Size: an arrow from corner to corner with a head at both ends. The font's own Size icon doesn't say resize.</summary>
+        ResizeArrow,
         /// <summary>A zip archive: a folder with a zipper.</summary>
         ZippedFolder,
         /// <summary>Text with a line through it.</summary>
@@ -397,6 +399,16 @@ namespace KillerFamily.Controls
                         Layer(() => Figure(turn(middle, 0), turn(middle + arm, arm), turn(middle + arm - root, arm + root), turn(middle, 2 * root), turn(middle - arm + root, arm + root), turn(middle - arm, arm)));
                         Layer(() => Figure(turn(shaft, line), turn(shaft + line, line), turn(shaft + line, foot), turn(shaft, foot)));
                     }
+                }
+                else if (_drawing == IconDrawing.ResizeArrow)
+                {
+                    int near = Whole(2), tip = box - near, head = Whole(5);
+                    double half = Math.Sqrt(0.5) * line, inset = near + line / 2.0;
+                    Layer(() => Block(near, tip - line, head, line));
+                    Layer(() => Block(near, tip - head, line, head));
+                    Layer(() => Block(tip - head, near, head, line));
+                    Layer(() => Block(tip - line, near, line, head));
+                    Layer(() => Figure(At(inset, box - inset - half), At(box - inset - half, inset), At(box - inset, inset + half), At(inset + half, box - inset)));
                 }
                 else if (_drawing == IconDrawing.ZippedFolder && box < 16)
                 {
