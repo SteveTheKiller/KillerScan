@@ -17,31 +17,20 @@
     <bugTrackerUrl>https://github.com/SteveTheKiller/KillerScan/issues</bugTrackerUrl>
     <tags>network scanner ip arp lan wifi portable</tags>
     <summary>Open-source network scanner for Windows with device discovery, port scanning, service identification and live monitoring.</summary>
-    <description>Fast local network scanner for Windows, built for field techs. One click maps the subnet and shows each device's IP, hostname, MAC, vendor, device type, and open ports. There is no admin console and no subscription.
+    <description>Free and open-source network scanner for Windows, built for field techs. One click finds every device that answers on the network and shows its IP, hostname, MAC, vendor, device type, and open ports.
 
-- ARP cache + parallel ping sweep discovery; a second ARP pass catches phones and devices that block ICMP
-- TCP port scan across 30+ common service ports with active fingerprinting: HTTP title, SSH banner, TLS cert, NetBIOS, SNMP, ICMP TTL
-- mDNS (Bonjour) and SSDP (UPnP) discovery spots Chromecasts, printers, Sonos, AirPlay, Roku, Plex, and Synology devices
-- MAC vendor lookup across the full IEEE registries (MA-L, MA-M, MA-S) with randomized-MAC detection; vendor database refreshable in-app
-- Weighted-score classifier identifies routers, hypervisors, Windows and Linux boxes, printers, NAS, cameras, IoT, mobile, and more
-- Right-click to copy IP/MAC/hostname, launch RDP/SSH/browser, or override a device type; SSH asks which account to use and remembers it per device
-- Permanent Devices, Services, Topology, Keep Alive and Terminal views, each keeping its own state
-- Topology (F8) infers how the network fits together, with movable multi-select device boxes, four arrangements, hierarchy, radial, ring and grid layouts, settings for box size, orientation, fonts and connection lines, Ctrl+wheel zoom, and full-resolution transparent PNG, JPG or HTML with SVG export
-- Keep Alive (F11) watches up to 16 devices at once as status cards with latency sparklines, packet loss, per-device checks and event logs
-- Embedded terminals run PowerShell 7 where it is installed, otherwise Windows PowerShell, plus ping and SSH, with KillerShell's prompt and the KillerScripts module carried inside the EXE
-- A speed test (F4) runs in the terminal with KillerScan's own engine against speed.killerscan.net, asking before any data is sent
-- Deep Scan checks discovered hosts on ports 1-1024 plus additional service ports and collects more fingerprints; Locations (Ctrl+Shift+P) keep each site's saved scans, which remember their targets and can follow with Deep Scan
-- Scan history (Ctrl+H) compares runs for added, missing and changed devices, or shows a saved run in full, with trusted-device baselines, unknown-device alerts, and retention by age, by count or without a limit
-- A service-centric view (F7) organizes results by service, port and device, with a menu that copies service details or connects with the service's protocol and port
-- Export follows the view: devices as CSV or HTML, services as CSV, topology as PNG, JPG or HTML with SVG, the Keep Alive run as CSV or a page, and the terminal session as text
-- Headless command line for scripts, RMM, and KillerMCP: scan, probe, network details, offline vendor lookup, ping, traceroute, diagnostics, availability monitoring, speed tests, and CSV, JSON or HTML export; installed copies run as killerscan scan from any terminal
-- Scan several networks in one pass: comma-separated CIDR blocks, single hosts, and ranges
-- Fourteen themes, with eight accent colors for Dark, Light, Black, 98SE and Trash Polka, localized in twenty-eight languages
-- Follows Windows contrast themes, names every control for screen readers, and keeps keyboard focus inside open cards
-- Keyboard shortcuts on F1, with a shortcut list and a color-coded keyboard map, plus an app-wide size control from 70% to 250%
-- Checks for updates on startup and offers a newer release in a dialog, with a switch to turn the check off
-- One self-contained Windows EXE that requires .NET Framework 4.8; installs per-user or for all users, or runs portable
-- GPLv3, no account, no telemetry; device identification runs locally, and only network features such as update checks, vendor database refresh and speed tests connect out; HTML reports carry their own logo and contact nothing when opened
+- Find devices by ARP, ping, mDNS, and SSDP, including phones that don't answer a ping
+- Identify routers, servers, printers, cameras, phones, and more from open ports, banners, certificates, SNMP, and the vendor
+- Scan several networks in one pass, and check ports 1 to 1024 with Deep Scan
+- Keep each site's scans, device names, and approvals in its own Location, and see what is new, missing, or changed since the last scan
+- See how the network fits together on a topology map, and export the map as PNG, JPG, or HTML
+- Watch up to 16 devices at once for latency and packet loss
+- Open a device in a browser, Remote Desktop, or SSH, with terminals built in
+- Measure your internet speed with KillerScan's own test, which asks before sending any data
+- Run scans, diagnostics, and speed tests from the command line, with JSON output, and save scans as CSV or HTML too
+- Fourteen themes and twenty-eight languages
+- Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install
+- GPLv3, no account, no telemetry. The only connection KillerScan makes on its own is an update check, which can be turned off
     </description>
     <releaseNotes>https://github.com/SteveTheKiller/KillerScan/releases/tag/vREPLACE_VERSION</releaseNotes>
   </metadata>
