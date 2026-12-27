@@ -74,6 +74,8 @@ namespace KillerFamily.Controls
         ShieldOff,
         /// <summary>Spelling: the letters abc over a check mark. The icon font of Windows 10 before version 2004 has none.</summary>
         Spelling,
+        /// <summary>The PC's power: a mains plug with its cord.</summary>
+        Plug,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -307,6 +309,21 @@ namespace KillerFamily.Controls
                     Block(Whole(1) + wide4 - line, mean, line, low - mean);
                     Block(Whole(6), 0, line, low);
                 }
+                else if (_drawing == IconDrawing.Plug)
+                {
+                    // Everything is counted from the cord, so both sides are the same at every scale.
+                    int cord = Whole(7), prong = Whole(3), side = Whole(5), neck = Whole(4), bend = Whole(7), foot = Whole(12);
+                    double centerX = cord + line / 2.0, far = side + line / 2.0;
+                    // The body: straight sides under a flat top, round at the foot.
+                    void Body(double inside) => Figure([At(centerX - far + inside, neck + inside), At(centerX + far - inside, neck + inside),
+                        .. Enumerable.Range(0, 37).Select(i => i * Math.PI / 36).Select(turn => At(centerX + (far - inside) * Math.Cos(turn), bend + (foot + line - inside - bend) * Math.Sin(turn)))]);
+                    Body(0);
+                    Body(line);
+                    Block(cord - prong, 0, line, neck);
+                    Block(cord + prong, 0, line, neck);
+                    into = others;
+                    Block(cord, foot, line, box - foot);
+                }
                 else if (_drawing == IconDrawing.MapBlocks)
                 {
                     int edge = Whole(1), foot = box - edge, wall = Whole(8), floor = Whole(7), inset = 2 * line;
@@ -341,7 +358,7 @@ namespace KillerFamily.Controls
                 bool pale = Pale(TryFindResource("TextBrush")) || Pale(ink);
                 drawingContext.DrawGeometry(new SolidColorBrush(pale ? Color.FromRgb(0xFF, 0x3B, 0x30) : Color.FromRgb(0xD4, 0, 0)), null, tinted);
             }
-            else if (_drawing == IconDrawing.Spelling) drawingContext.DrawGeometry(ink, null, tinted);
+            else if (_drawing is IconDrawing.Spelling or IconDrawing.Plug) drawingContext.DrawGeometry(ink, null, tinted);
             else if (_drawing == IconDrawing.MapBlocks)
             {
                 drawingContext.PushOpacity(0.43);
