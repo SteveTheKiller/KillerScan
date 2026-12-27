@@ -68,7 +68,8 @@ namespace KillerScan.Controls
             // A flaring side ends on the row its curve starts on, and the curve carries the line on from there. Drawn
             // to the tab's last row and painted over below the curve, the side still showed off 100%, a straight line
             // running on down beside the curve (KillerPDF 1.9.8).
-            double fw = Math.Round(outer.Width), fh = Math.Round(outer.Height);
+            // The width stays as it is: display scaling makes it a fraction, and rounded, the right foot stood beside its side.
+            double fw = outer.Width, fh = Math.Round(outer.Height);
             bool curves = BorderBrush != null && b.Left > 0 && b.Right > 0;
             double leftStop = curves && FlareLeft && CurveStart(r.TopLeft, fw, fh) is double ls ? ls : outer.Height;
             double rightStop = curves && FlareRight && CurveStart(r.TopRight, fw, fh) is double rs ? rs : outer.Height;
@@ -108,7 +109,7 @@ namespace KillerScan.Controls
         /// </remarks>
         private void DrawFlare(DrawingContext dc, Rect outer, Thickness b)
         {
-            double w = Math.Round(outer.Width), h = Math.Round(outer.Height);
+            double w = outer.Width, h = Math.Round(outer.Height);
             if (BorderBrush is not Brush border || b.Left <= 0 || b.Right <= 0) return;
             // A fading outline (an unfocused pane) is all but gone at the foot, where the pane's own edge runs up the
             // side beneath it, so the curve carries that edge on. A solid ring carries itself.
@@ -475,7 +476,7 @@ namespace KillerScan.Controls
                         // The face, plus the stretch beside the tab inside each foot's curve when the foot flares, which
                         // the ink and grain reach out over (FaceBleed). In the child's own coordinates.
                         Geometry face = TopRounded(key.Item1, key.Item2, key.Item3);
-                        double fw = Math.Round(arranged.Width), fh = Math.Round(arranged.Height);
+                        double fw = arranged.Width, fh = Math.Round(arranged.Height);
                         if (Flares(out _, out _))
                         {
                             var shape = new GeometryGroup { FillRule = FillRule.Nonzero };
