@@ -128,7 +128,7 @@ internal static class ReleaseUiTests
 
     // Every theme at the accent the theme menu lands on, then each accent on the themes that offer them. Scan is the
     // window's primary button, so its fill is the primary style's gradient everywhere but 98SE
-    // and Light, which are flat.
+    // and Light, which are flat, and Trash Polka, where it is an outline.
     private static void Themes()
     {
         int states = 0, expected = 0;
@@ -139,7 +139,10 @@ internal static class ReleaseUiTests
             if (theme == Theme.SE98) CheckClassicCaption();
             else if (theme == Theme.Light)
                 Require(scan.Background is SolidColorBrush fill && fill.Color == ((SolidColorBrush)_window.FindResource("MarkerBrush")).Color, state + ": Scan is filled with the flat ink.");
-            else Require(scan.Background is LinearGradientBrush, state + ": Scan's primary fill uses a gradient.");
+            else if (theme == Theme.TrashPolka)
+                Require(scan.Background is SolidColorBrush { Color.A: 0 } && scan.FindResource("PrimaryButtonEdgeBrush") is SolidColorBrush edge
+                    && edge.Color == ((SolidColorBrush)_window.FindResource("PrimaryBrush")).Color, state + ": Scan is an outline in the accent over the ink.");
+            else Require(scan.Background is LinearGradientBrush,state + ": Scan's primary fill uses a gradient.");
         }
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
         {
