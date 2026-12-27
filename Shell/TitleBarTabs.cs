@@ -24,9 +24,9 @@ namespace KillerScan.Shell
         private bool _tabsInTitleSetting;
         private bool _tabsInTitle;
         private double _titleTabLeft, _titleTabWidth;
-        // The widest view bar and device filter seen so far, so switching views never pushes the
+        // The widest view bar, device filter and tab name seen so far, so nothing pushes the
         // tabs out of the title bar and back.
-        private double _titleBarWidest, _titleToolsWidest;
+        private double _titleBarWidest, _titleToolsWidest, _titleNameWidest;
         private bool _titleTabsQueued;
 
         private void BuildTitleBarTabs()
@@ -48,12 +48,12 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// Forgets the widest view bar and filter. They are kept so switching views never bounces the tabs, but an app
+        /// Forgets the widest view bar, filter and tab name. They are kept so switching views never bounces the tabs, but an app
         /// size, a language or a theme sets every width again, and a wider bar from before would keep them out until a restart.
         /// </summary>
         private void ResetTitleTabWidths()
         {
-            _titleBarWidest = _titleToolsWidest = 0;
+            _titleBarWidest = _titleToolsWidest = _titleNameWidest = 0;
             QueueTitleTabs();
         }
 
@@ -112,7 +112,9 @@ namespace KillerScan.Shell
             double overhang = Services.ThemeManager.Current == Services.Theme.SE98
                 ? RetroTabs.Overhang * new RetroTabs.StripScale(VisualTreeHelper.GetDpi(_viewTabBand).DpiScaleY, scale).Line * scale : 0;
             // A tab is never narrower than the longest name in this language needs, and grows past the usual width for it.
-            double name = WidestTabName();
+            // A name can measure wider up here than in the row. Fitting by the last measurement alone sent the tabs up and
+            // down without end, so the widest one counts.
+            double name = _titleNameWidest = System.Math.Max(_titleNameWidest, WidestTabName());
             double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
             if (count == 0 || each < System.Math.Max(TitleTabMin, name) * scale) return false;
             left = right - each * count - 2 * overhang;
