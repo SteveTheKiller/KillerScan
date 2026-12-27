@@ -73,19 +73,21 @@
              onto navy was the alternative and it does not work: "Killer" is TextBrush (black
              there) and "Scan" is PrimaryBrush (navy by default there). Same answer KillerShell
              reached. Theme.cs drives the visibilities. -->
+        <!-- Its paint lies under the rows below, so the shadow of the page and its tab (DevicesPaneShadow) falls on it. -->
+        <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" IsHitTestVisible="False"
+                controls:ThemeMotif.Part="Chrome" controls:ThemeMotif.BaseBrush="TitleBarBrush"/>
+        <!-- Film grain over the whole bar (behind content). Stopping it short of the bottom
+             edge left a bare one-pixel line under the title bar on every grained theme. -->
+        <Border Grid.Row="0" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+            <Border.Background>
+                <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile"
+                            ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
+            </Border.Background>
+        </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the toolbar row below. -->
-        <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
-                controls:ThemeMotif.Part="Chrome" controls:ThemeMotif.BaseBrush="TitleBarBrush">
+        <Border Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <!-- TitleBarGrid also carries the view tabs when they sit in the title bar (Shell/TitleBarTabs.cs). -->
             <Grid x:Name="TitleBarGrid">
-                <!-- Film grain over the whole bar (behind content). Stopping it short of the bottom
-                     edge left a bare one-pixel line under the title bar on every grained theme. -->
-                <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
-                    <Border.Background>
-                        <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile"
-                                    ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
-                    </Border.Background>
-                </Border>
                 <!-- KillerPDF's logo block: TitleLogoMargin and its TitleLogoTransform, never an app inset. -->
                 <StackPanel x:Name="TitleLeftStack" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                             RenderTransform="{DynamicResource TitleLogoTransform}">
@@ -653,14 +655,10 @@
 
         <!-- Devices pane - the lightest tier, lifted above the chrome with an outward drop shadow
              (kept tight to the bars; the shadow overlays them rather than adding gap) -->
-        <!-- PaneShadowEffect is built per palette in ThemeManager at that theme's opacity and is
-             null on a flat theme, so 98SE has no shadow here without any code. -->
+        <!-- One shadow runs around the pane and the open view's tab. 98SE has none. -->
         <kl:UnclippedGrid x:Name="WorkspaceHost" Grid.Row="1" Grid.Column="1"
               Margin="{DynamicResource DevicesPaneMargin}" Panel.ZIndex="10">
-        <Border x:Name="DevicesPaneShadow" Grid.Row="1" IsHitTestVisible="False"
-                Background="{DynamicResource ScanContentPaneBrush}"
-                CornerRadius="{DynamicResource PanelCornerRadius}"
-                Effect="{DynamicResource PaneShadowEffect}"/>
+        <controls:PaneShade x:Name="DevicesPaneShadow" Grid.Row="1" Corners="{DynamicResource PanelCornerRadius}"/>
         <controls:PickerBorder x:Name="DevicesPane" Grid.Row="1" SnapsToDevicePixels="True" UseLayoutRounding="True"
                 Background="{DynamicResource ScanContentPaneBrush}"
                 controls:ThemeMotif.Part="Window" controls:ThemeMotif.BaseBrush="ScanContentPaneBrush"

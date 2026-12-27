@@ -481,7 +481,7 @@ namespace KillerScan.Shell
             double l = left ? 0 : _tabsInTitle ? r : t, rt = right ? 0 : _tabsInTitle ? r : t;
             var corners = _tabsAtBottom ? new CornerRadius(r, r, rt, l) : new CornerRadius(l, rt, r, r);
             DevicesPane.CornerRadius = corners;
-            DevicesPaneShadow.CornerRadius = corners;
+            DevicesPaneShadow.Corners = corners;
             // Every view draws its own frame and grain inside the pane from these two keys, so
             // they are overridden for the pane's subtree and square on the tab side with it.
             TerminalLayout.Resources["PanelCornerRadius"] = corners;

@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using KillerScan.Services;
+using KillerScan.Shell;
+
+/// <summary>
+/// One shadow runs around the pane and the open view's tab, with the tabs in the title bar and below the page: as dark
+/// on the tab's left as on its right, even down the pane's side, and nothing on the tab itself. 98SE has none.
+/// </summary>
+internal static class TabShadowTests
+{
+    private static readonly List<string> Failures = [];
+
+    internal static void Run(MainWindow window)
+    {
+        string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
+        window.Width = 1700;
+        window.Height = 800;
+        // A fresh profile opens with the tabs below the page. Alt+Shift+Up moves them into the title bar.
+        foreach (string place in new[] { "below", "above" })
+        {
+            if (place == "above") AppDoors.Key(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift);
+            foreach (var theme in new[] { Theme.Light, Theme.Dark, Theme.SE98 })
+            {
+                AppDoors.Theme(window, theme);
+                AppDoors.Tab(window, "services");
+                RealAppHost.Pump(900);
+                RealAppHost.Save(RealAppHost.Capture(window), shots, $"tab-shadow-{place}-{theme}");
+                Check(window, theme, $"{theme}, tabs {place}");
+            }
+        }
+        if (Failures.Count > 0) throw new Exception(string.Join(Environment.NewLine, Failures));
+        Console.WriteLine("PASS: one even shadow runs around the page and its open tab, in the title bar and below the page.");
+    }
+
+    private static void Check(MainWindow window, Theme theme, string when)
+    {
+        var (with, wide) = Greens(window);
+        window.Resources["PaneShadowOpacity"] = 0.0;
+        var (without, _) = Greens(window);
+        window.Resources.Remove("PaneShadowOpacity");
+        RealAppHost.Pump(200);
+        int Dark(double x, double y) => without[(int)y * wide + (int)x] - with[(int)y * wide + (int)x];
+
+        var strip = (Panel)typeof(MainWindow).GetField("_viewTabStrip", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
+        Rect tab = Bounds(strip.Children.OfType<FrameworkElement>().First(each => (each.Tag as string) == "services"), window);
+        Rect page = Bounds((FrameworkElement)window.FindName("DevicesPane"), window);
+        double middle = tab.Top + tab.Height / 2;
+        int left = Dark(tab.Left - 3, middle), right = Dark(tab.Right + 2, middle), on = Dark(tab.Left + 4, middle);
+        // Beside the page, clear of its corners: on the window's side, where nothing else stands.
+        int[] side = [.. Enumerable.Range(0, (int)(page.Height - 48) / 4).Select(step => Dark(page.Right + 1, page.Top + 24 + step * 4))];
+        Console.WriteLine($"{when}: {left} left of the tab, {right} right of it, {side.Min()} to {side.Max()} down the page's side.");
+        if (theme == Theme.SE98)
+        {
+            if (without.Zip(with, (a, b) => Math.Abs(a - b)).Max() != 0) Failures.Add($"{when}: there is a soft shadow, and Windows 98 had none.");
+            return;
+        }
+        int least = theme == Theme.Light ? 8 : 2;
+        if (left < least || right < least) Failures.Add($"{when}: the open tab has {left} levels of shadow on its left and {right} on its right.");
+        if (Math.Abs(left - right) > 6) Failures.Add($"{when}: the shadow is lopsided, {left} left of the open tab and {right} right of it.");
+        if (on != 0) Failures.Add($"{when}: {on} levels of shadow lie on the open tab.");
+        if (side.Min() < least || side.Max() - side.Min() > 6) Failures.Add($"{when}: the shadow goes from {side.Min()} to {side.Max()} down the page's side.");
+    }
+
+    private static (int[] Greens, int Wide) Greens(MainWindow window)
+    {
+        RealAppHost.Pump(200);
+        var picture = RealAppHost.Capture(window);
+        var pixels = new int[picture.PixelWidth * picture.PixelHeight];
+        picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
+        return ([.. pixels.Select(pixel => pixel >> 8 & 0xFF)], picture.PixelWidth);
+    }
+
+    private static Rect Bounds(FrameworkElement part, Window window) =>
+        part.TransformToAncestor(window).TransformBounds(new Rect(part.RenderSize));
+}
