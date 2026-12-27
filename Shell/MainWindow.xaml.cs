@@ -87,7 +87,7 @@ namespace KillerScan.Shell
             InitSidebar();
             InitSidebarFades();
 
-            RestoreWindowPlacement();                               // window size/position from previous run
+            WindowPlacement.Restore(this, App.GetSetting);          // window size/position from previous run
             InitAppScale();                                         // AppScale.cs (restore app-wide size)
 #if NET48
             InitSizeResetKey();                                     // Shortcuts.cs
@@ -194,72 +194,16 @@ namespace KillerScan.Shell
 
 #endif
 
-        // ============================================================
-        // Window placement persistence ("WindowPlacement" = left,top,w,h,max).
-        // A maximized (or minimized) close saves RestoreBounds, so the
-        // pre-maximize size comes back. Restore sanity-checks that the saved
-        // rect still lands on the current virtual desktop (monitors change).
-        // ============================================================
-
-        private void SaveWindowPlacement()
-        {
-            try
-            {
-                var inv = System.Globalization.CultureInfo.InvariantCulture;
-                bool max = WindowState == WindowState.Maximized;
-                Rect r = WindowState == WindowState.Normal
-                    ? new Rect(Left, Top, Width, Height)
-                    : RestoreBounds;
-                if (r.IsEmpty || r.Width < 1 || r.Height < 1 ||
-                    double.IsNaN(r.X) || double.IsNaN(r.Y)) return;
-                App.SetSetting("WindowPlacement", string.Join(",",
-                    r.X.ToString("0.##", inv), r.Y.ToString("0.##", inv),
-                    r.Width.ToString("0.##", inv), r.Height.ToString("0.##", inv),
-                    max ? "1" : "0"));
-            }
-            catch { /* best-effort */ }
-        }
-
-        private void RestoreWindowPlacement()
-        {
-            string? s = App.GetSetting("WindowPlacement");
-            if (string.IsNullOrWhiteSpace(s)) return;
-            try
-            {
-                var inv = System.Globalization.CultureInfo.InvariantCulture;
-                string[] f = s!.Split(',');
-                if (f.Length != 5) return;
-                if (!double.TryParse(f[0], System.Globalization.NumberStyles.Float, inv, out double left) ||
-                    !double.TryParse(f[1], System.Globalization.NumberStyles.Float, inv, out double top)  ||
-                    !double.TryParse(f[2], System.Globalization.NumberStyles.Float, inv, out double w)    ||
-                    !double.TryParse(f[3], System.Globalization.NumberStyles.Float, inv, out double h))
-                    return;
-                w = Math.Max(MinWidth, w);
-                h = Math.Max(MinHeight, h);
-
-                // Keep at least a grabbable sliver of the title bar on-screen.
-                double vl = SystemParameters.VirtualScreenLeft;
-                double vt = SystemParameters.VirtualScreenTop;
-                double vr = vl + SystemParameters.VirtualScreenWidth;
-                double vb = vt + SystemParameters.VirtualScreenHeight;
-                if (left + w < vl + 40 || left > vr - 40 || top < vt - 8 || top > vb - 40) return;
-
-                WindowStartupLocation = WindowStartupLocation.Manual;
-                Left = left; Top = top; Width = w; Height = h;
-                if (f[4] == "1") WindowState = WindowState.Maximized;
-            }
-            catch { /* best-effort */ }
-        }
-
         protected override void OnClosed(EventArgs e)
         {
-            SaveWindowPlacement();
             DisposeWorkspace();
             base.OnClosed(e);
         }
 
         protected override void OnClosing(CancelEventArgs e)
         {
+            // Now, not in OnClosed: a closed window no longer knows the size it has when it isn't maximized or minimized.
+            WindowPlacement.Save(this, App.SetSetting);
             if (QuestionHoldsClose(e)) return;   // Shell/RunningWork.cs
             // Ahead of the fade, so a hide to the tray brings the window back exactly as it was.
 #if NET48

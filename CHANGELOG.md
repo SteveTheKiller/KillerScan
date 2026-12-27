@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Enter answers Cancel when a prompt is about to discard Temporary results or permanently delete saved scans.
 - On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
 - On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
+- On Windows, a window you close while it's maximized opens maximized again, also when you had minimized it first. It opened at its normal size.
 - On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - With Windows high contrast on, every table row, device type and dialog title can be read in the 98SE and Light themes.

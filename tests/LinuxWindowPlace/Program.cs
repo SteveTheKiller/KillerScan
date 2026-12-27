@@ -79,6 +79,7 @@ internal static class Program
         Opens("saved on a screen to the right that is gone", "4000,100,1000,700,0", 920, 100);
         Opens("saved on a screen above that is gone", "300,-1000,1000,700,0", 300, 0);
 
+        foreach (bool maximized in new[] { true, false }) ClosesMinimized(maximized);
         foreach (bool wayland in new[] { false, true })
             foreach (bool maximized in new[] { true, false })
                 foreach (bool closed in new[] { false, true })
@@ -244,6 +245,23 @@ internal static class Program
         KillerScan.App.SetSetting(CloseToTray.SettingName, "0");
         window.Close();
         Wait(200);
+    }
+
+    // A window closed while it's minimized opens again as it was before it was minimized.
+    private static void ClosesMinimized(bool maximized)
+    {
+        string wanted = "200,100,1000,700," + (maximized ? "1" : "0");
+        KillerScan.App.SetSetting("WindowPlacement", "200,100,1000,700,0");
+        var window = new MainWindow();
+        window.Show();
+        Wait(500);
+        if (maximized) { window.WindowState = WindowState.Maximized; Wait(300); }
+        window.WindowState = WindowState.Minimized;
+        Wait(300);
+        window.Close();
+        Wait(1000);
+        string saved = KillerScan.App.GetSetting("WindowPlacement") ?? "nothing";
+        Check($"{(maximized ? "maximized" : "normal")}, minimized and closed, it opens again as it was", saved == wanted, $"it saved {saved}, not {wanted}");
     }
 
     private static void Opens(string what, string saved, int x, int y)
