@@ -40,7 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Trash Polka theme's name is translated in every language, and Persian has the other theme names it still showed in English.
 
 ### Changed
-- The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
+- The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read. Text boxes and drop-downs are paler than the window around them.
 - The file picker shows Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - In the 98SE theme, the scan bar is in the title bar, as in the other themes, and in a wide window the tabs join it there, so the device table has more room. The whole title bar grows when you enlarge the app, and its window buttons are drawn sharp at every size. Film Grain works in that theme too, on the white areas.
 - Some tabs, cards and device types have icons that say better what they are, such as a heartbeat for Keep Alive, a web of nodes for Topology and a globe for Open in Browser.
