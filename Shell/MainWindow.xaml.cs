@@ -101,12 +101,7 @@ namespace KillerScan.Shell
             // The title bar and the footer are a whole number of the display's pixels (Theme.cs SizeTitleBar, SizeFooter).
             void FitBarToDisplay() { SizeTitleBar(); SizeFooter(); DressScanBarButtons(); }
             DpiChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FitBarToDisplay));
-            DpiChanged += (_, _) =>
-            {
-                // 98SE's page edge keeps the pens it made for the last monitor until its thickness changes.
-                if (ThemeManager.Current == Services.Theme.SE98) { RaisePageBevel(false); RaisePageBevel(true); }
-                ApplyTabTuck();
-            };
+            DpiChanged += (_, _) => ApplyTabTuck();
 
             Loaded += (_, _) =>
             {

@@ -21,21 +21,67 @@ internal static class RetroTabJoinTests
         foreach (bool scanRow in new[] { false, true })
         {
             window.SetTabsInTitleBar(scanRow);
+            if (scanRow) window.Width = 1900;   // room for them beside the scan bar
             RealAppHost.Pump(500);
             foreach (double display in new[] { 1.0, 1.25, 1.5, 1.75, 2.0 }) At(display, 1);
             foreach (double size in new[] { 1.05, 1.1, 1.25, 1.5 }) At(1, size);
             At(1.25, 1.1);
             At(1.5, 1.25);
         }
+        // With the tabs under the page the edge is the same, so only its right side is looked at.
+        window.SetTabPlacement(true);
+        foreach (double display in new[] { 1.0, 1.25, 1.5, 2.0 })
+        {
+            Show(display, 1);
+            string where = $"At {display * 100:0}% display, tabs at the bottom,";
+            Edge(Picture(display, "bottom"), display, where, foot: false);
+        }
+        window.SetTabPlacement(false);
         if (failures.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, failures));
-        Console.WriteLine("PASS: 98SE's active tab runs into its page with no line at every display scale and app size.");
+        Console.WriteLine("PASS: 98SE's active tab runs into its page with no line at every display scale and app size, and the page's edge has the kit's lines.");
 
-        void At(double display, double size)
+        void Show(double display, double size)
         {
             VisualTreeHelper.SetRootDpi(window, new DpiScale(display, display));
             AppDoors.AppSize(window, size);
             Relayout(window);
             RealAppHost.Pump(500);
+        }
+
+        // Set KS_SURFACE_SHOTS to keep the pictures.
+        BitmapSource Picture(double display, string name)
+        {
+            var shot = RealAppHost.Capture(window);
+            if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is { Length: > 0 } folder)
+            {
+                System.IO.Directory.CreateDirectory(folder);
+                var png = new PngBitmapEncoder();
+                png.Frames.Add(BitmapFrame.Create(shot));
+                using var file = System.IO.File.Create(System.IO.Path.Combine(folder, $"{name}-{display * 100:0}.png"));
+                png.Save(file);
+            }
+            return shot;
+        }
+
+        // The raised page's dark side, from the page outward: dark gray, then black, as many pixels of each as the kit has.
+        void Edge(BitmapSource shot, double display, string where, bool foot)
+        {
+            var page = (FrameworkElement)window.FindName("DevicesPane");
+            Point end = page.TranslatePoint(new Point(page.ActualWidth, page.ActualHeight), window);
+            int right = (int)Math.Round(end.X * display), bottom = (int)Math.Round(end.Y * display), deep = (int)Math.Round(120 * display);
+            var (gray, black) = display switch { 1.5 or 1.75 => (2, 1), 2.0 => (2, 2), _ => (1, 1) };
+            if (display == 1.75) return;   // both lines may round either way there
+            string want = string.Join(", ", $"#808080 x{gray}", $"#000000 x{black}");
+            string side = Say(Row(shot, right - gray - black, bottom - deep, gray + black));
+            if (side != want) failures.Add($"{where} the page's right edge is {side}, want {want}.");
+            if (!foot) return;
+            string under = Say(Column(shot, right - deep, bottom - gray - black, gray + black));
+            if (under != want) failures.Add($"{where} the page's bottom edge is {under}, want {want}.");
+        }
+
+        void At(double display, double size)
+        {
+            Show(display, size);
             // The tabs share the title bar with the scan bar while they fit it, and there no tab stands on the page's edge.
             bool ownRow = !(bool)Field(window, "_tabsInTitle");
             string where = $"At {display * 100:0}% display and {size * 100:0}% app size, {(ownRow ? "in their own row" : "in the title bar")},";
@@ -43,7 +89,8 @@ internal static class RetroTabJoinTests
             var tab = ((System.Windows.Controls.Panel)Field(window, "_viewTabStrip")).Children.OfType<ViewTab>().First();
             var page = (FrameworkElement)window.FindName("DevicesPane");
             if (tab.View != "scan") throw new InvalidOperationException("The first tab is not Devices.");
-            var shot = RealAppHost.Capture(window);
+            var shot = Picture(display, $"{(ownRow ? "row" : "title")}-{size * 100:0}");
+            if (size == 1) Edge(shot, display, where, foot: true);
             double left = tab.TranslatePoint(new Point(0, 0), window).X * display, right = tab.TranslatePoint(new Point(tab.ActualWidth, 0), window).X * display;
             int top = (int)Math.Round(page.TranslatePoint(new Point(0, 0), window).Y * display);
             // Beside the tab's right edge, clear of its title: from the tab's face, over the page's edge, into the page.
@@ -71,6 +118,13 @@ internal static class RetroTabJoinTests
         var pixels = new byte[rows * 4];
         shot.CopyPixels(new Int32Rect(x, y, 1, rows), pixels, 4, 0);
         return Enumerable.Range(0, rows).Select(i => Color.FromRgb(pixels[i * 4 + 2], pixels[i * 4 + 1], pixels[i * 4])).ToArray();
+    }
+
+    private static Color[] Row(BitmapSource shot, int x, int y, int columns)
+    {
+        var pixels = new byte[columns * 4];
+        shot.CopyPixels(new Int32Rect(x, y, columns, 1), pixels, columns * 4, 0);
+        return Enumerable.Range(0, columns).Select(i => Color.FromRgb(pixels[i * 4 + 2], pixels[i * 4 + 1], pixels[i * 4])).ToArray();
     }
 
     /// <summary>The colors in order with how many rows each has, as #c0c0c0 x7.</summary>
