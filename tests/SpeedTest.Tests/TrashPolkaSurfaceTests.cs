@@ -234,16 +234,21 @@ internal static class TrashPolkaSurfaceTests
         if (accent != null) below = Math.Max(below, (int)Math.Ceiling(Bounds(accent).Bottom));
         // A Keep Alive card standing on the seam is its own dark bar, not the page, so its columns are left out of both
         // sides, as the continuity check leaves them out.
-        bool OnCard(int x) => Cards.Any(c => x >= c.Left - 1 && x <= c.Right + 1 && seam - 3 <= c.Bottom + 1 && seam - 2 >= c.Top - 1);
+        var here = Cards;
+        bool Under(List<Rect> cards, int x) => cards.Any(c => x >= c.Left - 1 && x <= c.Right + 1 && seam - 3 <= c.Bottom + 1 && below + 1 >= c.Top - 1);
+        bool OnCard(int x) => Under(here, x);
         if (Enumerable.Range(left, Math.Max(0, right - left)).All(OnCard))
         {
             Console.WriteLine($"{name}: a Keep Alive card covers the whole seam, no page to step from.");
             return;
         }
-        double Step(BitmapSource image) =>
-            (RowLuma(image, seam - 3, left, right, OnCard) + RowLuma(image, seam - 2, left, right, OnCard)) / 2
-            - (RowLuma(image, below, left, right, OnCard) + RowLuma(image, below + 1, left, right, OnCard)) / 2;
-        double inked = Step(on), plain = Step(off), inkStep = inked - plain;
+        double Step(BitmapSource image, List<Rect> cards)
+        {
+            bool Skip(int x) => Under(cards, x);
+            return (RowLuma(image, seam - 3, left, right, Skip) + RowLuma(image, seam - 2, left, right, Skip)) / 2
+                - (RowLuma(image, below, left, right, Skip) + RowLuma(image, below + 1, left, right, Skip)) / 2;
+        }
+        double inked = Step(on, here), plain = Step(off, here), inkStep = inked - plain;
         var profile = Enumerable.Range(seam - 5, 11).Select(y => $"{y - seam:+0;-0;0}:{RowLuma(on, y, left, right, OnCard) - RowLuma(off, y, left, right, OnCard):F1}");
         Console.WriteLine($"{name}: seam step inked {inked:F2} plain {plain:F2} ink {inkStep:F2}; ink rows {string.Join(" ", profile)}");
         Seams[name] = (inkStep, Step);
@@ -252,7 +257,8 @@ internal static class TrashPolkaSurfaceTests
     // The bottom tabs' join measurements, judged once every view is captured: the art's own strokes cross the join in
     // places (a hex ring's foot at some app sizes), so the page's ink step at those same rows, read from the same view
     // with the tabs on top where no tab stands there, is taken off. A flat or missing tab ink still leaves its whole step.
-    private static readonly Dictionary<string, (double InkStep, Func<BitmapSource, double> Step)> Seams = [];
+    // Keep Alive cards stand in other places in the two views, so a column with a card at the join in either one is left out of both.
+    private static readonly Dictionary<string, (double InkStep, Func<BitmapSource, List<Rect>, double> Step)> Seams = [];
     private static readonly Dictionary<string, (BitmapSource On, BitmapSource Off)> Captures = [];
 
     private static void CheckSeams()
@@ -263,19 +269,22 @@ internal static class TrashPolkaSurfaceTests
             var seam = entry.Value;
             double step = seam.InkStep;
             string top = name.Replace("-bottom", "-top");
-            // With a Keep Alive card over that spot in the other view nothing tells a stroke that ends at the join from a seam.
-            if (Frames.TryGetValue(name, out var tab) && Frames.TryGetValue(top, out var open) && open.Cards.Any(c => c.Contains(Inset(tab.Tab, 8))))
-            {
-                Console.WriteLine($"{name}: a Keep Alive card covers the page to compare the join with, the ink steps {step:F1}.");
-                continue;
-            }
             if (Captures.TryGetValue(top, out var page))
             {
-                double own = seam.Step(page.On) - seam.Step(page.Off);
-                if (!double.IsNaN(own)) step -= own;
+                List<Rect> cards = [.. Frames[name].Cards, .. Frames[top].Cards];
+                double own = seam.Step(page.On, cards) - seam.Step(page.Off, cards);
+                // With a card over the whole spot in the other view nothing tells a stroke that ends at the join from a seam.
+                if (double.IsNaN(own))
+                {
+                    Console.WriteLine($"{name}: Keep Alive cards cover the page to compare the join with, the ink steps {step:F1}.");
+                    continue;
+                }
+                var tab = Captures[name];
+                step = seam.Step(tab.On, cards) - seam.Step(tab.Off, cards) - own;
                 Console.WriteLine($"{name}: the page's own ink step at the join is {own:F2}, the tab's leaves {step:F2}.");
             }
-            if (Math.Abs(step) >= 10) Failures.Add($"{name}: seam between tab and page, the ink steps {step:F1} luma at the join.");
+            // A tab that carries the page's ink leaves less than 2. One without any leaves as little as 3.5 where the art is faint.
+            if (Math.Abs(step) >= 3) Failures.Add($"{name}: seam between tab and page, the ink steps {step:F1} luma at the join.");
         }
     }
 
