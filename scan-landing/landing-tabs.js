@@ -15,20 +15,13 @@
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function kids(parent) { return [].slice.call(parent.children); }
 
-  /* A strip wider than the page gets more-left / more-right while tabs sit past that edge, so the
-     CSS can fade it and a phone shows there is more to scroll to.
-     The stage also gets last-on while the last tab is open and reaches the stage's right edge (a full
-     strip, or a phone strip scrolled to its end), so the corner under it goes square like the first tab's. */
-  function fadeEdges() {
+  /* The stage gets last-on while the last tab is open and reaches the stage's right edge (a full
+     strip), so the corner under it goes square like the first tab's. */
+  function lastCorner() {
     [].forEach.call(document.querySelectorAll('.features2 .tabs'), function (s) {
       var stage = s.parentNode.querySelector('.feature-stage');
+      if (!stage) return;
       function update() {
-        /* Right to left, scrollLeft runs from 0 at the right end down to a negative number at the left. */
-        var most = s.scrollWidth - s.clientWidth, rtl = getComputedStyle(s).direction === 'rtl';
-        var left = rtl ? most + s.scrollLeft : s.scrollLeft;
-        s.classList.toggle('more-left', left > 2);
-        s.classList.toggle('more-right', most - left > 2);
-        if (!stage) return;
         var all = s.querySelectorAll('.tab'), last = all[all.length - 1], edge = false;
         if (last && last.classList.contains('on')) {
           var t = last.getBoundingClientRect(), b = stage.getBoundingClientRect();
@@ -36,7 +29,6 @@
         }
         stage.classList.toggle('last-on', edge);
       }
-      s.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       window.addEventListener('load', update);
       /* A language change rewrites the labels and so the strip's width; picking a tab moves the on class. */
@@ -48,7 +40,7 @@
   }
 
   if (mode === 'home') {
-    try { home(); fadeEdges(); } finally { done(); }
+    try { home(); lastCorner(); } finally { done(); }
     return;
   }
 
@@ -317,10 +309,10 @@
     var wrap = setups[mode] && setups[mode]();
     if (!wrap) return;
     dropSidebar();
-    fadeEdges();
+    lastCorner();
     var tabs = [].slice.call(wrap.querySelectorAll('.tabs .tab'));
     var panels = [].slice.call(wrap.querySelectorAll('.feature-stage > [data-panel]'));
-    var stage = wrap.querySelector('.feature-stage'), strip = wrap.querySelector('.tabs');
+    var stage = wrap.querySelector('.feature-stage');
 
     function mark() {
       tabs.forEach(function (x, n) { x.classList.toggle('before-on', !!tabs[n + 1] && tabs[n + 1].classList.contains('on')); });
@@ -336,21 +328,8 @@
       if (!hit) return false;
       panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === id); });
       mark();
-      reveal();
       return true;
     }
-    /* Scrolls the strip so the open tab starts 40px in from the edge the strip reads from. */
-    function reveal() {
-      var on = strip.querySelector('.tab.on');
-      if (!on) return;
-      var t = on.getBoundingClientRect(), b = strip.getBoundingClientRect(), css = getComputedStyle(strip);
-      /* The rects are window pixels and the scroll position is page pixels; landing-scale.css sets how they relate. */
-      var scale = parseFloat(css.getPropertyValue('--ui-scale')) || 1;
-      strip.scrollLeft += css.direction === 'rtl' ? (t.right - b.right) / scale + 40 : (t.left - b.left) / scale - 40;
-    }
-    /* The translated labels, the page's direction and the web fonts all arrive after the first pick. */
-    if (window.MutationObserver) new MutationObserver(reveal).observe(html, { attributes: true, attributeFilter: ['dir'] });
-    if (window.ResizeObserver) { var sized = new ResizeObserver(reveal); tabs.forEach(function (t) { sized.observe(t); }); }
     /* A hash names a tab, or anything inside a panel: pick that panel, open its card, show it. */
     function follow(id, scroll) {
       if (!id) return false;
