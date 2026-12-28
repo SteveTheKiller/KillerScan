@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.2] - Unreleased
 
-2.0.2 fixes cut-off dates in Scan History on Windows and an app that stopped responding when a dialog opened on Linux with Wayland, and has the Orca screen reader speak KillerScan's messages.
+2.0.2 keeps responding after a dialog opens on Linux with Wayland, shows whole IP addresses in the device table, and has the Orca screen reader speak KillerScan's messages.
 
 ### Security
 - On a Windows PC several people use, another person's account can't block KillerScan's installs, updates and uninstall anymore. Who signed an update now comes from Windows' own check of it, not from a second look at the file.
@@ -14,16 +14,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - On Linux with Wayland, KillerScan keeps responding after a dialog opens. If the mouse was moving at that moment, no click or key worked anymore until you ended the app.
 - A command line scan that runs into its `/timeout` hands over the devices it found instead of none, names the ones it hadn't checked yet and ends with exit code 4. The `scan` command in the PowerShell terminal does the same with a warning.
+- Enter answers Cancel when a prompt is about to discard Temporary results or permanently delete saved scans.
+- The device table shows whole IP addresses in a narrow window or an enlarged app. Their last digits were cut off there, so different devices looked like the same one. Device types keep their last letters too.
 - On Windows at 100% app size, the dates of saved scans show in full in the sidebar instead of ending in dots. They follow your Windows region's date format, where they used the US one everywhere.
 - Scan History shows its scans when you open it after looking at Locations and closing the sidebar. The list was empty until you switched to Locations and back.
-- The device table shows whole IP addresses in a narrow window or an enlarged app. Their last digits were cut off there, so different devices looked like the same one. Device types keep their last letters too.
 - On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way instead of losing turns, and each turn moves them further. On Linux, the wheel scrolls as far as it does on Windows.
 - On Linux, the Orca screen reader speaks KillerScan's messages, such as a finished scan or a target it can't scan, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows and Linux, a scan that finds as many devices as the last one is announced too, and so is a new app size.
 - On Linux, when an AppImage update can't be put in place, the old copy says so as it opens again. If KillerScan was updated while its window was open, Update in About says so and what to do, instead of offering the same update again.
 - On Linux, every edge and corner of the window sizes it. Only the grip in the bottom corner did, and in Arabic, Hebrew, Persian and Urdu it pulled the opposite corner. After Size or Move in the window's menu, the arrow keys do it too.
 - With the tabs at the bottom, the open tab is as bright as the list it belongs to. It turned dark whenever the list had more to scroll.
 - The tabs show their whole names in every language. Keep Alive was cut off in the title bar, and longer translations of it were cut off everywhere.
-- Enter answers Cancel when a prompt is about to discard Temporary results or permanently delete saved scans.
 - On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds. The details under a device's name on the topology map have a fixed-width font also where Liberation Mono isn't installed.
 - On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
 - On Windows, a window you close while it's maximized opens maximized again, also when you had minimized it first. It opened at its normal size.
