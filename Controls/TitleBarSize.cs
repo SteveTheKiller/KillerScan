@@ -8,7 +8,7 @@ namespace KillerFamily.Windowing
     /// <summary>
     /// The one way a title bar grows with the app size: the icon, the name, everything that rides in the bar and the window's
     /// buttons, as one piece, in every theme. At 100% nothing is touched. In 98SE the buttons fill the bar at every size
-    /// (TitleTabs.ClassicButton).
+    /// (TitleTabs.ClassicButton). Footer does the same for the footer.
     /// </summary>
     /// <remarks>
     /// Call Grow when the app size, the theme or the display's scale changes, once the window is loaded, and when what is in
@@ -18,6 +18,10 @@ namespace KillerFamily.Windowing
     /// frame. The parts are laid out in the bar's own units: divide a width on the screen by TitleTabs.BarScale to compare the two.
     /// A bar whose parts sit in several grids passes the others too. Nothing that Grow scales may have a LayoutTransform of
     /// its own or stand inside something the app scales.
+    /// The footer goes the same way, at the same moments:
+    ///   FooterRow.Height = new GridLength(TitleBarSize.Footer(24, _appScale, FooterParts, FooterGrip));
+    /// with every text, link, button and line of the footer in FooterParts and the resize grip in a grid over it. The footer's
+    /// ground, its grain and the card's shadow stay outside. Whatever is kept clear of the footer follows the height too.
     /// </remarks>
     public static class TitleBarSize
     {
@@ -37,7 +41,18 @@ namespace KillerFamily.Windowing
             return height;
         }
 
-        private static void Fit(Grid parts, double bar, double scale, double display, bool classic)
+        /// <summary>Grows the footer with the app size: its texts, links, dividers, sunken cells and grip, in every theme.</summary>
+        /// <param name="tall">The footer's height at 100%, the theme's FooterHeight.</param>
+        /// <param name="parts">The grids with everything that is in the footer.</param>
+        /// <returns>The footer's height in the window, a whole number of pixels off 100%.</returns>
+        public static double Footer(double tall, double appSize, params Grid[] parts)
+        {
+            double scale = TitleTabs.BarScale(appSize, false), display = parts.Length > 0 ? VisualTreeHelper.GetDpi(parts[0]).DpiScaleY : 1;
+            foreach (var grid in parts) Scale(grid, scale);
+            return scale == 1 ? tall : Math.Round(tall * scale * display) / display;
+        }
+
+        private static void Scale(Grid parts, double scale)
         {
             if ((parts.LayoutTransform is ScaleTransform now ? now.ScaleX : 1) != scale)
             {
@@ -59,6 +74,11 @@ namespace KillerFamily.Windowing
                 foreach (var part in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(parts)) (part as Avalonia.Layout.Layoutable)?.InvalidateMeasure();
 #endif
             }
+        }
+
+        private static void Fit(Grid parts, double bar, double scale, double display, bool classic)
+        {
+            Scale(parts, scale);
             // The sizes are the bar's own, so the close buttons of the cards over the page keep the theme's.
             var own = parts.Resources;
             if (!classic)
