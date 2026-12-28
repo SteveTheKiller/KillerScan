@@ -7,7 +7,7 @@ namespace KillerScan.Shell
     /// <summary>
     /// APP-OWNED: KillerScan's additions beside the shared About core (Shell/About.cs): the vendor
     /// database rows App Settings shows, and the frame dimmer behind both overlays.
-    /// Kept out of the kit drift check (KillerHarness family/kit-owned.json).
+    /// It is this app's own file, so it is not compared with the shared one.
     /// </summary>
     public partial class MainWindow : IAboutVendorDb
     {

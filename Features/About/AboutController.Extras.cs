@@ -18,8 +18,8 @@ namespace KillerScan.Features.About
     /// <summary>
     /// APP-OWNED: KillerScan's additions to the shared AboutController (kit file
     /// Features/About/AboutController.cs): the bundled vendor database's size, origin and refresh,
-    /// the --demo signed preview, and localized text for values that could not be read. Kept out
-    /// of the kit drift check (KillerHarness family/kit-owned.json).
+    /// the --demo signed preview, and localized text for values that could not be read. It is this
+    /// app's own file, so it is not compared with the shared one.
     /// </summary>
     internal sealed partial class AboutController
     {
