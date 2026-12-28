@@ -38,7 +38,7 @@
       var css = getComputedStyle(pick), room = pick.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
       pen.font = css.font;
       var wide = pen.measureText(pick.options[pick.selectedIndex].text).width;
-      if (room > 0 && wide > room) pick.style.fontSize = Math.max(12, Math.floor(parseFloat(css.fontSize) * room / wide * 10) / 10) + 'px';
+      if (room > 0 && wide > room) pick.style.fontSize = Math.max(11,Math.floor(parseFloat(css.fontSize) * room / wide * 10) / 10) + 'px';
     }
     function choose() {
       var fit = fits(), held = document.activeElement;
