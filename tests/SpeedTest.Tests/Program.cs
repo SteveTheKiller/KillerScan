@@ -654,8 +654,11 @@ internal static class Program
                 using (var fontImage = File.Create(Path.Combine(Path.GetTempPath(), "KillerScanFontDialog.png")))
                     fontEncoder.Save(fontImage);
                 fontDialog.Close();
-                var se98Dictionary = new ResourceDictionary
-                    { Source = new Uri("pack://application:,,,/KillerScan;component/Themes/98SE.xaml") };
+                // As the app builds it, with the colors the theme's file leaves to the theme manager.
+                var themes = typeof(KillerScan.Services.ThemeManager);
+                const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+                object se98Accent = themes.GetMethod("AccentFor", hidden | System.Reflection.BindingFlags.Public)!.Invoke(null, new object[] { KillerScan.Services.Theme.SE98 })!;
+                var se98Dictionary = (ResourceDictionary)themes.GetMethod("CreateDictionary", hidden)!.Invoke(null, new[] { KillerScan.Services.Theme.SE98, se98Accent })!;
                 app.Resources.MergedDictionaries.Add(se98Dictionary);
                 var previousThemeValues = new Dictionary<object, object>();
                 var directThemeKeys = new HashSet<object>(app.Resources.Keys.Cast<object>());
@@ -672,9 +675,13 @@ internal static class Program
                 classicRoot.UpdateLayout();
                 Require(((Border)classicFont.FindName("DialogTitleBar")).Background is LinearGradientBrush,
                     "98SE font dialog uses the gradient caption");
-                Require(((SolidColorBrush)((ComboBox)classicFont.FindName("FontBox")).Background).Color == Colors.White &&
-                    ((SolidColorBrush)((Border)classicFont.FindName("PreviewPane")).Background).Color == Colors.White,
-                    "98SE font fields and preview use white wells");
+                // The fill that is drawn: in 98SE the template puts its own over the box's Background.
+                var classicField = (ComboBox)classicFont.FindName("FontBox");
+                var fieldFill = ((Border)classicField.Template.FindName("Bd", classicField)).Background;
+                var previewFill = ((Border)classicFont.FindName("PreviewPane")).Background;
+                Require(fieldFill is SolidColorBrush { Color: var field } && field == Colors.White &&
+                    previewFill is SolidColorBrush { Color: var preview } && preview == Colors.White,
+                    $"98SE font fields and preview use white wells; the field is {fieldFill}, the preview {previewFill}");
                 var classicImage = new RenderTargetBitmap((int)classicRoot.ActualWidth, (int)classicRoot.ActualHeight, 96, 96, PixelFormats.Pbgra32);
                 classicImage.Render(classicRoot);
                 var classicEncoder = new PngBitmapEncoder();
