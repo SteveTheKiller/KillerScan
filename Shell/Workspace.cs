@@ -185,7 +185,7 @@ namespace KillerScan.Shell
                 // The portable link widens the corner cell when it appears, and the address changes
                 // width with the network, so the fit is re-run on both rather than once.
                 UpdateScanLight();
-                FooterBar.SizeChanged += (_, _) => { FitFooterNetwork(); FitFooterStatus(); };
+                FooterParts.SizeChanged +=(_, _) => { FitFooterNetwork(); FitFooterStatus(); };
                 PortableBadge.IsVisibleChanged += (_, _) => { PortableDivider.Visibility = PortableBadge.Visibility; FitFooterNetwork(); };
                 VersionCell.SizeChanged += (_, _) => FitFooterStatus();
                 ScanProgress.IsVisibleChanged += (_, _) => FitFooterNetwork();
@@ -314,7 +314,8 @@ namespace KillerScan.Shell
                 return;
             }
 
-            double footer = FooterBar.ActualWidth;
+            // In the footer's own units: it grows with the app size (Theme.cs SizeFooter).
+            double footer = FooterParts.ActualWidth;
             if (footer <= 0) return;
 
             // Half the bar, plus a little air, is where the right cell has to stop. The whole cell
@@ -322,7 +323,7 @@ namespace KillerScan.Shell
             // copyright, the margins and the scan progress bar (shown only while a scan runs)
             // all count.
             double limit = footer / 2 + FooterMidGap;
-            double cellRight = VersionCell.TranslatePoint(new Point(VersionCell.ActualWidth, 0), FooterBar).X
+            double cellRight = VersionCell.TranslatePoint(new Point(VersionCell.ActualWidth, 0), FooterParts).X
                              + VersionCell.Margin.Right;
             double room = cellRight - limit;
 
@@ -358,8 +359,8 @@ namespace KillerScan.Shell
         /// </summary>
         private void FitFooterStatus()
         {
-            if (StatusText == null || FooterBar == null) return;
-            double footer = FooterBar.ActualWidth;
+            if (StatusText == null || FooterParts == null) return;
+            double footer = FooterParts.ActualWidth;
             if (footer <= 0) return;
 
             double right = footer - VersionCell.ActualWidth;
@@ -529,6 +530,7 @@ namespace KillerScan.Shell
         {
             // The title bar grows first (Theme.cs SizeTitleBar), and the tabs size to it.
             SizeTitleBar();
+            SizeFooter();
             ScaleTabBand();
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             DressScanBarButtons();

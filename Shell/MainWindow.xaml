@@ -696,6 +696,15 @@
         <Border x:Name="FooterBar" Grid.Row="3" Panel.ZIndex="-1" Background="{DynamicResource FooterBackgroundBrush}"
                 controls:ThemeMotif.Part="Chrome" controls:ThemeMotif.BaseBrush="FooterBackgroundBrush">
           <Grid>
+            <!-- Film grain over the bar. It stays outside FooterParts, so its dots keep their size. -->
+            <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}" Margin="-16,0">
+                <Border.Background>
+                    <ImageBrush x:Name="StatusGrainBrush" TileMode="Tile"
+                                ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
+                </Border.Background>
+            </Border>
+            <!-- Everything in the footer grows with the app size as one piece (Theme.cs SizeFooter). -->
+            <Grid x:Name="FooterParts">
             <!-- FooterPadding: 16,0 on the flat themes (one continuous strip); 0 on 98SE, where
                  the strip breaks into sunken cells that run to the edges. -->
             <Grid Margin="{DynamicResource FooterPadding}">
@@ -707,23 +716,10 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <!-- Film grain over the bar (negative margin pulls it to the full width) -->
-                <Border Grid.ColumnSpan="2" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}" Margin="-16,0">
-                    <Border.Background>
-                        <ImageBrush x:Name="StatusGrainBrush" TileMode="Tile"
-                                    ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
-                    </Border.Background>
-                </Border>
-                <!-- WIDE SUNKEN STATUS CELL. Crossed bevels (dark in the Light slot) - a status
-                     cell is a RECESS, not a button. Holds the status text (left) and the portable
-                     badge (centered) in one recess. All four tokens zero on flat themes. -->
+                <!-- WIDE SUNKEN STATUS CELL. A status cell is a RECESS, not a button: FooterSunken draws
+                     its edge, on 98SE only. Holds the status text (left) and the portable
+                     badge (centered) in one recess. -->
                 <Grid Grid.Column="0" Margin="{DynamicResource FooterCellMargin}">
-                    <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                    <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
                     <!-- Clears the corner light, which ends 15px from the window edge. The flat
                          themes also have 16px of footer padding in front of this, but 98SE has
                          none, so a smaller margin here put the status text under the light. On the
@@ -744,16 +740,10 @@
                                ToolTipService.ShowDuration="30000" ToolTipService.InitialShowDelay="400"/>
                     <StackPanel x:Name="DeviceCountFooter" Orientation="Horizontal" VerticalAlignment="Center"/>
                     </StackPanel>
+                    <kfc:FooterSunken/>
                 </Grid>
-                <!-- Version/progress cluster in its own sunken cell (crossed, like the status
-                     cell). -->
+                <!-- Version/progress cluster in its own sunken cell. -->
                 <Grid x:Name="VersionCell" Grid.Column="1" HorizontalAlignment="Right" Margin="{DynamicResource FooterCellMargin}">
-                    <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                    <Border IsHitTestVisible="False"
-                            BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                             Margin="{DynamicResource FooterCornerPadding}">
                     <!-- Click anywhere on the address or the adapter to show or hide the detail.
@@ -807,6 +797,7 @@
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>
+                    <kfc:FooterSunken/>
                 </Grid>
             </Grid>
             <!-- Scan state, in the corner itself rather than inside the status recess: amber for
@@ -817,12 +808,15 @@
             <Border x:Name="ScanLight" Width="9" Height="9" CornerRadius="5" Panel.ZIndex="60"
                     HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
                     Background="#E0A317" BorderThickness="1" BorderBrush="#40000000"/>
+            </Grid>
           </Grid>
         </Border>
 
         <!-- Bottom-right resize grip. Modern themes use the family six dots; 98SE switches to
-             KillerNotes' three continuous beveled diagonal ridges. -->
-        <Canvas x:Name="ResizeGripDots" Grid.Row="3" Width="13" Height="13" Panel.ZIndex="50"
+             KillerNotes' three continuous beveled diagonal ridges. In a grid of its own over the
+             footer, which grows with it (Theme.cs SizeFooter). -->
+        <Grid x:Name="FooterGrip" Grid.Row="3" Panel.ZIndex="50">
+        <Canvas x:Name="ResizeGripDots" Width="13" Height="13"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
                 Background="Transparent" QueryCursor="ResizeGrip_QueryCursor"
                 MouseLeftButtonDown="ResizeGrip_MouseDown">
@@ -849,6 +843,7 @@
                 <Line X1="12.5" Y1="10.5" X2="10.5" Y2="12.5" Stroke="{DynamicResource BevelLightBrush}"/>
             </Canvas>
         </Canvas>
+        </Grid>
 
 
         <!-- Keyboard shortcuts overlay (F1 or the title-bar "?"). Same card chrome as the About

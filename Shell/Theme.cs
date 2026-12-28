@@ -135,9 +135,20 @@ namespace KillerScan.Shell
                 KillerFamily.Controls.FooterLink.SetRest(text, flat ? 1 : 0.75);
 
             SizeTitleBar();
+            SizeFooter();
             ScaleTabBand();
             DressScanBarButtons();
             UpdateCaptionGlyphs();
+        }
+
+        /// <summary>The footer grows with the app size as one piece, as the title bar does (KillerUI TitleBarSize.Footer).</summary>
+        private void SizeFooter()
+        {
+            double tall = KillerFamily.Windowing.TitleBarSize.Footer(24, _appScale, FooterParts, FooterGrip);
+            if (RootGrid.RowDefinitions[3].Height.Value == tall) return;
+            RootGrid.RowDefinitions[3].Height = new GridLength(tall);
+            // Trash Polka pins its ink to the window: a taller footer moves the surfaces over it, so they repaint.
+            if (IsLoaded) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private double _titleBarHeight = 29;

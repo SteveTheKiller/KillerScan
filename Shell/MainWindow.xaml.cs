@@ -98,8 +98,8 @@ namespace KillerScan.Shell
             // The tab tuck follows the monitor's scaling, known once the window is on screen and again
             // when it moves to another monitor (WorkspaceTabs.ApplyTabTuck, KillerUI TabTuck).
             Loaded += (_, _) => { FitBarToDisplay(); ApplyTabTuck(); };
-            // The title bar is a whole number of the display's pixels (Theme.cs SizeTitleBar).
-            void FitBarToDisplay() { SizeTitleBar(); DressScanBarButtons(); }
+            // The title bar and the footer are a whole number of the display's pixels (Theme.cs SizeTitleBar, SizeFooter).
+            void FitBarToDisplay() { SizeTitleBar(); SizeFooter(); DressScanBarButtons(); }
             DpiChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FitBarToDisplay));
             DpiChanged += (_, _) =>
             {
