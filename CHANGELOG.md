@@ -237,7 +237,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
-- A device whose reverse DNS name has no forward record shows that name when its mDNS or NetBIOS name matches, so a printer shows as `XC-C12789` instead of `XCc12789` (#17).
+- A device whose reverse DNS name has no forward record shows that name when its mDNS or NetBIOS name matches, so a printer shows as `PRINTER-01` instead of `Printer01` (#17).
 - History exports to HTML again, from the Export card (Ctrl+Shift+E) and from a row's card.
 - History keeps the scan bar, so Scan or F5 starts a new scan while a saved run is open.
 - Chinese (Simplified) and Japanese draw in Microsoft YaHei UI and Yu Gothic UI instead of borrowing Traditional Chinese glyphs. The title bar and monospaced text use the right face for every language too.
