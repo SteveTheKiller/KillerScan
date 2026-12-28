@@ -93,7 +93,7 @@ namespace KillerFamily.Controls
         /// <summary>Full screen: four corners that point outward. The font's own icon is an arrow like the one for Size, and the two
         /// stand side by side on the window card.</summary>
         FourCorners,
-        // Arranging, from AlignLeft to MoreSpaceAcross. The font's own icons for it are an empty page with two or three marks, which
+        // Arranging, from AlignLeft to FitSize. The font's own icons for it are an empty page with two or three marks, which
         // doesn't say what the button does.
         /// <summary>Line up on the left: two bars that begin at a line.</summary>
         AlignLeft,
@@ -119,6 +119,16 @@ namespace KillerFamily.Controls
         SpreadDown,
         /// <summary>More space between them, across: two arrows that push two lines apart.</summary>
         MoreSpaceAcross,
+        /// <summary>Less space between them, across: two arrows that push at a line from both sides.</summary>
+        LessSpaceAcross,
+        /// <summary>More space between them, up and down.</summary>
+        MoreSpaceDown,
+        /// <summary>Less space between them, up and down.</summary>
+        LessSpaceDown,
+        /// <summary>Make equally large: two boxes that are the same.</summary>
+        SameSize,
+        /// <summary>As large as what is in it: a box with an arrow from corner to corner.</summary>
+        FitSize,
         /// <summary>A zip archive: a folder with a zipper.</summary>
         ZippedFolder,
         /// <summary>Text with a line through it.</summary>
@@ -453,7 +463,7 @@ namespace KillerFamily.Controls
                             Layer(() => Block(column, row == near ? near : tip - arm, line, arm));
                         }
                 }
-                else if (_drawing is >= IconDrawing.AlignLeft and <= IconDrawing.MoreSpaceAcross)
+                else if (_drawing is >= IconDrawing.AlignLeft and <= IconDrawing.FitSize)
                 {
                     foreach (var (column, row, across, tall2) in Arranged(_drawing, box, line)) Block(column, row, across, tall2);
                 }
@@ -645,7 +655,8 @@ namespace KillerFamily.Controls
                 Fill(x, y, line, high);
                 Fill(x + wide - line, y, line, high);
             }
-            bool turned = drawing is IconDrawing.AlignTop or IconDrawing.AlignMiddle or IconDrawing.AlignBottom or IconDrawing.SameWidth or IconDrawing.FitHeight or IconDrawing.SpreadDown;
+            bool turned = drawing is IconDrawing.AlignTop or IconDrawing.AlignMiddle or IconDrawing.AlignBottom or IconDrawing.SameWidth or IconDrawing.FitHeight or IconDrawing.SpreadDown
+                or IconDrawing.MoreSpaceDown or IconDrawing.LessSpaceDown;
             int bar = Near(box * 0.2), tall = Part(0.72), top = (size - tall) / 2;
             if (drawing <= IconDrawing.AlignBottom)
             {
@@ -671,6 +682,35 @@ namespace KillerFamily.Controls
                 int post = Part(0.82), high = Part(0.47), apart = Math.Max(1, (center - 3 * line - 2) / 2);
                 foreach (int x in new[] { 0, center, size - line }) Fill(x, (size - post) / 2, line, post);
                 foreach (int x in new[] { line + apart, center + line + apart }) Outline(x, (size - high) / 2, center - line - 2 * apart, high);
+            }
+            else if (drawing == IconDrawing.SameSize)
+            {
+                int wide = (size - line - 2) / 2, high = Part(0.6);
+                Outline(0, (size - high) / 2, wide, high);
+                Outline(size - wide, (size - high) / 2, wide, high);
+            }
+            else if (drawing == IconDrawing.FitSize)
+            {
+                int begin = 2 * line, end = size - begin, head = Near(box * 0.22);
+                Outline(0, 0, size, size);
+                Fill(begin, begin, head, line);
+                Fill(begin, begin, line, head);
+                Fill(end - head, end - line, head, line);
+                Fill(end - line, end - head, line, head);
+                for (int step = begin; step <= end - line; step++) Fill(step, step, line, line);
+            }
+            else if (drawing is IconDrawing.LessSpaceAcross or IconDrawing.LessSpaceDown)
+            {
+                int right = center + line + 1, left = center - line - 1;
+                Fill(center, top, line, tall);
+                Fill(0, center, center - 1, line);
+                Fill(right, center, center - 1, line);
+                for (int step = 0; step < Near(box * 0.25); step++)
+                    foreach (int y in new[] { center - step, center + step })
+                    {
+                        Fill(left - step, y, line, line);
+                        Fill(right + step, y, line, line);
+                    }
             }
             else
             {
