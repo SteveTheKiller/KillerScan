@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -14,9 +15,11 @@ namespace KillerScan.Shell
     {
         private enum KbLayer { Base, Ctrl, CtrlShift, Shift, CtrlAlt, AltShift }
 
-        private KbLayer _kbLayer = KbLayer.Base;
+        // The layer shown, the one picked with a button, and the one the held modifier keys ask for.
+        private KbLayer _kbLayer = KbLayer.Base, _kbPicked = KbLayer.Base, _kbHeld = KbLayer.Base;
         private bool _kbHooked;
-        private readonly Dictionary<string, (Border Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
+        private TextBlock? _kbLine;
+        private readonly Dictionary<string, (KeyCap Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
         private readonly Dictionary<KbLayer, ToggleButton> _kbLayerBtns = [];
 
         private static readonly (KbLayer Layer, string Caption)[] KbLayerTabs =
@@ -161,7 +164,7 @@ namespace KillerScan.Shell
             if (!_kbHooked)
             {
                 _kbHooked = true;
-                PreviewKeyDown += (_, _) => KbSyncLayerFromModifiers();
+                PreviewKeyDown += (_, e) => KbSyncLayerFromModifiers(e.Key);
                 PreviewKeyUp += (_, _) => KbSyncLayerFromModifiers();
             }
 
@@ -177,7 +180,7 @@ namespace KillerScan.Shell
                 // The kit's gray button that stays on or off, with 98SE's raised and sunken edge.
                 b.SetResourceReference(StyleProperty, "SurfaceToggle");
                 var l = layer;
-                b.Click += (_, _2) => SetKbLayer(l);
+                b.Click += (_, _2) => { _kbPicked = l; SetKbLayer(l); };
                 _kbLayerBtns[layer] = b;
                 tabRow.Children.Add(b);
             }
@@ -204,7 +207,18 @@ namespace KillerScan.Shell
                 }
                 ShortcutMapRows.Children.Add(panel);
             }
+            // What the key under the pointer or with the focus does, at a size a cap has no room for (KillerUI
+            // ShortcutsOverlay). As wide as the board, so a long one is trimmed instead of shrinking all of it.
+            _kbLine = new TextBlock
+            {
+                FontFamily = new FontFamily("Consolas"), FontSize = 12.5, Height = 18, Margin = new Thickness(0, 4, 0, 0),
+                Width = KeyboardRows.Max(row => row.Sum(key => key.Width)) * KeyboardUnit,
+                TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis,
+            };
+            _kbLine.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            ShortcutMapRows.Children.Add(_kbLine);
             ShortcutsTitle.Text = Loc("Str_Shortcuts_Title");
+            _kbPicked = _kbHeld = KbLayer.Base;
             SetKbLayer(KbLayer.Base);
         }
 
@@ -212,7 +226,7 @@ namespace KillerScan.Shell
         /// active layer. Colored by category, same as before layers existed - the point of the
         /// category colors is that a key's color says what kind of thing it does before the
         /// caption is even read.</summary>
-        private Border BuildKeyboardKey(string id, string cap, double width)
+        private KeyCap BuildKeyboardKey(string id, string cap, double width)
         {
             var capText = new TextBlock
             {
@@ -245,7 +259,7 @@ namespace KillerScan.Shell
             grid.Children.Add(capText);
             grid.Children.Add(actionText);
             grid.Children.Add(bar);
-            var key = new Border
+            var key = new KeyCap
             {
                 Width = KeyboardUnit * width - 4,
                 Height = 40,
@@ -260,8 +274,34 @@ namespace KillerScan.Shell
             key.SetResourceReference(Border.BackgroundProperty, "KeyCapBrush");
             key.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
 
+#if NET48 || WINDOWS
+            // A border gets Windows' black dots for a focus frame, which a dark theme swallows.
+            key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
+#endif
+            key.MouseEnter += (_, _) => ShowKbLine(key);
+            key.MouseLeave += (_, _) => ShowKbLine(null);
+            key.GotKeyboardFocus += (_, _) => ShowKbLine(key);
+            key.LostKeyboardFocus += (_, _) => { key.Focusable = key.Says.Length > 0; ShowKbLine(null); };
+
             _kbKeys[id] = (key, actionText, bar);
             return key;
+        }
+
+        /// <summary>Says under the board what this key does, or nothing.</summary>
+        private void ShowKbLine(KeyCap? key) { if (_kbLine != null) _kbLine.Text = key?.Says ?? ""; }
+
+        /// <summary>A key on the board. A plain Border has no automation peer, so a screen reader would never find it.</summary>
+        private sealed class KeyCap : Border
+        {
+            /// <summary>The key's shortcuts on the layer shown and what they do. Empty while it has none.</summary>
+            internal string Says = "";
+#if NET48 || WINDOWS
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+                new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+#else
+            protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+                new Avalonia.Automation.Peers.ControlAutomationPeer(this);
+#endif
         }
 
         /// <summary>Repaints every key for the layer that is now active: bound keys get their
@@ -274,9 +314,16 @@ namespace KillerScan.Shell
             foreach (var kv in _kbKeys)
             {
                 var (cap, act, bar) = kv.Value;
-                if (map.TryGetValue(kv.Key, out var actions))
+                bool lit = map.TryGetValue(kv.Key, out var actions);
+                cap.Says = lit ? string.Join("   ", actions!.ConvertAll(a => $"{a.Keys}  {ShortcutDescription(a.Keys, a.Desc)}")) : "";
+                System.Windows.Automation.AutomationProperties.SetName(cap, cap.Says);
+                // Tab stops on the lit keys. One that goes dark under the focus keeps it until the focus moves on, or it
+                // would be lost to the window each time Shift is held for Shift+Tab.
+                cap.Focusable = lit || cap.IsKeyboardFocused;
+                if (cap.IsKeyboardFocused || cap.IsMouseOver) ShowKbLine(cap);
+                if (lit)
                 {
-                    string categoryBrush = "KsCat" + actions[0].Cat;
+                    string categoryBrush = "KsCat" + actions![0].Cat;
                     cap.SetResourceReference(Border.BorderBrushProperty, categoryBrush);
                     act.SetResourceReference(TextBlock.ForegroundProperty, categoryBrush);
                     act.Text = ShortcutDescription(actions[0].Keys, actions[0].Desc);
@@ -305,17 +352,22 @@ namespace KillerScan.Shell
 
         /// <summary>Maps the live modifier state to a layer while the map shows, so holding a
         /// real Ctrl/Shift/Alt previews that layer - called from the extra Preview handlers
-        /// this file wires in BuildKeyboardMap.</summary>
-        private void KbSyncLayerFromModifiers()
+        /// this file wires in BuildKeyboardMap. Letting go brings back the layer picked with a button,
+        /// and so does Tab, which walks that layer's keys, backward with Shift.</summary>
+        private void KbSyncLayerFromModifiers(Key pressed = Key.None)
         {
             if (!ShortcutMapHost.IsVisible) return;   // stays Visible inside a closed overlay
-            var m = Keyboard.Modifiers;
-            var layer = m.HasFlag(ModifierKeys.Control) && m.HasFlag(ModifierKeys.Shift) ? KbLayer.CtrlShift
+            if (pressed == Key.Tab) { if (_kbLayer != _kbPicked) SetKbLayer(_kbPicked); return; }
+            var m = PressedModifiers;
+            var held = m.HasFlag(ModifierKeys.Control) && m.HasFlag(ModifierKeys.Shift) ? KbLayer.CtrlShift
                       : m.HasFlag(ModifierKeys.Control) && m.HasFlag(ModifierKeys.Alt) ? KbLayer.CtrlAlt
                       : m.HasFlag(ModifierKeys.Control) ? KbLayer.Ctrl
                       : m.HasFlag(ModifierKeys.Alt) && m.HasFlag(ModifierKeys.Shift) ? KbLayer.AltShift
                       : m.HasFlag(ModifierKeys.Shift) ? KbLayer.Shift
                       : KbLayer.Base;
+            if (held == _kbHeld) return;
+            _kbHeld = held;
+            var layer = held == KbLayer.Base ? _kbPicked : held;
             if (layer != _kbLayer) SetKbLayer(layer);
         }
     }
