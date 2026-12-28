@@ -68,8 +68,6 @@ namespace KillerFamily.Controls
         ArcLine,
         /// <summary>Half a turn: a page whose letter stands on its head.</summary>
         UpsideDown,
-        /// <summary>As wide as what is in it: an arrow both ways between two edges.</summary>
-        FitWidth,
         /// <summary>Record: a red dot in a ring. The ring has the glyph's color, and the dot stays red in every theme.</summary>
         RecordDot,
         /// <summary>A map of blocks told apart by color: one filled, one half filled, and one empty.</summary>
@@ -111,7 +109,9 @@ namespace KillerFamily.Controls
         SameHeight,
         /// <summary>Make equally wide: two boxes and the measure of their width.</summary>
         SameWidth,
-        /// <summary>As high as what is in it: an arrow both ways between a line above and one below.</summary>
+        /// <summary>As wide as what is in it: an arrow both ways between two edges.</summary>
+        FitWidth,
+        /// <summary>As high as what is in it:an arrow both ways between a line above and one below.</summary>
         FitHeight,
         /// <summary>The same space between all of them, across: two boxes between three lines.</summary>
         SpreadAcross,
@@ -313,14 +313,6 @@ namespace KillerFamily.Controls
                     Figure(At(half - 3.6 * unit, high4), At(half - In(high4), high4), At(half - In(bar), bar), At(half + In(bar), bar), At(half + In(high4), high4), At(half + 3.6 * unit, high4),
                         At(half + 0.6 * unit, low), At(half - 0.6 * unit, low));
                     Figure(At(half - In(bar + line), bar + line), At(half + In(bar + line), bar + line), At(half, tip));
-                }
-                else if (_drawing == IconDrawing.FitWidth)
-                {
-                    int end = Whole(3), head = Whole(3), from = 2 * line, half = box / 2;
-                    Block(0, end, line, box - 2 * end);
-                    Block(box - line, end, line, box - 2 * end);
-                    Figure(At(from, half), At(from + head, half - head), At(from + head, half - line), At(box - from - head, half - line), At(box - from - head, half - head),
-                        At(box - from, half), At(box - from - head, half + head), At(box - from - head, half + line), At(from + head, half + line), At(from + head, half + head));
                 }
                 else if (_drawing == IconDrawing.RecordDot)
                 {
@@ -724,7 +716,7 @@ namespace KillerFamily.Controls
             else
             {
                 int tip = line + 1, reach = size - 2 * tip, head = Near(box * 0.25), shaft = (reach - line - 2) / 2;
-                if (drawing == IconDrawing.FitHeight) (head, shaft) = (Math.Min(head, reach / 3), reach);
+                if (drawing is IconDrawing.FitWidth or IconDrawing.FitHeight) (head, shaft) = (Math.Min(head, reach / 3), reach);
                 Fill(0, top, line, tall);
                 Fill(size - line, top, line, tall);
                 Fill(tip, center, shaft, line);
