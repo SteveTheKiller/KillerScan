@@ -40,6 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and a tooltip at the bottom of the screen no longer covers its button. With X11 and no compositor, menus and dialogs no longer have a white box around them.
 - On Linux, the F1 keyboard map shows the shortcuts of Ctrl, Shift or Alt while you hold the key. They appeared only once you let go, and stayed.
 - On Linux in Arabic, Hebrew, Persian and Urdu, menus open beside the sidebar, at the pointer or beside their own menu, instead of away from it. A period behind a name or a number no longer jumps to its right.
+- On Windows, an uninstall no longer fails when another KillerScan window is just opening.
 - On Windows, a click on the top edge of a column header sorts the list. The few pixels right under the title bar took hold of the window instead.
 - Closing KillerScan in the Trash Polka theme also ends the copy of it that draws the theme's pictures, instead of leaving it running without a window until it's done.
 - On Windows, longer messages, such as the one for a scan history that can't be read, show their paragraphs instead of running together.

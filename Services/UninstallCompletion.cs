@@ -63,11 +63,12 @@ namespace KillerScan.Services
             return current.Id;
         }
 
-        /// <summary>The exe a process runs. A copy open as administrator only answers the smaller question.</summary>
+        /// <summary>The exe a process runs. A copy open as administrator only answers the smaller question, and so does one that
+        /// is just starting: it has no modules yet, where .NET Framework throws a NullReferenceException.</summary>
         private static string? PathOf(Process process)
         {
             try { return process.MainModule?.FileName; }
-            catch (Win32Exception) { return CurrentPathOf(process); }
+            catch (Exception error) when (error is Win32Exception or NullReferenceException) { return CurrentPathOf(process); }
         }
 
         private static string CurrentPathOf(Process process)

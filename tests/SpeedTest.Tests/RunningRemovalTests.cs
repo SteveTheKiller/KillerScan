@@ -18,6 +18,8 @@ internal static class RunningRemovalTests
         Directory.CreateDirectory(install);
         File.Copy(Path.Combine(Environment.SystemDirectory, "ping.exe"), image);
         long size = new FileInfo(image).Length;
+        CountsACopyThatIsJustStarting(image);
+        Console.WriteLine("PASS counting open copies copes with one that is just starting.");
         using var running = Start(image);
         using var second = Start(image);
         try
@@ -39,6 +41,20 @@ internal static class RunningRemovalTests
             Stop(second);
             Directory.Delete(root, recursive: true);
         }
+    }
+
+    /// <summary>A process has no list of modules yet in its first moment, and .NET Framework fails on one like that. So copies
+    /// keep starting while the count runs, until it has met many of them in that moment.</summary>
+    private static void CountsACopyThatIsJustStarting(string image)
+    {
+        using var done = new System.Threading.ManualResetEventSlim();
+        var starts = System.Threading.Tasks.Task.Run(() =>
+        {
+            for (int i = 0; i < 400; i++) using (var copy = Start(image)) { System.Threading.Thread.Sleep(5); Stop(copy); }
+            done.Set();
+        });
+        try { while (!done.IsSet) UninstallCompletion.RunningCopies(image); }
+        finally { starts.Wait(); }
     }
 
     private static void CountsOnlyOtherCopies(string image, Process first, Process second)
