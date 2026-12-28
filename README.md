@@ -49,7 +49,7 @@ winget install --id SteveTheKiller.KillerScan --exact
 choco install killerscan
 ```
 
-Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan.exe) and run it. It offers to install for you, for all users, or not at all. The GPL source for this release is [the release's source zip](https://github.com/SteveTheKiller/KillerScan/releases/download/v2.0.1/KillerScan-2.0.1-src.zip). For managed removal and exit codes, see [deployment](docs/deployment.md).
+Or download [KillerScan.exe](https://github.com/SteveTheKiller/KillerScan/releases/latest/download/KillerScan.exe) and run it. It offers to install for you, for all users, or not at all. The GPL source for this release is [the release's source zip](https://github.com/SteveTheKiller/KillerScan/releases/download/v2.0.2/KillerScan-2.0.2-src.zip). For managed removal and exit codes, see [deployment](docs/deployment.md).
 
 ### Linux
 
