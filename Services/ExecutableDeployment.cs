@@ -78,9 +78,8 @@ namespace KillerScan.Services
         /// actually mapped (<see cref="OpenRunningImage"/>), never whatever file now sits at the
         /// path it started from, and publishes the copy only when its bytes hash to the held image.
         /// With <paramref name="requireSignature"/> the copy must also carry a valid signature from
-        /// the release publisher on a pinned key (<see cref="ReleaseIdentity.IsPublisherKey"/>), so
-        /// another signed program can never land under the app's registration. Pass false only for
-        /// an unsigned development build.
+        /// the release publisher, so another signed program can never land under the app's
+        /// registration. Pass false only for an unsigned development build.
         /// </summary>
         internal static void InstallRunningImage(string destination, bool requireSignature)
         {
