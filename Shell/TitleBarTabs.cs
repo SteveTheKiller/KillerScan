@@ -101,13 +101,13 @@ namespace KillerScan.Shell
             foreach (UIElement child in TitleLeftStack.Children)
                 if (child is FrameworkElement fe && !ReferenceEquals(fe, TitleToolbarHost) && fe.IsVisible)
                     titleEnd = System.Math.Max(titleEnd, fe.TranslatePoint(new Point(fe.ActualWidth + fe.Margin.Right, 0), TitleBarGrid).X);
-            double leftEnd = titleEnd + TitleToolbarHost.Margin.Left + _titleBarWidest + TitleToolbarHost.Margin.Right;
-            double buttons = CaptionButtons.TranslatePoint(new Point(0, 0), TitleBarGrid).X
-                + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? (TitleTools.ActualWidth + TitleTools.Margin.Right) * CaptionScale : 0);
-            double right = buttons - _titleToolsWidest * CaptionScale - TitleTabGap;
-            int count = _viewTabStrip.Children.Count;
-            // The size the band has in the title bar, whichever it has now.
+            // The size of the bar's parts, and of the band when it is up there. The widths above are the parts' own.
             double scale = BarScale;
+            double leftEnd = titleEnd + (TitleToolbarHost.Margin.Left + _titleBarWidest + TitleToolbarHost.Margin.Right) * scale;
+            double buttons = CaptionButtons.TranslatePoint(new Point(0, 0), TitleBarGrid).X
+                + (TitleTools.IsVisible && ReferenceEquals(TitleTools.Parent, CaptionButtons) ? (TitleTools.ActualWidth + TitleTools.Margin.Right) * scale : 0);
+            double right = buttons - _titleToolsWidest * scale - TitleTabGap;
+            int count = _viewTabStrip.Children.Count;
             // The open Win98 tab stands RetroTabs.Overhang wider each side, so the strip is inset by that in its band.
             double overhang = Services.ThemeManager.Current == Services.Theme.SE98
                 ? RetroTabs.Overhang * new RetroTabs.StripScale(VisualTreeHelper.GetDpi(_viewTabBand).DpiScaleY, scale).Line * scale : 0;
@@ -143,29 +143,20 @@ namespace KillerScan.Shell
                 _viewTabBand.HorizontalAlignment = HorizontalAlignment.Stretch;
                 _viewTabBand.VerticalAlignment = _tabsAtBottom ? VerticalAlignment.Top : VerticalAlignment.Bottom;
             }
-            ScaleTitleBarParts();
+            ScaleTabBand();
         }
 
         /// <summary>The size of the title bar and what rides in it (KillerUI TitleTabs).</summary>
         private double BarScale =>
             KillerFamily.Windowing.TitleTabs.BarScale(_appScale, Services.ThemeManager.Current == Services.Theme.SE98);
 
-        /// <summary>The size of the name and the window buttons. Only 98SE's title bar grows as one piece.</summary>
-        private double CaptionScale => Services.ThemeManager.Current == Services.Theme.SE98 ? BarScale : 1;
-
-        /// <summary>The scan bar, and the tabs while they are up there, take the title bar's size, and in 98SE the icon, the
-        /// name and the window buttons do too. In their own row the tabs take the page's. Called when the app size, the
-        /// theme or the tabs' place changes.</summary>
-        private void ScaleTitleBarParts()
+        /// <summary>The tabs take the title bar's size while they are up there and the page's in their own row. They stand
+        /// beside the parts TitleBarSize grows, because they join the page's edge on whole pixels. Called when the app size,
+        /// the theme or the tabs' place changes.</summary>
+        private void ScaleTabBand()
         {
-            Scale(TitleNameHost, CaptionScale);
-            Scale(CaptionButtonsHost, CaptionScale);
-            Scale(_workspaceToolbar, BarScale);
-            Scale(_viewTabBand, _tabsInTitle ? BarScale : _appScale > 0 ? _appScale : 1);
-            static void Scale(FrameworkElement part, double to)
-            {
-                if (!(part.LayoutTransform is ScaleTransform now && now.ScaleX == to)) part.LayoutTransform = new ScaleTransform(to, to);
-            }
+            double to = _tabsInTitle ? BarScale : _appScale > 0 ? _appScale : 1;
+            if (!(_viewTabBand.LayoutTransform is ScaleTransform now && now.ScaleX == to)) _viewTabBand.LayoutTransform = new ScaleTransform(to, to);
         }
 
         // SystemMenu.cs hook: the tile takes the Move and Size row's free spot. It dims with the tabs at the

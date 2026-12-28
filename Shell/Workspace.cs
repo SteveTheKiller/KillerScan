@@ -17,7 +17,7 @@ namespace KillerScan.Shell
         // pane's, since every line on it gets read. No background of its own, so other themes draw nothing here.
         private readonly Border _terminalInk = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         private readonly Grid _workspaceToolbar = new();
-        private readonly Grid _toolbarSurface = new() { UseLayoutRounding = true, Background = Brushes.Transparent };
+        private readonly Grid _toolbarSurface = new() { Background = Brushes.Transparent };
         private readonly Grid _workspaceSummary = new() { Visibility = Visibility.Collapsed, UseLayoutRounding = true };
         private ScanWorkspace? _scanWorkspace;
         private FrameworkElement? _selectedWorkspace;
@@ -186,7 +186,7 @@ namespace KillerScan.Shell
                 // width with the network, so the fit is re-run on both rather than once.
                 UpdateScanLight();
                 FooterBar.SizeChanged += (_, _) => { FitFooterNetwork(); FitFooterStatus(); };
-                PortableBadge.IsVisibleChanged += (_, _) => FitFooterNetwork();
+                PortableBadge.IsVisibleChanged += (_, _) => { PortableDivider.Visibility = PortableBadge.Visibility; FitFooterNetwork(); };
                 VersionCell.SizeChanged += (_, _) => FitFooterStatus();
                 ScanProgress.IsVisibleChanged += (_, _) => FitFooterNetwork();
                 NetworkFooter.SizeChanged += (_, _) => FitFooterNetwork();
@@ -527,9 +527,9 @@ namespace KillerScan.Shell
 
         private void ApplyWorkspaceScale(double scale)
         {
-            // The title bar grows with what rides in it, except in 98SE (Theme.cs SizeTitleBar), before the tabs size to it.
+            // The title bar grows first (Theme.cs SizeTitleBar), and the tabs size to it.
             SizeTitleBar();
-            ScaleTitleBarParts();
+            ScaleTabBand();
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             DressScanBarButtons();
             // A title-bar tab's padding follows the app size (WorkspaceTabs.cs ApplyTabInsets).

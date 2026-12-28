@@ -88,12 +88,11 @@
         <Border Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <!-- TitleBarGrid also carries the view tabs when they sit in the title bar (Shell/TitleBarTabs.cs). -->
             <Grid x:Name="TitleBarGrid">
+                <!-- Everything else in the bar grows with the app as one piece (Shell/Theme.cs, SizeTitleBar). -->
+                <Grid x:Name="TitleBarParts">
                 <!-- KillerPDF's logo block: TitleLogoMargin and its TitleLogoTransform, never an app inset. -->
                 <StackPanel x:Name="TitleLeftStack" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                             RenderTransform="{DynamicResource TitleLogoTransform}">
-                    <!-- In 98SE the icon and the name grow with the app (Shell/TitleBarTabs.cs, ScaleTitleBarParts). -->
-                    <Grid x:Name="TitleNameHost" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <icons:AppIcon x:Name="TitleIcon" Width="27" Height="27"
                             VerticalAlignment="Center" Margin="0,0,7,0"
                             WindowChrome.IsHitTestVisibleInChrome="True"
@@ -115,8 +114,6 @@
                                ToolTip="{DynamicResource Str_TT_AppSize}"
                                FontFamily="Segoe UI" FontWeight="Bold" FontSize="11"
                                Foreground="{DynamicResource ChromeTextBrush}"/>
-                    </StackPanel>
-                    </Grid>
                     <!-- Typewriter wordmark with KillerPDF-style soft shadow: a blurred dark copy behind the
                          crisp text, faded by WordmarkShadowOpacity (off on 98SE).
                          Rolling the wheel over it drives the app-wide size (AppScale.cs). The
@@ -156,9 +153,7 @@
                      the wordmark and the window controls only. -->
 
                 <!-- Window Controls (Segoe MDL2 glyphs, matched to KillerPDF) -->
-                <!-- As tall as the bar, but on 98SE, whose small buttons stand in the middle of it, two pixels in. There
-                     they grow with the app too (Shell/TitleBarTabs.cs, ScaleTitleBarParts). -->
-                <Grid x:Name="CaptionButtonsHost" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <!-- As tall as the bar. On 98SE they fill it with two pixels left over, under and beside them. -->
                 <StackPanel x:Name="CaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                             Margin="{DynamicResource ScanCaptionButtonsMargin}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
@@ -765,7 +760,7 @@
                          Transparent background rather than none, so the whole strip is hit-testable
                          and not just the glyphs themselves. -->
                     <Border x:Name="NetworkFooterGroup" Background="Transparent" Cursor="Hand"
-                            Margin="0,0,16,0" VerticalAlignment="Center"
+                            VerticalAlignment="Center"
                             MouseLeftButtonUp="NetworkFooter_Click"
                             ToolTip="{DynamicResource Str_TT_FooterNetwork}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -786,13 +781,16 @@
                                  Width="80" Height="4" VerticalAlignment="Center"
                                  Foreground="{DynamicResource AccentFillBrush}"
                                  Background="{DynamicResource CardBorderBrush}"
-                                 Visibility="Collapsed" Margin="0,0,12,0"/>
+                                 Visibility="Collapsed" Margin="12,0,0,0"/>
+                    <!-- The kit's thin line stands between the items, 8px from each. -->
+                    <kfc:FooterDivider/>
                     <!-- The version, PORTABLE and the copyright are three links with one hover and press look
                          (Controls/FooterLink.cs). -->
                     <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v1.5.2"
                                Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
-                               FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"
+                               FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"/>
+                    <kfc:FooterDivider/>
                     <!-- Shown only when running from outside the installed location; opens the install dialog.
                          Labelled for the state it reports, and the tooltip says what clicking it does. Its click,
                          like the version's, is wired in MainWindow's constructor with FooterLink.AddClickHandler:
@@ -800,7 +798,9 @@
                     <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
                                ToolTip="{DynamicResource Str_TT_Portable}" kfc:FooterLink.IsLink="True"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
-                               FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                               FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"/>
+                    <!-- Comes and goes with PORTABLE (Shell/Workspace.cs). -->
+                    <kfc:FooterDivider x:Name="PortableDivider" Visibility="Collapsed"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->
                     <!-- The English copyright line keeps its own reading order, so its sign stays in front. -->
                     <TextBlock x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
