@@ -139,7 +139,7 @@ cp -a "$root/opt" "$root/usr" %{buildroot}/
 /usr/share/icons/hicolor/*/apps/killerscan.png
 %doc /usr/share/doc/killerscan
 EOF
-rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killerscan.spec" > "$work/rpm.log" 2>&1 \
+rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" --define "_buildhost localhost" "$rpmtop/SPECS/killerscan.spec" > "$work/rpm.log" 2>&1 \
     || { cat "$work/rpm.log" >&2; exit 1; }
 rpm=killerscan-${version}-1.x86_64.rpm
 cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
