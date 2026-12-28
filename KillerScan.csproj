@@ -25,6 +25,16 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
+  <!-- The compiler writes the folder it builds in into the exe. In a release it is /_/, whoever builds it. The SDK
+       does that for a Git checkout, and PathMap for a copy of the source without one. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <!-- Fody writes the exe once more and puts the full path of its .pdb back in, so the build that ships, the one
+         with a publish profile, makes none. The others need theirs: Shell/WhatsNew.cs knows a test build by it. -->
+    <DebugType Condition="'$(PublishProfile)' != ''">none</DebugType>
+  </PropertyGroup>
+
   <!-- Bake ReleaseDate into the assembly so About can show it. A file timestamp would not
        survive being copied, and the PE linker stamp is a build date, not a release date. -->
   <ItemGroup>

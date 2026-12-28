@@ -10,6 +10,9 @@
     <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <StripSymbols>true</StripSymbols>
+    <!-- A release says /_/ where the compiler would write the folder it builds in, as in KillerScan.csproj. -->
+    <DeterministicSourcePaths Condition="'$(Configuration)' == 'Release'">true</DeterministicSourcePaths>
+    <PathMap Condition="'$(Configuration)' == 'Release'">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))=/_/</PathMap>
     <!-- Set here rather than on the command line, where it would reach the engine's net48 build too. -->
     <PublishAot Condition="'$(KsNative)' == 'true'">true</PublishAot>
     <DefineConstants Condition="'$(KsNative)' == 'true'">$(DefineConstants);KSNATIVE</DefineConstants>
