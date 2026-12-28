@@ -40,6 +40,13 @@ namespace KillerScan.Controls
             Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         private void Mode_Changed(object sender, RoutedEventArgs e)
         {
             if (DaysBox == null || CountBox == null) return;

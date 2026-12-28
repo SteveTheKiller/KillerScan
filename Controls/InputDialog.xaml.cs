@@ -153,6 +153,13 @@ namespace KillerScan.Controls
         // Answered and fading out. A second key or click in that time doesn't change the answer.
         private bool _leaving;
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         private void OK_Click(object sender, RoutedEventArgs e)
         {
             if (_leaving) return;

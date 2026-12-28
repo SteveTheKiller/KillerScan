@@ -132,6 +132,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--keyboard-map", "--demo" })) { RealAppHost.Run(KeyboardMapTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--classic-bar", "--demo" })) { RealAppHost.Run(ClassicBarTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--address-column", "--demo" })) { RealAppHost.Run(AddressColumnTests.Run, minutes: 4); return 0; }
+            if (args.SequenceEqual(new[] { "--dialog-size", "--demo" })) { RealAppHost.Run(DialogAppSizeTests.Run, minutes: 6); return 0; }
             if (args.SequenceEqual(new[] { "--footer-size", "--demo" })) { RealAppHost.Run(FooterSizeTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--rail-autohide", "--demo" })) { RealAppHost.Run(RailAutohideTests.Run); return 0; }

@@ -33,6 +33,13 @@ namespace KillerScan.Controls
             UpdatePreview();
         }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         private static bool IsMonospace(FontFamily family)
         {
             try

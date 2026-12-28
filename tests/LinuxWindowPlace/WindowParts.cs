@@ -35,6 +35,7 @@ internal static class WindowParts
         BlankCellsAreReadAsUnknown(window);
         SwitchComesBeforeDismiss(window);
         MenuKeysOpenTheCard(window);
+        DialogsFollowTheAppSize(window);
         Close(window);
         ClosedWindowKeepsItsPlace();
         EdgesSizeTheWindow();
@@ -47,6 +48,43 @@ internal static class WindowParts
         FailedUpdateIsTold();
         AppImageUpdateIsTold();
         PackageUpdateIsTold();   // the last one, because from then on this program is no longer the one on the disk
+    }
+
+    // KillerScan's own dialogs are as much larger as the app is. The kit's checks cover the question box and the file picker.
+    private static void DialogsFollowTheAppSize(MainWindow window)
+    {
+        var dialogs = new (string Name, Func<KillerFamily.Compat.Window> Make)[]
+        {
+            ("App Settings", () => new AppSettingsDialog()),
+            ("Rename", () => new InputDialog("Rename device", "192.168.1.20", "Name:", "printer", "Save", "Cancel")),
+            ("History settings", () => new HistorySettingsDialog(new HistoryRetention(HistoryRetentionMode.SaveAll, 100, 30), _ => true)),
+            ("Terminal font", () => new TerminalFontDialog("Consolas", 11)),
+        };
+        foreach (var (name, make) in dialogs)
+        {
+            Size At(double scale)
+            {
+                window.ApplyAppScale(scale);
+                Size size = default;
+                var dialog = make();
+                dialog.Owner = window;
+                DispatcherTimer.RunOnce(() => { size = dialog.ClientSize; dialog.Close(); }, TimeSpan.FromMilliseconds(700));
+                // As the app does: each has a ShowDialog of its own.
+                switch (dialog)
+                {
+                    case AppSettingsDialog one: one.ShowDialog(); break;
+                    case InputDialog one: one.ShowDialog(); break;
+                    case HistorySettingsDialog one: one.ShowDialog(); break;
+                    case TerminalFontDialog one: one.ShowDialog(); break;
+                }
+                Program.Wait(300);
+                return size;
+            }
+            Size plain = At(1), large = At(1.5), again = At(1);
+            Program.Check($"{name} follows the app size", Math.Abs(large.Width / plain.Width - 1.5) < .04 && Math.Abs(large.Height / plain.Height - 1.5) < .06 && again == plain,
+                $"{plain} at 100%, {large} at 150%, {again} back at 100%");
+        }
+        window.ApplyAppScale(1);
     }
 
     private static MainWindow Open(int width, int height)
