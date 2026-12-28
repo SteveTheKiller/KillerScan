@@ -154,7 +154,11 @@ namespace KillerScan.Shell
             using var exact = new Unsnapped(dc);
             // The selected tab covers the page's two edge lines, and the top of what the page holds where the app size
             // makes that thicker than the lines: a table header's own white top.
-            double foot = active ? page + Math.Max(2 * line, Math.Ceiling(line + unit - 0.01)) : page;
+            // Layout rounds the page's line and the header's to the display first and the app size enlarges both after, so
+            // they can end between two pixels, as the strip can start there: one more row covers that.
+            double app = unit / scale.Display;
+            double uneven = Math.Abs(app - 1) > 0.001 ? Math.Ceiling(2 * line * app - 0.01) + 1 : 0;
+            double foot = active ? page + Math.Max(Math.Max(2 * line, Math.Ceiling(line + unit - 0.01)), uneven) : page;
             void Px(Brush? b, double l, double t, double r, double e)
             {
                 if (b != null && r > l && e > t) dc.DrawRectangle(b, null, new Rect((l - x) / unit, (t - y) / unit, (r - l) / unit, (e - t) / unit));
