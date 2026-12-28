@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With the tabs at the bottom, the open tab is as bright as the list it belongs to. It turned dark whenever the list had more to scroll.
 - The tabs show their whole names in every language. Keep Alive was cut off in the title bar, and longer translations of it were cut off everywhere.
 - Enter answers Cancel when a prompt is about to discard Temporary results or permanently delete saved scans.
-- On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds.
+- On Linux with many fonts installed, opening the terminal no longer freezes the window for several seconds. The details under a device's name on the topology map have a fixed-width font also where Liberation Mono isn't installed.
 - On Linux with X11, the window opens where you closed it instead of in the top left corner. A maximized window that was minimized comes back maximized from the tray icon, and closing another KillerScan window no longer takes the keyboard from the box you're typing in.
 - On Windows, a window you close while it's maximized opens maximized again, also when you had minimized it first. It opened at its normal size.
 - On Linux, a scan's JSON output gives the confidence in a device's type, and what the scan saw on an open port, in words such as Medium instead of numbers. A speed test server with a bad certificate is reported as a failed secure connection instead of a missing server.

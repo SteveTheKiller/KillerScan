@@ -57,6 +57,16 @@ internal static class Program
         Console.WriteLine((ok ? "ok   " : "FAIL ") + what + (ok ? "" : $" ({found})"));
     }
 
+    /// <summary>On a system without Liberation Mono, text in Consolas or Courier New gets a fixed-width font that is there.</summary>
+    private static void CodeFontIsInstalled()
+    {
+        var fonts = typeof(KillerScan.App).Assembly.GetTypes().Single(t => t.Name == "Program")
+            .GetMethod("Fonts", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!;
+        var faces = ((FontManagerOptions)fonts.Invoke(null, [new[] { "Noto Sans", "DejaVu Sans Mono" }])!).FontFamilyMappings!;
+        foreach (string name in new[] { "Consolas", "Courier New" })
+            Check($"{name} is drawn in the installed fixed-width font", faces[name].Name == "DejaVu Sans Mono", faces[name].Name);
+    }
+
     private static int Run(bool partsOnly)
     {
         // What Linux/Program.cs does before it opens the window. Demo mode reads no saved scans and looks for no update.
@@ -70,6 +80,7 @@ internal static class Program
             .With(new FontManagerOptions { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI" })
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
 
+        CodeFontIsInstalled();
         AddressesShowWhole();
         WindowParts.Run();
         if (partsOnly) return Result();

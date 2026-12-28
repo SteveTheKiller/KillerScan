@@ -158,12 +158,13 @@ static class Program
     /// name: the system also picks it for scripts the app's own faces lack, and a stand-in without those letters would leave the text blank.</summary>
     private static FontManagerOptions Fonts(IEnumerable<string> installed)
     {
+        var own = installed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        string code = KillerFamily.Controls.CodeFont.Pick(own);
         var faces = new Dictionary<string, FontFamily>
         {
             ["Segoe UI"] = new("avares://KillerScan/Fonts/#Killer Sans UI"),
-            ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
+            ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new(code), ["Courier New"] = new(code),
         };
-        var own = installed.ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (string name in faces.Keys.Where(own.Contains).ToList()) faces.Remove(name);
         faces["Segoe MDL2 Assets"] = faces["Marlett"] = new("avares://KillerScan/Fonts/#Killer Icons");
         return new() { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI", FontFamilyMappings = faces };
