@@ -99,7 +99,13 @@ Needs the .NET 10 SDK or later. Output lands in `bin/Release/net48/publish/`. Sp
 
 ## Privacy
 
-KillerScan has no analytics and never uploads scan results on its own. Vendor lookup and classification run locally. The app goes online for scans, diagnostics and device actions, vendor database downloads, speed tests, and update checks, and the startup update check can be turned off. HTML reports carry their own logo and work offline. Speed tests send generated data through `speed.killerscan.net`, so Cloudflare sees your public IP. The website has its own analytics; this covers the app. The [technical page](https://killerscan.net/technical.html#speedtest-network) has the details.
+- Vendor lookup and classification run on your own PC, and scan results stay there.
+- The app goes online for scans, diagnostics and device actions, vendor database downloads, speed tests and update checks. The startup update check can be turned off.
+- Speed tests send generated data through `speed.killerscan.net`, so Cloudflare sees your public IP.
+- HTML reports carry their own logo and work offline.
+- The website has its own analytics.
+
+The [technical page](https://killerscan.net/technical.html#privacy) has the details.
 
 ## More
 

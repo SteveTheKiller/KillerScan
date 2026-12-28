@@ -21,6 +21,7 @@
 .page-hero p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
 .sb-tabs .on { border-bottom: 0; }
+#app ul { max-width: 900px; margin: 0 0 12px; padding-inline-start: 22px; font-size: 15px; line-height: 1.7; color: var(--text2); }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
 .outline a { display: block; padding: 8px 16px 8px 18px; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; }
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
@@ -150,8 +151,15 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <div class="about-card" id="app">
 <h2 data-i18n="app_h">The app</h2>
-<p data-i18n="app_p1"><b>KillerScan</b> is a native network scanner for Windows and Linux, with no agent to deploy, no account and no subscription. On Windows it ships as a single self-contained executable that needs no installer: hand someone the .exe and they can map a subnet. On Linux it installs from a 64-bit .deb or .rpm package, or runs from an unpacked .tar.gz. For Linux there is also an AppImage, which runs without being installed.</p>
-<p data-i18n="app_p2">It is built for a field tech's reality: it finds devices that ignore ping, identifies vendors from the full IEEE OUI registries, and works out what each device is from a weighted blend of hostname, ports, banners, mDNS and SSDP, all locally, with no telemetry and no ads. It even calls out randomized privacy MACs instead of guessing a maker that isn't real.</p>
+<p data-i18n="app_what"><b>KillerScan</b> is a native network scanner for Windows and Linux, built for a field tech's job.</p>
+<ul>
+<li data-i18n="app_does_ping">It finds devices that ignore ping.</li>
+<li data-i18n="app_does_vendor">It identifies vendors from the full IEEE OUI registries.</li>
+<li data-i18n="app_does_type">It works out what each device is from a weighted blend of hostname, ports, banners, mDNS and SSDP.</li>
+<li data-i18n="app_does_random">It calls out randomized privacy MACs instead of guessing a maker.</li>
+<li data-i18n="app_on_windows">On Windows it's one self-contained .exe: hand it to someone and they can map a subnet.</li>
+<li data-i18n="app_on_linux">On Linux it installs from a 64-bit .deb or .rpm package. The AppImage and the unpacked .tar.gz run as they are.</li>
+</ul>
 <p data-i18n="app_p3">Much of what it does was driven by the devices it ran into in the wild. The <a href="https://github.com/SteveTheKiller/KillerScan/issues" target="_blank" rel="noopener">GitHub issues</a> page stays open to anyone, and your suggestions genuinely shape where it goes next. KillerScan is free software under the <b>GPL-3.0</b> license. For the deep technical details, see the <a href="technical.html">Technical</a> page.</p>
 </div>
 
@@ -255,6 +263,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <script src="ks-i18n-id.js?v=7"></script>
 <script src="ks-i18n-linux.js?v=6"></script>
 <script src="ks-i18n-201.js?v=2"></script>
+<script src="ks-i18n-202-site.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="ks.js?v=20261224-grain"></script>
 <script>
