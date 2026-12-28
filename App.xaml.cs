@@ -53,11 +53,15 @@ namespace KillerScan
         // Card header lines fade, scroll once after the card opens and again under the pointer, like a tab title
         // (KillerUI's CardBuilder.LineScroll). Set here, before any card is built, rather than in OnStartup, so a
         // test that creates the App gets the same cards.
-        static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+        static App()
         {
-            Controls.TabTitleScroll.SetHoverSource(clip, clip);
-            Controls.TabTitleScroll.PlayWhenShown(clip);
-        };
+            KillerFamily.Controls.SelectedWords.DrawOverSelection();
+            KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+            {
+                Controls.TabTitleScroll.SetHoverSource(clip, clip);
+                Controls.TabTitleScroll.PlayWhenShown(clip);
+            };
+        }
 
         /// <summary>
         /// The colors only KillerScan has, for Windows high contrast: a device type is written in the contrast text color
