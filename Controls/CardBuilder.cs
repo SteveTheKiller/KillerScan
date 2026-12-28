@@ -127,7 +127,7 @@ namespace KillerFamily.Controls
         LessSpaceDown,
         /// <summary>Make equally large: two boxes that are the same.</summary>
         SameSize,
-        /// <summary>As large as what is in it: a box with an arrow from corner to corner.</summary>
+        /// <summary>As large as what is in it: the arrows of FitWidth and FitHeight crossed, between four bars.</summary>
         FitSize,
         /// <summary>A zip archive: a folder with a zipper.</summary>
         ZippedFolder,
@@ -691,13 +691,22 @@ namespace KillerFamily.Controls
             }
             else if (drawing == IconDrawing.FitSize)
             {
-                int begin = 2 * line, end = size - begin, head = Near(box * 0.22);
-                Outline(0, 0, size, size);
-                Fill(begin, begin, head, line);
-                Fill(begin, begin, line, head);
-                Fill(end - head, end - line, head, line);
-                Fill(end - line, end - head, line, head);
-                for (int step = begin; step <= end - line; step++) Fill(step, step, line, line);
+                // The arrows reach the bars, and their heads stay short: larger ones meet, and the four look like a target.
+                int measure = Part(0.47), far = size - 2 * line, head = Math.Min(Near(box * 0.17), Math.Max(1, (center - 2 * line + 1) / 2));
+                foreach (int edge in new[] { 0, size - line })
+                {
+                    Fill(edge, (size - measure) / 2, line, measure);
+                    Fill((size - measure) / 2, edge, measure, line);
+                }
+                Fill(line, center, far, line);
+                Fill(center, line, line, far);
+                for (int step = 0; step < head; step++)
+                    foreach (int side in new[] { center - step, center + step })
+                        foreach (int at in new[] { line + step, far - step })
+                        {
+                            Fill(at, side, line, line);
+                            Fill(side, at, line, line);
+                        }
             }
             else if (drawing is IconDrawing.LessSpaceAcross or IconDrawing.LessSpaceDown)
             {
