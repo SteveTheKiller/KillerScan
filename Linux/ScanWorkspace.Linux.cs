@@ -24,7 +24,7 @@ public partial class ScanWorkspace
         Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ScanWorkspace>(cell)?.TypeCell_ToolTipOpening(cell, new(e)));
 
     /// <summary>A results table reached with the keyboard stands on a row, as on Windows (EnterGridCell).</summary>
-    private static void EnterGrid(object? sender, FocusChangedEventArgs e)
+    internal static void EnterGrid(object? sender, FocusChangedEventArgs e)
     {
         if (sender is not DataGrid grid || !ReferenceEquals(e.Source, grid) || e.NavigationMethod is not (NavigationMethod.Tab or NavigationMethod.Directional)) return;
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>

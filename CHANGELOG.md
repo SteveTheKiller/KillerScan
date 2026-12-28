@@ -34,6 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Esc leaves a card you're customizing and puts it back as it was. A device's tooltip on the topology map goes away when a shortcut changes the view or opens a dialog.
 - Opening the device filter no longer squeezes the target box to a few characters, which it kept after the filter closed. The empty filter box says what it's for.
 - On Windows, closing the F1 or About card gives the keyboard back to the window, also when a link in the card had it. Its focus ring stayed over the window.
+- Using the keyboard no longer draws a frame around a whole list or page. In Scan History, Tab goes to a row of the table instead of the table itself.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.
 - On Linux, a device's card opened with the Menu key stays open when you let go of the key, submenus open beside their menu instead of over it, and a tooltip at the bottom of the screen no longer covers its button. With X11 and no compositor, menus and dialogs no longer have a white box around them.

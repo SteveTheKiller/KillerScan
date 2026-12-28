@@ -301,7 +301,7 @@ namespace KillerScan.Controls
             UpdateExportButtonAvailability();
         }
 #if NET48
-        private static void EnterGridCell(object sender, KeyboardFocusChangedEventArgs e)
+        internal static void EnterGridCell(object sender, KeyboardFocusChangedEventArgs e)
         {
             if (sender is not DataGrid grid || !ReferenceEquals(e.NewFocus, grid) || grid.Items.Count == 0) return;
             if (Mouse.LeftButton == MouseButtonState.Pressed || Mouse.RightButton == MouseButtonState.Pressed ||

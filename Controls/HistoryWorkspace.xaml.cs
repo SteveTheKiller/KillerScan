@@ -34,6 +34,14 @@ namespace KillerScan.Controls
             HistoryAllGrid.ItemsSource = _devices;
             HistoryChangesGrid.PreviewKeyDown += ScanWorkspace.TabOutOfGrid;
             HistoryAllGrid.PreviewKeyDown += ScanWorkspace.TabOutOfGrid;
+            // Without this the keyboard stops on the whole table, which has no focus ring of its own.
+#if NET48
+            HistoryChangesGrid.GotKeyboardFocus += ScanWorkspace.EnterGridCell;
+            HistoryAllGrid.GotKeyboardFocus += ScanWorkspace.EnterGridCell;
+#else
+            HistoryChangesGrid.GotFocus += ScanWorkspace.EnterGrid;
+            HistoryAllGrid.GotFocus += ScanWorkspace.EnterGrid;
+#endif
             ApplyView();
             ConfigureActions();
         }

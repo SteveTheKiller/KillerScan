@@ -77,7 +77,9 @@ internal static class KeyboardFocusTests
             workspace.LoadSnapshot("192.0.2.0/24", []);
             grid.Focus();
             Pump();
-            Require(grid.IsKeyboardFocused && HasFamilyRing(grid.FocusVisualStyle), "An empty table keeps its named container focus and family cue.");
+            Require(grid.IsKeyboardFocused && HasFamilyRing(grid.FocusVisualStyle), "An empty table takes the keyboard and keeps a ring for high contrast.");
+            Require(DrawsRing(window, cell.FocusVisualStyle), "The table cell with the keyboard has a ring around it.");
+            Require(SystemParameters.HighContrast || !DrawsRing(window, grid.FocusVisualStyle), "No ring is drawn around a whole table.");
         }
         finally { window.Close(); }
         CheckTitleBarDrags();
@@ -123,6 +125,21 @@ internal static class KeyboardFocusTests
         visual.ApplyTemplate();
         return VisualTreeHelper.GetChildrenCount(visual) > 0 &&
             VisualTreeHelper.GetChild(visual, 0).GetType().FullName == "KillerFamily.Accessibility.FocusRing";
+    }
+
+    /// <summary>Whether a focus style puts anything on the screen, which its template alone doesn't tell. The ring picks its
+    /// color when it loads, so it has to be in a shown window.</summary>
+    private static bool DrawsRing(Window window, Style? style)
+    {
+        if (style == null) return false;
+        var visual = new Control { Style = style, Width = 60, Height = 40, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        window.Content = visual;
+        Pump();
+        var picture = new System.Windows.Media.Imaging.RenderTargetBitmap(60, 40, 96, 96, PixelFormats.Pbgra32);
+        picture.Render(visual);
+        var pixels = new byte[60 * 40 * 4];
+        picture.CopyPixels(pixels, 60 * 4, 0);
+        return Array.Exists(pixels, value => value != 0);
     }
 
     private static void Pump()

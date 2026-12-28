@@ -45,7 +45,55 @@ internal static class CardFocusTests
                 if (rings > 0) wrong.Add($"{title}, after {had} had the keyboard: a focus ring is left over.");
             }
         }
+        Pages(window, wrong);
         if (wrong.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, wrong));
-        Console.WriteLine("PASS: the F1 and About cards give the keyboard back when they close, and leave no focus ring.");
+        Console.WriteLine("PASS: the F1 and About cards give the keyboard back when they close, and leave no focus ring. No page has a ring around it.");
+    }
+
+    /// <summary>With the keyboard in the device table or on the History page, a cell has the ring and the page has none.</summary>
+    private static void Pages(MainWindow window, List<string> wrong)
+    {
+        string? folder = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is { Length: > 0 } set ? set : null;
+        if (SystemParameters.HighContrast) return;
+        AppDoors.Key(window, Key.F6);
+        Look("devices", "ResultsGrid");
+        AppDoors.Key(window, Key.H, ModifierKeys.Control);
+        var list = (ListBox)window.FindName("HistoryList");
+        list.SelectedIndex = 0;
+        RealAppHost.Pump(800);
+        AppDoors.Click(AppDoors.Descendants(window).OfType<Button>().First(button => button.Name == "HistoryAllViewButton"));
+        RealAppHost.Pump(400);
+        Look("history", "HistoryAllGrid");
+
+        void Look(string page, string name)
+        {
+            var grid = AppDoors.Descendants(window).OfType<DataGrid>().First(one => one.Name == name && one.IsVisible);
+            AppDoors.Focus(grid);
+            // WPF shows a ring only after a real key press, which no test can send to a window that isn't in front. So this
+            // turns on WPF's own switch for always showing them, and asks for the ring of what has the keyboard.
+            var hidden = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var always = typeof(KeyboardNavigation).GetProperty("AlwaysShowFocusVisual", hidden)!;
+            var navigation = typeof(KeyboardNavigation).GetProperty("Current", hidden)!.GetValue(null);
+            var show = typeof(KeyboardNavigation).GetMethod("ShowFocusVisual", hidden, null, [typeof(DependencyObject)], null)!;
+            object before = always.GetValue(null)!;
+            always.SetValue(null, true);
+            try
+            {
+                Count("cell", (DependencyObject)Keyboard.FocusedElement, expected: 1);
+                // Tab stops on the table itself when it has no devices.
+                Count("table", grid, expected: 0);
+            }
+            finally { always.SetValue(null, before); }
+
+            void Count(string at, DependencyObject element, int expected)
+            {
+                show.Invoke(navigation, [element]);
+                RealAppHost.Pump(300);
+                var rings = AppDoors.Descendants(window).OfType<KillerFamily.Accessibility.FocusRing>().Where(ring => ring.IsVisible).ToList();
+                RealAppHost.Save(RealAppHost.Capture(window), folder, $"keyboard-{page}-{at}");
+                if (rings.Count != 1 || rings.Count(ring => !ring.ContrastOnly) != expected)
+                    wrong.Add($"{page}, keyboard on the {at}: {rings.Count} rings, {rings.Count(ring => ring.ContrastOnly)} of them for high contrast only.");
+            }
+        }
     }
 }
