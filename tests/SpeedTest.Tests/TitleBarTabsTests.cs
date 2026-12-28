@@ -739,11 +739,12 @@ internal static class TitleBarTabsTests
         Rect input = Bounds((FrameworkElement)scan.FindName("SubnetInput"), window), button = Bounds((FrameworkElement)scan.FindName("ScanBtn"), window);
         Rect close = Bounds(((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last(), window);
         double want = 27 * scale, over = button.Top - cap.Top, under = cap.Bottom - button.Bottom;
-        if (Math.Abs(button.Height - Math.Round(23 * scale)) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want {Math.Round(23 * scale)}.");
+        // Scan fills the kit's caption, 27 at 100%, up to the edge around the window buttons.
+        double edge = Math.Floor(2 * scale + 0.5), tall = Math.Floor(want + 0.5) - 2 * edge;
+        if (Math.Abs(button.Height - tall) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want {tall}.");
         Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
         if (Math.Abs(icon.Height - 16 * scale) > 0.6) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {16 * scale:0.##}.");
-        // The edge around the window buttons, and the buttons 2px wider than tall, as in the theme's own caption.
-        double edge = Math.Floor(2 * scale + 0.5);
+        // The window buttons are 2px wider than tall, as in the theme's own caption.
         if (Math.Abs(close.Width - (cap.Height - edge)) > 0.01) Failures.Add($"{when}: the close button is {close.Width:0.##} wide, want {cap.Height - edge:0.##}.");
         if (Math.Abs(button.Top - Math.Round(button.Top)) > 0.01) Failures.Add($"{when}: Scan starts at {button.Top:0.##}, between two rows.");
         Console.WriteLine($"{when}: caption {cap.Left:0.##},{cap.Top:0.##} to {cap.Right:0.##},{cap.Bottom:0.##} of {window.ActualWidth}, Scan {button.Height:0.##} tall with {over:0.##} over and " +

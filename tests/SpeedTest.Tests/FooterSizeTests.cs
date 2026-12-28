@@ -42,6 +42,7 @@ internal static class FooterSizeTests
             AppDoors.Theme(window, theme);
             AppDoors.AppSize(window, 1);
             Named<TextBlock>("StatusText").Text = "Ready";   // the app size stands there after a change
+            RealAppHost.Pump(80);
             Save(window, $"{theme}-100");
             var first = parts.ToDictionary(p => p, p => On(Named<FrameworkElement>(p)));
             Rect all = On(root);

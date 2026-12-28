@@ -130,6 +130,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--locations-sidebar" })) { HistoryUiTests.Isolated = LocationsSidebarTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-lists", "--demo" })) { RealAppHost.Run(LocationsSidebarTests.RunSwitching, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--keyboard-map", "--demo" })) { RealAppHost.Run(KeyboardMapTests.Run, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--classic-bar", "--demo" })) { RealAppHost.Run(ClassicBarTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--footer-size", "--demo" })) { RealAppHost.Run(FooterSizeTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--rail-autohide", "--demo" })) { RealAppHost.Run(RailAutohideTests.Run); return 0; }

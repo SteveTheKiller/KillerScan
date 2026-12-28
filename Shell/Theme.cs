@@ -157,8 +157,8 @@ namespace KillerScan.Shell
         private double BarPixels => BarScale * System.Windows.Media.VisualTreeHelper.GetDpi(TitleBarParts).DpiScaleY;
 
         /// <summary>
-        /// The family's 29px bar (TitleBarHeight), and on 98SE a caption just taller than the scan bar's buttons, with 2px
-        /// over and under them. All of it grows with the app size as one piece, to whole pixels (KillerUI TitleBarSize), and
+        /// The family's 29px bar (TitleBarHeight), and on 98SE a 27px caption, the scan bar's buttons with 2px over and
+        /// under them. All of it grows with the app size as one piece, to whole pixels (KillerUI TitleBarSize), and
         /// the view tabs beside it.
         /// The row, the draggable caption and the window buttons move together, or the strip you can drag stops matching the
         /// bar you can see.
@@ -172,13 +172,9 @@ namespace KillerScan.Shell
             double scale = BarScale, pixels = BarPixels;
             double content = TitleToolbarHost.IsVisible && _workspaceToolbar.ActualHeight > 0
                 ? Math.Ceiling(_workspaceToolbar.ActualHeight * pixels - 0.01) + 2 : 0;
-            if (flat)
-            {
-                // As many whole pixels over the scan bar's buttons as under them, or their bevels land between two rows.
-                double button = Math.Round(ScanBarButtonHeight * pixels);
-                bar = (button + 2 * Math.Max(Math.Floor(KillerFamily.Windowing.TitleTabs.Clear * pixels + 0.5), Math.Ceiling((content - button) / 2))) / pixels;
-            }
-            else if (content > Math.Round(bar * pixels)) bar = content / pixels;
+            // 98SE's caption is the kit's at every size, and the scan bar's buttons are fitted into it (ClassicButtonHeight).
+            if (flat) bar = ScanBarButtonHeight + 2 * KillerFamily.Windowing.TitleTabs.Clear;
+            if (content > Math.Round(bar * pixels)) bar = content / pixels;
             double h = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarParts, bar, _appScale, flat);
             // Trash Polka pins its ink to the window and repaints a surface only when its size changes. A taller bar moves
             // everything under it down without resizing some of it, like the active tab in its own row, whose ink then
@@ -215,7 +211,7 @@ namespace KillerScan.Shell
         /// sizes the device filter for the theme.
         /// 98SE's push buttons draw their bevel on whole device pixels, so a button scaled to a fractional height (23px
         /// at 110% is 25.3) shows 25 rows while its text centers on 25.3, and Scan and Location read a row low. On 98SE the
-        /// scan bar's buttons take the nearest whole height at the app size instead.
+        /// scan bar's buttons fill the caption as the window's own do instead, in whole pixels.
         /// The other themes have no bevel there and keep their 23px.
         /// </summary>
         private void DressScanBarButtons()
@@ -225,7 +221,7 @@ namespace KillerScan.Shell
             foreach (string name in new[] { "ScanBtn", "ScanMenuButton", "LocationButton" })
                 if (_scanWorkspace?.FindName(name) is Control button)
                 {
-                    button.Height = flat ? Math.Round(ScanBarButtonHeight * BarPixels) / BarPixels : ScanBarButtonHeight;
+                    button.Height = flat ? ClassicButtonHeight : ScanBarButtonHeight;
                     labelled.Add(button);
                 }
             // Keep Alive's Start and Stop stretch to the bar's height, 22px on 98SE. Their bevel needs whole device rows as
@@ -238,7 +234,7 @@ namespace KillerScan.Shell
                     button.ClearValue(VerticalAlignmentProperty);
                     if (flat && BarPixels != 1)
                     {
-                        button.Height = Math.Round(ScanBarButtonHeight * BarPixels) / BarPixels;
+                        button.Height = ClassicButtonHeight;
                         button.VerticalAlignment = VerticalAlignment.Center;
                     }
                     labelled.Add(button);
@@ -274,6 +270,10 @@ namespace KillerScan.Shell
 
         // Controls/ScanWorkspace.xaml: the scan bar's buttons.
         private const double ScanBarButtonHeight = 23;
+
+        /// <summary>98SE: the height of a button that fills the title bar, the same as the window's own (KillerUI TitleTabs.ClassicButton).</summary>
+        private double ClassicButtonHeight =>
+            KillerFamily.Windowing.TitleTabs.ClassicButton(_titleBarHeight / BarScale, BarPixels).Height;
 
         /// <summary>
         /// A text label centered in a button's face sits low, because the font's line box carries its leading over the
