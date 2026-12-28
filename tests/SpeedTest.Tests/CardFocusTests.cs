@@ -20,11 +20,13 @@ internal static class CardFocusTests
         foreach (var (key, name, title) in new[] { (Key.F1, "ShortcutsOverlay", "F1"), (Key.F12, "AboutOverlay", "About") })
         {
             var card = (UIElement)window.FindName(name);
-            foreach (var before in new UIElement?[] { null, scan, null })
+            foreach (var before in new UIElement?[] { null, scan, window, null })
             {
-                if (before == null) Keyboard.ClearFocus(); else AppDoors.Focus(before);
+                Keyboard.ClearFocus();
+                if (before == window) { FocusManager.SetFocusedElement(window, null); Keyboard.Focus(window); }
+                else if (before != null) AppDoors.Focus(before);
                 RealAppHost.Pump(200);
-                string had = before == null ? "nothing" : "the Scan button";
+                string had = before == null ? "nothing" : before == window ? "the window" : "the Scan button";
                 AppDoors.Key(window, key);
                 RealAppHost.Pump(600);
                 // On a link, which WPF leaves with the keyboard when it is hidden. A hidden button loses it by itself.
