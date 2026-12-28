@@ -20,6 +20,7 @@ internal static class WindowParts
 {
     internal static void Run()
     {
+        TranslationLoadsWithoutWatchers();
         FadesIn();
         var window = Open(640, 420);
         // Wide enough for both scroll bars.
@@ -48,6 +49,44 @@ internal static class WindowParts
         FailedUpdateIsTold();
         AppImageUpdateIsTold();
         PackageUpdateIsTold();   // the last one, because from then on this program is no longer the one on the disk
+    }
+
+    [System.Runtime.InteropServices.DllImport("libc")] private static extern int inotify_init();
+    [System.Runtime.InteropServices.DllImport("libc")] private static extern int close(int file);
+
+    // --lang-file watches the file for saves. An account that has no file watchers left still gets its translation.
+    private static void TranslationLoadsWithoutWatchers()
+    {
+        string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "killerscan-translation.xaml");
+        System.IO.File.WriteAllText(file, """
+            <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+              <sys:String x:Key="Str_Btn_Cancel">Not now, thanks</sys:String>
+            </ResourceDictionary>
+            """);
+        var taken = new List<int>();
+        string problem = "";
+        bool full = false;
+        try
+        {
+            // Straight from the system, because each of .NET's own brings a thread along and an account may have thousands.
+            while (!full && taken.Count < 100000)
+            {
+                int one = inotify_init();
+                if (one < 0) full = true; else taken.Add(one);
+            }
+            LocaleManager.ExternalFile = file;
+            try { LocaleManager.Initialize(); }
+            catch (Exception error) { problem = error.GetType().Name + ": " + error.Message; }
+        }
+        finally
+        {
+            foreach (int one in taken) close(one);
+        }
+        string shown = Avalonia.Application.Current!.TryFindResource("Str_Btn_Cancel", out object? text) ? text as string ?? "" : "nothing";
+        Program.Check("a translation file loads when no file watchers are left", full && problem == "" && shown == "Not now, thanks", $"all taken {full}, shown \"{shown}\", {problem}");
+        LocaleManager.ExternalFile = null;
+        LocaleManager.Initialize();
+        System.IO.File.Delete(file);
     }
 
     // KillerScan's own dialogs are as much larger as the app is. The kit's checks cover the question box and the file picker.
