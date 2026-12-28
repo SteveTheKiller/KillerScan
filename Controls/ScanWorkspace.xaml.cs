@@ -102,6 +102,7 @@ namespace KillerScan.Controls
             GridFontFamily.AddValueChanged(ResultsGrid, _fitMac);
             GridFontSize.AddValueChanged(ResultsGrid, _fitMac);
             Loaded += (_, _) => FitMacColumn();
+            ResultsGrid.LayoutUpdated += KeepAddressesWhole;
             AddWorkspaceDeviceMenus();
             ServicesGrid.SelectionChanged += (_, _) =>
             {

@@ -36,13 +36,7 @@ public partial class ScanWorkspace
             }
         });
     }
-    /// <summary>A table with too little room takes it from its columns here, down to their smallest width, where Windows keeps an
-    /// Auto column as wide as its text. The address column's smallest width follows its longest address, so none loses its end.</summary>
-    private void KeepAddressesWhole(object? sender, EventArgs e)
-    {
-        if (ColIp.Width is { IsAuto: true, DesiredValue: var wanted } && wanted > ColIp.MinWidth) ColIp.MinWidth = Math.Ceiling(wanted);
-    }
-    private void InitializeLinux() { HookEvents(); ResultsGrid.LayoutUpdated += KeepAddressesWhole; ResultsGrid.GotFocus += EnterGrid; ServicesGrid.GotFocus += EnterGrid; _ = TopologyPanShift; ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); }; }
+    private void InitializeLinux() { HookEvents();ResultsGrid.GotFocus += EnterGrid; ServicesGrid.GotFocus += EnterGrid; _ = TopologyPanShift; ScanMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenScanMenu(); }; }
     private TranslateTransform TopologyPanShift => TopologyZoomHost.Shift;
     private DataGridColumn ColIp => ResultsGrid.Columns[0];
     private DataGridColumn ColHost => ResultsGrid.Columns[1];

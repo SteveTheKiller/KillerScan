@@ -137,6 +137,19 @@ namespace KillerScan.Controls
                 ColMac.Width = new DataGridLength(ColMac.MinWidth);
         }
 
+        /// <summary>
+        /// A table with too little room takes it from its columns, down to their smallest width, and cuts the text in them off.
+        /// The IP and Type columns' smallest width follows their longest text: an address without its last digits is another device's.
+        /// </summary>
+        private void KeepAddressesWhole(object? sender, EventArgs e)
+        {
+            foreach (var column in new DataGridColumn[] { ColIp, ColType })
+            {
+                double wanted = column.Width.IsAuto ? Math.Ceiling(column.Width.DesiredValue) : 0;
+                if (wanted > column.MinWidth) column.MinWidth = wanted;
+            }
+        }
+
         private void SaveColumnLayout()
         {
             try
