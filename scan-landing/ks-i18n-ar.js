@@ -724,7 +724,7 @@ I18N["ar"] = {
  "mcp_nav_processes": "عمليتان",
  "ui_expand_section": "توسيع القسم",
  "ui_more": "المزيد",
- "mcp_page_title": "KillerScan MCP",
+ "mcp_page_title": "KillerScan | MCP",
  "mcp_page_description": "افحص شبكتك المحلية وامسحها من وكيل ذكاء اصطناعي عبر KillerMCP.",
  "mcp_check": "جارٍ التحقق من أحدث إصدار",
  "mcp_version": "الإصدار",

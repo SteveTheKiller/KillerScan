@@ -724,7 +724,7 @@ I18N["ur"] = {
  "mcp_nav_processes": "دو پروسیس",
  "ui_expand_section": "حصہ پھیلائیں",
  "ui_more": "مزید",
- "mcp_page_title": "KillerScan MCP",
+ "mcp_page_title": "KillerScan | MCP",
  "mcp_page_description": "KillerMCP کے ذریعے AI ایجنٹ سے اپنے مقامی نیٹ ورک کا معائنہ اور اسکین کریں۔",
  "mcp_check": "تازہ ترین ریلیز کی جانچ ہو رہی ہے",
  "mcp_version": "ورژن",

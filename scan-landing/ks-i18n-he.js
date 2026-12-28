@@ -724,7 +724,7 @@ I18N["he"] = {
  "mcp_nav_processes": "שני תהליכים",
  "ui_expand_section": "הרחבת הקטע",
  "ui_more": "עוד",
- "mcp_page_title": "KillerScan MCP",
+ "mcp_page_title": "KillerScan | MCP",
  "mcp_page_description": "בדקו וסרקו את הרשת המקומית שלכם מסוכן בינה מלאכותית דרך KillerMCP.",
  "mcp_check": "בודק את הגרסה האחרונה",
  "mcp_version": "גרסה",

@@ -724,7 +724,7 @@ I18N["fa"] = {
  "mcp_nav_processes": "دو فرایند",
  "ui_expand_section": "باز کردن بخش",
  "ui_more": "بیشتر",
- "mcp_page_title": "KillerScan MCP",
+ "mcp_page_title": "KillerScan | MCP",
  "mcp_page_description": "شبکه محلی خود را از یک عامل هوش مصنوعی از راه KillerMCP بررسی و اسکن کنید.",
  "mcp_check": "در حال بررسی آخرین انتشار",
  "mcp_version": "نسخه",

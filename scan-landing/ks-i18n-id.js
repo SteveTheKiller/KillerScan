@@ -724,7 +724,7 @@ I18N["id"] = {
  "mcp_nav_processes": "Dua proses",
  "ui_expand_section": "Perluas bagian",
  "ui_more": "Lainnya",
- "mcp_page_title": "KillerScan MCP",
+ "mcp_page_title": "KillerScan | MCP",
  "mcp_page_description": "Periksa dan pindai jaringan lokal Anda dari agen AI lewat KillerMCP.",
  "mcp_check": "Memeriksa rilis terbaru",
  "mcp_version": "Versi",

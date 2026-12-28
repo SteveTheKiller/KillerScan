@@ -1,5 +1,5 @@
-// KillerScan 2.0.2: what the app is and does on the About page, in every language, and shorter versions of three older
-// texts. The English text is in the pages. Load after ks-i18n-201.js, whose texts these replace.
+// KillerScan 2.0.2: the page titles, what the app is and does on the About page, and shorter versions of three older
+// texts, in every language. The English text is in the pages. Load after ks-i18n-201.js, whose texts these replace.
 (function () {
   var keys = ["app_what", "app_does_ping", "app_does_vendor", "app_does_type", "app_does_random", "app_on_windows", "app_on_linux", "private"];
   var texts = {
@@ -274,9 +274,40 @@
       "Identifikasi vendor dan klasifikasi perangkat berjalan di PC Anda sendiri."
     ]
   };
+  // What stands behind the bar in the page titles: the start page, Help, Technical and About.
+  var titles = {
+    "ru": ["Бесплатный сетевой сканер", "Справка", "Технические сведения", "О программе"],
+    "it": ["Scanner di rete gratuito", "Guida", "Informazioni tecniche", "Informazioni"],
+    "hu": ["Ingyenes hálózati szkenner", "Súgó", "Technikai részletek", "Névjegy"],
+    "pl": ["Bezpłatny skaner sieci", "Pomoc", "Informacje techniczne", "O programie"],
+    "cs": ["Bezplatný síťový skener", "Nápověda", "Technické informace", "O aplikaci"],
+    "es": ["Escáner de red gratuito", "Ayuda", "Información técnica", "Acerca de"],
+    "de": ["Kostenloser Netzwerkscanner", "Hilfe", "Technisch", "Über"],
+    "fr": ["Scanner réseau gratuit", "Aide", "Informations techniques", "À propos"],
+    "tr": ["Ücretsiz ağ tarayıcısı", "Yardım", "Teknik bilgiler", "Hakkında"],
+    "zh": ["免費網路掃描器", "說明", "技術資訊", "關於"],
+    "zh-cn": ["免费网络扫描器", "帮助", "技术信息", "关于"],
+    "bn": ["বিনামূল্যের নেটওয়ার্ক স্ক্যানার", "সহায়তা", "প্রযুক্তিগত তথ্য", "পরিচিতি"],
+    "ja": ["無料ネットワークスキャナー", "ヘルプ", "技術情報", "概要"],
+    "kk": ["Тегін желі сканері", "Анықтама", "Техникалық ақпарат", "Қолданба туралы"],
+    "vi": ["Trình quét mạng miễn phí", "Trợ giúp", "Kỹ thuật", "Giới thiệu"],
+    "uk": ["Безкоштовний мережевий сканер", "Довідка", "Технічні відомості", "Про програму"],
+    "nb": ["Gratis nettverksskanner", "Hjelp", "Teknisk", "Om"],
+    "pt": ["Scanner de rede gratuito", "Ajuda", "Técnico", "Sobre"],
+    "sl": ["Brezplačni omrežni pregledovalnik", "Pomoč", "Tehnične podrobnosti", "O programu"],
+    "sv": ["Gratis nätverksskanner", "Hjälp", "Teknik", "Om"],
+    "ko": ["무료 네트워크 스캐너", "도움말", "기술 정보", "소개"],
+    "ar": ["ماسح شبكة مجاني", "المساعدة", "التفاصيل التقنية", "حول"],
+    "he": ["סורק רשת חינמי", "עזרה", "טכני", "אודות"],
+    "fa": ["اسکنر شبکه رایگان", "راهنما", "فنی", "درباره"],
+    "ur": ["مفت نیٹ ورک اسکینر", "مدد", "تکنیکی", "تعارف"],
+    "hi": ["मुफ़्त नेटवर्क स्कैनर", "सहायता", "तकनीकी", "परिचय"],
+    "id": ["Pemindai jaringan gratis", "Bantuan", "Teknis", "Tentang"]
+  };
   Object.keys(texts).forEach(function (locale) {
     var words = I18N[locale], t = texts[locale];
     if (!words) return;
+    ["index", "help", "technical", "about"].forEach(function (page, i) { words["page_" + page + "_title"] = "KillerScan | " + titles[locale][i]; });
     keys.forEach(function (key, i) { words[key] = t[i]; });
     // The privacy card gets a new first sentence and keeps the rest.
     words.f_private_d = words.private + (locale.indexOf("zh") && locale !== "ja" ? " " : "") + words.f_private_d.replace(/^[^.。।۔]*[.。।۔]\s*/, "");
