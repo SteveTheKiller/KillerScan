@@ -26,6 +26,10 @@ def devices():
         body=body.replace(piece,piece+twin,1); w.hand['twin for services']+=1
     at=body.index('x:Name="ServicesGrid"'); body=body[:at]+body[at:].replace('{StaticResource DeviceTypeCell','{StaticResource ServiceTypeCell')
     body=rows_are(body,'ServicesGrid','ServiceRow')
+    # In WPF the strip over the scroll bar runs under all the titles, so its light line on the left never shows. Here it starts at the bar.
+    first='<Style Selector="^:nth-child(1) /template/ Border#hdrLight">'
+    if body.count(first)!=1: raise SystemExit('translate: the first title\'s light line is not where it was')
+    body=body.replace(first,first.replace('^:nth-child(1) /template/ Border#hdrLight','^:nth-child(1) /template/ Border#hdrLight, ^#PART_TopRightCornerHeader /template/ Border#hdrLight')); w.hand['header corner']+=1
     w.write(p+'.axaml',body); w.hooks(p,'KillerScan.Controls','ScanWorkspace')
 def history():
     p='Controls/HistoryWorkspace'; e=w.begin(p)

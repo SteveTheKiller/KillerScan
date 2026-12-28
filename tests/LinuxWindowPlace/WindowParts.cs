@@ -22,7 +22,14 @@ internal static class WindowParts
     {
         FadesIn();
         var window = Open(640, 420);
+        // Wide enough for both scroll bars.
+        var column = Table(window).Columns.First(one => one.SortMemberPath == "IpSortKey");
+        double narrow = column.MinWidth;
+        column.MinWidth = 400;
+        Program.Wait(300);
         CornerMatchesTheScrollBars(window);
+        ScrollBarsLookAsOnWindows(window);
+        column.MinWidth = narrow;
         FilterSaysWhatItIs(window);
         WheelMovesAsOnWindows(window);
         BlankCellsAreReadAsUnknown(window);
@@ -198,6 +205,79 @@ internal static class WindowParts
         window.TryFindResource("ScrollTrackBrush", window.ActualThemeVariant, out object? track);
         Program.Check("the corner between the scroll bars has their color", corner is { IsEffectivelyVisible: true } && corner.Bounds.Width > 0 && track is IBrush && Same(corner.Fill, (IBrush)track),
             $"it is {corner?.Fill}, the scroll bars {track}, shown {corner?.IsEffectivelyVisible}");
+    }
+
+    // The device table keeps exactly the bar's width for its scroll bar, so the bar stands at the table's edge and the rows run up to
+    // it. In 98SE the arrows are Windows' own: 1, 3 and 5 pixels at 100%, and whole pixels of one color at any other size.
+    private static void ScrollBarsLookAsOnWindows(MainWindow window)
+    {
+        var scale = typeof(MainWindow).GetMethod("ApplyAppScale", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        var before = ThemeManager.Current;
+        foreach (var (theme, width) in new[] { (Theme.SE98, 16), (Theme.Dark, 12), (Theme.Light, 12) })
+        {
+            ThemeManager.Apply(theme);
+            foreach (var (display, size) in new[] { (1.0, 1.0), (1.25, 1.0), (1.5, 1.0), (2.0, 1.0), (1.0, 1.25), (1.5, 1.1) })
+            {
+                window.SetRenderScaling(display);
+                scale.Invoke(window, [size, false]);
+                Program.Wait(500);
+                string at = $"{theme}, {display * 100:0}% display, {size * 100:0}% app size";
+                var table = Table(window);
+                var bar = table.GetVisualDescendants().OfType<ScrollBar>().First(part => part.Name == "PART_VerticalScrollbar");
+                var rows = table.GetVisualDescendants().OfType<Control>().First(part => part.Name == "PART_RowsPresenter");
+                double left = bar.TranslatePoint(new Point(0, 0), table)!.Value.X, right = left + bar.Bounds.Width, end = rows.TranslatePoint(new Point(rows.Bounds.Width, 0), table)!.Value.X;
+                Program.Check($"the table's scroll bar stands at its edge and the rows reach it ({at})",
+                    bar.IsEffectivelyVisible && bar.Bounds.Width == width && Math.Abs(right - table.Bounds.Width) < 0.01 && Math.Abs(end - left) < 0.01,
+                    $"the bar is {bar.Bounds.Width} wide from {left} to {right} of {table.Bounds.Width}, the rows end at {end}");
+                if (theme != Theme.SE98) continue;
+                ArrowsAreSharp(window, table, display * size, at);
+                // The strip over the bar isn't a title of its own, so it has no light line on its left.
+                var light = table.GetVisualDescendants().OfType<Control>().First(part => part.Name == "PART_TopRightCornerHeader")
+                    .GetVisualDescendants().OfType<Border>().First(part => part.Name == "hdrLight");
+                Program.Check($"the header has no light line over the scroll bar ({at})", light.BorderThickness.Left == 0 || light.Margin.Left <= -light.BorderThickness.Left, $"margin {light.Margin}, line {light.BorderThickness}");
+            }
+        }
+        window.SetRenderScaling(1);
+        scale.Invoke(window, [1.0, false]);
+        ThemeManager.Apply(before);
+        Program.Wait(500);
+    }
+
+    private static readonly Dictionary<string, string[]> WindowsArrows = new()
+    {
+        ["up"] = ["5,7", "6,6 6,7 6,8", "7,5 7,6 7,7 7,8 7,9"], ["down"] = ["8,5 8,6 8,7 8,8 8,9", "9,6 9,7 9,8", "10,7"],
+        ["left"] = ["5,8", "6,7 6,8", "7,6 7,7 7,8", "8,7 8,8", "9,8"], ["right"] = ["5,7", "6,7 6,8", "7,7 7,8 7,9", "8,7 8,8", "9,7"],
+    };
+
+    private static unsafe void ArrowsAreSharp(MainWindow window, Control table, double unit, string at)
+    {
+        double display = window.RenderScaling;
+        using var shot = window.CaptureRenderedFrame()!;
+        using var pixels = shot.Lock();
+        Program.Check($"both scroll bars show ({at})", table.GetVisualDescendants().OfType<ScrollBar>().Count(part => part.IsEffectivelyVisible) == 2, "one is missing");
+        foreach (var bar in table.GetVisualDescendants().OfType<ScrollBar>().Where(part => part.IsEffectivelyVisible))
+            foreach (var button in bar.GetVisualDescendants().OfType<RepeatButton>().Where(part => part.Name is "PART_LineUpButton" or "PART_LineDownButton"))
+            {
+                bool first = button.Name == "PART_LineUpButton";
+                string way = bar.Orientation == Avalonia.Layout.Orientation.Vertical ? first ? "up" : "down" : first ? "left" : "right";
+                Point corner = button.TranslatePoint(new Point(0, 0), window)!.Value * display;
+                int x = (int)Math.Round(corner.X), y = (int)Math.Round(corner.Y), side = (int)Math.Round(16 * unit), edge = (int)Math.Ceiling(3 * unit);
+                var rows = new List<string>();
+                var colors = new HashSet<uint>();
+                for (int j = edge; j < side - edge; j++)
+                {
+                    var row = new List<string>();
+                    for (int i = edge; i < side - edge; i++)
+                    {
+                        uint color = *(uint*)(pixels.Address + (y + j) * pixels.RowBytes + (x + i) * 4) & 0xFFFFFF;
+                        colors.Add(color);
+                        if (color != 0xC0C0C0) row.Add($"{j},{i}");
+                    }
+                    if (row.Count > 0) rows.Add(string.Join(" ", row));
+                }
+                if (unit == 1) Program.Check($"the {way} arrow is Windows' own", rows.SequenceEqual(WindowsArrows[way]), string.Join(" | ", rows));
+                Program.Check($"the {way} arrow is sharp ({at})", colors.Count == 2 && rows.Count >= 3 * unit - 0.5, $"{colors.Count} colors, {rows.Count} rows");
+            }
     }
 
     // The empty filter box says what it filters until it's typed in or has the keyboard.
