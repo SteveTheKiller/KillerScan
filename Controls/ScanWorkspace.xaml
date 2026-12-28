@@ -202,6 +202,7 @@
                                 <TextBox x:Name="FilterInput" Background="Transparent" BorderThickness="0"
                                          Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource TextBrush}"
                                          SelectionBrush="{DynamicResource PrimaryBrush}" SelectionOpacity="0.35"
+                                         SelectionTextBrush="{DynamicResource TextBrush}"
                                          FontSize="12" Padding="0,0,8,0" VerticalContentAlignment="Center"
                                          TextChanged="FilterInput_TextChanged"/>
                             </Grid>
