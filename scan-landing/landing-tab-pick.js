@@ -30,12 +30,23 @@
       var room = row - (parseFloat(css.paddingLeft) + parseFloat(css.paddingRight)) * row / (strip.offsetWidth || 1);
       return tabs().reduce(function (sum, t) { return sum + t.getBoundingClientRect().width; }, 0) <= room + 0.5;
     }
+    /* A name too long for the narrowest phones is set smaller, so it still reads whole. */
+    var pen = document.createElement('canvas').getContext('2d');
+    function shrink() {
+      pick.style.fontSize = '';
+      if (pick.hidden || pick.selectedIndex < 0) return;
+      var css = getComputedStyle(pick), room = pick.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      pen.font = css.font;
+      var wide = pen.measureText(pick.options[pick.selectedIndex].text).width;
+      if (room > 0 && wide > room) pick.style.fontSize = Math.max(12, Math.floor(parseFloat(css.fontSize) * room / wide * 10) / 10) + 'px';
+    }
     function choose() {
       var fit = fits(), held = document.activeElement;
-      if (fit === pick.hidden) return;
+      if (fit === pick.hidden) { shrink(); return; }
       var had = held === pick || strip.contains(held);
       pick.hidden = fit;
       strip.classList.toggle('tabs-picked', !fit);
+      shrink();
       /* Turning the phone swaps the two, and the keyboard stays where it was. */
       if (had) (fit ? tabs().filter(open)[0] || strip.children[0] : pick).focus({ preventScroll: true });
     }
@@ -48,6 +59,7 @@
         if (pick.options[i].text !== label) pick.options[i].text = label;
         if (open(t)) pick.selectedIndex = i;
       });
+      shrink();
     }
     sync();
     choose();
