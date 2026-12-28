@@ -1,5 +1,8 @@
 <p align="center">
-  <a href="https://killerscan.net"><img src="docs/wordmark.png" height="180" alt="KillerScan - Free Network Scanner"></a>
+  <a href="https://killerscan.net"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/wordmark-light.png">
+    <img src="docs/wordmark.png" height="180" alt="KillerScan: Free Network Scanner for Field Techs on Windows and Linux">
+  </picture></a>
 </p>
 
 One-click, fast network scanner built for field techs, for Windows and Linux. A single portable EXE on Windows and a native .deb, .rpm, AppImage or .tar.gz on Linux, free and open source under GPLv3.
