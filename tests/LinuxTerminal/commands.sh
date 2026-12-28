@@ -23,7 +23,7 @@ says() {
 
 says 'scan' 'app [scan]'
 says 'scan 10.0.0.0/24 --location "Head office" --quick' 'app [scan] [10.0.0.0/24] [--location] [Head office] [--quick]'
-says 'vendor 94:83:C4:A4:78:82' 'app [vendor] [94:83:C4:A4:78:82]'
+says 'vendor 00:00:5E:00:53:01' 'app [vendor] [00:00:5E:00:53:01]'
 says 'netinfo' 'app [network]'
 says 'locations --json' 'app [locations] [--json]'
 says 'scanhistory 1 --compare' 'app [history] [1] [--compare]'

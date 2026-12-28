@@ -28,7 +28,7 @@ namespace KillerScan.Engine
         public NetworkScanner(IScanDiscovery discovery) => _discovery = discovery ?? throw new ArgumentNullException(nameof(discovery));
         private static readonly SemaphoreSlim NativeMacSlots = new(8);
 
-        // A dead address holds its SendARP call for about 3.7 seconds. Measured on SN02 on a /24 with
+        // A dead address holds its SendARP call for about 3.7 seconds. Measured on a /24 with
         // four live hosts: 64 at a time added 16 seconds to a 6-second quick scan, 256 added 4.
         private static readonly SemaphoreSlim ArpSweepSlots = new(256);
 

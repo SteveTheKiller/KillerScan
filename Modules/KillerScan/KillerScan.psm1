@@ -151,7 +151,7 @@ function ConvertTo-KsDevice {
 .EXAMPLE
     scan
 .EXAMPLE
-    scan 192.168.8.0/24 -Location 'Acme Dental'
+    scan 192.168.50.0/24 -Location 'Acme Dental'
 .EXAMPLE
     scan | Where-Object Type -eq 'Printer' | Format-Table Ip, Hostname, Vendor
 #>
@@ -207,7 +207,7 @@ function scan {
 .SYNOPSIS
     Probe one host in depth and return it as an object.
 .EXAMPLE
-    probe 192.168.8.20
+    probe 192.168.50.20
 #>
 function probe {
     [CmdletBinding()]
@@ -243,7 +243,7 @@ function probe {
 .SYNOPSIS
     Look up the maker of a MAC address, offline, from the database inside the app.
 .EXAMPLE
-    vendor 94:83:C4:A4:78:82
+    vendor DC:A6:32:12:34:56
 .EXAMPLE
     scan | ForEach-Object { vendor $_.Mac }
 #>
@@ -398,7 +398,7 @@ function scanhistory {
     Named pinghost so the Windows ping command keeps its name. A host that never
     answers is a result with Received 0, not an error.
 .EXAMPLE
-    pinghost 192.168.8.1 -Count 10
+    pinghost 192.168.50.1 -Count 10
 #>
 function pinghost {
     [CmdletBinding()]
@@ -444,7 +444,7 @@ function trace {
 .SYNOPSIS
     Check one host's reverse DNS, ping, route and TCP ports.
 .EXAMPLE
-    diagnose 192.168.8.20 -Ports 22, 80, 443
+    diagnose 192.168.50.20 -Ports 22, 80, 443
 #>
 function diagnose {
     [CmdletBinding()]
@@ -467,9 +467,9 @@ function diagnose {
 .SYNOPSIS
     Sample availability and latency for up to 16 hosts over several rounds.
 .EXAMPLE
-    watch 192.168.8.1, 192.168.8.20 -Count 6 -Interval 2
+    watch 192.168.50.1, 192.168.50.20 -Count 6 -Interval 2
 .EXAMPLE
-    (watch 192.168.8.1 -Count 60 -MaxSeconds 30).samples | Group-Object Success
+    (watch 192.168.50.1 -Count 60 -MaxSeconds 30).samples | Group-Object Success
 #>
 function watch {
     [CmdletBinding()]

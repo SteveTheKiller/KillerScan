@@ -24,22 +24,22 @@ Assert-Color 'Reply from 1.1.1.1: bytes=32 time=12ms TTL=54' '1.1.1.1' 36
 Assert-Color 'Reply from ::1: time<1ms' '::1' 36
 Assert-Color 'Reply from 1.1.1.1: bytes=32 time=12ms TTL=54' 'Reply' 32
 Assert-Color 'Request timed out.' 'Request' 31
-Assert-Color '  1   12 ms   13 ms   11 ms  router.example [192.168.8.1]' '12 ms' 33
+Assert-Color '  1   12 ms   13 ms   11 ms  router.example [192.0.2.1]' '12 ms' 33
 Assert-Color '  2    *     *     *     Request timed out.' '*' 31
-Assert-Color '  0/ 100 =  0%   1/ 100 =  1%  192.168.8.1' '1%' 31
+Assert-Color '  0/ 100 =  0%   1/ 100 =  1%  192.0.2.1' '1%' 31
 Assert-Color 'Packets: Lost = 0 (0% loss)' '0%' 32
 Assert-Color '*** server cannot find missing.example: NXDOMAIN' 'NXDOMAIN' 31
 Assert-Color 'Address:  2001:db8::1' '2001:db8::1' 36
 Assert-Color 'IPv6 Address. . . : fe80::1234%19' 'fe80::1234%19' 36
-Assert-Color '  192.168.8.1  94-83-c4-a4-78-82  dynamic' '94-83-c4-a4-78-82' 33
-Assert-Color '  192.168.8.1  94:83:c4:a4:78:82  Stale' '94:83:c4:a4:78:82' 33
-Assert-Color ' TCP  192.168.8.10:54321  1.1.1.1:443  ESTABLISHED' '443' 32
-Assert-Color ' TCP  192.168.8.10:54321  1.1.1.1:443  ESTABLISHED' 'ESTABLISHED' 0
+Assert-Color '  192.0.2.1  00-00-5e-00-53-01  dynamic' '00-00-5e-00-53-01' 33
+Assert-Color '  192.0.2.1  00:00:5e:00:53:01  Stale' '00:00:5e:00:53:01' 33
+Assert-Color ' TCP  192.0.2.10:54321  1.1.1.1:443  ESTABLISHED' '443' 32
+Assert-Color ' TCP  192.0.2.10:54321  1.1.1.1:443  ESTABLISHED' 'ESTABLISHED' 0
 Assert-Color ' TCP  [::]:443  [::]:0  LISTENING' '443' 32
 Assert-Color ' RemotePort : 443' '443' 32
 Assert-Color ' TcpTestSucceeded : True' 'True' 32
 Assert-Color ' PingSucceeded : False' 'False' 31
-Assert-Color '   0.0.0.0          0.0.0.0       192.168.8.1    192.168.8.10    25' '192.168.8.1' 36
+Assert-Color '   0.0.0.0          0.0.0.0       192.0.2.1    192.0.2.10    25' '192.0.2.1' 36
 Assert-Color '::/0  fe80::1  25' '::' 36
 $state = @{}
 $null = Format-KillerScanNetworkLine 'LocalAddress LocalPort RemoteAddress RemotePort State' $state
@@ -79,7 +79,7 @@ foreach ($typeName in @('Microsoft.DnsClient.Commands.DnsRecord_A',
     'Microsoft.Management.Infrastructure.CimInstance#ROOT/StandardCimv2/MSFT_NetNeighbor',
     'Microsoft.Management.Infrastructure.CimInstance#ROOT/StandardCimv2/MSFT_NetRoute',
     'TestNetConnectionResult')) {
-    $record = [pscustomobject]@{ IPAddress = '192.168.8.1'; RemotePort = 443; TcpTestSucceeded = $true }
+    $record = [pscustomobject]@{ IPAddress = '192.0.2.1'; RemotePort = 443; TcpTestSucceeded = $true }
     $record.PSTypeNames.Insert(0, $typeName)
     $global:ksColorCalls = 0
     $record | Out-Default
@@ -105,10 +105,10 @@ if ($EvidencePath) {
         'Request timed out.',
         'Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),',
         '', 'tracert 1.1.1.1',
-        '  1   12 ms   13 ms   11 ms  router.example [192.168.8.1]',
+        '  1   12 ms   13 ms   11 ms  router.example [192.0.2.1]',
         '  2    *     *     *     Request timed out.',
-        '', 'arp -a', '  192.168.8.1    94-83-c4-a4-78-82    dynamic',
-        '', 'netstat -n', ' TCP  192.168.8.10:54321  1.1.1.1:443  ESTABLISHED',
+        '', 'arp -a', '  192.0.2.1    00-00-5e-00-53-01    dynamic',
+        '', 'netstat -n', ' TCP  192.0.2.10:54321  1.1.1.1:443  ESTABLISHED',
         '', 'Test-NetConnection', ' RemoteAddress    : 1.1.1.1',
         ' RemotePort       : 443', ' TcpTestSucceeded : True'
     )

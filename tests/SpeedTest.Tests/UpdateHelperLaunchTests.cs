@@ -80,7 +80,7 @@ internal static class UpdateHelperLaunchTests
     }
 
     // The cases above record the relaunch instead of running it, and only a real one proves Windows
-    // accepts the token, so this needs an elevated process on the signed-in desktop (SN02, not CI).
+    // accepts the token, so this needs an elevated process on the signed-in desktop, which CI has not.
     private static void ElevatedRelaunch(string root, byte[] standIn)
     {
         using var self = Process.GetCurrentProcess();

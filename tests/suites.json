@@ -10,7 +10,7 @@
       "--http-large-pages", "--port-check-cancellation", "--switch-map"
     ],
     "excluded": {
-      "--linux-lan": "Needs the network linux-lan.sh builds on a Linux host; run it on SN03 or SN04."
+      "--linux-lan": "Needs the network linux-lan.sh builds; run it as root on a Linux test machine."
     }
   },
   "app": {

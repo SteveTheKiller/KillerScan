@@ -102,8 +102,8 @@ internal static class AccessTests
             "Unknown schemes, bad ports and names are refused.");
 
         // A bound scan reads its adapter's table with arp -a -N, which adds an Interface header.
-        var perAdapter = ArpOutput.Parse("\r\nInterface: 192.168.8.10 --- 0x15\r\n  Internet Address      Physical Address      Type\r\n  192.168.8.1           94-83-c4-a4-78-82     dynamic\r\n");
-        Require(perAdapter.Count == 1 && perAdapter["192.168.8.1"] == "94:83:C4:A4:78:82", "A single adapter's ARP table parses like the full one.");
+        var perAdapter = ArpOutput.Parse("\r\nInterface: 192.0.2.10 --- 0x15\r\n  Internet Address      Physical Address      Type\r\n  192.0.2.1           00-00-5e-00-53-01     dynamic\r\n");
+        Require(perAdapter.Count == 1 && perAdapter["192.0.2.1"] == "00:00:5E:00:53:01", "A single adapter's ARP table parses like the full one.");
 
         // arp.exe is named by its System32 path, so a copy beside a portable exe is never started.
 #if NET

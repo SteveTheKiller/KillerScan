@@ -109,7 +109,7 @@ internal static class UpdateTrustRegressionTests
         foreach (var (first, retry, trusted) in new[]
         {
             // 0x800B010E is what an unreachable revocation server returns when Windows' offline-OK
-            // policy is off (measured on SN02, 2026-11-05); a revoked certificate is never retried.
+            // policy is off (measured); a revoked certificate is never retried.
             (0u, 0u, true), (0x80092013u, 0u, true), (0x80092013u, 0x800B0101u, false),
             (0x800B010Eu, 0u, true), (0x800B010Eu, 0x800B0101u, false),
             (0x800B010Cu, 0u, false), (0x80096010u, 0u, false)
