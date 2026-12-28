@@ -650,6 +650,8 @@ namespace KillerScan.Controls
             Px(face, left + 2 * line, top, right - 2 * line, top + line);
             Px(face, left + line, top + line, right - line, top + 2 * line);
             Px(face, left, top + 2 * line, right, foot);
+            // The page's own lines aren't on whole pixels at an uneven app size, and what they leave in the last one would show as a line under the tab.
+            if (open && joins && FootEdge is not null) Px(face, left + 2 * line, foot, right - 2 * line, Math.Ceiling(Math.Round(pageTop + 2 * unit, 2)));
 
             Px(light, left + 2 * line, top, right - 2 * line, top + line);              // top, outer
             Px(light, left + line, top + line, left + 2 * line, top + 2 * line);        // left corner
