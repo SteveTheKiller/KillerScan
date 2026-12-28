@@ -37,6 +37,7 @@ internal static class WindowParts
         SwitchComesBeforeDismiss(window);
         MenuKeysOpenTheCard(window);
         DialogsFollowTheAppSize(window);
+        SelectedWordsCanBeRead(window);
         Close(window);
         ClosedWindowKeepsItsPlace();
         EdgesSizeTheWindow();
@@ -87,6 +88,49 @@ internal static class WindowParts
         LocaleManager.ExternalFile = null;
         LocaleManager.Initialize();
         System.IO.File.Delete(file);
+    }
+
+    // In the picture the window draws, for the filter, which fills a selection in its own strength.
+    private static unsafe void SelectedWordsCanBeRead(MainWindow window)
+    {
+        var page = Page(window);
+        var box = page.FindControl<TextBox>("FilterInput")!;
+        var before = ThemeManager.Current;
+        var wrong = new List<string>();
+        // Large, so a letter's strokes have pixels of their full color.
+        window.ApplyAppScale(2);
+        foreach (Theme theme in Enum.GetValues<Theme>())
+        {
+            ThemeManager.Apply(theme);
+            page.FocusFilter();
+            Until(() => { box.Focus(); return box.IsKeyboardFocusWithin; });
+            box.Text = "HH";
+            box.SelectAll();
+            Program.Wait(300);
+            var words = box.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.TextPresenter>().First();
+            var area = new Rect(0, 0, words.TextLayout.WidthIncludingTrailingWhitespace, words.TextLayout.Height)
+                .TransformToAABB(words.TransformToVisual(window)!.Value).Deflate(3);
+            using var shot = window.CaptureRenderedFrame()!;
+            if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is { Length: > 0 } folder)
+                shot.Save(System.IO.Path.Combine(folder, $"selected-linux-{theme}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+            using var pixels = shot.Lock();
+            bool red = pixels.Format == Avalonia.Platform.PixelFormat.Rgba8888;
+            var colors = new Dictionary<Color, int>();
+            for (int y = (int)area.Top; y < area.Bottom; y++)
+                for (int x = (int)area.Left; x < area.Right; x++)
+                {
+                    byte* at = (byte*)pixels.Address + y * pixels.RowBytes + x * 4;
+                    var color = Color.FromRgb(at[red ? 0 : 2], at[1], at[red ? 2 : 0]);
+                    colors[color] = colors.GetValueOrDefault(color) + 1;
+                }
+            var fill = colors.MaxBy(one => one.Value).Key;
+            double best = colors.Where(one => one.Value >= 8).Max(one => ColorContrast.Contrast(one.Key, fill));
+            if (best < 4.5) wrong.Add($"{theme} {best:F1}:1 on {fill}");
+        }
+        Program.Check("selected words in the filter can be read in every theme", wrong.Count == 0, string.Join(", ", wrong));
+        page.ClearFilter();
+        ThemeManager.Apply(before);
+        window.ApplyAppScale(1);
     }
 
     // KillerScan's own dialogs are as much larger as the app is. The kit's checks cover the question box and the file picker.
