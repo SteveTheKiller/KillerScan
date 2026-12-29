@@ -142,6 +142,11 @@ namespace KillerFamily.Controls
         /// <summary>Copy a link: the Copy icon's two pages with a chain in front. On 16 of the screen's pixels or fewer the chain
         /// would be a smudge, so there it is the two pages alone.</summary>
         CopyLink,
+        // The next two are 26 and 23 wide where the others are 16, or the sign behind the arrow would be too small to know.
+        /// <summary>Make it Markdown: an arrow to the Markdown mark, an M with an arrow down.</summary>
+        ToMarkdown,
+        /// <summary>Make it formatted text: an arrow to an underlined letter.</summary>
+        ToRichText,
     }
 
     /// <summary>One chip or segment on a card row. On is its current state.</summary>
@@ -191,7 +196,8 @@ namespace KillerFamily.Controls
         public DrawnIcon(IconDrawing drawing, double size = 16)
         {
             _drawing = drawing;
-            Width = Height = size;
+            Height = size;
+            Width = drawing switch { IconDrawing.ToMarkdown => size * 26 / 16, IconDrawing.ToRichText => size * 23 / 16, _ => size };
             IsHitTestVisible = false;
             // A mirrored card would turn the picture and its mirror image around.
             FlowDirection = FlowDirection.LeftToRight;
@@ -227,7 +233,7 @@ namespace KillerFamily.Controls
         {
             _drawn = At();
             var (x, y, pixels) = _drawn;
-            double unit = pixels * Width / 16;   // a sixteenth of the icon, in the screen's pixels
+            double unit = pixels * Height / 16;  // a sixteenth of the icon, in the screen's pixels
             if (_drawing == IconDrawing.None || BorderBrush is not { } ink || !(unit > 0)) return;
             int Whole(double units) => Math.Max(1, (int)Math.Floor(units * unit + 0.501));
             // At 100% a half is 6 by 11 and stands 1 from the mirror, which is 1 thick and 2 longer than it at both ends.
@@ -433,6 +439,38 @@ namespace KillerFamily.Controls
                         double middle = far / 2.0;
                         Layer(() => Figure(turn(middle, 0), turn(middle + arm, arm), turn(middle + arm - root, arm + root), turn(middle, 2 * root), turn(middle - arm + root, arm + root), turn(middle - arm, arm)));
                         Layer(() => Figure(turn(shaft, line), turn(shaft + line, line), turn(shaft + line, foot), turn(shaft, foot)));
+                    }
+                }
+                else if (_drawing is IconDrawing.ToMarkdown or IconDrawing.ToRichText)
+                {
+                    // Two strokes that meet in a point, at a right angle. Way is where the point looks: right or down.
+                    double root = Math.Sqrt(0.5) * line;
+                    void Head(Func<double, double, Point> way, double tip, double middle, double arm) =>
+                        Layer(() => Figure(way(tip, middle), way(tip - arm, middle + arm), way(tip - arm - root, middle + arm - root), way(tip - 2 * root, middle), way(tip - arm - root, middle - arm + root), way(tip - arm, middle - arm)));
+                    int roof = Whole(3), foot = Whole(13), shaft = (roof + foot - line) / 2, tip = Whole(7);
+                    Layer(() => Block(0, shaft, tip - line, line));
+                    Head((a, b) => At(a, b), tip, shaft + line / 2.0, 3 * unit);
+                    if (_drawing == IconDrawing.ToMarkdown)
+                    {
+                        // The M: two posts, and between them a stroke down and one up again.
+                        int near = Whole(10), far = Whole(18), post = Whole(22);
+                        double middle = (near + far) / 2.0, low = Whole(9), steep = (low - roof) / (middle - near), thick = Math.Sqrt(1 + steep * steep) * line;
+                        Layer(() => Block(near, roof, line, foot - roof));
+                        Layer(() => Block(far - line, roof, line, foot - roof));
+                        Layer(() => Figure(At(near, roof), At(near + thick / steep, roof), At(middle, low - thick), At(far - thick / steep, roof), At(far, roof), At(middle, low)));
+                        Layer(() => Block(post, roof, line, foot - roof - line));
+                        Head((a, b) => At(b, a), foot, post + line / 2.0, 3 * unit);
+                    }
+                    else
+                    {
+                        // The A: two strokes with a bar, over a line.
+                        int near = Whole(12), far = Whole(23), head = Whole(1), end = Whole(12), bar = Whole(8), under = Whole(14);
+                        // Lean is how far a stroke goes out for each step down, and wider is how wide it is across.
+                        double middle = (near + far) / 2.0, wider = 1.13 * line, half = wider / 2, lean = (middle - near - half) / (end - head);
+                        Layer(() => Figure(At(near, end), At(middle - half, head), At(middle + half, head), At(far, end), At(far - wider, end), At(middle, head + half / lean), At(near + wider, end)));
+                        double reach = (bar - head) * lean;   // to the middle of each stroke, so the bar ends inside it
+                        Layer(() => Block(middle - reach, bar, 2 * reach, line));
+                        Layer(() => Block(near, under, far - near, line));
                     }
                 }
                 else if (_drawing == IconDrawing.ResizeArrow)
