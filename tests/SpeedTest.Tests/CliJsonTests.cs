@@ -63,15 +63,26 @@ internal static class CliJsonTests
         var text = Call(CliRunner.RunVendor, known);
         if (text.Code != 0 || text.Out.Trim() != expected) throw new Exception("vendor text output changed: " + text.Out);
 
-        string unknown = "02:00:5E:00:00:01";
-        if (OuiLookup.GetVendor(unknown).Length != 0) throw new Exception("Pick another unlisted prefix for the test.");
-        var (missCode, missJson, _) = Call(CliRunner.RunVendor, unknown, "/json");
-        using (var doc = JsonDocument.Parse(missJson))
+        // Unlisted, the second one a group address, which no device picks for itself.
+        foreach (string unknown in new[] { "9C:FF:FF:00:00:01", "07:FF:FF:00:00:01" })
         {
-            var root = doc.RootElement;
-            if (missCode != 3 || root.GetProperty("vendor").GetString() != "" || root.GetProperty("known").GetBoolean())
+            if (OuiLookup.GetVendor(unknown).Length != 0) throw new Exception("Pick another unlisted prefix for the test.");
+            var (missCode, missJson, _) = Call(CliRunner.RunVendor, unknown, "/json");
+            if (missCode != 3 || missJson != "{\"mac\":\"" + unknown + "\",\"vendor\":\"\",\"known\":false}")
                 throw new Exception("vendor /json for an unlisted prefix keeps exit 3: exit " + missCode + ", " + missJson);
+            var missText = Call(CliRunner.RunVendor, unknown);
+            if (missText.Code != 3 || missText.Out != "Unknown") throw new Exception("vendor text for an unlisted prefix changed: " + missText.Out);
         }
+
+        // A made-up address, as phones use, is named the way a scan names it. It still has no known maker.
+        string random = "02:00:5E:00:00:01";
+        var (randomCode, randomJson, _) = Call(CliRunner.RunVendor, "02005e000001", "/json");
+        if (randomCode != 3 || randomJson != "{\"mac\":\"" + random + "\",\"vendor\":\"(Randomized)\",\"known\":false}")
+            throw new Exception("vendor /json names a randomized address: exit " + randomCode + ", " + randomJson);
+        var randomText = Call(CliRunner.RunVendor, random);
+        if (randomText.Code != 3 || randomText.Out != "(Randomized)") throw new Exception("vendor text names a randomized address: " + randomText.Out);
+        // Old makers with such a prefix of their own keep their name.
+        if (!Call(CliRunner.RunVendor, "02:60:8C:00:00:01").Out.StartsWith("3Com", StringComparison.Ordinal)) throw new Exception("vendor lost a listed maker.");
         if (Call(CliRunner.RunVendor, "zz", "/json").Code != 2) throw new Exception("vendor /json still rejects a bad MAC.");
     }
 

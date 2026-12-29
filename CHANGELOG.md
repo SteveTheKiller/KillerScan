@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.0.3] - Unreleased
 
+### Fixed
+- `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
+
 ## [2.0.2] - 2026-12-28
 
 2.0.2 keeps responding after a dialog opens on Linux with Wayland, shows whole IP addresses in the device table, and has the Orca screen reader speak KillerScan's messages.

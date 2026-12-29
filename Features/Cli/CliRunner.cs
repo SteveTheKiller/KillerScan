@@ -419,13 +419,16 @@ namespace KillerScan.Features.Cli
             if (normalized.Length != 12) return Usage(err, "the MAC address must contain 12 hex digits.");
             OuiLookup.Load();
             string vendor = OuiLookup.GetVendor(positionals[0]);
+            bool known = vendor.Length > 0;
+            // An address a device made up for itself has no maker, and a scan says so. Group addresses are nobody's.
+            if (!known && (Convert.ToByte(normalized.Substring(0, 2), 16) & 0x03) == 0x02) vendor = NetworkScanner.VendorRandomized;
             if (Has(options, "/json", "--json"))
             {
                 string mac = string.Join(":", Enumerable.Range(0, 6).Select(i => normalized.Substring(i * 2, 2).ToUpperInvariant()));
-                @out.WriteLine(CliReports.OnOneLine(new VendorReport(mac, vendor, Known: vendor.Length > 0)));
+                @out.WriteLine(CliReports.OnOneLine(new VendorReport(mac, vendor, known)));
             }
             else @out.WriteLine(vendor.Length == 0 ? "Unknown" : TerminalText.Escape(vendor));
-            return vendor.Length == 0 ? 3 : 0;
+            return known ? 0 : 3;
         }
 
         /// <summary>A saved run and the Location it came from, for the history command.</summary>
