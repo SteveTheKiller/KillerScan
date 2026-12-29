@@ -5,28 +5,47 @@
   </picture></a>
 </p>
 
-Free and open-source network scanner for field techs, for Windows and Linux.
+KillerScan is a free, open-source network scanner for Windows and Linux. It's built for field techs who walk onto a network they've never seen and need to know what's on it.
 
-[Website](https://killerscan.net) · [Help](https://killerscan.net/help) · [Changelog](CHANGELOG.md) · [Engine](Engine/README.md) · [Contributing](CONTRIBUTING.md)
-
-<p align="center">
-  <a href="scan-landing/screenshots/2.0-01-black-devices.png"><img src="scan-landing/screenshots/2.0-01-black-devices.png" width="80%" alt="KillerScan's device list on Windows in the Black theme with an Orange accent and a printer selected"></a>
-</p>
+<table>
+<tr>
+<td width="50%"><img src="scan-landing/screenshots/2.0-01-black-devices.png" alt="KillerScan's device list on Windows in the Black theme with an Orange accent and a printer selected"><br><sub>The device list on Windows in the Black theme, with a printer selected.</sub></td>
+<td width="50%"><img src="scan-landing/screenshots/2.0-linux-01-delirium-topology.png" alt="KillerScan network topology on Linux in the Delirium theme"><br><sub>Topology on Linux in the Delirium theme, with larger boxes and the tabs along the bottom.</sub></td>
+</tr>
+</table>
 
 ## Features
 
-- Find every device that answers, including ones that ignore ping
-- See each device's vendor, type, and open ports
-- Keep scans, names, and history for each customer site
-- Compare scans and spot new devices
-- Map the network and export the map
-- Watch up to 16 devices with Keep Alive
-- Run scans from the command line with JSON output
-- 14 themes and 28 languages
+- Find the devices on a network, including ones that ignore ping
+- Scan several subnets, hosts, and ranges at once
+- Tell routers, printers, cameras, NAS boxes, phones, and more apart
+- Spot Chromecasts, Sonos, and AirPlay devices by what they announce
+- Look up the maker of every device from the full IEEE lists, offline
+- Read web page titles, SSH banners, certificates, NetBIOS, and SNMP
+- Dig further into one device or all of them with Deep Scan
+- Choose which checks a scan runs
+- Keep scans, device names, approvals, and history for each customer site
+- Compare a scan with earlier ones and flag devices that are new
+- See every open port on the network in one list
+- Map the network and save it as a PNG, JPG, or HTML page
+- Watch up to 16 devices with Keep Alive and see when they drop
+- Diagnose a device with ping, traceroute, DNS, and port checks
+- Work in a built-in terminal: PowerShell on Windows, bash on Linux
+- Open SSH to a device from its right-click card
+- Test your internet speed
+- Save reports as HTML pages that open offline
+- Use it from the command line, with JSON and exit codes for scripts and RMM
+- Let an AI agent scan for you through KillerMCP
+- Run it portable, or install it for yourself or everyone on the PC
+- Put the tabs on top, at the bottom, or in the title bar
+- Hide the sidebar's icons until the mouse comes near
+- Hear its messages through a screen reader, on Windows and Linux
+- Press F1 for a map of every keyboard shortcut
+- 14 themes, 28 languages, and app sizes from 70% to 250%
 
 ## Install
 
-**Windows 10 or 11, x64**
+**Windows 10 or 11:** get it from [killerscan.net](https://killerscan.net), the [Microsoft Store](https://apps.microsoft.com/detail/XPDCGDNQ2VX925), or a terminal:
 
 ```powershell
 winget install killerscan
@@ -36,14 +55,10 @@ winget install killerscan
 choco install killerscan
 ```
 
-Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/XPDCGDNQ2VX925) or the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest).
+**Linux:** install it with [KillerSetup](https://killertools.net/setup#linux), or download the .deb, .rpm, AppImage, or .tar.gz from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest).
 
-**Linux, 64-bit**
-
-[Install it with KillerSetup](https://killertools.net/setup#linux), or download the `.deb`, `.rpm`, AppImage, or `.tar.gz` from the [latest release](https://github.com/SteveTheKiller/KillerScan/releases/latest).
+The [user guide](https://killerscan.net/help) covers everything else. To build KillerScan or help out, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[GPLv3](LICENSE), and [MPL 2.0](Engine/LICENSE) for the engine · [Source of this release](https://github.com/SteveTheKiller/KillerScan/releases/download/v2.0.2/KillerScan-2.0.2-src.zip)
-
-Part of [killertools.net](https://killertools.net).
+KillerScan is licensed under the [GPLv3](LICENSE), and its scanning engine under the [MPL 2.0](Engine/LICENSE). Here's the [source code of this release](https://github.com/SteveTheKiller/KillerScan/releases/download/v2.0.2/KillerScan-2.0.2-src.zip).

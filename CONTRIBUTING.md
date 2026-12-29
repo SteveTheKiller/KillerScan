@@ -26,6 +26,16 @@ Preserve behavior outside the approved scope. Reuse the existing architecture, c
 
 Do not bump versions, change release dates, prepare packages, or rewrite release notes unless the contribution is specifically approved release work. Ask which branch to target before starting an approved feature.
 
+## Build from source
+
+```powershell
+git clone https://github.com/SteveTheKiller/KillerScan.git
+cd KillerScan
+dotnet publish KillerScan.csproj -c Release
+```
+
+You need the .NET 10 SDK or later. The app lands in `bin/Release/net48/publish/`. Speed-test internals and tests are in [docs/speed-test.md](docs/speed-test.md). To add or improve a language, see [TRANSLATING.md](TRANSLATING.md).
+
 ## Testing
 
 Follow the repository's build and test instructions. Add a focused regression test for a reproducible bug when there is a useful test boundary.
