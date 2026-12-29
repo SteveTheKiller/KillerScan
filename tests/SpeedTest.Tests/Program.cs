@@ -132,6 +132,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--selected-words", "--demo" })) { RealAppHost.Run(SelectedWordsTests.Run, minutes: 5); return 0; }
             if (args.SequenceEqual(new[] { "--card-focus", "--demo" })) { RealAppHost.Run(CardFocusTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--keyboard-map", "--demo" })) { RealAppHost.Run(KeyboardMapTests.Run, minutes: 3); return 0; }
+            if (args.SequenceEqual(new[] { "--shortcut-list", "--demo" })) { RealAppHost.Run(ShortcutListTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--classic-bar", "--demo" })) { RealAppHost.Run(ClassicBarTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--address-column", "--demo" })) { RealAppHost.Run(AddressColumnTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--dialog-size", "--demo" })) { RealAppHost.Run(DialogAppSizeTests.Run, minutes: 6); return 0; }
