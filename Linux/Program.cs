@@ -202,11 +202,10 @@ static class Program
             .LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
         if (OperatingSystem.IsLinux())
-#pragma warning disable AVALONIA_WAYLAND_FORCE_CSD   // Avalonia may still rename it. A build with a newer Avalonia says so.
+            // Avalonia calls ForceDrawnDecorations experimental, so this shows a warning. Nothing else has the app draw its own title bar.
             app = App.OnWayland
                 ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
-#pragma warning restore AVALONIA_WAYLAND_FORCE_CSD
         app.StartWithClassicDesktopLifetime(args);
     }
 }
