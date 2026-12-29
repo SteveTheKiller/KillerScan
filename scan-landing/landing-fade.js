@@ -1,0 +1,49 @@
+/* The page fades out toward the lower edge of its pane and comes up out of the fade as you scroll (family
+   copy, keep every site's file identical). Load it at the end of body, on every page with a .content pane.
+   The fade is a strip of the pane's own background, grain and Trash Polka ink included, laid over the lower
+   edge, so the pane, its corners and its scrollbar stay as they are and scrolling repaints nothing. It gets
+   shorter over the last stretch and is gone at the end of the page. Without this script there is no fade, and
+   none for somebody who has asked for less motion. */
+(function () {
+  var pane = document.querySelector('.content'), scroller = pane && pane.querySelector('.content-scroll');
+  if (!scroller) return;
+  /* Phones scroll the whole window instead of the pane, and an iPhone can't hold a background still there,
+     so Trash Polka's ink would show a seam. */
+  var css = document.createElement('style');
+  css.textContent =
+    '.content.fades::after { content: ""; position: absolute; z-index: 20; bottom: 0; inset-inline: 0 var(--fade-bar, 0px); height: var(--fade, 0px); pointer-events: none;' +
+    ' background: inherit; border: 0; border-radius: 0; box-shadow: none; animation: none;' +
+    ' -webkit-mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, .74) 25%, rgba(0, 0, 0, .4) 52%, rgba(0, 0, 0, .13) 78%, transparent); mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, .74) 25%, rgba(0, 0, 0, .4) 52%, rgba(0, 0, 0, .13) 78%, transparent); }' +
+    '.content.fades .content-scroll { scroll-padding-bottom: 130px; }' +
+    '@media (max-width: 765px) { html:has(.content.fades) { scroll-padding-bottom: 110px; }' +
+    ' .content.fades::after { display: block; position: sticky; inset-inline: auto; margin-top: calc(-1 * var(--fade, 0px)); }' +
+    ' @supports (-webkit-touch-callout: none) { html[data-theme="trashpolka"] .content.fades::after { display: none; } } }' +
+    '@media print, (forced-colors: active), (prefers-reduced-motion: reduce) { .content.fades::after { display: none; } }';
+  document.head.appendChild(css);
+
+  var phone = window.matchMedia('(max-width: 765px)'), tall = -1, bar = -1, asked = false;
+  function measure() {
+    asked = false;
+    var left, full = phone.matches ? 90 : 120;
+    if (phone.matches) left = pane.getBoundingClientRect().bottom - window.innerHeight;
+    else left = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    /* Half a pixel can be left over at the very end. */
+    var now = left < 1.5 ? 0 : Math.min(full, Math.round(left)), wide = phone.matches ? 0 : scroller.offsetWidth - scroller.clientWidth;
+    if (now !== tall) { tall = now; pane.style.setProperty('--fade', now + 'px'); }
+    if (wide !== bar) { bar = wide; pane.style.setProperty('--fade-bar', wide + 'px'); }
+  }
+  function ask() { if (!asked) { asked = true; requestAnimationFrame(measure); } }
+  scroller.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  /* Tab brings what it reaches up out of the fade. Firefox leaves a half visible picture where it is. */
+  scroller.addEventListener('focusin', function (e) {
+    if (e.target !== scroller && e.target.matches(':focus-visible')) requestAnimationFrame(function () { e.target.scrollIntoView({ block: 'nearest' }); });
+  });
+  /* Another tab, language or opened topic changes how much is left to scroll. */
+  var sized = new ResizeObserver(ask);
+  sized.observe(scroller);
+  [].forEach.call(scroller.children, function (part) { sized.observe(part); });
+  measure();
+  pane.classList.add('fades');
+}());
