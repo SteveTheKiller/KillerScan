@@ -442,11 +442,17 @@ namespace KillerScan.Controls
             return [new CustomPopupPlacement(new Point(ScreenX(x, popupSize.Width, root), y), PopupPrimaryAxis.None)];
         }
 
-        // The FlyoutCard halo for the fixed placements below, which measure against the pane.
-        private static Thickness FlyoutCardHalo() => new Border
+        // The FlyoutCard halo for the fixed placements below, which measure against the pane. It is as large as the menu is drawn.
+        private static Thickness FlyoutCardHalo(ContextMenu menu)
         {
-            Style = Application.Current?.TryFindResource("FlyoutCard") as Style
-        }.Margin;
+            Thickness halo = new Border { Style = Application.Current?.TryFindResource("FlyoutCard") as Style }.Margin;
+#if NET48 || WINDOWS
+            double scale = menu.LayoutTransform is ScaleTransform drawn ? drawn.ScaleX : 1;
+#else
+            double scale = Avalonia.Controls.TopLevel.GetTopLevel(menu) is PopupRoot { Transform: ScaleTransform drawn } ? drawn.ScaleX : 1;
+#endif
+            return new Thickness(halo.Left * scale, halo.Top * scale, halo.Right * scale, halo.Bottom * scale);
+        }
 
         /// <summary>The pane's top-left corner, with no inset (Killendar's export scope popup).</summary>
         internal static void AttachTopLeft(Popup popup)
@@ -467,7 +473,7 @@ namespace KillerScan.Controls
             menu.VerticalOffset = 0;
             menu.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
             {
-                var halo = FlyoutCardHalo();
+                var halo = FlyoutCardHalo(menu);
                 return [new CustomPopupPlacement(new Point(
                     ScreenX(targetSize.Width - popupSize.Width + halo.Right - Inset, popupSize.Width, menu.PlacementTarget),
                     Inset - halo.Top), PopupPrimaryAxis.None)];
@@ -484,7 +490,7 @@ namespace KillerScan.Controls
             menu.VerticalOffset = 0;
             menu.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
             {
-                var halo = FlyoutCardHalo();
+                var halo = FlyoutCardHalo(menu);
                 double x = targetSize.Width - popupSize.Width + halo.Right;
                 double y = targetSize.Height - halo.Top + 4;
                 return [new CustomPopupPlacement(new Point(ScreenX(x, popupSize.Width, button), y), PopupPrimaryAxis.None)];
@@ -504,7 +510,7 @@ namespace KillerScan.Controls
             menu.VerticalOffset = 0;
             menu.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
             {
-                var halo = FlyoutCardHalo();
+                var halo = FlyoutCardHalo(menu);
                 var beside = BesideRail(pane, pane, new Rect(pane.RenderSize));
                 double scaleX = pane.ActualWidth > 0 ? targetSize.Width / pane.ActualWidth : 1;
                 double x = _side != SidebarSide.Left

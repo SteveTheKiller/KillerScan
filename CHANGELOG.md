@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 - HTML reports take about half the space.
+- Right-click cards and menus grow with the app size.
 
 ## [2.0.2] - 2026-12-28
 

@@ -1409,6 +1409,8 @@ namespace KillerFamily.Controls
             bool onLeft = false;
             void PlaceDrawer()
             {
+                // The drawer is drawn at the card's size, and letters snapped to whole pixels go soft at one.
+                TextOptions.SetTextFormattingMode(drawerClip, card.LayoutTransform is ScaleTransform ? TextFormattingMode.Ideal : TextFormattingMode.Display);
                 // The card's visible face sits inside its shadow halo. The drawer is attached to that face's edge,
                 // covering the card's border where they meet. It starts just under the card's top corner and never runs
                 // past its bottom one: a full drawer scrolls instead.
@@ -1461,6 +1463,12 @@ namespace KillerFamily.Controls
                     drawerClip.Clip = new RectangleGeometry(new Rect(seam, 0, 100000, 100000));
                 }
                 drawer.VerticalOffset = r.Top + inset;
+#if !(NET48 || WINDOWS)
+                // Avalonia takes a popup's place in the app's units, not in those of a card that is drawn larger.
+                var size = Avalonia.Controls.TopLevel.GetTopLevel(card) is Avalonia.Controls.Primitives.PopupRoot own ? own.Transform
+                    : Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<Avalonia.Controls.Primitives.OverlayPopupHost>(card)?.Transform;
+                if (size is ScaleTransform drawn) (drawer.HorizontalOffset, drawer.VerticalOffset) = (drawer.HorizontalOffset * drawn.ScaleX, drawer.VerticalOffset * drawn.ScaleY);
+#endif
             }
 
             void PrepareForEdit(UIElement el, CardTile t)

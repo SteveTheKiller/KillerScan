@@ -241,7 +241,11 @@ namespace KillerFamily.Windowing
         // ---- Tooltips ----
         // A tooltip is a window of its own too, so every one is drawn at the app size of the window it belongs to, as far as the
         // screen holds it. Nothing has to be called for it.
-        static DialogScale() => WatchTips();
+        static DialogScale()
+        {
+            WatchTips();
+            WatchMenus();
+        }
 
         /// <summary>The size a tooltip is drawn at, from what it takes at 100%.</summary>
         private static double TipScale(Window? window, Func<Size> natural)
@@ -280,6 +284,68 @@ namespace KillerFamily.Windowing
             });
             if (scale != 1) tip.LayoutTransform = new ScaleTransform(scale, scale);
         }));
+
+        // ---- Menus and cards ----
+        // They are windows of their own as well. The room for the shadow grows with a menu, so its place is moved back by as much,
+        // and its near corner stays where it was. A placement callback reads the size it is drawn at from MenuScale. One that is
+        // taller than the screen scrolls, so only the screen's width stops it. Closing puts back what the menu had, because most
+        // are kept and opened again.
+        private static readonly DependencyProperty[] MenuParts =
+        {
+            FrameworkElement.LayoutTransformProperty, FrameworkElement.MaxHeightProperty, ContextMenu.HorizontalOffsetProperty,
+            ContextMenu.VerticalOffsetProperty, TextOptions.TextFormattingModeProperty,
+        };
+        private static readonly ConditionalWeakTable<ContextMenu, object[]> MenuHad = new ConditionalWeakTable<ContextMenu, object[]>();
+
+        /// <summary>The scale a menu is drawn at.</summary>
+        public static double MenuScale(ContextMenu menu) => menu.LayoutTransform is ScaleTransform drawn ? drawn.ScaleX : 1;
+
+        private static void WatchMenus()
+        {
+            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((sender, e) =>
+            {
+                if (ReferenceEquals(e.OriginalSource, sender)) ScaleMenu((ContextMenu)sender);
+            }));
+            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.ClosedEvent, new RoutedEventHandler((sender, e) =>
+            {
+                if (ReferenceEquals(e.OriginalSource, sender)) MenuAsItWas((ContextMenu)sender);
+            }));
+        }
+
+        private static void ScaleMenu(ContextMenu menu)
+        {
+            MenuAsItWas(menu);
+            Window? window = menu.PlacementTarget is { } target ? Window.GetWindow(target) : null;
+            double scale = Of(window);
+            if (scale > 1 && menu.ActualWidth > 0) scale = Math.Max(1, Math.Min(scale, RoomOf(window).Width / menu.ActualWidth));
+            if (scale == 1) return;
+
+            var had = new object[MenuParts.Length];
+            for (int i = 0; i < had.Length; i++) had[i] = menu.ReadLocalValue(MenuParts[i]);
+            MenuHad.Add(menu, had);
+            Thickness halo = menu.Template?.FindName("MenuRoot", menu) is FrameworkElement card ? card.Margin : default;
+            menu.LayoutTransform = new ScaleTransform(scale, scale);
+            TextOptions.SetTextFormattingMode(menu, TextFormattingMode.Ideal);
+            // Current values, so that whoever else keeps a menu's place, such as ContextMenuFlip, still finds the menu's own.
+            double around = halo.Top + halo.Bottom;
+            if (!double.IsInfinity(menu.MaxHeight)) menu.SetCurrentValue(FrameworkElement.MaxHeightProperty, Math.Max(0, menu.MaxHeight - around) / scale + around);
+            if (menu.Placement == System.Windows.Controls.Primitives.PlacementMode.Custom) return;
+            // Right to left WPF turns the distance from a control around, but not the one from the pointer or from the screen's corner.
+            bool turned = menu.Placement is not (System.Windows.Controls.Primitives.PlacementMode.Mouse or System.Windows.Controls.Primitives.PlacementMode.MousePoint
+                or System.Windows.Controls.Primitives.PlacementMode.Absolute or System.Windows.Controls.Primitives.PlacementMode.AbsolutePoint);
+            double side = menu.FlowDirection != FlowDirection.RightToLeft ? halo.Left : turned ? halo.Right : -halo.Right;
+            menu.SetCurrentValue(ContextMenu.HorizontalOffsetProperty, menu.HorizontalOffset - side * (scale - 1));
+            menu.SetCurrentValue(ContextMenu.VerticalOffsetProperty, menu.VerticalOffset - halo.Top * (scale - 1));
+        }
+
+        private static void MenuAsItWas(ContextMenu menu)
+        {
+            if (!MenuHad.TryGetValue(menu, out var had)) return;
+            MenuHad.Remove(menu);
+            for (int i = 0; i < had.Length; i++)
+                if (had[i] == DependencyProperty.UnsetValue) menu.ClearValue(MenuParts[i]);
+                else menu.SetValue(MenuParts[i], had[i]);
+        }
 #else
         /// <summary>On Linux text that is measured before it is in a window can stay black. The window's first layout, before it is
         /// shown, looks at the dialog again.</summary>
@@ -309,6 +375,77 @@ namespace KillerFamily.Windowing
             });
             if (scale != 1) host.LayoutTransform = new Avalonia.Media.ScaleTransform(scale, scale);
         }
+
+        // ---- Menus and cards ----
+        // As on Windows, a menu's near corner stays where it was. Avalonia hands a menu's place to its popup each time it opens, so
+        // nothing has to be put back. The popup itself takes a scale, and so does every popup that opens from inside a menu: its
+        // submenus, a tile's flyout, a card's drawer and the list of a drop-down in it.
+        /// <summary>The scale a menu is drawn at.</summary>
+        public static double MenuScale(KillerFamily.Compat.ContextMenu menu)
+            => HostOf(menu) is { } host ? HostScale(host) : 1;
+
+        /// <summary>What holds a popup's content: a window of its own, or a layer in the app's window.</summary>
+        private static Avalonia.Visual? HostOf(Avalonia.Visual inside)
+        {
+            foreach (var around in Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(inside))
+                if (around is Avalonia.Controls.Primitives.PopupRoot or Avalonia.Controls.Primitives.OverlayPopupHost) return around;
+            return null;
+        }
+
+        private static double HostScale(Avalonia.Visual host)
+            => (host is Avalonia.Controls.Primitives.PopupRoot window ? window.Transform : ((Avalonia.Controls.Primitives.OverlayPopupHost)host).Transform)
+                is Avalonia.Media.ScaleTransform drawn ? drawn.ScaleX : 1;
+
+        private static void WatchMenus() => Avalonia.Controls.Primitives.Popup.IsOpenProperty.Changed.AddClassHandler<Avalonia.Controls.Primitives.Popup>((popup, change) =>
+        {
+            if (change.NewValue is not true)
+            {
+                if (popup.Child is { } closed && TallHad.TryGetValue(closed, out var tall))
+                {
+                    TallHad.Remove(closed);
+                    closed.SetCurrentValue(Avalonia.Layout.Layoutable.MaxHeightProperty, (double)tall);
+                }
+                if (!PartHad.TryGetValue(popup, out var place) || place is not Avalonia.Point had) return;
+                PartHad.Remove(popup);
+                popup.SetCurrentValue(Avalonia.Controls.Primitives.Popup.HorizontalOffsetProperty, had.X);
+                popup.SetCurrentValue(Avalonia.Controls.Primitives.Popup.VerticalOffsetProperty, had.Y);
+                return;
+            }
+            if (popup.Child is not { } child || HostOf(child) is not { } host || (popup.PlacementTarget ?? popup.Parent as Avalonia.Controls.Control) is not { } target) return;
+            var menu = child as KillerFamily.Compat.ContextMenu;
+            if (menu == null && (HostOf(target) is not { } outer || HostScale(outer) == 1)) return;
+            var window = KillerFamily.Compat.ContextMenu.RootOf(target) as Window;
+            double scale = Of(window), width = child.Bounds.Width;
+            if (scale > 1 && width > 0) scale = Math.Max(1, Math.Min(scale, RoomOf(window).Width / width));
+            if (scale == 1) return;
+            var larger = new Avalonia.Media.ScaleTransform(scale, scale);
+            if (host is Avalonia.Controls.Primitives.PopupRoot own) own.Transform = larger;
+            else ((Avalonia.Controls.Primitives.OverlayPopupHost)host).Transform = larger;
+            Avalonia.Thickness halo = child.Margin;
+            if (menu != null)
+                foreach (var part in Avalonia.VisualTree.VisualExtensions.GetVisualChildren(menu)) { halo = ((Avalonia.Controls.Control)part).Margin; break; }
+            if (menu != null && !double.IsInfinity(menu.MaxHeight))
+            {
+                double around = halo.Top + halo.Bottom;
+                TallHad.Add(menu, menu.MaxHeight);
+                menu.SetCurrentValue(Avalonia.Layout.Layoutable.MaxHeightProperty, Math.Max(0, menu.MaxHeight - around) / scale + around);
+            }
+            // A popup made in code, such as a card's drawer, has its place from that code.
+            if (popup.Placement == Avalonia.Controls.PlacementMode.Custom || (menu == null && popup.TemplatedParent == null)) return;
+            double x = popup.HorizontalOffset, y = popup.VerticalOffset;
+            if (menu == null)
+            {
+                PartHad.Add(popup, new Avalonia.Point(x, y));
+                (x, y) = (x * scale, y * scale);
+            }
+            bool mirrored = target.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
+            popup.SetCurrentValue(Avalonia.Controls.Primitives.Popup.HorizontalOffsetProperty, x + (mirrored ? halo.Right : -halo.Left) * (scale - 1));
+            popup.SetCurrentValue(Avalonia.Controls.Primitives.Popup.VerticalOffsetProperty, y - halo.Top * (scale - 1));
+        });
+
+        // The place a submenu has at 100% and how tall a menu may get then, while they are open at another size.
+        private static readonly ConditionalWeakTable<Avalonia.Controls.Primitives.Popup, object> PartHad = new();
+        private static readonly ConditionalWeakTable<Avalonia.Controls.Control, object> TallHad = new();
 #endif
     }
 }
