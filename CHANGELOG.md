@@ -4,7 +4,9 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.3] - Unreleased
+## [2.1.0] - Unreleased
+
+2.1.0 makes HTML reports half the size, lets right-click cards and menus grow with the app size, and gives Linux reports and the Linux terminal the same look as on Windows.
 
 ### Fixed
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
