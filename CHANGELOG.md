@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [2.0.3] - Unreleased
 
 ### Fixed
-- On Linux, HTML reports carry the KillerScan logo, as on Windows.
+- On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.

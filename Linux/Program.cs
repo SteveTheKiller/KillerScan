@@ -195,8 +195,10 @@ static class Program
         DemoData.Enabled = args.Any(a => a.Equals("--demo", StringComparison.OrdinalIgnoreCase) || a.Equals("/demo", StringComparison.OrdinalIgnoreCase));
         // Card header lines fade and scroll like a tab title, as App.xaml.cs sets them on Windows.
         KillerFamily.Controls.CardBuilder.LineScroll = clip => { KillerScan.Controls.TabTitleScroll.SetHoverSource(clip, clip); KillerScan.Controls.TabTitleScroll.PlayWhenShown(clip); };
-        // A command line run never opens a window, so it needs no display.
+        // A command line run never opens a window, so it needs no display. A report's ink still has to be drawn, which the window's start readies otherwise.
+        ReportWallpaper.StartDrawing = Avalonia.Skia.SkiaPlatform.Initialize;
         if (Features.Cli.CliRunner.UiScanIndex(args) < 0 && Features.Cli.CliRunner.TryRunCli(args, out int exitCode)) { Environment.ExitCode = exitCode; return; }
+        ReportWallpaper.StartDrawing = null;
         if (OperatingSystem.IsLinux()) BindTextShaper();   // before anything looks for a font
         var app = AppBuilder.Configure<App>().UsePlatformDetect().With(Fonts(SkiaSharp.SKFontManager.Default.GetFontFamilies()))
             .LogToTrace(Avalonia.Logging.LogEventLevel.Warning);

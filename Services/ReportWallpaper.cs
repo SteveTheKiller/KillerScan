@@ -33,6 +33,9 @@ namespace KillerScan.Services
 
         internal static Layers? Get() => Built.Value;
 
+        /// <summary>Readies the drawing the ink needs, where a program without a window has none yet: the command line on Linux.</summary>
+        internal static Action? StartDrawing { get; set; }
+
         private static int _warming;
 
         /// <summary>Starts the one build in the background, so the first report rarely waits for it. Safe to call often.</summary>
@@ -47,7 +50,7 @@ namespace KillerScan.Services
             Layers? result = null;
             var thread = new Thread(() =>
             {
-                try { result = Build(); }
+                try { StartDrawing?.Invoke(); result = Build(); }
                 catch (Exception) { result = null; }
             });
 #if NET48
