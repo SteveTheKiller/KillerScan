@@ -42,7 +42,9 @@
     "fa": ["ویژگی‌های محصول", "ویژگی قبلی", "ویژگی بعدی", "انتخاب ویژگی", "نمایش چرخشی", "اسلاید"],
     "ur": ["پروڈکٹ کی خصوصیات", "پچھلی خصوصیت", "اگلی خصوصیت", "ایک خصوصیت منتخب کریں", "کیروسل", "سلائیڈ"],
     "hi": ["उत्पाद की सुविधाएँ", "पिछली सुविधा", "अगली सुविधा", "कोई सुविधा चुनें", "कैरोसेल", "स्लाइड"],
-    "id": ["Fitur produk", "Fitur sebelumnya", "Fitur berikutnya", "Pilih fitur", "korsel", "slide"]
+    "id": ["Fitur produk", "Fitur sebelumnya", "Fitur berikutnya", "Pilih fitur", "korsel", "slide"],
+    "nl": ["Functies van het programma", "Vorige functie", "Volgende functie", "Kies een functie", "carrousel", "dia"],
+    "th": ["คุณสมบัติของโปรแกรม", "คุณสมบัติก่อนหน้า", "คุณสมบัติถัดไป", "เลือกคุณสมบัติ", "ภาพหมุน", "สไลด์"]
   };
 
   carousel.className = 'feature-carousel';
