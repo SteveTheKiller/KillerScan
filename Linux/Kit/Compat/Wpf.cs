@@ -206,9 +206,22 @@ public class TextBox : Avalonia.Controls.TextBox
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == TextWrappingProperty || change.Property == ScrollViewer.HorizontalScrollBarVisibilityProperty) HoldSideways(change);
         if (change.Property != TextProperty) return;
         if (_inputs > 0) _changed = true;
         else TextChanged?.Invoke(this, new TextChangedEventArgs(TextChangedEvent));
+    }
+    private ScrollBarVisibility _sideways;
+    private bool _holding;
+    /// <summary>A box that wraps never scrolls sideways, whatever bar it is told to have, as in WPF. Otherwise its text gets all
+    /// the width it wants and stays on one line. The bar it was told to have is back when it stops wrapping.</summary>
+    private void HoldSideways(AvaloniaPropertyChangedEventArgs change)
+    {
+        if (_holding) return;
+        if (change.Property == ScrollViewer.HorizontalScrollBarVisibilityProperty) _sideways = change.GetNewValue<ScrollBarVisibility>();
+        _holding = true;
+        ScrollViewer.SetHorizontalScrollBarVisibility(this, TextWrapping == TextWrapping.NoWrap ? _sideways : ScrollBarVisibility.Disabled);
+        _holding = false;
     }
     protected override void OnTextInput(TextInputEventArgs e) => Input(() => base.OnTextInput(e));
     protected override void OnKeyDown(Avalonia.Input.KeyEventArgs e) => Input(() => base.OnKeyDown(e));

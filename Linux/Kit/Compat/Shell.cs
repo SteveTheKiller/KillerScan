@@ -734,12 +734,11 @@ public static class PropertyRegistration
 {
     private sealed class Owner : AvaloniaObject;
     /// <summary>Values are held as objects: building a typed property from a Type needs code generation a native build has not got.
-    /// A property may only be made once, so call this from a static field only.</summary>
+    /// A property may only be made once, so call this from a static field only. The build warns here (AVP1001), because Avalonia
+    /// looks for the static field in this place and it is the caller's.</summary>
     private static AvaloniaProperty Make(string name, Type owner, PropertyMetadata? meta)
     {
-#pragma warning disable AVP1001   // Avalonia looks for the static field right here. It is the caller's.
         var property = AvaloniaProperty.RegisterAttached<Owner, AvaloniaObject, object?>(owner.Name + "_" + name, meta?.Default, meta?.Options.HasFlag(FrameworkPropertyMetadataOptions.Inherits) == true);
-#pragma warning restore AVP1001
         property.Changed.AddClassHandler<AvaloniaObject>((e, c) =>
         {
             meta?.Changed?.Invoke(e, new(property, c.OldValue, c.NewValue));
@@ -863,10 +862,9 @@ internal static partial class OwnHarfBuzz
     [System.Runtime.InteropServices.DllImport("libdl.so.2", EntryPoint = "dlopen")]
     private static extern IntPtr Open([System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string path, int flags);
 
-#pragma warning disable CA2255   // this is an app's file, not a library's
+    // This runs before Main, so no app can forget it. tests/LinuxFirstStart holds that.
     [System.Runtime.CompilerServices.ModuleInitializer]
     internal static void Load()
-#pragma warning restore CA2255
     {
         if (!OperatingSystem.IsLinux()) return;
         string cpu = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
