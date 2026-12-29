@@ -412,6 +412,19 @@ public sealed class GeometryDrawing(IBrush? fill, Pen? line, Geometry? outline)
 }
 public static class ColorConverter { public static object ConvertFromString(string text) => Color.Parse(text); }
 
+/// <summary>98SE's inset of a text box, plus any room the box keeps on one side beyond the other, as for a search icon. It is
+/// what Controls/InputContentHost.cs does on Windows. An inset of the box's own, though, is the whole of it.</summary>
+public sealed class CompactInset : Avalonia.Data.Converters.IMultiValueConverter
+{
+    public static readonly CompactInset Instance = new();
+    public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (values is not [Avalonia.Thickness inset, Avalonia.Thickness box]) return Avalonia.AvaloniaProperty.UnsetValue;
+        if (Avalonia.Application.Current is { } app && WpfExtensions.TryFindResource(app, "CompactInputPadding") is Avalonia.Thickness all && all != inset) return inset;
+        return new Avalonia.Thickness(inset.Left + Math.Max(0, box.Left - box.Right), inset.Top, inset.Right + Math.Max(0, box.Right - box.Left), inset.Bottom);
+    }
+}
+
 /// <summary>WPF's BooleanToVisibilityConverter. A translated Visibility binding lands on IsVisible, which takes the bool as it is.</summary>
 public sealed class BooleanToVisibilityConverter : Avalonia.Data.Converters.IValueConverter
 {

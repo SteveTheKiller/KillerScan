@@ -508,7 +508,7 @@ HAND_STYLE={
 'DarkTextBox':'''<Setter Property="c:Wpf.Compact" Value="{DynamicResource UseDialogCaption}"/>
 <Style Selector="^[(c|Wpf.Compact)=True]">
 <Style Selector="^[AcceptsReturn=False] /template/ c|Grid#InputRoot"><Setter Property="MinHeight" Value="{DynamicResource CompactInputMinHeight}"/></Style>
-<Style Selector="^[AcceptsReturn=False] /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="Margin" Value="{DynamicResource CompactInputPadding}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+<Style Selector="^[AcceptsReturn=False] /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="Margin"><MultiBinding Converter="{x:Static c:CompactInset.Instance}"><DynamicResource ResourceKey="CompactInputPadding"/><Binding Path="Padding" RelativeSource="{RelativeSource TemplatedParent}"/></MultiBinding></Setter><Setter Property="VerticalAlignment" Value="Center"/></Style>
 <Style Selector="^:disabled"><Setter Property="Opacity" Value="1"/></Style>
 <Style Selector="^:disabled /template/ Border#border"><Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/></Style>
 <Style Selector="^:disabled /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="Opacity" Value="0.5"/></Style>
