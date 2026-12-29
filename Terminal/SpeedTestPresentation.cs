@@ -14,13 +14,25 @@ namespace KillerScan.Terminal
             "  \u001b[37m" + label + "  \u001b[1;" + color + "m" + value + Reset + "\r\n";
         private string TableRow(string label, string value, int color)
         {
-            int valueWidth = Math.Max(16, value.Length);
+            int valueWidth = Math.Max(16, Columns(value));
             int labelWidth = Width - valueWidth - 7;
-            if (labelWidth < 8 || label.Length > labelWidth)
+            if (labelWidth < 8 || Columns(label) > labelWidth)
                 return Row(label, "", 37) + Row("", value, color);
-            return "\u001b[36m| \u001b[37m" + label.PadRight(labelWidth) +
-                "\u001b[36m | \u001b[1;" + color + "m" + value.PadLeft(valueWidth) +
+            return "\u001b[36m| \u001b[37m" + label + new string(' ', labelWidth - Columns(label)) +
+                "\u001b[36m | \u001b[1;" + color + "m" + new string(' ', valueWidth - Columns(value)) + value +
                 "\u001b[36m |" + Reset + "\r\n";
+        }
+
+        /// <summary>Terminal columns a text takes: none for a mark over a letter (Thai), two for a wide letter (Japanese).</summary>
+        private static int Columns(string text)
+        {
+            int columns = 0;
+            for (int i = 0; i < text.Length; i += char.IsSurrogatePair(text, i) ? 2 : 1)
+            {
+                int cp = char.IsSurrogatePair(text, i) ? char.ConvertToUtf32(text, i) : text[i];
+                if (!TerminalWidth.IsExtension(cp)) columns += TerminalWidth.Of(cp);
+            }
+            return columns;
         }
 
         public string Header(Uri endpoint) => "\r\n" + Rule + "  \u001b[1;36m" + loc("Str_Speed_Title") + Reset +
@@ -41,7 +53,7 @@ namespace KillerScan.Terminal
             int filled = Math.Min(barWidth, (int)(p.Elapsed.TotalSeconds / (warmup ? 6 : 10) * barWidth));
             string bar = "[" + new string('=', Math.Max(0, filled)) + new string(' ', barWidth - Math.Max(0, filled)) + "] ";
             if (down || up) text = bar + text;
-            if (text.Length > Width) text = text[..Width];
+            while (Columns(text) > Width) text = text[..^1];
             return "\r\u001b[2K\u001b[" + (down ? "36" : up ? "35" : "33") + "m" + text + Reset;
         }
 

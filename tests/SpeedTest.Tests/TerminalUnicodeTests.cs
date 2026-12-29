@@ -69,6 +69,20 @@ internal static class TerminalUnicodeTests
         Require(noWrap.CursorRow == 0 && noWrap.CursorCol == 3 && noWrap.LineAt(0)[3].Text == "\u2764\ufe0f", "Disabled wrapping preserves an edge emoji cluster safely.");
         Console.WriteLine("PASS: UTF-8 parser preserves terminal widths for accents, CJK, supplementary and emoji clusters.");
 
+        // Thai tone marks take no column and Japanese letters take two, so the KillerSpeed table counts columns.
+        foreach (string label in new[] { "Latency", "\u0e40\u0e27\u0e25\u0e32\u0e41\u0e1d\u0e07\u0e02\u0e13\u0e30\u0e27\u0e48\u0e32\u0e07", "\u7121\u8ca0\u8377\u6642\u306e\u9045\u5ef6" })
+        {
+            var speed = new TerminalBuffer(100, 30); var speedFeed = new VtParser(speed);
+            var table = new SpeedTestPresentation(key => key == "Str_Speed_Idle" ? label : "Plain", () => 100);
+            var result = new KillerScan.Engine.SpeedTest.SpeedTestResult();
+            foreach (string phase in new[] { "Download", "Upload" })
+                result.GetType().GetProperty(phase)!.SetValue(result, new KillerScan.Engine.SpeedTest.SpeedTestPhaseResult());
+            Write(speedFeed, table.Result(result));
+            var ends = Enumerable.Range(0, 30).Select(r => Array.FindLastIndex(speed.LineAt(r), c => c.Ch == '|')).Where(c => c >= 0).ToArray();
+            Require(ends.Length >= 6 && ends.All(c => c == 63), "The KillerSpeed table ends in one column for " + label + ": " + string.Join(",", ends));
+        }
+        Console.WriteLine("PASS: the KillerSpeed table lines up in Thai and Japanese.");
+
         // Colon sub-parameters from bat, delta or neovim are consumed whole instead of leaking text.
         var colon = new TerminalBuffer(16, 2); var colonFeed = new VtParser(colon);
         Write(colonFeed, "\u001b[38:2::255:0:0mA\u001b[4:3mB\u001b[0mC");
