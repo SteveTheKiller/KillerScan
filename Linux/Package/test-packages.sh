@@ -3,6 +3,7 @@
 #   Linux/Package/test-packages.sh <folder build-packages.sh wrote to> <version>
 set -euo pipefail
 folder=$(realpath "$1") version=$2
+tests=$(realpath "$(dirname "$0")/../../tests/LinuxTerminal")
 package=$folder/killerscan_${version}_amd64.deb
 rpmfile=$folder/killerscan-${version}-1.x86_64.rpm
 tarball=$folder/killerscan-${version}-linux-x86_64.tar.gz
@@ -63,6 +64,8 @@ actions "$entry" "$program" "the packages"   # the RPM's copy is compared with t
 for part in skiasharp harfbuzzsharp ilcompiler; do
     ls "$root/usr/share/doc/killerscan" | grep -qi "$part.*notices" || fail "the third-party notices for $part are missing"
 done
+# The terminal's table of character widths comes from Unicode's data, and their license goes with every copy.
+grep -q "UNICODE LICENSE V3" "$root/usr/share/doc/killerscan/Unicode-LICENSE.txt" || fail "the license for Unicode's data is missing"
 grep -q "Copyright.*Avalonia" "$root/usr/share/doc/killerscan/avalonia-LICENSE.txt" && grep -q "WITHOUT WARRANTY" "$root/usr/share/doc/killerscan/avalonia-LICENSE.txt" || fail "Avalonia's license is incomplete"
 
 # The command is started through a link, as it is from /usr/bin, with no display and a new account.
@@ -73,6 +76,8 @@ run() { env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$wo
 [ "$(run version)" = "$version" ] || fail "the installed app is version $(run version)"
 run vendor 00:07:4D:00:00:01 | grep -qi zebra || fail "the vendor list was not found: $(run vendor 00:07:4D:00:00:01)"
 run ping 127.0.0.1 > "$work/ping" || fail "ping to this computer: $(cat "$work/ping")"
+
+bash "$tests/report.sh" "$app/KillerScan" > "$work/report" 2>&1 || fail "a report made on the command line is not complete: $(cat "$work/report")"
 
 # This account has no .config or .local yet. A KillerScan folder where the command is started must not stand in for them.
 mkdir KillerScan
@@ -113,7 +118,7 @@ if awk '$1 !~ /^l/ && (substr($1, 6, 1) == "w" || substr($1, 9, 1) == "w")' "$wo
 if awk '{ print $6 }' "$work/tar-list" | grep -v '^KillerScan/' | grep -q .; then fail "the tarball has files outside its KillerScan folder"; fi
 mkdir "$work/untar"
 tar -xzf "$tarball" -C "$work/untar"
-for f in KillerScan killerscan.png doc/copyright; do [ -e "$work/untar/KillerScan/$f" ] || fail "the tarball has no $f"; done
+for f in KillerScan killerscan.png doc/copyright doc/Unicode-LICENSE.txt; do [ -e "$work/untar/KillerScan/$f" ] || fail "the tarball has no $f"; done
 [ ! -e "$work/untar/KillerScan/KillerScan.desktop" ] || fail "the tarball has a menu entry that points at /opt"
 [ "$(env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$work/untar/KillerScan/KillerScan" version)" = "$version" ] || fail "the unpacked app is not version $version"
 echo "PASS: the tarball is one root-owned KillerScan folder and its command line works."
@@ -129,6 +134,6 @@ grep -qx 'Exec=KillerScan' "$aentry" || fail "the AppImage menu entry starts a f
 actions "$aentry" KillerScan "the AppImage"
 grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
 [ -f "$squash/killerscan.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
-[ -s "$squash/usr/share/doc/killerscan/copyright" ] && [ -s "$squash/usr/share/doc/killerscan/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
+[ -s "$squash/usr/share/doc/killerscan/copyright" ] && [ -s "$squash/usr/share/doc/killerscan/Unicode-LICENSE.txt" ] &&[ -s "$squash/usr/share/doc/killerscan/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
 [ "$(env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 60 "$squash/AppRun" version)" = "$version" ] || fail "the AppImage command line does not answer"
 echo "PASS: the AppImage holds the .deb's app, its menu entry and icon, its licenses, and its command line works."

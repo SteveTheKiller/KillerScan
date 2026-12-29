@@ -48,7 +48,7 @@ chmod 644 "$icons"/*/apps/killerscan.png
 icon=$icons/256x256/apps/killerscan.png
 
 install -m 644 "$source/LICENSE" "$doc/copyright"
-install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$doc/"
+install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$source/Terminal/Unicode-LICENSE.txt" "$doc/"
 packages=${NUGET_PACKAGES:-$HOME/.nuget/packages}
 for part in skiasharp.nativeassets.linux harfbuzzsharp.nativeassets.linux runtime.linux-x64.microsoft.dotnet.ilcompiler; do
     # A library is listed as "name/version"; the compiler, fetched beside them, as "name": "version".
