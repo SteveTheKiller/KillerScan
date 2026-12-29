@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Media;
@@ -102,13 +105,84 @@ namespace KillerScan.Services
             target.Render(visual);
         }
 
+        /// <summary>The picture as a PNG with at most 256 colors, about half the size of what the system's encoder writes.
+        /// The accent's coverage has fewer than that. The ink has some hundred more, on one pixel in a thousand, and
+        /// those take the nearest color that stays.</summary>
         private static string Png(byte[] bgra, int w, int h)
         {
-            var encoder = new PngBitmapEncoder { Interlace = PngInterlaceOption.Off };
-            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(w, h, 96, 96, PixelFormats.Bgra32, null, bgra, w * 4)));
-            using var stream = new MemoryStream();
-            encoder.Save(stream);
-            return "data:image/png;base64," + Convert.ToBase64String(stream.ToArray());
+            var counts = new Dictionary<int, int>();
+            for (int i = 0; i < bgra.Length; i += 4)
+            {
+                int color = BitConverter.ToInt32(bgra, i);
+                counts.TryGetValue(color, out int seen);
+                counts[color] = seen + 1;
+            }
+            var colors = counts.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key).Select(pair => pair.Key).ToList();
+            // The commonest colors, then each time the one that lies furthest from all that are in.
+            var palette = colors.Take(192).ToList();
+            var left = colors.Skip(192).ToDictionary(color => color, color => palette.Min(kept => Distance(color, kept)));
+            while (palette.Count < 256 && left.Count > 0)
+            {
+                int next = left.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key).First().Key;
+                palette.Add(next);
+                left.Remove(next);
+                foreach (int color in left.Keys.ToList()) left[color] = Math.Min(left[color], Distance(color, next));
+            }
+            var index = palette.Select((color, at) => (color, at)).ToDictionary(pair => pair.color, pair => (byte)pair.at);
+            foreach (int color in left.Keys) index[color] = index[palette.OrderBy(kept => Distance(color, kept)).First()];
+
+            var rows = new byte[h * (w + 1)];
+            for (int y = 0, from = 0, to = 0; y < h; y++)
+            {
+                to++; // each row starts with 0: no filter
+                for (int x = 0; x < w; x++, from += 4) rows[to++] = index[BitConverter.ToInt32(bgra, from)];
+            }
+
+            using var file = new MemoryStream();
+            file.Write([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A], 0, 8);
+            Chunk(file, "IHDR", [.. BigEndian((uint)w), .. BigEndian((uint)h), 8, 3, 0, 0, 0]);
+            Chunk(file, "PLTE", [.. palette.SelectMany(color => new[] { (byte)(color >> 16), (byte)(color >> 8), (byte)color })]);
+            Chunk(file, "tRNS", [.. palette.Select(color => (byte)(color >> 24))]);
+            Chunk(file, "IDAT", Zlib(rows));
+            Chunk(file, "IEND", []);
+            return "data:image/png;base64," + Convert.ToBase64String(file.ToArray());
+        }
+
+        // How far apart two colors look, which is less the more transparent they are.
+        private static int Distance(int one, int other)
+        {
+            int a = (one >> 24) & 255, b = (other >> 24) & 255, most = Math.Abs(a - b);
+            for (int shift = 0; shift < 24; shift += 8)
+                most = Math.Max(most, Math.Abs(((one >> shift) & 255) * a - ((other >> shift) & 255) * b) / 255);
+            return most;
+        }
+
+        private static byte[] BigEndian(uint value) => [(byte)(value >> 24), (byte)(value >> 16), (byte)(value >> 8), (byte)value];
+
+        private static void Chunk(Stream file, string type, byte[] data)
+        {
+            byte[] body = [.. System.Text.Encoding.ASCII.GetBytes(type), .. data];
+            uint crc = 0xFFFFFFFF;
+            foreach (byte value in body)
+            {
+                crc ^= value;
+                for (int bit = 0; bit < 8; bit++) crc = (crc & 1) != 0 ? (crc >> 1) ^ 0xEDB88320 : crc >> 1;
+            }
+            file.Write(BigEndian((uint)data.Length), 0, 4);
+            file.Write(body, 0, body.Length);
+            file.Write(BigEndian(~crc), 0, 4);
+        }
+
+        // .NET Framework has only the bare compression, without the two bytes before it and the checksum after it.
+        private static byte[] Zlib(byte[] data)
+        {
+            using var packed = new MemoryStream();
+            packed.Write([0x78, 0x9C], 0, 2);
+            using (var deflate = new DeflateStream(packed, CompressionLevel.Optimal, leaveOpen: true)) deflate.Write(data, 0, data.Length);
+            uint a = 1, b = 0;
+            foreach (byte value in data) { a = (a + value) % 65521; b = (b + a) % 65521; }
+            packed.Write(BigEndian((b << 16) | a), 0, 4);
+            return packed.ToArray();
         }
     }
 }

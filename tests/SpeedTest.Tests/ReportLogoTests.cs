@@ -97,6 +97,8 @@ internal static class ReportLogoTests
                 throw new InvalidOperationException($"The report ink carries both layers: {inkPixels} ink and {accentPixels} accent pixels of {total}.");
         }
         Console.WriteLine($"report html {html.Length / 1024} KB, ink {wallpaper.InkUri.Length / 1024} KB, accent {wallpaper.CoverageUri.Length / 1024} KB");
+        // Reports go out by email, and the two pictures are most of one.
+        if (html.Length > 900 * 1024) throw new InvalidOperationException($"A one-device report takes {html.Length / 1024} KB, and 900 is enough.");
 
         // A theme the report does not know opens in Dark rather than unstyled.
         string unknown = ReportExport.BuildHtml([], "192.0.2.0/24", "nosuchtheme");
