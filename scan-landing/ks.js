@@ -609,8 +609,16 @@
   var all = links.concat(extras);
   var busy = false;
 
-  // A phone shows the one pixel that a wider page can let go.
-  function over() { return bar.scrollWidth > bar.clientWidth + (window.innerWidth < 766 ? 0 : 1); }
+  // The items are measured against the bar's own padding. A bar that is too full spills over on both sides
+  // on a phone, and scrollWidth counts only one of them and, in Chrome, none of the padding.
+  function over() {
+    var box = bar.getBoundingClientRect(), style = getComputedStyle(bar), scale = box.width / bar.offsetWidth || 1;
+    var left = box.left + parseFloat(style.paddingLeft) * scale - 1, right = box.right - parseFloat(style.paddingRight) * scale + 1;
+    return [].some.call(bar.children, function (c) {
+      var r = c.getBoundingClientRect();
+      return r.width > 0 && (r.left < left || r.right > right);
+    });
+  }
   function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   function fit() {
     busy = true;
