@@ -2522,14 +2522,13 @@
         </Setter>
     </Style>
 
-    <!-- KillerUI sidebar icon-rail button: bare
-         glyph with a soft shadow, turning the accent color on hover. Set Content to the glyph;
-         override FontFamily/FontSize for text glyphs like a "?" button. -->
-    <Style x:Key="RailButton" TargetType="Button">
+    <!-- A bare glyph that takes the accent color on hover, for a place that isn't the icon rail: beside a
+         field, in a panel's heading. The rail's own is RailButton below. Set Content to the glyph.
+         Gray smoothing, because ClearType's colored edges are as wide as the icons' one pixel lines. -->
+    <Style x:Key="SmallGlyphButton" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <!-- 20 logical hugs the 16px glyphs; the RailW=24 column (SearchPanel.cs) leaves only a
-             2px inset per side, so zooming scales the icons rather than blank strip. -->
+        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
         <Setter Property="Width" Value="20"/>
         <Setter Property="Height" Value="20"/>
         <Setter Property="Padding" Value="0"/>
@@ -2568,6 +2567,14 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- The sidebar icon rail's button: a 20px glyph in a 28px button, on a rail of 32 (Shell/SidebarChrome.cs).
+         Override FontFamily and FontSize for a text glyph; the "?" is 22 in Consolas. -->
+    <Style x:Key="RailButton" TargetType="Button" BasedOn="{StaticResource SmallGlyphButton}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="FontSize" Value="20"/>
     </Style>
 
     <!-- View-mode toggles (results pane list / icons / details). Tag="on" marks the active one,
@@ -3882,11 +3889,11 @@
         </Setter>
     </Style>
 
-    <!-- The sidebar rail is always 24 logical pixels. Its 20px buttons sit in an asymmetric
+    <!-- The sidebar rail is always 32 logical pixels. Its 28px buttons sit in an asymmetric
          2,0,0,0 host margin: that is a one-pixel optical shift toward the content pane and fixes
          the family-wide left-heavy glyph appearance without widening the rail. -->
     <Style x:Key="RailButtonHost" TargetType="StackPanel">
-        <Setter Property="Width" Value="24"/>
+        <Setter Property="Width" Value="32"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2,0,0,0"/>
     </Style>

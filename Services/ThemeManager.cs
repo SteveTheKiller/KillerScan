@@ -608,8 +608,8 @@ namespace KillerScan.Services
             // the card themes' (2026-11-26).
             SetIfAbsent("LanguageRowMargin", new Thickness(0, 0, 0, 8));
             SetIfAbsent("LanguageRowPadding", new Thickness(0, 4, 0, 4));
-            // The icon rail column. 98SE narrows it to hug the 20px rail buttons.
-            SetIfAbsent("RailColumnWidth", new GridLength(24));
+            // The icon rail column. 98SE narrows it to hug the 28px rail buttons.
+            SetIfAbsent("RailColumnWidth", new GridLength(32));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
             // the way a Win98 message box does.
             // 16 all round (24 and 18 until KillerPDF 1.9.7; 8 crowded the text and buttons against the edge).

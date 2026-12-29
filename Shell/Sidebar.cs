@@ -30,7 +30,7 @@ namespace KillerScan.Shell
         private bool _sidebarWidthSaved;
         private bool _sidebarRight;
 
-        private double RailW => TryFindResource("RailColumnWidth") is GridLength width ? width.Value : 24;
+        private double RailW => TryFindResource("RailColumnWidth") is GridLength width ? width.Value : 32;
         private const double PanelMinLogical = 140;
         private const double SidebarMinPx = 170;
         private const double SidebarDefaultPx = 176;

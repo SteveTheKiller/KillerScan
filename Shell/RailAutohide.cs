@@ -54,7 +54,7 @@ namespace KillerScan.Shell
     /// dragged or the keyboard is in it. While it is out, menus placed by FlyoutPlacement open beside it.
     ///
     /// WIRING. The rail is one or more children of a grid (host) that also holds the content (pane):
-    ///     _autohide = new RailAutohide(ScaleHost, ContentPane, () => 24, Rail);
+    ///     _autohide = new RailAutohide(ScaleHost, ContentPane, () => 32, Rail);
     /// When the sidebar folds with the setting on, set the rail's own column (or row) to 0, then
     ///     _autohide.Fold(side, shown: true);      // false at startup, where it is simply away
     /// Before the sidebar opens, moves to another side, or the window goes full screen, and when the setting is

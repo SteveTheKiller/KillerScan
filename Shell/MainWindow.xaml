@@ -590,7 +590,7 @@
         <Grid>
         <!-- Chevron: pinned to the top of the rail on its own, per the family rail order. -->
         <Button x:Name="SidebarToggleBtn" Style="{StaticResource RailButton}"
-                Content="&#xE76C;" FontSize="16" Panel.ZIndex="20"
+                Content="&#xE76C;" Panel.ZIndex="20"
                 VerticalAlignment="Top" HorizontalAlignment="Right" Margin="2,10,2,0"
                 Click="SidebarToggle_Click"
                 ToolTip="{DynamicResource Str_TT_ExpandSidebar}"/>
@@ -601,16 +601,16 @@
         <StackPanel x:Name="RailButtons" VerticalAlignment="Bottom" Panel.ZIndex="20"
                     HorizontalAlignment="Right" Width="{DynamicResource RailWidth}" Margin="2,0,0,6">
             <Button x:Name="SpeedTestButton" Style="{StaticResource RailButton}" Content="&#xE9D2;"
-                    FontSize="15" Click="SpeedTestButton_Click" Margin="0,0,0,10">
+                    Click="SpeedTestButton_Click" Margin="0,0,0,10">
                 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_SpeedTest}"/><Run Text=" (F4)"/></TextBlock></Button.ToolTip>
             </Button>
             <!-- Locations took the saved-scans slot when the two merged (2026-10-26). -->
             <Button x:Name="LocationsButton" Style="{StaticResource RailButton}" Content="&#xE707;"
-                    FontSize="15" Click="LocationsButton_Click" Margin="0,0,0,10">
+                    Click="LocationsButton_Click" Margin="0,0,0,10">
                 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Loc_ManageTitle}"/><Run Text=" (Ctrl+Shift+P)"/></TextBlock></Button.ToolTip>
             </Button>
             <Button x:Name="HistoryButton" Style="{StaticResource RailButton}"
-                    Content="&#xE81C;" FontSize="15"
+                    Content="&#xE81C;"
                     Click="HistoryButton_Click" ContextMenuOpening="HistorySettingsMenu_Opening" Margin="0,0,0,10">
                 <Button.ContextMenu>
                     <!-- The history card: its title over which Locations the list shows and settings, as tiles
@@ -622,11 +622,11 @@
                 </Button.ToolTip>
             </Button>
             <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
-                    Content="?" FontFamily="Consolas" FontSize="18"
+                    Content="?" FontFamily="Consolas" FontSize="22"
                     Click="ShortcutHelp_Click" Margin="0,0,0,10"
                     ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
             <Button x:Name="LangButton" Style="{StaticResource RailButton}"
-                    Content="&#xF2B7;" FontSize="15"
+                    Content="&#xF2B7;"
                     Click="LangButton_Click" Margin="0,0,0,10"
                     ToolTip="{DynamicResource Str_TT_Language}">
                 <Button.ContextMenu>
@@ -634,12 +634,12 @@
                 </Button.ContextMenu>
             </Button>
             <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
-                    Content="&#xE790;" FontSize="15" Margin="0,0,0,10"
+                    Content="&#xE790;" Margin="0,0,0,10"
                     Click="ThemeButton_Click" ToolTip="{DynamicResource Str_TT_Theme}"/>
             <!-- E713, the standard gear: App Settings (Shell/AppSettings.cs). Last on the rail,
                  directly below Theme, and held at the edge by the rail order (RailLayout.cs). -->
             <Button x:Name="SettingsButton" Style="{StaticResource RailButton}"
-                    Content="&#xE713;" FontSize="15"
+                    Content="&#xE713;"
                     Click="SettingsButton_Click"
                     AutomationProperties.Name="{DynamicResource Str_Settings_Title}">
                 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Settings_Title}"/><Run Text=" (Ctrl+,)"/></TextBlock></Button.ToolTip>

@@ -411,8 +411,8 @@
 
     <Thickness x:Key="FooterStatusPadding" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">8.5,0,12,0</Thickness>
 
-    <!-- The icon rail hugs its 20px buttons; the status dot above sits on its center (10). -->
-    <GridLength x:Key="RailColumnWidth">20</GridLength>
+    <!-- The icon rail hugs its 28px buttons. -->
+    <GridLength x:Key="RailColumnWidth">28</GridLength>
 
     <SolidColorBrush x:Key="TabRingIdleBrush" Color="Transparent" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 

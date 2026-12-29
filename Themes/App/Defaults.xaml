@@ -21,8 +21,8 @@
     <SolidColorBrush x:Key="ScanPaneBottomBrush" Color="#00000000" po:Freeze="True"/>
     <SolidColorBrush x:Key="ExportButtonBackground" Color="#00000000" po:Freeze="True"/>
     <Visibility x:Key="RailSeparatorVisibility">Visible</Visibility>
-    <GridLength x:Key="RailColumnWidth">24</GridLength>
-    <sys:Double x:Key="RailWidth">24</sys:Double>
+    <GridLength x:Key="RailColumnWidth">32</GridLength>
+    <sys:Double x:Key="RailWidth">32</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0,6,0,6</Thickness>
     <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
     <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>

@@ -56,7 +56,7 @@ internal static class SidebarPlacementTests
         Require(Math.Abs(column.ActualWidth - width - 24) < 1,
             "Dragging the right sidebar's inner edge left grows its width.");
         CheckEmptyRailMenu(window);
-        Require(Math.Abs(((FrameworkElement)window.FindName("HistorySidebar")).ActualWidth + 24 - column.ActualWidth) < 1,
+        Require(Math.Abs(((FrameworkElement)window.FindName("HistorySidebar")).ActualWidth + 32 - column.ActualWidth) < 1,
             "Changing sides during the opening animation leaves the panel free to resize.");
         Require(((FrameworkElement)window.FindName("LocationsList")).Visibility == Visibility.Visible,
             "Moving and resizing the sidebar preserves the Locations section.");
@@ -74,8 +74,8 @@ internal static class SidebarPlacementTests
         choices[1].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
         ThemeManager.Apply(Theme.SE98);
         Layout(window);
-        Require(Math.Abs(column.ActualWidth - 20) < 0.1,
-            "A collapsed sidebar follows the classic theme's 20 DIP rail on theme changes.");
+        Require(Math.Abs(column.ActualWidth - 28) < 0.1,
+            "A collapsed sidebar follows the classic theme's 28 DIP rail on theme changes.");
         var classicInset = (Thickness)Application.Current.FindResource("DevicesPaneMargin");
         Require(classicInset.Right == 5 &&workspace.Margin.Left == classicInset.Right && workspace.Margin.Right == classicInset.Left,
             "The right sidebar mirrors the classic content pane's outside inset.");

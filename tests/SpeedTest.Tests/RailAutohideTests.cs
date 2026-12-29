@@ -39,7 +39,7 @@ internal static class RailAutohideTests
         RealAppHost.Pump(1500);
         Rect folded = Pane;
         Require(!Shown && Column.ActualWidth == 0, "The folded rail left the window.");
-        Require(Near(folded.Right, usual.Right) && Near(folded.Left, usual.Left - 24 + 4), $"The results took the rail's room, less the gap at the edge: {usual} became {folded}.");
+        Require(Near(folded.Right, usual.Right) && Near(folded.Left, usual.Left - 32 + 4), $"The results took the rail's room, less the gap at the edge: {usual} became {folded}.");
 
         Rest(right: false);
         Require(rail.IsOut && Shown, "Resting at the edge brings the rail.");
@@ -75,7 +75,7 @@ internal static class RailAutohideTests
         Rest(right: true);
         Require(Shown, "The rail comes out on the right.");
         var strip = (FrameworkElement)window.FindName("SidebarToggleStrip");
-        Require(strip.TranslatePoint(new Point(), Host).X > Host.ActualWidth - 30, "The rail is at the right edge.");
+        Require(strip.TranslatePoint(new Point(), Host).X > Host.ActualWidth - 38, "The rail is at the right edge.");
         Tile("SideLeft"); RealAppHost.Pump(2000);
         Require(Pane == folded && !Shown, "Back on the left the results are where they were.");
 
@@ -85,13 +85,20 @@ internal static class RailAutohideTests
         Require(Pane == folded, "Dark gets its gap back.");
         AppDoors.AppSize(window, 1.25); RealAppHost.Pump(500);
         Rest(right: false);
-        Require(Shown && Near(strip.ActualWidth, 24), "The rail comes out at another app size too.");
+        Require(Shown && Near(strip.ActualWidth, 32), "The rail comes out at another app size too.");
         AppDoors.AppSize(window, 1); Leave();
 
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (shots is { Length: > 0 })
         {
             Directory.CreateDirectory(shots);
+            foreach (double size in new[] { 1.25, 1.5 })
+            {
+                AppDoors.AppSize(window, size); RealAppHost.Pump(500);
+                Rest(right: false);
+                RealAppHost.Save(RealAppHost.Capture(window), shots, $"rail-Dark-{size * 100:0}-out");
+            }
+            AppDoors.AppSize(window, 1); Leave();
             foreach (Theme theme in new[] { Theme.Dark, Theme.Light, Theme.SE98, Theme.TrashPolka })
             {
                 AppDoors.Theme(window, theme); Leave();
