@@ -1,0 +1,18 @@
+/* The plain icons after Download in the top bar: Microsoft Store, Linux, Android and KillerMCP (family copy,
+   keep every site's file identical). Load it on every page with a top bar, right after landing-scale.css.
+   A page has only the ones its app has. Their names are for screen readers (landing-bar.js) and for the More
+   menu, where an icon goes when the bar runs out of room.
+   The penguin is "linux" from Material Design Icons, Apache License 2.0, pictogrammers.com. */
+.topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link) {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; width: 35px; height: 35px; margin-inline-start: -6px;
+  border-radius: 6px; color: var(--text); text-decoration: none; }
+/* The space after the Download button is as wide as it looks between two icons. */
+.topbar > .tb-dl + a { margin-inline-start: 5px; }
+.topbar > :is(.tb-store, .tb-linux, .tb-android) svg { width: 25px; height: 25px; fill: currentColor; }
+.topbar > .tb-mcp-link img { width: 29px; height: 29px; object-fit: contain; }
+.topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link) > span { display: none; }
+/* The hover of the plain links beside them. */
+.topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link):hover,
+.topbar > .tb-mcp-link.on { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); filter: none; }
+.tb-more-menu > a:is(.tb-linux, .tb-android, .tb-store) svg { fill: currentColor; flex: 0 0 auto; }
+@media (max-width: 765px) { .topbar > .tb-dl + a { margin-inline-start: 0; } }

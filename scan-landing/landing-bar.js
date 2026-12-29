@@ -1,0 +1,51 @@
+/* The names of the top bar's icons, in every language (family copy, keep every site's file identical).
+   The site's main script loads it. "Linux" and "KillerMCP" read the same everywhere. A site that has its own
+   text for the Microsoft Store in a language keeps it, and the others get it from here. English is in the pages. */
+(function () {
+  var root = document.documentElement, app = document.title.split(' | ')[0];
+  var texts = {
+    vi: ['Tải về cho Android', 'Tải {app} từ Microsoft Store'],
+    hu: ['Letöltés Androidra', '{app} letöltése a Microsoft Store-ból'],
+    es: ['Descargar para Android', 'Obtén {app} en Microsoft Store'],
+    fr: ['Télécharger pour Android', 'Obtenir {app} dans le Microsoft Store'],
+    de: ['Für Android herunterladen', '{app} aus dem Microsoft Store herunterladen'],
+    cs: ['Stáhnout pro Android', 'Získat {app} z Microsoft Storu'],
+    tr: ['Android için İndir', '{app} uygulamasını Microsoft Store’dan edinin'],
+    ja: ['Android版をダウンロード', 'Microsoft Store から {app} を入手'],
+    pl: ['Pobierz na Androida', 'Pobierz {app} z Microsoft Store'],
+    bn: ['Android-এর জন্য ডাউনলোড করুন', 'Microsoft Store থেকে {app} পান'],
+    'zh-hans': ['下载 Android 版', '从 Microsoft Store 获取 {app}'],
+    'zh-hant': ['下載 Android 版', '從 Microsoft Store 取得 {app}'],
+    it: ['Scarica per Android', 'Scarica {app} da Microsoft Store'],
+    ru: ['Скачать для Android', 'Скачать {app} из Microsoft Store'],
+    kk: ['Android үшін жүктеу', '{app} қолданбасын Microsoft Store дүкенінен алыңыз'],
+    uk: ['Завантажити для Android', 'Завантажити {app} із Microsoft Store'],
+    nb: ['Last ned for Android', 'Hent {app} fra Microsoft Store'],
+    pt: ['Baixar para Android', 'Obtenha o {app} na Microsoft Store'],
+    sl: ['Prenesi za Android', 'Prenesite {app} iz trgovine Microsoft Store'],
+    sv: ['Ladda ned för Android', 'Hämta {app} från Microsoft Store'],
+    ko: ['Android용 다운로드', 'Microsoft Store에서 {app} 받기'],
+    ar: ['تنزيل لنظام Android', 'احصل على {app} من Microsoft Store'],
+    fa: ['دانلود برای Android', '{app} را از Microsoft Store بگیرید'],
+    he: ['הורדה ל-Android', 'קבלת {app} מ-Microsoft Store'],
+    hi: ['Android के लिए डाउनलोड करें', '{app} को Microsoft Store से पाएँ'],
+    id: ['Unduh untuk Android', 'Dapatkan {app} dari Microsoft Store'],
+    ur: ['Android کے لیے ڈاؤن لوڈ کریں', '{app} کو Microsoft Store سے حاصل کریں']
+  };
+  var phone = document.querySelector('.tb-android'), store = document.querySelector('.tb-store'), mcp = document.querySelector('.tb-mcp-link');
+  function name() {
+    var lang = (root.getAttribute('lang') || 'en').toLowerCase();
+    lang = lang.indexOf('zh') === 0 ? (/hant|tw|hk/.test(lang) ? 'zh-hant' : 'zh-hans') : lang.split('-')[0];
+    var words = texts[lang] || ['Download for Android', 'Get {app} from the Microsoft Store'];
+    if (phone) { phone.title = words[0]; phone.setAttribute('aria-label', words[0]); }
+    if (mcp && !mcp.title) mcp.title = 'KillerMCP';
+    if (!store) return;
+    /* Setting the title calls this again, and by then there is nothing left to change. */
+    if (/^Get .+ from the Microsoft Store$/.test(store.title) && lang !== 'en') store.title = words[1].replace('{app}', app);
+    store.setAttribute('aria-label', store.title);
+  }
+  name();
+  var seen = new MutationObserver(name);
+  seen.observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (store) seen.observe(store, { attributes: true, attributeFilter: ['title'] });
+}());

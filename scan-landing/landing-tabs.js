@@ -115,6 +115,20 @@
       });
     });
     if (tabs.length) pickGroup(0, false);
+
+    /* A link to a group, such as index.html#android, opens its tab and shows the strip above it. */
+    function openLinked() {
+      var id = decodeURIComponent(location.hash.slice(1)), at = id && document.getElementById(id);
+      var n = at ? panes.indexOf(at.closest('.features2 .tabpanel')) : -1;
+      if (n < 0) return null;
+      pickGroup(n, false);
+      return panes[n].closest('.features2');
+    }
+    function goTo(section) { if (section) section.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    window.addEventListener('hashchange', function () { goTo(openLinked()); });
+    /* The browser goes to the hash by itself while the page loads, so the strip is shown after that. */
+    var linked = openLinked();
+    if (linked) window.addEventListener('load', function () { requestAnimationFrame(function () { goTo(linked); }); });
   }
 
   /* The outline's links, in order: { id, label html, data-i18n key }. */

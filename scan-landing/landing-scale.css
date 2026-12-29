@@ -9,3 +9,9 @@
   :root { --ui-scale: .85; }
   html { zoom: .85; }
 }
+
+/* KillerMCP's name has its own magenta in every theme and accent, in the top bar and on the KillerMCP page.
+   In Light it is the marker stroke behind the dark letters. It is here because every page loads this file
+   before anything is drawn. */
+.tb-mcp-accent, .killermcp-accent { --accent: #FF2BBD; }
+html[data-theme="light"] :is(.tb-mcp-accent, .killermcp-accent) { --accent: #FF7AD0; }
