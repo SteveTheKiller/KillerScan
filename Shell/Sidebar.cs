@@ -17,35 +17,62 @@ namespace KillerScan.Shell
         /// </summary>
         private bool _sidebarCollapsed = true;
 
-        /// <summary>
-        /// Screen pixels, so a width the user dragged to keeps its on-screen size under app zoom.
-        /// </summary>
+        /// <summary>The panel's width at 100% app size, as the user dragged it. It grows with the app size.</summary>
         private double _sidebarBaseWidth = SidebarDefaultPx;
 
-        /// <summary>
-        /// False until the user drags the panel. Until then the default width is held in logical
-        /// units, so it grows with app zoom along with the text and the longest saved-scan date
-        /// still fits at any zoom.
-        /// </summary>
+        /// <summary>False until the user drags the panel. Until then it is as wide as the longest saved-scan date needs.</summary>
         private bool _sidebarWidthSaved;
         private bool _sidebarRight;
 
-        private double RailW => TryFindResource("RailColumnWidth") is GridLength width ? width.Value : 32;
-        private const double PanelMinLogical = 140;
         private const double SidebarMinPx = 170;
         private const double SidebarDefaultPx = 176;
         private const double SidebarMaxPx = 480;
 
-        // The default fits the widest date at full size. A width the user drags to is kept as is:
-        // narrower rows draw their text up to 15% smaller before trimming it (ShrinkToFit).
-        private double ExpandedLogicalWidth(double scale) =>
-            _sidebarWidthSaved
-                ? Math.Max(_sidebarBaseWidth / scale, PanelMinLogical)
-                : Math.Max(SidebarDefaultPx, DateFitLogicalWidth());
+        // ScaleHost isn't scaled in this window (Workspace.cs ApplyAppScaleTo), so the panel and the rail each carry the app
+        // size, and every width of the column is in the window's own units.
+        private double PanelScale => _appScale > 0 ? _appScale : 1;
+        private double _railScale = 1;
+
+        /// <summary>The rail's width in the window. Whole pixels, so the results beside it keep a sharp edge.</summary>
+        private double RailW => Math.Ceiling((TryFindResource("RailColumnWidth") is GridLength width ? width.Value : 32) * _railScale);
 
         /// <summary>
-        /// The narrowest panel, in logical units, that shows the widest possible saved-scan date in
-        /// full at its normal size. Measured with the font the rows actually draw in, so the default
+        /// The open panel's width in the window. The default fits the widest date at full size. A width the user drags to is
+        /// kept as is: narrower rows draw their text up to 15% smaller before trimming it (ShrinkToFit). It grows with the
+        /// app size, but a wide one stops at the widest a drag allows, so the results keep their room.
+        /// </summary>
+        private double PanelW
+        {
+            get
+            {
+                double usual = Math.Max(SidebarDefaultPx, DateFitLogicalWidth());
+                return Math.Ceiling(Math.Min((_sidebarWidthSaved ? _sidebarBaseWidth : usual) * PanelScale, Math.Max(SidebarMaxPx, usual * PanelScale)));
+            }
+        }
+
+        /// <summary>Gives the panel and the rail the app size. The rail stops growing where the window is too low for it, so
+        /// no icon leaves the window or reaches the chevron.</summary>
+        private void ScaleSidebar()
+        {
+            _railScale = FittingRailScale();
+            HistorySidebar.LayoutTransform = PanelScale == 1 ? Transform.Identity : new ScaleTransform(PanelScale, PanelScale);
+            RailGrid.LayoutTransform = _railScale == 1 ? Transform.Identity : new ScaleTransform(_railScale, _railScale);
+            SidebarToggleStrip.Width = RailW;
+            SidebarClip.Margin = _sidebarRight ? new Thickness(RailW, 0, 0, 0) : new Thickness(0, 0, RailW, 0);
+            SidebarResizeGrip.Margin = SidebarClip.Margin;
+        }
+
+        private double FittingRailScale()
+        {
+            double room = RailGround.ActualHeight;
+            double needs = SidebarToggleBtn.DesiredSize.Height + RailButtons.Margin.Bottom;
+            foreach (UIElement icon in RailButtons.Children) needs += icon.DesiredSize.Height;
+            return room > 0 && needs > 0 ? Math.Min(PanelScale, Math.Max(1, room / needs)) : PanelScale;
+        }
+
+        /// <summary>
+        /// The narrowest panel, in logical units, that shows the widest possible saved-scan date and
+        /// a speed test's two speeds in full at their normal size. Measured with the font the rows actually draw in, so the default
         /// width holds in every theme and at every app zoom.
         /// </summary>
         private double DateFitLogicalWidth()
@@ -65,15 +92,15 @@ namespace KillerScan.Shell
                 : new Typeface(HistoryList.FontFamily, FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
             // The unshrunk size: a row already drawn smaller must not talk the default width down.
             double size = date != null ? ShrinkToFit.BaseSize(date) : 13;
-            double text = new FormattedText(widest, CultureInfo.CurrentCulture, FlowDirection, face, size,
+            double Wide(string what, Typeface with, double at) => new FormattedText(what, CultureInfo.CurrentCulture, FlowDirection, with, at,
                 Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
+            // Where dates are short, a speed test's line is the longer one: both speeds at 11 and its two arrows at 9.
+            var plain = new Typeface(face.FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+            double text = Math.Max(Wide(widest, face, size), Wide(" " + 888.8.ToString("N1", CultureInfo.CurrentCulture) + "    " + 888.8.ToString("N1", CultureInfo.CurrentCulture) + " Mbps", plain, 11) + 2 * 9);
             // The icon (13) and its gap (8) with 2 for the edge 98SE draws, row padding (9 each side), the list's own margins and border, and the scrollbar when
             // a long history shows one.
-#if NET48
-            double scrollbar = FirstScrollBar(HistoryList) is { Visibility: Visibility.Visible } bar ? bar.ActualWidth : 0;
-#else
-            double scrollbar = FirstScrollBar(HistoryList) is { IsVisible: true } bar ? bar.ActualWidth : 0;
-#endif
+            // A list that isn't showing still has the bar of the last time it was.
+            double scrollbar = HistoryList.Visibility == Visibility.Visible && FirstScrollBar(HistoryList) is { IsVisible: true } bar ? bar.ActualWidth : 0;
             return Math.Ceiling(text + 23 + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
         }
 
@@ -125,6 +152,7 @@ namespace KillerScan.Shell
             }
             ApplySidebarState();
             InitRailAutohide();   // SidebarAutohide.cs
+            RailGround.SizeChanged += (_, _) => { if (Math.Abs(FittingRailScale() - _railScale) > 0.001) RefreshSidebarWidth(); };
         }
 
         private void SelectSidebarSide(bool right, bool save = true)
@@ -182,8 +210,6 @@ namespace KillerScan.Shell
 
         private void RefreshSidebarTheme()
         {
-            SidebarClip.Margin = _sidebarRight ? new Thickness(RailW, 0, 0, 0) : new Thickness(0, 0, RailW, 0);
-            SidebarResizeGrip.Margin = SidebarClip.Margin;
             ApplyPaneInset();
             ApplySidebarState();
         }
@@ -242,8 +268,17 @@ namespace KillerScan.Shell
                 if (_sidebarSection != section) return;   // another list was asked for meanwhile
                 outgoing.Visibility = Visibility.Collapsed;
                 incoming.Visibility = Visibility.Visible;
+                WidenForScrollBar();
                 Anim.FadeIn(incoming);
             });
+        }
+
+        /// <summary>An open sidebar that changes to a History long enough to scroll gets the room its scroll bar takes.</summary>
+        private void WidenForScrollBar()
+        {
+            if (_sidebarCollapsed || _sidebarWidthSaved || _sidebarSection != "history") return;
+            HistoryList.UpdateLayout();
+            if (PanelW + RailW > SidebarCol.Width.Value + 0.5) RefreshSidebarWidth();
         }
 
         private void RefreshSidebarSection()
@@ -303,13 +338,11 @@ namespace KillerScan.Shell
             bool railOut = _railAutohide?.IsOut == true;
             double from = RailAway ? RailW : SidebarCol.ActualWidth;
             ShowRail();
+            ScaleSidebar();   // a theme can have a rail of another width
             UpdateSidebarChevron();
             SidebarToggleBtn.SetResourceReference(ToolTipProperty,
                 _sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar");
             SidebarResizeGrip.Visibility = _sidebarCollapsed ? Visibility.Collapsed : Visibility.Visible;
-
-            double scale = _appScale <= 0 ? 1 : _appScale;
-            double target = _sidebarCollapsed ? RailW : ExpandedLogicalWidth(scale) + RailW;
 
             if (!_sidebarCollapsed)
             {
@@ -318,23 +351,23 @@ namespace KillerScan.Shell
                 // is guarded against raising selection, so this shows the list without dragging
                 // the workspace over to the history view.
                 RefreshSidebarSection();
+                if (!_sidebarWidthSaved) HistoryList.UpdateLayout();   // the width depends on whether the list scrolls
             }
+            double target = _sidebarCollapsed ? RailW : PanelW + RailW;
             UpdateSidebarRailTags();
 
             if (!animate || !Anim.Enabled)
             {
-                SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
-                SidebarCol.Width = new GridLength(target);
-                HistorySidebar.ClearValue(WidthProperty);
-                HistorySidebar.HorizontalAlignment = HorizontalAlignment.Stretch;
-                if (_sidebarCollapsed) HistorySidebar.Visibility = Visibility.Collapsed;
-                HideRail(shown: railOut);
+                SettleSidebar(target, railOut);
                 return;
             }
 
             // Freeze the panel at its open width against the outside edge, so the closing tween wipes
             // it behind the clip instead of reflowing its contents into a sliver.
-            double frozen = ExpandedLogicalWidth(scale);
+            double frozen = PanelW;
+#if NET48
+            frozen /= PanelScale;   // WPF takes a scaled element's width before its scale, the Linux grid after it
+#endif
             HistorySidebar.Width = frozen;
             HistorySidebar.HorizontalAlignment = _sidebarRight ? HorizontalAlignment.Right : HorizontalAlignment.Left;
 
@@ -348,35 +381,45 @@ namespace KillerScan.Shell
             anim.Completed += (_, _) =>
             {
                 if (slide != _sidebarSlide) return;   // the sidebar was set another way meanwhile
-                SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
-                SidebarCol.Width = new GridLength(target);
-                HistorySidebar.ClearValue(WidthProperty);
-                HistorySidebar.HorizontalAlignment = HorizontalAlignment.Stretch;
-                if (_sidebarCollapsed) HistorySidebar.Visibility = Visibility.Collapsed;
-                HideRail(shown: true);
+                SettleSidebar(target, railOut: true);
             };
             SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, anim);
         }
 
-        /// <summary>Re-applies the width after an app-zoom change, which moves the logical size.</summary>
+        /// <summary>The sidebar at rest: its column at this width, and the panel filling it or out of the way.</summary>
+        private void SettleSidebar(double width, bool railOut)
+        {
+            SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
+            SidebarCol.Width = new GridLength(width);
+            HistorySidebar.ClearValue(WidthProperty);
+            HistorySidebar.HorizontalAlignment = HorizontalAlignment.Stretch;
+            if (_sidebarCollapsed) HistorySidebar.Visibility = Visibility.Collapsed;
+            HideRail(shown: railOut);
+        }
+
+        /// <summary>Gives the sidebar the app size and its width again: after a new app size, a theme with another font, or a
+        /// window height that lets the rail grow. The lists are left as they are.</summary>
         internal void RefreshSidebarWidth()
         {
-            if (_sidebarCollapsed) return;
-            double scale = _appScale <= 0 ? 1 : _appScale;
-            SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
-            SidebarCol.Width = new GridLength(ExpandedLogicalWidth(scale) + RailW);
+            _sidebarSlide++;
+            bool railOut = _railAutohide?.IsOut == true;
+            ShowRail();
+            ScaleSidebar();
+            // The usual width leaves room for the list's scroll bar, and the new size decides whether there is one.
+            if (!_sidebarCollapsed && !_sidebarWidthSaved) HistoryList.UpdateLayout();
+            SettleSidebar(_sidebarCollapsed ? RailW : PanelW + RailW, railOut);
         }
 
         private void SidebarResizeGrip_DragDelta(object? sender, DragDeltaEventArgs e)
         {
             // Driven straight off the pointer with no tween; a tween here reads as lag.
-            double scale = _appScale <= 0 ? 1 : _appScale;
-            double next = Math.Min(SidebarMaxPx, Math.Max(SidebarMinPx,
-                (SidebarCol.ActualWidth - RailW + (_sidebarRight ? -e.HorizontalChange : e.HorizontalChange)) * scale));
-            _sidebarBaseWidth = next;
+            double least = SidebarMinPx * PanelScale;
+            double next = Math.Min(Math.Max(SidebarMaxPx, least), Math.Max(least,
+                SidebarCol.ActualWidth - RailW + (_sidebarRight ? -e.HorizontalChange : e.HorizontalChange)));
+            _sidebarBaseWidth = next / PanelScale;
             _sidebarWidthSaved = true;
             SidebarCol.BeginAnimation(ColumnDefinition.WidthProperty, null);
-            SidebarCol.Width = new GridLength(next / scale + RailW);
+            SidebarCol.Width = new GridLength(next + RailW);
         }
 
         private void SidebarResizeGrip_DragCompleted(object? sender, DragCompletedEventArgs e) =>

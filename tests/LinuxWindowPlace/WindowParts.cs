@@ -46,6 +46,7 @@ internal static class WindowParts
         SecondClickClosesTheMenu();
         TerminalLoadsOnlyItsFonts();
         RailHidesAndComesBack();
+        SidebarGrowsWithTheApp();
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
         FailedUpdateIsTold();
@@ -298,6 +299,57 @@ internal static class WindowParts
         }
         KillerScan.App.SetSetting("SidebarRailAutohide", "0");
         KillerScan.App.SetSetting("SidebarSide", "Left");
+    }
+
+    // The sidebar and its icons grow with the app size, open and folded, and the results stay beside them. In a low window
+    // the icons stop growing before they reach the chevron. What the Place card's rows say at the right ends in one line.
+    private static void SidebarGrowsWithTheApp()
+    {
+        var window = Open(1500, 1000);
+        T Part<T>(string name) where T : Control => window.FindControl<T>(name)!;
+        Rect On(string name) => Program.OnScreen(Part<Control>(name));
+        void Press(string name, int wait) { Part<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Program.Wait(wait); }
+        double rowAt100 = 0, openAt100 = 0;
+        foreach (double size in new[] { 1.0, 1.25, 2.0, 1.0 })
+        {
+            window.ApplyAppScale(size); Program.Wait(500);
+            Rect icon = On("SettingsButton"), pane = On("DevicesPane");
+            Program.Check($"the rail grows at {size * 100}%", Math.Abs(icon.Width - 28 * size) < 1.1 && Math.Abs(pane.Left - window.Position.X - 32 * size) < 2, $"the icon is {icon.Width} wide, the results start at {pane.Left - window.Position.X}");
+            Press("LocationsButton", 900);
+            var row = Program.OnScreen(Part<ListBox>("LocationsList").ContainerFromIndex(0)!);
+            double open = On("DevicesPane").Left - window.Position.X;
+            if (rowAt100 == 0) { rowAt100 = row.Height; openAt100 = open; }
+            Program.Check($"the open sidebar grows at {size * 100}%", Math.Abs(row.Height - rowAt100 * size) < 1.6 * size && Math.Abs(open - openAt100 * size) < 4 && row.Right <= On("SettingsButton").Left + 1,
+                $"the row is {row.Height} high, the results start at {open}, at 100% {rowAt100} and {openAt100}, the row ends at {row.Right}, the icon starts at {On("SettingsButton").Left}");
+            Picture($"places-{size * 100}");
+            Press("HistoryButton", 700);
+            var speeds = Part<ListBox>("HistoryList").GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsVisible && text.Inlines?.OfType<Avalonia.Controls.Documents.Run>().Any(run => run.Text?.EndsWith("Mbps") == true) == true).ToList();
+            Program.Check($"no speed is cut off at {size * 100}%", speeds.Count > 0 && speeds.All(text => text.TextLayout.TextLines.All(line => !line.HasCollapsed)), $"{speeds.Count} speed tests, {speeds.Count(text => text.TextLayout.TextLines.Any(line => line.HasCollapsed))} cut off");
+            Picture($"history-{size * 100}");
+            Press("SidebarToggleBtn", 900);
+            Program.Check($"the folded sidebar at {size * 100}%", Math.Abs(On("DevicesPane").Left - pane.Left) < 1.1, $"the results start at {On("DevicesPane").Left}, before {pane.Left}");
+        }
+        window.ApplyAppScale(2); window.Height = 560; Program.Wait(700);
+        var first = Program.OnScreen(Part<StackPanel>("RailButtons").Children.First(one => one.IsVisible));
+        Program.Check("the rail fits a low window", first.Top >= On("SidebarToggleBtn").Bottom - 1 && On("SettingsButton").Bottom <= On("RailGround").Bottom + 1 && On("SettingsButton").Width is >= 28 and < 56,
+            $"the first icon starts at {first.Top}, the chevron ends at {On("SidebarToggleBtn").Bottom}, an icon is {On("SettingsButton").Width} wide");
+        window.ApplyAppScale(1); Program.Wait(500);
+
+        var location = Page(window).FindControl<Button>("LocationButton")!;
+        location.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Program.Wait(700);
+        var details = location.ContextMenu!.GetVisualDescendants().OfType<DetailMenuItem>()
+            .Select(one => one.GetVisualDescendants().OfType<TextBlock>().First(text => text.Name == "Gesture")).Where(text => text.IsVisible).ToList();
+        var ends = details.Select(text => (text.Text, Box: Program.OnScreen(text))).ToList();
+        string seen = string.Join(", ", ends.Select(one => $"\"{one.Text}\" {one.Box.Left:0.#} to {one.Box.Right:0.#}"));
+        Program.Check("the Place card's details end in one line", ends.Count >= 1 && ends.Max(one => one.Box.Right) - ends.Min(one => one.Box.Right) < 1.5 && details.All(text => text.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right), seen);
+        Close(window);
+
+        void Picture(string name)
+        {
+            if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
+            using var shot = window.CaptureRenderedFrame()!;
+            shot.Save(System.IO.Path.Combine(folder, $"sidebar-linux-{name}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        }
     }
 
     // Waits until something has happened, however busy the computer is. What never happens fails its check.

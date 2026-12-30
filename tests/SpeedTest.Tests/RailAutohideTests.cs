@@ -95,7 +95,7 @@ internal static class RailAutohideTests
         Require(Pane == folded, "Dark gets its gap back.");
         AppDoors.AppSize(window, 1.25); RealAppHost.Pump(500);
         Rest(right: false);
-        Require(Shown && Near(strip.ActualWidth, 32), "The rail comes out at another app size too.");
+        Require(Shown && Near(strip.ActualWidth, 40), $"The rail comes out at another app size too, and grows with it: {strip.ActualWidth}.");
         AppDoors.AppSize(window, 1); Leave();
 
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");

@@ -10,7 +10,7 @@ namespace KillerScan.Shell
         private const string RailAutohideSetting = "SidebarRailAutohide";
 
         private RailAutohide? _railAutohide;
-        // The strip holds the chevron and every rail button, so it is the whole rail. The app size doesn't scale it.
+        // The strip holds the chevron and every rail button, so it is the whole rail. It is as wide as the app size makes it (Sidebar.cs ScaleSidebar).
         private RailAutohide Autohide => _railAutohide ??= new RailAutohide(ScaleHost, DevicesPane, () => RailW, SidebarToggleStrip) { Ground = RailGround };
 
         private static bool RailAutohides => App.GetSetting(RailAutohideSetting) == "1";

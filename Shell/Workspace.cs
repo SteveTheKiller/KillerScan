@@ -544,6 +544,7 @@ namespace KillerScan.Shell
             // The title bar grows first (Theme.cs SizeTitleBar), and the tabs size to it.
             SizeTitleBar();
             SizeFooter();
+            RefreshSidebarWidth();   // Sidebar.cs: the panel and the rail
             ScaleTabBand();
             _workspaceSummary.LayoutTransform = new ScaleTransform(scale, scale);
             DressScanBarButtons();
