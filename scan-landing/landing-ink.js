@@ -185,8 +185,8 @@
   find();
 
   /* The open tab of a row is a piece of paper cut by hand, joined to its page, and its name stands on a marker stroke.
-     Its place in the row picks the cut, so a tab looks the same on every visit. A row that shows as a dropdown, and
-     tabs down the side, are left alone. */
+     Its place in the row picks the cut, so a tab looks the same on every visit. Tabs down the side get the same
+     piece turned on its side. A row that shows as a dropdown is left alone. */
   /* How far a first tab reaches past its page, and a last one that stands on the page's other edge. */
   var HANG = 4;
   /* The least paper between the stroke, its ragged ends included, and the tab's edge. */
@@ -222,6 +222,7 @@
     row.key = '';
     row.shade.hidden = true;
     set(row.strip, 'cut-row', false);
+    set(row.strip, 'cut-side', false);
     ['cut-page', 'cut-l', 'cut-r'].forEach(function (name) { set(row.page, name, false); });
     [].forEach.call(row.strip.children, plain);
   }
@@ -229,7 +230,10 @@
   function cut(row) {
     var strip = row.strip, page = row.page, tabs = [].slice.call(strip.children), at = tabs.findIndex(isOpen), tab = tabs[at];
     var css = getComputedStyle(strip);
-    if (!tab || !strip.offsetWidth || strip.classList.contains('tabs-picked') || css.flexDirection !== 'row') { bare(row); return; }
+    var column = css.flexDirection === 'column';
+    if (!tab || !strip.offsetWidth || strip.classList.contains('tabs-picked') || !column && css.flexDirection !== 'row') { bare(row); return; }
+    if (strip.classList.contains(column ? 'cut-row' : 'cut-side')) bare(row);
+    if (column) { cutSide(row, tabs, at, css.direction === 'rtl'); return; }
     set(strip, 'cut-row', true);
     tabs.forEach(function (t) { if (t !== tab) plain(t); });
     set(tab, 'cut-on', true);
@@ -303,6 +307,74 @@
     svg('polygon', { points: points(edge, before + +shadow[2], room + +shadow[3]), fill: shadow[1], style: 'filter:blur(' + blur / 2 + 'px)' }, cast);
   }
 
+  /* The tab turned on its side. Everything is measured from the tab's outer edge towards the page and mirrored for right
+     to left. The shadow lies inside the tab, because the column stays in view while its page scrolls. */
+  function cutSide(row, tabs, at, rtl) {
+    var strip = row.strip, tab = tabs[at];
+    set(strip, 'cut-side', true);
+    tabs.forEach(function (t) { if (t !== tab) plain(t); });
+    set(tab, 'cut-on', true);
+    var k = strip.getBoundingClientRect().width / strip.offsetWidth || 1, t = tab.getBoundingClientRect(), p = row.page.getBoundingClientRect();
+    var w = t.width / k, h = t.height / k, d = (rtl ? t.right - p.right : p.left - t.left) / k + 1, c = CUTS[at % CUTS.length].slice();
+    if (!at) c[0] = -HANG;
+    var words = document.createRange(), old = tab.querySelectorAll('.cut');
+    words.selectNodeContents(tab);
+    if (old.length) words.setEndBefore(old[0]);
+    var b = words.getBoundingClientRect(), look = getComputedStyle(tab), said = words.toString().trim(), ink = look.getPropertyValue('--accent').trim();
+    var shadow = /^(.+\)) (-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/.exec(getComputedStyle(row.page).boxShadow);
+    var blur = shadow ? +shadow[4] : 0, room = shadow ? blur * 1.5 + Math.abs(shadow[2]) + 8 : 0;
+    /* Never past the side of the window, where it would make the page wider. */
+    var out = Math.max(0, Math.min(room, (rtl ? root.clientWidth - t.right - scrollX : t.left + scrollX) / k));
+    var key = ['side', w, h, d, at, out, b.left - t.left, b.top - t.top, b.width, b.height, said, ink, look.font, rtl, shadow && shadow[0]].join('|');
+    if (key === row.key && old.length === 1 && old[0] === row.made) return;
+    row.key = key;
+    [].forEach.call(old, function (o) { o.remove(); });
+
+    var edge = [[d, .5], [c[1] + .5, c[0] + .5], [c[3] + .5, h + c[2] - .5], [d, h - .5]];
+    function X(x) { return rtl ? w - x : x; }
+    function points(list, dx, dy) { return list.map(function (q) { return (X(q[0]) + dx).toFixed(2) + ',' + (q[1] + dy).toFixed(2); }).join(' '); }
+    var made = row.made = document.createElement('i');
+    made.className = 'cut';
+    made.setAttribute('aria-hidden', 'true');
+    if (shadow) {
+      var cast = made.appendChild(document.createElement('i')), wide = out + d - 1, deep = h + 2 * room, from = rtl ? w - d + 1 : -out;
+      cast.className = 'cut-cast';
+      cast.style.cssText = 'left:' + from + 'px;top:' + -room + 'px;width:' + wide + 'px;height:' + deep + 'px';
+      svg('polygon', { points: points(edge, +shadow[2] - from, room + +shadow[3]), fill: shadow[1], style: 'filter:blur(' + blur / 2 + 'px)' },
+        svg('svg', { width: wide, height: deep }, cast));
+    }
+    var paper = made.appendChild(document.createElement('i'));
+    paper.className = 'cut-paper';
+    paper.style.width = w + 24 + 'px';
+    paper.style.height = h + 24 + 'px';
+    paper.style.clipPath = 'polygon(' + [[d + .6, 1], [d - 1, 1], edge[1], edge[2], [d - 1, h - 1], [d + .6, h - 1]].map(function (q) {
+      return (X(q[0]) + 12).toFixed(2) + 'px ' + (q[1] + 12).toFixed(2) + 'px';
+    }).join(',') + ')';
+    var art = svg('svg', { width: 1, height: 1 }, made);
+    svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
+
+    /* A name on two lines has a stroke for each, and each ends inside the paper. */
+    pen.font = look.font;
+    var m = pen.measureText('AShb'), rise = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent, ends = reach(cap + 9, 0), seen = [];
+    [].forEach.call(words.getClientRects(), function (q) {
+      var last = seen[seen.length - 1];
+      if (!q.width) return;
+      if (last && Math.abs(last.top - q.top) < 4) { last.left = Math.min(last.left, q.left); last.right = Math.max(last.right, q.right); }
+      else seen.push({ left: q.left, right: q.right, top: q.top, bottom: q.bottom });
+    });
+    function outer(y) { return edge[1][0] + (edge[2][0] - edge[1][0]) * (y - edge[1][1]) / (edge[2][1] - edge[1][1]); }
+    seen.forEach(function (q, i) {
+      var base = (q.top + q.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise;
+      var high = Math.max(base - cap - 4, edge[1][1] + KEEP, .5 + KEEP), low = Math.min(base + 5, edge[2][1] - KEEP, h - .5 - KEEP);
+      var near = Math.max(outer(high), outer(low)) + KEEP, far = d - KEEP, left = (q.left - t.left) / k, right = (q.right - t.left) / k;
+      var start = Math.max(left - ends[0], rtl ? w - far : near), stop = Math.min(right + ends[1], rtl ? w - near : far);
+      svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said + (i || ''), 0, start, high, 0,
+        [Math.max(.2, (left - start) / ends[0]), Math.max(.2, (stop - right) / ends[1])]) }, art);
+    });
+    tab.appendChild(made);
+    tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
+  }
+
   function rowsAgain() {
     rows = rows.filter(function (row) {
       if (row.strip.isConnected && row.page.isConnected) return true;
@@ -327,7 +399,7 @@
     });
     rows.forEach(cut);
   }
-  var CUT = '.cut-row>.cut-on';
+  var CUT = ':is(.cut-row,.cut-side)>.cut-on';
   style.textContent += '.cut-row:not(.tabs-picked){overflow:visible!important}' +
     'html body .cut-row>*{padding-top:11px!important;padding-bottom:12px!important}' +
     'html body ' + CUT + '{background:none!important;border-color:transparent!important;color:var(--cut-name,#24231C)!important}' +
@@ -339,7 +411,7 @@
     '.cut-line{fill:none;stroke:var(--tab-line);stroke-width:1}.cut-ink{fill:var(--accent)}' +
     '.cut-page.cut-l{border-top-left-radius:0!important}.cut-page.cut-r{border-top-right-radius:0!important}' +
     '.cut-host{isolation:isolate}.cut-shade{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.cut-shade[hidden]{display:none}' +
-    '.cut-shade svg{display:block}';
+    '.cut-shade svg{display:block}.cut-cast{position:absolute;overflow:hidden}';
   new MutationObserver(function () { rows.forEach(cut); }).observe(root, { attributes: true });
   new MutationObserver(function () { if ([].some.call(document.querySelectorAll('.features2 > .tabs, .lin-os'), function (s) { return !rows.some(function (row) { return row.strip === s; }); })) rowsAgain(); })
     .observe(document.body, { childList: true, subtree: true });
