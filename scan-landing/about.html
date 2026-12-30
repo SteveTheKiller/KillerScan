@@ -12,7 +12,7 @@
 <link rel="icon" type="image/x-icon" href="brand/ks-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="4589e763-30f4-42b8-a31d-3af4cc9a2882"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="ks.css?v=20261228">
+<link rel="stylesheet" href="ks.css?v=20261230">
 <link rel="stylesheet" href="landing-scale.css?v=2">
 <link rel="stylesheet" href="landing-bar.css?v=1">
 <link rel="stylesheet" href="landing-phone.css?v=1">
@@ -20,6 +20,18 @@
 .page-hero { text-align: center; padding: 44px 16px 8px; }
 .page-hero .wm-logo { height: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
 .page-hero p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+/* The icon and the name are centered as one block. Everything follows --wm, the height of the name's file
+   (1860 units, with empty space under the drips). The icon is 1.1164 of it: its top is level with the top
+   of "About" and its foot with the drips. */
+.page-hero { container: hero / inline-size; }
+.page-hero .about-brand { --wm: clamp(99.9px, 17.256vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; } /* the icon stands taller than the row, beside "About" */
+.page-hero .about-icon { flex: none; width: calc(var(--wm) * 1.1164); height: calc(var(--wm) * 1.1164); margin: 0 0 calc(var(--wm) * .1743); }
+.page-hero .about-brand .wm-logo { flex: none; height: var(--wm); margin: 0; }
+/* On a phone both shrink together to fit beside each other. 4.94 is the widest name's file (7098 / 1860)
+   plus the icon. cqi stays inside this query: Safari applies the page's scale to it twice. */
+@media (max-width: 765px) {
+  .page-hero .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / 4.94); gap: 10px; }
+}
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
 .sb-tabs .on { border-bottom: 0; }
 #app ul { max-width: 900px; margin: 0 0 12px; padding-inline-start: 22px; font-size: 15px; line-height: 1.7; color: var(--text2); }
@@ -138,7 +150,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <section class="page-hero">
 <span class="page-title" data-i18n="about_kicker">About</span>
-<img class="wm-logo" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan">
+<div class="about-brand"><img class="about-icon" src="brand/ks-icon.png" alt="" width="256" height="256"><img class="wm-logo" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan"></div>
 <p data-i18n="about_sub">The story behind the scanner, and the field tech who built it.</p>
 </section>
 
@@ -153,20 +165,33 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <div class="about-card" id="app">
 <h2 data-i18n="app_h">The app</h2>
+<div class="shot-pairs">
+<div>
+<a class="fx-shot" href="screenshots/2.0-06-mourning-history.png" target="_blank" title="A saved History scan showing all its devices in the Mourning theme, with the tabs along the bottom." aria-label="A saved History scan showing all its devices in the Mourning theme, with the tabs along the bottom." data-i18n-title="shot_7" data-i18n-aria-label="shot_7"><img src="screenshots/2.0-06-mourning-history.png" alt="" width="1270" height="716" loading="lazy"></a>
 <p data-i18n="app_what"><b>KillerScan</b> is a native network scanner for Windows and Linux, built for a field tech's job.</p>
 <ul>
 <li data-i18n="app_does_ping">It finds devices that ignore ping.</li>
 <li data-i18n="app_does_vendor">It identifies vendors from the full IEEE OUI registries.</li>
 <li data-i18n="app_does_type">It works out what each device is from a weighted blend of hostname, ports, banners, mDNS and SSDP.</li>
 <li data-i18n="app_does_random">It calls out randomized privacy MACs instead of guessing a maker.</li>
+</ul>
+</div>
+<div>
+<a class="fx-shot" href="screenshots/2.0-linux-02-dark-terminal.png" target="_blank" title="KillerScan on Linux: the built-in terminal running bash in the Dark theme with a Teal accent, at 125% app size." aria-label="KillerScan on Linux: the built-in terminal running bash in the Dark theme with a Teal accent, at 125% app size." data-i18n-title="shot_9" data-i18n-aria-label="shot_9"><img src="screenshots/2.0-linux-02-dark-terminal.png" alt="" width="900" height="500" loading="lazy"></a>
+<ul>
 <li data-i18n="app_on_windows">On Windows it's one self-contained .exe: hand it to someone and they can map a subnet.</li>
 <li data-i18n="app_on_linux">On Linux it installs from a 64-bit .deb or .rpm package. The AppImage and the unpacked .tar.gz run as they are.</li>
 </ul>
 <p data-i18n="app_p3">Much of what it does was driven by the devices it ran into in the wild. The <a href="https://github.com/SteveTheKiller/KillerScan/issues" target="_blank" rel="noopener">GitHub issues</a> page stays open to anyone, and your suggestions genuinely shape where it goes next. KillerScan is free software under the <b>GPL-3.0</b> license. For the deep technical details, see the <a href="technical.html">Technical</a> page.</p>
 </div>
+</div>
+</div>
 
 <div class="about-card" id="contact">
 <h2 data-i18n="contact_h">Contact &amp; links</h2>
+<div class="shot-row">
+<a class="fx-shot" href="screenshots/2.0-07-greed-shortcuts.png" target="_blank" title="Keyboard shortcuts over the device list in the Greed theme." aria-label="Keyboard shortcuts over the device list in the Greed theme." data-i18n-title="shot_8" data-i18n-aria-label="shot_8"><img src="screenshots/2.0-07-greed-shortcuts.png" alt="" width="1040" height="760" loading="lazy"></a>
+<div>
 <p data-i18n="contact_p">Find me, file a bug, or just say hi:</p>
 <div class="contact-grid">
 <a href="https://thekiller.net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 8h-3a16 16 0 00-1-4.2A8 8 0 0118.9 10zM12 4c.8 0 2 1.7 2.5 4.5h-5C10 5.7 11.2 4 12 4zM4.6 14a8 8 0 010-4h3.2a18 18 0 000 4H4.6zm.5 2h3a16 16 0 001 4.2A8 8 0 015.1 16zM7.8 10H4.6a8 8 0 013.2-4.2 16 16 0 00-1 4.2zM12 20c-.8 0-2-1.7-2.5-4.5h5C14 18.3 12.8 20 12 20zm.5-6.5h-1A16 16 0 0110 12c0-.7 .2-1.4 .5-2h3c.3 .6 .5 1.3 .5 2a16 16 0 01-1.5 1.5zm3.7 2.7a16 16 0 001-4.2h3.2a8 8 0 01-4.2 4.2z"/></svg><span>Steve the Killer<span class="sub">thekiller.net</span></span></a>
@@ -178,6 +203,8 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <a href="mailto:steve@thekiller.net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.4l8 5 8-5V6H4zm16 2.8l-8 5-8-5V18h16V8.8z"/></svg><span><span data-i18n="ui_email">Email</span><span class="sub">steve<wbr>@thekiller.net</span></span></a>
 <a href="https://buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 3H4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 5h-2V5h2v3zM4 19h12v2H4z"/></svg><span><span data-i18n="ui_coffee">Buy me a coffee</span><span class="sub">buymeacoffee<wbr>.com</span></span></a>
 <a href="https://t.me/KillerSupDev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg><span>Telegram<span class="sub">@KillerSupDev</span></span></a>
+</div>
+</div>
 </div>
 </div>
 

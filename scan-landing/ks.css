@@ -1031,3 +1031,22 @@ html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
 @media (max-height: 1130px) and (max-width: 420px) {
   html[dir="rtl"] #langMenu { right: auto; left: 0; }
 }
+
+/* A picture beside the text it shows, as on KillerPDF's Linux tab: every picture is the same width, and a text
+   shorter than its picture sits at its middle. One row per picture. On a narrow page the picture comes first. */
+.shot-row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: center; gap: 20px 30px; }
+.shot-row > .fx-shot { float: none; width: auto; margin: 0; }
+/* Short texts: two pictures side by side, each with its own text under it. */
+.shot-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 28px 30px; }
+.shot-pairs > div > .fx-shot { float: none; width: 100%; margin: 0 0 14px; }
+.kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shot-row .contact-grid a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mcp-page .shot-row .mcp-facts { grid-template-columns: minmax(0, 1fr); }
+.shot-row > div > div + div[id] { margin-top: 18px; }
+.shot-row + .mcp-facts, .shot-row + .mcp-note { margin-top: 28px; }
+@container page (max-width: 900px) {
+  .shot-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .shot-pairs { grid-template-columns: minmax(0, 1fr); }
+  .shot-row + .mcp-facts { margin-top: 12px; }
+  .kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
