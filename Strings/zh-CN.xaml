@@ -818,4 +818,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">连接到 {0}，{1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">未安装 {0}。</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">未安装终端程序。</sys:String>
+    <sys:String x:Key="Str_Col_User">已登录</sys:String>
+    <sys:String x:Key="Str_Login_Users">已登录的用户</sys:String>
+    <sys:String x:Key="Str_Login_Asking">正在查询谁已登录：{0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">找到已登录的用户：{0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">无人</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">无权访问</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">无应答</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">没有人在这台电脑的屏幕前登录。
+使用远程桌面的人不会显示在这里。</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">这台电脑拒绝了请求，或者该帐户在其上没有管理员权限。
+没有域时，通常只有内置的 Administrator 才有此权限。</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">这台电脑没有应答。
+它的防火墙可能阻止了 Windows Management Instrumentation (WMI)。</sys:String>
+    <sys:String x:Key="Str_Login_Head">以管理员身份登录</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} 台电脑需要管理员登录</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} 台电脑需要管理员登录</sys:String>
+    <sys:String x:Key="Str_Login_Domain">在公司网络中请使用 域\名称</sys:String>
+    <sys:String x:Key="Str_Login_Password">密码</sys:String>
+    <sys:String x:Key="Str_Login_Promise">从不保存，关闭 KillerScan 后即清除</sys:String>
+    <sys:String x:Key="Str_Login_Trust">请仅在您信任的网络中使用。</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} 拒绝了此登录。</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan 已在此停止。</sys:String>
+    <sys:String x:Key="Str_Login_Ask">查询电脑</sys:String>
 </ResourceDictionary>

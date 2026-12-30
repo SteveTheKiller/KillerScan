@@ -844,4 +844,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">Подключено к {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} не установлен.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Не установлена ни одна программа терминала.</sys:String>
+    <sys:String x:Key="Str_Col_User">Кто вошёл</sys:String>
+    <sys:String x:Key="Str_Login_Users">Кто вошёл в систему</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Проверка, кто вошёл в систему: {0} из {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Найдено вошедших пользователей: {0} из {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Никого</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Нет доступа</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Нет ответа</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">За экраном этого компьютера никто не вошёл в систему.
+Работающие через удалённый рабочий стол здесь не видны.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Компьютер отказал, или у этой учётной записи нет на нём прав администратора.
+Без домена они обычно есть только у встроенного администратора.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Компьютер не ответил.
+Возможно, его брандмауэр блокирует инструментарий управления Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Вход с правами администратора</sys:String>
+    <sys:String x:Key="Str_Login_Need">Нужен вход администратора, компьютеров: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">Нужен вход администратора, компьютеров: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">В сети компании: ДОМЕН\имя</sys:String>
+    <sys:String x:Key="Str_Login_Password">ПАРОЛЬ</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Не сохраняется и забывается при закрытии KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Используйте только в сети, которой доверяете.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} отклонил этот вход.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan на нём остановился.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Опросить</sys:String>
 </ResourceDictionary>

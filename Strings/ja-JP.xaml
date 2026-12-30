@@ -829,4 +829,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">接続先: {0}、{1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} がインストールされていません。</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">ターミナル プログラムがインストールされていません。</sys:String>
+    <sys:String x:Key="Str_Col_User">ログイン中</sys:String>
+    <sys:String x:Key="Str_Login_Users">ログイン中のユーザー</sys:String>
+    <sys:String x:Key="Str_Login_Asking">ログイン中のユーザーを確認中: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">ログイン中のユーザーが見つかった PC: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">なし</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">アクセス不可</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">応答なし</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">この PC の画面では誰もログインしていません。
+リモート デスクトップの利用者はここに表示されません。</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">この PC が拒否したか、アカウントに管理者権限がありません。
+ドメインがない場合、通常は組み込みの Administrator だけが権限を持ちます。</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">この PC は応答しませんでした。
+ファイアウォールが Windows Management Instrumentation (WMI) をブロックしている可能性があります。</sys:String>
+    <sys:String x:Key="Str_Login_Head">管理者としてログイン</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} 台の PC に管理者のログインが必要です</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} 台の PC に管理者のログインが必要です</sys:String>
+    <sys:String x:Key="Str_Login_Domain">社内ネットワークでは DOMAIN\名前 と入力</sys:String>
+    <sys:String x:Key="Str_Login_Password">パスワード</sys:String>
+    <sys:String x:Key="Str_Login_Promise">保存されず、KillerScan を閉じると消えます</sys:String>
+    <sys:String x:Key="Str_Login_Trust">信頼できるネットワークでのみ使用してください。</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} がこのログインを拒否しました。</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan はそこで停止しました。</sys:String>
+    <sys:String x:Key="Str_Login_Ask">PC に問い合わせる</sys:String>
 </ResourceDictionary>

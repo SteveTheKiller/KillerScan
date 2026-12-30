@@ -799,4 +799,27 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Cắm vào {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} chưa được cài đặt.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Chưa cài đặt chương trình terminal nào.</sys:String>
+    <sys:String x:Key="Str_Col_User">Đang đăng nhập</sys:String>
+    <sys:String x:Key="Str_Login_Users">Người đang đăng nhập</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Đang hỏi ai đang đăng nhập: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Đã tìm thấy người đang đăng nhập: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Không có ai</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Không có quyền</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Không trả lời</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Không có ai đăng nhập trực tiếp tại máy này.
+Người dùng Remote Desktop không hiện ở đây.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Máy này từ chối, hoặc tài khoản không có quyền quản trị viên trên đó.
+Khi không có miền, thường chỉ Administrator có sẵn mới có quyền này.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Máy này không trả lời.
+Có thể tường lửa của máy chặn Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Đăng nhập với quyền quản trị viên</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} máy cần đăng nhập quản trị viên</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} máy cần đăng nhập quản trị viên</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Trong mạng công ty: MIỀN\tên</sys:String>
+    <sys:String x:Key="Str_Login_Password">MẬT KHẨU</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Không bao giờ lưu, và quên đi khi đóng KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Chỉ dùng trên mạng mà bạn tin tưởng.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} đã từ chối đăng nhập này.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan đã dừng ở đó.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Hỏi các máy</sys:String>
 </ResourceDictionary>

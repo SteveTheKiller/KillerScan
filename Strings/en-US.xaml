@@ -865,4 +865,28 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Plugged into {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} is not installed.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">No terminal program is installed.</sys:String>
+    <!-- Who is logged in on each Windows PC: the column and its answers, and the box that asks for an administrator's login. -->
+    <sys:String x:Key="Str_Col_User">Logged in</sys:String>
+    <sys:String x:Key="Str_Login_Users">Logged-in users</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Asking who is logged in: {0} of {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Logged-in users found: {0} of {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nobody</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">No access</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">No answer</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Nobody is logged in at this PC's own screen.
+Someone using Remote Desktop doesn't show here.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">This PC refused, or the login has no administrator rights there.
+Without a domain, usually only the built-in Administrator has them.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">This PC didn't answer.
+Its firewall may block Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Log in as an administrator</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PCs need an administrator login</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC needs an administrator login</sys:String>
+    <sys:String x:Key="Str_Login_Domain">On a company network, use DOMAIN\name</sys:String>
+    <sys:String x:Key="Str_Login_Password">PASSWORD</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Never saved, and forgotten when KillerScan closes</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Use it only on a network you trust.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} refused this login.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan stopped there.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Ask the PCs</sys:String>
 </ResourceDictionary>

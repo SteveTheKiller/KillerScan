@@ -834,4 +834,27 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Collegato a {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} non è installato.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Non è installato alcun programma di terminale.</sys:String>
+    <sys:String x:Key="Str_Col_User">Connesso</sys:String>
+    <sys:String x:Key="Str_Login_Users">Utenti connessi</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Ricerca degli utenti connessi: {0} di {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Utenti connessi trovati: {0} di {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nessuno</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Accesso negato</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Nessuna risposta</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Nessuno ha effettuato l'accesso direttamente su questo PC.
+Chi usa Desktop remoto non compare qui.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Questo PC ha rifiutato, oppure l'account non ha diritti di amministratore.
+Senza un dominio, di solito li ha solo l'Administrator predefinito.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Questo PC non ha risposto.
+Forse il suo firewall blocca Strumentazione gestione Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Accedi come amministratore</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PC richiedono un accesso da amministratore</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC richiede un accesso da amministratore</sys:String>
+    <sys:String x:Key="Str_Login_Domain">In una rete aziendale: DOMINIO\nome</sys:String>
+    <sys:String x:Key="Str_Login_Password">PASSWORD</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Mai salvato, dimenticato alla chiusura di KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Usalo solo in una rete di cui ti fidi.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} ha rifiutato questo accesso.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan si è fermato lì.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Chiedi ai PC</sys:String>
 </ResourceDictionary>

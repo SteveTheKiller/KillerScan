@@ -818,4 +818,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">連接到 {0}，{1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">未安裝 {0}。</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">未安裝終端機程式。</sys:String>
+    <sys:String x:Key="Str_Col_User">已登入</sys:String>
+    <sys:String x:Key="Str_Login_Users">已登入的使用者</sys:String>
+    <sys:String x:Key="Str_Login_Asking">正在查詢誰已登入：{0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">找到已登入的使用者：{0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">無人</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">無法存取</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">沒有回應</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">沒有人在這台電腦的螢幕前登入。
+使用遠端桌面的人不會顯示在這裡。</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">這台電腦拒絕了要求，或該帳戶在其上沒有系統管理員權限。
+沒有網域時，通常只有內建的 Administrator 才有此權限。</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">這台電腦沒有回應。
+它的防火牆可能封鎖了 Windows Management Instrumentation (WMI)。</sys:String>
+    <sys:String x:Key="Str_Login_Head">以系統管理員身分登入</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} 台電腦需要系統管理員登入</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} 台電腦需要系統管理員登入</sys:String>
+    <sys:String x:Key="Str_Login_Domain">在公司網路中請使用 網域\名稱</sys:String>
+    <sys:String x:Key="Str_Login_Password">密碼</sys:String>
+    <sys:String x:Key="Str_Login_Promise">絕不儲存，關閉 KillerScan 後即清除</sys:String>
+    <sys:String x:Key="Str_Login_Trust">請僅在您信任的網路中使用。</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} 拒絕了此登入。</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan 已在此停止。</sys:String>
+    <sys:String x:Key="Str_Login_Ask">查詢電腦</sys:String>
 </ResourceDictionary>

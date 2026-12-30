@@ -860,4 +860,27 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Koblet til {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} er ikke installert.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Ingen terminalprogram er installert.</sys:String>
+    <sys:String x:Key="Str_Col_User">Pålogget</sys:String>
+    <sys:String x:Key="Str_Login_Users">Påloggede brukere</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Spør hvem som er pålogget: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Påloggede brukere funnet: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Ingen</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Ingen tilgang</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Ikke noe svar</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Ingen er logget på direkte ved denne PC-en.
+De som bruker Eksternt skrivebord, vises ikke her.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">PC-en avviste, eller kontoen har ikke administratorrettigheter der.
+Uten et domene har vanligvis bare den innebygde Administrator-kontoen dem.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">PC-en svarte ikke.
+Brannmuren dens blokkerer kanskje Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Logg på som administrator</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PC-er krever administratorpålogging</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC krever administratorpålogging</sys:String>
+    <sys:String x:Key="Str_Login_Domain">I et bedriftsnettverk: DOMENE\navn</sys:String>
+    <sys:String x:Key="Str_Login_Password">PASSORD</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Lagres aldri og glemmes når KillerScan lukkes</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Bruk den bare i et nettverk du stoler på.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} avviste påloggingen.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan stoppet der.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Spør PC-ene</sys:String>
 </ResourceDictionary>

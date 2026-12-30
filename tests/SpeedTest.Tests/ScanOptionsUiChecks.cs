@@ -35,11 +35,11 @@ internal static class ScanOptionsUiChecks
         Require(workspace.FindName("ScanOptionsButton") == null && workspace.FindName("DeepScanAllButton") == null,
             "The separate gear and Deep Scan buttons are gone; their home is the chevron's card.");
         var scanCard = OpenScanCard(button);
-        Require(AppDoors.CardTiles(scanCard).Where(t => t.Button.IsVisible).Select(t => t.Tile.Id).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
-            "The chevron opens a tile card with Deep scan and Scan settings.");
+        Require(AppDoors.CardTiles(scanCard).Where(t => t.Button.IsVisible).Select(t => t.Tile.Id).SequenceEqual(new[] { "DeepScan", "LoggedInUsers", "ScanSettings" }),
+            "The chevron opens a tile card with Deep scan, Logged-in users and Scan settings.");
         HangsUnder(scanCard, scan, "The chevron's card");
-        Require(scanCard.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
-            "The chevron's card has no heading and is two tiles wide.");
+        Require(scanCard.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 3 + 44)) < 0.01,
+            "The chevron's card has no heading and is three tiles wide.");
         var scanEdge = scan.Template.FindName("border", scan) as Border;
         var chevronEdge = button.Template.FindName("border", button) as Border;
         Require(scanEdge != null && chevronEdge != null

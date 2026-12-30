@@ -818,4 +818,27 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Conectado a {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} no está instalado.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">No hay ningún programa de terminal instalado.</sys:String>
+    <sys:String x:Key="Str_Col_User">Sesión iniciada</sys:String>
+    <sys:String x:Key="Str_Login_Users">Usuarios conectados</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Buscando usuarios conectados: {0} de {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Usuarios conectados encontrados: {0} de {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nadie</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Sin acceso</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Sin respuesta</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Nadie ha iniciado sesión en la pantalla de este PC.
+Quien usa Escritorio remoto no aparece aquí.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Este PC lo rechazó, o la cuenta no tiene allí derechos de administrador.
+Sin un dominio, normalmente solo los tiene el Administrador integrado.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Este PC no respondió.
+Puede que su firewall bloquee Instrumental de administración de Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Iniciar sesión como administrador</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} equipos piden una cuenta de administrador</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} equipo pide una cuenta de administrador</sys:String>
+    <sys:String x:Key="Str_Login_Domain">En una red de empresa: DOMINIO\nombre</sys:String>
+    <sys:String x:Key="Str_Login_Password">CONTRASEÑA</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nunca se guarda y se olvida al cerrar KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Úsela solo en una red en la que confíe.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} rechazó este inicio de sesión.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan se detuvo ahí.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Preguntar</sys:String>
 </ResourceDictionary>

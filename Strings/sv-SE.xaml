@@ -861,4 +861,27 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Ansluten till {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} är inte installerat.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Inget terminalprogram är installerat.</sys:String>
+    <sys:String x:Key="Str_Col_User">Inloggad</sys:String>
+    <sys:String x:Key="Str_Login_Users">Inloggade användare</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Frågar vem som är inloggad: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Inloggade användare hittades: {0} av {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Ingen</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Ingen åtkomst</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Inget svar</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Ingen är inloggad direkt vid den här datorn.
+Den som använder Fjärrskrivbord syns inte här.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Datorn nekade, eller så har kontot inga administratörsrättigheter där.
+Utan en domän har oftast bara det inbyggda kontot Administratör dem.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Datorn svarade inte.
+Dess brandvägg kanske blockerar Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Logga in som administratör</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} datorer kräver en administratörsinloggning</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} dator kräver en administratörsinloggning</sys:String>
+    <sys:String x:Key="Str_Login_Domain">I ett företagsnätverk: DOMÄN\namn</sys:String>
+    <sys:String x:Key="Str_Login_Password">LÖSENORD</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Sparas aldrig och glöms när KillerScan stängs</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Använd den bara i ett nätverk du litar på.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} nekade inloggningen.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan stannade där.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Fråga datorerna</sys:String>
 </ResourceDictionary>

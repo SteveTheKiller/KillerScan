@@ -861,4 +861,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">연결 위치: {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0}이(가) 설치되어 있지 않습니다.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">설치된 터미널 프로그램이 없습니다.</sys:String>
+    <sys:String x:Key="Str_Col_User">로그인됨</sys:String>
+    <sys:String x:Key="Str_Login_Users">로그인한 사용자</sys:String>
+    <sys:String x:Key="Str_Login_Asking">로그인한 사용자 확인 중: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">로그인한 사용자 찾음: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">없음</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">권한 없음</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">응답 없음</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">이 PC의 화면에서 로그인한 사람이 없습니다.
+원격 데스크톱을 사용하는 사람은 여기에 표시되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">이 PC가 거부했거나 계정에 관리자 권한이 없습니다.
+도메인이 없으면 보통 기본 제공 Administrator만 권한이 있습니다.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">이 PC가 응답하지 않았습니다.
+방화벽이 Windows Management Instrumentation(WMI)을 차단했을 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Login_Head">관리자로 로그인</sys:String>
+    <sys:String x:Key="Str_Login_Need">PC {0}대에 관리자 로그인이 필요합니다</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">PC {0}대에 관리자 로그인이 필요합니다</sys:String>
+    <sys:String x:Key="Str_Login_Domain">회사 네트워크에서는 도메인\이름 사용</sys:String>
+    <sys:String x:Key="Str_Login_Password">암호</sys:String>
+    <sys:String x:Key="Str_Login_Promise">저장되지 않으며 KillerScan을 닫으면 지워집니다</sys:String>
+    <sys:String x:Key="Str_Login_Trust">신뢰하는 네트워크에서만 사용하세요.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0}이(가) 이 로그인을 거부했습니다.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan이 거기서 멈췄습니다.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">PC에 묻기</sys:String>
 </ResourceDictionary>

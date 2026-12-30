@@ -14,8 +14,9 @@ namespace KillerScan.Controls
     {
         private bool CanDeepScan => !DemoMode && ActiveDevices.Count > 0 && _active.Cts == null;
         // What the open card was built for; UpdateDeepScanButton closes it once this changes.
-        private (bool Scanning, bool Deep, bool CanDeep) ScanMenuState => (IsScanning, _rescanCts != null, CanDeepScan);
-        private (bool, bool, bool) _scanMenuBuiltFor;
+        private (bool Scanning, bool Deep, bool CanDeep, bool Asking) ScanMenuState => (IsScanning, _rescanCts != null, CanDeepScan, _askCts != null);
+        private (bool, bool, bool, bool) _scanMenuBuiltFor;
+        partial void AddUserTile(List<CardTile> tiles);
 
         private void ScanMenuButton_Click(object sender, RoutedEventArgs e) => OpenScanMenu();
 
@@ -45,8 +46,8 @@ namespace KillerScan.Controls
             ScanCards.DropFrom(menu, ScanBtn);
             bool deepRunning = _rescanCts != null;
             _scanMenuBuiltFor = ScanMenuState;
-            // No heading: the card hangs off Scan, and its two tiles sit two across.
-            menu.Items.Add(ScanCards.Grid(menu, 2, new[]
+            // No heading: the card hangs off Scan, and its tiles sit side by side.
+            var tiles = new List<CardTile>
             {
                 new CardTile(char.ConvertFromUtf32(deepRunning ? 0xE71A : 0xE721),
                     Loc(deepRunning ? "Str_Btn_Stop" : "Str_Btn_DeepScanAll"), null,
@@ -57,7 +58,9 @@ namespace KillerScan.Controls
                     () => OpenScanSettings(),
                     false, !IsScanning)
                     { Id = "ScanSettings" },
-            }));
+            };
+            AddUserTile(tiles);
+            menu.Items.Add(ScanCards.Grid(menu, tiles.Count, tiles));
             menu.Opened += (_, _) => Dispatcher.BeginInvoke(new System.Action(() =>
             {
                 if (menu.IsOpen) ScanCards.FirstTile(menu)?.Focus();

@@ -858,4 +858,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">เสียบอยู่กับ {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">ยัง&#8203;ไม่ได้&#8203;ติดตั้ง {0}</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">ยัง&#8203;ไม่ได้&#8203;ติดตั้ง&#8203;โปรแกรม&#8203;เทอร์มินัล</sys:String>
+    <sys:String x:Key="Str_Col_User">เข้าสู่ระบบอยู่</sys:String>
+    <sys:String x:Key="Str_Login_Users">ผู้ใช้&#8203;ที่&#8203;เข้าสู่ระบบ</sys:String>
+    <sys:String x:Key="Str_Login_Asking">กำลัง&#8203;ถาม&#8203;ว่า&#8203;ใคร&#8203;เข้าสู่ระบบ&#8203;อยู่: {0} จาก {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">พบ&#8203;ผู้ใช้&#8203;ที่&#8203;เข้าสู่ระบบ: {0} จาก {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">ไม่มีใคร</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">ไม่มีสิทธิ์</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">ไม่ตอบ</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">ไม่มี&#8203;ใคร&#8203;เข้าสู่ระบบ&#8203;ที่&#8203;หน้าจอ&#8203;ของ&#8203;พีซี&#8203;เครื่อง&#8203;นี้
+ผู้&#8203;ที่&#8203;ใช้&#8203;เดสก์ท็อป&#8203;ระยะไกล&#8203;จะ&#8203;ไม่&#8203;แสดง&#8203;ที่นี่</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">พีซี&#8203;เครื่อง&#8203;นี้&#8203;ปฏิเสธ หรือ&#8203;บัญชี&#8203;ไม่มี&#8203;สิทธิ์&#8203;ผู้ดูแล&#8203;ระบบ&#8203;ที่นั่น
+เมื่อ&#8203;ไม่มี&#8203;โดเมน มัก&#8203;มี&#8203;เพียง Administrator ใน&#8203;ตัว&#8203;เท่านั้น&#8203;ที่&#8203;มี&#8203;สิทธิ์</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">พีซี&#8203;เครื่อง&#8203;นี้&#8203;ไม่&#8203;ตอบ
+ไฟร์วอลล์&#8203;ของ&#8203;เครื่อง&#8203;อาจ&#8203;บล็อก Windows Management Instrumentation (WMI)</sys:String>
+    <sys:String x:Key="Str_Login_Head">เข้าสู่ระบบ&#8203;ใน&#8203;ฐานะ&#8203;ผู้ดูแล&#8203;ระบบ</sys:String>
+    <sys:String x:Key="Str_Login_Need">พีซี {0} เครื่อง&#8203;ต้องใช้&#8203;บัญชี&#8203;ผู้ดูแล&#8203;ระบบ</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">พีซี {0} เครื่อง&#8203;ต้องใช้&#8203;บัญชี&#8203;ผู้ดูแล&#8203;ระบบ</sys:String>
+    <sys:String x:Key="Str_Login_Domain">ใน&#8203;เครือข่าย&#8203;บริษัท ให้&#8203;ใช้ DOMAIN\name</sys:String>
+    <sys:String x:Key="Str_Login_Password">รหัสผ่าน</sys:String>
+    <sys:String x:Key="Str_Login_Promise">ไม่&#8203;บันทึก และ&#8203;จะ&#8203;ลืม&#8203;เมื่อ&#8203;ปิด KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">ใช้&#8203;เฉพาะ&#8203;ใน&#8203;เครือข่าย&#8203;ที่&#8203;คุณ&#8203;ไว้ใจ</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} ปฏิเสธ&#8203;การ&#8203;เข้าสู่ระบบ&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan หยุด&#8203;ที่นั่น</sys:String>
+    <sys:String x:Key="Str_Login_Ask">ถาม&#8203;พีซี</sys:String>
 </ResourceDictionary>

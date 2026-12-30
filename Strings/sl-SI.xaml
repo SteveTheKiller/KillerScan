@@ -795,4 +795,27 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Priključeno na {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} ni nameščen.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Noben terminalski program ni nameščen.</sys:String>
+    <sys:String x:Key="Str_Col_User">Prijavljen</sys:String>
+    <sys:String x:Key="Str_Login_Users">Prijavljeni uporabniki</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Preverjanje, kdo je prijavljen: {0} od {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Najdeni prijavljeni uporabniki: {0} od {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nihče</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Ni dostopa</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Ni odgovora</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Neposredno na tem računalniku ni prijavljen nihče.
+Kdor uporablja Oddaljeno namizje, tukaj ni prikazan.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Računalnik je zavrnil ali pa račun na njem nima skrbniških pravic.
+Brez domene jih ima običajno samo vgrajeni skrbnik.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Računalnik ni odgovoril.
+Morda njegov požarni zid blokira Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Prijava kot skrbnik</sys:String>
+    <sys:String x:Key="Str_Login_Need">Računalniki, ki zahtevajo skrbnika: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">Računalniki, ki zahtevajo skrbnika: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">V omrežju podjetja: DOMENA\ime</sys:String>
+    <sys:String x:Key="Str_Login_Password">GESLO</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nikoli shranjeno, pozabljeno ob zaprtju KillerScana</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Uporabljajte samo v omrežju, ki mu zaupate.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} je zavrnil to prijavo.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan se je tam ustavil.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Vprašaj računalnike</sys:String>
 </ResourceDictionary>

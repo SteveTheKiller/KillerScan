@@ -862,4 +862,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">موصول بـ {0}، {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} غير مثبّت.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">لا يوجد برنامج طرفية مثبّت.</sys:String>
+    <sys:String x:Key="Str_Col_User">مسجّل الدخول</sys:String>
+    <sys:String x:Key="Str_Login_Users">المستخدمون المسجّلون</sys:String>
+    <sys:String x:Key="Str_Login_Asking">جارٍ السؤال عمّن سجّل الدخول: {0} من {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">تم العثور على مستخدمين مسجّلين: {0} من {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">لا أحد</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">لا وصول</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">لا رد</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">لم يسجّل أحد الدخول على شاشة هذا الكمبيوتر نفسه.
+من يستخدم سطح المكتب البعيد لا يظهر هنا.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">رفض هذا الكمبيوتر، أو ليس للحساب صلاحيات المسؤول عليه.
+من دون نطاق، لا يملكها عادةً إلا حساب Administrator المضمّن.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">لم يرد هذا الكمبيوتر.
+ربما يحظر جدار الحماية فيه Windows Management Instrumentation ‏(WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">تسجيل الدخول كمسؤول</sys:String>
+    <sys:String x:Key="Str_Login_Need">أجهزة تتطلب دخول مسؤول: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">أجهزة تتطلب دخول مسؤول: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">في شبكة شركة، استخدم DOMAIN\name</sys:String>
+    <sys:String x:Key="Str_Login_Password">كلمة المرور</sys:String>
+    <sys:String x:Key="Str_Login_Promise">لا يُحفظ أبدًا، ويُنسى عند إغلاق KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">استخدمه فقط على شبكة تثق بها.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">رفض {0} تسجيل الدخول هذا.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">توقف KillerScan هناك.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">سؤال الأجهزة</sys:String>
 </ResourceDictionary>

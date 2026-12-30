@@ -12,6 +12,8 @@ namespace KillerScan.Controls
     public partial class ScanWorkspace
     {
         private CancellationTokenSource? _rescanCts;
+        // Set while Windows PCs are asked who is logged in (LoggedIn.cs, Windows only).
+        private CancellationTokenSource? _askCts = null;
 
         private void UpdateDeepScanButton()
         {

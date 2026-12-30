@@ -803,4 +803,27 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Podłączone do {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} nie jest zainstalowany.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Nie zainstalowano żadnego programu terminala.</sys:String>
+    <sys:String x:Key="Str_Col_User">Zalogowany</sys:String>
+    <sys:String x:Key="Str_Login_Users">Zalogowani użytkownicy</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Sprawdzanie, kto jest zalogowany: {0} z {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Znalezieni zalogowani użytkownicy: {0} z {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nikt</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Brak dostępu</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Brak odpowiedzi</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Nikt nie jest zalogowany bezpośrednio na tym komputerze.
+Osoba korzystająca z Pulpitu zdalnego nie jest tu widoczna.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Ten komputer odmówił albo konto nie ma na nim uprawnień administratora.
+Bez domeny ma je zwykle tylko wbudowany Administrator.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Ten komputer nie odpowiedział.
+Jego zapora może blokować Instrumentację zarządzania Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Zaloguj się jako administrator</sys:String>
+    <sys:String x:Key="Str_Login_Need">Komputery wymagające administratora: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">Komputery wymagające administratora: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">W sieci firmowej: DOMENA\nazwa</sys:String>
+    <sys:String x:Key="Str_Login_Password">HASŁO</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nigdy nie zapisywane, zapominane po zamknięciu KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Używaj tylko w sieci, której ufasz.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} odrzucił to logowanie.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan zatrzymał się na nim.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Zapytaj komputery</sys:String>
 </ResourceDictionary>

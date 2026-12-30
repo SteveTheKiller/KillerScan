@@ -92,6 +92,7 @@ namespace KillerScan.Controls
             SplitCorners(ScanMenuButton, "ScanSplitRightCorners");
             ActivateSession();
             StartVendorNoticeTimer();
+            AddUserColumn();
             CaptureColumnDefaults();
             RestoreColumnLayout();
             FitMacColumn();
@@ -132,6 +133,13 @@ namespace KillerScan.Controls
             Loaded += (_, _) => GrainTexture.Track(GrainBrush);
             if (demo) GenerateDemoScan();
         }
+        // Who is logged in on each Windows PC (LoggedIn.cs). On Linux these don't exist, so the calls do nothing.
+        partial void AddUserColumn();
+        partial void NameUserColumn();
+        partial void ForgetLogin();
+        /// <summary>Stops asking and wipes the administrator's login, as the window closes or goes to the tray.</summary>
+        internal void CloseLogin() => ForgetLogin();
+
         private string Loc(string key) => TryFindResource(key) as string ?? key;
         private static readonly DependencyPropertyDescriptor StatusDescriptor =
             DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock));
@@ -268,6 +276,7 @@ namespace KillerScan.Controls
             ColVendor.Header = Loc("Str_Col_Vendor");
             ColType.Header = Loc("Str_Col_Type");
             ColPorts.Header = Loc("Str_Col_Ports");
+            NameUserColumn();
             string[] services = ["Str_Services_Service", "Str_Col_Ports", "Str_Col_DeviceName", "Str_Col_Ip", "Str_Col_Type"];
             for (int i = 0; i < services.Length && i < ServicesGrid.Columns.Count; i++) ServicesGrid.Columns[i].Header = Loc(services[i]);
         }
@@ -294,6 +303,7 @@ namespace KillerScan.Controls
             ShownDescriptor.RemoveValueChanged(FilterBox, FitToolbarOnShown);
             ShownDescriptor.RemoveValueChanged(TopologyOrderButton, FitToolbarOnShown);
             DisposeLocationSuggestions();
+            ForgetLogin();
             Stop();
             SaveColumnLayout();
         }

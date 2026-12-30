@@ -135,7 +135,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--keyboard-map", "--demo" })) { RealAppHost.Run(KeyboardMapTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--shortcut-list", "--demo" })) { RealAppHost.Run(ShortcutListTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--classic-bar", "--demo" })) { RealAppHost.Run(ClassicBarTests.Run, minutes: 4); return 0; }
-            if (args.SequenceEqual(new[] { "--address-column", "--demo" })) { RealAppHost.Run(AddressColumnTests.Run, minutes: 4); return 0; }
+            if (args.SequenceEqual(new[] { "--address-column", "--demo" })) { RealAppHost.Run(AddressColumnTests.Run, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--dialog-size", "--demo" })) { RealAppHost.Run(DialogAppSizeTests.Run, minutes: 6); return 0; }
             if (args.SequenceEqual(new[] { "--footer-size", "--demo" })) { RealAppHost.Run(FooterSizeTests.Run, minutes: 4); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-placement" })) { HistoryUiTests.Isolated = SidebarPlacementTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
@@ -196,6 +196,10 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--shrink-to-fit" })) { await ShrinkToFitTests.Run(); Console.WriteLine("PASS: shrink-to-fit regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-size", "--demo" })) { RealAppHost.Run(SidebarScaleTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--places-button", "--demo" })) { RealAppHost.Run(PlacesButtonTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--logged-in" })) { LoggedInTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--logged-in-ui", "--demo" })) { RealAppHost.Run(LoggedInUiTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--logged-in-leaks" })) { HistoryUiTests.Isolated = LoggedInUiTests.Leaks; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
+            if (args.SequenceEqual(new[] { "--logged-in-words", "--demo" })) { RealAppHost.Run(LoggedInUiTests.Words, minutes: 20); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-dates", "--demo" })) { RealAppHost.Run(SidebarDateTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--menu-wheel", "--demo" })) { RealAppHost.Run(MenuWheelTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--menu-second-click", "--demo" })) { RealAppHost.Run(MenuSecondClickTests.Run); return 0; }

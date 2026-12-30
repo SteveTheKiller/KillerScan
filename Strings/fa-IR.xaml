@@ -862,4 +862,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">وصل به {0}، {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} نصب نشده است.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">هیچ برنامه ترمینالی نصب نشده است.</sys:String>
+    <sys:String x:Key="Str_Col_User">وارد شده</sys:String>
+    <sys:String x:Key="Str_Login_Users">کاربران وارد شده</sys:String>
+    <sys:String x:Key="Str_Login_Asking">در حال پرسیدن اینکه چه کسی وارد شده: {0} از {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">کاربران وارد شده پیدا شدند: {0} از {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">هیچ‌کس</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">بدون دسترسی</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">بدون پاسخ</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">هیچ‌کس پشت صفحه خود این رایانه وارد نشده است.
+کسی که از Remote Desktop استفاده می‌کند اینجا دیده نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">این رایانه نپذیرفت، یا این حساب در آن دسترسی مدیر ندارد.
+بدون دامنه، معمولاً فقط حساب داخلی Administrator این دسترسی را دارد.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">این رایانه پاسخ نداد.
+شاید فایروال آن Windows Management Instrumentation ‏(WMI) را مسدود کرده باشد.</sys:String>
+    <sys:String x:Key="Str_Login_Head">ورود به عنوان مدیر</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} رایانه به ورود مدیر نیاز دارند</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} رایانه به ورود مدیر نیاز دارد</sys:String>
+    <sys:String x:Key="Str_Login_Domain">در شبکه شرکت، از DOMAIN\name استفاده کنید</sys:String>
+    <sys:String x:Key="Str_Login_Password">گذرواژه</sys:String>
+    <sys:String x:Key="Str_Login_Promise">هرگز ذخیره نمی‌شود و با بستن KillerScan فراموش می‌شود</sys:String>
+    <sys:String x:Key="Str_Login_Trust">فقط در شبکه‌ای که به آن اعتماد دارید استفاده کنید.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">رایانه {0} این ورود را نپذیرفت.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan همان‌جا متوقف شد.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">پرسیدن از رایانه‌ها</sys:String>
 </ResourceDictionary>

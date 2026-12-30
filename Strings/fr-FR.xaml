@@ -818,4 +818,27 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Branché sur {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} n'est pas installé.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Aucun programme de terminal n'est installé.</sys:String>
+    <sys:String x:Key="Str_Col_User">Connecté</sys:String>
+    <sys:String x:Key="Str_Login_Users">Utilisateurs connectés</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Recherche des utilisateurs connectés : {0} sur {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Utilisateurs connectés trouvés : {0} sur {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Personne</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Accès refusé</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Pas de réponse</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Personne n'est connecté directement sur ce PC.
+Une personne qui utilise le Bureau à distance n'apparaît pas ici.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Ce PC a refusé, ou le compte n'y a pas de droits d'administrateur.
+Sans domaine, seul le compte Administrateur intégré les a en général.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Ce PC n'a pas répondu.
+Son pare-feu bloque peut-être Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Se connecter en tant qu'administrateur</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PC demandent un compte administrateur</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC demande un compte administrateur</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Sur un réseau d'entreprise : DOMAINE\nom</sys:String>
+    <sys:String x:Key="Str_Login_Password">MOT DE PASSE</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Jamais enregistré, oublié à la fermeture de KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">À utiliser seulement sur un réseau de confiance.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} a refusé cette connexion.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan s'est arrêté là.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Interroger les PC</sys:String>
 </ResourceDictionary>

@@ -819,4 +819,27 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Angeschlossen an {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} ist nicht installiert.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Es ist kein Terminalprogramm installiert.</sys:String>
+    <sys:String x:Key="Str_Col_User">Angemeldet</sys:String>
+    <sys:String x:Key="Str_Login_Users">Angemeldete Benutzer</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Frage, wer angemeldet ist: {0} von {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Angemeldete Benutzer gefunden: {0} von {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Niemand</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Kein Zugriff</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Keine Antwort</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Direkt an diesem PC ist niemand angemeldet.
+Wer über Remotedesktop arbeitet, erscheint hier nicht.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Dieser PC hat abgelehnt, oder die Anmeldung hat dort keine Administratorrechte.
+Ohne Domäne hat sie meist nur der integrierte Administrator.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Dieser PC hat nicht geantwortet.
+Vielleicht blockiert seine Firewall die Windows-Verwaltungsinstrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Als Administrator anmelden</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PCs brauchen eine Administratoranmeldung</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC braucht eine Administratoranmeldung</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Im Firmennetz: DOMÄNE\Name</sys:String>
+    <sys:String x:Key="Str_Login_Password">KENNWORT</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nie gespeichert und beim Schließen von KillerScan vergessen</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Nur in einem Netzwerk verwenden, dem Sie vertrauen.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} hat diese Anmeldung abgelehnt.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan hat dort angehalten.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">PCs fragen</sys:String>
 </ResourceDictionary>

@@ -834,4 +834,27 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Csatlakozik: {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">A(z) {0} nincs telepítve.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Nincs telepítve terminálprogram.</sys:String>
+    <sys:String x:Key="Str_Col_User">Bejelentkezve</sys:String>
+    <sys:String x:Key="Str_Login_Users">Bejelentkezett felhasználók</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Bejelentkezett felhasználók keresése: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Talált bejelentkezett felhasználók: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Senki</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Nincs hozzáférés</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Nincs válasz</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Ennél a gépnél közvetlenül senki sincs bejelentkezve.
+Aki Távoli asztalt használ, itt nem látszik.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">A gép elutasította, vagy a fióknak ott nincs rendszergazdai joga.
+Tartomány nélkül ez általában csak a beépített Rendszergazdának van.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">A gép nem válaszolt.
+Lehet, hogy a tűzfala blokkolja a Windows Management Instrumentation (WMI) szolgáltatást.</sys:String>
+    <sys:String x:Key="Str_Login_Head">Bejelentkezés rendszergazdaként</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} géphez rendszergazdai bejelentkezés kell</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} géphez rendszergazdai bejelentkezés kell</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Céges hálózaton: TARTOMÁNY\név</sys:String>
+    <sys:String x:Key="Str_Login_Password">JELSZÓ</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nem mentjük, és a KillerScan bezárásakor törlődik</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Csak megbízható hálózaton használja.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} elutasította ezt a bejelentkezést.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">A KillerScan itt megállt.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Gépek kérdezése</sys:String>
 </ResourceDictionary>

@@ -163,6 +163,9 @@ namespace KillerScan.Controls
         private void OK_Click(object sender, RoutedEventArgs e)
         {
             if (_leaving) return;
+#if NET48
+            if (LoginIsMissing()) return;   // InputDialog.Login.cs
+#endif
             Confirmed = true;
             Close();
         }

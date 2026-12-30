@@ -858,4 +858,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">Aangesloten op {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} is niet geïnstalleerd.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Er is geen terminalprogramma geïnstalleerd.</sys:String>
+    <sys:String x:Key="Str_Col_User">Aangemeld</sys:String>
+    <sys:String x:Key="Str_Login_Users">Aangemelde gebruikers</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Vragen wie er is aangemeld: {0} van {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Aangemelde gebruikers gevonden: {0} van {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Niemand</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Geen toegang</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Geen antwoord</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Niemand is direct op deze pc aangemeld.
+Wie Extern bureaublad gebruikt, staat hier niet.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Deze pc weigerde, of het account heeft daar geen beheerdersrechten.
+Zonder domein heeft meestal alleen de ingebouwde Administrator die.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Deze pc antwoordde niet.
+Misschien blokkeert de firewall Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Aanmelden als beheerder</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} pc's vragen om een beheerdersaccount</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} pc vraagt om een beheerdersaccount</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Op een bedrijfsnetwerk: DOMEIN\naam</sys:String>
+    <sys:String x:Key="Str_Login_Password">WACHTWOORD</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nooit opgeslagen, en vergeten als KillerScan sluit</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Gebruik dit alleen op een netwerk dat je vertrouwt.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} weigerde deze aanmelding.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan is daar gestopt.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Pc's vragen</sys:String>
 </ResourceDictionary>

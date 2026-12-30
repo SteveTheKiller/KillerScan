@@ -860,4 +860,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">Қосылған: {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} орнатылмаған.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Ешбір терминал бағдарламасы орнатылмаған.</sys:String>
+    <sys:String x:Key="Str_Col_User">Кім кірген</sys:String>
+    <sys:String x:Key="Str_Login_Users">Кірген пайдаланушылар</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Кім кіргені тексерілуде: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Табылған кірген пайдаланушылар: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Ешкім</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Қатынас жоқ</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Жауап жоқ</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Бұл компьютердің өз экранында ешкім кірмеген.
+Қашықтағы жұмыс үстелін пайдаланатын адам мұнда көрінбейді.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Компьютер бас тартты немесе бұл тіркелгінің онда әкімші құқығы жоқ.
+Доменсіз ондай құқық әдетте тек кірістірілген әкімшіде болады.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Компьютер жауап бермеді.
+Оның брандмауэрі Windows Management Instrumentation (WMI) қызметін бұғаттауы мүмкін.</sys:String>
+    <sys:String x:Key="Str_Login_Head">Әкімші ретінде кіру</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} компьютерге әкімшінің кіруі керек</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} компьютерге әкімшінің кіруі керек</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Компания желісінде: ДОМЕН\аты</sys:String>
+    <sys:String x:Key="Str_Login_Password">ҚҰПИЯСӨЗ</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Сақталмайды, KillerScan жабылғанда ұмытылады</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Тек өзіңіз сенетін желіде пайдаланыңыз.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} бұл кіруді қабылдамады.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan сол жерде тоқтады.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Сұрау</sys:String>
 </ResourceDictionary>

@@ -1,0 +1,151 @@
+using System.Security;
+using System.Text.RegularExpressions;
+using System.Threading;
+
+namespace KillerScan.Services
+{
+    /// <summary>What a PC said when asked who is logged in. Refused covers a wrong login and one without administrator
+    /// rights there, because Windows can answer both the same way.</summary>
+    internal enum LoggedInKind { Named, Nobody, NoAnswer, Refused }
+
+    internal readonly record struct LoggedInAnswer(LoggedInKind Kind, string Name = "")
+    {
+        private const int LongestName = 255;
+
+        /// <summary>The answer for the name Windows gave, which comes from another device and is trusted for nothing.</summary>
+        internal static LoggedInAnswer From(string? name)
+        {
+            string clean = Regex.Replace(name ?? string.Empty, @"[\s\p{C}]+", " ").Trim();
+            if (clean.Length > LongestName) clean = clean.Substring(0, LongestName);
+            return clean.Length == 0 ? new(LoggedInKind.Nobody) : new(LoggedInKind.Named, clean);
+        }
+
+        /// <summary>The name without its domain or PC name.</summary>
+        internal string Short
+        {
+            get
+            {
+                int slash = Name.LastIndexOf('\\');
+                return slash >= 0 && slash < Name.Length - 1 ? Name.Substring(slash + 1) : Name;
+            }
+        }
+    }
+
+    /// <summary>
+    /// An administrator's name and password, for as long as KillerScan is open. It is only ever in memory: nothing here can
+    /// be serialized, and it has no text of its own that a log or a message could pick up.
+    /// </summary>
+    internal sealed class AdminLogin(string name, SecureString password) : IDisposable
+    {
+        internal string Name { get; } = name;
+        internal SecureString Password => IsForgotten ? throw new ObjectDisposedException(nameof(AdminLogin)) : password;
+        internal bool IsForgotten { get; private set; }
+        public void Dispose() { IsForgotten = true; password.Dispose(); }
+    }
+
+    /// <summary>The one login KillerScan holds on to, once a PC has taken it. Closing the window forgets it, to the tray too.</summary>
+    internal static class HeldLogin
+    {
+        internal static AdminLogin? Current { get; private set; }
+
+        internal static void Hold(AdminLogin login)
+        {
+            if (ReferenceEquals(Current, login)) return;
+            Forget();
+            Current = login;
+        }
+
+        internal static void Forget()
+        {
+            var login = Current;
+            Current = null;
+            login?.Dispose();
+        }
+    }
+
+    /// <summary>Asks one PC. The app's own is <see cref="WindowsLoggedInSource"/>.</summary>
+    internal interface ILoggedInSource
+    {
+        LoggedInAnswer Ask(string address, AdminLogin? login, CancellationToken token);
+    }
+
+    /// <summary>
+    /// Asks a list of PCs who is logged in. KillerScan's own account goes first. Where a PC refuses it, a login is asked for
+    /// and sent to those PCs alone, one after the other until one of them takes it. The first refusal before that stops, so
+    /// a typing mistake can't lock the account.
+    /// </summary>
+    internal sealed class LoggedInUsers(ILoggedInSource source)
+    {
+        private const int AtOnce = 16;
+
+        /// <param name="askLogin">Shows the login box: how many PCs need it and which one refused the last login, or null.
+        /// Returns null for Cancel.</param>
+        /// <param name="report">Called once or more for each address, where Ask was called from.</param>
+        internal async Task Ask(IReadOnlyList<string> addresses, Func<int, string?, AdminLogin?> askLogin,
+            Action<string, LoggedInAnswer> report, CancellationToken token)
+        {
+            var refusing = await AskAll(addresses, null, report, token);
+            if (refusing.Count > 0 && HeldLogin.Current is { } held)
+            {
+                int before = refusing.Count;
+                refusing = await AskAll(refusing, held, report, token);
+                // It works on some of them, so the others stay No access. Only when it works on none is another one asked for.
+                if (refusing.Count < before || held.IsForgotten) return;
+            }
+
+            string? refusedBy = null;
+            while (refusing.Count > 0 && !token.IsCancellationRequested)
+            {
+                if (askLogin(refusing.Count, refusedBy) is not { } login) return;
+                refusedBy = null;
+                bool works = false;
+                try
+                {
+                    while (refusing.Count > 0 && refusedBy == null && !works)
+                    {
+                        string address = refusing[0];
+                        var answer = await AskOne(address, login, token);
+                        if (token.IsCancellationRequested) return;
+                        report(address, answer);
+                        refusing.RemoveAt(0);
+                        if (answer.Kind == LoggedInKind.Refused) { refusing.Add(address); refusedBy = address; }
+                        else works = answer.Kind != LoggedInKind.NoAnswer;
+                    }
+                    if (works) HeldLogin.Hold(login);
+                }
+                finally { if (!works) login.Dispose(); }
+                if (!works) continue;
+                await AskAll(refusing, login, report, token);
+                return;
+            }
+        }
+
+        // The addresses that refused, in the order they were given.
+        private async Task<List<string>> AskAll(IReadOnlyList<string> addresses, AdminLogin? login, Action<string, LoggedInAnswer> report, CancellationToken token)
+        {
+            var refused = new HashSet<string>();
+            using var gate = new SemaphoreSlim(AtOnce);
+            await Task.WhenAll(addresses.Select(async address =>
+            {
+                await gate.WaitAsync();
+                try
+                {
+                    if (token.IsCancellationRequested || login?.IsForgotten == true) return;
+                    var answer = await AskOne(address, login, token);
+                    if (token.IsCancellationRequested || login?.IsForgotten == true) return;
+                    if (answer.Kind == LoggedInKind.Refused) lock (refused) refused.Add(address);
+                    report(address, answer);
+                }
+                finally { gate.Release(); }
+            }));
+            return [.. addresses.Where(refused.Contains)];
+        }
+
+        private Task<LoggedInAnswer> AskOne(string address, AdminLogin? login, CancellationToken token) => Task.Run(() =>
+        {
+            try { return source.Ask(address, login, token); }
+            // Whatever goes wrong with one PC is that PC not answering.
+            catch (Exception) { return new LoggedInAnswer(LoggedInKind.NoAnswer); }
+        });
+    }
+}

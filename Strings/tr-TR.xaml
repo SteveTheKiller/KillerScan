@@ -818,4 +818,27 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Bağlı: {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} yüklü değil.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Yüklü bir terminal programı yok.</sys:String>
+    <sys:String x:Key="Str_Col_User">Oturum açan</sys:String>
+    <sys:String x:Key="Str_Login_Users">Oturum açanlar</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Kimin oturum açtığı soruluyor: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Bulunan oturum açmış kullanıcılar: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Kimse yok</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Erişim yok</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Yanıt yok</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Bu bilgisayarın kendi ekranında kimse oturum açmamış.
+Uzak Masaüstü kullananlar burada görünmez.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Bilgisayar reddetti ya da hesabın orada yönetici hakkı yok.
+Etki alanı yoksa bu hak genellikle yalnızca yerleşik Yönetici hesabındadır.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Bilgisayar yanıt vermedi.
+Güvenlik duvarı Windows Yönetim Araçları'nı (WMI) engelliyor olabilir.</sys:String>
+    <sys:String x:Key="Str_Login_Head">Yönetici olarak oturum aç</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} bilgisayar yönetici oturumu istiyor</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} bilgisayar yönetici oturumu istiyor</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Şirket ağında: ETKİALANI\ad</sys:String>
+    <sys:String x:Key="Str_Login_Password">PAROLA</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Hiç kaydedilmez, KillerScan kapanınca unutulur</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Yalnızca güvendiğiniz bir ağda kullanın.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} bu oturumu reddetti.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan orada durdu.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Bilgisayarlara sor</sys:String>
 </ResourceDictionary>

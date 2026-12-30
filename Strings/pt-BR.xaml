@@ -860,4 +860,27 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Conectado a {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} não está instalado.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Nenhum programa de terminal está instalado.</sys:String>
+    <sys:String x:Key="Str_Col_User">Conectado</sys:String>
+    <sys:String x:Key="Str_Login_Users">Usuários conectados</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Procurando usuários conectados: {0} de {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Usuários conectados encontrados: {0} de {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Ninguém</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Sem acesso</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Sem resposta</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Ninguém está conectado na tela deste PC.
+Quem usa a Área de Trabalho Remota não aparece aqui.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Este PC recusou, ou o login não tem direitos de administrador nele.
+Sem um domínio, em geral só o Administrador interno os tem.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Este PC não respondeu.
+O firewall dele pode estar bloqueando a Instrumentação de Gerenciamento do Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Entrar como administrador</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PCs exigem um login de administrador</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC exige um login de administrador</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Em uma rede de empresa: DOMÍNIO\nome</sys:String>
+    <sys:String x:Key="Str_Login_Password">SENHA</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nunca é salvo e é esquecido ao fechar o KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Use somente em uma rede em que você confia.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} recusou este login.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">O KillerScan parou ali.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Perguntar aos PCs</sys:String>
 </ResourceDictionary>

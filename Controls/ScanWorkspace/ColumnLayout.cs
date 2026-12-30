@@ -23,8 +23,19 @@ namespace KillerScan.Controls
             _columnDefaults.TryGetValue(key, out var d) && !SameWidth(ColumnMap()[key].Width, d.Width);
 
         private bool LayoutChanged() => ColumnMap().Any(kv =>
-            kv.Value.Visibility != Visibility.Visible || WidthChanged(kv.Key) ||
+            (kv.Value.Visibility != Visibility.Visible && !ComesAndGoes(kv.Key)) || WidthChanged(kv.Key) ||
             (_columnDefaults.TryGetValue(kv.Key, out var d) && kv.Value.DisplayIndex != d.Index));
+
+        // "Logged in" is there only while it has something to say, so whether it shows is no part of the layout.
+        private static bool ComesAndGoes(string key) => key == "ColUser";
+        private Dictionary<string, DataGridColumn> OfferedColumns()
+        {
+            bool answers = false;
+            LookForAnswers(ref answers);
+            return ColumnMap().Where(kv => !ComesAndGoes(kv.Key) || answers).ToDictionary(kv => kv.Key, kv => kv.Value);
+        }
+        partial void LookForAnswers(ref bool any);
+        partial void MapUserColumn(Dictionary<string, DataGridColumn> map);
 
         /// <summary>The column header a right-click landed on, or null when it was not on the header row.</summary>
         private static DataGridColumnHeader? HeaderAt(DependencyObject? source)
@@ -45,7 +56,7 @@ namespace KillerScan.Controls
         /// </summary>
         internal ContextMenu OpenColumnCard(DataGridColumn? column)
         {
-            var map = ColumnMap();
+            var map = OfferedColumns();
             string? key = column == null ? null : map.FirstOrDefault(kv => ReferenceEquals(kv.Value, column)).Key;
             int shown = map.Values.Count(c => c.Visibility == Visibility.Visible);
             var card = ScanCards.Menu();
@@ -99,7 +110,7 @@ namespace KillerScan.Controls
             var map = ColumnMap();
             foreach (var kv in map)
             {
-                kv.Value.Visibility = Visibility.Visible;
+                if (!ComesAndGoes(kv.Key)) kv.Value.Visibility = Visibility.Visible;
                 if (_columnDefaults.TryGetValue(kv.Key, out var d)) kv.Value.Width = d.Width;
             }
             foreach (var kv in _columnDefaults.OrderBy(kv => kv.Value.Index))
@@ -108,15 +119,20 @@ namespace KillerScan.Controls
             FitMacColumn();
             SaveColumnLayout();
         }
-        private Dictionary<string, DataGridColumn> ColumnMap() => new()
+        private Dictionary<string, DataGridColumn> ColumnMap()
         {
-            ["ColIp"]     = ColIp,
-            ["ColHost"]   = ColHost,
-            ["ColMac"]    = ColMac,
-            ["ColVendor"] = ColVendor,
-            ["ColType"]   = ColType,
-            ["ColPorts"]  = ColPorts,
-        };
+            var map = new Dictionary<string, DataGridColumn>
+            {
+                ["ColIp"]     = ColIp,
+                ["ColHost"]   = ColHost,
+                ["ColMac"]    = ColMac,
+                ["ColVendor"] = ColVendor,
+                ["ColType"]   = ColType,
+                ["ColPorts"]  = ColPorts,
+            };
+            MapUserColumn(map);
+            return map;
+        }
 
         /// <summary>
         /// Keeps the MAC column at least as wide as a full address in the grid's current font,
@@ -161,7 +177,7 @@ namespace KillerScan.Controls
                         ? c.Width.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)
                         : "-";
                     // A hidden column carries a fourth field; a shown one keeps the three older versions read.
-                    return $"{kv.Key}:{c.DisplayIndex}:{w}" + (c.Visibility == Visibility.Visible ? "" : ":h");
+                    return $"{kv.Key}:{c.DisplayIndex}:{w}" + (c.Visibility == Visibility.Visible && !ComesAndGoes(kv.Key) ? "" : ":h");
                 });
                 App.SetSetting("GridColumns", string.Join("|", parts));
             }
@@ -192,9 +208,12 @@ namespace KillerScan.Controls
                 }
                 foreach (var (col, idx) in order.OrderBy(o => o.Idx))
                     col.DisplayIndex = idx;
+                // A layout saved before 2.1.0 has no place for "Logged in", which its numbers push to the end.
+                if (map.TryGetValue("ColUser", out var user) && !order.Any(o => o.Col == user))
+                    user.DisplayIndex = ColHost.DisplayIndex + (user.DisplayIndex > ColHost.DisplayIndex ? 1 : 0);
                 // A hand-edited setting that hides them all would leave nothing to right-click.
                 if (map.Values.All(c => c.Visibility != Visibility.Visible))
-                    foreach (var c in map.Values) c.Visibility = Visibility.Visible;
+                    foreach (var kv in map) if (!ComesAndGoes(kv.Key)) kv.Value.Visibility = Visibility.Visible;
             }
             catch { /* best-effort */ }
         }

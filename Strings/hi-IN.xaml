@@ -862,4 +862,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">{0} से जुड़ा, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} इंस्टॉल नहीं है।</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">कोई टर्मिनल प्रोग्राम इंस्टॉल नहीं है।</sys:String>
+    <sys:String x:Key="Str_Col_User">लॉग इन</sys:String>
+    <sys:String x:Key="Str_Login_Users">लॉग इन उपयोगकर्ता</sys:String>
+    <sys:String x:Key="Str_Login_Asking">पूछा जा रहा है कि कौन लॉग इन है: {1} में से {0}</sys:String>
+    <sys:String x:Key="Str_Login_Done">लॉग इन उपयोगकर्ता मिले: {1} में से {0}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">कोई नहीं</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">पहुँच नहीं</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">जवाब नहीं</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">इस पीसी की अपनी स्क्रीन पर कोई लॉग इन नहीं है।
+रिमोट डेस्कटॉप इस्तेमाल करने वाला व्यक्ति यहाँ नहीं दिखता।</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">इस पीसी ने मना कर दिया, या खाते के पास वहाँ व्यवस्थापक अधिकार नहीं हैं।
+डोमेन के बिना ये अधिकार आम तौर पर केवल अंतर्निहित Administrator के पास होते हैं।</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">इस पीसी ने जवाब नहीं दिया।
+हो सकता है इसका फ़ायरवॉल Windows Management Instrumentation (WMI) को रोक रहा हो।</sys:String>
+    <sys:String x:Key="Str_Login_Head">व्यवस्थापक के रूप में लॉग इन करें</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} पीसी को व्यवस्थापक लॉगिन चाहिए</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} पीसी को व्यवस्थापक लॉगिन चाहिए</sys:String>
+    <sys:String x:Key="Str_Login_Domain">कंपनी नेटवर्क पर: DOMAIN\नाम</sys:String>
+    <sys:String x:Key="Str_Login_Password">पासवर्ड</sys:String>
+    <sys:String x:Key="Str_Login_Promise">कभी सहेजा नहीं जाता, KillerScan बंद होने पर भुला दिया जाता है</sys:String>
+    <sys:String x:Key="Str_Login_Trust">इसे केवल अपने भरोसेमंद नेटवर्क पर इस्तेमाल करें।</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} ने यह लॉगिन अस्वीकार कर दिया।</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan वहीं रुक गया।</sys:String>
+    <sys:String x:Key="Str_Login_Ask">पीसी से पूछें</sys:String>
 </ResourceDictionary>

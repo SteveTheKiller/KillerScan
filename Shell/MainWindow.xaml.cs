@@ -205,7 +205,12 @@ namespace KillerScan.Shell
             if (QuestionHoldsClose(e)) return;   // Shell/RunningWork.cs
             // Ahead of the fade, so a hide to the tray brings the window back exactly as it was.
 #if NET48
-            if (_tray?.HideInstead(e) == true) return;
+            if (_tray?.HideInstead(e) == true)
+            {
+                // To the person at the PC this is KillerScan closing, so the administrator's login goes here too.
+                _scanWorkspace?.CloseLogin();
+                return;
+            }
 #else
             if (_tray?.KeepRunning(e) == true) return;
 #endif

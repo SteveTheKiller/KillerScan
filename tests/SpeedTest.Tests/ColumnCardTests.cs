@@ -127,7 +127,8 @@ internal static class ColumnCardTests
                 string order = string.Join(",", grid.Columns.OrderBy(c => c.DisplayIndex).Select(c => c.Header));
                 string expected = string.Join(",", grid.Columns.Select(c => c.Header));
                 if (order != expected) Failures.Add($"Reset columns left the order {order}, not {expected}.");
-                if (grid.Columns.Any(c => c.Visibility != Visibility.Visible)) Failures.Add("Reset columns left a column hidden.");
+                // "Logged in" shows only once somebody asked, so Reset columns leaves it alone.
+                if (grid.Columns.Any(c => c.SortMemberPath != "ColUser" && c.Visibility != Visibility.Visible)) Failures.Add("Reset columns left a column hidden.");
             }
 
             // A hidden column stays hidden in the next window.

@@ -860,4 +860,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">Під’єднано до {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} не встановлено.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Не встановлено жодної програми термінала.</sys:String>
+    <sys:String x:Key="Str_Col_User">Хто ввійшов</sys:String>
+    <sys:String x:Key="Str_Login_Users">Хто ввійшов у систему</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Перевірка, хто ввійшов у систему: {0} з {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Знайдено користувачів, які ввійшли: {0} з {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Нікого</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Немає доступу</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Немає відповіді</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">За екраном цього комп'ютера ніхто не ввійшов у систему.
+Тих, хто працює через віддалений робочий стіл, тут не видно.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Комп'ютер відмовив, або цей обліковий запис не має на ньому прав адміністратора.
+Без домену їх зазвичай має лише вбудований адміністратор.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Комп'ютер не відповів.
+Можливо, його брандмауер блокує інструментарій керування Windows (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Вхід з правами адміністратора</sys:String>
+    <sys:String x:Key="Str_Login_Need">Потрібен вхід адміністратора, комп'ютерів: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">Потрібен вхід адміністратора, комп'ютерів: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">У мережі компанії: ДОМЕН\ім'я</sys:String>
+    <sys:String x:Key="Str_Login_Password">ПАРОЛЬ</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Не зберігається і забувається після закриття KillerScan</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Використовуйте лише в мережі, якій довіряєте.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} відхилив цей вхід.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan на ньому зупинився.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Опитати</sys:String>
 </ResourceDictionary>

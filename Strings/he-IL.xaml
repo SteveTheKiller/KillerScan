@@ -862,4 +862,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">מחובר אל {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} אינו מותקן.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">לא מותקנת תוכנת מסוף.</sys:String>
+    <sys:String x:Key="Str_Col_User">מחובר</sys:String>
+    <sys:String x:Key="Str_Login_Users">משתמשים מחוברים</sys:String>
+    <sys:String x:Key="Str_Login_Asking">בודק מי מחובר: {0} מתוך {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">נמצאו משתמשים מחוברים: {0} מתוך {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">אף אחד</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">אין גישה</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">אין תשובה</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">אף אחד לא מחובר במסך של המחשב הזה עצמו.
+מי שמשתמש בשולחן עבודה מרוחק לא מופיע כאן.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">המחשב סירב, או שלחשבון אין בו הרשאות מנהל.
+בלי דומיין, בדרך כלל רק לחשבון Administrator המובנה יש אותן.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">המחשב לא ענה.
+ייתכן שחומת האש שלו חוסמת את Windows Management Instrumentation ‏(WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">כניסה כמנהל</sys:String>
+    <sys:String x:Key="Str_Login_Need">מחשבים שדורשים כניסת מנהל: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">מחשבים שדורשים כניסת מנהל: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">ברשת של חברה, השתמשו ב-DOMAIN\name</sys:String>
+    <sys:String x:Key="Str_Login_Password">סיסמה</sys:String>
+    <sys:String x:Key="Str_Login_Promise">לעולם לא נשמר, ונשכח כש-KillerScan נסגר</sys:String>
+    <sys:String x:Key="Str_Login_Trust">השתמשו בזה רק ברשת שאתם סומכים עליה.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">המחשב {0} סירב לכניסה הזו.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan עצר שם.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">שאילת המחשבים</sys:String>
 </ResourceDictionary>

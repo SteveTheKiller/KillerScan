@@ -816,4 +816,27 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Připojeno k {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} není nainstalován.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Není nainstalován žádný terminál.</sys:String>
+    <sys:String x:Key="Str_Col_User">Přihlášen</sys:String>
+    <sys:String x:Key="Str_Login_Users">Přihlášení uživatelé</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Zjišťuje se, kdo je přihlášen: {0} z {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Nalezení přihlášení uživatelé: {0} z {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Nikdo</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Bez přístupu</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Bez odpovědi</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Přímo u tohoto počítače není nikdo přihlášen.
+Kdo používá Vzdálenou plochu, se zde nezobrazí.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">Počítač odmítl, nebo na něm účet nemá práva správce.
+Bez domény je mívá jen vestavěný účet Administrator.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">Počítač neodpověděl.
+Jeho firewall možná blokuje službu Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Přihlásit se jako správce</sys:String>
+    <sys:String x:Key="Str_Login_Need">Počítače vyžadující správce: {0}</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">Počítače vyžadující správce: {0}</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Ve firemní síti: DOMÉNA\jméno</sys:String>
+    <sys:String x:Key="Str_Login_Password">HESLO</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Nikdy se neukládá a po zavření KillerScanu se zapomene</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Používejte jen v síti, které důvěřujete.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} toto přihlášení odmítl.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan se tam zastavil.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Zeptat se počítačů</sys:String>
 </ResourceDictionary>

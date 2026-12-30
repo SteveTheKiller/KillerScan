@@ -818,4 +818,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">{0}-এ যুক্ত, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} ইনস্টল করা নেই।</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">কোনো টার্মিনাল প্রোগ্রাম ইনস্টল করা নেই।</sys:String>
+    <sys:String x:Key="Str_Col_User">লগ ইন আছেন</sys:String>
+    <sys:String x:Key="Str_Login_Users">লগ ইন করা ব্যবহারকারী</sys:String>
+    <sys:String x:Key="Str_Login_Asking">কে লগ ইন আছেন জিজ্ঞাসা করা হচ্ছে: {1}টির মধ্যে {0}টি</sys:String>
+    <sys:String x:Key="Str_Login_Done">লগ ইন করা ব্যবহারকারী পাওয়া গেছে: {1}টির মধ্যে {0}টি</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">কেউ নেই</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">প্রবেশাধিকার নেই</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">উত্তর নেই</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">এই পিসির নিজের স্ক্রিনে কেউ লগ ইন নেই।
+যিনি রিমোট ডেস্কটপ ব্যবহার করছেন, তাঁকে এখানে দেখা যায় না।</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">পিসিটি প্রত্যাখ্যান করেছে, অথবা সেখানে অ্যাকাউন্টটির প্রশাসক অধিকার নেই।
+ডোমেন না থাকলে সাধারণত শুধু বিল্ট-ইন Administrator-এর এই অধিকার থাকে।</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">পিসিটি উত্তর দেয়নি।
+এর ফায়ারওয়াল হয়তো Windows Management Instrumentation (WMI) আটকাচ্ছে।</sys:String>
+    <sys:String x:Key="Str_Login_Head">প্রশাসক হিসেবে লগ ইন করুন</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0}টি পিসিতে প্রশাসকের লগইন দরকার</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0}টি পিসিতে প্রশাসকের লগইন দরকার</sys:String>
+    <sys:String x:Key="Str_Login_Domain">কোম্পানির নেটওয়ার্কে: DOMAIN\নাম</sys:String>
+    <sys:String x:Key="Str_Login_Password">পাসওয়ার্ড</sys:String>
+    <sys:String x:Key="Str_Login_Promise">কখনও সংরক্ষণ হয় না, KillerScan বন্ধ হলে মুছে যায়</sys:String>
+    <sys:String x:Key="Str_Login_Trust">শুধু আপনার বিশ্বস্ত নেটওয়ার্কে ব্যবহার করুন।</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} এই লগইন প্রত্যাখ্যান করেছে।</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan সেখানেই থেমেছে।</sys:String>
+    <sys:String x:Key="Str_Login_Ask">পিসিগুলোকে জিজ্ঞাসা করুন</sys:String>
 </ResourceDictionary>

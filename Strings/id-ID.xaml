@@ -862,4 +862,27 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Topology_PluggedInto">Terhubung ke {0}, {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} belum terpasang.</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">Tidak ada program terminal yang terpasang.</sys:String>
+    <sys:String x:Key="Str_Col_User">Sedang masuk</sys:String>
+    <sys:String x:Key="Str_Login_Users">Pengguna yang masuk</sys:String>
+    <sys:String x:Key="Str_Login_Asking">Menanyakan siapa yang masuk: {0} dari {1}</sys:String>
+    <sys:String x:Key="Str_Login_Done">Pengguna yang masuk ditemukan: {0} dari {1}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">Tidak ada</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">Tanpa akses</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">Tanpa jawaban</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">Tidak ada yang masuk langsung di layar PC ini.
+Orang yang memakai Desktop Jarak Jauh tidak tampil di sini.</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">PC ini menolak, atau akun itu tidak punya hak administrator di sana.
+Tanpa domain, biasanya hanya Administrator bawaan yang memilikinya.</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">PC ini tidak menjawab.
+Firewall-nya mungkin memblokir Windows Management Instrumentation (WMI).</sys:String>
+    <sys:String x:Key="Str_Login_Head">Masuk sebagai administrator</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} PC memerlukan login administrator</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} PC memerlukan login administrator</sys:String>
+    <sys:String x:Key="Str_Login_Domain">Di jaringan perusahaan: DOMAIN\nama</sys:String>
+    <sys:String x:Key="Str_Login_Password">KATA SANDI</sys:String>
+    <sys:String x:Key="Str_Login_Promise">Tidak pernah disimpan, dilupakan saat KillerScan ditutup</sys:String>
+    <sys:String x:Key="Str_Login_Trust">Gunakan hanya di jaringan yang Anda percayai.</sys:String>
+    <sys:String x:Key="Str_Login_Refused">{0} menolak login ini.</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan berhenti di sana.</sys:String>
+    <sys:String x:Key="Str_Login_Ask">Tanya PC</sys:String>
 </ResourceDictionary>

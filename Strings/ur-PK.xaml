@@ -862,4 +862,27 @@
     <sys:String x:Key="Str_Topology_PluggedInto">{0} سے جڑا، {1}</sys:String>
     <sys:String x:Key="Str_Linux_ToolMissing">{0} انسٹال نہیں ہے۔</sys:String>
     <sys:String x:Key="Str_Linux_NoTerminal">کوئی ٹرمینل پروگرام انسٹال نہیں ہے۔</sys:String>
+    <sys:String x:Key="Str_Col_User">لاگ ان</sys:String>
+    <sys:String x:Key="Str_Login_Users">لاگ ان صارفین</sys:String>
+    <sys:String x:Key="Str_Login_Asking">پوچھا جا رہا ہے کہ کون لاگ ان ہے: {1} میں سے {0}</sys:String>
+    <sys:String x:Key="Str_Login_Done">لاگ ان صارفین ملے: {1} میں سے {0}</sys:String>
+    <sys:String x:Key="Str_Login_Nobody">کوئی نہیں</sys:String>
+    <sys:String x:Key="Str_Login_NoAccess">رسائی نہیں</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswer">جواب نہیں</sys:String>
+    <sys:String x:Key="Str_Login_NobodyWhy" xml:space="preserve">اس کمپیوٹر کی اپنی اسکرین پر کوئی لاگ ان نہیں ہے۔
+ریموٹ ڈیسک ٹاپ استعمال کرنے والا یہاں نظر نہیں آتا۔</sys:String>
+    <sys:String x:Key="Str_Login_NoAccessWhy" xml:space="preserve">اس کمپیوٹر نے انکار کیا، یا اکاؤنٹ کے پاس وہاں منتظم کے اختیارات نہیں ہیں۔
+ڈومین کے بغیر یہ عموماً صرف بلٹ اِن Administrator کے پاس ہوتے ہیں۔</sys:String>
+    <sys:String x:Key="Str_Login_NoAnswerWhy" xml:space="preserve">اس کمپیوٹر نے جواب نہیں دیا۔
+شاید اس کا فائر وال Windows Management Instrumentation ‏(WMI) کو روک رہا ہے۔</sys:String>
+    <sys:String x:Key="Str_Login_Head">منتظم کے طور پر لاگ ان کریں</sys:String>
+    <sys:String x:Key="Str_Login_Need">{0} کمپیوٹرز کو منتظم کا لاگ ان چاہیے</sys:String>
+    <sys:String x:Key="Str_Login_NeedOne">{0} کمپیوٹر کو منتظم کا لاگ ان چاہیے</sys:String>
+    <sys:String x:Key="Str_Login_Domain">کمپنی کے نیٹ ورک پر DOMAIN\name استعمال کریں</sys:String>
+    <sys:String x:Key="Str_Login_Password">پاس ورڈ</sys:String>
+    <sys:String x:Key="Str_Login_Promise">کبھی محفوظ نہیں ہوتا، KillerScan بند ہونے پر بھلا دیا جاتا ہے</sys:String>
+    <sys:String x:Key="Str_Login_Trust">اسے صرف اپنے بھروسے کے نیٹ ورک پر استعمال کریں۔</sys:String>
+    <sys:String x:Key="Str_Login_Refused">کمپیوٹر {0} نے یہ لاگ ان مسترد کر دیا۔</sys:String>
+    <sys:String x:Key="Str_Login_Stopped">KillerScan وہیں رک گیا۔</sys:String>
+    <sys:String x:Key="Str_Login_Ask">کمپیوٹرز سے پوچھیں</sys:String>
 </ResourceDictionary>
