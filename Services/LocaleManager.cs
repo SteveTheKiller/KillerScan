@@ -5,14 +5,14 @@ using System.Windows;
 
 namespace KillerScan.Services
 {
-    // The family's 28 UI languages, KillerPDF's set and names. Arabic, Hebrew, Persian and Urdu read
+    // The family's 30 UI languages, KillerPDF's set and names. Arabic, Hebrew, Persian and Urdu read
     // right to left (LayoutDirection.cs). An app lists only the ones it ships (ShippedLanguages.cs).
     // en-US is always the base layer, so a locale that omits a key falls back to English; the chosen
     // locale's file layers on top.
     //
     // The choice is saved by NAME, not ordinal, so members can be reordered freely - but keep these
     // names, because they are the "Locale" setting every app already has stored.
-    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR, Ar, HeIL, FaIR, UrPK, HiIN, IdID }
+    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR, Ar, HeIL, FaIR, UrPK, HiIN, IdID, NlNL, ThTH }
 
     /// <summary>
     /// Hot-swaps the string dictionaries at runtime. Persistence goes through the same
@@ -153,10 +153,12 @@ namespace KillerScan.Services
                 "ja" => Locale.JaJP,
                 "kk" => Locale.KkKZ,
                 "ko" => Locale.KoKR,
+                "nl" => Locale.NlNL,
                 "pl" => Locale.PlPL,
                 "ru" => Locale.RuRU,
                 "sl" => Locale.SlSI,
                 "sv" => Locale.SvSE,
+                "th" => Locale.ThTH,
                 "tr" => Locale.TrTR,
                 "vi" => Locale.ViVN,
                 "uk" => Locale.UkUA,
@@ -199,7 +201,9 @@ namespace KillerScan.Services
             Locale.SvSE => "sv-SE",
             Locale.KoKR => "ko-KR",
             Locale.NbNO => "nb-NO",
+            Locale.NlNL => "nl-NL",
             Locale.PtBR => "pt-BR",
+            Locale.ThTH => "th-TH",
             Locale.TrTR => "tr-TR",
             Locale.UkUA => "uk-UA",
             Locale.UrPK => "ur-PK",
@@ -238,7 +242,10 @@ namespace KillerScan.Services
             Locale.SvSE => "sv-SE",
             Locale.KoKR => "ko-KR",
             Locale.NbNO => "nb-NO",
+            Locale.NlNL => "nl-NL",
             Locale.PtBR => "pt-BR",
+            // th-TH counts years in the Buddhist era, which is what Thailand uses day to day. Its digits are 0 to 9.
+            Locale.ThTH => "th-TH",
             Locale.TrTR => "tr-TR",
             Locale.UkUA => "uk-UA",
             Locale.ViVN => "vi-VN",

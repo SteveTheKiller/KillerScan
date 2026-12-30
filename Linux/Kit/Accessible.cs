@@ -139,8 +139,10 @@ internal static class AccessibleControls
             if (ours && Given.Remove(control)) control.ClearValue(AutomationProperties.NameProperty);
             return;
         }
-        // WithHint puts its shortcut behind a marker; the name is what comes before it.
-        string tip = Tip(control).Split(KillerFamily.Layout.ShortcutHints.HintMarker)[0].Trim();
+        // WithHint puts its shortcut in brackets behind a marker; the name is what comes before it. Thai has the same sign
+        // between its words, where a line may break, and a name does without it.
+        const char mark = KillerFamily.Layout.ShortcutHints.HintMarker;
+        string tip = Tip(control).Split(mark + "(")[0].Replace(mark.ToString(), "").Trim();
         if (!Readable(tip)) return;
         Given.AddOrUpdate(control, new(tip, null));
         AutomationProperties.SetName(control, tip);

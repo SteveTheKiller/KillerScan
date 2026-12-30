@@ -99,6 +99,8 @@ namespace KillerScan.Controls
                     R(d, "#ba0c2f", 0, 0, 24, 24);
                     S(d, "#ffffff", 6, "M7 0 v24 M0 11 h24");
                     S(d, "#00205b", 3, "M7 0 v24 M0 11 h24"); break;
+                case Locale.NlNL:
+                    R(d, "#ae1c28", 0, 0, 24, 8); R(d, "#ffffff", 0, 8, 24, 8); R(d, "#21468b", 0, 16, 24, 8); break;
                 case Locale.PlPL:
                     R(d, "#ffffff", 0, 0, 24, 12); R(d, "#dc143c", 0, 12, 24, 12); break;
                 case Locale.PtBR:
@@ -115,6 +117,8 @@ namespace KillerScan.Controls
                     C(d, "#ffdd00", 7.2, 5.4, 0.35); C(d, "#ffdd00", 9.8, 5.4, 0.35); C(d, "#ffdd00", 8.5, 6.3, 0.35); break;
                 case Locale.SvSE:
                     R(d, "#006aa7", 0, 0, 24, 24); S(d, "#fecc00", 4, "M8.5 0 v24 M0 12 h24"); break;
+                case Locale.ThTH:
+                    R(d, "#a51931", 0, 0, 24, 24); R(d, "#f4f5f8", 0, 4, 24, 16); R(d, "#2d2a4a", 0, 8, 24, 8); break;
                 case Locale.TrTR:
                     R(d, "#e30a17", 0, 0, 24, 24); C(d, "#ffffff", 9.5, 12, 5); C(d, "#e30a17", 11, 12, 4);
                     P(d, "#ffffff", "M15.5 9.4 L16.12 11.15 L17.97 11.2 L16.5 12.32 L17.03 14.1 L15.5 13.05 L13.97 14.1 L14.5 12.32 L13.03 11.2 L14.88 11.15 Z"); break;

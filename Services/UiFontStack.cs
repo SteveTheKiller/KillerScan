@@ -8,7 +8,8 @@ namespace KillerScan.Services
     /// CJK glyphs, so the first CJK face after them decides how Chinese, Japanese and Korean text is
     /// drawn: Simplified Chinese takes Microsoft YaHei UI, Japanese Yu Gothic UI and Korean Malgun
     /// Gothic (which has no separate UI cut), the faces Windows uses for those languages.
-    /// Microsoft JhengHei UI and Nirmala UI stay at the end for characters the
+    /// Thai letters are in neither as well, so a Thai interface takes Leelawadee UI, Windows' own Thai face.
+    /// On Linux the system's Thai face fills in. Microsoft JhengHei UI and Nirmala UI stay at the end for characters the
     /// chosen face lacks, and every other language keeps exactly the stack it always had.
     /// </summary>
     internal static class UiFontStack
@@ -32,7 +33,7 @@ namespace KillerScan.Services
 
         /// <summary>The system faces after Killer Sans UI, Segoe UI first.</summary>
         internal static string Fallbacks(string? cultureName) =>
-            "Segoe UI, " + CjkFace(cultureName ?? "") + "Microsoft JhengHei UI, Nirmala UI";
+            "Segoe UI, " + CjkFace(cultureName ?? "") + (IsLanguage(cultureName ?? "", "th") ? "Leelawadee UI, " : "") + "Microsoft JhengHei UI, Nirmala UI";
 
         /// <summary>Killer Sans UI over the system faces: the interface stack.</summary>
         internal static string For(string? cultureName) => "./Fonts/#Killer Sans UI, " + Fallbacks(cultureName);
