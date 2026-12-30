@@ -43,15 +43,21 @@
   function reach(h, fray) { return [Math.round(4 + h * (.3 + .13 * fray)), Math.round((5 + h * (.5 + .3 * fray)) * 1.15)]; }
 
   /* back is for a name such as "MCP" after "Killer": the ink begins at the name, and only a few thin strands reach that far
-     under the letter before it. fit is for a stroke that must stay in its box: how much of each end's length it has room for. */
+     under the letter before it. fit is for a stroke that must stay in its box: how much of each end's length it has room for,
+     and, for a tab whose edges are not level, how far down the top edge moves left and right, and then the bottom edge. */
   function stroke(w, h, key, fray, dx, dy, back, fit) {
     var v = look(key), r = random(hash('ends ' + key)), path = '', k = back / 8.56;
     function u(a, b) { return a + (b - a) * r(); }
     var streaks = h >= 18, top = streaks ? Math.max(1.6, h * (.095 + .035 * fray)) : .6;
     var fl = fit ? fit[0] : 1, fr = fit ? fit[1] : 1, left = back || (3 + h * (.3 + .15 * fray)) * fl, right = (4 + h * (.55 + .32 * fray)) * 1.15 * fr, tilt = v[6] * Math.min(h * .1, w * .02);
+    var lean = fit && fit[2];
+    if (lean) tilt = 0;
     function add(p) {
-      for (var i = 0; i < p.length; i += 2)
-        path += (i ? 'L' : 'M') + (p[i] + dx).toFixed(1) + ' ' + (Math.min(h, Math.max(0, p[i + 1] + tilt * (.5 - p[i] / w))) + dy).toFixed(1);
+      for (var i = 0; i < p.length; i += 2) {
+        var x = p[i] / w, y = Math.min(h, Math.max(0, p[i + 1] + tilt * (.5 - x)));
+        if (lean) y += (1 - y / h) * (lean[0] + (lean[1] - lean[0]) * x) + y / h * (lean[2] + (lean[3] - lean[2]) * x);
+        path += (i ? 'L' : 'M') + (p[i] + dx).toFixed(1) + ' ' + (y + dy).toFixed(1);
+      }
       path += 'Z';
     }
     var x0 = left, x1 = w - right, n = Math.max(3, Math.floor((x1 - x0) / 18)), body = [], i;
@@ -192,7 +198,7 @@
   /* How far a first tab reaches past its page, and a last one that stands on the page's other edge. */
   var HANG = 4;
   /* The least paper between the stroke, its ragged ends included, and the tab's edge. */
-  var KEEP = 3;
+  var KEEP = 2;
   /* Top left x, y and top right x, y: how far each corner is off square. A y of 0 is the top of the row, which only
      the tallest cut touches. */
   var CUTS = [[-3.5, 0, -2, 3], [2, 4, 3.5, 1], [-3, 1.5, -1, 4.2], [3, 1, 1.5, 3.4], [-1.5, 4, 3.8, 1]];
@@ -215,6 +221,9 @@
     var onDark = (a + .05) / (dark + .05), onWhite = 1.05 / (a + .05);
     return Math.max(onDark, onWhite) < 4.5 ? '#000' : onDark >= onWhite ? '#24231C' : '#fff';
   }
+
+  /* A tab's stroke has short ragged ends, about 8 pixels at any height, so the name stands on whole ink. */
+  function ends(h, lean) { return [Math.min(1, 8 / (3 + h * .3)), Math.min(1, 8 / ((4 + h * .55) * 1.15)), lean]; }
 
   /* A class is written only when it changes, because every write wakes the observer that calls this. */
   function set(e, name, on) { if (e.classList.contains(name) !== on) e.classList.toggle(name, on); }
@@ -280,17 +289,13 @@
     }).join(',') + ')';
     var art = svg('svg', { width: 1, height: 1 }, made);
     svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
-    pen.font = look.font;
-    var m = pen.measureText('AShb'), rise = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent;
-    var base = (b.top + b.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise, ends = reach(cap + 11.5, 0);
-    /* The stroke ends inside the paper on every side, whatever the cut and however long the name. */
-    var high = Math.max(base - cap - 5, edge[1][1] + KEEP, edge[2][1] + KEEP), low = Math.min(base + 6.5, h - KEEP);
+    /* The stroke fills the tab, whatever the length of its name, with a little paper left around it. */
+    var high = Math.min(edge[1][1], edge[2][1]) + KEEP, low = h - KEEP;
     function side(foot, head, y) { return head[0] + (foot[0] - head[0]) * (y - head[1]) / (foot[1] - head[1]); }
-    var from = (b.left - t.left) / k, to = from + b.width / k;
-    var start = Math.max(from - ends[0], Math.max(side(edge[0], edge[1], high), side(edge[0], edge[1], low)) + KEEP);
-    var stop = Math.min(to + ends[1], Math.min(side(edge[3], edge[2], high), side(edge[3], edge[2], low)) - KEEP);
+    var start = Math.max(side(edge[0], edge[1], high), side(edge[0], edge[1], low)) + KEEP;
+    var stop = Math.min(side(edge[3], edge[2], high), side(edge[3], edge[2], low)) - KEEP;
     svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said, 0, start, high, 0,
-      [Math.max(.2, (from - start) / ends[0]), Math.max(.2, (stop - to) / ends[1])]) }, art);
+      ends(low - high, [edge[1][1] + KEEP - high, edge[2][1] + KEEP - high, 0, 0])) }, art);
     tab.appendChild(made);
     tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
 
@@ -355,24 +360,11 @@
     var art = svg('svg', { width: 1, height: 1 }, made);
     svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
 
-    /* A name on two lines has a stroke for each, and each ends inside the paper. */
-    pen.font = look.font;
-    var m = pen.measureText('AShb'), rise = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent, ends = reach(cap + 9, 0), seen = [];
-    [].forEach.call(words.getClientRects(), function (q) {
-      var last = seen[seen.length - 1];
-      if (!q.width) return;
-      if (last && Math.abs(last.top - q.top) < 4) { last.left = Math.min(last.left, q.left); last.right = Math.max(last.right, q.right); }
-      else seen.push({ left: q.left, right: q.right, top: q.top, bottom: q.bottom });
-    });
-    function outer(y) { return edge[1][0] + (edge[2][0] - edge[1][0]) * (y - edge[1][1]) / (edge[2][1] - edge[1][1]); }
-    seen.forEach(function (q, i) {
-      var base = (q.top + q.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise;
-      var high = Math.max(base - cap - 4, edge[1][1] + KEEP, .5 + KEEP), low = Math.min(base + 5, edge[2][1] - KEEP, h - .5 - KEEP);
-      var near = Math.max(outer(high), outer(low)) + KEEP, far = d - KEEP, left = (q.left - t.left) / k, right = (q.right - t.left) / k;
-      var start = Math.max(left - ends[0], rtl ? w - far : near), stop = Math.min(right + ends[1], rtl ? w - near : far);
-      svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said + (i || ''), 0, start, high, 0,
-        [Math.max(.2, (left - start) / ends[0]), Math.max(.2, (stop - right) / ends[1])]) }, art);
-    });
+    /* One stroke fills the tab, also behind a name on two lines. */
+    var high = .5 + KEEP, low = h - .5 - KEEP, near = Math.max(edge[1][0], edge[2][0]) + KEEP, far = d - KEEP;
+    var lean = [edge[1][1] - .5, 0, edge[2][1] - h + .5, 0];
+    if (rtl) lean = [0, lean[0], 0, lean[2]];
+    svg('path', { 'class': 'cut-ink', d: stroke(far - near, low - high, said, 0, rtl ? w - far : near, high, 0, ends(low - high, lean)) }, art);
     tab.appendChild(made);
     tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
   }

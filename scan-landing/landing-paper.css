@@ -1,8 +1,56 @@
 /* The paper look of the landing sites (family copy, keep every site's file identical): buttons, menu rows and dropdowns
-   cut by hand, headings on a marker stroke, square scrollbars and corners of 2px. Load it last, after the page's own styles.
+   cut by hand, headings on a marker stroke, square corners everywhere. Load it last, after the page's own styles.
    The shapes are those of the apps (Controls/CutFace.cs in KillerUI) and of killertools.net (kt-cut-paper.css): four
    straight edges, none quite level. The open tabs and the strokes are drawn by landing-ink.js.
    Every list starts with #paper, which is on no page: it makes the list count for more than the pages' own rules. */
+
+/* ---- The selection's colors ---- */
+/* KillerUI's SelectionBg from top to bottom and SelectionFg for the words, by theme and accent. Test-LandingPageParity.ps1
+   compares them. The pages' scripts write the accent into the style of html, which is where these rules find it.
+   --sel-tint is how much white lies over it under the pointer. */
+html { --sel-top: var(--btn); --sel-foot: var(--btn); --sel-text: var(--btn-text); --sel-tint: 14%; }
+html[data-theme="dark"][style*="#FF7C77" i] { --sel-top: #753838; --sel-foot: #4E1010; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="dark"][style*="#E8962C" i] { --sel-top: #FEAD44; --sel-foot: #D8861B; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme="dark"][style*="#EAD900" i] { --sel-top: #FFF8A3; --sel-foot: #D9C000; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme="dark"][style*="#22BB56" i] { --sel-top: #387552; --sel-foot: #104E2B; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="dark"][style*="#1FB8A8" i] { --sel-top: #387573; --sel-foot: #104E4C; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="dark"][style*="#50AEE8" i] { --sel-top: #385575; --sel-foot: #102D4E; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="dark"][style*="#C08FE6" i] { --sel-top: #5A3875; --sel-foot: #33104E; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="dark"][style*="#FF6CD1" i] { --sel-top: #FF96E4; --sel-foot: #EE32B2; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FF6F61" i] { --sel-top: #FF6F61; --sel-foot: #E36356; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FF9F33" i] { --sel-top: #FF9F33; --sel-foot: #DB892C; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FFE81A" i] { --sel-top: #FFE81A; --sel-foot: #DBC816; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#6BE45C" i] { --sel-top: #6BE45C; --sel-foot: #5CC44F; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#38DCCB" i] { --sel-top: #38DCCB; --sel-foot: #30BDAF; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#5CC4FF" i] { --sel-top: #5CC4FF; --sel-foot: #4FA9DB; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#BB80FF" i] { --sel-top: #BB80FF; --sel-foot: #A672E3; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FF7AD0" i] { --sel-top: #FF7AD0; --sel-foot: #DB69B3; --sel-text: #24231C; --sel-tint: 30%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#FF3131" i] { --sel-top: #712020; --sel-foot: #510707; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#FF910A" i] { --sel-top: #FFA428; --sel-foot: #E67E00; --sel-text: #1E1F22; --sel-tint: 30%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#FFEB00" i] { --sel-top: #FFF58A; --sel-foot: #E4C000; --sel-text: #1E1F22; --sel-tint: 30%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#00FF66" i] { --sel-top: #286B40; --sel-foot: #0D4826; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#0AFFE7" i] { --sel-top: #1A7168; --sel-foot: #025148; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#298DFF" i] { --sel-top: #285483; --sel-foot: #073363; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#C34AFF" i] { --sel-top: #562071; --sel-foot: #360751; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html:is([data-theme="hc"], [data-theme="black"])[style*="#FF2BBD" i] { --sel-top: #FF48CE; --sel-foot: #F31FB1; --sel-text: #17171B; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#D7263D" i] { --sel-top: #D7263D; --sel-foot: #B92134; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="trashpolka"][style*="#EE7B22" i] { --sel-top: #EE7B22; --sel-foot: #CD6A1D; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#EED500" i] { --sel-top: #EED500; --sel-foot: #CDB700; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#7A9A3A" i] { --sel-top: #7A9A3A; --sel-foot: #6A8632; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#1E9A96" i] { --sel-top: #1E9A96; --sel-foot: #1B8B87; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#3A6FD0" i] { --sel-top: #3A6FD0; --sel-foot: #325FB3; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="trashpolka"][style*="#8A4CC2" i] { --sel-top: #8A4CC2; --sel-foot: #7741A7; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="trashpolka"][style*="#E4588E" i] { --sel-top: #E4588E; --sel-foot: #CF5081; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="blood"] { --sel-top: #F8C99E; --sel-foot: #D0A884; --sel-text: #2C1012; --sel-tint: 30%; }
+html[data-theme="greed"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #002E1C; --sel-tint: 30%; }
+html[data-theme="cyanotic"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #00263A; --sel-tint: 30%; }
+html[data-theme="ectoplasm"] { --sel-top: #FFF58A; --sel-foot: #CEB600; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme="decay"] { --sel-top: #6C6F60; --sel-foot: #5A5E4B; --sel-text: #F2F4F3; --sel-tint: 6%; }
+html[data-theme="malaise"] { --sel-top: #FFB199; --sel-foot: #D6957F; --sel-text: #17171B; --sel-tint: 30%; }
+html[data-theme="sepulchre"] { --sel-top: #487074; --sel-foot: #204A4D; --sel-text: #FFFFFF; --sel-tint: 14%; }
+html[data-theme="delirium"] { --sel-top: #EA991E; --sel-foot: #C67300; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme="mourning"] { --sel-top: #FFB199; --sel-foot: #DB9884; --sel-text: #1E1F22; --sel-tint: 30%; }
+html[data-theme] { --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); --sel-hover: linear-gradient(rgb(255 255 255 / var(--sel-tint)) 0 0), var(--sel-fill); }
 
 /* ---- Fonts and headings ---- */
 /* The names of the apps keep --kt-font-accent. */
@@ -20,24 +68,32 @@ html .tb-mcp-accent { --marker: 1; padding: 0 3px; }
 html [data-marker][data-marker][data-marker] { color: var(--marker-name, var(--accent-text)) !important; text-shadow: none !important; }
 html [data-marker][data-marker] .kbd { color: inherit; }
 
-/* ---- Scrollbars and other thin bars ---- */
-::-webkit-scrollbar-thumb { border-radius: 0; }
-:is(#paper, .feature-tab, .feature-carousel-tab, .kb-key .bar, .outcome-bar) { border-radius: 0; }
+/* ---- The app's icon and name at the top of a page ---- */
+/* The two are centered as one block. Everything follows --wm, the height of the name's file (1860 units, with empty space
+   under the drips). The icon is 1.078 of it: its top is level with the top of the page's title and its foot with the drips.
+   --fit is the width of the widest name's file and the icon, in heights: on a phone both shrink together to fit side by side.
+   cqi stays inside that query, because Safari applies the page's scale to it twice. */
+:is(#paper, .page-hero, .help-hero):has(> .about-brand) { container: hero / inline-size; text-align: center; }
+:is(#paper, .page-hero, .help-hero) > .about-brand { --wm: clamp(99.9px, 17.256vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
+:is(#paper, .about-brand) > .about-icon { flex: none; width: calc(var(--wm) * 1.078); height: calc(var(--wm) * 1.078); margin: 0 0 calc(var(--wm) * .196); object-fit: contain; }
+:is(#paper, .about-brand) > .wm-logo { flex: none; width: auto; height: var(--wm); max-width: none; margin: 0; }
+@media (max-width: 765px) {
+  :is(#paper, .page-hero, .help-hero) > .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / var(--fit, 5.4)); gap: 10px; }
+}
 
-/* ---- Panes, cards, menus, pictures and code ---- */
-:is(#paper, .topbar .tgrp, .lang-menu, .acc-pop, .accent-bar .pill, .egg-toast, .sums, .sums-x, .lightbox img,
-  .feature-stage, .hero-info, .about-card, .tech-sec, .acc-item, .feature-grid, .feature-card, .diagram, .mcp-fact, .mcp-example, .also-card, .callout, .c-card, .lin-term,
-  .engine-intro, .engine-stat, .result, .metric, .provenance-group, .source-links a, .t-flow li, .t-layers code, .kb-key,
-  .codeblock, .code-block, .cli-demo, pre, code, .fx-shot img, .shot-pairs img, .about-portrait, .sb-thumb, .outline a,
-  .t-lead details, .baseline-head,.engine-doc-wrap > .engine-doc, .engine-doc blockquote, .overview-band > section, .overview-tiles li, .doc-error, .docs-nav a, .docs-search input, .docs-search-results) { border-radius: 2px; }
-@media (min-width: 766px) { :is(#paper, .content) { border-radius: 2px; } }
+/* ---- Square corners ---- */
+/* What is round by nature stays round. */
+::-webkit-scrollbar-thumb { border-radius: 0; }
+:is(#paper, body *):not(.swatch, .acc, .acc-toggle, .theme-toggle, .lang-toggle, .lang-flag, .mcp-github, .drip, .round) { border-radius: 0; }
+:is(#paper, .legend-key)::before { border-radius: 0; }
+:is(#paper, .diagram) rect { rx: 0; ry: 0; }
 
 /* ---- Buttons, rows and dropdowns ---- */
 /* A browser too old for nested rules keeps the plain buttons. In a contrast theme they have the system's look. */
 @supports selector(&) {
   @media not (forced-colors: active) {
     :is(#paper, .topbar > :is(.tb-dl, .tb-store, .tb-linux, .tb-android, .tb-mcp-link), .tb-more-toggle, .download-btn, .gh-btn, .mcp-download, .mcp-store, .brochure-btn,
-      .help-link, .lightbox-close, .sums-close, .lin-pkg, .lin-copy, .contact-grid a, .connection-action, .corpus-dl, .engine-link, .doc-pager a,
+      .help-link, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x, .sums-close, .lin-pkg, .lin-copy, .contact-grid a, .connection-action, .corpus-dl, .engine-link, .doc-pager a,
       .kp-tabbed .t-nav button, .kb-layers button, .kbmap-layers button) {
       /* How far each corner is past the box, in halves of a pixel: x and y, clockwise from the top left. */
       --c1x: 0; --c1y: 3; --c2x: 3; --c2y: 0; --c3x: 0; --c3y: 2; --c4x: 3; --c4y: 0;
@@ -51,7 +107,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
       isolation: isolate; overflow: visible; background: none; border-color: transparent !important; border-radius: 0; box-shadow: none; filter: none; text-shadow: none; transform: none;
       translate: 0 0; transition: translate 130ms ease-out;
 
-      &:not(.lin-copy, .lightbox-close) { position: relative; }
+      &:not(.lin-copy, .lightbox-close, .dlb-close) { position: relative; }
       &::before, &::after {
         --right: calc(100% - 3px + var(--c3x) * var(--cut-size) * .5px); --right-foot: calc(100% - 3px + var(--c3y) * var(--cut-size) * .5px);
         --left: calc(3px - var(--c4x) * var(--cut-size) * .5px); --left-foot: calc(100% - 3px + var(--c4y) * var(--cut-size) * .5px);
@@ -74,7 +130,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
         &:hover::after { opacity: 1; translate: 0 var(--cut-lift); transition-duration: 90ms; }
       }
       &:active { translate: 0 0; transition-duration: 90ms; }
-      &:active::before { background: color-mix(in srgb, #000 22%, var(--cut-hover)); }
+      &:active::before { background: linear-gradient(rgb(0 0 0 / 22%) 0 0), var(--cut-hover); }
       &:active::after { translate: 0 0; transition-duration: 90ms; }
       /* The keyboard's frame has the same cut. */
       &:focus-visible { outline: none; }
@@ -86,7 +142,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
       --c1x: 3; --c1y: 0; --c2x: 0; --c2y: 2; --c3x: 4; --c3y: 0; --c4x: 0; --c4y: 3; }
     :is(#paper, .mcp-store, .tb-mcp-link, .sums-close, .gh-btn:nth-child(odd), .lin-pkg:nth-child(5n + 3), .contact-grid a:nth-child(5n + 3), .t-nav button:nth-child(5n + 3), .kb-layers button:nth-child(5n + 3), .kbmap-layers button:nth-child(5n + 3)) {
       --c1x: 4; --c1y: 3; --c2x: 0; --c2y: 0; --c3x: 2; --c3y: 2; --c4x: 0; --c4y: 0; }
-    :is(#paper, .tb-more-toggle, .tb-linux, .lightbox-close, .gh-btn:nth-child(even), .lin-pkg:nth-child(5n + 4), .contact-grid a:nth-child(5n + 4), .t-nav button:nth-child(5n + 4), .kb-layers button:nth-child(5n + 4), .kbmap-layers button:nth-child(5n + 4)) {
+    :is(#paper, .tb-more-toggle, .tb-linux, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x, .gh-btn:nth-child(even), .lin-pkg:nth-child(5n + 4), .contact-grid a:nth-child(5n + 4), .t-nav button:nth-child(5n + 4), .kb-layers button:nth-child(5n + 4), .kbmap-layers button:nth-child(5n + 4)) {
       --c1x: 0; --c1y: 0; --c2x: 2; --c2y: 3; --c3x: 0; --c3y: 0; --c4x: 4; --c4y: 2; }
     :is(#paper, .tb-android, .corpus-dl.secondary, .lin-pkg:nth-child(5n), .contact-grid a:nth-child(5n), .t-nav button:nth-child(5n), .kb-layers button:nth-child(5n), .kbmap-layers button:nth-child(5n)) {
       --c1x: 2; --c1y: 0; --c2x: 2; --c2y: 3; --c3x: 0; --c3y: 3; --c4x: 0; --c4y: 0; }
@@ -95,7 +151,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
     :is(#paper, .topbar > a, .tb-more-toggle) { --cut-on: transparent;
       &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       &:focus-visible::after { opacity: 0; } }
-    :is(#paper, .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link), .tb-more-toggle, .sums-close, .lin-copy, .lightbox-close) { --cut-size: .6; }
+    :is(#paper, .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link), .tb-more-toggle, .sums-close, .lin-copy, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x) { --cut-size: .6; }
     :is(#paper, .t-nav button, .kb-layers button, .kbmap-layers button) { --cut-size: .7; }
     /* On a page of the tabs, not on the pane. */
     :is(#paper, .sums, .feature-stage, .about-card, .lin) :is(.sums-close, .lin-pkg, .lin-copy, .contact-grid a, .mcp-store, .connection-action, .t-nav button, .kb-layers button, .kbmap-layers button) { --cut-on: var(--modal); }
@@ -103,14 +159,34 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 
     :is(#paper, .contact-grid) a:hover .sub { color: var(--text); }
 
-    /* The main buttons. */
+    /* The main buttons have the selection's colors. */
     :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
-      --cut-face: var(--btn); --cut-hover: color-mix(in srgb, #fff 45%, var(--btn)); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--btn)); color: var(--btn-text); }
-    /* A lighter tone of the same color, where white would make it gray. */
-    @supports (color: oklch(from red l c h)) {
-      html:is([data-theme="dark"], [data-theme="trashpolka"]) :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) { --cut-hover: oklch(from var(--btn) calc(l + .08) calc(c * 1.05) h); }
-      html[data-theme="dark"] :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) { --cut-hover: oklch(from var(--btn) calc(l + .14) calc(c * 1.1) h); }
+      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--sel-foot)); color: var(--sel-text); }
+    /* In Trash Polka each is an outline that fills under the pointer. */
+    html[data-theme="trashpolka"] :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
+      --cut-face: var(--sel-top); --cut-hover: var(--sel-fill);
+      &:not(:hover, :active) { color: var(--text); }
+      &:not(:hover, :active)::before { clip-path: polygon(evenodd,
+        calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
+        calc(100% - 3px + var(--c2x) * var(--cut-size) * .5px) calc(3px - var(--c2y) * var(--cut-size) * .5px),
+        var(--right) var(--right-foot), var(--left) var(--left-foot),
+        calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
+        calc(4.5px - var(--c1x) * var(--cut-size) * .5px) calc(4.5px - var(--c1y) * var(--cut-size) * .5px),
+        calc(100% - 4.5px + var(--c2x) * var(--cut-size) * .5px) calc(4.5px - var(--c2y) * var(--cut-size) * .5px),
+        calc(var(--right) - 1.5px) calc(var(--right-foot) - 1.5px), calc(var(--left) + 1.5px) calc(var(--left-foot) - 1.5px),
+        calc(4.5px - var(--c1x) * var(--cut-size) * .5px) calc(4.5px - var(--c1y) * var(--cut-size) * .5px)); }
     }
+
+    /* A small window's X is thin and red. Under the pointer it is white on a red piece. */
+    :is(#paper, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x) {
+      --cut-face: transparent; --cut-hover: #c42b1c; --cut-edge: color-mix(in srgb, #fff 55%, #c42b1c);
+      display: grid; place-items: center; border: 0; color: #ff6b66 !important; font-weight: normal;
+      &:is(:hover, :focus-visible, :active) { color: #fff !important; }
+      &:focus-visible::before { background: var(--cut-hover); }
+    }
+    html[data-theme="light"] :is(#paper, .sums-x, .accent-bar .pill .x) { --cut-edge: #6e150d;
+      &:not(:hover, :focus-visible, :active) { color: #a8201a !important; } }
+    :is(#paper, .accent-bar .pill .x) { width: 22px; height: 22px; padding: 0; }
 
     /* A list down the side is text until one is picked or under the pointer. In rows, above the text, each is a button. */
     :is(#paper, .t-nav) button:not(.on) { --cut-face: transparent; --cut-lift: 0px; }
@@ -120,7 +196,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 
     /* The one that is on. */
     :is(#paper, .t-nav button.on, .kb-layers button.on, .kbmap-layers button.on) {
-      --cut-face: var(--btn); --cut-hover: color-mix(in srgb, #fff 24%, var(--btn)); color: var(--btn-text); }
+      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--sel-foot)); color: var(--sel-text); }
 
     /* Rows of a menu and the bar's links: the piece is there under the pointer, inside the row. */
     :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a) {
@@ -133,8 +209,8 @@ html [data-marker][data-marker] .kbd { color: inherit; }
       &:nth-child(3n):is(:hover, :focus-visible)::before { clip-path: polygon(0 0, calc(100% - 1px) 2px, 100% 100%, 2px calc(100% - 2px)); }
     }
 
-    /* A dropdown can hold no other parts, so it is cut itself, inside its box. */
-    :is(#paper, .tab-pick, .side-pick, .results-pick, .contents > summary) {
+    /* A dropdown or a field can hold no other parts, so it is cut itself, inside its box. */
+    :is(#paper, .tab-pick, .side-pick, .results-pick, .contents > summary, .docs-search input) {
       border-color: transparent; border-radius: 0; background-color: color-mix(in srgb, var(--text) 12%, var(--modal)); clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 3px), 2px 100%);
       @media (hover: hover) { &:hover { background-color: color-mix(in srgb, var(--text) 24%, var(--modal)); } }
       &:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; }
