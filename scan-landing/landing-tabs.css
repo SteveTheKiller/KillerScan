@@ -83,8 +83,9 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 .b-links a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 9px; color: var(--muted); }
 .b-facts { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 30px; margin-top: 14px; font: 12.5px/1.75 Consolas, monospace; }
 .b-facts .row { display: flex; gap: 8px; white-space: nowrap; }
-/* Every key takes the width of the longest one, so the values start on one line in each column. */
-.b-facts .k { flex: 0 0 8ch; color: var(--accent); }
+/* Every key takes the width of the longest one, so the values start on one line in each column. A longer
+   word, as in Thai, keeps its line and makes its own column wider. */
+.b-facts .k { flex: 0 0 auto; min-width: 8ch; white-space: nowrap; color: var(--accent); }
 .b-facts .v { color: var(--text); }
 .b-facts .row:last-child { grid-column: 1 / -1; white-space: normal; }
 .b-facts .hash { color: var(--muted); word-break: break-all; }

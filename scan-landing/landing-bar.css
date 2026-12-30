@@ -6,6 +6,10 @@
 .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link) {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; width: 35px; height: 35px; margin-inline-start: -6px;
   border-radius: 6px; color: var(--text); text-decoration: none; }
+/* The wordmark stands on the line of the Download button's text. Every wordmark file has its baseline two thirds
+   down, so a third of its height puts that line at the middle of the bar, where 5.9px lower the text stands.
+   The margins only keep the empty canvas from making the bar taller, so they must be even. */
+.topbar > .tb-home > img.tb-wm { margin-block: -6px; transform: translateY(calc(5.9px - 16.667%)); }
 /* The space after the Download button is as wide as it looks between two icons. */
 .topbar > .tb-dl + a { margin-inline-start: 5px; }
 .topbar > :is(.tb-store, .tb-linux, .tb-android) svg { width: 25px; height: 25px; fill: currentColor; }
