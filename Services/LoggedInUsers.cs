@@ -74,9 +74,14 @@ namespace KillerScan.Services
     /// and sent to those PCs alone, one after the other until one of them takes it. The first refusal before that stops, so
     /// a typing mistake can't lock the account.
     /// </summary>
-    internal sealed class LoggedInUsers(ILoggedInSource source)
+    internal sealed class LoggedInUsers(ILoggedInSource source, TimeSpan? longest = null)
     {
         private const int AtOnce = 16;
+
+        /// <summary>How long a PC has for its answer, all in. Windows' own limit starts only after it is connected: a PC that
+        /// takes the connection and says nothing kept a question open for over a minute.</summary>
+        internal static readonly TimeSpan Longest = TimeSpan.FromSeconds(10);
+        private readonly TimeSpan _longest = longest ?? Longest;
 
         /// <param name="askLogin">Shows the login box: how many PCs need it and which one refused the last login, or null.
         /// Returns null for Cancel.</param>
@@ -141,11 +146,21 @@ namespace KillerScan.Services
             return [.. addresses.Where(refused.Contains)];
         }
 
-        private Task<LoggedInAnswer> AskOne(string address, AdminLogin? login, CancellationToken token) => Task.Run(() =>
+        // Windows can't be interrupted once it waits for a PC. So the question is left behind when its time is up or somebody
+        // stops, and what it says after that is dropped. Its own thread, because a silent PC would hold on to a shared one.
+        private async Task<LoggedInAnswer> AskOne(string address, AdminLogin? login, CancellationToken token)
         {
-            try { return source.Ask(address, login, token); }
-            // Whatever goes wrong with one PC is that PC not answering.
-            catch (Exception) { return new LoggedInAnswer(LoggedInKind.NoAnswer); }
-        });
+            using var over = CancellationTokenSource.CreateLinkedTokenSource(token);
+            var until = over.Token;
+            var question = Task.Factory.StartNew(() =>
+            {
+                try { return source.Ask(address, login, until); }
+                // Whatever goes wrong with one PC is that PC not answering.
+                catch (Exception) { return new LoggedInAnswer(LoggedInKind.NoAnswer); }
+            }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+            var first = await Task.WhenAny(question, Task.Delay(_longest, until));
+            over.Cancel();
+            return first == question ? await question : new LoggedInAnswer(LoggedInKind.NoAnswer);
+        }
     }
 }

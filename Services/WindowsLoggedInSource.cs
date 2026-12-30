@@ -23,7 +23,7 @@ namespace KillerScan.Services
             // Windows takes no login for the PC it runs on, and doesn't need one there.
             if (own) login = null;
             // Without this a PC whose firewall drops the question holds everything up for its long timeout.
-            else if (!Reachable(address, token)) return new(LoggedInKind.NoAnswer);
+            else if (!Reachable(address, token) || token.IsCancellationRequested) return new(LoggedInKind.NoAnswer);
             try
             {
                 var options = new ConnectionOptions

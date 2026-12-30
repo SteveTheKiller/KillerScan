@@ -38,6 +38,8 @@ internal static class LoggedInTests
         Forgotten();
         ForgottenWhileAsking();
         BrokenSource();
+        SilentPcHasALimit();
+        StopEndsTheWait();
         HostileName();
         WindowsErrors();
         Console.WriteLine($"PASS: logged-in users, {_checks} checks.");
@@ -152,6 +154,71 @@ internal static class LoggedInTests
     {
         var (answers, _) = Ask(new Pcs((_, _) => throw new InvalidOperationException("boom")), ["10.0.0.1"]);
         Check(answers["10.0.0.1"] == NoAnswer, "an unexpected error counts as no answer");
+    }
+
+    // A PC can take the connection and then say nothing. It gets its time and no more, the others don't wait for it, and
+    // what it says later is dropped.
+    private static void SilentPcHasALimit()
+    {
+        Check(LoggedInUsers.Longest <= TimeSpan.FromSeconds(10), "ten seconds are the most a PC gets");
+        using var speaks = new ManualResetEventSlim();
+        bool gaveUp = false;
+        var limit = TimeSpan.FromMilliseconds(800);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var told = new List<(string Address, LoggedInAnswer Answer, TimeSpan At)>();
+        var silent = new Silent("10.0.0.1", speaks, token => gaveUp = token.IsCancellationRequested);
+        // More PCs than are asked at once, all behind the silent one.
+        string[] all = ["10.0.0.1", .. Enumerable.Range(2, 60).Select(i => "10.0.0." + i)];
+        var asking = new LoggedInUsers(silent, limit).Ask(all, (_, _) => null, (address, answer) => { lock (told) told.Add((address, answer, clock.Elapsed)); }, CancellationToken.None);
+        bool ended = asking.Wait(TimeSpan.FromSeconds(4));
+        var took = clock.Elapsed;
+        speaks.Set();
+        Check(ended && took < TimeSpan.FromSeconds(2.5), $"a silent PC has a limit, not {took.TotalSeconds:0.0} s");
+        Check(told.Single(t => t.Address == "10.0.0.1").Answer == NoAnswer, "past the limit it counts as no answer");
+        Check(told.Count(t => t.Answer == Nobody && t.At < limit) == 60, "the others are told without waiting for it");
+        Thread.Sleep(300);
+        Check(told.Count == all.Length, "what it says later is dropped");
+        Check(gaveUp, "the question is told that nobody waits for it anymore");
+
+        // With a typed login the PCs are asked one after another, so a silent one there holds up the next by its limit only.
+        using var never = new ManualResetEventSlim();
+        var second = new Silent("10.0.0.1", never, _ => { }, login => login == null ? Refused : Named("anna"));
+        var answers = new Dictionary<string, LoggedInAnswer>();
+        clock.Restart();
+        ended = new LoggedInUsers(second, limit).Ask(["10.0.0.1", "10.0.0.2"], (_, _) => Login("admin"), (address, answer) => { lock (answers) answers[address] = answer; }, CancellationToken.None)
+            .Wait(TimeSpan.FromSeconds(4));
+        never.Set();
+        Check(ended && answers["10.0.0.1"] == NoAnswer && answers["10.0.0.2"] == Named("anna"), "with a login, too");
+        HeldLogin.Forget();
+    }
+
+    // Stop, and the window closing: nothing waits for a PC that is still thinking.
+    private static void StopEndsTheWait()
+    {
+        using var speaks = new ManualResetEventSlim();
+        using var stop = new CancellationTokenSource();
+        int told = 0;
+        var asking = new LoggedInUsers(new Silent("10.0.0.1", speaks, _ => { }), TimeSpan.FromSeconds(30)).Ask(["10.0.0.1"], (_, _) => null, (_, _) => told++, stop.Token);
+        Thread.Sleep(200);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        stop.Cancel();
+        bool ended = asking.Wait(TimeSpan.FromSeconds(3));
+        var took = clock.Elapsed;
+        speaks.Set();
+        Check(ended && took < TimeSpan.FromSeconds(1), $"Stop ends it at once, not after {took.TotalSeconds:0.0} s");
+        Check(told == 0, "a stopped question tells nothing");
+    }
+
+    /// <summary>One PC that takes the question and doesn't answer until it is let go. The others say what they are told to.</summary>
+    private sealed class Silent(string address, ManualResetEventSlim speaks, Action<CancellationToken> after, Func<string?, LoggedInAnswer>? others = null) : ILoggedInSource
+    {
+        public LoggedInAnswer Ask(string asked, AdminLogin? login, CancellationToken token)
+        {
+            if (asked != address || others != null && login == null) return others?.Invoke(login?.Name) ?? Nobody;
+            speaks.Wait(TimeSpan.FromSeconds(20));
+            after(token);
+            return Named("late");
+        }
     }
 
     // The name comes from the other PC, so it is as untrusted as any other text from the network.

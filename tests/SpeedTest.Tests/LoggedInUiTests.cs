@@ -95,7 +95,8 @@ internal static class LoggedInUiTests
                 Ok(box);
                 return;
             }
-            string host = pcs[3].Hostname;
+            // One in five of the demo network's devices has no name, and the box says its address then.
+            string host = pcs[3].Hostname.Length > 0 ? pcs[3].Hostname : pcs[3].IpAddress;
             Check(texts.Contains(string.Format(Loc("Str_Login_Refused"), host) + "\n" + Loc("Str_Login_Stopped")), "the second box names the PC that refused");
             Check(((TextBox)box.FindName("ValueBox")).Text == "ACME\\admin" && Password(box).SecurePassword.Length == 0, "the name is kept and the password isn't");
             Save(box, "login-refused");
