@@ -567,7 +567,8 @@
 })();
 /* Top bar fit: the bar never wraps. When it runs out of room, the navigation links move into a More
    menu from the end, then the Download button drops its label, and last the icons after it join the
-   menu from the end, Android's as the last one. Re-measured on resize, font load and language changes. */
+   menu from the end. Android's goes only after everything has moved closer together, and the Store's is the
+   last one to leave. Re-measured on resize, font load and language changes. */
 (function () {
   var bar = document.querySelector('.topbar');
   if (!bar || !window.MutationObserver) return;
@@ -606,8 +607,9 @@
   }
   var links = nav ? [].slice.call(nav.children).map(mark) : [];
   var extras = [].slice.call(bar.querySelectorAll('.tb-store, .tb-linux, .tb-android, .tb-mcp-link')).filter(function (e) { return e.parentNode === bar; }).map(mark);
-  // The narrowest screens are phones, so Android's icon stays in the bar the longest.
-  var kept = extras.filter(function (m) { return m.el.classList.contains('tb-android'); })[0];
+  // The Store button is the last to leave the bar, and on a phone Android's icon the last before it.
+  function named(name) { return extras.filter(function (m) { return m.el.classList.contains(name); })[0]; }
+  var android = named('tb-android'), store = named('tb-store');
   var all = links.concat(extras);
   var busy = false;
 
@@ -626,14 +628,16 @@
     busy = true;
     close();
     all.forEach(function (m) { m.slot.parentNode.insertBefore(m.el, m.slot); });
-    bar.classList.remove('tb-dl-icon');
+    bar.classList.remove('tb-dl-icon', 'tb-tight');
     more.hidden = true;
     if (over()) {
       more.hidden = false;
       for (var i = links.length - 1; i >= 0 && over(); i--) menu.insertBefore(links[i].el, menu.firstChild);
       if (over()) bar.classList.add('tb-dl-icon');
-      for (var j = extras.length - 1; j >= 0 && over(); j--) if (extras[j] !== kept) menu.appendChild(extras[j].el);
-      if (kept && over()) menu.appendChild(kept.el);
+      for (var j = extras.length - 1; j >= 0 && over(); j--) if (extras[j] !== android && extras[j] !== store) menu.appendChild(extras[j].el);
+      if (over()) bar.classList.add('tb-tight');
+      if (android && over()) menu.appendChild(android.el);
+      if (store && over()) menu.appendChild(store.el);
       extras.forEach(function (m) { if (m.el.parentNode === menu) menu.appendChild(m.el); });
       if (!menu.children.length) more.hidden = true;
     }

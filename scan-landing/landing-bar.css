@@ -21,3 +21,11 @@
 .topbar > .tb-mcp-link.on { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); filter: none; }
 .tb-more-menu > a:is(.tb-linux, .tb-android, .tb-store) svg { fill: currentColor; flex: 0 0 auto; }
 @media (max-width: 765px) { .topbar > .tb-dl + a { margin-inline-start: 0; } }
+/* The last step before Android's icon and the Store button would leave the bar (the site's main script does it):
+   everything stands closer together, and on the narrowest phones the name is a little smaller. The empty link
+   list and Download's own margin take no room either. */
+.topbar.tb-tight { gap: 4px; padding-inline: 8px; }
+.topbar.tb-tight > .tb-nav:not(:has(> a)) { display: none; }
+.topbar.tb-tight > .tb-dl { box-sizing: border-box; justify-content: center; width: 35px; margin-inline: 0; padding: 0; }
+.topbar.tb-tight > :is(.tb-store, .tb-android) { width: 33px; margin-inline-start: 0; }
+@media (max-width: 335px) { .topbar.tb-tight > .tb-home > img.tb-wm { --tb-wm-h: 19px; } }
