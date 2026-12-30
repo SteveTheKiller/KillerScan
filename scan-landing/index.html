@@ -283,7 +283,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_discover">Discover &amp; identify</button>
 <button class="tab" type="button" role="tab" id="grp-tab-5" aria-controls="grp-5" aria-selected="false" data-tab="5" data-i18n="grp_linux">Linux</button>
 <button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_monitor">Map &amp; monitor</button>
-<button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_sites">History &amp; sites</button>
+<button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_sites">History &amp; Places</button>
 <button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_cli">Command line &amp; export</button>
 <button class="tab" type="button" role="tab" id="grp-tab-4" aria-controls="grp-4" aria-selected="false" data-tab="4" data-i18n="grp_setup">Privacy &amp; setup</button>
 </div>
@@ -344,7 +344,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="fx-shot" type="button" data-idx="12"><img src="screenshots/2.0-linux-01-delirium-topology.png" alt="" width="1040" height="620" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_lin_root_t">No root needed</h3><p data-i18n="f_lin_root_d">KillerScan reads the kernel's neighbor table and pings without root, so a normal account finds the same devices, ports and vendors the Windows app finds.</p></div>
-<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same app</h3><p data-i18n="f_lin_same_d">The same views, themes, topology, Keep Alive, History, Locations and command line as on Windows, on Wayland or X11. The terminal runs bash with KillerShell's prompt, and ping, SSH and RDP use the system's own programs. The Orca screen reader speaks the app's messages, such as a finished scan.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same app</h3><p data-i18n="f_lin_same_d">The same views, themes, topology, Keep Alive, History, Places and command line as on Windows, on Wayland or X11. The terminal runs bash with KillerShell's prompt, and ping, SSH and RDP use the system's own programs. The Orca screen reader speaks the app's messages, such as a finished scan.</p></div>
 </div>
 </div>
 </div>
@@ -359,9 +359,9 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
 <button class="fx-shot" type="button" data-idx="7"><img src="screenshots/2.0-06-mourning-history.png" alt="" width="1270" height="716" loading="lazy"></button>
 <div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_history_t">History &amp; approved devices</h3><p data-i18n="f_history_d">Saved Locations keep their own scan history. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.</p></div>
+<div class="feature-card"><h3 data-i18n="f_history_t">History &amp; approved devices</h3><p data-i18n="f_history_d">Each Place keeps its own History of scans and speed tests. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.</p></div>
 <div class="feature-card"><h3 data-i18n="f_services_t">Services view</h3><p data-i18n="f_services_d">F7 shows one row per open port rather than per device. Find which devices offer a service, sort or filter the list, and export it as CSV.</p></div>
-<div class="feature-card"><h3 data-i18n="f_profiles_t">Locations &amp; deep scan</h3><p data-i18n="f_profiles_d">Keep each customer site in its own Location, with separate saved scans, device names, approvals and history. Load saved targets from the Location picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.</p></div>
+<div class="feature-card"><h3 data-i18n="f_profiles_t">Places &amp; deep scan</h3><p data-i18n="f_profiles_d">Scans are saved to My network from the start. Give each customer site its own Place, with separate saved scans, device names, approvals and history. Load saved targets from the Place picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.</p></div>
 <div class="feature-card"><h3 data-i18n="f_actions_t">Quick actions</h3><p data-i18n="f_actions_d">Right-click any device to copy its IP, MAC or hostname, or jump straight to it.<br>Open its web UI, or launch RDP or SSH directly, and set a manual device type that sticks.</p></div>
 </div>
 </div>
@@ -446,6 +446,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <script src="ks-i18n-linux.js?v=6"></script>
 <script src="ks-i18n-201.js?v=2"></script>
 <script src="ks-i18n-202-site.js?v=1"></script>
+<script src="ks-i18n-210.js?v=1"></script>
 <script src="killersetup.js?v=2" data-app="KillerScan"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="ks.js?v=20261229-languages"></script>
