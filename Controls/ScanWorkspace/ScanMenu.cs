@@ -6,7 +6,7 @@ using KillerFamily.Controls;
 
 namespace KillerScan.Controls
 {
-    // Scan's split chevron (Steve 2026-11-28), like KillerNotes' New button: a tile card with Deep
+    // Scan's split chevron, like KillerNotes' New button: a tile card with Deep
     // scan, which turns into Stop while a deep scan runs, and Scan settings, which opens the
     // settings card in its place from the same chevron. The chevron dims during a regular scan,
     // when neither is available, but stays live through a manual deep scan so it can stop it.
@@ -44,7 +44,7 @@ namespace KillerScan.Controls
             ScanCards.DropFrom(menu, ScanBtn);
             bool deepRunning = _rescanCts != null;
             _scanMenuBuiltFor = ScanMenuState;
-            // No heading: the card hangs off Scan, and its two tiles sit two across (Steve 2026-11-28).
+            // No heading: the card hangs off Scan, and its two tiles sit two across.
             menu.Items.Add(ScanCards.Grid(menu, 2, new[]
             {
                 new CardTile(char.ConvertFromUtf32(deepRunning ? 0xE71A : 0xE721),

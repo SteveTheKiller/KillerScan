@@ -51,8 +51,8 @@ namespace KillerScan.Controls
         private Point _topologyPanView;
 
         /// <summary>
-        /// Opens the map at 100% with its cards centred in the pane (Steve 2026-11-29: it opened small in the
-        /// top-left corner, and it opens at 100%, never zoomed). A map too big for the pane starts at its top or
+        /// Opens the map at 100% with its cards centred in the pane, never zoomed or small in
+        /// the top-left corner. A map too big for the pane starts at its top or
         /// left edge on that side and scrolls. Runs on opening the view, on every rebuild until the map is zoomed
         /// or panned by hand, and from the card's Reset.
         /// </summary>

@@ -97,7 +97,7 @@ internal static class RetroTabsTests
             At(50, 28, Light, "the page's white top line under an inactive tab");
             At(50, 29, Color.FromRgb(0xdf, 0xdf, 0xdf), "the page's #dfdfdf row under its white line, outside every tab");
             At(50, 27, Behind, "an inactive tab stopping above the page line");
-            // Win98 cuts the top corners on the diagonal (Steve 2026-11-29): the strip shows through the corner.
+            // Win98 cuts the top corners on the diagonal: the strip shows through the corner.
             At(100, 0, clear, "the selected tab's cut top-left corner");
             At(101, 1, Light, "the selected tab's diagonal corner pixel");
             At(102, 0, Light, "the selected tab's top highlight starting two pixels in");

@@ -23,7 +23,7 @@ using KillerScan.Shell;
 /// Pictures are of that window only: Capture renders the whole main window, or the whole popup it opened
 /// (a menu from its own button), and refuses anything else, so a control a test built or rearranged can
 /// never become a picture. The host refuses to start on the user's own desktop, so no window ever opens
-/// on Steve's screen (scratch hidden-run.ps1 gives it a hidden one, as for every window test).
+/// on the user's screen (scratch hidden-run.ps1 gives it a hidden one, as for every window test).
 /// </summary>
 internal static class RealAppHost
 {

@@ -80,7 +80,7 @@ internal static class TopologyTests
                 }
         // Ring: every count up to 160, both directions and three card shapes. No card touches another, the
         // network card or the gateway, local and DNS cards beside it, and a big network stays compact: 33
-        // devices fit inside 1250 by 860 at 100% (one ring of them was over 2100 wide, Steve 2026-11-29).
+        // devices fit inside 1250 by 860 at 100% (one ring of them was over 2100 wide).
         foreach (Size card in new[] { new Size(126, 36), new Size(180, 30), new Size(100, 60) })
             foreach (bool horizontal in new[] { false, true })
                 for (int count = 1; count <= 160; count++)

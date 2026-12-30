@@ -44,7 +44,7 @@ namespace KillerScan.Controls
         }
 
         // Evenly round ovals about the network card, one inside the next, so a big network stays
-        // the size of the window instead of one ring thousands of pixels wide (Steve 2026-11-29).
+        // the size of the window instead of one ring thousands of pixels wide.
         // Measured in units of a card plus its gap across (u) and two cards plus gaps down (v), so
         // the ovals read round rather than squashed by the wide cards. Two cards clear each other
         // when |du| >= 1 or |dv| >= 0.5, that is when max(|du|, 2|dv|) >= 1. Walking round a ring

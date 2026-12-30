@@ -476,7 +476,7 @@ internal static class TrashPolkaSurfaceTests
             if (name == "about")
             {
                 // The info panel sits 8px inside the card's border on the left and the right, with an 18px chin
-                // under it, as KillerPDF's About (Steve 2026-11-29).
+                // under it, as KillerPDF's About.
                 var info = (FrameworkElement)window.FindName("AboutInfoGrid");
                 var inside = (FrameworkElement)card.Child;
                 var panel = info.TransformToAncestor(inside).TransformBounds(new Rect(info.RenderSize));

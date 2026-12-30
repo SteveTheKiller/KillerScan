@@ -266,7 +266,7 @@ namespace KillerScan.Controls
                     : point;
 
             // The network card sits on top and the gateway in the middle slot under it, so every device, Local and
-            // DNS hang off the router (Steve 2026-12-08: the two swap). The gateway card is the hub every link
+            // DNS hang off the router. The gateway card is the hub every link
             // starts from, so dragging it carries all of their near ends (_topologyChildLinks).
             var gatewayDevice = visible.FirstOrDefault(d => SameIp(d.IpAddress, gatewayIp));
             var localDevice = visible.FirstOrDefault(d => SameIp(d.IpAddress, localIp));
@@ -607,7 +607,7 @@ namespace KillerScan.Controls
 
         /// <summary>
         /// Sizes the canvas to what is on it, so the map only scrolls when there is something past the
-        /// edge (Steve 2026-11-29). It still fills the window at the current zoom, so the background
+        /// edge. It still fills the window at the current zoom, so the background
         /// right-click works everywhere, and never grows past the laid-out size, so zooming out adds
         /// no empty margin to the exported picture.
         /// </summary>

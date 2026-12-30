@@ -115,7 +115,7 @@
                     </Grid>
                 </Border>
 
-                <!-- Two columns 4px apart, as KillerPDF's App Settings (Steve 2026-11-28): Behavior and
+                <!-- Two columns 4px apart, as KillerPDF's App Settings: Behavior and
                      Startup on the left, the vendor database on the right with Close docked at the foot
                      of its column, so the button sits beside the settings instead of under all of them.
                      Tab runs down the left column, then the right. -->
@@ -165,7 +165,7 @@
                 </StackPanel>
 
                 <!-- The vendor database: its size and origin, the line that reports what a refresh did,
-                     and the refresh itself as a button (Steve 2026-11-28), the plain secondary button
+                     and the refresh itself as a button, the plain secondary button
                      beside Close's accent outline, as in History settings. AboutController fills the text
                      and turns the button off while a refresh runs (Shell/About.Extras.cs). The rows start
                      where the heading starts. -->

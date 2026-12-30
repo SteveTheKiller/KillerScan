@@ -7,8 +7,8 @@ using System.Xml.Linq;
 
 /// <summary>
 /// The app's own dialogs sit 8 px from the window's sides, at most 8 px under the title bar, and the
-/// button row sits at most 8 px from the bottom with no more than 8 px between it and the body (Steve
-/// 2026-11-28). The pickers keep the kit picker layout, and the confirm dialog takes the kit's
+/// button row sits at most 8 px from the bottom with no more than 8 px between it and the body.
+/// The pickers keep the kit picker layout, and the confirm dialog takes the kit's
 /// ConfirmBodyMargin. Reads the XAML only.
 /// </summary>
 internal static class DialogEdgeSpacingTests

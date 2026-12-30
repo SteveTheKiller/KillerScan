@@ -277,8 +277,8 @@ namespace KillerScan.Shell
         /// A text label centered in a button's face sits low, because the font's line box carries its leading over the
         /// capitals, and at a fractional app size the line box lands on part of a device row and rounds either way. So the
         /// label is placed from the font's own metrics instead: its baseline goes on a whole device row, chosen so the
-        /// capitals have as much face over them as under, or one row more under, never less (Steve 2026-11-29, told twice;
-        /// TitleBarTabsTests.ScanBarCentered). Any padding only moves the label before this places it. It runs after each
+        /// capitals have as much face over them as under, or one row more under, never less
+        /// (TitleBarTabsTests.ScanBarCentered). Any padding only moves the label before this places it. It runs after each
         /// layout pass, since a new label, theme, app size or bar height all move the face, and the move is a render
         /// transform, which never starts another layout pass. The scan bar's arrow is placed the same way.
         /// </summary>

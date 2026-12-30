@@ -29,8 +29,8 @@ internal static class TitleBarTabsTests
     {
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
         if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
-        // A fresh profile opens with the tabs at the bottom and no Tabs in title bar setting, which means on
-        // (Steve 2026-11-29). A person moves the tabs up with Alt+Shift+Up, picks Dark and widens the window.
+        // A fresh profile opens with the tabs at the bottom and no Tabs in title bar setting, which means on.
+        // A person moves the tabs up with Alt+Shift+Up, picks Dark and widens the window.
         var focused = System.Windows.Input.Keyboard.FocusedElement;
         object? before = Field(window, "_tabsAtBottom");
         bool took = AppDoors.Key(window, System.Windows.Input.Key.Up, System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift);
@@ -80,7 +80,7 @@ internal static class TitleBarTabsTests
                 double w = tab.ActualWidth, h = Bounds(tab, window).Height, want = Bounds(title, window).Height - 2;
                 if (w > widestTab + 0.5 || w < TitleTabMin - 0.5)
                     Failures.Add($"{when}: {tab.Tag} is {w:0.#} wide, outside {TitleTabMin} to {widestTab}.");
-                // The title bar's tabs keep their icon and stand tall in the bar, as Steve asked (2026-11-29).
+                // The title bar's tabs keep their icon and stand tall in the bar.
                 if (!Glyph(tab).IsVisible) Failures.Add($"{when}: {tab.Tag} has no icon in the title bar.");
                 // Layout rounds in the band's own units, so a fractional app size can land half a pixel off.
                 if (Math.Abs(h - want) > 0.6) Failures.Add($"{when}: {tab.Tag} is {h:0.#} tall in the title bar, want {want:0.#}.");
@@ -550,7 +550,7 @@ internal static class TitleBarTabsTests
         double Luma(byte[] pixels, int x, int y) { int i = (y * width + x) * 4; return 0.0722 * pixels[i] + 0.7152 * pixels[i + 1] + 0.2126 * pixels[i + 2]; }
         Console.WriteLine($"{when}: scrolled {viewer.VerticalOffset:0} of {viewer.ScrollableHeight:0}, pane top {p.Top:0.##}, tab {t.Left:0.##}-{t.Right:0.##}.");
         // The shade eases out of the active tab's column over ColumnEase (12px) each side, so the strip just outside
-        // the tab sits between the shaded pane and the clear column: a ramp, never a hard edge (Steve 2026-11-29).
+        // the tab sits between the shaded pane and the clear column: a ramp, never a hard edge.
         // In percent of the light the shade takes away, so a dark card under the pane's edge reads the same shade as the
         // lighter pane beside it: in absolute terms a near-black card can barely get darker.
         // Rows just under the active tab's bottom edge: at app sizes over 100% the tab's face reaches 2 to 3px into the
@@ -583,7 +583,7 @@ internal static class TitleBarTabsTests
     /// The scan bar's Scan label, its arrow and the Location button's icon and name, and Keep Alive's Start and Stop, each
     /// sit centered in their face: as much space over the ink as under it, and where the spare rows are odd the extra one
     /// goes under, never over, so the ink is never low. The old check let a 1px miss either way through, and 98SE's
-    /// labels sat 7 over and 6 under at 100% with it passing (Steve 2026-11-29, told twice).
+    /// labels sat 7 over and 6 under at 100% with it passing.
     /// </summary>
     private static void ScanBarCentered(MainWindow window, string? shots, string when)
     {
@@ -678,7 +678,7 @@ internal static class TitleBarTabsTests
         if (Math.Abs(over - clear) > 1 || Math.Abs(under - clear) > 1)
             Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the title bar, want {clear:0.##} each.");
         // The address box is the tallest thing in the bar, and touching the bar's edge it ran over the pane's border
-        // below (Steve 2026-11-29), so it always keeps at least a pixel each side.
+        // below, so it always keeps at least a pixel each side.
         var box = (FrameworkElement)scan.FindName("SubnetInput");
         Rect input = Bounds(box, window);
         double boxOver = input.Top - bar.Top, boxUnder = bar.Bottom - input.Bottom;
@@ -777,7 +777,7 @@ internal static class TitleBarTabsTests
 
     /// <summary>
     /// Selecting a tab must not move its icon or title: each tab is made active and inactive in turn, and both sit at
-    /// the same spot in the tab either way. The active tab's 1px outline used to push them down and right (Steve 2026-11-29).
+    /// the same spot in the tab either way. The active tab's 1px outline used to push them down and right.
     /// </summary>
     private static void LabelSteady(MainWindow window, Panel strip, string when, double want)
     {

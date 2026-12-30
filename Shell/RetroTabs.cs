@@ -166,7 +166,7 @@ namespace KillerScan.Shell
             Brush light = Find(tab, "BevelLightBrush", Brushes.White), shadow = Find(tab, "BevelDarkBrush", Brushes.Gray), dark = Find(tab, "BevelOuterDarkBrush", Brushes.Black);
             Brush inner = Find(tab, "BevelInnerLightBrush", InnerLight);
 
-            // Win98's top corners are cut, as KillerNotes draws them (Steve 2026-11-29): the top row loses two pixels
+            // Win98's top corners are cut, as KillerNotes draws them: the top row loses two pixels
             // at each end and the row under it one, so the strip shows through the three pixels outside the diagonal.
             Px(face, left + 2 * line, top, right - 2 * line, top + line);
             Px(face, left + line, top + line, right - line, top + 2 * line);

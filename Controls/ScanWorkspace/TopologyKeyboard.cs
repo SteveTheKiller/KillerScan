@@ -20,11 +20,11 @@ namespace KillerScan.Controls
     /// </summary>
     /// <summary>
     /// A topology card drawn as a smoked rounded rectangle: corners as round as a view tab's
-    /// (TabCornerRadius, 8px; Steve 2026-11-29, not fully round ends), a face of TopologyNodeBrush the
+    /// (TabCornerRadius, 8px, not fully round ends), a face of TopologyNodeBrush the
     /// pane shows faintly through, with a soft sheen across its top half. The outline is one
     /// PaneBorderBrush line all the way round, the same as a view tab's, and the bottom edge is lit
     /// 2px in the device type's colour, fading out toward both sides, like the tab's foot. There is
-    /// no strip along the top (Steve 2026-11-29: remove the top strip only, keep the bottom one).
+    /// no strip along the top, only the bottom one.
     /// A selected card lights its bottom strip in the accent instead. A theme with square corners
     /// (TabCornerRadius 0, 98SE) gets a solid square card with the same outline and strip.
     /// BorderBrush holds the outline colour and StripBrush the strip's, which the SVG export reads.

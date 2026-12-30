@@ -9,7 +9,7 @@ using KillerScan.Controls;
 /// <summary>
 /// The active view tab's foot curves (Controls/TabSurfaceBorder.cs), rendered without a window at 125%. Off 100% the
 /// tab's straight side ran on down beside the curve, and the side column and the face beside it met mid-pixel with
-/// the strip showing through the seam (KillerPDF 1.9.8, Steve 2026-11-27).
+/// the strip showing through the seam (KillerPDF 1.9.8).
 /// </summary>
 internal static class TabFootCurveTests
 {

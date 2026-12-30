@@ -31,7 +31,7 @@ namespace KillerScan.Shell
 
         private void BuildTitleBarTabs()
         {
-            // On unless turned off on the window card (Steve 2026-11-29).
+            // On unless turned off on the window card.
             _tabsInTitleSetting = App.GetSetting("TabsInTitleBar") != "0";
             // The tabs are clickable inside the caption; the rest of the bar stays the window's to drag.
             System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(_viewTabBand, true);

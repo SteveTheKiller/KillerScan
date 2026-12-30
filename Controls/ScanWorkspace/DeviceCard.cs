@@ -105,7 +105,7 @@ namespace KillerScan.Controls
                 Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Glyph = "\uE75C", Mirror = true },
             };
             var why = new List<CardTile> { Tile("WhyType", "", Loc("Str_Rec_Menu"), "Ctrl+I", () => Run(WhyType_Click), one) };
-            // A clear tile with nothing to clear is left off the card, not shown faded (Steve 2026-11-29).
+            // A clear tile with nothing to clear is left off the card, not shown faded.
             if (!named) name.RemoveAll(tile => tile.Id == "ClearName");
             if (!overridden) type.RemoveAll(tile => tile.Id == "ClearOverride");
             // Customizable: Browser, Ping, Diagnose, RDP, SSH and Copy show, two full rows; the other actions start in

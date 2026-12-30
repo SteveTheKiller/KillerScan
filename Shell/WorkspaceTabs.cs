@@ -259,7 +259,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// The tab's padding and the layers that reach out through it. In the title bar the tab is 2px shorter than
-        /// the bar, 27px at 100%, so it stands clear of the bar's top, and keeps its icon (Steve 2026-11-29). The padding takes the tab's own
+        /// the bar, 27px at 100%, so it stands clear of the bar's top, and keeps its icon. The padding takes the tab's own
         /// border off the inset, so the icon and title sit at the same spot whether the tab is active (1px outline),
         /// inactive (right divider) or just left of the active one (no divider): selecting a tab used to push them
         /// 1px down and right. The grain, shade and ink still reach the face's edges (and past its sides under the
@@ -426,8 +426,8 @@ namespace KillerScan.Shell
 
         private void BuildTabPlacementMenu(ContextMenu menu)
         {
-            // The tabs card: a Top and a Bottom tile two across, no heading, the place in use checked
-            // (Steve 2026-11-28). Rebuilt as it opens.
+            // The tabs card: a Top and a Bottom tile two across, no heading, the place in use checked.
+            // Rebuilt as it opens.
             var card = ScanCards.Prepare(menu);
             card.Items.Add(ScanCards.Grid(card, 2, new[] { false, true }.Select(bottom =>
                 new KillerFamily.Controls.CardTile(bottom ? "" : "", Loc(bottom ? "Str_Layout_Bottom" : "Str_Layout_Top"),
@@ -495,7 +495,7 @@ namespace KillerScan.Shell
         /// tab (KillerPDF) tucks 1px: its last row must be the pane's border row, because its foot
         /// curves out along that row (TabSurfaceBorder.DrawFlare). Off whole device rows, by app size
         /// and Windows scaling together, it tucks one stroke more, or the pane's border shows as a
-        /// line under the active tab (KillerUI TabTuck, Steve 2026-11-28). 98SE tucks the page's two
+        /// line under the active tab (KillerUI TabTuck). 98SE tucks the page's two
         /// edge lines, which its own edges are cut for (RetroTabs.StripScale), and below the page the
         /// kit's 2px. Runs again on app size, Loaded and DpiChanged.
         /// </summary>

@@ -54,7 +54,7 @@ namespace KillerScan.Controls
             card.Items.Add(ScanCards.Header(card, key == null ? Loc("Str_ColCard_Columns") : column!.Header?.ToString() ?? key,
                 key == null ? null : Loc("Str_ColCard_Meta"), icon: CardBuilder.HeaderGlyph("\uE8A9", "PrimaryBrush")));
 
-            // A tile that would do nothing is left off, not dimmed (Steve 2026-11-29): Hide column while another
+            // A tile that would do nothing is left off, not dimmed: Hide column while another
             // column is on show, Reset width once this one was resized, Reset columns once anything moved.
             var tiles = new List<CardTile>();
             if (key != null && shown > 1)

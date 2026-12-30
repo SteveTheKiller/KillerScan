@@ -17,8 +17,8 @@ namespace KillerScan.Controls;
 /// <summary>
 /// KillerScan's family tile cards, ported from KillerShot's ShotCards (the KillerPDF 1.9 card rules, KillerUI CardBuilder.TileGroups):
 /// 1. Three tiles across, every tile an MDL2 glyph over a short caption that wraps inside the tile.
-/// 2. Tiles run on in order, related ones side by side, so every row is full but the last (Steve 2026-11-19:
-///    no blank cells in the middle of a card). A card's tile count is a multiple of three where it can be.
+/// 2. Tiles run on in order, related ones side by side, so every row is full but the last, with
+///    no blank cells in the middle of a card. A card's tile count is a multiple of three where it can be.
 /// 3. Most used first, destructive last; Delete on a card for one thing sits in the header.
 /// 4. A tile that only sometimes applies stays in its place, dimmed, so the rows never shift.
 /// 5. No text rows: everything is a tile, or a flyout tile for a list such as Move to.

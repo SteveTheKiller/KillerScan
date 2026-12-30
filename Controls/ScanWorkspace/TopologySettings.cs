@@ -122,7 +122,7 @@ namespace KillerScan.Controls
                 () => TopologyReset_Click(this, new RoutedEventArgs())) { Id = "Reset" });
 
             // The three picture formats, the same three the export button offers in this view. Each says what it
-            // does ("Export to JPG"), never just the format's name (Steve 2026-11-29).
+            // does ("Export to JPG"), never just the format's name.
             var export = new List<KillerFamily.Controls.CardTile>
             {
                 new("", Loc("Str_Export_SnapPngAlpha"), "Ctrl+Shift+G", () => ExportSnapshotPngAlpha_Click(this, new RoutedEventArgs())) { Id = "Png" },
