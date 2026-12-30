@@ -92,6 +92,7 @@ namespace KillerScan.Services
                     // The helper runs with PSModulePath cut down to PowerShell's own folder; the app gets the user's back.
                     .AppendLine("    if ($env:KillerOriginalPSModulePath) { $env:PSModulePath = $env:KillerOriginalPSModulePath }")
                     .AppendLine("    Remove-Item -LiteralPath Env:KillerOriginalPSModulePath -ErrorAction SilentlyContinue")
+                    .AppendLine("    if ($plan.ShowReport) { try { Start-Process -FilePath (Join-Path ([Environment]::SystemDirectory) 'notepad.exe') -ArgumentList ('\"' + $plan.Report + '\"') } catch { } }")
                     .AppendLine("    if (Test-Path -LiteralPath $plan.Target) { try { if ($plan.Reopen) { Start-Process -FilePath $plan.Target -ArgumentList $plan.Reopen } else { Start-Process -FilePath $plan.Target } } catch { } }")
                     .AppendLine("    exit 1").AppendLine("}");
             else if (!guardEmitted) script.AppendLine(Guard);
@@ -171,10 +172,16 @@ function Invoke-UpdateImagePublication {
     $parents = $null
     $image = $null
     $warning = $null
+    $captureNote = ''
     try {
         # The installed copy's identity comes first, so a download that fails its checks below can
         # still be recovered from: the app has already closed by now.
-        if ($ops.ContainsKey('CaptureOriginal')) { & $ops.CaptureOriginal $plan }
+        if ($ops.ContainsKey('CaptureOriginal')) {
+            & $ops.CaptureOriginal $plan
+            if ((& $ops.Exists $plan.Target) -and -not ($plan.OriginalHash.Length -eq 64 -and $plan.OriginalThumb.Length -eq 40)) {
+                $captureNote = 'The identity of the installed copy could not be captured, so it will not be reopened automatically.'
+            }
+        }
         # The download and the staged copy are each held open against writers, renames and
         # deletion while their hash and publisher signature are checked (Killendar's helper checks).
         $hold = & $ops.OpenImage $plan.Download
@@ -239,6 +246,19 @@ function Invoke-UpdateImagePublication {
             }
         }
         catch { $restoration += [Environment]::NewLine + 'Restoration failed: ' + $_.Exception.ToString() }
+        # Without a captured identity the installed copy is reopened only when it is the verified image, as recovery
+        # decides, so the note is left out when it will be.
+        if ($captureNote.Length -gt 0) {
+            $reopens = $false
+            try {
+                if (& $ops.Exists $plan.Target) {
+                    $probe = & $ops.OpenImage $plan.Target
+                    try { $reopens = ((& $ops.HashStream $probe) -eq $plan.Hash) } finally { $probe.Dispose() }
+                }
+            }
+            catch { }
+            if (-not $reopens) { $restoration += [Environment]::NewLine + $captureNote }
+        }
         $message = 'Update publication failed: ' + $failure + $restoration + [Environment]::NewLine +
             'Target: ' + $plan.Target + [Environment]::NewLine + 'Download: ' + $plan.Download +
             [Environment]::NewLine + 'Staging path (verified: ' + $stageVerified + '): ' + $plan.Staged +
@@ -992,11 +1012,20 @@ function Start-KillerUpdatedApp {
             try { $instance.Refresh(); $state = $instance.State } catch { $state = 0 }
         }
         if ($report) {
-            $status = if ($state -eq 2) { 'queued' } elseif ($state -eq 4) { 'running' } elseif ($state -eq 3) { 'completed' } else { 'unavailable' }
-            [IO.File]::AppendAllText($report, ([Environment]::NewLine + 'Automatic relaunch helper state: ' + $status + '. Task: ' + $name + '. This state does not confirm application startup. Failure details are saved in the desktop user''s LocalAppData\KillerScan\Updates folder.'))
+            # Only a report that is still there: one that went with the finished update is not written again.
+            $reportStream = $null
+            try {
+                $reportStream = [IO.File]::Open($report, [IO.FileMode]::Open, [IO.FileAccess]::Write, [IO.FileShare]::Read)
+                $status = if ($state -eq 2) { 'queued' } elseif ($state -eq 4) { 'running' } elseif ($state -eq 3) { 'completed' } else { 'unavailable' }
+                $bytes = [Text.Encoding]::UTF8.GetBytes([Environment]::NewLine + 'Automatic relaunch helper state: ' + $status + '. Task: ' + $name + '. This state does not confirm application startup. Failure details are saved in the desktop user''s LocalAppData\KillerScan\Updates folder.')
+                $null = $reportStream.Seek(0, [IO.SeekOrigin]::End)
+                $reportStream.Write($bytes, 0, $bytes.Length)
+            }
+            catch [IO.FileNotFoundException] { }
+            finally { if ($null -ne $reportStream) { $reportStream.Dispose() } }
         }
     }
-    finally { if ($state -eq 3 -and $registered.State -ne 2 -and $registered.State -ne 4) { $folder.DeleteTask($name, 0) } }
+    finally { if ($state -notin @(2, 4) -and $registered.State -ne 2 -and $registered.State -ne 4) { $folder.DeleteTask($name, 0) } }
 }
 """;
     }
