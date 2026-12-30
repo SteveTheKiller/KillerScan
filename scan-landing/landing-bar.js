@@ -4,6 +4,8 @@
 (function () {
   var root = document.documentElement, app = document.title.split(' | ')[0];
   var texts = {
+    nl: ['Downloaden voor Android', 'Haal {app} uit de Microsoft Store'],
+    th: ['ดาวน์โหลดสำหรับ Android', 'รับ {app} จาก Microsoft Store'],
     vi: ['Tải về cho Android', 'Tải {app} từ Microsoft Store'],
     hu: ['Letöltés Androidra', '{app} letöltése a Microsoft Store-ból'],
     es: ['Descargar para Android', 'Obtén {app} en Microsoft Store'],

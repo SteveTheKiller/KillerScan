@@ -8,6 +8,8 @@
   var tag = document.currentScript, app = (tag && tag.getAttribute('data-app')) || 'KillerPDF';
   var keys = ['kset_get', 'kset_linux', 'kset_only', 'kset_lead', 'kset_sub'];
   var texts = {
+  nl: ['KillerSetup downloaden', 'KillerSetup voor Linux', 'Alleen {app}, zonder KillerSetup', 'KillerSetup stelt de pakketbron van de Killer Tools in en installeert de apps die je kiest. Je systeem houdt ze bijgewerkt.', 'Alleen {app}'],
+  th: ['ดาวน์โหลด KillerSetup', 'KillerSetup สำหรับ Linux', 'เฉพาะ {app} โดยไม่ใช้ KillerSetup', 'KillerSetup ตั้งค่าคลังแพ็กเกจของ Killer Tools และติดตั้งแอปที่คุณเลือก ระบบของคุณจะคอยอัปเดตแอปเหล่านั้นให้', 'เฉพาะ {app}'],
   de: ['KillerSetup herunterladen', 'KillerSetup für Linux', 'Nur {app}, ohne KillerSetup', 'KillerSetup richtet das Repository der Killer Tools ein und installiert die Apps, die Sie auswählen. Ihr System hält sie aktuell.', 'Nur {app}'],
   fr: ['Télécharger KillerSetup', 'KillerSetup pour Linux', 'Uniquement {app}, sans KillerSetup', 'KillerSetup ajoute le dépôt Killer Tools et installe les applications que vous choisissez. Votre système les garde à jour.', 'Uniquement {app}'],
   es: ['Descargar KillerSetup', 'KillerSetup para Linux', 'Solo {app}, sin KillerSetup', 'KillerSetup añade el repositorio de Killer Tools e instala las aplicaciones que elijas. Tu sistema las mantiene al día.', 'Solo {app}'],

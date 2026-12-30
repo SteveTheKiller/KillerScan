@@ -377,6 +377,34 @@
     'عامل شما با فهرست کوتاهی از ابزارها شروع می‌کند. با آنها ابزارهای دیگر را جستجو می‌کند، گروه‌های لازم را بارگذاری می‌کند یا ابزاری را مستقیم اجرا می‌کند. برای نمایش همهٔ ابزارها از همان ابتدا، {all} را برای KillerMCP تنظیم کنید.',
     'Claude Desktop هر سرور محلی MCP را دو بار اجرا می‌کند، یک بار برای گفتگوهای خودش و یک بار برای نشست‌های Claude که از راه دور از این رایانه استفاده می‌کنند. وجود دو فرایند KillerMCP.exe در Task Manager عادی است.'
   ],
+  nl: [
+    'Veiligheid en grenzen',
+    '{km} voor Windows',
+    'Instellen',
+    '<strong>Start KillerSetup en klik op ‘Installeren’.</strong> Eén installatie is genoeg voor alle ondersteunde Killer-apps op je computer.',
+    '<strong>Laat de installatie je agent verbinden.</strong> KillerMCP wordt toegevoegd aan {agents} en Windsurf, als die er zijn.',
+    '<strong>Open een nieuwe chat met je agent en stel je vraag.</strong> KillerMCP vindt {app} vanzelf.',
+    'Vraag het in gewone taal en begin met {killer}. Schrijf {cmd} als je de app uitdrukkelijk wilt noemen.',
+    'Eén verbinding',
+    'KillerMCP is een opensourceprogramma dat op je computer draait. Het bevat 81 KillerTools-hulpprogramma\'s en vindt de ondersteunde Killer-apps die je hebt geïnstalleerd, allemaal via één verbinding. Het controleert paden en grenzen voordat het {app} aanroept, en controleert daarna het resultaat.',
+    'Zo vindt je agent de tools',
+    'Je agent begint met een korte lijst tools. Daarmee zoekt hij de andere, laadt hij de groepen die hij nodig heeft of voert hij een tool direct uit. Stel {all} in voor KillerMCP om vanaf het begin alle tools te tonen.',
+    'Claude Desktop start elke lokale MCP-server twee keer, één keer voor de eigen chats en één keer voor Claude-sessies die deze computer op afstand gebruiken. Twee KillerMCP.exe-processen in Taakbeheer zijn normaal.'
+  ],
+  th: [
+    'ความปลอดภัยและข้อจำกัด',
+    '{km} สำหรับ Windows',
+    'การตั้งค่า',
+    '<strong>เปิด KillerSetup แล้วคลิก “ติดตั้ง”</strong> ติดตั้งครั้งเดียวใช้ได้กับแอป Killer ที่รองรับทั้งหมดในคอมพิวเตอร์ของคุณ',
+    '<strong>ให้โปรแกรมติดตั้งเชื่อมต่อเอเจนต์ของคุณ</strong> โปรแกรมจะเพิ่ม KillerMCP ใน {agents} และ Windsurf หากมีอยู่',
+    '<strong>เปิดแชตใหม่กับเอเจนต์แล้วถามได้เลย</strong> KillerMCP จะพบ {app} เอง',
+    'ถามด้วยภาษาธรรมดาโดยเริ่มด้วย {killer} พิมพ์ {cmd} หากต้องการระบุแอปโดยตรง',
+    'การเชื่อมต่อเดียว',
+    'KillerMCP เป็นโปรแกรมโอเพนซอร์สที่ทำงานในคอมพิวเตอร์ของคุณ มียูทิลิตี KillerTools 81 รายการ และค้นหาแอป Killer ที่รองรับซึ่งคุณติดตั้งไว้ ทั้งหมดผ่านการเชื่อมต่อเดียว โปรแกรมจะตรวจสอบเส้นทางและข้อจำกัดก่อนเรียก {app} แล้วตรวจสอบผลลัพธ์หลังจากนั้น',
+    'วิธีที่เอเจนต์ของคุณค้นหาเครื่องมือ',
+    'เอเจนต์ของคุณเริ่มจากรายการเครื่องมือสั้นๆ แล้วใช้รายการนั้นค้นหาเครื่องมืออื่น โหลดกลุ่มที่ต้องใช้ หรือเรียกใช้เครื่องมือโดยตรง ตั้งค่า {all} ให้ KillerMCP เพื่อแสดงเครื่องมือทั้งหมดตั้งแต่แรก',
+    'Claude Desktop เปิดเซิร์ฟเวอร์ MCP ในเครื่องแต่ละตัวสองครั้ง ครั้งหนึ่งสำหรับแชตของตัวเอง และอีกครั้งสำหรับเซสชัน Claude ที่ใช้คอมพิวเตอร์เครื่องนี้จากระยะไกล การมีโพรเซส KillerMCP.exe สองรายการใน Task Manager เป็นเรื่องปกติ'
+  ],
   ur: [
     'حفاظت اور حدود',
     'Windows کے لیے {km}',
@@ -403,6 +431,8 @@
   });
   /* The version line mcp-release-facts.js fills in: the word before the number, and the text while it looks. */
   var release = {
+  nl: ['Versie', 'Nieuwste versie wordt gecontroleerd'],
+  th: ['เวอร์ชัน', 'กำลังตรวจสอบเวอร์ชันล่าสุด'],
   es: ['Versión', 'Comprobando la última versión'],
   fr: ['Version', 'Recherche de la dernière version'],
   de: ['Version', 'Neueste Version wird geprüft'],
