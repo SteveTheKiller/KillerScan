@@ -66,6 +66,16 @@ internal static class RailAutohideTests
         Click(toggle); RealAppHost.Pump(2000);
         Require(Away && !Shown && Pane == folded, "Folding the sidebar takes the rail away.");
 
+        // The free part of the rail is the chevron's too.
+        var free = (RailToggle)typeof(MainWindow).GetField("_railToggle", Any)!.GetValue(window)!;
+        void Press(double y) { free.Move(new Point(16, y)); free.Down(new Point(16, y)); free.Up(new Point(16, y)); free.Move(null); }
+        Press(120); RealAppHost.Pump(600);
+        Require(!Away && Column.ActualWidth > 100, "A click on the free part of the rail opens the sidebar.");
+        Press(((FrameworkElement)window.FindName("RailButtons")).TranslatePoint(new Point(), (UIElement)window.FindName("RailGrid")).Y - 4); RealAppHost.Pump(600);
+        Require(!Away && Column.ActualWidth > 100, "A click right above the first icon does nothing.");
+        Press(120); RealAppHost.Pump(2000);
+        Require(Away && !Shown && Pane == folded, "A click on the free part folds it again.");
+
         // Set another way halfway through the slide, the finished slide must not put the rail's room back.
         Click(toggle); RealAppHost.Pump(600);
         Click(toggle); RealAppHost.Pump(40);

@@ -16,9 +16,13 @@ namespace KillerScan.Shell
         private static bool RailAutohides => App.GetSetting(RailAutohideSetting) == "1";
         private bool RailAway => _railAutohide?.Away == true;
 
+        // The free part of the rail opens and closes the sidebar, as its chevron does.
+        private RailToggle? _railToggle;
+
         /// <summary>The first fold waits for the window: the rail listens to its frame, which isn't there before.</summary>
         private void InitRailAutohide()
         {
+            _railToggle = new RailToggle(RailGrid, SidebarToggleBtn, () => RailButtons) { JustOut = () => _railAutohide?.JustOut == true };
             // The two cards of the rail that FlyoutPlacement doesn't place. History's export card is made each time (ShellExports.cs).
             foreach (var card in new[] { _sidebarCard, _scanWorkspace?.ExportButton.ContextMenu })
                 if (card is ContextMenu menu) Autohide.KeepFor(menu);

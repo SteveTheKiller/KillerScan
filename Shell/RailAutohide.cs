@@ -126,6 +126,13 @@ namespace KillerScan.Shell
         /// <summary>The rail is out over the content.</summary>
         internal bool IsOut => Away && _reach.Out;
 
+        /// <summary>It slid out under a resting pointer a moment ago, so a click right now was meant for the content. Over
+        /// once the pointer moves or has rested for another 0.6 seconds.</summary>
+        internal bool JustOut => IsOut && _cameUnder is { } then && _clock.Elapsed - _cameAt < TimeSpan.FromMilliseconds(RailReach.LeaveMs)
+            && Pointer() is { } now && Math.Abs(now.At.X - then.X) + Math.Abs(now.At.Y - then.Y) <= 4;
+        private Point? _cameUnder;
+        private TimeSpan _cameAt;
+
         /// <summary>The side the content's scroll bar is on, in the reading direction.</summary>
         internal SidebarSide ScrollBarSide { get; set; } = SidebarSide.Right;
 
@@ -212,6 +219,7 @@ namespace KillerScan.Shell
             FlyoutPlacement.SetRailOver(_pane, root => IsOut ? SlotIn(root) : null);
             Attach();
             _reach.Set(shown);
+            _cameUnder = null;
             if (shown) Show();
             else Hide();
             Look();
@@ -305,6 +313,7 @@ namespace KillerScan.Shell
 
         private void ComeOut()
         {
+            (_cameUnder, _cameAt) = (Pointer()?.At, _clock.Elapsed);
             Dress();
             Show();
             Slide(Off(), 0, null);
