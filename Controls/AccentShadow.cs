@@ -58,7 +58,7 @@ namespace KillerFamily.Theming
             public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
             {
                 // Raised lettering in the heading's own color, not a dark edge around it (Bevel.cs).
-                if (SystemParameters.HighContrast || Marker.ThemeHasInk() || value is not SolidColorBrush || parameter is not TextBlock text) return null;
+                if (SystemParameters.HighContrast || value is not SolidColorBrush || parameter is not TextBlock text || Marker.Flat(text)) return null;
                 return Bevel.For(text, text.FontSize);
             }
 
@@ -77,8 +77,8 @@ namespace KillerFamily.Theming
         {
             if (args.NewValue is true) text.SetResourceReference(Avalonia.Controls.TextBlock.ForegroundProperty, "AccentLogo");
             else text.ClearValue(Avalonia.Controls.TextBlock.ForegroundProperty);
-            Bevel.SetEnabled(text, args.NewValue is true);
             Marker.SetEnabled(text, args.NewValue is true);
+            Bevel.SetEnabled(text, args.NewValue is true);   // after the stroke, which keeps the letters flat
         });
 
         public static bool GetEnabled(Avalonia.AvaloniaObject element) => element.GetValue(EnabledProperty);

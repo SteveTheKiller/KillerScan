@@ -17,6 +17,7 @@
     <SolidColorBrush x:Key="TabEdgeBrush"        Color="#661E9A96" po:Freeze="True"/>
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="AccentLogo"          Color="#1E9A96" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerBrush"  Color="#0AFFE7" po:Freeze="True"/>
     <SolidColorBrush x:Key="SelectionAccent"     Color="#1E9A96" po:Freeze="True"/>
     <SolidColorBrush x:Key="RadioAccent"         Color="#1E9A96" po:Freeze="True"/>
 </ResourceDictionary>

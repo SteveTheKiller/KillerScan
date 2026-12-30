@@ -13,8 +13,9 @@ namespace KillerFamily.Theming
 {
     /// <summary>
     /// A heading on a highlighter stroke. Set Marker.Enabled on a TextBlock: the stroke is there while the theme names a
-    /// MarkerBrush, which only Light does, and nothing changes in any other theme or in High Contrast. A wordmark
-    /// needs nothing set: Bevel finds it by its first word. Marker.Word marks the run a stroke stands behind by hand.
+    /// HeadingMarkerBrush, as Light and Trash Polka do, and nothing changes in any other theme or in High Contrast. The
+    /// letters on it get the theme's HeadingMarkerTextBrush where it names one. A wordmark needs nothing set: Bevel finds
+    /// it by its first word. Marker.Word marks the run a stroke stands behind by hand.
     /// </summary>
     public static class Marker
     {
@@ -35,7 +36,13 @@ namespace KillerFamily.Theming
 
         // The theme's ink and the words, watched so a change of either draws the stroke again.
         private static readonly DependencyProperty InkProperty = DependencyProperty.RegisterAttached(
-            "Ink", typeof(object), typeof(Marker), new PropertyMetadata(null, (d, _) => Update((TextBlock)d)));
+            "Ink", typeof(object), typeof(Marker), new PropertyMetadata(null, (d, _) =>
+            {
+                var text = (TextBlock)d;
+                Update(text);
+                // A new theme can give the words their own color after this, so the letters are set again once it is all in.
+                text.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() => Update(text)));
+            }));
         private static readonly DependencyProperty WordsProperty = DependencyProperty.RegisterAttached(
             "Words", typeof(string), typeof(Marker), new PropertyMetadata(null, (d, _) => Update((TextBlock)d)));
         private static readonly DependencyProperty StateProperty = DependencyProperty.RegisterAttached(
@@ -47,6 +54,7 @@ namespace KillerFamily.Theming
             internal string Drawn = "";
             internal double[]? Look;
             internal bool Busy;
+            internal DependencyObject? Letters;
         }
 
         // Every heading with a stroke, so one can see which looks its neighbors have.
@@ -55,6 +63,10 @@ namespace KillerFamily.Theming
         /// <summary>True while the theme writes its accents in ink.</summary>
         internal static bool ThemeHasInk() =>
             !SystemParameters.HighContrast && Application.Current?.TryFindResource("MarkerBrush") is SolidColorBrush;
+
+        /// <summary>True for text whose letters stay flat: all of it on an ink theme, and a heading that has a stroke.</summary>
+        internal static bool Flat(DependencyObject element) => ThemeHasInk()
+            || GetEnabled(element) && !SystemParameters.HighContrast && Application.Current?.TryFindResource("HeadingMarkerBrush") is SolidColorBrush;
 
         /// <summary>Puts an app's name on its stroke: "Killer" or "The", then the word in the accent.</summary>
         internal static void FindWordmark(TextBlock text)
@@ -90,7 +102,7 @@ namespace KillerFamily.Theming
                 text.Loaded += Changed;
                 text.SizeChanged += Changed;
                 text.SetBinding(WordsProperty, new Binding(nameof(TextBlock.Text)) { RelativeSource = RelativeSource.Self });
-                text.SetResourceReference(InkProperty, "MarkerBrush");
+                text.SetResourceReference(InkProperty, "HeadingMarkerBrush");
                 return;
             }
             Clear(text);
@@ -111,6 +123,30 @@ namespace KillerFamily.Theming
             // The page's own values come back; SetCurrentValue never replaced them.
             text.InvalidateProperty(FrameworkElement.MarginProperty);
             text.InvalidateProperty(TextBlock.PaddingProperty);
+            Unletter(stroke);
+        }
+
+        private static void Unletter(Stroke stroke)
+        {
+            if (!(stroke.Letters is { } on)) return;
+            stroke.Letters = null;
+            on.InvalidateProperty(TextElement.ForegroundProperty);
+            // A theme color that changed under the letters comes back as it was before, so it is asked for again.
+            if (!(on.ReadLocalValue(TextElement.ForegroundProperty) is Expression expression)
+                || !(System.ComponentModel.TypeDescriptor.GetConverter(expression) is { } reader) || !reader.CanConvertTo(typeof(System.Windows.Markup.MarkupExtension))
+                || !(reader.ConvertTo(expression, typeof(System.Windows.Markup.MarkupExtension)) is DynamicResourceExtension own)) return;
+            if (on is FrameworkElement element) element.SetResourceReference(TextElement.ForegroundProperty, own.ResourceKey);
+            else if (on is FrameworkContentElement content) content.SetResourceReference(TextElement.ForegroundProperty, own.ResourceKey);
+        }
+
+        /// <summary>The letters on a stroke in the theme's own color for them, if it has one. The words' own color stays set
+        /// under it and comes back with the stroke gone.</summary>
+        private static void Letter(TextBlock text, Stroke stroke)
+        {
+            if (!(text.TryFindResource("HeadingMarkerTextBrush") is Brush letters)) { Unletter(stroke); return; }
+            DependencyObject on = Runs(text.Inlines).FirstOrDefault(GetWord) as DependencyObject ?? text;
+            if (!ReferenceEquals(on.GetValue(TextElement.ForegroundProperty), letters)) on.SetCurrentValue(TextElement.ForegroundProperty, letters);
+            stroke.Letters = on;
         }
 
         private static void Update(TextBlock text)
@@ -120,7 +156,7 @@ namespace KillerFamily.Theming
             try
             {
                 if (SystemParameters.HighContrast || !(text.GetValue(InkProperty) is SolidColorBrush ink)) Clear(text);
-                else if (text.IsLoaded && text.ActualWidth > 0) Draw(text, stroke, ink.Color);
+                else if (text.IsLoaded && text.ActualWidth > 0) { Draw(text, stroke, ink.Color); Letter(text, stroke); }
             }
             finally { stroke.Busy = false; }
         }

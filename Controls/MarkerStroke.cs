@@ -166,6 +166,8 @@ internal static class InkTheme
         Give("OutlineFillBrush", theme[theme["MarkerBrush"] is SolidColorBrush ? "MarkerBrush" : "OutlineBtnBrush"]);   // a fill in the outline's own color
         Give("AccentPressTintBrush", new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
         bool ink = theme["MarkerBrush"] is SolidColorBrush;
+        // The strokes behind headings. A theme can have those without writing its accents in ink, as Trash Polka does.
+        if (ink) Give("HeadingMarkerBrush", theme["MarkerBrush"]);
         // What a link has under it: a thick line of ink on Light, elsewhere whatever the app gives it.
         var line = ink && theme["MarkerBrush"] is Brush marker ? Marker.Line(marker) : new TextDecorationCollection();
         theme["LinkLine"] = line;

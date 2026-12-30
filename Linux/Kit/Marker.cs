@@ -6,7 +6,8 @@ namespace KillerFamily.Theming;
 
 /// <summary>
 /// The Linux half of Marker: a heading on a highlighter stroke, with the outlines MarkerStroke works out for every
-/// platform. The stroke is the text's own background, there while the theme names a MarkerBrush, which only Light does.
+/// platform. The stroke is the text's own background, there while the theme names a
+/// HeadingMarkerBrush, as Light and Trash Polka do. The letters on it get its HeadingMarkerTextBrush, if it names one.
 /// </summary>
 public sealed class Marker : Avalonia.AvaloniaObject
 {
@@ -31,6 +32,10 @@ public sealed class Marker : Avalonia.AvaloniaObject
         internal string Drawn = "";
         internal double[]? Look;
         internal IDisposable? Ink;
+        // What has the theme's color for letters on a stroke now, that color, and what takes it off again.
+        internal Avalonia.AvaloniaObject? On;
+        internal Avalonia.Media.IBrush? Letters;
+        internal IDisposable? Lettered;
     }
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.TextBlock, Stroke> Strokes = [];
@@ -47,6 +52,10 @@ public sealed class Marker : Avalonia.AvaloniaObject
     /// <summary>True while the theme writes its accents in ink.</summary>
     internal static bool ThemeHasInk() =>
         !System.Windows.SystemParameters.HighContrast && Application.Current?.TryFindResource("MarkerBrush") is Avalonia.Media.ISolidColorBrush;
+
+    /// <summary>True for text whose letters stay flat: all of it on an ink theme, and a heading that has a stroke.</summary>
+    internal static bool Flat(Avalonia.AvaloniaObject element) => ThemeHasInk()
+        || GetEnabled(element) && !System.Windows.SystemParameters.HighContrast && Application.Current?.TryFindResource("HeadingMarkerBrush") is Avalonia.Media.ISolidColorBrush;
 
     /// <summary>Puts an app's name on its stroke: "Killer" or "The", then the word in the accent.</summary>
     internal static void FindWordmark(Avalonia.Controls.TextBlock text)
@@ -80,7 +89,7 @@ public sealed class Marker : Avalonia.AvaloniaObject
         if (!on) return;
         var stroke = new Stroke();
         Strokes.Add(text, stroke);
-        stroke.Ink = text.Bind(InkProperty, text.GetResourceObservable("MarkerBrush"));
+        stroke.Ink = text.Bind(InkProperty, text.GetResourceObservable("HeadingMarkerBrush"));
         Queue(text);
     }
 
@@ -103,6 +112,26 @@ public sealed class Marker : Avalonia.AvaloniaObject
         stroke.Room = false;
         stroke.Drawn = "";
         stroke.Look = null;
+        Unletter(stroke);
+    }
+
+    private static void Unletter(Stroke stroke)
+    {
+        stroke.Lettered?.Dispose();
+        (stroke.On, stroke.Letters, stroke.Lettered) = (null, null, null);
+    }
+
+    /// <summary>The letters on a stroke in the theme's own color for them, if it has one. It lies over the words' own color,
+    /// which a style or the theme can go on changing under it.</summary>
+    private static void Letter(Avalonia.Controls.TextBlock text, Stroke stroke, Avalonia.Controls.Documents.Run? word)
+    {
+        var letters = text.TryFindResource("HeadingMarkerTextBrush", out object? found) ? found as Avalonia.Media.IBrush : null;
+        Avalonia.AvaloniaObject on = word is null ? text : word;
+        if (ReferenceEquals(letters, stroke.Letters) && (letters == null || ReferenceEquals(on, stroke.On))) return;
+        Unletter(stroke);
+        if (letters == null) return;
+        (stroke.On, stroke.Letters) = (on, letters);
+        stroke.Lettered = on.SetValue(Avalonia.Controls.Documents.TextElement.ForegroundProperty, letters, Avalonia.Data.BindingPriority.Animation);
     }
 
     private static void Update(Avalonia.Controls.TextBlock text, Stroke stroke)
@@ -116,6 +145,7 @@ public sealed class Marker : Avalonia.AvaloniaObject
         // A link is a text of its own here, so a wordmark that is one carries the stroke itself.
         if (word == null && (text.Inlines ?? []).OfType<InlineUIContainer>().Select(c => c.Child).OfType<Avalonia.Controls.TextBlock>()
             .FirstOrDefault(t => Runs(t.Inlines).Any(GetWord)) is { } link) { SetEnabled(link, true); return; }
+        Letter(text, stroke, word);
         double size = word?.FontSize ?? text.FontSize, fray = MarkerStroke.Fray(size);
         var reach = MarkerStroke.Reach(size * (word == null ? 1.25 : 0.95), fray);
         double before = word == null ? reach.Left : 0, after = word == null ? reach.Right : Math.Ceiling(MarkerStroke.WordPast(size)), edge = reach.Edge;

@@ -115,7 +115,9 @@ public static class WpfExtensions
             // A size or margin goes in underneath what the code sets. The code can set the very number the theme has now,
             // which looks like no change at all, and the next theme would then write over it.
             bool below = property.PropertyType.IsValueType && !property.IsDirect;
-            if (!below && _set && !Equals(element.GetValue(property), _put)) { Stop(); return; }
+            // What only lies over it for a while, as an animation or a heading's letters on their stroke, isn't set instead.
+            bool covered = !below && Avalonia.Diagnostics.AvaloniaObjectExtensions.GetDiagnostic(element, property).Priority == Avalonia.Data.BindingPriority.Animation;
+            if (!below && !covered && _set && !Equals(element.GetValue(property), _put)) { Stop(); return; }
             // The theme has WPF's three states where Avalonia shows or hides.
             if (value is Visibility shown && property == Visual.IsVisibleProperty) value = shown == Visibility.Visible;
             if (value is NullResource) value = null;
@@ -138,7 +140,7 @@ public static class WpfExtensions
                 return;
             }
             element.SetValue(property, value);
-            (_set, _put) = (true, element.GetValue(property));
+            (_set, _put) = (true, covered ? value : element.GetValue(property));
         }
     }
 

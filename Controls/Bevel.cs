@@ -89,10 +89,10 @@ namespace KillerFamily.Theming
         private static void Apply(FrameworkElement target)
         {
 #if !(NET48 || WINDOWS)
-            if (target is TextBlock lettering) Rims.Put(lettering, GetEnabled(lettering) && !SystemParameters.HighContrast && !Marker.ThemeHasInk());
+            if (target is TextBlock lettering) Rims.Put(lettering, GetEnabled(lettering) && !SystemParameters.HighContrast && !Marker.Flat(lettering));
 #else
             double size = target is TextBlock text ? text.FontSize : 14;
-            target.Effect = SystemParameters.HighContrast || Marker.ThemeHasInk() ? null : For(target, size);   // ink themes keep letters flat
+            target.Effect = SystemParameters.HighContrast || Marker.Flat(target) ? null : For(target, size);   // letters on a stroke stay flat
 #endif
         }
 

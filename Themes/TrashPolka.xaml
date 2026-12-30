@@ -110,6 +110,10 @@
 
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#FFFFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="AccentLogo"          Color="#D7263D" po:Freeze="True"/>
+    <!-- Headings stand on a highlighter stroke, so they read over the artwork (Controls/Marker.cs): Black's bright accent
+         under black letters. An accent overlay changes the stroke, never the letters. -->
+    <SolidColorBrush x:Key="HeadingMarkerBrush"     Color="#FF2929" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerTextBrush" Color="#0A0A0A" po:Freeze="True"/>
     <SolidColorBrush x:Key="RadioAccent"         Color="#D7263D" po:Freeze="True"/>
     <SolidColorBrush x:Key="SelectionAccent"     Color="#D7263D" po:Freeze="True"/>
     <sys:Double x:Key="PaneShadowOpacity">0.6</sys:Double>
