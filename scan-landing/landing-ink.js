@@ -222,8 +222,12 @@
     return Math.max(onDark, onWhite) < 4.5 ? '#000' : onDark >= onWhite ? '#24231C' : '#fff';
   }
 
-  /* A tab's stroke has short ragged ends, about 8 pixels at any height, so the name stands on whole ink. */
-  function ends(h, lean) { return [Math.min(1, 8 / (3 + h * .3)), Math.min(1, 8 / ((4 + h * .55) * 1.15)), lean]; }
+  /* A tab's stroke has short ragged ends, about 8 pixels at any height and less where the name leaves less, so the name
+     stands on whole ink. */
+  function ends(h, lean, left, right) {
+    function most(room) { return Math.max(2.5, Math.min(8, room - 1)); }
+    return [Math.min(1, most(left) / (3 + h * .3)), Math.min(1, most(right) / ((4 + h * .55) * 1.15)), lean];
+  }
 
   /* A class is written only when it changes, because every write wakes the observer that calls this. */
   function set(e, name, on) { if (e.classList.contains(name) !== on) e.classList.toggle(name, on); }
@@ -295,7 +299,7 @@
     var start = Math.max(side(edge[0], edge[1], high), side(edge[0], edge[1], low)) + KEEP;
     var stop = Math.min(side(edge[3], edge[2], high), side(edge[3], edge[2], low)) - KEEP;
     svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said, 0, start, high, 0,
-      ends(low - high, [edge[1][1] + KEEP - high, edge[2][1] + KEEP - high, 0, 0])) }, art);
+      ends(low - high, [edge[1][1] + KEEP - high, edge[2][1] + KEEP - high, 0, 0], (b.left - t.left) / k - start, stop - (b.right - t.left) / k)) }, art);
     tab.appendChild(made);
     tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
 
@@ -364,7 +368,8 @@
     var high = .5 + KEEP, low = h - .5 - KEEP, near = Math.max(edge[1][0], edge[2][0]) + KEEP, far = d - KEEP;
     var lean = [edge[1][1] - .5, 0, edge[2][1] - h + .5, 0];
     if (rtl) lean = [0, lean[0], 0, lean[2]];
-    svg('path', { 'class': 'cut-ink', d: stroke(far - near, low - high, said, 0, rtl ? w - far : near, high, 0, ends(low - high, lean)) }, art);
+    var before = (b.left - t.left) / k - (rtl ? w - far : near), after = (rtl ? w - near : far) - (b.right - t.left) / k;
+    svg('path', { 'class': 'cut-ink', d: stroke(far - near, low - high, said, 0, rtl ? w - far : near, high, 0, ends(low - high, lean, before, after)) }, art);
     tab.appendChild(made);
     tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
   }

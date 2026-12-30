@@ -70,16 +70,31 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 
 /* ---- The app's icon and name at the top of a page ---- */
 /* The two are centered as one block. Everything follows --wm, the height of the name's file (1860 units, with empty space
-   under the drips). The icon is 1.078 of it: its top is level with the top of the page's title and its foot with the drips.
-   --fit is the width of the widest name's file and the icon, in heights: on a phone both shrink together to fit side by side.
-   cqi stays inside that query, because Safari applies the page's scale to it twice. */
-:is(#paper, .page-hero, .help-hero):has(> .about-brand) { container: hero / inline-size; text-align: center; }
-:is(#paper, .page-hero, .help-hero) > .about-brand { --wm: clamp(99.9px, 17.256vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
-:is(#paper, .about-brand) > .about-icon { flex: none; width: calc(var(--wm) * 1.078); height: calc(var(--wm) * 1.078); margin: 0 0 calc(var(--wm) * .196); object-fit: contain; }
+   under the drips). The icon's top is level with the top of the page's title and its foot with the drips: --icon is its size
+   and --foot the space under it, both in heights of the name. The icons' files have different empty edges, so each has its
+   own line. --fit is the width of the widest name's file and the icon, in heights: both shrink together to fit side by side.
+   cqi stays inside the phone's query, because Safari applies the page's scale to it twice. */
+.about-brand:has(> [src$="ks-icon.png"]) { --icon: 1.1164; --foot: .1743; --fit: 4.94; }
+.about-brand:has(> [src$="kn-icon.png"]) { --fit: 5.55; }
+.about-brand:has(> [src$="kd-icon.png"]) { --icon: 1.1153; --foot: .1732; --fit: 6.23; }
+.about-brand:has(> [src$="kb-icon.png"]) { --icon: 1.22; --foot: .115; --fit: 5.59; }
+.about-brand:has(> [src$="kst-icon.png"]) { --icon: 1.1027; --foot: .1833; --fit: 4.91; }
+.about-brand:has(> [src$="kp-icon.png"]) { --icon: 1.114; --foot: .156; --side: -.126; --fit: 4.4; }
+:is(#paper, .page-hero, .help-hero, .join):has(> .about-brand) { container: hero / inline-size; text-align: center; }
+:is(#paper, .page-hero, .help-hero, .join) > .about-brand { --wm: clamp(99.9px, min(17.256vw, (100vw - 110px) / var(--fit, 5.4)) / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
+:is(#paper, .join) > .about-brand { --wm: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); gap: 12px; margin: 8px auto 18px; }
+:is(#paper, .about-brand) > .about-icon { flex: none; width: calc(var(--wm) * var(--icon, 1.078)); height: calc(var(--wm) * var(--icon, 1.078)); margin: 0 calc(var(--wm) * var(--side, 0)) calc(var(--wm) * var(--foot, .196)); object-fit: contain; }
 :is(#paper, .about-brand) > .wm-logo { flex: none; width: auto; height: var(--wm); max-width: none; margin: 0; }
 @media (max-width: 765px) {
   :is(#paper, .page-hero, .help-hero) > .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / var(--fit, 5.4)); gap: 10px; }
+  :is(#paper, .join) > .about-brand { --wm: min(clamp(55px, 9.5vw, 91px), (100cqi - 10px) / var(--fit, 5.4)); gap: 10px; }
 }
+/* A guide without that head has the icon beside its title. */
+.engine-doc-wrap > .engine-doc:has(> h1) { position: relative; }
+.engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 72px; }
+html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px; } /* the stroke's long end is on this side */
+.engine-doc-wrap > .engine-doc:has(> h1)::before { content: ""; position: absolute; inset-inline-start: 34px; top: 20px; width: 52px; height: 52px; background: url("brand/kb-icon.png") center / contain no-repeat; }
+@media (max-width: 560px) { .engine-doc-wrap > .engine-doc:has(> h1)::before { inset-inline-start: 18px; top: 14px; } }
 
 /* ---- Square corners ---- */
 /* What is round by nature stays round. */
@@ -198,8 +213,14 @@ html [data-marker][data-marker] .kbd { color: inherit; }
     :is(#paper, .t-nav button.on, .kb-layers button.on, .kbmap-layers button.on) {
       --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--sel-foot)); color: var(--sel-text); }
 
-    /* Rows of a menu and the bar's links: the piece is there under the pointer, inside the row. */
-    :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a) {
+    /* Rows of a menu, of a list of pages and the bar's links: the piece is there under the pointer, inside the row, and in
+       the list also for the page that is open. */
+    :is(#paper, .outline a.on, .docs-nav-group > a.on) {
+      background: none; border-color: transparent; color: var(--sel-text) !important;
+      &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--sel-fill) !important;
+        clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 2px), 2px 100%); }
+    }
+    :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a, .outline a, .docs-nav a) {
       position: relative; isolation: isolate; border-radius: 0;
       &:is(:hover, :focus-visible) { background: none; }
       &:is(:hover, :focus-visible)::before {
