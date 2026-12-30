@@ -213,10 +213,11 @@ internal static class TitleBarTabsTests
         if (Equals(ipColumn.Header, english)) Failures.Add($"picking Deutsch left the device grid's IP header as {english}.");
         // German's Keep Alive is long, and no name is cut, so its tabs are wider and need a wider bar than English ones.
         if (ReferenceEquals(band.Parent, title)) Failures.Add("in German at 1700 wide the tabs are in a title bar too short for their names.");
-        window.Width = 1900;
+        // They fit on a full HD screen.
+        window.Width = 1920;
         Pump(500);
         widestTab = 210;
-        InTitle("in German at 1900 wide");
+        InTitle("in German at 1920 wide");
         widestTab = TitleTabMax;
         window.Width = 1700;
         AppDoors.Language(window, Locale.EnUS);

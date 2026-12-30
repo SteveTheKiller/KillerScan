@@ -22,7 +22,7 @@
 - Find devices by ARP, ping, mDNS, and SSDP, including phones that don't answer a ping
 - Identify routers, servers, printers, cameras, phones, and more from open ports, banners, certificates, SNMP, and the vendor
 - Scan several networks in one pass, and check ports 1 to 1024 with Deep Scan
-- Keep each site's scans, device names, and approvals in its own Location, and see what is new, missing, or changed since the last scan
+- Keep each site's scans, device names, and approvals in its own Place, and see what is new, missing, or changed since the last scan
 - See how the network fits together on a topology map, and export the map as PNG, JPG, or HTML
 - Watch up to 16 devices at once for latency and packet loss
 - Open a device in a browser, Remote Desktop, or SSH, with terminals built in

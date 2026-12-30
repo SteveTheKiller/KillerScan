@@ -479,7 +479,7 @@ namespace KillerScan.Shell
             }
             if (_workspaceView == "history")
                 return HistoryList.SelectedItem is ScanHistoryEntry entry
-                    ? string.Format(Loc("Str_Tip_History"), entry.Target,
+                    ? entry.IsSpeedTest ? entry.ToString()! : string.Format(Loc("Str_Tip_History"), entry.Target,
                         entry.ScannedAt.ToLocalTime().ToString("g"), entry.Devices.Count)
                     : string.Empty;
 

@@ -188,8 +188,9 @@ namespace KillerScan.Controls
                     if (recordProfile)
                     {
                         _scanCompleted = completion == ScanCompletion.Complete;
-                        LeaveDeletedLocation();
+                        bool left = LeaveDeletedLocation();
                         RecordCompletedRun(options, deep: true, completion);
+                        if (!left && !_disposed) NoteWhereSaved();
                     }
                     // A manual Deep Scan All refreshes an existing snapshot; an automatic one is
                     // part of the run it just recorded.

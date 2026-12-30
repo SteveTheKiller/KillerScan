@@ -10,9 +10,11 @@ namespace KillerScan.Controls
     {
         // A run another window deleted has no name left to save, so that alone asks nothing.
         internal static bool Rename(HistoryStore store, ScanHistoryEntry entry, string name) =>
+            entry is { Speed: { } test, SpeedOwner: { } tests } ? PersistenceFeedback.Attempt(() => tests.Rename(test, name), () => tests.Error) :
             PersistenceFeedback.Attempt(() => store.Rename(entry, name) || store.SaveError == null, () => store.SaveError);
 
         internal static bool Delete(HistoryStore store, ScanHistoryEntry entry) =>
+            entry is { Speed: { } test, SpeedOwner: { } tests } ? PersistenceFeedback.Attempt(() => tests.Remove(test), () => tests.Error) :
             PersistenceFeedback.Attempt(() => store.Remove(entry), () => store.SaveError);
 
         /// <summary>

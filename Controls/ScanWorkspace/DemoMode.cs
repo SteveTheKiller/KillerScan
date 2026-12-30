@@ -42,6 +42,7 @@ namespace KillerScan.Controls
             // Profiles are already fabricated: ScanProfiles.Load ran at startup, after the launch
             // flag was read, so the sidebar has them without being reloaded here.
             _location.History.SeedDemo(DemoData.History(demo));
+            _location.SpeedTests.SeedDemo(DemoData.SpeedTests());
             HistoryRecorded?.Invoke(this, EventArgs.Empty);
 
             // A baseline with a few strangers left out of it, so the new-device alert has a

@@ -151,7 +151,7 @@ function ConvertTo-KsDevice {
 .EXAMPLE
     scan
 .EXAMPLE
-    scan 192.168.50.0/24 -Location 'Acme Dental'
+    scan 192.168.50.0/24 -Place 'Acme Dental'
 .EXAMPLE
     scan | Where-Object Type -eq 'Printer' | Format-Table Ip, Hostname, Vendor
 #>
@@ -173,9 +173,10 @@ function scan {
         # A fabricated network for screenshots and tests. Nothing is scanned.
         [switch]$Demo,
 
-        # A saved Location, by name or ID: its device names apply, and the scan is recorded
-        # in its history. Without it nothing saved is read or written.
-        [string]$Location,
+        # A saved Place, by name or ID: its device names apply, and the scan is recorded
+        # in its history. Without it nothing saved is read or written. -Location is its earlier name.
+        [Alias('Location')]
+        [string]$Place,
 
         # Checks to turn off, the same ones Scan settings offers.
         [ValidateSet('neighbor-cache', 'arp', 'icmp', 'tcp-liveness', 'dns', 'mdns', 'ssdp',
@@ -192,7 +193,7 @@ function scan {
     if ($Quick)    { $arguments += '/quick' }
     if ($Timeout)  { $arguments += @('/timeout', $Timeout) }
     if ($Demo)     { $arguments += '/demo' }
-    if ($Location) { $arguments += @('/location', $Location) }
+    if ($Place)    { $arguments += @('/location', $Place) }
     if ($Skip)     { $arguments += @('/skip', ($Skip -join ',')) }
     if ($Adapter)  { $arguments += @('/adapter', $Adapter) }
     # No /quiet: it suppresses stdout, which is where the JSON is. Status goes to stderr.
@@ -217,8 +218,9 @@ function probe {
 
         [int]$Timeout,
 
-        # A saved Location whose device names and types apply to the result.
-        [string]$Location,
+        # A saved Place whose device names and types apply to the result. -Location is its earlier name.
+        [Alias('Location')]
+        [string]$Place,
 
         # Checks to turn off, the same ones Scan settings offers.
         [ValidateSet('neighbor-cache', 'arp', 'icmp', 'tcp-liveness', 'dns', 'mdns', 'ssdp',
@@ -231,7 +233,7 @@ function probe {
 
     $arguments = @('/probe', $Target)
     if ($Timeout)  { $arguments += @('/timeout', $Timeout) }
-    if ($Location) { $arguments += @('/location', $Location) }
+    if ($Place)    { $arguments += @('/location', $Place) }
     if ($Skip)     { $arguments += @('/skip', ($Skip -join ',')) }
     if ($Adapter)  { $arguments += @('/adapter', $Adapter) }
     $arguments += '/json'
@@ -295,13 +297,13 @@ function netinfo {
 
 <#
 .SYNOPSIS
-    The saved Locations, with the name or ID that -Location takes. Changes nothing.
+    The saved Places, with the name or ID that -Place takes. Changes nothing.
 .EXAMPLE
-    locations
+    places
 .EXAMPLE
-    scan -Location (locations | ? Customer -eq 'Acme').Id
+    scan -Place (places | ? Customer -eq 'Acme').Id
 #>
-function locations {
+function places {
     [CmdletBinding()]
     param()
 
@@ -318,17 +320,33 @@ function locations {
 
 <#
 .SYNOPSIS
-    Saved scans from History, newest first. Reads the history files and changes nothing.
+    The same list as places, under its earlier name.
+.EXAMPLE
+    locations
+#>
+function locations {
+    [CmdletBinding()]
+    param()
+
+    places
+}
+
+<#
+.SYNOPSIS
+    Saved scans and speed tests from History, newest first. Reads the history files and changes nothing.
 .DESCRIPTION
-    With no -Run, lists the saved runs. With -Run, returns that run's devices, or with
-    -Compare, what changed since the run before it. -Run takes the Number or the
-    ScannedAt a listing gave; ScannedAt stays the same when newer scans are saved.
+    With no -Run, lists the saved runs. Kind is scan or speedtest, and a speed test has its
+    figures in Speed. With -Run, returns that scan's devices or that speed test's figures, or with
+    -Compare, what changed since the scan before it. -Run takes the Number or the
+    ScannedAt a listing gave; ScannedAt stays the same when newer runs are saved.
 .EXAMPLE
     scanhistory
 .EXAMPLE
     scanhistory -Run 1 | Where-Object Ports -contains 3389
 .EXAMPLE
-    scanhistory -Location 'Acme Dental' -Run 1 -Compare
+    scanhistory | Where-Object Kind -eq 'speedtest' | ForEach-Object { $_.Speed.downloadMbps }
+.EXAMPLE
+    scanhistory -Place 'Acme Dental' -Run 1 -Compare
 #>
 function scanhistory {
     [CmdletBinding()]
@@ -337,8 +355,9 @@ function scanhistory {
         [Parameter(Position = 0)]
         [object]$Run,
 
-        # Keep to one saved Location, by name or ID.
-        [string]$Location,
+        # Keep to one saved Place, by name or ID. -Location is its earlier name.
+        [Alias('Location')]
+        [string]$Place,
 
         # What changed since the run before this one: Added, Removed and Changed devices.
         [switch]$Compare
@@ -352,7 +371,7 @@ function scanhistory {
     }
     $arguments = @('/history')
     if ($Run)      { $arguments += [string]$Run }
-    if ($Location) { $arguments += @('/location', $Location) }
+    if ($Place)    { $arguments += @('/location', $Place) }
     if ($Compare)  { $arguments += '/compare' }
     $arguments += '/json'
 
@@ -365,18 +384,23 @@ function scanhistory {
                 # string, PowerShell 7 turns it into a local DateTime.
                 ScannedAt  = if ($item.scannedAt -is [DateTime]) { [DateTimeOffset]$item.scannedAt }
                              else { [DateTimeOffset]::Parse($item.scannedAt, [System.Globalization.CultureInfo]::InvariantCulture) }
+                Place      = $item.location
+                # The same, under its earlier name.
                 Location   = $item.location
                 Target     = $item.target
                 Name       = $item.name
                 Devices    = $item.devices
                 Completion = $item.completion
                 Adapter    = $item.adapter
+                Kind       = $item.kind
+                Speed      = $item.speed
             }
         }
         return
     }
 
     $found = @(Invoke-KsJson $arguments)[0]
+    if ($found.kind -eq 'speedtest') { return Remove-KsControl $found.speed }
     if (-not $Compare) {
         foreach ($device in @($found.devices)) { if ($null -ne $device) { ConvertTo-KsDevice $device } }
         return
@@ -515,4 +539,4 @@ function speedtest {
     Invoke-KsJson @('/speedtest', '/json') | ForEach-Object { Remove-KsControl $_ }
 }
 
-Export-ModuleMember -Function scan, probe, vendor, netinfo, locations, scanhistory, pinghost, trace, diagnose, watch, speedtest
+Export-ModuleMember -Function scan, probe, vendor, netinfo, places, locations, scanhistory, pinghost, trace, diagnose, watch, speedtest

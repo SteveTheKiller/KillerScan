@@ -67,14 +67,14 @@ namespace KillerScan.Shell
             double size = date != null ? ShrinkToFit.BaseSize(date) : 13;
             double text = new FormattedText(widest, CultureInfo.CurrentCulture, FlowDirection, face, size,
                 Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
-            // Row padding (9 each side), the list's own margins and border, and the scrollbar when
+            // The icon (13) and its gap (8) with 2 for the edge 98SE draws, row padding (9 each side), the list's own margins and border, and the scrollbar when
             // a long history shows one.
 #if NET48
             double scrollbar = FirstScrollBar(HistoryList) is { Visibility: Visibility.Visible } bar ? bar.ActualWidth : 0;
 #else
             double scrollbar = FirstScrollBar(HistoryList) is { IsVisible: true } bar ? bar.ActualWidth : 0;
 #endif
-            return Math.Ceiling(text + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
+            return Math.Ceiling(text + 23 + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
         }
 
         private static TextBlock? FirstTextBlock(DependencyObject parent)
@@ -82,7 +82,7 @@ namespace KillerScan.Shell
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
             {
                 var child = VisualTreeHelper.GetChild(parent, i);
-                if (child is TextBlock text) return text;
+                if (child is TextBlock text and not KillerFamily.Accessibility.Glyph) return text;
                 if (FirstTextBlock(child) is TextBlock found) return found;
             }
             return null;
@@ -221,6 +221,7 @@ namespace KillerScan.Shell
             SidebarHeading.SetResourceReference(TextBlock.TextProperty,
                 section switch { "locations" => "Str_Loc_ManageTitle", _ => "Str_History_Title" });
             LocationsFooter.Visibility = section == "locations" ? Visibility.Visible : Visibility.Collapsed;
+            HistoryFilter.Visibility = section == "locations" ? Visibility.Collapsed : Visibility.Visible;
             // Every list but the incoming one is hidden, whichever was showing before.
             foreach (var list in new FrameworkElement[] { HistoryList, LocationsList })
                 if (list != incoming && list != outgoing) list.Visibility = Visibility.Collapsed;

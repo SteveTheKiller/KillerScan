@@ -58,8 +58,41 @@ namespace KillerScan.Services
         [System.Text.Json.Serialization.JsonIgnore]
         internal HistoryStore? Owner { get; set; }
 
+        /// <summary>
+        /// The speed test this row stands for, or null for a scan. Such a row is made for the History list
+        /// (<see cref="ForSpeedTest"/>). It is in no history, so it is never saved, compared or exported as a scan.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        internal SavedSpeedTest? Speed { get; private set; }
+
+        /// <summary>The store a speed test's row was listed from. Null for a scan.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        internal SpeedTestStore? SpeedOwner { get; private set; }
+
+        internal static ScanHistoryEntry ForSpeedTest(SavedSpeedTest test, SpeedTestStore owner) => new()
+        {
+            // The list shows and orders by this PC's clock, as it does for a scan run here.
+            ScannedAt = test.StartedAt.ToLocalTime(), Target = test.Server, Name = test.Name, Adapter = test.Adapter,
+            Completion = test.Completed ? ScanCompletion.Complete : ScanCompletion.Partial, Speed = test, SpeedOwner = owner
+        };
+
+        /// <summary>The icon in front of the row: the rail's speed test icon, or the one of a scan.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string RowGlyph => Speed != null ? "\uE9D2" : "\uE968";
+
+        [System.Text.Json.Serialization.JsonIgnore]
+        public bool IsSpeedTest => Speed != null;
+
+        /// <summary>The two speeds in the row, a dash for one that was not measured.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string DownText => Speed?.DownloadMbps?.ToString("N1", System.Globalization.CultureInfo.CurrentCulture) ?? "-";
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string UpText => (Speed?.UploadMbps?.ToString("N1", System.Globalization.CultureInfo.CurrentCulture) ?? "-") + " Mbps";
+
         /// <summary>The same run, in any copy: entries are read fresh from the file, so objects never match.</summary>
-        internal bool IsSameRun(ScanHistoryEntry other) => ScannedAt == other.ScannedAt && Target == other.Target;
+        internal bool IsSameRun(ScanHistoryEntry other) => Speed == null && other.Speed == null
+            ? ScannedAt == other.ScannedAt && Target == other.Target
+            : Speed != null && other.Speed != null && Speed.IsSameTest(other.Speed);
 
         /// <summary>The normalized key for a target list, or null when it does not parse.</summary>
         internal static string? KeyFor(string targets)
@@ -99,6 +132,12 @@ namespace KillerScan.Services
         public override string ToString()
         {
             string text = ScannedAt.ToString("g", System.Globalization.CultureInfo.CurrentCulture) + ", " + Target;
+            if (Speed != null)
+            {
+                string Word(string name, string english) => System.Windows.Application.Current?.TryFindResource(name) as string ?? english;
+                return Word("Str_History_SpeedTest", "Speed test") + ", " + text + ", " + Word("Str_Speed_Download", "Download") + " " + DownText + ", "
+                    + Word("Str_Speed_Upload", "Upload") + " " + UpText;
+            }
             if (Completion == ScanCompletion.Complete) return text;
             string key = Completion == ScanCompletion.Canceled ? "Str_St_ScanCanceled" : "Str_History_Partial";
             return text + ", " + (System.Windows.Application.Current?.TryFindResource(key) as string ?? Completion.ToString());
@@ -254,6 +293,9 @@ namespace KillerScan.Services
             _archive.Load(DateTimeOffset.Now);
             _entries = _archive.Entries;
         }
+
+        /// <summary>True when another program changed the file since it was last read or saved here.</summary>
+        internal bool ChangedOnDisk => !MemoryOnly && _archive.ChangedOnDisk;
 
         public void Load()
         {

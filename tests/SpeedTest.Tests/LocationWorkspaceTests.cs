@@ -104,8 +104,10 @@ internal static class LocationWorkspaceTests
             RetryRepeatsTheChange(Path.Combine(root, "retry", "history.json"));
             ImportedNullsReachHistorySafely(Path.Combine(root, "nulls"));
             GatewayFollowsTheScan(Path.Combine(root, "gateway"));
-            FreshInstallIsTemporary(Path.Combine(root, "fresh"));
+            FirstStart(Path.Combine(root, "fresh"));
             Suggestion(Path.Combine(root, "service"));
+            NewNetwork(Path.Combine(root, "newnetwork"));
+            PlaceCard(Path.Combine(root, "card"));
             AdapterPreference(Path.Combine(root, "adapter"));
             LocationControls(Path.Combine(root, "controls"));
             DeletedElsewhere(Path.Combine(root, "deleted"));
@@ -502,31 +504,47 @@ internal static class LocationWorkspaceTests
         finally { NetworkPlatform.Current = original; }
     }
 
-    // A fresh install starts as a Temporary scan, which saves nothing, and says so once there is
-    // something to lose. An upgraded profile starts in Unassigned, which keeps its runs.
-    private static void FreshInstallIsTemporary(string root)
+    // Everybody starts in "My network", which keeps its scans from the first one on. Only Scan without
+    // saving loses them, and it says so once there is something to lose.
+    private static void FirstStart(string root)
     {
-        string notice = (string)Application.Current.FindResource("Str_Loc_TemporaryNotice");
+        string Text(string key) => (string)Application.Current.FindResource(key);
+        string notice = Text("Str_Loc_TemporaryNotice");
         string fresh = Path.Combine(root, "fresh");
         LocationService.Root = fresh;
-        LocationService.Load("Unassigned");
-        Require(LocationService.Items.Count == 0 && LocationService.Editable, "A clean profile has an empty, working catalog.");
+        LocationService.Load(PlaceNames.First);
         var initial = LocationService.Initial();
-        Require(initial.IsTemporary, "A clean profile starts as a Temporary scan.");
-        using (var workspace = new ScanWorkspace("192.168.1.10", false, new SiteScanner()))
+        Require(LocationService.Items.Single().IsFirst && LocationService.Editable && initial.Info is { IsFirst: true }, "A clean profile starts in its first Place.");
+        using (var workspace = new ScanWorkspace("192.168.1.10", false, new SiteScanner { Result = () => new NetworkDevice { IpAddress = "192.168.1.10", MacAddress = "AA:AA:AA:00:00:10" } }))
         {
+            workspace.ConfirmDiscard = _ => true;
             workspace.SetLocation(initial);
-            Require(workspace.LocationName == (string)Application.Current.FindResource("Str_Loc_Temporary"), "The Location button says Temporary scan.");
-            workspace.Scan();
-            PumpUntil(() => !workspace.IsScanning && initial.History.Entries.Count == 1);
-            Require(workspace.Status == notice, "A finished Temporary scan says it is not saved.");
-            Require(notice.Length <= 60, "The notice fits the footer at the default window size, Save scan included.");
-        }
-        Require(!Directory.EnumerateFiles(fresh, "history.json", SearchOption.AllDirectories).Any(), "Nothing is written to disk.");
+            Require(workspace.LocationName == "My network", "The button names it.");
+            void Run(LocationData location, int entries)
+            {
+                workspace.Scan();
+                PumpUntil(() => !workspace.IsScanning && location.History.Entries.Count == entries);
+            }
+            Run(initial, 1);
+            Require(workspace.Status == string.Format(Text("Str_Loc_FirstSaved"), "My network"), "The first scan says where it was saved, not \"" + workspace.Status + "\".");
+            Require(Reread(Path.Combine(fresh, "locations", LocationCatalog.UnassignedId, "history.json")).Entries.Count == 1, "It is on disk.");
+            workspace.SetLocation(LocationData.Temporary());
+            Require(workspace.Status == Text("Str_St_Ready"), "Another Place doesn't keep saying where the first scan went: " + workspace.Status);
+            workspace.SetLocation(initial);
+            // This scanner reports no status of its own, so the old line would stay.
+            ((System.Windows.Controls.TextBlock)typeof(ScanWorkspace).GetField("StatusText", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(workspace)!).Text = string.Empty;
+            Run(initial, 2);
+            Require(workspace.Status != string.Format(Text("Str_Loc_FirstSaved"), "My network"), "The second one doesn't repeat it.");
 
-        // Closed and reopened: nothing came back, and it still starts Temporary.
-        LocationService.Load("Unassigned");
-        Require(LocationService.Items.Count == 0 && LocationService.Initial().IsTemporary, "Reopening a clean profile starts Temporary again.");
+            var unsaved = LocationData.Temporary();
+            workspace.SetLocation(unsaved);
+            Require(workspace.LocationName == Text("Str_Loc_Temporary"), "The button says that nothing is being saved.");
+            Run(unsaved, 1);
+            Require(workspace.Status == notice, "A finished scan says it is not saved.");
+            Require(notice.Length <= 60, "The notice fits the footer at the default window size.");
+            Require(LocationService.Initial().Info is { IsFirst: true }, "Scan without saving is not remembered: the next start saves again.");
+        }
+        Require(Reread(Path.Combine(fresh, "locations", LocationCatalog.UnassignedId, "history.json")).Entries.Count == 2, "The unsaved scan reached no file.");
 
         // A Temporary scan with no results to lose says nothing about saving them.
         using (var empty = new ScanWorkspace("192.168.1.10", false, new EmptyScanner()))
@@ -731,8 +749,8 @@ internal static class LocationWorkspaceTests
         scanner.StopAfterFinding = false;
         var locationMenu = (System.Windows.Controls.ContextMenu)typeof(ScanWorkspace)
             .GetMethod("BuildLocationMenu", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(workspace, null)!;
-        Require(CardMenuTestHelpers.Tile(locationMenu, "SaveResults") != null,
-            "Save results to Location is offered for results that are in no run yet.");
+        Require(CardMenuTestHelpers.FlyoutRows(CardMenuTestHelpers.Tile(locationMenu, "SaveScan")!).Select(row => row.Header as string).Contains("Site"),
+            "Save scan lists the Places for results that are in no run yet.");
 
         // A rename while the tab holds the Location shows in the card's heading, as it does on the button.
         Require(LocationService.Create("Before rename", out var renamedInfo), "A Location is created.");
@@ -907,6 +925,136 @@ internal static class LocationWorkspaceTests
         Require(banner.Visibility == Visibility.Collapsed, "An unseen gateway offers nothing.");
     }
 
+    // On a router no Place knows, the bar offers a new Place and never makes one by itself.
+    private static void NewNetwork(string root)
+    {
+        const string Home = "AA:BB:CC:10:00:01", Cafe = "AA:BB:CC:10:00:02", Client = "AA:BB:CC:10:00:03";
+        string Text(string key) => (string)Application.Current.FindResource(key);
+        LocationService.Root = root;
+        LocationService.Load(PlaceNames.First);
+        var stayed = LocationService.StayedNetworks;
+        string? saved = KillerScan.App.GetSetting("StayedNetworks");
+        LocationService.StayedNetworks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var original = NetworkPlatform.Current;
+        try
+        {
+            NetworkPlatform.Current = new CachePlatform("192.168.1.1", Client);
+            var first = LocationService.Get(LocationService.Find(LocationCatalog.UnassignedId)!);
+            var ethernet = new ScanBinding("Ethernet", System.Net.IPAddress.Parse("192.168.1.5"), 24);
+            using var workspace = new ScanWorkspace("192.168.1.10", false, new SiteScanner());
+            workspace.ConfirmDiscard = _ => true;
+            workspace.FindAdapter = _ => ethernet;
+            workspace.AdapterGateway = _ => "192.168.1.1";
+            workspace.SetLocation(first);
+            var banner = (System.Windows.Controls.Border)workspace.FindName("LocationSuggestion");
+            var text = (System.Windows.Controls.TextBlock)workspace.FindName("LocationSuggestionText");
+            var make = (System.Windows.Controls.Button)workspace.FindName("LocationSuggestionSwitch");
+            var stay = (System.Windows.Controls.Button)workspace.FindName("LocationSuggestionDismiss");
+            void Click(System.Windows.Controls.Button button) => button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            bool Shown() => banner.Visibility == Visibility.Visible;
+
+            workspace.ShowLocationSuggestion(Home);
+            Require(!Shown(), "A first start has no other network to tell this one from, so it asks nothing.");
+            LocationService.LearnFirstGateway(first.Info!, Home);
+            LocationService.LearnFirstGateway(first.Info!, Cafe);
+            Require(LocationService.Find(first.Info!.Id)!.GatewayMacs.SequenceEqual([Home]), "My network learns its first router and no later one.");
+            workspace.ShowLocationSuggestion(Home);
+            Require(!Shown(), "Its own network offers nothing.");
+
+            workspace.ShowLocationSuggestion(Cafe);
+            Require(Shown() && text.Text == Text("Str_Loc_NewNetwork") && make.Visibility == Visibility.Visible && (string)make.Content == Text("Str_Loc_NewTitle")
+                && ((System.Windows.Controls.TextBlock)stay.Content).Text == string.Format(Text("Str_Loc_StayIn"), "My network"), "A new network offers its own Place, or staying.");
+            Require(workspace.Location == first && LocationService.Items.Count == 1, "Nothing happens until somebody chooses.");
+            Click(stay);
+            workspace.ShowLocationSuggestion(Cafe);
+            Require(!Shown() && KillerScan.App.GetSetting("StayedNetworks") == Cafe, "Somebody who stays is not asked again, after a restart either.");
+            workspace.SetLocation(LocationData.Temporary());
+            workspace.ShowLocationSuggestion(Client);
+            Require(!Shown(), "While nothing is being saved, no Place can get the wrong scans.");
+
+            // Canceling the dialog leaves everything. A new Place takes the scan from that network along and knows the router.
+            workspace.SetLocation(first);
+            workspace.Targets = "192.168.1.10";
+            workspace.AdapterChoice = "Ethernet";
+            workspace.Scan();
+            PumpUntil(() => !workspace.IsScanning && first.History.Entries.Count == 1);
+            Require(first.History.Entries.Single().GatewayMac == Client, "The run knows its router.");
+            workspace.ShowLocationSuggestion(Client);
+            workspace.AskNewLocation = () => null;
+            Click(make);
+            Require(workspace.Location == first && LocationService.Items.Count == 1 && Shown(), "Cancel changes nothing.");
+            workspace.AskNewLocation = () => ("Client", LocationIcons.Default, string.Empty);
+            Click(make);
+            var client = LocationService.Items.Single(item => item.Name == "Client");
+            Require(workspace.Location.Info?.Id == client.Id && client.GatewayMacs.SequenceEqual([Client]) && !Shown(), "The new Place knows its network.");
+            Require(workspace.Session.Devices.Count == 1 && first.History.Entries.Count == 0 && workspace.Location.History.Entries.Count == 1, "The scan from that network went with it.");
+
+            // The scan on screen came from Client, so a Place for another network starts empty and Client keeps its scan.
+            workspace.ShowLocationSuggestion("AA:BB:CC:10:00:04");
+            Require(Shown(), "Any Place that knows its network offers a new one elsewhere.");
+            workspace.AskNewLocation = () => ("Next door", LocationIcons.Default, string.Empty);
+            Click(make);
+            Require(workspace.LocationName == "Next door" && workspace.Session.Devices.Count == 0
+                && LocationService.Get(client).History.Entries.Count == 1, "A scan from another network stays where it was saved.");
+
+            // On My network's own router another Place offers a switch back to it, as it does for any Place.
+            workspace.ShowLocationSuggestion(Home);
+            Require(Shown() && text.Text == string.Format(Text("Str_Loc_Suggest"), "My network"), "My network is offered like any other Place.");
+            Click(make);
+            Require(workspace.Location.Info is { IsFirst: true }, "Switch goes there.");
+        }
+        finally
+        {
+            NetworkPlatform.Current = original;
+            LocationService.StayedNetworks = stayed;
+            if (saved == null) KillerScan.App.RemoveSetting("StayedNetworks"); else KillerScan.App.SetSetting("StayedNetworks", saved);
+        }
+    }
+
+    // The Place card: every Place with its scans counted, the open one checked, Scan without saving, and full rows of tiles.
+    private static void PlaceCard(string root)
+    {
+        LocationService.Root = root;
+        LocationService.Load(PlaceNames.First);
+        LocationService.Create("Acme Dental", out var acmeInfo);
+        LocationService.Create("Branch", out var branchInfo);
+        var branch = LocationService.Get(branchInfo!);
+        branch.History.Record("10.0.0.0/24", [new NetworkDevice { IpAddress = "10.0.0.1" }]);
+        branch.SavedScans.Save(new ScanProfile { Name = "Office LAN", Target = "10.0.0.0/24" });
+        LocationService.Load(PlaceNames.First);
+        // Read from the file, without opening the Place.
+        Require(LocationService.ScanCount(branchInfo!) == 1 && LocationService.ScanCount(acmeInfo!) == 0, "A Place's scans are counted from its file.");
+        var opened = LocationService.Get(branchInfo!);
+        opened.History.Record("10.0.0.0/24", [new NetworkDevice { IpAddress = "10.0.0.2" }]);
+
+        using var workspace = new ScanWorkspace("192.168.1.10", false, new SiteScanner());
+        workspace.SetLocation(LocationService.Get(LocationService.Find(LocationCatalog.UnassignedId)!));
+        var button = (System.Windows.Controls.Button)workspace.FindName("LocationButton");
+        System.Windows.Controls.ContextMenu Open()
+        {
+            button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            button.ContextMenu.IsOpen = false;
+            return button.ContextMenu;
+        }
+        string Text(string key) => (string)Application.Current.FindResource(key);
+        var card = Open();
+        var rows = card.Items.OfType<System.Windows.Controls.MenuItem>().Where(item => item.IsCheckable).ToList();
+        string listed = string.Join(", ", rows.Select(item => item.Header + "=" + item.InputGestureText + (item.IsChecked ? "*" : "")));
+        Require(listed == "Acme Dental=empty, Branch=2 scans, My network=empty*, Scan without saving=", "The card lists every Place: " + listed);
+        Require(HeadingText(card.Items[0]) == "My network", "Its heading names where the tab is.");
+        Require(CardMenuTestHelpers.TileIds(card).SequenceEqual(["Edit", "SaveScan", "New", "Manage"]), "One row of three, and Edit in the heading: " + string.Join(",", CardMenuTestHelpers.TileIds(card)));
+        CardMenuTestHelpers.Click(rows.Last());
+        Require(workspace.Location.IsTemporary, "Scan without saving stops saving.");
+        card = Open();
+        Require(card.Items.OfType<System.Windows.Controls.MenuItem>().Single(item => item.IsChecked).Uid == "ScanUnsaved" && HeadingText(card.Items[0]) == Text("Str_Loc_Temporary")
+            && CardMenuTestHelpers.Tile(card, "Edit") == null, "Its card says so and has no Place to edit.");
+        workspace.OpenLocation(branchInfo!);
+        card = Open();
+        Require(CardMenuTestHelpers.TileIds(card).SequenceEqual(["Edit", "SaveScan", "New", "Manage", "RenameScan", "DeleteScan", "Export"]),
+            "A Place with saved scans has two full rows: " + string.Join(",", CardMenuTestHelpers.TileIds(card)));
+        Require(card.Items.OfType<System.Windows.Controls.MenuItem>().Any(item => Equals(item.Header, "Office LAN")), "It lists the saved scans.");
+    }
+
     // Serves the gateway's MAC from the ARP cache and fails any attempt to ask the network.
     private sealed class CachePlatform(string gateway, string mac) : INetworkPlatform
     {
@@ -934,13 +1082,14 @@ internal static class LocationWorkspaceTests
         string folder = Path.Combine(root, "locations", gone.Id);
         Require(!Directory.Exists(folder), "The deleted Location's folder is gone.");
 
-        // A scan that finishes after the deletion keeps its results as a Temporary scan.
+        // A scan that finishes after the deletion goes into the first Place.
         workspace.Scan();
         PumpUntil(() => !workspace.IsScanning);
-        Require(workspace.Location.IsTemporary && workspace.Session.Devices.Count == 1, "The finished scan stays on screen as a Temporary scan.");
+        Require(workspace.Location.Info is { IsFirst: true } && workspace.Session.Devices.Count == 1 && workspace.Location.History.Entries.Count == 1,
+            "The finished scan stays on screen and is saved in My network.");
         Require(!Directory.Exists(folder), "Nothing recreates the deleted Location's folder.");
         Require(LocationService.Find(gone.Id) == null, "The Locations list no longer shows it.");
-        Require(workspace.Status == string.Format((string)Application.Current.FindResource("Str_Loc_DeletedElsewhere"), "Gone Site"),
+        Require(workspace.Status == string.Format((string)Application.Current.FindResource("Str_Loc_DeletedElsewhere"), "Gone Site", PlaceNames.First),
             "The status says why the tab moved.");
     }
 
@@ -1009,7 +1158,7 @@ internal static class LocationWorkspaceTests
                 ScanWorkspace.MaxImportBytes = 1024;
                 var import = workspace.ImportLocationFrom(big);
                 PumpUntil(() => import.IsCompleted);
-                Require(failed == string.Format((string)Application.Current.FindResource("Str_Loc_ImportTooLarge"), 1) && LocationService.Items.Count == 1,
+                Require(failed == string.Format((string)Application.Current.FindResource("Str_Loc_ImportTooLarge"), 1) && LocationService.Items.Count == 2,
                     "An oversized Location file is refused and adds nothing.");
             }
             finally { ScanWorkspace.MaxImportBytes = cap; }
@@ -1018,7 +1167,7 @@ internal static class LocationWorkspaceTests
             failed = null;
             var ok = workspace.ImportLocationFrom(good);
             PumpUntil(() => ok.IsCompleted);
-            Require(failed == null && workspace.LocationName == "Shop" && LocationService.Items.Count == 2, "A Location imports and the tab moves to it: " + failed);
+            Require(failed == null && workspace.LocationName == "Shop" && LocationService.Items.Count == 3, "A Location imports and the tab moves to it: " + failed);
         }
         finally { NetworkPlatform.Current = original; }
     }

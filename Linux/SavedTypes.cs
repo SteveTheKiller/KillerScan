@@ -25,6 +25,8 @@ namespace KillerFamily.Compat;
 [JsonSerializable(typeof(DiagnoseReport))]
 [JsonSerializable(typeof(WatchReport))]
 [JsonSerializable(typeof(SpeedReport))]
+[JsonSerializable(typeof(SpeedSavedReport))]
+[JsonSerializable(typeof(SpeedTestStore.SpeedTestFile))]
 internal sealed partial class SavedTypes : JsonSerializerContext;
 
 /// <summary>The --json-check start option: every saved type written, read back and written again.</summary>

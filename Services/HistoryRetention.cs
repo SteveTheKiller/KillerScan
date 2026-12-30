@@ -7,7 +7,11 @@ namespace KillerScan.Services
         internal bool IsValid => Enum.IsDefined(typeof(HistoryRetentionMode), Mode) &&
             Count > 0 && Days is >= 1 and <= 36500;
 
-        internal List<ScanHistoryEntry> Retained(IEnumerable<ScanHistoryEntry> entries, DateTimeOffset now)
+        internal List<ScanHistoryEntry> Retained(IEnumerable<ScanHistoryEntry> entries, DateTimeOffset now) =>
+            Kept(entries, entry => entry.ScannedAt, now);
+
+        /// <summary>What this setting keeps of one kind of entry. Scans and speed tests are each counted by themselves.</summary>
+        internal List<T> Kept<T>(IEnumerable<T> entries, Func<T, DateTimeOffset> ranAt, DateTimeOffset now) where T : class
         {
             if (!IsValid) throw new ArgumentOutOfRangeException(nameof(HistoryRetention));
             var source = entries.ToList();
@@ -15,9 +19,9 @@ namespace KillerScan.Services
             if (Mode == HistoryRetentionMode.Time)
             {
                 long cutoff = Math.Max(0, now.UtcDateTime.Ticks - (long)Days * TimeSpan.TicksPerDay);
-                return [.. source.Where(entry => entry.ScannedAt.UtcDateTime.Ticks >= cutoff)];
+                return [.. source.Where(entry => ranAt(entry).UtcDateTime.Ticks >= cutoff)];
             }
-            var latest = new HashSet<ScanHistoryEntry>(source.OrderByDescending(entry => entry.ScannedAt).Take(Count));
+            var latest = new HashSet<T>(source.OrderByDescending(ranAt).Take(Count));
             return [.. source.Where(latest.Contains)];
         }
 

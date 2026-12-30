@@ -59,9 +59,9 @@ namespace KillerScan.Shell
 
         private bool ApplyHistoryRetention(HistoryRetention policy)
         {
-            bool applied = ShellLocation.History.ApplyRetention(policy, removed =>
+            bool applied = ShellLocation.ApplyRetention(policy, (removed, tests) =>
             {
-                var confirmation = CreateHistoryRemovalConfirmation(removed,
+                var confirmation = CreateHistoryRemovalConfirmation(removed, tests,
                     OwnedWindows.OfType<HistorySettingsDialog>().FirstOrDefault() ?? (Window)this);
                 confirmation.ShowDialog();
                 return confirmation.Confirmed;
@@ -74,11 +74,14 @@ namespace KillerScan.Shell
             return applied;
         }
 
-        private ConfirmDialog CreateHistoryRemovalConfirmation(int removed, Window? owner = null)
+        /// <summary>Asks before a setting deletes, with how many scans and how many speed tests would go.</summary>
+        private ConfirmDialog CreateHistoryRemovalConfirmation(int removed, int tests, Window? owner = null)
         {
             var dialog = new ConfirmDialog(Loc("Str_History_Settings"),
-                string.Format(Loc("Str_History_RemoveConfirm"), removed),
-                Loc("Str_History_Delete"), Loc("Str_Btn_Cancel"));
+                tests == 0 ? string.Format(Loc("Str_History_RemoveConfirm"), removed)
+                    : removed == 0 ? string.Format(Loc("Str_History_RemoveTestsConfirm"), tests)
+                    : string.Format(Loc("Str_History_RemoveBothConfirm"), removed, tests),
+                Loc(tests == 0 ? "Str_History_Delete" : "Str_Card_Delete"), Loc("Str_Btn_Cancel"));
             if (owner != null) dialog.Owner = owner;
             dialog.OkButton.Width = double.NaN;
             dialog.OkButton.MinWidth = 80;
@@ -130,6 +133,7 @@ namespace KillerScan.Shell
         // Any run can be deleted from the list: right-click Delete, or the Delete key.
         private void InitHistoryDelete()
         {
+            WatchHistoryFiles();
             // The saved-scan card: the run's name over its date and target, and its two verbs.
             // Rebuilt as it opens, so the header and the captions follow the selection and the
             // current language.
@@ -163,7 +167,16 @@ namespace KillerScan.Shell
             var card = ScanCards.Prepare(menu);
             string when = entry.ScannedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
             card.Items.Add(ScanCards.Header(card, entry.DisplayName, entry.DisplayName == entry.Target ? when : when + "  ·  " + entry.Target,
-                Loc("Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
+                Loc(entry.IsSpeedTest ? "Str_History_DeleteTest" : "Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
+            if (entry.IsSpeedTest)
+            {
+                // No devices, so nothing to export.
+                card.Items.Add(ScanCards.Grid(card, new[]
+                {
+                    new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_RenameTest"), "F2", RenameSelectedHistoryEntry) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
+                }));
+                return;
+            }
             bool devices = entry.Devices.Count > 0;
             card.Items.Add(ScanCards.Grid(card, new[]
             {
@@ -192,7 +205,7 @@ namespace KillerScan.Shell
 
         private void RenameHistoryEntry(ScanHistoryEntry entry)
         {
-            var dialog = new InputDialog(Loc("Str_History_Rename").TrimEnd('.'), entry.Target, Loc("Str_Rename_Label"), entry.Name,
+            var dialog = new InputDialog(Loc(entry.IsSpeedTest ? "Str_History_RenameTest" : "Str_History_Rename").TrimEnd('.'), entry.Target, Loc("Str_Rename_Label"), entry.Name,
                 Loc("Str_Rename_Save"), Loc("Str_Btn_Cancel")) { Owner = this };
             dialog.ShowDialog();
             if (!dialog.Confirmed) return;
@@ -221,17 +234,66 @@ namespace KillerScan.Shell
         private List<ScanHistoryEntry> HistoryEntries()
         {
             var sources = _historyAllLocations && LocationService.Loaded && !DemoData.Enabled && LocationService.Items.Count > 0
-                ? LocationService.Items.Select(info => (Name: info.Name, Store: LocationService.Get(info).History)).ToList()
-                : [(Name: string.Empty, Store: ShellLocation.History)];
+                ? LocationService.Items.Select(info => (Name: info.DisplayName, Data: LocationService.Get(info))).ToList()
+                : [(Name: string.Empty, Data: ShellLocation)];
             var entries = new List<ScanHistoryEntry>();
-            foreach (var (name, store) in sources)
-                foreach (var entry in store.Entries)
-                {
-                    entry.Owner = store;
-                    entry.LocationName = name;
-                    entries.Add(entry);
-                }
+            foreach (var (name, data) in sources)
+            {
+                var store = data.History;
+                if (_historyFilter != "tests")
+                    foreach (var entry in store.Entries)
+                    {
+                        entry.Owner = store;
+                        entry.LocationName = name;
+                        entries.Add(entry);
+                    }
+                // Speed tests join the scans here and nowhere else, so none can become a scan's baseline.
+                if (_historyFilter != "scans")
+                    foreach (var test in data.SpeedTests.Tests)
+                    {
+                        var entry = ScanHistoryEntry.ForSpeedTest(test, data.SpeedTests);
+                        entry.Owner = store;
+                        entry.LocationName = name;
+                        entries.Add(entry);
+                    }
+            }
             return [.. entries.OrderByDescending(entry => entry.ScannedAt)];
+        }
+
+        /// <summary>What the list shows: "all", "scans" or "tests". It starts with all of it every time.</summary>
+        private string _historyFilter = "all";
+
+        private void HistoryFilter_Click(object sender, RoutedEventArgs e) { if (sender is FrameworkElement { Tag: string filter }) SetHistoryFilter(filter); }
+
+        internal void SetHistoryFilter(string filter)
+        {
+            _historyFilter = filter;
+            // The one in use can't be clicked, which is also what paints it in the accent.
+            foreach (var button in new[] { HistoryFilterAll, HistoryFilterScans, HistoryFilterTests }) button.IsEnabled = !Equals(button.Tag, filter);
+            RefreshHistoryList();
+            if (_workspaceView == "history") ShowHistoryEntry();
+        }
+
+        private readonly System.Windows.Threading.DispatcherTimer _historyWatch = new() { Interval = TimeSpan.FromSeconds(5) };
+
+        /// <summary>
+        /// A scan or speed test another program saves, such as one from the command line, shows up here by itself: the files'
+        /// dates are looked at when the window comes to the front and every few seconds while History is on screen.
+        /// </summary>
+        private void WatchHistoryFiles()
+        {
+            _historyWatch.Tick += (_, _) => { if ((!_sidebarCollapsed && _sidebarSection == "history") || _workspaceView == "history") RereadHistory(); };
+            Activated += (_, _) => RereadHistory();
+            Closed += (_, _) => _historyWatch.Stop();
+            _historyWatch.Start();
+        }
+
+        internal void RereadHistory()
+        {
+            if (DemoData.Enabled || !LocationService.RereadHistory()) return;
+            RefreshHistoryList();
+            // Only a page with nothing on it follows; one showing a run keeps it.
+            if (_workspaceView == "history" && _historyWorkspace is { IsEmpty: true }) ShowHistoryEntry();
         }
 
         private void SetHistoryAllLocations(bool all)
@@ -263,7 +325,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// Offered once after the first paint when the Location catalog could not be read or the
-        /// first-start move into Unassigned failed. The original files stay in use meanwhile.
+        /// first-start move into the first Place failed. The original files stay in use meanwhile.
         /// </summary>
         private void OfferLocationRecovery()
         {

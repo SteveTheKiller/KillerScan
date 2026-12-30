@@ -44,7 +44,21 @@
     <sys:String x:Key="Str_Topology_Role">نقش</sys:String>
     <sys:String x:Key="Str_TT_TopologyOrder">چیدمان توپولوژی بر اساس</sys:String>
     <sys:String x:Key="Str_Sc_CycleTopologyOrder">تغییر چرخشی چیدمان توپولوژی</sys:String>
-    <sys:String x:Key="Str_History_Title">تاریخچه اسکن</sys:String>
+    <sys:String x:Key="Str_History_Title">تاریخچه</sys:String>
+    <sys:String x:Key="Str_History_FilterAll">همه</sys:String>
+    <sys:String x:Key="Str_History_FilterScans">اسکن‌ها</sys:String>
+    <sys:String x:Key="Str_History_FilterTests">آزمون سرعت</sys:String>
+    <sys:String x:Key="Str_History_SpeedTest">آزمون سرعت</sys:String>
+    <sys:String x:Key="Str_History_Measurement">اندازه‌گیری</sys:String>
+    <sys:String x:Key="Str_History_Result">نتیجه</sys:String>
+    <sys:String x:Key="Str_History_LoadedDown">تأخیر در حالت بار، دانلود</sys:String>
+    <sys:String x:Key="Str_History_LoadedUp">تأخیر در حالت بار، آپلود</sys:String>
+    <sys:String x:Key="Str_History_Connections">اتصال‌ها، دانلود / آپلود</sys:String>
+    <sys:String x:Key="Str_History_MeasuredBy">ابزار اندازه‌گیری</sys:String>
+    <sys:String x:Key="Str_History_DeleteTest">حذف آزمون سرعت</sys:String>
+    <sys:String x:Key="Str_History_RenameTest">تغییر نام آزمون سرعت...</sys:String>
+    <sys:String x:Key="Str_History_RemoveTestsConfirm">این کار {0} آزمون سرعت ذخیره‌شده را برای همیشه حذف می‌کند. این تنظیمات اعمال شوند؟</sys:String>
+    <sys:String x:Key="Str_History_RemoveBothConfirm">این کار {0} اسکن ذخیره‌شده و {1} آزمون سرعت ذخیره‌شده را برای همیشه حذف می‌کند. این تنظیمات اعمال شوند؟</sys:String>
     <sys:String x:Key="Str_History_Empty">هنوز اسکن کاملی انجام نشده است.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">تاریخچه اسکن خوانده نشد. فایل دست‌نخورده ماند.</sys:String>
     <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">تاریخچه اسکن خوانده نشد، بنابراین نمایش داده نمی‌شود و اسکن‌های جدید به آن افزوده نمی‌شوند.&#10;&#10;{0}&#10;&#10;فایل دست‌نخورده ماند: {1}&#10;پنجره‌های دیگر KillerScan را ببندید یا فایل را جابه‌جا کنید تا تاریخچه جدیدی شروع شود. دوباره تلاش شود؟</sys:String>
@@ -240,8 +254,8 @@
 
     <!-- Keyboard shortcuts overlay (F1) -->
     <sys:String x:Key="Str_TT_Shortcuts">میان‌برهای صفحه‌کلید (F1)</sys:String>
-    <sys:String x:Key="Str_TT_ExpandSidebar">نمایش تاریخچه اسکن</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">پنهان کردن تاریخچه اسکن</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">نمایش تاریخچه</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">پنهان کردن تاریخچه</sys:String>
     <sys:String x:Key="Str_Shortcuts_Title">میان‌برهای صفحه‌کلید</sys:String>
     <sys:String x:Key="Str_KS_ViewList">فهرست</sys:String>
     <sys:String x:Key="Str_KS_ViewKeyboard">صفحه‌کلید</sys:String>
@@ -498,12 +512,20 @@
     <sys:String x:Key="Str_Tip_AndMore">و {0} مورد دیگر</sys:String>
     <sys:String x:Key="Str_Tip_TrustHint">برای تأیید یک دستگاه، روی آن راست‌کلیک کنید.</sys:String>
     <sys:String x:Key="Str_Loc_Title">مکان</sys:String>
-    <sys:String x:Key="Str_Loc_Temporary">اسکن موقت</sys:String>
-    <sys:String x:Key="Str_Loc_Unassigned">تخصیص‌نیافته</sys:String>
+    <sys:String x:Key="Str_Loc_MyNetwork">شبکه من</sys:String>
+    <sys:String x:Key="Str_Loc_SavesHere">اسکن‌ها و آزمون‌های سرعت را ذخیره می‌کند</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">بدون ذخیره</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryHint">برای نگه داشتن اسکن‌ها یک مکان انتخاب کنید</sys:String>
+    <sys:String x:Key="Str_Loc_ScanUnsaved">اسکن بدون ذخیره</sys:String>
+    <sys:String x:Key="Str_Loc_Scans">{0} اسکن</sys:String>
+    <sys:String x:Key="Str_Loc_ScansOne">{0} اسکن</sys:String>
+    <sys:String x:Key="Str_Loc_Empty">خالی</sys:String>
+    <sys:String x:Key="Str_Loc_FirstSaved">در تاریخچه {0} ذخیره شد.</sys:String>
+    <sys:String x:Key="Str_Loc_NewNetwork">این شبکه برای KillerScan تازه است. یک مکان جداگانه برای آن ساخته شود؟</sys:String>
+    <sys:String x:Key="Str_Loc_StayIn">ماندن در {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">مکان جدید...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">مکان جدید</sys:String>
     <sys:String x:Key="Str_Loc_NewShort">+ جدید</sys:String>
-    <sys:String x:Key="Str_Loc_ImportedScans">اسکن‌های ذخیره‌شده</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">ذخیره اسکن</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">سنجاق</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">خانه</sys:String>
@@ -520,22 +542,22 @@
     <sys:String x:Key="Str_Loc_Open">رفتن به این مکان</sys:String>
     <sys:String x:Key="Str_Loc_Delete">حذف مکان...</sys:String>
     <sys:String x:Key="Str_Loc_DeleteTitle">حذف مکان</sys:String>
-    <sys:String x:Key="Str_Loc_DeleteDetail">{0} حذف شود؟ اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه آن از KillerScan خارج می‌شوند. فایل‌ها در پوشه «deleted» مکان‌ها نگه داشته می‌شوند، بنابراین قابل بازیابی‌اند.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">{0} حذف شود؟ اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه آن از KillerScan خارج می‌شوند. فایل‌ها در پوشه داده KillerScan، زیر «deleted»، باقی می‌مانند، بنابراین قابل بازیابی‌اند.</sys:String>
     <sys:String x:Key="Str_Loc_DeleteButton">حذف</sys:String>
     <sys:String x:Key="Str_Loc_DeleteScan">حذف اسکن</sys:String>
     <sys:String x:Key="Str_Loc_ScanNameTaken">اسکن ذخیره‌شده‌ای با نام {0} از قبل وجود دارد. نام دیگری انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Loc_Busy">پیش از تغییر مکان، اسکن را متوقف کنید.</sys:String>
-    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} در پنجره دیگری حذف شد. برای نگه داشتن این نتایج، «ذخیره نتایج در مکان» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} در پنجره دیگری حذف شد. این پنجره اکنون در {1} است.</sys:String>
     <sys:String x:Key="Str_Loc_ImportTooLarge">این فایل مکان بزرگ‌تر از {0} مگابایت است، که بیش از حد مجاز KillerScan برای درون‌ریزی است.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">این نتایج دور انداخته شوند؟</sys:String>
-    <sys:String x:Key="Str_Loc_DiscardTemporary">نتایج این اسکن موقت در هیچ جا ذخیره نشده‌اند. تغییر مکان آن‌ها را پاک می‌کند. برای نگه داشتن آن‌ها، به‌جای آن «ذخیره نتایج در مکان» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">این نتایج در هیچ جا ذخیره نشده‌اند. تغییر مکان آن‌ها را پاک می‌کند. برای نگه داشتن آن‌ها، به‌جای آن «ذخیره اسکن» را انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">دور انداختن</sys:String>
     <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">مکان‌ها راه‌اندازی نشدند، بنابراین KillerScan مانند قبل از دستگاه‌ها، اسکن‌های ذخیره‌شده و تاریخچه موجود شما استفاده می‌کند.&#10;&#10;{0}&#10;&#10;چیزی تغییر نکرد یا حذف نشد. KillerScan دفعه بعد که شروع شود دوباره تلاش می‌کند.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">یادداشت‌ها (Ctrl+Enter ذخیره می‌کند)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">روتر (MAC دروازه):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">هنوز هیچ. با ذخیره یک اسکن در اینجا، روتر آن به خاطر سپرده می‌شود.</sys:String>
     <sys:String x:Key="Str_Loc_Export">صادر کردن مکان...</sys:String>
-    <sys:String x:Key="Str_Loc_ExportDetail">نام، یادداشت‌ها، اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها، دستگاه‌های شناخته‌شده، نوع دستگاه‌ها و تاریخچه این مکان را در یک فایل ذخیره می‌کند که می‌توانید آن را در رایانه دیگری درون‌ریزی کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">نام، یادداشت‌ها، اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها، دستگاه‌های شناخته‌شده، نوع دستگاه‌ها، تاریخچه و آزمون‌های سرعت این مکان را در یک فایل ذخیره می‌کند که می‌توانید آن را در رایانه دیگری درون‌ریزی کنید.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">صادر کردن</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">شامل نام‌های کاربری SSH به‌خاطرسپرده‌شده (گذرواژه‌ها هرگز ذخیره نمی‌شوند)</sys:String>
     <sys:String x:Key="Str_Loc_Import">درون‌ریزی مکان...</sys:String>
@@ -551,8 +573,7 @@
     <sys:String x:Key="Str_St_AdapterOffLink">{0} در شبکه {1} ({2}) نیست و Windows آن را از طریق {1} مسیریابی نمی‌کند. برای اسکن آن، در «مبدل شبکه» گزینه «خودکار» را انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Rep_Location">مکان</sys:String>
     <sys:String x:Key="Str_Rep_Adapter">مبدل</sys:String>
-    <sys:String x:Key="Str_Loc_SaveResults">ذخیره نتایج در مکان</sys:String>
-    <sys:String x:Key="Str_Loc_TemporaryNotice">اسکن موقت، ذخیره نشده. برای نگه داشتن آن «ذخیره اسکن» را انتخاب کنید.</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">ذخیره نشده. برای نگه داشتن آن «ذخیره اسکن» را انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Loc_SaveGone">{0} در پنجره دیگری حذف شد، بنابراین چیزی منتقل نشد. مکان دیگری انتخاب کنید.</sys:String>
     <sys:String x:Key="Str_Loc_SaveRetention">چیزی منتقل نشد، زیرا حد تاریخچه ({0}) این اسکن را بلافاصله حذف می‌کرد. آن حد را بالا ببرید یا در مکان دیگری ذخیره کنید.</sys:String>
     <sys:String x:Key="Str_Loc_SaveIncomplete">همه چیز در {0} ذخیره نشد، بنابراین نتایج همین‌جا می‌مانند. برای تکمیل، دوباره ذخیره کنید.</sys:String>
@@ -666,6 +687,8 @@
     <sys:String x:Key="Str_Speed_Ready">نشانی URL یک سرور آزمون وارد کنید، سپس آزمون را شروع کنید. ممکن است تا 6 GiB انتقال دهد.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">در حال گرم شدن</sys:String>
     <sys:String x:Key="Str_Speed_Completed">آزمون کامل شد</sys:String>
+    <sys:String x:Key="Str_Speed_NotSaving">در تاریخچه ذخیره نشد، چون اکنون چیزی ذخیره نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Speed_SaveFailed">آزمون در تاریخچه ذخیره نشد: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">آزمون لغو شد</sys:String>
     <sys:String x:Key="Str_Speed_Limited">به سقف داده رسید؛ مدت اندازه‌گیری کوتاه شد.</sys:String>
     <sys:String x:Key="Str_Speed_Copy">کپی نتایج</sys:String>
@@ -787,9 +810,7 @@
     <sys:String x:Key="Str_Options_AllOnTip">روشن کردن همه بررسی‌ها، از جمله پورت‌های ناشناخته</sys:String>
     <sys:String x:Key="Str_Options_Discovery">کشف</sys:String>
     <sys:String x:Key="Str_Options_DiscoveryTip">فقط کشف: یافتن دستگاه‌ها بدون بررسی آن‌ها</sys:String>
-    <sys:String x:Key="Str_Loc_SavedCount">{0} اسکن ذخیره‌شده</sys:String>
     <sys:String x:Key="Str_Card_New">جدید</sys:String>
-    <sys:String x:Key="Str_Card_Import">درون‌ریزی</sys:String>
     <sys:String x:Key="Str_Topology_Order">ترتیب</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">نوار کناری</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>

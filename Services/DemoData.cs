@@ -151,6 +151,18 @@ namespace KillerScan.Services
             }
         }
 
+        /// <summary>A few days of made-up speed tests on a cable connection, one of them on a bad evening.</summary>
+        internal static List<SavedSpeedTest> SpeedTests()
+        {
+            SavedSpeedTest Test(double hoursAgo, double down, double up) => new()
+            {
+                StartedAt = DateTimeOffset.Now.AddHours(-hoursAgo), Endpoint = "https://speed.killerscan.net/", DownloadMbps = down, UploadMbps = up,
+                IdleLatencyMs = 12.8, JitterMs = 0.9, DownloadLoadedLatencyMs = 31.4, UploadLoadedLatencyMs = 44.9, ElapsedSeconds = 49.2,
+                DownloadStreams = 8, UploadStreams = 4, BytesTransferred = 845571686, Source = AppInfo.DisplayName
+            };
+            return [Test(2.2, 412.3, 38.6), Test(31, 398.8, 37.9), Test(77, 187.4, 36.2), Test(128, 405.1, 38.4)];
+        }
+
         /// <summary>
         /// A week of earlier scans, so the history list looks like a list rather than a pair and
         /// the comparison has something to say. Most entries are the fabricated network at

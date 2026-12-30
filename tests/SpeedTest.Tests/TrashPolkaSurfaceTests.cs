@@ -122,7 +122,7 @@ internal static class TrashPolkaSurfaceTests
         var list = (ListBox)window.FindName("HistoryList");
         if (list.Items.Count > 0)
         {
-            if (list.SelectedItem == null) AppDoors.SelectRow(list, 0);
+            if (list.SelectedItem == null) AppDoors.SelectRow(list, list.Items.OfType<KillerScan.Services.ScanHistoryEntry>().TakeWhile(entry => entry.IsSpeedTest).Count());
             Pump(700);
             CheckPane(pane, null, "history");
         }

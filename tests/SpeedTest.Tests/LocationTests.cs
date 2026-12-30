@@ -16,6 +16,7 @@ internal static class LocationTests
         try
         {
             FreshInstall(Path.Combine(root, "fresh"));
+            FirstPlace(Path.Combine(root, "first"));
             Migration(Path.Combine(root, "migrate"));
             InterruptedMigration(Path.Combine(root, "interrupted"));
             CorruptCatalog(Path.Combine(root, "corrupt"));
@@ -58,8 +59,21 @@ internal static class LocationTests
     {
         var catalog = new LocationCatalog(root);
         catalog.Load("Unassigned");
-        Require(catalog.LoadError == null && catalog.Items.Count == 0, "A fresh install has no Locations and no error.");
-        Require(File.Exists(Path.Combine(root, "locations.json")), "A fresh install publishes an empty catalog.");
+        Require(catalog.LoadError == null && catalog.Items.Single().Id == LocationCatalog.UnassignedId, "A fresh install has its first Place and no error.");
+        Require(File.Exists(Path.Combine(root, "locations.json")), "A fresh install publishes its catalog.");
+        Require(!Directory.Exists(Path.Combine(root, "locations")), "The first Place writes no files of its own until something is saved in it.");
+
+        // 1.9.0 to 2.0.2 published a catalog without one on a clean profile, and it holds the person's own Places.
+        string started = Path.Combine(root, "started");
+        Directory.CreateDirectory(started);
+        File.WriteAllText(Path.Combine(started, "locations.json"), "{\"Version\":1,\"Locations\":[{\"Id\":\"abc\",\"Name\":\"Acme\"}]}");
+        var older = new LocationCatalog(started);
+        older.Load("My network");
+        Require(older.LoadError == null && older.Items.Select(item => item.Id).SequenceEqual(new[] { "abc", LocationCatalog.UnassignedId }),
+            "A profile that never had a first Place gets one beside its own.");
+        older.Load("My network");
+        Require(older.Items.Count == 2, "It is added once.");
+        Require(!older.Delete(LocationCatalog.UnassignedId, out _) && older.Items.Count == 2, "The first Place can't be deleted.");
 
         // Two windows opening together on a clean profile.
         string together = Path.Combine(root, "together");
@@ -70,7 +84,47 @@ internal static class LocationTests
             return window.LoadError == null ? window.Items.Count : -1;
         })).ToArray();
         System.Threading.Tasks.Task.WaitAll(starts);
-        Require(starts.All(start => start.Result == 0), "Two first starts each find an empty, working catalog.");
+        Require(starts.All(start => start.Result == 1), "Two first starts make one first Place between them.");
+    }
+
+    // The first Place shows its own saved scans, so what a person saves there stays there. Its name follows the
+    // language until the person gives it one, whatever language an earlier version wrote it in.
+    private static void FirstPlace(string root)
+    {
+        string previous = LocationService.Root;
+        try
+        {
+            SeedLegacy(root);
+            LocationService.Root = root;
+            LocationService.Load("Unassigned");
+            var first = LocationService.Find(LocationCatalog.UnassignedId)!;
+            Require(LocationService.Get(first).SavedScans.Items.Single().Name == "Office LAN" && LocationService.Items.Count == 1,
+                "Saved scans from before Locations stay in the first Place.");
+            Require(LocationService.Get(first).SavedScans.Save(new ScanProfile { Name = "Kept here", Target = "10.0.0.0/24" }), "A scan is saved in it.");
+            LocationService.Load("Unassigned");
+            Require(LocationService.Get(LocationService.Find(LocationCatalog.UnassignedId)!).SavedScans.Items.Count == 2 && LocationService.Items.Count == 1,
+                "A scan saved in the first Place is still there after a restart.");
+
+            string here = PlaceNames.First;
+            foreach (string old in new[] { "Unassigned", "Nicht zugeordnet", "未割り当て", "My network" })
+                Require(new LocationInfo { Id = LocationCatalog.UnassignedId, Name = old }.DisplayName == here, "The first Place shows as " + here + ", not " + old + ".");
+            foreach (string file in Directory.GetFiles(Path.Combine(TestRepository.Find().FullName, "Strings"), "*.xaml"))
+            {
+                System.Xml.Linq.XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+                string named = System.Xml.Linq.XDocument.Load(file).Root!.Elements().Single(text => (string?)text.Attribute(x + "Key") == "Str_Loc_MyNetwork").Value;
+                Require(PlaceNames.IsDefault(named), Path.GetFileName(file) + ": the first Place's name is known, so it follows a change of language: " + named);
+            }
+            Require(new LocationInfo { Id = LocationCatalog.UnassignedId, Name = "Home" }.DisplayName == "Home", "A name the person gave it stays.");
+            Require(new LocationInfo { Id = "abc", Name = "Unassigned" }.DisplayName == "Unassigned", "Another Place keeps any name.");
+            Require(first.DisplayIcon == "home" && new LocationInfo { Id = LocationCatalog.UnassignedId, Icon = "shop" }.DisplayIcon == "shop"
+                && new LocationInfo { Id = "abc" }.DisplayIcon.Length == 0, "The first Place draws a house until it is given another icon.");
+
+            // The command line knows it by its new name, its old one and its ID. A Place somebody called that wins.
+            LocationInfo? Named(string text) => KillerScan.Features.Cli.CliRunner.ResolveLocation(text, LocationService.Items, out _);
+            Require(Named("my network")?.Id == first.Id && Named("Unassigned")?.Id == first.Id && Named("unassigned")?.Id == first.Id, "Both names find the first Place.");
+            Require(LocationService.Create("My network", out var own) && Named("My network")?.Id == own!.Id, "A Place a person named keeps answering to its name.");
+        }
+        finally { LocationService.Root = previous; }
     }
 
     private static void SeedLegacy(string root)
@@ -229,8 +283,8 @@ internal static class LocationTests
         bool created = catalog.Create("Ghost", out _);
         release.Set();
         holder.Join();
-        Require(!created && catalog.Items.Count == 0, "A Location whose save failed is not listed.");
-        Require(catalog.Create("Real", out _) && catalog.Items.Select(item => item.Name).SequenceEqual(["Real"]),
+        Require(!created && catalog.Items.Single().IsFirst, "A Location whose save failed is not listed.");
+        Require(catalog.Create("Real", out _) && catalog.Items.Where(item => !item.IsFirst).Select(item => item.Name).SequenceEqual(["Real"]),
             "The failed change is not replayed by the next save.");
     }
 
@@ -244,7 +298,7 @@ internal static class LocationTests
         try
         {
             LocationTransfer.MoveDirectory = (_, _) => throw new IOException("The folder is in use.");
-            Require(!LocationTransfer.Import(catalog, file, out _, out string? error) && error == "The folder is in use." && catalog.Items.Count == 0,
+            Require(!LocationTransfer.Import(catalog, file, out _, out string? error) && error == "The folder is in use." && catalog.Items.Single().IsFirst,
                 "A failed move takes the new entry off the list again.");
         }
         finally { LocationTransfer.MoveDirectory = move; }
@@ -703,7 +757,7 @@ internal static class LocationTests
             var unmoved = List("/json");
             Require(unmoved.Code == 0 && unmoved.Out == "[]", "A profile not yet moved into Locations lists none: " + unmoved.Code + " " + unmoved.Out + unmoved.Err);
             Require(Snapshot() == untouched, "Listing moves nothing into Locations.");
-            Require(List().Out.Contains("No Locations"), "The table says when there are none.");
+            Require(List().Out.Contains("No Places"), "The table says when there are none.");
 
             var catalog = new LocationCatalog(root);
             catalog.Load("Unassigned");
@@ -718,7 +772,7 @@ internal static class LocationTests
             {
                 var rows = document.RootElement.EnumerateArray().ToList();
                 var unassigned = rows.Single(row => row.GetProperty("id").GetString() == LocationCatalog.UnassignedId);
-                Require(unassigned.GetProperty("name").GetString() == "Unassigned", "The original data is listed as Unassigned.");
+                Require(unassigned.GetProperty("name").GetString() == PlaceNames.First, "The first Place is listed under the name the window shows.");
                 Require(rows.Count == 3, "Every Location is listed.");
                 var row = rows.Single(item => item.GetProperty("id").GetString() == zephyr.Id);
                 Require(row.GetProperty("name").GetString() == "Zephyr Clinic" && row.GetProperty("customer").GetString() == "Zephyr Health"
@@ -743,7 +797,7 @@ internal static class LocationTests
             byte[] good = File.ReadAllBytes(path);
             File.WriteAllText(path, "not json");
             var unreadable = List("/json");
-            Require(unreadable.Code == 1 && unreadable.Err.Contains("Locations are unavailable"), "An unreadable catalog is a failure, not an empty list.");
+            Require(unreadable.Code == 1 && unreadable.Err.Contains("Places are unavailable"), "An unreadable catalog is a failure, not an empty list.");
             Require(File.ReadAllText(path) == "not json", "An unreadable catalog is left as it was.");
             File.WriteAllBytes(path, good);
         }
@@ -753,6 +807,15 @@ internal static class LocationTests
     private static void CommandLine(string root)
     {
         Listing(Path.Combine(root, "listing"));
+        // Both names reach the same command, a value stays a value, and KillerMCP finds the lines it looks for.
+        string Read(params string[] words) => string.Join(" ", KillerScan.Features.Cli.CliRunner.WithPlaceNames(words));
+        Require(Read("/history", "--place", "Office") == "/history /location Office" && Read("/places", "/json") == "/locations /json"
+            && Read("--places") == "/locations" && Read("/scan", "/location", "Office") == "/scan /location Office", "The new names work and the old ones still do.");
+        Require(Read("/scan", "/location", "/place", "/json") == "/scan /location /place /json" && Read("/scan", "/place", "places", "/place", "x") == "/scan /location places /location x",
+            "A Place's own name is never read as an option.");
+        string help = (string)typeof(KillerScan.Features.Cli.CliRunner).GetMethod("HelpText", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!.Invoke(null, null)!;
+        foreach (string line in new[] { "/location <name|id>", "killerscan locations", "/place <name|id>", "killerscan places" })
+            Require(help.Contains(line), "The help names " + line + ".");
         // uiscan is a command only at the front. Later it is a value, and a value must not open the app.
         foreach (string[] words in new[]
         {
@@ -946,12 +1009,12 @@ internal static class LocationTests
         data.Devices.SetName(Device("10.3.0.1"), "Old router");
         string folder = catalog.DirectoryFor(old!);
         Require(catalog.Delete(old!.Id, out string? kept) && kept != null, "A Location can be deleted.");
-        Require(catalog.Items.Single().Id == keep!.Id, "Deleting removes only that Location from the list.");
+        Require(catalog.Items.Single(item => !item.IsFirst).Id == keep!.Id && catalog.Items.Count == 2, "Deleting removes only that Location from the list.");
         Require(!Directory.Exists(folder) && File.ReadAllText(Path.Combine(kept!, "devices.json")).Contains("Old router"),
             "Its files are moved aside, not erased.");
         var reloaded = new LocationCatalog(root);
         reloaded.Load("Unassigned");
-        Require(reloaded.Items.Count == 1, "The deletion survives a restart.");
+        Require(reloaded.Items.Count == 2, "The deletion survives a restart.");
         Require(!reloaded.Delete("no-such-id", out _), "Deleting an unknown Location changes nothing.");
     }
 
@@ -1043,7 +1106,8 @@ internal static class LocationTests
             Require(!LocationTransfer.Import(catalog, ImportFile, out var refused, out string? error) && refused == null && !string.IsNullOrEmpty(error), "A catalog that cannot be written fails the import.");
         Require(catalog.Items.Count == before, "Nothing is listed.");
         var folders = Directory.GetDirectories(Path.Combine(root, "locations")).Select(Path.GetFileName).ToList();
-        Require(folders.Count == before, "No folder is left behind: " + string.Join(", ", folders));
+        // The first Place is listed too and has no folder until something is saved in it.
+        Require(folders.Count == before - 1, "No folder is left behind: " + string.Join(", ", folders));
         Require(LocationTransfer.Import(catalog, ImportFile, out var again, out _) && File.Exists(Path.Combine(catalog.DirectoryFor(again!), "profiles.json")), "The same import works once the catalog is free.");
     }
 

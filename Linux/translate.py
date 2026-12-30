@@ -37,7 +37,7 @@ def history():
     face=e.ownerDocument.createElement('Border')
     for k in('Background','controls:ThemeMotif.Part','controls:ThemeMotif.BaseBrush'): face.setAttribute(k,e.getAttribute(k)); e.removeAttribute(k)
     content=w.kids(e)[-1]; e.replaceChild(face,content); face.appendChild(content)
-    w.write(p+'.axaml',rows_are(rows_are(w.control(e),'HistoryChangesGrid','HistoryChangeRow'),'HistoryAllGrid','HistoryDeviceRow'))
+    w.write(p+'.axaml',rows_are(rows_are(rows_are(w.control(e),'HistoryChangesGrid','HistoryChangeRow'),'HistoryAllGrid','HistoryDeviceRow'),'HistorySpeedGrid','HistoryFigureRow'))
     w.hooks(p,'KillerScan.Controls','HistoryWorkspace',True)
 def watch():
     p='Controls/NetworkToolsWindow'; e=w.begin(p)

@@ -29,8 +29,19 @@ namespace KillerScan.Services
 
         internal static string NormalizeMac(string? mac) => (mac ?? string.Empty).Trim().Replace("-", ":").ToUpperInvariant();
 
+        /// <summary>True for "My network", the Place every profile has from its first start.</summary>
+        internal bool IsFirst => Id == LocationCatalog.UnassignedId;
+
+        /// <summary>The name people read: <see cref="Name"/>, or the first Place's own in the language in use until it is renamed.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string DisplayName => IsFirst && PlaceNames.IsDefault(Name) ? PlaceNames.First : Name;
+
+        /// <summary>The icon to draw: the chosen one, and a house for the first Place until it has one.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public string DisplayIcon => IsFirst && Icon.Length == 0 ? "home" : Icon;
+
         /// <summary>What a screen reader announces for the Location's row.</summary>
-        public override string ToString() => Customer.Length == 0 ? Name : Name + ", " + Customer;
+        public override string ToString() => Customer.Length == 0 ? DisplayName : DisplayName + ", " + Customer;
     }
 
     /// <summary>
@@ -58,6 +69,27 @@ namespace KillerScan.Services
         public SavedScanStore SavedScans => _savedScans();
         public HistoryStore History => _history();
 
+        /// <summary>The speed tests, in a file of their own that is not one of <see cref="StoreFiles"/>: earlier versions refuse
+        /// an exported Location with a file they don't know among them.</summary>
+        public SpeedTestStore SpeedTests { get; }
+
+        /// <summary>Whether a speed test is kept here: not while nothing is being saved, nor on the stores from before Locations.</summary>
+        public bool KeepsSpeedTests => Info != null && !IsShared;
+
+        /// <summary>
+        /// Applies a history setting to the scans and the speed tests. When it deletes any, it asks once, with how many of each.
+        /// </summary>
+        internal bool ApplyRetention(HistoryRetention policy, Func<int, int, bool> confirmRemoval)
+        {
+            int tests = SpeedTests.Expiring(policy);
+            int scans = History.Entries.Count - policy.Retained(History.Entries, DateTimeOffset.Now).Count;
+            if (scans == 0 && tests > 0 && !confirmRemoval(0, tests)) return false;
+            if (!History.ApplyRetention(policy, removed => confirmRemoval(removed, tests))) return false;
+            // The setting is saved by now. Tests that can't be deleted yet go with the next one that is saved.
+            SpeedTests.Prune(policy);
+            return true;
+        }
+
         private LocationData(LocationInfo? info, string directory, bool memoryOnly)
         {
             Info = info;
@@ -68,6 +100,7 @@ namespace KillerScan.Services
             var history = new HistoryStore(Path.Combine(directory, "history.json"), memoryOnly);
             _devices = () => devices; _overrides = () => overrides; _logins = () => logins;
             _savedScans = () => savedScans; _history = () => history;
+            SpeedTests = new SpeedTestStore(Path.Combine(directory, SpeedTestStore.FileName), memoryOnly);
         }
 
         private LocationData(LocationInfo? info)
@@ -76,6 +109,7 @@ namespace KillerScan.Services
             IsShared = true;
             _devices = () => DevicePreferences.Store; _overrides = () => DeviceOverrides.Store;
             _logins = () => DeviceLogins.Store; _savedScans = () => ScanProfiles.Store; _history = () => ScanHistory.Store;
+            SpeedTests = new SpeedTestStore(Path.Combine(Path.GetTempPath(), "KillerScan-temporary", SpeedTestStore.FileName), memoryOnly: true);
         }
 
         /// <summary>
@@ -104,7 +138,7 @@ namespace KillerScan.Services
         }
 
         /// <summary>The first store that could not be read when this Location was opened, if any.</summary>
-        internal string? ReadError => Devices.SaveError ?? Overrides.SaveError ?? Logins.SaveError ?? SavedScans.SaveError ?? History.LoadError;
+        internal string? ReadError => Devices.SaveError ?? Overrides.SaveError ?? Logins.SaveError ?? SavedScans.SaveError ?? History.LoadError ?? SpeedTests.Error;
 
         private void Load()
         {
@@ -113,12 +147,14 @@ namespace KillerScan.Services
             Logins.Load();
             SavedScans.Load();
             History.Load();
+            SpeedTests.Load(History.Retention);
         }
     }
 
     /// <summary>
-    /// The list of Locations (locations.json). Its first load on an existing install moves the
-    /// app-wide stores into a Location named Unassigned.
+    /// The list of Locations (locations.json), which people read as Places. Every profile has the first one,
+    /// "My network". Its ID is "unassigned", its name before 2.1.0, so earlier versions still find it. The first
+    /// load on an install from before Locations moves the app-wide stores into it.
     /// </summary>
     internal sealed class LocationCatalog
     {
@@ -150,7 +186,22 @@ namespace KillerScan.Services
             return value;
         });
 
-        public void Load(string unassignedName)
+        public void Load(string firstName)
+        {
+            Read(firstName);
+            // 1.9.0 to 2.0.2 published a catalog without one on a clean profile. A failed add is no load error:
+            // everything else works without it, and the next start tries again.
+            if (LoadError == null && !HasFirst(_store.Value)) _store.Commit(value => AddFirst(value, firstName));
+        }
+
+        private static bool HasFirst(CatalogFile value) => value.Locations.Any(item => item.IsFirst);
+
+        private static void AddFirst(CatalogFile value, string name)
+        {
+            if (!HasFirst(value)) value.Locations.Add(new LocationInfo { Id = UnassignedId, Name = name });
+        }
+
+        private void Read(string unassignedName)
         {
             LoadError = null;
             _store = CreateStore();
@@ -274,11 +325,7 @@ namespace KillerScan.Services
                 }
                 Directory.Move(staging, target);
             }
-            if (!_store.Commit(value =>
-            {
-                if (existing.Count > 0 && !value.Locations.Any(item => item.Id == UnassignedId))
-                    value.Locations.Add(new LocationInfo { Id = UnassignedId, Name = unassignedName });
-            })) throw new IOException(_store.Error ?? "The Locations catalog could not be saved.");
+            if (!_store.Commit(value => AddFirst(value, unassignedName))) throw new IOException(_store.Error ?? "The Locations catalog could not be saved.");
         }
 
         /// <summary>True once migration has published the catalog, even if it cannot be read now or another window is replacing it.</summary>
@@ -349,7 +396,8 @@ namespace KillerScan.Services
         {
             kept = null;
             _deleteError = null;
-            if (LoadError != null || Items.FirstOrDefault(item => item.Id == id) is not { } info) return false;
+            // The first Place stays: the next start would only make it again, empty.
+            if (LoadError != null || Items.FirstOrDefault(item => item.Id == id) is not { IsFirst: false } info) return false;
             string folder = DirectoryFor(info);
             string? aside = null;
             if (Directory.Exists(folder))

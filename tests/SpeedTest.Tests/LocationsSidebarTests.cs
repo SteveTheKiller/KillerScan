@@ -18,8 +18,8 @@ internal static class LocationsSidebarTests
         CheckDemoLocations();
         DemoData.Enabled = false;
         var window = new MainWindow();
-        Require(LocationService.Loaded && LocationService.Editable && LocationService.Items.Count == 0,
-            "The window loads an empty scratch catalog, never the real one.");
+        Require(LocationService.Loaded && LocationService.Editable && LocationService.Items.Single().IsFirst,
+            "The window loads a scratch catalog with only the first Place, never the real one.");
         LocationService.Create("Acme Dental", out var acme);
         if (acme == null) throw new InvalidOperationException("The fixture Location was not created.");
         LocationService.Create("Branch office", out var branch);
@@ -39,8 +39,18 @@ internal static class LocationsSidebarTests
         string Name(object row) => (string)row.GetType().GetProperty("Name")!.GetValue(row)!;
         bool Current(object row) => (bool)row.GetType().GetProperty("IsCurrent")!.GetValue(row)!;
         string Detail(object row) => (string)row.GetType().GetProperty("Detail")!.GetValue(row)!;
-        Require(rows.Count == 2 && Name(rows[0]) == "Acme Dental" && Current(rows[0]) && !Current(rows[1]),
-            "Every Location is listed and the current one is marked.");
+        Require(rows.Count == 3 && Name(rows[0]) == "Acme Dental" && Current(rows[0]) && !Current(rows[1]) && Name(rows[2]) == "My network" && !Current(rows[2]),
+            "Every Place is listed and the current one is marked.");
+        // The first Place stays: its card has no Delete, and the Delete key asks nothing and removes nothing.
+        string[] CardOf(object row)
+        {
+            var menu = KillerScan.Controls.ScanCards.Menu();
+            Call(window, "PrepareLocationRowCard", menu, row);
+            return CardMenuTestHelpers.TileIds(menu);
+        }
+        Require(CardOf(rows[2]).SequenceEqual(new[] { "Open", "Edit", "Export" }), "The first Place's card: " + string.Join(",", CardOf(rows[2])));
+        workspace.DeleteLocation(LocationService.Find(LocationCatalog.UnassignedId)!);
+        Require(LocationService.Items.Count == 3, "The first Place can't be deleted.");
         Require(Detail(rows[1]) == "Gateway 10.9.0.1", "A Location without a customer shows the first line of its notes.");
 
         Require(rows.All(row => row.GetType().GetProperty("Children") == null),
@@ -110,7 +120,7 @@ internal static class LocationsSidebarTests
             Require(list.Items.Count == 3, "Demo Locations shows three sample sites instead of an empty panel.");
             var workspace = FindWorkspace(content) ?? throw new InvalidOperationException("The demo window contains its scan workspace.");
             var picker = ((Button)workspace.FindName("LocationButton")).ContextMenu;
-            var sites = picker.Items.OfType<MenuItem>().Where(item => item.IsCheckable).ToList();
+            var sites = picker.Items.OfType<MenuItem>().Where(item => item.IsCheckable && item.Uid != "ScanUnsaved").ToList();
             Require(sites.Count == 3 && sites.Count(item => item.IsChecked) == 1,
                 "The demo picker shows Locations and marks the current site, not just legacy saved scans.");
             Require(CardMenuTestHelpers.Tile(picker, "Manage") is { IsEnabled: true },

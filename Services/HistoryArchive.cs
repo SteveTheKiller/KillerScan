@@ -20,6 +20,11 @@ namespace KillerScan.Services
         internal string? SaveError { get; private set; }
         internal string? LoadError { get; private set; }
 
+        private (DateTime, long) _seen;
+
+        /// <summary>True when another program changed the file since it was last read or saved here.</summary>
+        internal bool ChangedOnDisk => FileStamp.Of(_path) != _seen;
+
         internal HistoryArchive(string path) => _path = Path.GetFullPath(path);
 
         internal void Load(DateTimeOffset now)
@@ -62,6 +67,7 @@ namespace KillerScan.Services
         private void ReadCurrent()
         {
             _readable = true;
+            _seen = FileStamp.Of(_path);
             _revision = null;
             Entries = [];
             Policy = new(HistoryRetentionMode.Count);
@@ -285,6 +291,7 @@ namespace KillerScan.Services
             EnsureReadable();
             JsonPreferenceFile<HistoryFile>.Publish(_path, Encoding.UTF8.GetBytes(
                 JsonSerializer.Serialize(new HistoryFile { Entries = entries, Policy = policy }, JsonOptions)));
+            _seen = FileStamp.Of(_path);
         }
 
         internal sealed class HistoryFile

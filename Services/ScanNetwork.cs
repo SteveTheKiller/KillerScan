@@ -36,6 +36,16 @@ namespace KillerScan.Services
             return new(LocationInfo.NormalizeMac(mac), id);
         }
 
+        /// <summary>
+        /// The MAC address of the router this computer uses now, or empty. It comes from the addresses the system already
+        /// knows, so looking it up sends no traffic.
+        /// </summary>
+        internal static string CurrentGatewayMac()
+        {
+            string gateway = LocalNetwork.Detect()?.Gateway ?? string.Empty;
+            return gateway.Length > 0 && NetworkPlatform.Current.ReadNeighborCache().TryGetValue(gateway, out var known) ? known : string.Empty;
+        }
+
         /// <summary>The adapter Windows would route these targets through, by its name, or empty.</summary>
         internal static string RouteAdapter(string targets)
         {

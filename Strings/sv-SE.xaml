@@ -44,7 +44,21 @@
     <sys:String x:Key="Str_Topology_Role">Roll</sys:String>
     <sys:String x:Key="Str_TT_TopologyOrder">Ordna topologin efter</sys:String>
     <sys:String x:Key="Str_Sc_CycleTopologyOrder">Växla topologins ordning</sys:String>
-    <sys:String x:Key="Str_History_Title">Skanningshistorik</sys:String>
+    <sys:String x:Key="Str_History_Title">Historik</sys:String>
+    <sys:String x:Key="Str_History_FilterAll">Alla</sys:String>
+    <sys:String x:Key="Str_History_FilterScans">Skanningar</sys:String>
+    <sys:String x:Key="Str_History_FilterTests">Hastighetstest</sys:String>
+    <sys:String x:Key="Str_History_SpeedTest">Hastighetstest</sys:String>
+    <sys:String x:Key="Str_History_Measurement">Mätning</sys:String>
+    <sys:String x:Key="Str_History_Result">Resultat</sys:String>
+    <sys:String x:Key="Str_History_LoadedDown">Latens under belastning, nedladdning</sys:String>
+    <sys:String x:Key="Str_History_LoadedUp">Latens under belastning, uppladdning</sys:String>
+    <sys:String x:Key="Str_History_Connections">Anslutningar, nedladdning / uppladdning</sys:String>
+    <sys:String x:Key="Str_History_MeasuredBy">Mätt av</sys:String>
+    <sys:String x:Key="Str_History_DeleteTest">Ta bort hastighetstest</sys:String>
+    <sys:String x:Key="Str_History_RenameTest">Byt namn på hastighetstest...</sys:String>
+    <sys:String x:Key="Str_History_RemoveTestsConfirm">Det här tar bort {0} sparade hastighetstest permanent. Vill du tillämpa inställningarna?</sys:String>
+    <sys:String x:Key="Str_History_RemoveBothConfirm">Det här tar bort {0} sparade skanningar och {1} sparade hastighetstest permanent. Vill du tillämpa inställningarna?</sys:String>
     <sys:String x:Key="Str_History_Empty">Inga slutförda skanningar än.</sys:String>
     <sys:String x:Key="Str_History_Unreadable">Skanningshistoriken kunde inte läsas. Filen lämnades orörd.</sys:String>
     <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">Skanningshistoriken kunde inte läsas, så den visas inte och nya skanningar läggs inte till i den.&#10;&#10;{0}&#10;&#10;Filen lämnades orörd: {1}&#10;Stäng andra KillerScan-fönster, eller flytta undan filen för att börja en ny historik. Försöka igen?</sys:String>
@@ -240,8 +254,8 @@
 
     <!-- Keyboard shortcuts overlay (F1) -->
     <sys:String x:Key="Str_TT_Shortcuts">Kortkommandon (F1)</sys:String>
-    <sys:String x:Key="Str_TT_ExpandSidebar">Visa skanningshistorik</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Dölj skanningshistorik</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">Visa historiken</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Dölj historiken</sys:String>
     <sys:String x:Key="Str_Shortcuts_Title">Kortkommandon</sys:String>
     <sys:String x:Key="Str_KS_ViewList">LISTA</sys:String>
     <sys:String x:Key="Str_KS_ViewKeyboard">TANGENTBORD</sys:String>
@@ -497,12 +511,20 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Tip_AndMore">och {0} till</sys:String>
     <sys:String x:Key="Str_Tip_TrustHint">Högerklicka på en enhet för att godkänna den.</sys:String>
     <sys:String x:Key="Str_Loc_Title">Plats</sys:String>
-    <sys:String x:Key="Str_Loc_Temporary">Tillfällig skanning</sys:String>
-    <sys:String x:Key="Str_Loc_Unassigned">Ej tilldelad</sys:String>
+    <sys:String x:Key="Str_Loc_MyNetwork">Mitt nätverk</sys:String>
+    <sys:String x:Key="Str_Loc_SavesHere">Sparar skanningar och hastighetstest</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">Sparar inte</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryHint">Välj en plats för att behålla det du skannar</sys:String>
+    <sys:String x:Key="Str_Loc_ScanUnsaved">Skanna utan att spara</sys:String>
+    <sys:String x:Key="Str_Loc_Scans">{0} skanningar</sys:String>
+    <sys:String x:Key="Str_Loc_ScansOne">{0} skanning</sys:String>
+    <sys:String x:Key="Str_Loc_Empty">tom</sys:String>
+    <sys:String x:Key="Str_Loc_FirstSaved">Sparat i historiken i {0}.</sys:String>
+    <sys:String x:Key="Str_Loc_NewNetwork">Det här nätverket är nytt för KillerScan. Vill du ge det en egen plats?</sys:String>
+    <sys:String x:Key="Str_Loc_StayIn">Stanna i {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Ny plats...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Ny plats</sys:String>
     <sys:String x:Key="Str_Loc_NewShort">+ Ny</sys:String>
-    <sys:String x:Key="Str_Loc_ImportedScans">Sparade skanningar</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Spara skanning</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Nål</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Hem</sys:String>
@@ -519,22 +541,22 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Loc_Open">Byt till den här platsen</sys:String>
     <sys:String x:Key="Str_Loc_Delete">Ta bort plats...</sys:String>
     <sys:String x:Key="Str_Loc_DeleteTitle">Ta bort plats</sys:String>
-    <sys:String x:Key="Str_Loc_DeleteDetail">Vill du ta bort {0}? Dess sparade skanningar, enhetsnamn, godkännanden och historik försvinner ur KillerScan. Filerna sparas i mappen "deleted" under Platser, så att de kan återställas.</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">Vill du ta bort {0}? Dess sparade skanningar, enhetsnamn, godkännanden och historik försvinner ur KillerScan. Filerna ligger kvar i KillerScans datamapp, under "deleted", så att de kan återställas.</sys:String>
     <sys:String x:Key="Str_Loc_DeleteButton">Ta bort</sys:String>
     <sys:String x:Key="Str_Loc_DeleteScan">Ta bort skanning</sys:String>
     <sys:String x:Key="Str_Loc_ScanNameTaken">Det finns redan en sparad skanning med namnet {0}. Välj ett annat namn.</sys:String>
     <sys:String x:Key="Str_Loc_Busy">Stoppa skanningen innan du byter plats.</sys:String>
-    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} togs bort i ett annat fönster. Välj Spara resultat på plats om du vill behålla de här resultaten.</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} togs bort i ett annat fönster. Det här fönstret är nu i {1}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportTooLarge">Den här platsfilen är större än {0} MB, vilket är mer än KillerScan importerar.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">Vill du förkasta de här resultaten?</sys:String>
-    <sys:String x:Key="Str_Loc_DiscardTemporary">De här resultaten från Tillfällig skanning är inte sparade någonstans. Om du byter plats rensas de. Välj Spara resultat på plats i stället om du vill behålla dem.</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">De här resultaten är inte sparade någonstans. Om du byter plats rensas de. Välj Spara skanning i stället om du vill behålla dem.</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">Förkasta</sys:String>
     <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">Platser kunde inte konfigureras, så KillerScan använder dina befintliga enheter, sparade skanningar och historik som tidigare.&#10;&#10;{0}&#10;&#10;Inget ändrades eller togs bort. KillerScan försöker igen nästa gång appen startar.</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">Anteckningar (Ctrl+Enter sparar)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">Router (gatewayns MAC):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">Ingen än. När en skanning sparas här kommer platsen ihåg dess router.</sys:String>
     <sys:String x:Key="Str_Loc_Export">Exportera plats...</sys:String>
-    <sys:String x:Key="Str_Loc_ExportDetail">Sparar platsens namn, anteckningar, sparade skanningar, enhetsnamn, godkännanden, kända enheter, enhetstyper och historik i en fil som du kan importera på en annan dator.</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">Sparar platsens namn, anteckningar, sparade skanningar, enhetsnamn, godkännanden, kända enheter, enhetstyper, historik och hastighetstest i en fil som du kan importera på en annan dator.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportera</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Ta med sparade SSH-användarnamn (lösenord sparas aldrig)</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importera plats...</sys:String>
@@ -550,8 +572,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_St_AdapterOffLink">{0} finns inte i nätverket för {1} ({2}), och Windows dirigerar inte trafiken via {1}. Välj Automatiskt under Nätverkskort för att skanna det.</sys:String>
     <sys:String x:Key="Str_Rep_Location">Plats</sys:String>
     <sys:String x:Key="Str_Rep_Adapter">Nätverkskort</sys:String>
-    <sys:String x:Key="Str_Loc_SaveResults">Spara resultat på plats</sys:String>
-    <sys:String x:Key="Str_Loc_TemporaryNotice">Tillfällig skanning, inte sparad. Välj Spara skanning för att behålla den.</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">Inte sparad. Välj Spara skanning för att behålla.</sys:String>
     <sys:String x:Key="Str_Loc_SaveGone">{0} togs bort i ett annat fönster, så inget flyttades. Välj en annan plats.</sys:String>
     <sys:String x:Key="Str_Loc_SaveRetention">Inget flyttades, eftersom historikgränsen på {0} skulle ta bort den här skanningen direkt. Höj gränsen eller spara på en annan plats.</sys:String>
     <sys:String x:Key="Str_Loc_SaveIncomplete">Allt kunde inte sparas i {0}, så resultaten blir kvar här. Spara dem igen för att slutföra.</sys:String>
@@ -665,6 +686,8 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Speed_Ready">Ange en URL till en testserver och starta sedan testet. Det kan överföra upp till 6 GiB.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Värmer upp</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Testet är klart</sys:String>
+    <sys:String x:Key="Str_Speed_NotSaving">Inte sparat i historiken, eftersom inget sparas just nu.</sys:String>
+    <sys:String x:Key="Str_Speed_SaveFailed">Det gick inte att spara testet i historiken: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Testet avbröts</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Datagränsen nåddes; mättiden förkortades.</sys:String>
     <sys:String x:Key="Str_Speed_Copy">Kopiera resultat</sys:String>
@@ -786,9 +809,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Options_AllOnTip">Slå på alla kontroller, även okända portar</sys:String>
     <sys:String x:Key="Str_Options_Discovery">Upptäckt</sys:String>
     <sys:String x:Key="Str_Options_DiscoveryTip">Endast upptäckt: hitta enheter utan att undersöka dem</sys:String>
-    <sys:String x:Key="Str_Loc_SavedCount">{0} sparade skanningar</sys:String>
     <sys:String x:Key="Str_Card_New">Ny</sys:String>
-    <sys:String x:Key="Str_Card_Import">Importera</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordning</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidofält</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Dölj ikonerna automatiskt</sys:String>

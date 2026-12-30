@@ -147,24 +147,45 @@ namespace KillerScan.Features.Cli
             "/timeout", "--timeout", "/theme", "--theme", "/count", "--count",
             "/interval", "--interval", "/max-hops", "--max-hops", "/location", "--location", "/skip", "--skip",
             "/max-seconds", "--max-seconds",
-            "/adapter", "--adapter", "/log", "--log"
+            "/adapter", "--adapter", "/log", "--log", "/record", "--record"
         ];
 
         /// <summary>
-        /// Finds the Location a command line names, by ID or by name in any letter case. Returns
-        /// null with a usage message when nothing matches or more than one Location shares the name.
+        /// Places were called Locations up to 2.0.2, and scripts and KillerMCP say it that way, so /location and
+        /// locations keep working and everything after this reads only those. A word that is another option's value
+        /// is left alone: /export places names a file.
+        /// </summary>
+        internal static string[] WithPlaceNames(string[] args)
+        {
+            var result = (string[])args.Clone();
+            for (int i = 0; i < result.Length; i++)
+            {
+                if (Eq(result[i], "/place") || Eq(result[i], "--place")) result[i] = "/location";
+                else if (Eq(result[i], "/places") || Eq(result[i], "--places")) result[i] = "/locations";
+                if (ValueOptions.Any(option => Eq(option, result[i]))) i++;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Finds the Location a command line names, by ID or by name in any letter case. The first Place also answers to
+        /// every name it has had, unless another one was given that name. Returns null with a usage message when nothing
+        /// matches or more than one Location shares the name.
         /// </summary>
         internal static LocationInfo? ResolveLocation(string text, IReadOnlyList<LocationInfo> items, out string? error)
         {
             error = null;
             string wanted = text.Trim();
-            if (wanted.Length == 0) { error = "/location needs a Location name."; return null; }
+            if (wanted.Length == 0) { error = "/place needs a Place name."; return null; }
             if (items.FirstOrDefault(item => string.Equals(item.Id, wanted, StringComparison.OrdinalIgnoreCase)) is { } byId) return byId;
-            var named = items.Where(item => string.Equals(item.Name, wanted, StringComparison.OrdinalIgnoreCase)).ToList();
+            var named = items.Where(item => !(item.IsFirst && PlaceNames.IsDefault(item.Name))
+                && string.Equals(item.Name, wanted, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (named.Count == 0 && PlaceNames.IsDefault(wanted) && items.FirstOrDefault(item => item.IsFirst && PlaceNames.IsDefault(item.Name)) is { } first)
+                return first;
             if (named.Count == 1) return named[0];
             error = named.Count == 0
-                ? $"no Location is named \"{wanted}\"."
-                : $"more than one Location is named \"{wanted}\". Use its ID instead: {string.Join(", ", named.Select(item => item.Id))}.";
+                ? $"no Place is named \"{wanted}\"."
+                : $"more than one Place is named \"{wanted}\". Use its ID instead: {string.Join(", ", named.Select(item => item.Id))}.";
             return null;
         }
 
@@ -286,7 +307,8 @@ namespace KillerScan.Features.Cli
             exitCode = 0;
             if (args is null || args.Length == 0) return false;
             args = KillerFamily.CommandLine.CommandLineEntry.GetArguments(args,
-                ["scan", "probe", "network", "locations", "history", "vendor", "ping", "trace", "diagnose", "watch", "speedtest", "version"], "--") ?? args;
+                ["scan", "probe", "network", "places", "locations", "history", "vendor", "ping", "trace", "diagnose", "watch", "speedtest", "version"], "--") ?? args;
+            args = WithPlaceNames(args);
             string? command = args.FirstOrDefault(a => IsHelp(a) || IsVersion(a) ||
                 Eq(a, "/scan") || Eq(a, "--scan") || Eq(a, "/probe") || Eq(a, "--probe") ||
                 Eq(a, "/network") || Eq(a, "--network") || Eq(a, "/locations") || Eq(a, "--locations") ||
@@ -385,29 +407,29 @@ namespace KillerScan.Features.Cli
         }
 
         /// <summary>
-        /// Lists the saved Locations so a script or agent can find the name or ID /location takes.
+        /// Lists the saved Locations so a script or agent can find the name or ID /place takes.
         /// Notes are left out: they are free text, and nothing here needs them.
         /// </summary>
         internal static int RunLocations(List<string> positionals, Dictionary<string, string> options,
                                          TextWriter @out, TextWriter err)
         {
             if (positionals.Count > 0 || !Only(options, "/json", "--json"))
-                return Usage(err, "/locations takes no targets and accepts /json.");
+                return Usage(err, "/places takes no targets and accepts /json.");
             var found = LocationCatalog.ReadExisting(LocationService.Root, out string? error);
-            if (error != null) return Usage(err, "Locations are unavailable - " + Flatten(error), 1);
-            var items = found.OrderBy(item => item.Name, StringComparer.OrdinalIgnoreCase).ToList();
+            if (error != null) return Usage(err, "Places are unavailable - " + Flatten(error), 1);
+            var items = found.OrderBy(item => item.DisplayName, StringComparer.OrdinalIgnoreCase).ToList();
             if (Has(options, "/json", "--json"))
             {
                 @out.WriteLine(CliReports.OnOneLine(items.Select(item =>
-                    new LocationReport(item.Id, item.Name, item.Customer, item.LastTargets, item.LastAdapter)).ToList()));
+                    new LocationReport(item.Id, item.DisplayName, item.Customer, item.LastTargets, item.LastAdapter)).ToList()));
                 return 0;
             }
-            if (items.Count == 0) { @out.WriteLine("No Locations yet."); return 0; }
+            if (items.Count == 0) { @out.WriteLine("No Places yet."); return 0; }
             string Row(string name, string id, string customer, string targets) =>
-                name.PadRight(items.Max(item => TerminalText.Escape(item.Name).Length) + 2) + id.PadRight(34) + customer.PadRight(items.Max(item => TerminalText.Escape(item.Customer).Length) + 2) + targets;
+                name.PadRight(items.Max(item => TerminalText.Escape(item.DisplayName).Length) + 2) + id.PadRight(34) + customer.PadRight(items.Max(item => TerminalText.Escape(item.Customer).Length) + 2) + targets;
             @out.WriteLine(Row("NAME", "ID", "CUSTOMER", "LAST TARGETS").TrimEnd());
             foreach (var item in items)
-                @out.WriteLine(Row(TerminalText.Escape(item.Name), item.Id, TerminalText.Escape(item.Customer), TerminalText.Escape(item.LastTargets)).TrimEnd());
+                @out.WriteLine(Row(TerminalText.Escape(item.DisplayName), item.Id, TerminalText.Escape(item.Customer), TerminalText.Escape(item.LastTargets)).TrimEnd());
             return 0;
         }
 
@@ -436,7 +458,7 @@ namespace KillerScan.Features.Cli
 
         /// <summary>
         /// Lists the saved runs, newest first, or shows one by its number in that list or its scannedAt, in any
-        /// scan output format or as a comparison with its baseline. Every Location is read unless /location names
+        /// scan output format or as a comparison with its baseline. Every Location is read unless /place names
         /// one. Nothing is written: retention the app would apply on load is applied here in memory only.
         /// </summary>
         internal static int RunHistory(List<string> positionals, Dictionary<string, string> options,
@@ -446,23 +468,23 @@ namespace KillerScan.Features.Cli
             if (positionals.Count > 1 || !Only(options, "/location", "--location", "/compare", "--compare", "/json", "--json",
                     "/csv", "--csv", "/html", "--html", "/table", "--table", "/format", "--format", "/export", "--export",
                     "/output", "--output", "/theme", "--theme", "/no-header", "--no-header", "/quiet", "--quiet"))
-                return Usage(err, "/history takes at most one run, /location and /json, or with a run /compare and the scan output options.");
+                return Usage(err, "/history takes at most one run, /place and /json, or with a run /compare and the scan output options.");
             bool compare = Has(options, "/compare", "--compare");
             if (positionals.Count == 0 && (compare || options.Keys.Any(name => !Eq(name, "/json") && !Eq(name, "--json") && !Eq(name, "/location") && !Eq(name, "--location"))))
                 return Usage(err, "/compare and the export options need a run: killerscan history <run>.");
 
             var items = LocationCatalog.ReadExisting(LocationService.Root, out string? catalogError);
-            if (catalogError != null) return Usage(err, "Locations are unavailable - " + Flatten(catalogError), 1);
+            if (catalogError != null) return Usage(err, "Places are unavailable - " + Flatten(catalogError), 1);
             var catalog = new LocationCatalog(LocationService.Root);
             var sources = new List<(string Name, string Path)>();
             if (Value(options, "/location", "--location") is { } locationText)
             {
                 var info = ResolveLocation(locationText, items, out string? resolveError);
                 if (info == null) return Usage(err, resolveError!);
-                sources.Add((info.Name, Path.Combine(catalog.DirectoryFor(info), "history.json")));
+                sources.Add((info.DisplayName, Path.Combine(catalog.DirectoryFor(info), "history.json")));
             }
-            else if (items.Count > 0) sources.AddRange(items.Select(info => (info.Name, Path.Combine(catalog.DirectoryFor(info), "history.json"))));
-            // Before the first start moves it into Unassigned, the history is the app-wide file.
+            else if (items.Count > 0) sources.AddRange(items.Select(info => (info.DisplayName, Path.Combine(catalog.DirectoryFor(info), "history.json"))));
+            // Before the first start moves it into the first Place, the history is the app-wide file.
             else sources.Add(("", Path.Combine(LocationService.Root, "history.json")));
 
             var runs = new List<HistoryRun>();
@@ -473,16 +495,29 @@ namespace KillerScan.Features.Cli
                 if (store.LoadError is { } loadError)
                     return Usage(err, "the history " + (name.Length > 0 ? "of \"" + name + "\" " : "") + "could not be read - " + Flatten(loadError), 1);
                 runs.AddRange(store.Entries.Select(entry => new HistoryRun(entry, name, store)));
+                var tests = new SpeedTestStore(Path.Combine(Path.GetDirectoryName(path)!, SpeedTestStore.FileName));
+                tests.LoadReadOnly(store.Retention);
+                if (tests.Error is { } testError)
+                    return Usage(err, "the speed tests " + (name.Length > 0 ? "of \"" + name + "\" " : "") + "could not be read - " + Flatten(testError), 1);
+                runs.AddRange(tests.Tests.Select(test => new HistoryRun(ScanHistoryEntry.ForSpeedTest(test, tests), name, store)));
             }
             runs = [.. runs.OrderByDescending(run => run.Entry.ScannedAt)];
             static string When(DateTimeOffset at) => at.ToString("o", CultureInfo.InvariantCulture);
+            static string Kind(ScanHistoryEntry run) => run.Speed == null ? "scan" : "speedtest";
+            static SavedSpeedReport? Figures(ScanHistoryEntry run) => run.Speed is not { } test ? null
+                : new(test.Endpoint, test.DownloadMbps, test.UploadMbps, test.IdleLatencyMs, test.JitterMs, test.DownloadLoadedLatencyMs, test.UploadLoadedLatencyMs,
+                    test.ElapsedSeconds, test.DownloadStreams, test.UploadStreams, test.BytesTransferred, test.Completed, test.Source);
+            static string Measured(double? value, string unit) =>
+                value is { } number ? number.ToString("0.##", CultureInfo.InvariantCulture) + " " + unit : "not measured";
+            static string InWords(ScanHistoryEntry run) => run.Speed is not { } test ? run.DisplayName
+                : (test.Name.Length > 0 ? test.Name : "Speed test") + ": " + Measured(test.DownloadMbps, "down") + ", " + Measured(test.UploadMbps, "up Mbps");
 
             if (positionals.Count == 0)
             {
                 if (Has(options, "/json", "--json"))
                 {
                     @out.WriteLine(CliReports.OnOneLine(runs.Select((run, index) => new RunReport(index + 1, When(run.Entry.ScannedAt), run.Location, run.Entry.Target,
-                        run.Entry.Name, run.Entry.Devices.Count, run.Entry.Completion.ToString(), run.Entry.Adapter)).ToList()));
+                        run.Entry.Name, run.Entry.Devices.Count, run.Entry.Completion.ToString(), run.Entry.Adapter, Kind(run.Entry), Figures(run.Entry))).ToList()));
                     return 0;
                 }
                 if (runs.Count == 0) { @out.WriteLine("No saved scans yet."); return 0; }
@@ -490,10 +525,10 @@ namespace KillerScan.Features.Cli
                 {
                     (index + 1).ToString(CultureInfo.InvariantCulture),
                     run.Entry.ScannedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
-                    TerminalText.Escape(run.Location), TerminalText.Escape(run.Entry.DisplayName),
-                    run.Entry.Devices.Count.ToString(CultureInfo.InvariantCulture), run.Entry.Completion.ToString()
+                    TerminalText.Escape(run.Location), TerminalText.Escape(InWords(run.Entry)),
+                    run.Entry.Speed != null ? "-" : run.Entry.Devices.Count.ToString(CultureInfo.InvariantCulture), run.Entry.Completion.ToString()
                 }).ToList();
-                string[] headers = ["#", "SCANNED", "LOCATION", "SCAN", "DEVICES", "STATUS"];
+                string[] headers = ["#", "SCANNED", "PLACE", "SCAN", "DEVICES", "STATUS"];
                 var width = headers.Select((header, c) => Math.Max(header.Length, rows.Max(row => row[c].Length))).ToArray();
                 string Line(string[] cells) => string.Join("  ", cells.Select((cell, c) => c == cells.Length - 1 ? cell : cell.PadRight(width[c]))).TrimEnd();
                 @out.WriteLine(Line(headers));
@@ -512,7 +547,7 @@ namespace KillerScan.Features.Cli
             {
                 var matches = runs.Where(run => run.Entry.ScannedAt == at).ToList();
                 if (matches.Select(run => run.Location).Distinct().Count() > 1)
-                    return Usage(err, "runs in more than one Location were saved at " + wanted + ". Add /location to pick one.");
+                    return Usage(err, "runs in more than one Place were saved at " + wanted + ". Add /place to pick one.");
                 found = matches.FirstOrDefault();
             }
             else return Usage(err, "a run is its number from killerscan history or its scannedAt from history /json.");
@@ -521,10 +556,35 @@ namespace KillerScan.Features.Cli
             static DeviceReport Saved(HistoricalDevice device) =>
                 new(device.IpAddress, device.Hostname, device.MacAddress, device.Vendor, device.DeviceType, device.OpenPorts);
 
+            if (entry.Speed is { } speed)
+            {
+                if (!Only(options, "/location", "--location", "/json", "--json"))
+                    return Usage(err, "this run is a speed test, which has no devices to compare or export. It accepts /place and /json.");
+                if (Has(options, "/json", "--json"))
+                {
+                    @out.WriteLine(CliReports.Indented(new SavedRunReport(When(entry.ScannedAt), found.Location, entry.Target, entry.Name,
+                        entry.Completion.ToString(), entry.Adapter, [], Kind(entry), Figures(entry))));
+                    return 0;
+                }
+                void Fact(string label, string value) => @out.WriteLine(label.PadRight(24) + TerminalText.Escape(value));
+                @out.WriteLine(TerminalText.Escape(entry.Name.Length > 0 ? entry.Name : "Speed test") + "  " + entry.ScannedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture));
+                if (found.Location.Length > 0) Fact("Place", found.Location);
+                Fact("Download", Measured(speed.DownloadMbps, "Mbps"));
+                Fact("Upload", Measured(speed.UploadMbps, "Mbps"));
+                Fact("Idle latency", Measured(speed.IdleLatencyMs, "ms"));
+                Fact("Jitter", Measured(speed.JitterMs, "ms"));
+                Fact("Latency, downloading", Measured(speed.DownloadLoadedLatencyMs, "ms"));
+                Fact("Latency, uploading", Measured(speed.UploadLoadedLatencyMs, "ms"));
+                Fact("Server", speed.Server);
+                if (speed.Source.Length > 0) Fact("Measured by", speed.Source);
+                if (!speed.Completed) @out.WriteLine("A data limit ended this test early.");
+                return 0;
+            }
+
             if (compare)
             {
                 if (!Only(options, "/location", "--location", "/compare", "--compare", "/json", "--json"))
-                    return Usage(err, "/compare accepts /location and /json.");
+                    return Usage(err, "/compare accepts /place and /json.");
                 var comparison = found.Store.Compare(entry);
                 // Without a baseline every device would come back as added, which a script would read as change.
                 var baseline = comparison.Previous;
@@ -577,7 +637,7 @@ namespace KillerScan.Features.Cli
             string body = format switch
             {
                 "json" => CliReports.Indented(new SavedRunReport(When(entry.ScannedAt), found.Location, entry.Target, entry.Name,
-                    entry.Completion.ToString(), entry.Adapter, [.. entry.Devices.Select(Saved)])),
+                    entry.Completion.ToString(), entry.Adapter, [.. entry.Devices.Select(Saved)], Kind(entry), null)),
                 // The report is dated when the run happened, the way History's own HTML export is.
                 "html" => ReportExport.BuildSnapshotHtml(devices, entry.Target, theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98" : theme.ToLowerInvariant(),
                     entry.ScannedAt, entry.Completion, location: found.Location, adapter: entry.Adapter),
@@ -727,11 +787,16 @@ namespace KillerScan.Features.Cli
             return samples.Any(sample => sample.Success) ? 0 : 3;
         }
 
-        private static int RunSpeedTest(List<string> positionals, Dictionary<string, string> options,
+        /// <summary>The MAC address of this network's router, or empty. Tests answer for it.</summary>
+        internal static Func<string> CurrentGateway { get; set; } = ScanNetwork.CurrentGatewayMac;
+
+        internal static int RunSpeedTest(List<string> positionals, Dictionary<string, string> options,
                                         TextWriter @out, TextWriter err)
         {
+            if (Value(options, "/record", "--record") is { } resultFile)
+                return RecordSpeedTest(resultFile, positionals, options, @out, err);
             if (positionals.Count > 0 || !Only(options, "/json", "--json"))
-                return Usage(err, "/speedtest takes no target and accepts /json.");
+                return Usage(err, "/speedtest takes no target and accepts /json. With /record it saves a finished test and also accepts /place.");
             var result = new SpeedTestEngine().RunAsync(new SpeedTestOptions(), null, CancellationToken.None).GetAwaiter().GetResult();
             var output = new SpeedReport(result.Endpoint.ToString(), result.Download.Mbps, result.Upload.Mbps, result.IdleLatencyMs, result.JitterMs,
                 result.Download.LoadedLatencyMs, result.Upload.LoadedLatencyMs, result.Elapsed.TotalSeconds);
@@ -743,6 +808,53 @@ namespace KillerScan.Features.Cli
                 @out.WriteLine($"Latency   {output.IdleLatencyMs:0.##} ms");
                 @out.WriteLine($"Jitter    {output.JitterMs:0.##} ms");
             }
+            return 0;
+        }
+
+        /// <summary>
+        /// Saves a finished speed test to a Place's History. It measures nothing and sends nothing. Without /place it goes to the
+        /// one Place that knows this network's router, and to none when there isn't exactly one: a result is never guessed into
+        /// another site's History.
+        /// </summary>
+        private static int RecordSpeedTest(string path, List<string> positionals, Dictionary<string, string> options, TextWriter @out, TextWriter err)
+        {
+            if (positionals.Count > 0 || !Only(options, "/record", "--record", "/location", "--location", "/json", "--json"))
+                return Usage(err, "/speedtest /record takes one file and accepts /place and /json.");
+            if (SpeedTestResultFile.Read(path, out string? fileError) is not { } test) return Usage(err, fileError!);
+            var items = LocationCatalog.ReadExisting(LocationService.Root, out string? catalogError);
+            if (catalogError != null) return Usage(err, "Places are unavailable - " + Flatten(catalogError), 1);
+            LocationInfo? place;
+            if (Value(options, "/location", "--location") is { } wanted)
+            {
+                place = ResolveLocation(wanted, items, out string? resolveError);
+                if (place == null) return Usage(err, resolveError!);
+            }
+            else
+            {
+                var known = LocationCatalog.Matching(items, CurrentGateway());
+                if (known.Count > 1)
+                    return Usage(err, "nothing was saved, because more than one Place knows this network's router: "
+                        + string.Join(", ", known.Select(item => item.DisplayName)) + ". Name one with /place.", 3);
+                if (known.Count == 0)
+                    return Usage(err, "nothing was saved, because no Place knows this network's router. Scan this network in KillerScan once, or name a Place with /place.", 3);
+                place = known[0];
+            }
+            // The Place's own history setting decides how long the test is kept, so it has to be readable.
+            string folder = new LocationCatalog(LocationService.Root).DirectoryFor(place);
+            var history = new HistoryStore(Path.Combine(folder, "history.json"));
+            history.LoadReadOnly();
+            if (history.LoadError is { } unreadable) return Usage(err, $"the history of \"{place.DisplayName}\" could not be read - {Flatten(unreadable)}", 1);
+            var store = new SpeedTestStore(Path.Combine(folder, SpeedTestStore.FileName));
+            switch (store.Add(test, history.Retention, out bool added))
+            {
+                case AdoptResult.Failed: return Usage(err, "the speed test could not be saved - " + Flatten(store.Error), 1);
+                case AdoptResult.NotRetained:
+                    return Usage(err, $"the speed test was not saved, because the history setting of \"{place.DisplayName}\" would delete it at once.", 1);
+            }
+            if (Has(options, "/json", "--json"))
+                @out.WriteLine(CliReports.OnOneLine(new SpeedSavedReport(true, added, place.DisplayName, test.StartedAt.ToString("o", CultureInfo.InvariantCulture))));
+            else
+                @out.WriteLine((added ? "Saved to History in " : "Already in the History of ") + TerminalText.Escape(place.DisplayName) + ".");
             return 0;
         }
 
@@ -847,18 +959,18 @@ namespace KillerScan.Features.Cli
                 if (OffLinkTarget(binding, reach, out string? offLink)) return Usage(err, offLink!);
             }
 
-            // With /location both commands apply its names and types. Only a scan records
+            // With /place both commands apply its names and types. Only a scan records
             // history and updates Known; a probe changes no saved Location data.
-            // Without it, it is a Temporary scan: nothing saved is read and nothing is written.
+            // Without it, nothing saved is read and nothing is written.
             string? locationText = Value(options, "/location", "--location");
             LocationData? location = null;
             if (locationText != null)
             {
-                if (demo) return Usage(err, "/location does not work with /demo.");
-                watchdog.Step("loading Locations");
-                if (!LocationService.Loaded) LocationService.Load("Unassigned");
+                if (demo) return Usage(err, "/place does not work with /demo.");
+                watchdog.Step("loading Places");
+                if (!LocationService.Loaded) LocationService.Load(PlaceNames.First);
                 if (LocationService.LoadError is { } locationError)
-                    return Usage(err, "Locations are unavailable - " + Flatten(locationError), 1);
+                    return Usage(err, "Places are unavailable - " + Flatten(locationError), 1);
                 var info = ResolveLocation(locationText, LocationService.Items, out string? resolveError);
                 if (info == null) return Usage(err, resolveError!);
                 location = LocationService.Get(info);
@@ -938,7 +1050,7 @@ namespace KillerScan.Features.Cli
                         {
                             var soFar = scanner.FoundSoFar(out var notChecked);
                             stopped = StoppedEarly(timeout, reached, doing, soFar.Count, notChecked);
-                            if (location?.Info is { } unrecorded) stopped += $" The run isn't in the history of {unrecorded.Name}, because it isn't a whole scan.";
+                            if (location?.Info is { } unrecorded) stopped += $" The run isn't in the history of {unrecorded.DisplayName}, because it isn't a whole scan.";
                             operation = Task.FromResult(soFar);
                         }
                     }
@@ -976,7 +1088,7 @@ namespace KillerScan.Features.Cli
                 // The Location can be deleted in the app while this scan runs. Writing then would
                 // recreate its folder as an orphan nobody can open, so the run is not recorded.
                 if (location.Info is { } info && !LocationService.StillExists(info.Id))
-                    err.WriteLine(PaintErr("Warning: Location \"" + info.Name + "\" was deleted during the scan, so the run was not recorded.", AnsiBad));
+                    err.WriteLine(PaintErr("Warning: Place \"" + info.DisplayName + "\" was deleted during the scan, so the run was not recorded.", AnsiBad));
                 else
                     RecordToLocation(location, parsed!.Summary, targetText, devices, quick, err, quiet, terminalProgress, scanOptions, adapter, network);
             }
@@ -1196,14 +1308,18 @@ namespace KillerScan.Features.Cli
             "  killerscan uiscan [targets]      open the interface and begin scanning",
             "  killerscan probe <IPv4>          deep-probe one host, including ports 1-1024",
             "  killerscan network               show the detected interface, subnet, gateway, and DNS",
-            "  killerscan locations             list saved Locations and their IDs; changes nothing",
-            "  killerscan history [run]         list saved scans, or show, export or compare one; changes nothing",
+            "  killerscan places                list saved Places and their IDs; changes nothing",
+            // KillerMCP looks for the older lines here and further down before it offers a Place, so their words stay.
+            "  killerscan locations             the same list, under its earlier name",
+            "  killerscan history [run]         list saved scans and speed tests, or show, export or compare one; changes nothing",
             "  killerscan vendor <MAC>          look up a MAC address in the offline OUI database",
             "  killerscan ping <target>         send a bounded set of ICMP checks",
             "  killerscan trace <target>        trace the network path to an IPv4 target",
             "  killerscan diagnose <target>     check name resolution, reverse DNS, ping, route, and TCP ports",
             "  killerscan watch <targets>       sample up to 16 IPv4 targets for availability",
             "  killerscan speedtest             run the native KillerSpeed test",
+            // KillerMCP looks for "speedtest --record" before it offers to save a test.
+            "  killerscan speedtest --record <file.json>   save a finished test to History; runs no test",
             "  killerscan version               print the version             /help  show this text", "",
             "SCAN AND PROBE OPTIONS",
             "  /quick                 discovery only; skip fingerprinting and the full port pass",
@@ -1220,10 +1336,11 @@ namespace KillerScan.Features.Cli
             "  /limit <count>         keep the first N rows after filtering and sorting",
             "  /fail-empty            return exit code 3 when no rows remain",
             "  /demo                  fabricated network for screenshots; scans nothing (with /scan)",
-            "  /location <name|id>    apply a saved Location's device names and types",
+            "  /place <name|id>       apply a saved Place's device names and types",
             "                        scan: records history and updates its Known list",
             "                        probe: changes neither history nor the Known list",
-            "                        without /location, nothing saved is read or written",
+            "                        without /place, nothing saved is read or written",
+            "  /location <name|id>    the same as /place, under its earlier name",
             "  /skip <check,...>      turn checks off: " + string.Join(", ", ScanOptions.Features),
             "  /adapter <name|ip>     send every probe from one adapter; only its own network is reachable", "",
             "PING, TRACE, DIAGNOSE AND WATCH OPTIONS",
@@ -1233,9 +1350,16 @@ namespace KillerScan.Features.Cli
             "  /ports <p,p,...>       diagnose: the TCP ports to try (default 22,80,443,445,3389)",
             "  /max-seconds <n>       stop watch after 1 to 600 seconds and keep the samples so far", "", "HISTORY OPTIONS",
             "  [run]                  its number in the list (1 is newest) or its scannedAt from /json",
-            "  /location <name|id>    only that Location's runs; without it, every Location",
+            "  /place <name|id>       only that Place's runs; without it, every Place",
             "  /compare               what changed since the run's baseline, the last complete run like it",
-            "                        a run also takes /format, /export, /theme and /no-header", "", "OUTPUT OPTIONS",
+            "                        a run also takes /format, /export, /theme and /no-header",
+            "                        a speed test takes only /json", "", "SPEED TEST OPTIONS",
+            "  /record <file.json>    save the finished test in the file: startedAt with its offset, endpoint,",
+            "                        downloadMbps and uploadMbps (one can be null), and optionally idleLatencyMs, jitterMs,",
+            "                        downloadLoadedLatencyMs, uploadLoadedLatencyMs, elapsedSeconds, downloadStreams,",
+            "                        uploadStreams, bytesTransferred, completed, source and adapter",
+            "  /place <name|id>       the Place it goes to; without it, the one that knows this network's router",
+            "                        sent twice, a test is saved once", "", "OUTPUT OPTIONS",
             "  /format <kind>         table, csv, json, or html",
             "  /table | /csv | /json | /html   shorthand for /format",
             "  /export <path>         write output; extension selects format unless overridden (or /output)",
@@ -1260,7 +1384,7 @@ namespace KillerScan.Features.Cli
             "  killerscan watch 192.168.1.1 192.168.1.20 /count 6 /interval 2 /json",
             "  killerscan speedtest /json",
             "  killerscan network /json   killerscan vendor 00:11:22:33:44:55 /json",
-            "  killerscan history /location Office /json",
+            "  killerscan history /place Office /json",
             "  killerscan history 1 /compare   killerscan history 2 /export run.html /theme trashpolka", "",
             $"Several targets may be separate or comma-delimited; overlaps are deduplicated and the ceiling is {ScanTargets.MaxAddresses:N0} addresses.",
             "Ctrl+C cancels. Exit codes: 0 success, 1 failure/cancel/timeout, 2 usage, 3 empty/not found,",

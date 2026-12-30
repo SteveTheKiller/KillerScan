@@ -132,7 +132,12 @@ internal static partial class HistoryUiTests
         var window = new MainWindow();
         if (menusOnly) { CheckMenuIcons(window, assembly, directory.FullName, Theme); return; }
         var location = (KillerScan.Services.LocationData)window.GetType().GetProperty("ShellLocation", Instance)!.GetValue(window)!;
-        void SeedHistory(IList values) => location.History.SeedDemo(values.Cast<KillerScan.Services.ScanHistoryEntry>());
+        // These checks are about scans. SpeedHistoryUiTests has the speed tests.
+        void SeedHistory(IList values)
+        {
+            location.History.SeedDemo(values.Cast<KillerScan.Services.ScanHistoryEntry>());
+            location.SpeedTests.SeedDemo([]);
+        }
         var entryType = assembly.GetType("KillerScan.Services.ScanHistoryEntry", true)!;
         var deviceType = assembly.GetType("KillerScan.Services.HistoricalDevice", true)!;
         object Device(string identity, string ip, string name)
@@ -382,7 +387,7 @@ internal static partial class HistoryUiTests
         var heading = (TextBlock)window.FindName("SidebarHeading");
         var sidebar = (FrameworkElement)window.FindName("HistorySidebar");
         var sidebarParent = (FrameworkElement)sidebar.Parent;
-        Require(heading.Text == "Scan History" && heading.TextAlignment == TextAlignment.Center,
+        Require(heading.Text == "History" && heading.TextAlignment == TextAlignment.Center,
             "The English sidebar heading is capitalized and centered.");
         var headingGroup = (Panel)window.FindName("HistorySidebarHeader");
         Require(Math.Abs(headingGroup.TranslatePoint(new Point(), sidebarParent).X + headingGroup.ActualWidth / 2 - sidebarParent.ActualWidth / 2) < 1,
@@ -404,8 +409,8 @@ internal static partial class HistoryUiTests
         var texts = new List<TextBlock>();
         void Collect(DependencyObject parent)
         {
-            // The Location label is collapsed unless History lists every Location.
-            if (parent is TextBlock text && text.Visibility == Visibility.Visible) texts.Add(text);
+            // The Place's name is collapsed unless History lists every Place, and the icon in front is no text.
+            if (parent is TextBlock text and not KillerFamily.Accessibility.Glyph && text.Visibility == Visibility.Visible) texts.Add(text);
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++) Collect(VisualTreeHelper.GetChild(parent, i));
         }
         var secondRow = (ListBoxItem)historyList.ItemContainerGenerator.ContainerFromIndex(1);
@@ -446,7 +451,7 @@ internal static partial class HistoryUiTests
                 else app.Resources.Remove("UiFont");
                 Call(window, "ApplyFlatChrome"); Call(window, "ApplySidebarState", false); Render(root, 1200, 780);
                 var row = (ListBoxItem)historyList.ItemContainerGenerator.ContainerFromIndex(0);
-                var date = VisualChildren<TextBlock>(row).First();
+                var date = DateIn(row);
                 var face = new Typeface(date.FontFamily, date.FontStyle, date.FontWeight, date.FontStretch);
                 double needed = new FormattedText(date.Text, System.Globalization.CultureInfo.CurrentCulture, date.FlowDirection,
                     face, date.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(date).PixelsPerDip).WidthIncludingTrailingWhitespace;
@@ -460,6 +465,7 @@ internal static partial class HistoryUiTests
             }
         }
         app.Resources.Remove("UiFont");
+        TextBlock DateIn(ListBoxItem item) => VisualChildren<TextBlock>(item).First(text => text is not KillerFamily.Accessibility.Glyph);
         // A width the user chose is kept even when the row font is wide: the date shrinks instead of
         // the panel growing. Courier New stands in for a wide row font.
         Call(window, "ApplyAppScale", 1.0, false);
@@ -470,7 +476,7 @@ internal static partial class HistoryUiTests
         Call(window, "ApplySidebarState", false); Render(root, 1200, 780);
         {
             var row = (ListBoxItem)historyList.ItemContainerGenerator.ContainerFromIndex(0);
-            var date = VisualChildren<TextBlock>(row).First();
+            var date = DateIn(row);
             Require(date.FontFamily.Source == "Courier New" && Math.Abs(sidebar.ActualWidth - narrowest) < 30 && date.FontSize < 13 && date.FontSize >= 13 * 0.85 - 0.01,
                 "A wide row font keeps the chosen sidebar width and draws the date smaller (" + sidebar.ActualWidth.ToString("0.#") +
                 " wide, date at " + date.FontSize.ToString("0.##") + ").");
@@ -834,7 +840,10 @@ internal static partial class HistoryUiTests
         foreach (var modifiers in new[] { ModifierKeys.None, ModifierKeys.Control, ModifierKeys.Control | ModifierKeys.Shift, ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift })
             Require(!(bool)match.Invoke(null, new object[] { Key.R, modifiers })!, "Other R chords retain their existing scope.");
         SaveMenu(menu, app, Path.Combine(output, "History-settings-menu.png"));
-        var confirmation = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, null)!;
+        string Asked(int scans, int tests) => ((TextBlock)((Window)Call(window, "CreateHistoryRemovalConfirmation", scans, tests, null)!).FindName("DetailText")).Text;
+        Require(Asked(0, 3) == string.Format((string)app.FindResource("Str_History_RemoveTestsConfirm"), 3) &&
+            Asked(7, 3) == string.Format((string)app.FindResource("Str_History_RemoveBothConfirm"), 7, 3), "The removal dialog counts speed tests apart from scans.");
+        var confirmation = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, 0, null)!;
         Require(((TextBlock)confirmation.FindName("DetailText")).Text == string.Format((string)app.FindResource("Str_History_RemoveConfirm"), 7),
             "The actual removal dialog names its deletion count and permanent effect.");
         // 98SE keeps the gray button and has red words on it. Every other theme fills the button.
@@ -854,7 +863,7 @@ internal static partial class HistoryUiTests
         Save(Render(surface, 400, (int)Math.Ceiling(surface.DesiredSize.Height)), Path.Combine(output, "History-removal-confirmation.png"));
         ((Button)confirmation.FindName("CancelButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Require(!(bool)Property(confirmation, "Confirmed")!, "The actual confirmation Cancel declines deletion.");
-        var accepted = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, null)!;
+        var accepted = (Window)Call(window, "CreateHistoryRemovalConfirmation", 7, 0, null)!;
         ((Button)accepted.FindName("OkButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Require((bool)Property(accepted, "Confirmed")!, "The actual Delete scans button explicitly confirms.");
     }

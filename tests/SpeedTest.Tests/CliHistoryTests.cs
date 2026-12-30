@@ -114,7 +114,7 @@ internal static class CliHistoryTests
             // Scripts and KillerMCP read this text, so its names, their order, the empty values and the escaping are held to the letter.
             string At(DateTimeOffset when) => when.ToString("o", CultureInfo.InvariantCulture).Replace("+", "\\u002B");
             Exactly("history /json", list.Out, $$"""
-                [{"number":1,"scannedAt":"{{At(newest)}}","location":"Office","target":"192.168.1.0/24","name":"Front office","devices":2,"completion":"Complete","adapter":""},{"number":2,"scannedAt":"{{At(labRun)}}","location":"Lab","target":"10.0.0.0/24","name":"","devices":1,"completion":"Complete","adapter":""},{"number":3,"scannedAt":"{{At(older)}}","location":"Office","target":"192.168.1.0/24","name":"","devices":2,"completion":"Complete","adapter":""}]
+                [{"number":1,"scannedAt":"{{At(newest)}}","location":"Office","target":"192.168.1.0/24","name":"Front office","devices":2,"completion":"Complete","adapter":"","kind":"scan","speed":null},{"number":2,"scannedAt":"{{At(labRun)}}","location":"Lab","target":"10.0.0.0/24","name":"","devices":1,"completion":"Complete","adapter":"","kind":"scan","speed":null},{"number":3,"scannedAt":"{{At(older)}}","location":"Office","target":"192.168.1.0/24","name":"","devices":2,"completion":"Complete","adapter":"","kind":"scan","speed":null}]
                 """);
             Exactly("history <n> /json", shown.Out, $$"""
                 {
@@ -144,7 +144,9 @@ internal static class CliHistoryTests
                       "deviceType": "",
                       "openPorts": []
                     }
-                  ]
+                  ],
+                  "kind": "scan",
+                  "speed": null
                 }
                 """);
             Exactly("history /compare /json", compare.Out, $$$"""
@@ -156,7 +158,7 @@ internal static class CliHistoryTests
             var places = new StringWriter();
             CliRunner.RunLocations([], new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["/json"] = "" }, places, new StringWriter());
             Exactly("locations /json", places.ToString().Trim(), $$"""
-                [{"id":"{{lab.Id}}","name":"Lab","customer":"","lastTargets":"","lastAdapter":""},{"id":"{{office.Id}}","name":"Office","customer":"","lastTargets":"","lastAdapter":""}]
+                [{"id":"{{lab.Id}}","name":"Lab","customer":"","lastTargets":"","lastAdapter":""},{"id":"unassigned","name":"My network","customer":"","lastTargets":"","lastAdapter":""},{"id":"{{office.Id}}","name":"Office","customer":"","lastTargets":"","lastAdapter":""}]
                 """);
 
             var compareText = Call("1", "/location", "Office", "/compare");

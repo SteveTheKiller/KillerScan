@@ -90,7 +90,8 @@ try {
 
     $env:KS_EXE = New-FakeExe 'listed' '[{"id":"a1","name":"Acme Dental","customer":"Acme","lastTargets":"10.1.0.0/24","lastAdapter":""}]' '' 0
     $sites = @(locations)
-    Require ($sites.Count -eq 1 -and $sites[0].Id -eq 'a1' -and $sites[0].Name -eq 'Acme Dental' -and $sites[0].LastTargets -eq '10.1.0.0/24') 'locations returns each Location as an object.'
+    Require ($sites.Count -eq 1 -and $sites[0].Id -eq 'a1' -and $sites[0].Name -eq 'Acme Dental' -and $sites[0].LastTargets -eq '10.1.0.0/24') 'locations returns each Place as an object.'
+    Require (@(places).Count -eq 1 -and @(places)[0].Id -eq 'a1') 'places returns the same list.'
     $env:KS_EXE = New-FakeExe 'unlisted' '[]' '' 0
     Require (@(locations).Count -eq 0) 'No Locations is an empty result, not an error.'
     $env:KS_EXE = New-FakeExe 'unreadable' '' 'Error: Locations are unavailable' 1
@@ -108,7 +109,16 @@ try {
     $env:KS_EXE = $located
     $site = @(scan 192.0.2.0/30 -Location 'Acme Dental')
     Require ($site.Count -eq 1 -and $site[0].Ip -eq '192.0.2.7') '-Location passes the Location name, spaces included, to the app.'
-    Require (@(scan 192.0.2.0/30).Count -eq 0) 'Without -Location no /location is passed.'
+    Require (@(scan 192.0.2.0/30 -Place 'Acme Dental').Count -eq 1) '-Place does the same.'
+    Require (@(scan 192.0.2.0/30).Count -eq 0) 'Without -Place no /location is passed.'
+
+    $speed = '{"endpoint":"https://speed.cloudflare.com/","downloadMbps":91.4,"uploadMbps":40.2,"source":"KillerMCP"}'
+    $env:KS_EXE = New-FakeExe 'runs' ('[{"number":1,"scannedAt":"2026-12-29T10:00:00.0000000-08:00","location":"Office","target":"speed.cloudflare.com","name":"","devices":0,"completion":"Complete","adapter":"","kind":"speedtest","speed":' + $speed + '},{"number":2,"scannedAt":"2026-12-29T09:00:00.0000000-08:00","location":"Office","target":"192.0.2.0/30","name":"","devices":2,"completion":"Complete","adapter":"","kind":"scan","speed":null}]') '' 0
+    $runs = @(scanhistory)
+    Require ($runs.Count -eq 2 -and $runs[0].Kind -eq 'speedtest' -and $runs[0].Speed.downloadMbps -eq 91.4 -and $runs[1].Kind -eq 'scan' -and $null -eq $runs[1].Speed) 'scanhistory tells speed tests from scans and gives their figures.'
+    Require ($runs[0].Place -eq 'Office' -and $runs[0].Location -eq 'Office') 'scanhistory names the Place, and keeps the earlier property.'
+    $env:KS_EXE = New-FakeExe 'onetest' ('{"scannedAt":"2026-12-29T10:00:00.0000000-08:00","location":"Office","target":"speed.cloudflare.com","name":"","completion":"Complete","adapter":"","devices":[],"kind":"speedtest","speed":' + $speed + '}') '' 0
+    Require ((scanhistory -Run 1).uploadMbps -eq 40.2) 'One speed test comes back with its figures.'
 
     $skipped = Join-Path $work 'skipped.cmd'
     Set-Content -LiteralPath $skipped -Encoding Ascii -Value @(

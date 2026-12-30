@@ -26,10 +26,20 @@ namespace KillerScan.Features.Cli
     internal sealed record VendorReport(string Mac, string Vendor, bool Known);
 
     /// <summary>One line of the history list.</summary>
-    internal sealed record RunReport(int Number, string ScannedAt, string Location, string Target, string Name, int Devices, string Completion, string Adapter);
+    internal sealed record RunReport(int Number, string ScannedAt, string Location, string Target, string Name, int Devices, string Completion, string Adapter,
+        string Kind, SavedSpeedReport? Speed);
+
+    /// <summary>What a saved speed test measured. Speed is null for a scan, whose Kind is "scan" and not "speedtest".</summary>
+    internal sealed record SavedSpeedReport(string Endpoint, double? DownloadMbps, double? UploadMbps, double? IdleLatencyMs, double? JitterMs,
+        double? DownloadLoadedLatencyMs, double? UploadLoadedLatencyMs, double? ElapsedSeconds, int? DownloadStreams, int? UploadStreams,
+        long? BytesTransferred, bool Completed, string Source);
+
+    /// <summary>The answer of speedtest --record. KillerMCP reads the location.</summary>
+    internal sealed record SpeedSavedReport(bool Saved, bool Added, string Location, string StartedAt);
 
     /// <summary>One saved run with its devices.</summary>
-    internal sealed record SavedRunReport(string ScannedAt, string Location, string Target, string Name, string Completion, string Adapter, List<DeviceReport> Devices);
+    internal sealed record SavedRunReport(string ScannedAt, string Location, string Target, string Name, string Completion, string Adapter, List<DeviceReport> Devices,
+        string Kind, SavedSpeedReport? Speed);
 
     internal sealed record DeviceReport(string IpAddress, string Hostname, string MacAddress, string Vendor, string DeviceType, List<int> OpenPorts);
 

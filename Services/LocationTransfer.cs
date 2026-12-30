@@ -20,21 +20,30 @@ namespace KillerScan.Services
         /// The Location as a .ksloc file. SSH usernames are included only when asked; passwords
         /// are never stored, so they never travel.
         /// </summary>
-        internal static byte[] Export(LocationInfo info, string directory, bool includeUsernames)
+        internal static byte[] Export(LocationInfo info, string directory, bool includeUsernames, string? name = null)
         {
             var files = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
-            foreach (string name in LocationData.StoreFiles)
+            foreach (string store in LocationData.StoreFiles)
             {
-                if (name == Logins && !includeUsernames) continue;
-                string path = Path.Combine(directory, name);
+                if (store == Logins && !includeUsernames) continue;
+                string path = Path.Combine(directory, store);
                 if (!File.Exists(path)) continue;
                 using var json = JsonDocument.Parse(File.ReadAllText(path));
-                files[name] = json.RootElement.Clone();
+                files[store] = json.RootElement.Clone();
+            }
+            // Beside the files and never among them: 1.9.0 to 2.0.2 refuse a file they don't know and skip a property they don't.
+            JsonElement? speedTests = null;
+            string tests = Path.Combine(directory, SpeedTestStore.FileName);
+            if (File.Exists(tests))
+            {
+                using var json = JsonDocument.Parse(File.ReadAllText(tests));
+                speedTests = json.RootElement.Clone();
             }
             var file = new TransferFile
             {
+                SpeedTests = speedTests,
                 Format = Format, Version = Version,
-                Name = info.Name, Customer = info.Customer, Notes = info.Notes, Icon = info.Icon, Files = files
+                Name = name ?? info.DisplayName, Customer = info.Customer, Notes = info.Notes, Icon = info.Icon, Files = files
             };
             return Encoding.UTF8.GetBytes(JsonSerializer.Serialize(file, new JsonSerializerOptions { WriteIndented = true }));
         }
@@ -77,20 +86,21 @@ namespace KillerScan.Services
             TransferFile? file;
             try { file = JsonSerializer.Deserialize<TransferFile>(bytes); }
             catch (JsonException) { file = null; }
-            if (file == null || file.Format != Format) { error = "This is not a KillerScan Location file."; return null; }
-            if (file.Version > Version) { error = "This Location file is from a newer version of KillerScan."; return null; }
-            if (file.Version != Version || string.IsNullOrWhiteSpace(file.Name)) { error = "This Location file is damaged."; return null; }
+            if (file == null || file.Format != Format) { error = "This is not a KillerScan Place file."; return null; }
+            if (file.Version > Version) { error = "This Place file is from a newer version of KillerScan."; return null; }
+            if (file.Version != Version || string.IsNullOrWhiteSpace(file.Name)) { error = "This Place file is damaged."; return null; }
             var files = file.Files ?? [];
             if (files.Keys.Any(name => !LocationData.StoreFiles.Contains(name, StringComparer.OrdinalIgnoreCase)))
             {
-                error = "This Location file contains something other than Location data.";
+                error = "This Place file contains something other than a Place's data.";
                 return null;
             }
             // Every saved file is a JSON object or list. Anything else, such as null, is refused
             // here rather than becoming a Location that cannot be opened.
-            if (files.Values.Any(value => value.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array)))
+            if (files.Values.Any(value => value.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
+                || file.SpeedTests is { ValueKind: not (JsonValueKind.Object or JsonValueKind.Null) })
             {
-                error = "This Location file is damaged.";
+                error = "This Place file is damaged.";
                 return null;
             }
 
@@ -107,12 +117,14 @@ namespace KillerScan.Services
                     byte[] content = Encoding.UTF8.GetBytes(pair.Value.GetRawText());
                     JsonPreferenceFile<object>.Publish(Path.Combine(prepared.Staging, pair.Key.ToLowerInvariant()), content);
                 }
+                if (file.SpeedTests is { ValueKind: JsonValueKind.Object } speedTests)
+                    JsonPreferenceFile<object>.Publish(Path.Combine(prepared.Staging, SpeedTestStore.FileName), Encoding.UTF8.GetBytes(speedTests.GetRawText()));
                 // Open the staged copy the way the app will. A file the stores cannot read is
                 // refused before the catalog changes, so no unusable Location is ever listed.
                 string? unreadable;
                 try { unreadable = LocationData.Open(new LocationInfo { Id = "import", Name = prepared.Name }, prepared.Staging).ReadError; }
                 catch (Exception ex) { unreadable = ex.Message; }
-                if (unreadable != null) { error = "This Location file is damaged. " + unreadable; prepared.Dispose(); return null; }
+                if (unreadable != null) { error = "This Place file is damaged. " + unreadable; prepared.Dispose(); return null; }
                 error = null;
                 return prepared;
             }
@@ -141,7 +153,7 @@ namespace KillerScan.Services
                 MoveDirectory(prepared.Staging, folder);
                 if (!catalog.Publish(entry))
                 {
-                    error = catalog.SaveError ?? catalog.LoadError ?? "The Location could not be added.";
+                    error = catalog.SaveError ?? catalog.LoadError ?? "The Place could not be added.";
                     // Back to staging, which disposing clears. If it cannot go, nothing lists it.
                     try { MoveDirectory(folder, prepared.Staging); }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
@@ -171,6 +183,9 @@ namespace KillerScan.Services
             public string? Notes { get; set; }
             public string? Icon { get; set; }
             public Dictionary<string, JsonElement>? Files { get; set; }
+
+            [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+            public JsonElement? SpeedTests { get; set; }
         }
     }
 }

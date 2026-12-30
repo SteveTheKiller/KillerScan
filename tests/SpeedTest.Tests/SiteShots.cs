@@ -113,7 +113,7 @@ internal static class SiteShots
             var list = (ListBox)window.FindName("HistoryList");
             if (list.Items.Count == 0) Invoke(window, "RefreshHistoryList");
             Pump(200);
-            if (list.Items.Count > 0) { list.SelectedIndex = 0; Invoke(window, "ShowHistoryEntry"); }
+            if (list.Items.Count > 0) { list.SelectedItem = list.Items.OfType<KillerScan.Services.ScanHistoryEntry>().First(entry => !entry.IsSpeedTest); Invoke(window, "ShowHistoryEntry"); }
             Pump(300);
             // All Devices fills the table; the Changes view of a demo run is only a row or two.
             if (Descendants(root).OfType<HistoryWorkspace>().FirstOrDefault() is { } history) Invoke(history, "SetView", true);

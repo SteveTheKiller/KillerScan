@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 adds Dutch and Thai, makes HTML reports half the size, and lets right-click cards and menus grow with the app size.
+2.1.0 saves your scans from the first one on, keeps speed tests in History, and adds Dutch and Thai.
 
 ### Fixed
+- On Windows, the Scan menu, the scan settings and the Place card open under their buttons in a maximized window too.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
@@ -16,11 +17,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The KillerSpeed results table has a straight right edge in Chinese, Japanese, Korean and Hindi too.
 
 ### Changed
+- Locations are called Places. Everybody starts in "My network", which saves every scan. "Scan without saving" is in the same list.
+- The Place button opens a card with all your Places, the scans saved in this one, and a pencil to edit it.
+- On a network KillerScan hasn't seen before, a bar offers a new Place for it.
+- On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - HTML reports take about half the space.
-- The icons beside the device list are larger, sharper and easier to press.
+- The icons beside the device list are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
+- In Trash Polka, headings stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
 
 ### Added
+- Speed tests are saved to History, with their speeds in the list and all figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
+- `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
 - Dutch and Thai, bringing KillerScan to 30 languages.
 
 ## [2.0.2] - 2026-12-28

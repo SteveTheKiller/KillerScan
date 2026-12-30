@@ -13,6 +13,7 @@ namespace KillerScan.Controls
     {
         private readonly ObservableCollection<HistoryChangeRow> _changes = [];
         private readonly ObservableCollection<HistoryDeviceRow> _devices = [];
+        private readonly ObservableCollection<HistoryFigureRow> _figures = [];
         private ScanHistoryEntry? _entry;
 
         /// <summary>The history the shown entry belongs to, which picks its baseline. Set by the shell.</summary>
@@ -32,15 +33,19 @@ namespace KillerScan.Controls
             InitializeComponent();
             HistoryChangesGrid.ItemsSource = _changes;
             HistoryAllGrid.ItemsSource = _devices;
+            HistorySpeedGrid.ItemsSource = _figures;
+            HistorySpeedGrid.PreviewKeyDown += ScanWorkspace.TabOutOfGrid;
             HistoryChangesGrid.PreviewKeyDown += ScanWorkspace.TabOutOfGrid;
             HistoryAllGrid.PreviewKeyDown += ScanWorkspace.TabOutOfGrid;
             // Without this the keyboard stops on the whole table, which has no focus ring of its own.
 #if NET48
             HistoryChangesGrid.GotKeyboardFocus += ScanWorkspace.EnterGridCell;
             HistoryAllGrid.GotKeyboardFocus += ScanWorkspace.EnterGridCell;
+            HistorySpeedGrid.GotKeyboardFocus += ScanWorkspace.EnterGridCell;
 #else
             HistoryChangesGrid.GotFocus += ScanWorkspace.EnterGrid;
             HistoryAllGrid.GotFocus += ScanWorkspace.EnterGrid;
+            HistorySpeedGrid.GotFocus += ScanWorkspace.EnterGrid;
 #endif
             ApplyView();
             ConfigureActions();
@@ -67,13 +72,15 @@ namespace KillerScan.Controls
         {
             HistoryChangesGrid.ColumnHeaderStyle = style;
             HistoryAllGrid.ColumnHeaderStyle = style;
+            HistorySpeedGrid.ColumnHeaderStyle = style;
         }
 
         private void HistoryAllView_Click(object sender, RoutedEventArgs e) => SetView(true);
 
         private void SetView(bool showAll)
         {
-            if (_showAll == showAll) return;
+            // A speed test has the one table, so there is nothing to switch.
+            if (_showAll == showAll || _entry?.Speed != null) return;
             _showAll = showAll;
             if (!DemoData.Enabled) App.SetSetting("HistoryShowAll", showAll ? "1" : "0");
             ApplyView();
@@ -82,8 +89,11 @@ namespace KillerScan.Controls
 
         private void ApplyView()
         {
-            HistoryChangesGrid.Visibility = _showAll ? Visibility.Collapsed : Visibility.Visible;
-            HistoryAllGrid.Visibility = _showAll ? Visibility.Visible : Visibility.Collapsed;
+            bool speed = _entry?.Speed != null;
+            HistorySpeedGrid.Visibility = speed ? Visibility.Visible : Visibility.Collapsed;
+            HistoryChangesGrid.Visibility = _showAll || speed ? Visibility.Collapsed : Visibility.Visible;
+            HistoryAllGrid.Visibility = _showAll && !speed ? Visibility.Visible : Visibility.Collapsed;
+            HistoryChangesViewButton.Visibility = HistoryAllViewButton.Visibility = speed ? Visibility.Collapsed : Visibility.Visible;
             // The active side is marked by foreground alone, as in the shortcuts overlay.
             HistoryChangesViewButton.IsEnabled = _showAll;
             HistoryAllViewButton.IsEnabled = !_showAll;
@@ -93,6 +103,11 @@ namespace KillerScan.Controls
         {
             _changes.Clear();
             _devices.Clear();
+            _figures.Clear();
+            ApplyView();
+            HistorySpeedGrid.Columns[0].Header = Loc("Str_History_Measurement");
+            HistorySpeedGrid.Columns[1].Header = Loc("Str_History_Result");
+            if (_entry?.Speed is { } test) { ShowSpeedTest(_entry, test); return; }
             string[] changes = ["Str_History_Change", "Str_Col_DeviceName", "Str_Col_Ip", "Str_Col_Type"];
             string[] devices = ["Str_Col_Ip", "Str_Col_DeviceName", "Str_Col_Mac", "Str_Col_Vendor", "Str_Col_Type", "Str_Col_Ports"];
             for (int i = 0; i < changes.Length; i++) HistoryChangesGrid.Columns[i].Header = Loc(changes[i]);
@@ -140,6 +155,40 @@ namespace KillerScan.Controls
                 : string.Format(Loc("Str_History_Summary"), comparison!.Added.Count,
                     comparison.Removed.Count, comparison.Changed.Count);
         }
+
+        private void ShowSpeedTest(ScanHistoryEntry entry, SavedSpeedTest test)
+        {
+            string when = entry.ScannedAt.ToString("g");
+            HistoryTarget.Text = entry.Name.Length > 0 ? entry.Name : Loc("Str_History_SpeedTest");
+            HistoryDateSeparator.Text = " · ";
+            HistoryPreviousTimestamp.Text = HistoryComparisonSeparator.Text = HistoryComparisonContext.Text = string.Empty;
+            HistoryCurrentTimestamp.Text = when;
+            HistoryEntryContext.Text = $"{Loc("Str_History_SpeedTest")} · {test.Server} · {when}";
+            HistorySummary.Text = Loc(test.Completed ? "Str_Speed_Completed" : "Str_Speed_Limited");
+            string Value(double? value, string unit) => value is { } number ? number.ToString("N1") + " " + unit : Loc("Str_Speed_Unavailable");
+            void Figure(string measurement, string result) => _figures.Add(new HistoryFigureRow { Measurement = measurement, Result = result });
+            Figure(Loc("Str_Speed_Download"), Value(test.DownloadMbps, "Mbps"));
+            Figure(Loc("Str_Speed_Upload"), Value(test.UploadMbps, "Mbps"));
+            Figure(Loc("Str_Speed_Idle"), Value(test.IdleLatencyMs, "ms"));
+            string jitter = Loc("Str_Speed_Jitter");   // lower case, as the test in the terminal writes it
+            Figure(jitter.Length == 0 ? jitter : char.ToUpper(jitter[0]) + jitter[1..], Value(test.JitterMs, "ms"));
+            Figure(Loc("Str_History_LoadedDown"), Value(test.DownloadLoadedLatencyMs, "ms"));
+            Figure(Loc("Str_History_LoadedUp"), Value(test.UploadLoadedLatencyMs, "ms"));
+            // What another program didn't send is left out. The figures above always have their row.
+            if (test.DownloadStreams != null || test.UploadStreams != null)
+                Figure(Loc("Str_History_Connections"), $"{test.DownloadStreams?.ToString() ?? "-"} / {test.UploadStreams?.ToString() ?? "-"}");
+            if (test.BytesTransferred is { } bytes) Figure(Loc("Str_Speed_Transferred"), (bytes / 1048576d).ToString("N1") + " MiB");
+            Figure(Loc("Str_Speed_Server"), test.Server);
+            if (test.Adapter.Length > 0) Figure(Loc("Str_Rep_Adapter"), test.Adapter);
+            if (test.Source.Length > 0) Figure(Loc("Str_History_MeasuredBy"), test.Source);
+        }
+    }
+
+    /// <summary>One figure of a speed test. Outside the page's class for the Linux build's bindings, like the rows below.</summary>
+    internal sealed class HistoryFigureRow
+    {
+        public string Measurement { get; init; } = string.Empty;
+        public string Result { get; init; } = string.Empty;
     }
 
     /// <summary>One device in the changes table. Not inside the page's class, because the Linux build's bindings have to name it.</summary>

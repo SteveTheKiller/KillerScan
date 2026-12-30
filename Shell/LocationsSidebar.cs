@@ -28,12 +28,11 @@ namespace KillerScan.Shell
             string? current = ShellLocation.Info?.Id;
             string? selected = (LocationsList.SelectedItem as LocationRow)?.Info.Id;
             var rows = LocationService.Items
-                .Where(item => item.Id != LocationCatalog.UnassignedId)   // not a place (Location.cs)
-                .OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase)
+                .OrderBy(item => item.DisplayName, StringComparer.CurrentCultureIgnoreCase)
                 .Select(item => new LocationRow
                 {
                     Info = item,
-                    Name = item.Name,
+                    Name = item.DisplayName,
                     IsCurrent = item.Id == current,
                     // The customer label, or else the first line of the notes, as a reminder.
                     Detail = item.Customer.Length > 0 ? item.Customer
@@ -62,14 +61,14 @@ namespace KillerScan.Shell
         }
 
         /// <summary>Once the migrated "Saved scans" Location is empty it goes; a tab in it moves to
-        /// Unassigned first, so nothing is left pointing at a deleted Location.</summary>
+        /// the first Place before that, so nothing is left pointing at a deleted Location.</summary>
         private void RetireHoldingLocation()
         {
             if (_scanWorkspace is { InImportedScans: true } inside
                 && LocationService.Items.FirstOrDefault(LocationService.IsImportedScans) is { } held
                 && LocationService.Get(held).SavedScans.Items.Count == 0
-                && LocationService.Find(LocationCatalog.UnassignedId) is { } unassigned)
-                inside.SetLocation(LocationService.Get(unassigned));
+                && LocationService.Find(LocationCatalog.UnassignedId) is { } first)
+                inside.SetLocation(LocationService.Get(first));
             LocationService.RetireImportedScansIfEmpty();
         }
 
@@ -80,7 +79,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// The Location card, built as it opens for the row it belongs to: the name and detail over Open,
-        /// Edit and Export, with Delete in the header. A tile closes the card before it acts, so the
+        /// Edit and Export, with Delete in the header. The first Place can't be deleted, so its header has none. A tile closes the card before it acts, so the
         /// dialog Edit, Export or Delete opens never sits under it.
         /// </summary>
         private void LocationRow_ContextMenuOpening(object sender, ContextMenuEventArgs e)
@@ -93,7 +92,7 @@ namespace KillerScan.Shell
         {
             var card = ScanCards.Prepare(menu);
             card.Items.Add(ScanCards.Header(card, row.Name, row.Detail,
-                Loc("Str_Loc_Delete"), "Delete", () => _scanWorkspace?.DeleteLocation(row.Info),
+                Loc("Str_Loc_Delete"), "Delete", row.Info.IsFirst ? null : () => _scanWorkspace?.DeleteLocation(row.Info),
                 icon: KillerFamily.Controls.CardBuilder.HeaderGlyph(row.Glyph, "PrimaryBrush")));
             card.Items.Add(ScanCards.Grid(card, new[]
             {
@@ -114,7 +113,7 @@ namespace KillerScan.Shell
         public string Detail { get; init; } = string.Empty;
         public bool IsCurrent { get; init; }
         /// <summary>The Location's icon glyph; the pin when it has none.</summary>
-        public string Glyph => LocationIcons.Glyph(Info.Icon);
+        public string Glyph => LocationIcons.Glyph(Info.DisplayIcon);
         public string Tip => Detail.Length == 0 ? Name : Name + "\n" + Detail;
 
         /// <summary>What a screen reader announces for the row, including which one is current.</summary>

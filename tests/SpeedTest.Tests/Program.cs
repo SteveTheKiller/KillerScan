@@ -130,6 +130,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--locations-sidebar" })) { HistoryUiTests.Isolated = LocationsSidebarTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-lists", "--demo" })) { RealAppHost.Run(LocationsSidebarTests.RunSwitching, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--selected-words", "--demo" })) { RealAppHost.Run(SelectedWordsTests.Run, minutes: 5); return 0; }
+            if (args.SequenceEqual(new[] { "--title-cards", "--demo" })) { RealAppHost.Run(TitleCardTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--card-focus", "--demo" })) { RealAppHost.Run(CardFocusTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--keyboard-map", "--demo" })) { RealAppHost.Run(KeyboardMapTests.Run, minutes: 3); return 0; }
             if (args.SequenceEqual(new[] { "--shortcut-list", "--demo" })) { RealAppHost.Run(ShortcutListTests.Run, minutes: 3); return 0; }
@@ -203,6 +204,8 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--cli-scan-timeout" })) { CliScanTimeoutTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-json" })) { CliJsonTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--cli-history" })) { CliHistoryTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--speed-history" })) { SpeedHistoryTests.Run(); return 0; }
+            if (args.SequenceEqual(new[] { "--speed-history-ui" })) { HistoryUiTests.Isolated = SpeedHistoryUiTests.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }
             if (args.SequenceEqual(new[] { "--text-breaks" })) { TextBreakTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--module-path" })) { ModulePathTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--about-signature" })) { AboutSignatureTests.Run(); return 0; }

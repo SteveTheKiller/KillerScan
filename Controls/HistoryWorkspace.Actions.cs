@@ -27,6 +27,10 @@ namespace KillerScan.Controls
                 grid.ContextMenuOpening += (_, e) => { PrepareHistoryCard(card, grid); };
                 grid.PreviewMouseRightButtonDown += (_, e) => SelectContextRow(grid, e.OriginalSource as DependencyObject);
             }
+            // A speed test's figures are no devices, so its table opens the pane's card.
+            var figures = ScanCards.Menu();
+            HistorySpeedGrid.ContextMenu = figures;
+            HistorySpeedGrid.ContextMenuOpening += (_, _) => PrepareHistoryCard(figures, null);
             var pane = ScanCards.Menu();
             ContextMenu = pane;
             ContextMenuOpening += (_, e) => { if (ReferenceEquals(e.Source, this) || e.Source is not DataGrid) PrepareHistoryCard(pane, null); };
@@ -74,8 +78,8 @@ namespace KillerScan.Controls
             [
                 Tile("export", "\uE9F9", "Str_Export_Csv", "Ctrl+E", "export", _entry != null && VisibleGrid.Items.Count > 0),
                 Tile("export-html", "\uE943", "Str_Export_Html", "Ctrl+Shift+E", "export-html", _entry != null && VisibleGrid.Items.Count > 0),
-                Tile("changes", "\uE8AB", "Str_History_ViewChanges", "Ctrl+Shift+H", "changes", _entry != null && _showAll),
-                Tile("all", "\uEBC6", "Str_History_ViewAll", "Ctrl+Shift+H", "all", _entry != null && !_showAll),
+                Tile("changes", "\uE8AB", "Str_History_ViewChanges", "Ctrl+Shift+H", "changes", _entry is { Speed: null } && _showAll),
+                Tile("all", "\uEBC6", "Str_History_ViewAll", "Ctrl+Shift+H", "all", _entry is { Speed: null } && !_showAll),
             ]);
             groups.Add(
             [
@@ -236,9 +240,10 @@ namespace KillerScan.Controls
             if (action != null) { ExecuteAction(action); return true; }
             if (key == Key.Apps && modifiers == ModifierKeys.None || key == Key.F10 && modifiers == ModifierKeys.Shift)
             {
-                var grid = VisibleGrid;
+                bool speed = _entry?.Speed != null;
+                var grid = speed ? HistorySpeedGrid : VisibleGrid;
                 if (grid.ContextMenu is not ContextMenu card) return false;
-                PrepareHistoryCard(card, grid);
+                PrepareHistoryCard(card, speed ? null : grid);
                 var target = (grid.SelectedItem == null ? null : grid.ItemContainerGenerator.ContainerFromItem(grid.SelectedItem)) as UIElement ?? grid;
                 card.PlacementTarget = target;
                 card.Placement = PlacementMode.Bottom;

@@ -131,7 +131,7 @@ namespace KillerScan.Controls
                 completed = !cts.IsCancellationRequested && !_disposed;
                 if (completed)
                 {
-                    // Deleted elsewhere while scanning: the results stay, as a Temporary scan.
+                    // Deleted elsewhere while scanning: the run goes into the first Place's History.
                     // A demo's fabricated network says nothing about the adapter of the PC running it.
                     if (!DemoData.Enabled) _active.Network = await IdentifyNetwork();
                     // Stop pressed during that wait ends the run here: no configured deep pass follows it.
@@ -141,7 +141,8 @@ namespace KillerScan.Controls
                     if (left) location = _location;
                     if (!runDeep || _active.Devices.Count == 0) RecordCompletedRun(options, deep: false);
                     NoteKnownDevices(location);
-                    if (!left) NoteUnsaved(location);
+                    if (!left) NoteWhereSaved();
+                    else StatusText.Text = _leftNotice;
                 }
             }
             catch (OperationCanceledException)
@@ -181,9 +182,10 @@ namespace KillerScan.Controls
         private void NoteKnownDevices(LocationData location)
         {
             if (location.IsTemporary || _active.Devices.Count == 0) return;
-            // A Location learns a network only from what was saved into it: a run that finishes on
-            // one of its saved scans' targets records the router; any other run does not.
-            if (location.SavedScans.Items.Any(saved => string.Equals(saved.Target.Trim(), _active.ScannedTargets.Trim(), StringComparison.OrdinalIgnoreCase)))
+            // The first Place learns the first network scanned in it. Any other learns a network only from what was
+            // saved into it: a run that finishes on one of its saved scans' targets records the router.
+            if (location.Info is { IsFirst: true } first) LocationService.LearnFirstGateway(first, _active.Network.GatewayMac);
+            else if (location.SavedScans.Items.Any(saved => string.Equals(saved.Target.Trim(), _active.ScannedTargets.Trim(), StringComparison.OrdinalIgnoreCase)))
                 RecordGateway(location, _active.ScannedTargets);
             var devices = location.Devices;
             var seen = devices.Observe(_active.Devices.ToList());
@@ -196,13 +198,16 @@ namespace KillerScan.Controls
             _filteredView?.Refresh();
         }
 
-        // Only a Temporary scan can be lost by closing the app, so it says so once there is
-        // something to lose, and only where Save scan is on offer to keep it.
-        private void NoteUnsaved(LocationData location)
+        // The first scan of all says where it went. Later ones don't repeat it. While nothing is being saved a scan can be
+        // lost by closing the app, so every one says so once there is something to lose, where Save scan is on offer.
+        private void NoteWhereSaved()
         {
-            if (location.IsTemporary && _active.Devices.Count > 0 && LocationService.Editable)
+            if (_firstSaved) StatusText.Text = string.Format(Loc("Str_Loc_FirstSaved"), LocationName);
+            else if (_location.IsTemporary && _active.Devices.Count > 0 && LocationService.Editable)
                 StatusText.Text = Loc("Str_Loc_TemporaryNotice");
         }
+
+        private bool _firstSaved;
 
         // Off the UI thread: the ARP read is an arp.exe run. A run with no evidence just compares less.
         private async Task<ScanNetwork> IdentifyNetwork()
@@ -219,9 +224,11 @@ namespace KillerScan.Controls
             var recorded = history.Record(_active.ScannedSubnet, _active.ScannedTargets, _active.Devices, completion, options, deep, _active.Adapter, _active.Network);
             _active.ScannedAt = recorded.Current.ScannedAt;
             _active.Completion = completion;
+            _firstSaved = false;
             if (_disposed) return;
-            if (PersistenceFeedback.Check(recorded.Saved, history.Retry, () => history.SaveError))
-                HistoryRecorded?.Invoke(this, EventArgs.Empty);
+            if (!PersistenceFeedback.Check(recorded.Saved, history.Retry, () => history.SaveError)) return;
+            _firstSaved = _location.Info is { IsFirst: true } && history.Entries.Count == 1 && _active.Devices.Count > 0;
+            HistoryRecorded?.Invoke(this, EventArgs.Empty);
         }
     }
 }

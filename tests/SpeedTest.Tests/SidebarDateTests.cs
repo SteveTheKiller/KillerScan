@@ -76,7 +76,7 @@ internal static class SidebarDateTests
             for (int i = 0; i < list.Items.Count; i++)
             {
                 if (list.ItemContainerGenerator.ContainerFromIndex(i) is not ListBoxItem row) continue;
-                var date = Texts(row).First();
+                var date = Texts(row).First(text => text is not KillerFamily.Accessibility.Glyph);   // after the row's icon
                 double room = date.ActualWidth, size = date.FontSize;
                 date.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 double needed = date.DesiredSize.Width;

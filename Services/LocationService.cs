@@ -22,17 +22,18 @@ namespace KillerScan.Services
         public static string? LoadError => _catalog?.LoadError;
         public static string? SaveError => _catalog?.SaveError;
 
-        /// <summary>Every Location, or just the original data as Unassigned when the catalog is unavailable.</summary>
+        /// <summary>Every Location, or just the original data as the first Place when the catalog is unavailable.</summary>
         public static IReadOnlyList<LocationInfo> Items =>
             DemoData.Enabled ? DemoLocations : _fallback?.Info is { } fallback ? [fallback] : _catalog?.Items ?? [];
 
         public static event EventHandler? Changed;
 
-        private static string _unassignedName = string.Empty;
+        private static string _firstName = string.Empty;
 
-        public static void Load(string unassignedName)
+        /// <summary>Reads the catalog. <paramref name="firstName"/> is what a profile without a first Place gets it stored as.</summary>
+        public static void Load(string firstName)
         {
-            _unassignedName = unassignedName;
+            _firstName = firstName;
             Open.Clear();
             DemoLocations.Clear();
             _fallback = null;
@@ -56,14 +57,14 @@ namespace KillerScan.Services
                 return;
             }
             _catalog = new LocationCatalog(Root);
-            _catalog.Load(unassignedName);
+            _catalog.Load(firstName);
             // Another window replacing the catalog can make one read fail; a moment later it reads.
             for (int retry = 0; retry < 3 && _catalog.LoadError != null && _catalog.Published; retry++)
             {
                 System.Threading.Thread.Sleep(150);
-                _catalog.Load(unassignedName);
+                _catalog.Load(firstName);
             }
-            if (_catalog.LoadError == null) { MigrateSavedScans(); ForgetLearnedGateways(); return; }
+            if (_catalog.LoadError == null) { ForgetLearnedGateways(); return; }
             if (_catalog.Published)
             {
                 // After migration the app-wide files are a stale backup, so writing there would
@@ -73,21 +74,18 @@ namespace KillerScan.Services
                 return;
             }
             // Migration has not happened yet: the app-wide files are still the live data.
-            _fallback = LocationData.Shared(new LocationInfo { Id = LocationCatalog.UnassignedId, Name = unassignedName });
+            _fallback = LocationData.Shared(new LocationInfo { Id = LocationCatalog.UnassignedId, Name = firstName });
             DevicePreferences.Load(); DeviceOverrides.Load(); DeviceLogins.Load(); ScanProfiles.Load(); ScanHistory.Load();
         }
 
         /// <summary>
-        /// Scan profiles from before Locations: the app-wide profiles.json, which the catalog's own
-        /// first-run migration moves into Unassigned. A profile is a saved scan (a target and its
-        /// settings), so each one becomes a saved scan, keeping its name, inside one Location named
-        /// "Saved scans" (localized), from where the user drags each to its real Location. It is
-        /// removed from Unassigned only once it is saved there; with none left this does nothing,
-        /// and no empty Location is made.
+        /// 1.9.0 to 2.0.2 did not list the first Place, so they moved its saved scans into a Location named
+        /// "Saved scans" at every start. It is listed now and shows its own saved scans, so nothing moves out of it
+        /// anymore. A "Saved scans" Location from then stays until its last scan has been moved or deleted.
         /// </summary>
         private const string ImportedScansSetting = "ImportedScansLocation";
 
-        /// <summary>The Location the old scan profiles were migrated into.</summary>
+        /// <summary>The Location an earlier version moved the old scan profiles into.</summary>
         internal static bool IsImportedScans(LocationInfo info) => App.GetSetting(ImportedScansSetting) == info.Id;
 
         /// <summary>
@@ -102,40 +100,6 @@ namespace KillerScan.Services
             if (!Delete(held, out _)) return false;
             App.SetSetting(ImportedScansSetting, string.Empty);
             return true;
-        }
-
-        private static void MigrateSavedScans()
-        {
-            if (!Editable) return;
-            if (Items.FirstOrDefault(item => item.Id == LocationCatalog.UnassignedId) is not { } unassigned) return;
-            var source = Get(unassigned).SavedScans;
-            var old = source.Items.Where(scan => scan.Target.Trim().Length > 0).ToList();
-            if (old.Count == 0) return;
-            string name = System.Windows.Application.Current?.TryFindResource("Str_Loc_ImportedScans") as string ?? "Saved scans";
-            // By the id an earlier pass remembered, never by name: a Location the user made and
-            // happened to call "Saved scans" must not become the holding pen.
-            string? heldId = App.GetSetting(ImportedScansSetting);
-            var home = string.IsNullOrEmpty(heldId) ? null : Items.FirstOrDefault(item => item.Id == heldId);
-            if (home == null && (!Create(name, out home) || home == null)) return;
-            // Remembered by id (a rename keeps it): this holding Location never learns a router,
-            // since it mixes every old site (IsImportedScans).
-            App.SetSetting(ImportedScansSetting, home.Id);
-            var target = Get(home).SavedScans;
-            foreach (var scan in old)
-            {
-                string label = scan.Name.Trim().Length > 0 ? scan.Name.Trim() : scan.Target.Trim();
-                // Names can meet once trimmed ("Office" and "Office "), and a save over a taken
-                // name would replace that scan, so a later one gets a number instead.
-                string unique = label;
-                for (int n = 2; target.Items.Any(item => string.Equals(item.Name, unique, StringComparison.OrdinalIgnoreCase)); n++)
-                    unique = label + " (" + n.ToString(System.Globalization.CultureInfo.CurrentCulture) + ")";
-                var moved = new ScanProfile
-                {
-                    Name = unique, Target = scan.Target.Trim(), Options = scan.Options ?? new ScanOptions(),
-                    DeepScanAfter = scan.DeepScanAfter, Adapter = scan.Adapter ?? string.Empty
-                };
-                if (target.Save(moved)) source.Delete(scan);
-            }
         }
 
         /// <summary>
@@ -165,10 +129,47 @@ namespace KillerScan.Services
         }
 
         /// <summary>
-        /// Where a new tab starts: the last Location used, then Unassigned, which only an upgraded
-        /// install has. A fresh install has neither and starts as a Temporary scan, which saves
-        /// nothing and says so. Hosts that never loaded Locations get the app-wide stores, as
-        /// before Locations existed.
+        /// Rereads the History of every open Location another program added to, such as a scan or a speed test from the command
+        /// line. True when there was one.
+        /// </summary>
+        public static bool RereadHistory()
+        {
+            bool any = false;
+            foreach (var data in Open.Values.ToList())
+            {
+                if (data.History.ChangedOnDisk) { data.History.Reload(); any = true; }
+                if (data.SpeedTests.ChangedOnDisk) { data.SpeedTests.Reload(); any = true; }
+            }
+            return any;
+        }
+
+        /// <summary>True when a Location holds speed tests, so the picker doesn't call it empty.</summary>
+        public static bool HasSpeedTests(LocationInfo info) =>
+            _catalog == null || _fallback != null || Open.ContainsKey(info.Id) ? Get(info).SpeedTests.Tests.Count > 0
+                : File.Exists(Path.Combine(_catalog.DirectoryFor(info), SpeedTestStore.FileName));
+
+        private static readonly Dictionary<string, (DateTime Written, long Length, int Count)> Counts = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// How many scans a Location's History holds, for the picker. An open one knows. For the others the history
+        /// file is only read, never opened as a Location, and read again only after it changed.
+        /// </summary>
+        public static int ScanCount(LocationInfo info)
+        {
+            if (_catalog == null || _fallback != null || Open.ContainsKey(info.Id)) return Get(info).History.Entries.Count;
+            var file = new FileInfo(Path.Combine(_catalog.DirectoryFor(info), "history.json"));
+            if (!file.Exists) return 0;
+            if (Counts.TryGetValue(file.FullName, out var known) && known.Written == file.LastWriteTimeUtc && known.Length == file.Length) return known.Count;
+            var history = new HistoryStore(file.FullName);
+            history.LoadReadOnly();
+            Counts[file.FullName] = (file.LastWriteTimeUtc, file.Length, history.Entries.Count);
+            return history.Entries.Count;
+        }
+
+        /// <summary>
+        /// Where a new tab starts: the last Location used, then the first Place, "My network". Only a
+        /// catalog that cannot be read leaves neither, and the tab saves nothing and says so. Hosts
+        /// that never loaded Locations get the app-wide stores, as before Locations existed.
         /// </summary>
         public static LocationData Initial()
         {
@@ -212,7 +213,7 @@ namespace KillerScan.Services
         public static void Forget(string id)
         {
             if (_catalog == null || _fallback != null) return;
-            _catalog.Load(_unassignedName);
+            _catalog.Load(_firstName);
             Open.Remove(id);
             Changed?.Invoke(null, EventArgs.Empty);
         }
@@ -225,19 +226,19 @@ namespace KillerScan.Services
         public static bool Editable => Loaded && !DemoData.Enabled && _catalog != null && _fallback == null && _catalog.LoadError == null;
 
         /// <summary>What <see cref="Export"/> reads, taken on the UI thread so the file work can run
-        /// off it: the catalog entry as it is now and the Location's folder. Null when Locations are
-        /// unavailable.</summary>
-        public static (LocationInfo Info, string Directory)? ExportSource(LocationInfo info) =>
-            Editable ? (Find(info.Id) ?? info, _catalog!.DirectoryFor(info)) : null;
+        /// off it: the catalog entry as it is now, the name people read and the Location's folder. Null when
+        /// Locations are unavailable.</summary>
+        public static (LocationInfo Info, string Name, string Directory)? ExportSource(LocationInfo info) =>
+            Editable && (Find(info.Id) ?? info) is { } now ? (now, now.DisplayName, _catalog!.DirectoryFor(info)) : null;
 
         public static byte[]? Export(LocationInfo info, bool includeUsernames) =>
-            Editable ? LocationTransfer.Export(Find(info.Id) ?? info, _catalog!.DirectoryFor(info), includeUsernames) : null;
+            ExportSource(info) is { } source ? LocationTransfer.Export(source.Info, source.Directory, includeUsernames, source.Name) : null;
 
         /// <summary>The file half of an import (read, check, stage), safe off the UI thread: it never
         /// touches the catalog. <see cref="CommitImport"/> finishes it on the UI thread.</summary>
         public static LocationTransfer.Prepared? PrepareImport(byte[] bytes, out string? error)
         {
-            if (!Editable) { error = LoadError ?? "Locations are unavailable."; return null; }
+            if (!Editable) { error = LoadError ?? "Places are unavailable."; return null; }
             return LocationTransfer.Prepare(_catalog!, bytes, out error);
         }
 
@@ -245,7 +246,7 @@ namespace KillerScan.Services
         public static bool CommitImport(LocationTransfer.Prepared prepared, out LocationInfo? imported, out string? error)
         {
             imported = null;
-            if (!Editable) { prepared.Dispose(); error = LoadError ?? "Locations are unavailable."; return false; }
+            if (!Editable) { prepared.Dispose(); error = LoadError ?? "Places are unavailable."; return false; }
             bool ok = LocationTransfer.Commit(_catalog!, prepared, out imported, out error);
             if (ok) Changed?.Invoke(null, EventArgs.Empty);
             return ok;
@@ -257,6 +258,28 @@ namespace KillerScan.Services
         public static void AddGatewayMac(LocationInfo info, string mac)
         {
             if (Editable) _catalog!.AddGatewayMac(info.Id, mac);
+        }
+
+        /// <summary>
+        /// The first Place learns the router of the first network scanned in it, so KillerScan can tell a new network
+        /// from this one. Later networks never add to it by themselves, and a router another Place knows stays that one's.
+        /// </summary>
+        public static void LearnFirstGateway(LocationInfo info, string mac)
+        {
+            if (Editable && info.IsFirst && Find(info.Id) is { GatewayMacs.Count: 0 } && LocationCatalog.Matching(Items, mac).Count == 0)
+                _catalog!.AddGatewayMac(info.Id, mac);
+        }
+
+        private const string StayedSetting = "StayedNetworks";
+
+        /// <summary>The routers a person chose to stay put on when a new Place was offered. Tests replace the list.</summary>
+        internal static HashSet<string> StayedNetworks { get; set; } =
+            new((App.GetSetting(StayedSetting) ?? string.Empty).Split([','], StringSplitOptions.RemoveEmptyEntries), StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Never offers a new Place for this router again.</summary>
+        public static void StayOn(string mac)
+        {
+            if (mac.Length > 0 && StayedNetworks.Add(mac)) App.SetSetting(StayedSetting, string.Join(",", StayedNetworks));
         }
 
         /// <summary>Remembers a Location's last targets and settings. Quiet: nothing on screen depends on it.</summary>

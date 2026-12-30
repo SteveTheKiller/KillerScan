@@ -32,13 +32,13 @@ Terminal built in
 A real terminal inside the app, running PowerShell 7 where it exists, with KillerShell's prompt and a KillerScan module that turns a scan into objects you can filter and pipe. Device actions open here: ping in color, SSH with the account you gave for that device.
 
 History & approved devices
-Saved Locations keep their own scan history. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.
+Each Place keeps its own History of scans and speed tests. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.
 
 Services view
 F7 shows one row per open port rather than per device. Find which devices offer a service, sort or filter the list, and export it as CSV.
 
-Locations & deep scan
-Keep each customer site in its own Location, with separate saved scans, device names, approvals and history. Load saved targets from the Location picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.
+Places & deep scan
+Scans are saved to My network from the start. Give each customer site its own Place, with separate saved scans, device names, approvals and history. Load saved targets from the Place picker, then press Scan. Deep Scan checks ports 1-1024 plus additional service ports and collects more fingerprints. KillerSpeed is available on the rail.
 
 Quick actions
 Right-click any device to copy its IP, MAC or hostname, or jump straight to it. Open its web UI, or launch RDP or SSH directly, and set a manual device type that sticks.
@@ -88,13 +88,13 @@ Keep Alive
 অ্যাপের ভেতরে একটি প্রকৃত টার্মিনাল, যেখানে থাকলে PowerShell 7 চালায়, সঙ্গে KillerShell-এর প্রম্পট এবং একটি KillerScan মডিউল যা স্ক্যানকে এমন অবজেক্টে পরিণত করে যা আপনি ফিল্টার ও পাইপ করতে পারেন। ডিভাইস অ্যাকশনও এখানেই খোলে: রঙিন ping, এবং সেই ডিভাইসের জন্য আপনার দেওয়া অ্যাকাউন্ট দিয়ে SSH।
 
 ইতিহাস ও অনুমোদিত ডিভাইস
-সংরক্ষিত অবস্থানগুলো নিজস্ব স্ক্যান ইতিহাস রাখে। তুলনার জন্য একই নেটওয়ার্কে একই লক্ষ্যের আগের স্ক্যান ব্যবহার করা হয়। প্রথম স্ক্যান কোন ডিভাইসগুলো পরিচিত তা নির্ধারণ করে; পরের স্ক্যানগুলো অপরিচিত ডিভাইস চিহ্নিত করে। ডিভাইস অনুমোদন একটি আলাদা সিদ্ধান্ত।
+প্রতিটি স্থান স্ক্যান ও গতি পরীক্ষার নিজস্ব ইতিহাস রাখে। তুলনার জন্য একই নেটওয়ার্কে একই লক্ষ্যের আগের স্ক্যান ব্যবহার করা হয়। প্রথম স্ক্যান কোন ডিভাইসগুলো পরিচিত তা নির্ধারণ করে; পরের স্ক্যানগুলো অপরিচিত ডিভাইস চিহ্নিত করে। ডিভাইস অনুমোদন একটি আলাদা সিদ্ধান্ত।
 
 সার্ভিস ভিউ
 F7 ডিভাইসপ্রতি নয়, খোলা পোর্টপ্রতি একটি সারি দেখায়। কোন ডিভাইস কোন সেবা দিচ্ছে খুঁজুন, তালিকা সাজান বা ফিল্টার করুন এবং CSV হিসেবে এক্সপোর্ট করুন।
 
-অবস্থান ও ডিপ স্ক্যান
-প্রতিটি গ্রাহক সাইটকে নিজস্ব অবস্থানে রাখুন, যেখানে সংরক্ষিত স্ক্যান, ডিভাইসের নাম, অনুমোদন ও ইতিহাস আলাদা থাকে। অবস্থান নির্বাচক থেকে সংরক্ষিত লক্ষ্য লোড করে স্ক্যান চাপুন। ডিপ স্ক্যান 1-1024 পোর্ট ও অতিরিক্ত পরিষেবা পোর্ট পরীক্ষা করে এবং আরও শনাক্তকরণ তথ্য সংগ্রহ করে। KillerSpeed পাশের বারে পাওয়া যায়।
+স্থান ও ডিপ স্ক্যান
+শুরু থেকেই স্ক্যানগুলো ""আমার নেটওয়ার্ক""-এ সংরক্ষিত হয়। প্রতিটি গ্রাহক সাইটকে নিজস্ব স্থান দিন, যেখানে সংরক্ষিত স্ক্যান, ডিভাইসের নাম, অনুমোদন ও ইতিহাস আলাদা থাকে। স্থান নির্বাচক থেকে সংরক্ষিত লক্ষ্য লোড করে স্ক্যান চাপুন। ডিপ স্ক্যান 1-1024 পোর্ট ও অতিরিক্ত পরিষেবা পোর্ট পরীক্ষা করে এবং আরও শনাক্তকরণ তথ্য সংগ্রহ করে। KillerSpeed পাশের বারে পাওয়া যায়।
 
 দ্রুত অ্যাকশন
 যেকোনো ডিভাইসে রাইট-ক্লিক করে তার IP, MAC বা হোস্টনেম কপি করুন, অথবা সরাসরি সেটিতে যান। এর ওয়েব UI খুলুন, অথবা সরাসরি RDP বা SSH চালু করুন, এবং একটি ম্যানুয়াল ডিভাইস টাইপ সেট করুন যা স্থায়ী থাকে।
@@ -144,13 +144,13 @@ Vestavěný terminál
 Skutečný terminál uvnitř aplikace, spouštějící PowerShell 7 tam, kde existuje, s promptem KillerShell a modulem KillerScan, který mění sken na objekty, které lze filtrovat a přesměrovávat. Akce nad zařízením se otevírají zde: barevný ping, SSH s účtem, který jste pro dané zařízení zadali.
 
 Historie a schválená zařízení
-Uložené lokality mají vlastní historii skenování. Porovnání používají starší skeny stejného cíle ve stejné síti. První sken určí známá zařízení; další označují neznámá zařízení. Schválení zařízení je samostatná volba.
+Každé místo má vlastní historii skenů a testů rychlosti. Porovnání používají starší skeny stejného cíle ve stejné síti. První sken určí známá zařízení; další označují neznámá zařízení. Schválení zařízení je samostatná volba.
 
 Zobrazení služeb
 F7 ukazuje jeden řádek na otevřený port. Najděte zařízení nabízející službu, seznam seřaďte či filtrujte a exportujte do CSV.
 
-Lokality a hloubkový sken
-Každé pracoviště zákazníka uchovávejte v samostatné lokalitě s vlastními uloženými skeny, názvy zařízení, schváleními a historií. Načtěte uložené cíle z výběru lokalit a stiskněte Skenovat. Hloubkový sken kontroluje porty 1-1024 i další porty služeb a získává více identifikačních údajů. KillerSpeed je k dispozici na boční liště.
+Místa a hloubkový sken
+Skeny se od začátku ukládají do místa Moje síť. Každému pracovišti zákazníka dejte vlastní místo se samostatnými uloženými skeny, názvy zařízení, schváleními a historií. Načtěte uložené cíle z výběru míst a stiskněte Skenovat. Hloubkový sken kontroluje porty 1-1024 i další porty služeb a získává více identifikačních údajů. KillerSpeed je k dispozici na boční liště.
 
 Rychlé akce
 Kliknutím pravým tlačítkem na kterékoli zařízení zkopírujete jeho IP, MAC nebo název hostitele, případně na něj rovnou skočíte. Otevřete jeho webové rozhraní, spusťte přímo RDP nebo SSH a nastavte ruční typ zařízení, který zůstane zachován.
@@ -200,13 +200,13 @@ Terminal eingebaut
 Ein echtes Terminal innerhalb der App, das PowerShell 7 ausführt, wo vorhanden, mit dem Prompt von KillerShell und einem KillerScan-Modul, das einen Scan in Objekte verwandelt, die Sie filtern und weiterleiten können. Geräteaktionen öffnen sich hier: Ping in Farbe, SSH mit dem Benutzernamen, den Sie für dieses Gerät angegeben haben.
 
 Verlauf & freigegebene Geräte
-Gespeicherte Standorte behalten ihren eigenen Scanverlauf. Vergleiche verwenden frühere Scans desselben Ziels im selben Netzwerk. Der erste Scan legt fest, welche Geräte bekannt sind; spätere Scans markieren unbekannte Geräte. Die Gerätefreigabe ist eine separate Entscheidung.
+Jeder Ort behält seinen eigenen Verlauf mit Scans und Geschwindigkeitstests. Vergleiche verwenden frühere Scans desselben Ziels im selben Netzwerk. Der erste Scan legt fest, welche Geräte bekannt sind; spätere Scans markieren unbekannte Geräte. Die Gerätefreigabe ist eine separate Entscheidung.
 
 Dienste-Ansicht
 F7 zeigt eine Zeile je offenem Port. Finde Geräte, die einen Dienst anbieten, sortiere oder filtere die Liste und exportiere sie als CSV.
 
-Standorte und Tiefen-Scan
-Verwalte jeden Kundenstandort als eigenen Standort mit getrennten gespeicherten Scans, Gerätenamen, Freigaben und Verlauf. Lade gespeicherte Ziele über die Standortauswahl und drücke dann Scannen. Der Tiefen-Scan prüft die Ports 1-1024 sowie zusätzliche Dienstports und sammelt weitere Erkennungsmerkmale. KillerSpeed ist über die Seitenleiste verfügbar.
+Orte und Tiefen-Scan
+Scans werden von Anfang an in Mein Netzwerk gespeichert. Gib jedem Kundenstandort einen eigenen Ort mit getrennten gespeicherten Scans, Gerätenamen, Freigaben und Verlauf. Lade gespeicherte Ziele über die Ortsauswahl und drücke dann Scannen. Der Tiefen-Scan prüft die Ports 1-1024 sowie zusätzliche Dienstports und sammelt weitere Erkennungsmerkmale. KillerSpeed ist über die Seitenleiste verfügbar.
 
 Schnellaktionen
 Klicken Sie mit der rechten Maustaste auf ein beliebiges Gerät, um dessen IP, MAC oder Hostname zu kopieren oder direkt dorthin zu springen. Öffnen Sie dessen Web-UI oder starten Sie RDP oder SSH direkt und legen Sie einen manuellen Gerätetyp fest, der bestehen bleibt.
@@ -256,13 +256,13 @@ Terminal intégré
 Un vrai terminal à l'intérieur de l'application, exécutant PowerShell 7 lorsqu'il est présent, avec l'invite de KillerShell et un module KillerScan qui transforme un scan en objets que vous pouvez filtrer et rediriger. Les actions sur les appareils s'ouvrent ici : ping en couleur, SSH avec le compte que vous avez donné pour cet appareil.
 
 Historique & appareils approuvés
-Les sites enregistrés conservent leur propre historique de scans. Les comparaisons utilisent des scans précédents de la même cible sur le même réseau. Le premier scan établit quels appareils sont connus ; les suivants signalent les appareils inconnus. L'approbation des appareils est un choix distinct.
+Chaque lieu conserve son propre historique de scans et de tests de vitesse. Les comparaisons utilisent des scans précédents de la même cible sur le même réseau. Le premier scan établit quels appareils sont connus ; les suivants signalent les appareils inconnus. L'approbation des appareils est un choix distinct.
 
 Vue des services
 F7 affiche une ligne par port ouvert plutôt que par appareil. Trouvez les appareils proposant un service, triez ou filtrez la liste et exportez-la en CSV.
 
-Sites et analyse approfondie
-Conservez chaque site client dans un site distinct, avec ses propres scans enregistrés, noms d'appareils, approbations et historique. Chargez les cibles enregistrées depuis le sélecteur de sites, puis appuyez sur Scanner. L'analyse approfondie vérifie les ports 1-1024 ainsi que d'autres ports de service et recueille davantage d'empreintes d'identification. KillerSpeed est disponible dans la barre latérale.
+Lieux et analyse approfondie
+Les scans sont enregistrés dans Mon réseau dès le départ. Donnez à chaque site client son propre lieu, avec des scans enregistrés, des noms d'appareils, des approbations et un historique distincts. Chargez les cibles enregistrées depuis le sélecteur de lieux, puis appuyez sur Scanner. L'analyse approfondie vérifie les ports 1-1024 ainsi que d'autres ports de service et recueille davantage d'empreintes d'identification. KillerSpeed est disponible dans la barre latérale.
 
 Actions rapides
 Faites un clic droit sur n'importe quel appareil pour copier son IP, sa MAC ou son nom d'hôte, ou y accéder directement. Ouvrez son interface web, ou lancez RDP ou SSH directement, et définissez un type d'appareil manuel qui persiste.
@@ -312,13 +312,13 @@ Beépített terminál
 Valódi terminál az alkalmazáson belül, amely PowerShell 7-et futtat, ahol elérhető, a KillerShell promptjával és egy KillerScan modullal, amely a vizsgálatot szűrhető és továbbcsövezhető objektumokká alakítja. Az eszközműveletek itt nyílnak meg: színes ping, SSH az adott eszközhöz megadott fiókkal.
 
 Előzmények és jóváhagyott eszközök
-A mentett helyszínek saját vizsgálati előzményeket őriznek. Az összehasonlítások ugyanazon célpont ugyanazon hálózaton végzett korábbi vizsgálatait használják. Az első vizsgálat rögzíti az ismert eszközöket; a későbbiek jelzik az ismeretleneket. Az eszköz jóváhagyása külön döntés.
+Minden hely saját előzményeket őriz a vizsgálatokról és sebességtesztekről. Az összehasonlítások ugyanazon célpont ugyanazon hálózaton végzett korábbi vizsgálatait használják. Az első vizsgálat rögzíti az ismert eszközöket; a későbbiek jelzik az ismeretleneket. Az eszköz jóváhagyása külön döntés.
 
 Szolgáltatások nézet
 Az F7 minden nyitott portot külön sorban mutat. Keresd meg egy szolgáltatás eszközeit, rendezd vagy szűrd a listát, majd exportáld CSV-ként.
 
-Helyszínek és mélyvizsgálat
-Minden ügyféltelephelyet külön helyszínben kezelhetsz, saját mentett vizsgálatokkal, eszköznevekkel, jóváhagyásokkal és előzményekkel. Töltsd be a mentett célpontokat a helyszínválasztóból, majd nyomd meg a Vizsgálat gombot. A mélyvizsgálat az 1-1024 portot és további szolgáltatásportokat ellenőriz, és több azonosító adatot gyűjt. A KillerSpeed az oldalsávon érhető el.
+Helyek és mélyvizsgálat
+A vizsgálatok kezdettől fogva a Saját hálózat nevű helyre kerülnek. Adj minden ügyféltelephelynek saját helyet, külön mentett vizsgálatokkal, eszköznevekkel, jóváhagyásokkal és előzményekkel. Töltsd be a mentett célpontokat a helyválasztóból, majd nyomd meg a Vizsgálat gombot. A mélyvizsgálat az 1-1024 portot és további szolgáltatásportokat ellenőriz, és több azonosító adatot gyűjt. A KillerSpeed az oldalsávon érhető el.
 
 Gyors cselekvések
 Kattintson a jobb gombbal bármelyik eszközre az IP, MAC vagy gazdagépnév másolásához, vagy ugorjon közvetlenül rá. Nyissa meg a webes felhasználói felületet, vagy indítsa el közvetlenül az RDP-t vagy az SSH-t, és állítson be egy kézi eszköztípust, amely ragad.
@@ -368,13 +368,13 @@ Terminale integrato
 Un vero terminale dentro l'app, che esegue PowerShell 7 dove esiste, con il prompt di KillerShell e un modulo KillerScan che trasforma una scansione in oggetti che puoi filtrare e incanalare. Le azioni sui dispositivi si aprono qui: ping a colori, SSH con l'account che hai assegnato a quel dispositivo.
 
 Cronologia e dispositivi approvati
-Ogni sede salvata conserva la propria cronologia. I confronti usano scansioni precedenti dello stesso obiettivo sulla stessa rete. La prima scansione stabilisce quali dispositivi sono conosciuti; le successive segnalano quelli sconosciuti. L'approvazione dei dispositivi è una scelta separata.
+Ogni luogo conserva la propria cronologia di scansioni e test di velocità. I confronti usano scansioni precedenti dello stesso obiettivo sulla stessa rete. La prima scansione stabilisce quali dispositivi sono conosciuti; le successive segnalano quelli sconosciuti. L'approvazione dei dispositivi è una scelta separata.
 
 Vista servizi
 F7 mostra una riga per ogni porta aperta. Trova i dispositivi che offrono un servizio, ordina o filtra l'elenco ed esportalo in CSV.
 
-Sedi e scansione approfondita
-Organizza ogni sito cliente in una sede distinta, con scansioni salvate, nomi dei dispositivi, approvazioni e cronologia separati. Carica gli obiettivi salvati dal selettore delle sedi, poi premi Scansiona. La scansione approfondita controlla le porte 1-1024 e altre porte di servizio e raccoglie più informazioni identificative. KillerSpeed è disponibile sulla barra laterale.
+Luoghi e scansione approfondita
+Le scansioni vengono salvate in La mia rete fin dall'inizio. Assegna a ogni sito cliente un proprio luogo, con scansioni salvate, nomi dei dispositivi, approvazioni e cronologia separati. Carica gli obiettivi salvati dal selettore dei luoghi, poi premi Scansiona. La scansione approfondita controlla le porte 1-1024 e altre porte di servizio e raccoglie più informazioni identificative. KillerSpeed è disponibile sulla barra laterale.
 
 Azioni rapide
 Fai clic destro su un dispositivo per copiarne IP, MAC o nome host, o per raggiungerlo direttamente. Apri la sua interfaccia web, avvia direttamente RDP o SSH, e imposta un tipo di dispositivo manuale che resta memorizzato.
@@ -424,13 +424,13 @@ Keep Alive
 アプリの内部に本物のターミナルがあり、存在する環境では PowerShell 7 で動作し、KillerShell のプロンプトと、スキャンをフィルタやパイプ可能なオブジェクトに変換する KillerScan モジュールを備えています。デバイスの操作もここから開きます: 色付きの ping、そのデバイスに設定したアカウントでの SSH。
 
 履歴と承認済みデバイス
-保存した場所ごとにスキャン履歴を保持します。比較には、同じネットワークで同じ対象をスキャンした過去の結果を使用します。最初のスキャンで既知のデバイスを定め、その後のスキャンで見慣れないデバイスを示します。デバイスの承認は別途選択します。
+それぞれの場所がスキャンと速度テストの履歴を保持します。比較には、同じネットワークで同じ対象をスキャンした過去の結果を使用します。最初のスキャンで既知のデバイスを定め、その後のスキャンで見慣れないデバイスを示します。デバイスの承認は別途選択します。
 
 サービスビュー
 F7 はデバイス単位ではなく開いているポートごとに行を表示します。サービスを提供するデバイスを探し、一覧を並べ替えたり絞り込んだりして CSV に出力できます。
 
 場所とディープスキャン
-顧客の各拠点を個別の場所として管理し、保存済みスキャン、デバイス名、承認、履歴を分けて保持します。場所の選択欄から保存済みの対象を読み込み、スキャンを押します。ディープスキャンではポート 1-1024 と追加のサービスポートを確認し、より多くの識別情報を収集します。KillerSpeed はサイドバーから利用できます。
+スキャンは最初からマイネットワークに保存されます。顧客の各拠点を個別の場所として管理し、保存済みスキャン、デバイス名、承認、履歴を分けて保持します。場所の選択欄から保存済みの対象を読み込み、スキャンを押します。ディープスキャンではポート 1-1024 と追加のサービスポートを確認し、より多くの識別情報を収集します。KillerSpeed はサイドバーから利用できます。
 
 クイックアクション
 デバイスを右クリックして、IP、MAC、ホスト名をコピーしたり、そのデバイスに直接ジャンプ。 Web UI を開いたり、RDP や SSH を直接起動したり、手動で設定したデバイスの種類をそのまま保持することもできます。
@@ -480,13 +480,13 @@ Keep Alive
 Қолданба ішіндегі нақты терминал, бар болса PowerShell 7-ні жүргізеді, KillerShell промпты және сканерлеуді сүзуге және құбыр арқылы өткізуге болатын объектілерге айналдыратын KillerScan модулімен бірге келеді. Құрылғы әрекеттері дәл осында ашылады: түрлі-түсті ping, сол құрылғы үшін берген есептік жазбаңызбен SSH.
 
 Тарих және мақұлданған құрылғылар
-Сақталған орындар өз сканерлеу тарихын сақтайды. Салыстырулар бір желідегі бір нысананың бұрынғы сканерлеулерін пайдаланады. Алғашқы сканерлеу белгілі құрылғыларды анықтайды; кейінгілері бейтаныс құрылғыларды белгілейді. Құрылғыны мақұлдау бөлек таңдалады.
+Әр орын өзінің сканерлеулері мен жылдамдық сынақтарының тарихын сақтайды. Салыстырулар бір желідегі бір нысананың бұрынғы сканерлеулерін пайдаланады. Алғашқы сканерлеу белгілі құрылғыларды анықтайды; кейінгілері бейтаныс құрылғыларды белгілейді. Құрылғыны мақұлдау бөлек таңдалады.
 
 Қызметтер көрінісі
 F7 құрылғыға емес, әр ашық портқа бір жол көрсетеді. Қызмет ұсынатын құрылғыларды тауып, тізімді сұрыптаңыз не сүзіңіз және CSV ретінде экспорттаңыз.
 
 Орындар және терең сканерлеу
-Әр клиент нысанын жеке орында сақтаңыз: сақталған сканерлеулер, құрылғы атаулары, мақұлдаулар және тарих бөлек болады. Орын таңдағышынан сақталған нысаналарды жүктеп, Сканерлеу түймесін басыңыз. Терең сканерлеу 1-1024 порттарын және қосымша қызмет порттарын тексеріп, көбірек сәйкестендіру белгілерін жинайды. KillerSpeed бүйірлік тақтада қолжетімді.
+Сканерлеулер басынан бастап «Менің желім» орнына сақталады. Әр клиент нысанына жеке орын беріңіз: сақталған сканерлеулер, құрылғы атаулары, мақұлдаулар және тарих бөлек болады. Орын таңдағышынан сақталған нысаналарды жүктеп, Сканерлеу түймесін басыңыз. Терең сканерлеу 1-1024 порттарын және қосымша қызмет порттарын тексеріп, көбірек сәйкестендіру белгілерін жинайды. KillerSpeed бүйірлік тақтада қолжетімді.
 
 Жылдам әрекеттер
 Кез келген құрылғыны тінтуірдің оң жақ түймесімен басып, оның IP, MAC немесе хост атауын көшіріңіз, не тікелей оған өтіңіз. Оның веб-интерфейсін ашыңыз немесе RDP не SSH қосылымын тікелей іске қосыңыз және тұрақты сақталатын құрылғы түрін қолмен орнатыңыз.
@@ -536,13 +536,13 @@ Innebygd terminal
 En ekte terminal inni appen, som kjører PowerShell 7 der den finnes, med KillerShells ledetekst og en KillerScan-modul som gjør en skanning om til objekter du kan filtrere og pipe. Enhetshandlinger åpnes her: ping i farger, SSH med kontoen du oppga for den enheten.
 
 Logg & godkjente enheter
-Lagrede steder beholder sin egen skannelogg. Sammenligninger bruker tidligere skanninger av samme mål på samme nettverk. Den første skanningen fastslår hvilke enheter som er kjente; senere skanninger markerer ukjente enheter. Godkjenning av enheter er et eget valg.
+Hvert sted har sin egen historikk med skanninger og hastighetstester. Sammenligninger bruker tidligere skanninger av samme mål på samme nettverk. Den første skanningen fastslår hvilke enheter som er kjente; senere skanninger markerer ukjente enheter. Godkjenning av enheter er et eget valg.
 
 Tjenestevisning
 F7 viser én rad per åpen port i stedet for per enhet. Finn hvilke enheter som tilbyr en tjeneste, sorter eller filtrer listen, og eksporter den som CSV.
 
 Steder og dypskann
-Hold hvert kundested i sitt eget sted med egne lagrede skanninger, enhetsnavn, godkjenninger og historikk. Last inn lagrede mål fra stedsvelgeren, og trykk deretter på Skann. Dypskann sjekker portene 1-1024 og flere tjenesteporter og samler flere identifikasjonsdata. KillerSpeed er tilgjengelig på sidelinjen.
+Skanninger lagres i Mitt nettverk fra starten av. Gi hvert kundested sitt eget sted med egne lagrede skanninger, enhetsnavn, godkjenninger og historikk. Last inn lagrede mål fra stedsvelgeren, og trykk deretter på Skann. Dypskann sjekker portene 1-1024 og flere tjenesteporter og samler flere identifikasjonsdata. KillerSpeed er tilgjengelig på sidelinjen.
 
 Hurtighandlinger
 Høyreklikk på en hvilken som helst enhet for å kopiere IP, MAC eller vertsnavn, eller hoppe rett til den. Åpne nettgrensesnittet, eller start RDP eller SSH direkte, og sett en manuell enhetstype som blir stående.
@@ -592,13 +592,13 @@ Wbudowany terminal
 Prawdziwy terminal wewnątrz aplikacji, uruchamiający PowerShell 7 tam, gdzie jest dostępny, z wierszem poleceń KillerShell i modułem KillerScan, który zamienia skanowanie w obiekty, które można filtrować i przekazywać dalej. Tutaj otwierają się akcje na urządzeniach: ping w kolorze, SSH z kontem podanym dla danego urządzenia.
 
 Historia i zatwierdzone urządzenia
-Zapisane lokalizacje zachowują własną historię skanowania. Porównania wykorzystują wcześniejsze skany tego samego celu w tej samej sieci. Pierwszy skan ustala, które urządzenia są znane; kolejne oznaczają nieznane urządzenia. Zatwierdzenie urządzenia to osobny wybór.
+Każde miejsce zachowuje własną historię skanów i testów prędkości. Porównania wykorzystują wcześniejsze skany tego samego celu w tej samej sieci. Pierwszy skan ustala, które urządzenia są znane; kolejne oznaczają nieznane urządzenia. Zatwierdzenie urządzenia to osobny wybór.
 
 Widok usług
 F7 pokazuje po jednym wierszu na otwarty port. Znajdź urządzenia oferujące usługę, posortuj lub przefiltruj listę i wyeksportuj ją do CSV.
 
-Lokalizacje i głębokie skanowanie
-Przechowuj każdy obiekt klienta w osobnej lokalizacji z oddzielnymi zapisanymi skanami, nazwami urządzeń, zatwierdzeniami i historią. Wczytaj zapisane cele z selektora lokalizacji, a potem naciśnij Skanuj. Głębokie skanowanie sprawdza porty 1-1024 i dodatkowe porty usług oraz zbiera więcej danych identyfikacyjnych. KillerSpeed jest dostępny na pasku bocznym.
+Miejsca i głębokie skanowanie
+Skany od początku zapisują się w miejscu Moja sieć. Każdemu obiektowi klienta przydziel osobne miejsce z oddzielnymi zapisanymi skanami, nazwami urządzeń, zatwierdzeniami i historią. Wczytaj zapisane cele z selektora miejsc, a potem naciśnij Skanuj. Głębokie skanowanie sprawdza porty 1-1024 i dodatkowe porty usług oraz zbiera więcej danych identyfikacyjnych. KillerSpeed jest dostępny na pasku bocznym.
 
 Szybkie akcje
 Kliknij dowolne urządzenie prawym przyciskiem, aby skopiować jego IP, MAC lub nazwę hosta, albo przejść prosto do niego. Otwórz jego interfejs WWW, uruchom bezpośrednio RDP lub SSH i ustaw ręczny typ urządzenia, który zostaje zapamiętany.
@@ -648,13 +648,13 @@ Terminal embutido
 Um terminal de verdade dentro do aplicativo, executando o PowerShell 7 onde existir, com o prompt do KillerShell e um módulo do KillerScan que transforma uma varredura em objetos que você pode filtrar e encadear. As ações de dispositivo abrem aqui: ping em cores, SSH com a conta que você informou para esse dispositivo.
 
 Histórico & dispositivos aprovados
-Os locais salvos mantêm seu próprio histórico de varreduras. As comparações usam varreduras anteriores do mesmo alvo na mesma rede. A primeira varredura estabelece quais dispositivos são conhecidos; as seguintes sinalizam dispositivos desconhecidos. A aprovação de dispositivos é uma escolha separada.
+Cada lugar mantém seu próprio histórico de varreduras e testes de velocidade. As comparações usam varreduras anteriores do mesmo alvo na mesma rede. A primeira varredura estabelece quais dispositivos são conhecidos; as seguintes sinalizam dispositivos desconhecidos. A aprovação de dispositivos é uma escolha separada.
 
 Visualização de serviços
 F7 mostra uma linha por porta aberta em vez de por dispositivo. Descubra quais dispositivos oferecem um serviço, ordene ou filtre a lista e exporte-a como CSV.
 
-Locais e varredura profunda
-Mantenha cada site de cliente em seu próprio local, com varreduras salvas, nomes de dispositivos, aprovações e histórico separados. Carregue os alvos salvos pelo seletor de locais e pressione Varrer. A varredura profunda verifica as portas 1-1024 e portas de serviço adicionais e coleta mais dados de identificação. O KillerSpeed está disponível na barra lateral.
+Lugares e varredura profunda
+As varreduras são salvas em Minha rede desde o início. Dê a cada site de cliente seu próprio lugar, com varreduras salvas, nomes de dispositivos, aprovações e histórico separados. Carregue os alvos salvos pelo seletor de lugares e pressione Varrer. A varredura profunda verifica as portas 1-1024 e portas de serviço adicionais e coleta mais dados de identificação. O KillerSpeed está disponível na barra lateral.
 
 Ações rápidas
 Clique com o botão direito em qualquer dispositivo para copiar seu IP, MAC ou hostname, ou ir direto a ele. Abra sua interface web, inicie RDP ou SSH diretamente e defina um tipo de dispositivo manual que permanece.
@@ -704,13 +704,13 @@ Keep Alive
 Настоящий терминал внутри приложения, работающий на PowerShell 7 там, где он есть, с промптом KillerShell и модулем KillerScan, который превращает сканирование в объекты, которые можно фильтровать и передавать по конвейеру. Здесь же открываются действия с устройством: ping в цвете, SSH с учётной записью, которую вы задали для этого устройства.
 
 История и одобренные устройства
-Сохраненные расположения хранят собственную историю сканирований. Сравнения используют предыдущие сканирования той же цели в той же сети. Первое сканирование определяет известные устройства; последующие отмечают незнакомые. Одобрение устройства выполняется отдельно.
+Каждое Место хранит собственную историю сканирований и тестов скорости. Сравнения используют предыдущие сканирования той же цели в той же сети. Первое сканирование определяет известные устройства; последующие отмечают незнакомые. Одобрение устройства выполняется отдельно.
 
 Вид служб
 F7 показывает отдельную строку для каждого открытого порта. Находите устройства с нужной службой, сортируйте или фильтруйте список и экспортируйте его в CSV.
 
-Расположения и глубокое сканирование
-Храните каждый объект клиента в отдельном расположении с собственными сохраненными сканированиями, именами устройств, одобрениями и историей. Загрузите сохраненные цели из списка расположений, затем нажмите «Сканировать». Глубокое сканирование проверяет порты 1-1024 и дополнительные служебные порты, собирая больше идентификационных признаков. KillerSpeed доступен на боковой панели.
+Места и глубокое сканирование
+Сканирования с самого начала сохраняются в Место «Моя сеть». Заведите для каждого объекта клиента отдельное Место с собственными сохраненными сканированиями, именами устройств, одобрениями и историей. Загрузите сохраненные цели из списка Мест, затем нажмите «Сканировать». Глубокое сканирование проверяет порты 1-1024 и дополнительные служебные порты, собирая больше идентификационных признаков. KillerSpeed доступен на боковой панели.
 
 Быстрые действия
 Щелкните устройство правой кнопкой, чтобы скопировать его IP, MAC или имя узла, либо сразу перейти к нему. Откройте его веб-интерфейс или запустите RDP или SSH напрямую и задайте вручную тип устройства, который сохранится.
@@ -760,13 +760,13 @@ Yerleşik terminal
 Uygulamanın içinde gerçek bir terminal; mevcut olduğunda PowerShell 7'yi çalıştırır, KillerShell'in istemiyle ve bir taramayı filtreleyip boru hattına aktarabileceğiniz nesnelere dönüştüren bir KillerScan modülüyle birlikte gelir. Cihaz eylemleri burada açılır: renkli ping, o cihaz için verdiğiniz hesapla SSH.
 
 Geçmiş ve onaylı cihazlar
-Kayıtlı konumlar kendi tarama geçmişlerini tutar. Karşılaştırmalar, aynı ağda aynı hedefin önceki taramalarını kullanır. İlk tarama hangi cihazların bilindiğini belirler; sonraki taramalar tanınmayan cihazları işaretler. Cihaz onayı ayrı bir tercihtir.
+Her yer kendi tarama ve hız testi geçmişini tutar. Karşılaştırmalar, aynı ağda aynı hedefin önceki taramalarını kullanır. İlk tarama hangi cihazların bilindiğini belirler; sonraki taramalar tanınmayan cihazları işaretler. Cihaz onayı ayrı bir tercihtir.
 
 Hizmetler görünümü
 F7 cihaz başına değil açık port başına bir satır gösterir. Bir hizmeti sunan cihazları bulun, listeyi sıralayın veya filtreleyin ve CSV olarak dışa aktarın.
 
-Konumlar ve derin tarama
-Her müşteri tesisini, ayrı kayıtlı taramalar, cihaz adları, onaylar ve geçmiş içeren kendi konumunda tutun. Konum seçicisinden kayıtlı hedefleri yükleyin ve ardından Tara düğmesine basın. Derin tarama, 1-1024 bağlantı noktaları ile ek hizmet bağlantı noktalarını kontrol eder ve daha fazla tanımlama verisi toplar. KillerSpeed yan çubukta bulunur.
+Yerler ve derin tarama
+Taramalar en baştan Ağım adlı yere kaydedilir. Her müşteri tesisine, ayrı kayıtlı taramalar, cihaz adları, onaylar ve geçmiş içeren kendi yerini verin. Yer seçicisinden kayıtlı hedefleri yükleyin ve ardından Tara düğmesine basın. Derin tarama, 1-1024 bağlantı noktaları ile ek hizmet bağlantı noktalarını kontrol eder ve daha fazla tanımlama verisi toplar. KillerSpeed yan çubukta bulunur.
 
 Hızlı işlemler
 IP'sini, MAC'ini veya ana bilgisayar adını kopyalamak ya da doğrudan ona atlamak için herhangi bir cihaza sağ tıklayın. Web arayüzünü açın veya doğrudan RDP ya da SSH başlatın ve kalıcı olan manuel bir cihaz türü ayarlayın.
@@ -816,13 +816,13 @@ Keep Alive
 Справжній термінал усередині застосунку, що працює на PowerShell 7 там, де він є, із запрошенням KillerShell і модулем KillerScan, який перетворює сканування на об'єкти, що їх можна фільтрувати й передавати конвеєром. Тут же відкриваються дії з пристроєм: ping у кольорі, SSH з обліковим записом, який ви задали для цього пристрою.
 
 Історія та схвалені пристрої
-Збережені розташування мають власну історію сканувань. Порівняння використовують попередні сканування тієї самої цілі в тій самій мережі. Перше сканування визначає відомі пристрої; наступні позначають незнайомі. Схвалення пристрою є окремим вибором.
+Кожне місце зберігає власну історію сканувань і тестів швидкості. Порівняння використовують попередні сканування тієї самої цілі в тій самій мережі. Перше сканування визначає відомі пристрої; наступні позначають незнайомі. Схвалення пристрою є окремим вибором.
 
 Подання служб
 F7 показує окремий рядок для кожного відкритого порту. Знаходьте пристрої з потрібною службою, сортуйте чи фільтруйте список і експортуйте його в CSV.
 
-Розташування та глибоке сканування
-Зберігайте кожен об'єкт клієнта в окремому розташуванні з власними збереженими скануваннями, іменами пристроїв, схваленнями та історією. Завантажте збережені цілі зі списку розташувань, потім натисніть «Сканувати». Глибоке сканування перевіряє порти 1-1024 і додаткові службові порти та збирає більше ідентифікаційних ознак. KillerSpeed доступний на бічній панелі.
+Місця та глибоке сканування
+Сканування від самого початку зберігаються в місце «Моя мережа». Створіть для кожного об'єкта клієнта окреме місце з власними збереженими скануваннями, іменами пристроїв, схваленнями та історією. Завантажте збережені цілі зі списку місць, потім натисніть «Сканувати». Глибоке сканування перевіряє порти 1-1024 і додаткові службові порти та збирає більше ідентифікаційних ознак. KillerSpeed доступний на бічній панелі.
 
 Швидкі дії
 Клацніть пристрій правою кнопкою, щоб скопіювати його IP, MAC чи ім'я вузла, або одразу перейти до нього. Відкрийте його вебінтерфейс чи запустіть RDP або SSH напряму та задайте вручну тип пристрою, який збережеться.
@@ -872,13 +872,13 @@ Xem tới mười sáu thiết bị cùng lúc, mỗi thiết bị dưới dạn
 Một terminal thực sự bên trong ứng dụng, chạy PowerShell 7 nếu có, với lời nhắc của KillerShell và một module KillerScan biến một lần quét thành các đối tượng mà bạn có thể lọc và truyền. Các hành động thiết bị mở ở đây: ping có màu, SSH với tài khoản bạn cung cấp cho thiết bị đó.
 
 Lịch sử & thiết bị đã phê duyệt
-Các vị trí đã lưu giữ lịch sử quét riêng. Việc so sánh sử dụng những lần quét trước của cùng mục tiêu trên cùng mạng. Lần quét đầu xác định các thiết bị đã biết; các lần sau đánh dấu thiết bị lạ. Phê duyệt thiết bị là một lựa chọn riêng.
+Mỗi địa điểm giữ Lịch sử quét và kiểm tra tốc độ riêng. Việc so sánh sử dụng những lần quét trước của cùng mục tiêu trên cùng mạng. Lần quét đầu xác định các thiết bị đã biết; các lần sau đánh dấu thiết bị lạ. Phê duyệt thiết bị là một lựa chọn riêng.
 
 Chế độ xem dịch vụ
 F7 hiển thị một hàng cho mỗi cổng mở thay vì cho mỗi thiết bị. Tìm các thiết bị cung cấp dịch vụ, sắp xếp hoặc lọc danh sách, và xuất nó dưới dạng CSV.
 
-Vị trí và quét sâu
-Lưu mỗi cơ sở khách hàng trong một vị trí riêng, với các bản quét đã lưu, tên thiết bị, phê duyệt và lịch sử tách biệt. Nạp mục tiêu đã lưu từ bộ chọn vị trí, rồi nhấn Quét. Quét sâu kiểm tra các cổng 1-1024 cùng các cổng dịch vụ bổ sung và thu thập thêm dấu hiệu nhận dạng. KillerSpeed có trên thanh biểu tượng.
+Địa điểm và quét sâu
+Ngay từ đầu, các lần quét được lưu vào Mạng của tôi. Hãy dành cho mỗi cơ sở khách hàng một địa điểm riêng, với các bản quét đã lưu, tên thiết bị, phê duyệt và lịch sử tách biệt. Nạp mục tiêu đã lưu từ bộ chọn địa điểm, rồi nhấn Quét. Quét sâu kiểm tra các cổng 1-1024 cùng các cổng dịch vụ bổ sung và thu thập thêm dấu hiệu nhận dạng. KillerSpeed có trên thanh biểu tượng.
 
 Hành động nhanh
 Nhấp chuột phải vào bất kỳ thiết bị nào để sao chép IP, MAC hoặc tên máy chủ của nó, hoặc truy cập trực tiếp vào nó. Mở giao diện web của thiết bị, hoặc khởi chạy RDP hoặc SSH trực tiếp, và đặt loại thiết bị thủ công mà giữ nguyên.
@@ -928,13 +928,13 @@ Keep Alive
 应用内置一个真正的终端，在有 PowerShell 7 的机器上就使用它，搭配 KillerShell 的提示符，以及一个会把扫描结果转换成可过滤、可通过管道传递的对象的 KillerScan 模块。设备操作也在这里打开：ping 以颜色显示，SSH 则使用你为该设备设置的账户。
 
 历史记录与已批准的设备
-已保存的位置各自保留扫描历史记录。比较使用同一网络中同一目标的先前扫描。首次扫描建立已知设备基线；后续扫描会标记不熟悉的设备。批准设备是另一项独立选择。
+每个地点各自保留扫描和速度测试的历史记录。比较使用同一网络中同一目标的先前扫描。首次扫描建立已知设备基线；后续扫描会标记不熟悉的设备。批准设备是另一项独立选择。
 
 服务视图
 F7 按开放端口而非设备显示每一行。找到提供特定服务的设备，对列表排序或筛选，并导出为 CSV。
 
-位置与深度扫描
-将每个客户站点保存在独立的位置中，分别保存扫描、设备名称、批准状态和历史记录。从位置选择器加载已保存的目标，再点击“扫描”。深度扫描检查端口 1-1024 及额外的服务端口，并收集更多识别特征。KillerSpeed 可从侧边栏打开。
+地点与深度扫描
+扫描从一开始就保存到“我的网络”。将每个客户站点保存在独立的地点中，分别保存扫描、设备名称、批准状态和历史记录。从地点选择器加载已保存的目标，再点击“扫描”。深度扫描检查端口 1-1024 及额外的服务端口，并收集更多识别特征。KillerSpeed 可从侧边栏打开。
 
 快速操作
 在任何设备上单击右键即可复制其 IP、MAC 或主机名，或直接跳转至该设备。打开其网页界面，或直接启动 RDP 或 SSH，并设定一个会保留的手动设备类型。
@@ -984,13 +984,13 @@ Keep Alive
 應用程式內建一個真正的終端機，在有 PowerShell 7 的機器上就使用它，搭配 KillerShell 的提示字元，以及會把掃描結果轉換成可篩選、可管線化物件的 KillerScan 模組。裝置動作也在這裡開啟：ping 以顏色顯示，SSH 則使用你為該裝置設定的帳號。
 
 歷史記錄與已核准的裝置
-已儲存的位置各自保有掃描歷史記錄。比較時會使用同一網路中同一目標的先前掃描。首次掃描建立已知裝置的基準；後續掃描會標示不熟悉的裝置。核准裝置是另一項獨立選擇。
+每個地點各自保有掃描和速度測試的歷史記錄。比較時會使用同一網路中同一目標的先前掃描。首次掃描建立已知裝置的基準；後續掃描會標示不熟悉的裝置。核准裝置是另一項獨立選擇。
 
 服務檢視
 F7 依開放連接埠而非裝置顯示每一列。找出提供特定服務的裝置，排序或篩選清單，並匯出為 CSV。
 
-位置與深度掃描
-將每個客戶據點存放在各自的位置中，分別保存掃描、裝置名稱、核准狀態及歷史記錄。從位置選擇器載入已儲存的目標，再按下「掃描」。深度掃描會檢查連接埠 1-1024 及額外的服務連接埠，並收集更多識別特徵。KillerSpeed 可從側邊欄開啟。
+地點與深度掃描
+掃描從一開始就儲存到「我的網路」。將每個客戶據點存放在各自的地點中，分別保存掃描、裝置名稱、核准狀態及歷史記錄。從地點選擇器載入已儲存的目標，再按下「掃描」。深度掃描會檢查連接埠 1-1024 及額外的服務連接埠，並收集更多識別特徵。KillerSpeed 可從側邊欄開啟。
 
 快速動作
 在任何裝置上按右鍵即可複製其 IP、MAC 或主機名稱，或直接跳至該裝置。開啟其網頁介面，或直接啟動 RDP 或 SSH，並設定一個會保留的手動裝置類型。
@@ -1040,13 +1040,13 @@ Vgrajeni terminal
 Pravi terminal v programu s PowerShell 7, kadar je na voljo, pozivom KillerShell in modulom KillerScan, ki rezultate spremeni v objekte za filtriranje in cevovode. Dejanja naprav se odprejo tukaj: barvni ping in SSH z računom, ki si ga navedel za napravo.
 
 Zgodovina in odobrene naprave
-Shranjene lokacije imajo svojo zgodovino pregledov. Primerjave uporabljajo prejšnje preglede istega cilja v istem omrežju. Prvi pregled določi znane naprave; naslednji označijo neznane. Odobritev naprave je ločena izbira.
+Vsak kraj ima svojo zgodovino pregledov in preizkusov hitrosti. Primerjave uporabljajo prejšnje preglede istega cilja v istem omrežju. Prvi pregled določi znane naprave; naslednji označijo neznane. Odobritev naprave je ločena izbira.
 
 Pogled storitev
 F7 prikaže vrstico za vsaka odprta vrata namesto za vsako napravo. Poišči naprave, ki ponujajo določeno storitev, razvrsti ali filtriraj seznam in ga izvozi v CSV.
 
-Lokacije in podroben pregled
-Vsako lokacijo stranke hrani v svoji lokaciji z ločenimi shranjenimi pregledi, imeni naprav, odobritvami in zgodovino. Naloži shranjene cilje iz izbirnika lokacij in pritisni Preglej. Podroben pregled preveri vrata 1-1024 in dodatna vrata storitev ter zbere več prepoznavnih podatkov. KillerSpeed je na stranski vrstici.
+Kraji in podroben pregled
+Pregledi se od začetka shranjujejo v kraj Moje omrežje. Vsaki lokaciji stranke dodeli svoj kraj z ločenimi shranjenimi pregledi, imeni naprav, odobritvami in zgodovino. Naloži shranjene cilje iz izbirnika krajev in pritisni Preglej. Podroben pregled preveri vrata 1-1024 in dodatna vrata storitev ter zbere več prepoznavnih podatkov. KillerSpeed je na stranski vrstici.
 
 Hitra dejanja
 Z desnim klikom naprave kopiraj njen IP, MAC ali ime oziroma se poveži z njo. Odpri spletni vmesnik, zaženi RDP ali SSH in trajno nastavi ročno vrsto naprave.
@@ -1096,13 +1096,13 @@ Terminal integrado
 Un terminal real dentro de la aplicación que ejecuta PowerShell 7 cuando está disponible, con el indicador de KillerShell y un módulo de KillerScan que convierte el escaneo en objetos que puedes filtrar y pasar por una canalización. Las acciones de los dispositivos se abren aquí: ping en color y SSH con la cuenta que indicaste para ese dispositivo.
 
 Historial y dispositivos aprobados
-Las ubicaciones guardadas conservan su propio historial de escaneos. Las comparaciones usan escaneos anteriores del mismo destino en la misma red. El primer escaneo establece qué dispositivos son conocidos; los siguientes señalan los desconocidos. La aprobación de dispositivos es una decisión aparte.
+Cada lugar conserva su propio historial de escaneos y pruebas de velocidad. Las comparaciones usan escaneos anteriores del mismo destino en la misma red. El primer escaneo establece qué dispositivos son conocidos; los siguientes señalan los desconocidos. La aprobación de dispositivos es una decisión aparte.
 
 Vista de servicios
 F7 muestra una fila por puerto abierto en lugar de una por dispositivo. Encuentra qué dispositivos ofrecen un servicio, ordena o filtra la lista y expórtala como CSV.
 
-Ubicaciones y análisis profundo
-Organiza cada sitio de cliente en su propia ubicación, con escaneos guardados, nombres de dispositivos, aprobaciones e historial separados. Carga los destinos guardados desde el selector de ubicaciones y pulsa Escanear. El análisis profundo comprueba los puertos 1-1024 y otros puertos de servicio, y recoge más datos de identificación. KillerSpeed está disponible en la barra lateral.
+Lugares y análisis profundo
+Los escaneos se guardan en Mi red desde el principio. Da a cada sitio de cliente su propio lugar, con escaneos guardados, nombres de dispositivos, aprobaciones e historial separados. Carga los destinos guardados desde el selector de lugares y pulsa Escanear. El análisis profundo comprueba los puertos 1-1024 y otros puertos de servicio, y recoge más datos de identificación. KillerSpeed está disponible en la barra lateral.
 
 Acciones rápidas
 Haz clic derecho en cualquier dispositivo para copiar su IP, MAC o nombre de host, o saltar directamente a él. Abre su interfaz web, o inicia RDP o SSH directamente, y establece un tipo de dispositivo manual que se mantiene.
@@ -1152,13 +1152,13 @@ Inbyggd terminal
 En riktig terminal i appen som kör PowerShell 7 där det finns, med KillerShells prompt och en KillerScan-modul som gör en skanning till objekt som du kan filtrera och skicka vidare i pipeline. Enhetsåtgärder öppnas här: ping i färg, SSH med det konto du angav för enheten.
 
 Historik och godkända enheter
-Sparade platser behåller sin egen skanningshistorik. Jämförelser använder tidigare skanningar av samma mål i samma nätverk. Den första skanningen avgör vilka enheter som är kända, och senare skanningar flaggar okända enheter. Att godkänna en enhet är ett separat val.
+Varje plats har sin egen historik med skanningar och hastighetstest. Jämförelser använder tidigare skanningar av samma mål i samma nätverk. Den första skanningen avgör vilka enheter som är kända, och senare skanningar flaggar okända enheter. Att godkänna en enhet är ett separat val.
 
 Tjänstevy
 F7 visar en rad per öppen port i stället för per enhet. Ta reda på vilka enheter som erbjuder en tjänst, sortera eller filtrera listan och exportera den som CSV.
 
 Platser och djupskanning
-Håll varje kundmiljö i en egen plats, med separata sparade skanningar, enhetsnamn, godkännanden och historik. Läs in sparade mål från platsväljaren och tryck sedan på Skanna. Djupskanna kontrollerar portarna 1-1024 plus ytterligare tjänsteportar och samlar in fler fingeravtryck. KillerSpeed finns i sidofältet.
+Skanningar sparas i Mitt nätverk från början. Håll varje kundmiljö i en egen plats, med separata sparade skanningar, enhetsnamn, godkännanden och historik. Läs in sparade mål från platsväljaren och tryck sedan på Skanna. Djupskanna kontrollerar portarna 1-1024 plus ytterligare tjänsteportar och samlar in fler fingeravtryck. KillerSpeed finns i sidofältet.
 
 Snabbåtgärder
 Högerklicka på valfri enhet för att kopiera dess IP, MAC eller värdnamn, eller hoppa direkt till den. Öppna dess webbgränssnitt eller starta RDP eller SSH direkt, och ange en manuell enhetstyp som består.
@@ -1208,13 +1208,13 @@ F8을 누르면 장치가 역할, 종류, 주소, 제조사별로 묶인 이동 
 앱 안에 진짜 터미널이 있어, PowerShell 7이 있으면 그것을 실행하며 KillerShell의 프롬프트와, 스캔 결과를 필터링하고 파이프로 넘길 수 있는 개체로 바꾸는 KillerScan 모듈을 함께 제공합니다. 장치 작업이 여기에서 열립니다. 색이 있는 ping, 그 장치에 지정한 계정으로 하는 SSH가 그렇습니다.
 
 기록과 승인된 장치
-저장된 위치마다 자체 스캔 기록을 보관합니다. 비교에는 같은 네트워크에서 같은 대상을 스캔한 이전 결과를 사용합니다. 첫 스캔에서 알려진 장치가 정해지고, 이후 스캔에서는 낯선 장치를 표시합니다. 장치 승인은 별도로 선택합니다.
+장소마다 자체 스캔 및 속도 테스트 기록을 보관합니다. 비교에는 같은 네트워크에서 같은 대상을 스캔한 이전 결과를 사용합니다. 첫 스캔에서 알려진 장치가 정해지고, 이후 스캔에서는 낯선 장치를 표시합니다. 장치 승인은 별도로 선택합니다.
 
 서비스 보기
 F7을 누르면 장치별이 아니라 열린 포트별로 한 행씩 표시됩니다. 어떤 장치가 어떤 서비스를 제공하는지 찾고, 목록을 정렬하거나 필터링하고, CSV로 내보낼 수 있습니다.
 
-위치와 정밀 스캔
-고객 사이트마다 별도의 위치로 관리하면 저장된 스캔, 장치 이름, 승인, 기록이 각각 분리됩니다. 위치 선택기에서 저장된 대상을 불러온 다음 스캔을 누릅니다. 정밀 스캔은 포트 1-1024와 추가 서비스 포트를 검사하고 더 많은 지문 정보를 수집합니다. KillerSpeed는 사이드바에서 사용할 수 있습니다.
+장소와 정밀 스캔
+스캔은 처음부터 내 네트워크에 저장됩니다. 고객 사이트마다 별도의 장소로 관리하면 저장된 스캔, 장치 이름, 승인, 기록이 각각 분리됩니다. 장소 선택기에서 저장된 대상을 불러온 다음 스캔을 누릅니다. 정밀 스캔은 포트 1-1024와 추가 서비스 포트를 검사하고 더 많은 지문 정보를 수집합니다. KillerSpeed는 사이드바에서 사용할 수 있습니다.
 
 빠른 작업
 장치를 마우스 오른쪽 단추로 클릭하면 IP, MAC, 호스트 이름을 복사하거나 바로 이동할 수 있습니다. 웹 UI를 열거나 RDP 또는 SSH를 바로 실행할 수 있고, 수동으로 지정한 장치 종류는 그대로 유지됩니다.
@@ -1264,13 +1264,13 @@ Keep Alive
 طرفية حقيقية داخل التطبيق، تشغّل PowerShell 7 حيثما وُجد، مع موجّه KillerShell ووحدة KillerScan التي تحوّل الفحص إلى كائنات يمكنك تصفيتها وتمريرها عبر الأنابيب. تُفتح إجراءات الأجهزة هنا: Ping بالألوان، وSSH بالحساب الذي حددته لذلك الجهاز.
 
 السجل والأجهزة المعتمدة
-تحتفظ المواقع المحفوظة بسجل الفحص الخاص بكل منها. تستخدم المقارنات عمليات فحص سابقة للهدف نفسه على الشبكة نفسها. يحدد الفحص الأول الأجهزة المعروفة، وتنبّه عمليات الفحص اللاحقة إلى الأجهزة غير المألوفة. اعتماد الجهاز خيار منفصل.
+يحتفظ كل مكان بسجله الخاص لعمليات الفحص واختبارات السرعة. تستخدم المقارنات عمليات فحص سابقة للهدف نفسه على الشبكة نفسها. يحدد الفحص الأول الأجهزة المعروفة، وتنبّه عمليات الفحص اللاحقة إلى الأجهزة غير المألوفة. اعتماد الجهاز خيار منفصل.
 
 عرض الخدمات
 يعرض F7 صفًا واحدًا لكل منفذ مفتوح بدلًا من صف لكل جهاز. اعرف أي الأجهزة تقدّم خدمة معينة، ورتّب القائمة أو صفّها، وصدّرها بصيغة CSV.
 
-المواقع والفحص المعمّق
-احتفظ بكل موقع عميل في موقع مستقل، مع عمليات فحص محفوظة وأسماء أجهزة واعتمادات وسجل منفصل. حمّل الأهداف المحفوظة من محدد المواقع، ثم اضغط فحص. يفحص الفحص المعمّق المنافذ 1-1024 إضافةً إلى منافذ خدمة أخرى، ويجمع مزيدًا من البصمات. KillerSpeed متاح على الشريط الجانبي.
+الأماكن والفحص المعمّق
+تُحفظ عمليات الفحص في «شبكتي» منذ البداية. خصّص لكل موقع عميل مكانًا مستقلًا، مع عمليات فحص محفوظة وأسماء أجهزة واعتمادات وسجل منفصل. حمّل الأهداف المحفوظة من محدد الأماكن، ثم اضغط فحص. يفحص الفحص المعمّق المنافذ 1-1024 إضافةً إلى منافذ خدمة أخرى، ويجمع مزيدًا من البصمات. KillerSpeed متاح على الشريط الجانبي.
 
 إجراءات سريعة
 انقر بزر الفأرة الأيمن على أي جهاز لنسخ IP أو MAC أو اسم المضيف، أو للانتقال إليه مباشرة. افتح واجهة الويب الخاصة به، أو شغّل RDP أو SSH مباشرة، وعيّن نوع جهاز يدويًا يبقى ثابتًا.
@@ -1320,13 +1320,13 @@ Keep Alive
 טרמינל אמיתי בתוך היישום, שמריץ PowerShell 7 כשהוא קיים, עם ההנחיה של KillerShell ומודול KillerScan שהופך סריקה לאובייקטים שאפשר לסנן ולהעביר בצינור. פעולות על מכשירים נפתחות כאן: ping בצבע, SSH עם החשבון שהזנתם למכשיר.
 
 היסטוריה ומכשירים מאושרים
-מיקומים שמורים שומרים היסטוריית סריקות משלהם. ההשוואות משתמשות בסריקות קודמות של אותו יעד באותה רשת. הסריקה הראשונה קובעת אילו מכשירים מוכרים; סריקות מאוחרות יותר מסמנות מכשירים לא מוכרים. אישור מכשיר הוא בחירה נפרדת.
+כל מקום שומר היסטוריה משלו של סריקות ובדיקות מהירות. ההשוואות משתמשות בסריקות קודמות של אותו יעד באותה רשת. הסריקה הראשונה קובעת אילו מכשירים מוכרים; סריקות מאוחרות יותר מסמנות מכשירים לא מוכרים. אישור מכשיר הוא בחירה נפרדת.
 
 תצוגת שירותים
 מקש F7 מציג שורה אחת לכל יציאה פתוחה ולא לכל מכשיר. אפשר למצוא אילו מכשירים מציעים שירות, למיין או לסנן את הרשימה ולייצא אותה כ-CSV.
 
-מיקומים וסריקה מעמיקה
-שמרו כל אתר לקוח במיקום משלו, עם סריקות שמורות, שמות מכשירים, אישורים והיסטוריה נפרדים. טענו יעדים שמורים מבורר המיקומים ולחצו על סריקה. סריקה מעמיקה בודקת את יציאות 1-1024 וכן יציאות שירות נוספות, ואוספת עוד טביעות אצבע. KillerSpeed זמין בסרגל הצד.
+מקומות וסריקה מעמיקה
+הסריקות נשמרות ב""הרשת שלי"" כבר מההתחלה. תנו לכל אתר לקוח מקום משלו, עם סריקות שמורות, שמות מכשירים, אישורים והיסטוריה נפרדים. טענו יעדים שמורים מבורר המקומות ולחצו על סריקה. סריקה מעמיקה בודקת את יציאות 1-1024 וכן יציאות שירות נוספות, ואוספת עוד טביעות אצבע. KillerSpeed זמין בסרגל הצד.
 
 פעולות מהירות
 לחצו לחיצה ימנית על מכשיר כדי להעתיק את ה-IP, ה-MAC או שם המארח, או לעבור אליו ישירות. אפשר לפתוח את ממשק האינטרנט שלו, להפעיל RDP או SSH ישירות, ולקבוע סוג מכשיר ידני שנשמר.
@@ -1376,13 +1376,13 @@ Keep Alive
 یک ترمینال واقعی درون برنامه، که در صورت وجود PowerShell 7 را اجرا می‌کند، با اعلان KillerShell و یک ماژول KillerScan که اسکن را به اشیایی تبدیل می‌کند که می‌توانید فیلتر کنید و به خط لوله بدهید. کنش‌های دستگاه اینجا باز می‌شوند: ping رنگی، SSH با حسابی که برای آن دستگاه داده‌اید.
 
 تاریخچه و دستگاه‌های تأییدشده
-مکان‌های ذخیره‌شده تاریخچه اسکن خودشان را نگه می‌دارند. مقایسه‌ها از اسکن‌های قبلی همان هدف در همان شبکه استفاده می‌کنند. اولین اسکن مشخص می‌کند کدام دستگاه‌ها شناخته‌شده‌اند و اسکن‌های بعدی دستگاه‌های ناآشنا را علامت می‌زنند. تأیید دستگاه یک انتخاب جداگانه است.
+هر مکان تاریخچه اسکن‌ها و آزمون‌های سرعت خودش را نگه می‌دارد. مقایسه‌ها از اسکن‌های قبلی همان هدف در همان شبکه استفاده می‌کنند. اولین اسکن مشخص می‌کند کدام دستگاه‌ها شناخته‌شده‌اند و اسکن‌های بعدی دستگاه‌های ناآشنا را علامت می‌زنند. تأیید دستگاه یک انتخاب جداگانه است.
 
 نمای سرویس‌ها
 F7 به‌جای هر دستگاه، یک ردیف برای هر پورت باز نشان می‌دهد. پیدا کنید کدام دستگاه‌ها یک سرویس ارائه می‌دهند، فهرست را مرتب یا فیلتر کنید و به‌صورت CSV صادر کنید.
 
 مکان‌ها و اسکن عمیق
-هر سایت مشتری را در مکان جداگانه‌ای نگه دارید، با اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه مجزا. هدف‌های ذخیره‌شده را از انتخابگر مکان بارگذاری کنید و سپس اسکن را بزنید. اسکن عمیق پورت‌های 1-1024 به‌علاوه پورت‌های سرویس اضافی را بررسی می‌کند و اثر انگشت‌های بیشتری جمع‌آوری می‌کند. KillerSpeed روی نوار کناری در دسترس است.
+اسکن‌ها از همان ابتدا در «شبکه من» ذخیره می‌شوند. برای هر سایت مشتری مکان جداگانه‌ای بسازید، با اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها و تاریخچه مجزا. هدف‌های ذخیره‌شده را از انتخابگر مکان بارگذاری کنید و سپس اسکن را بزنید. اسکن عمیق پورت‌های 1-1024 به‌علاوه پورت‌های سرویس اضافی را بررسی می‌کند و اثر انگشت‌های بیشتری جمع‌آوری می‌کند. KillerSpeed روی نوار کناری در دسترس است.
 
 اقدام‌های سریع
 روی هر دستگاه راست‌کلیک کنید تا IP، MAC یا نام میزبان آن را کپی کنید یا مستقیم به آن بروید. رابط وب آن را باز کنید، یا RDP یا SSH را مستقیم اجرا کنید و یک نوع دستگاه دستی تعیین کنید که ماندگار می‌ماند.
@@ -1432,13 +1432,13 @@ Keep Alive
 ایپ کے اندر ایک اصل ٹرمینل، جو PowerShell 7 موجود ہو تو اسی پر چلتا ہے، KillerShell کے پرامپٹ اور KillerScan ماڈیول کے ساتھ جو اسکین کو ایسی اشیا میں بدل دیتا ہے جنہیں آپ فلٹر اور پائپ کر سکتے ہیں۔ ڈیوائس کی کارروائیاں یہیں کھلتی ہیں: رنگین ping، اور SSH اس اکاؤنٹ کے ساتھ جو آپ نے اس ڈیوائس کے لیے دیا۔
 
 تاریخ اور منظور شدہ ڈیوائسز
-محفوظ مقامات اپنی اسکین کی تاریخ خود رکھتے ہیں۔ موازنے اسی نیٹ ورک پر اسی ہدف کے پچھلے اسکینز سے کیے جاتے ہیں۔ پہلا اسکین طے کرتا ہے کہ کون سی ڈیوائسز معلوم ہیں؛ بعد کے اسکین نامانوس ڈیوائسز کو نشان زد کرتے ہیں۔ ڈیوائس کی منظوری ایک الگ انتخاب ہے۔
+ہر ایک جگہ اسکینز اور اسپیڈ ٹیسٹ کی اپنی تاریخ رکھتی ہے۔ موازنے اسی نیٹ ورک پر اسی ہدف کے پچھلے اسکینز سے کیے جاتے ہیں۔ پہلا اسکین طے کرتا ہے کہ کون سی ڈیوائسز معلوم ہیں؛ بعد کے اسکین نامانوس ڈیوائسز کو نشان زد کرتے ہیں۔ ڈیوائس کی منظوری ایک الگ انتخاب ہے۔
 
 سروسز ویو
 F7 ہر ڈیوائس کے بجائے ہر کھلے پورٹ کی ایک قطار دکھاتا ہے۔ تلاش کریں کہ کون سی ڈیوائسز کوئی سروس دیتی ہیں، فہرست کو ترتیب دیں یا فلٹر کریں، اور اسے CSV کے طور پر برآمد کریں۔
 
-مقامات اور ڈیپ اسکین
-ہر کسٹمر سائٹ کو اس کے اپنے مقام میں رکھیں، جس میں الگ محفوظ اسکینز، ڈیوائس کے نام، منظوریاں اور تاریخ ہوتی ہے۔ مقام چننے والے سے محفوظ اہداف لوڈ کریں، پھر اسکین دبائیں۔ ڈیپ اسکین پورٹس 1-1024 کے ساتھ مزید سروس پورٹس بھی جانچتا ہے اور زیادہ فنگر پرنٹس جمع کرتا ہے۔ KillerSpeed ریل پر دستیاب ہے۔
+جگہیں اور ڈیپ اسکین
+اسکینز شروع ہی سے ""میرا نیٹ ورک"" میں محفوظ ہوتے ہیں۔ ہر کسٹمر سائٹ کو اس کی اپنی جگہ دیں، جس میں الگ محفوظ اسکینز، ڈیوائس کے نام، منظوریاں اور تاریخ ہوتی ہے۔ جگہ چننے والے سے محفوظ اہداف لوڈ کریں، پھر اسکین دبائیں۔ ڈیپ اسکین پورٹس 1-1024 کے ساتھ مزید سروس پورٹس بھی جانچتا ہے اور زیادہ فنگر پرنٹس جمع کرتا ہے۔ KillerSpeed ریل پر دستیاب ہے۔
 
 فوری کارروائیاں
 کسی بھی ڈیوائس پر رائٹ کلک کر کے اس کا IP، MAC یا ہوسٹ نیم کاپی کریں، یا سیدھا اس تک پہنچیں۔ اس کا ویب انٹرفیس کھولیں، یا RDP یا SSH براہِ راست شروع کریں، اور ڈیوائس کی قسم ہاتھ سے مقرر کریں جو برقرار رہتی ہے۔
@@ -1488,13 +1488,13 @@ Keep Alive
 ऐप के अंदर असली टर्मिनल, जो जहाँ उपलब्ध हो वहाँ PowerShell 7 चलाता है, KillerShell के प्रॉम्प्ट और एक KillerScan मॉड्यूल के साथ, जो स्कैन को ऐसे ऑब्जेक्ट में बदल देता है जिन्हें आप फ़िल्टर और पाइप कर सकते हैं। डिवाइस की क्रियाएँ यहीं खुलती हैं: रंगीन ping, और उस डिवाइस के लिए दिए गए खाते से SSH।
 
 इतिहास और स्वीकृत डिवाइस
-सहेजे गए स्थान अपना स्कैन इतिहास अलग रखते हैं। तुलना उसी नेटवर्क पर उसी लक्ष्य के पिछले स्कैन से होती है। पहला स्कैन तय करता है कि कौन-से डिवाइस जाने-पहचाने हैं; बाद के स्कैन अनजान डिवाइस को चिह्नित करते हैं। डिवाइस को स्वीकृत करना अलग चुनाव है।
+हर एक जगह स्कैन और स्पीड टेस्ट का अपना इतिहास रखती है। तुलना उसी नेटवर्क पर उसी लक्ष्य के पिछले स्कैन से होती है। पहला स्कैन तय करता है कि कौन-से डिवाइस जाने-पहचाने हैं; बाद के स्कैन अनजान डिवाइस को चिह्नित करते हैं। डिवाइस को स्वीकृत करना अलग चुनाव है।
 
 सेवाओं का दृश्य
 F7 हर डिवाइस के बजाय हर खुले पोर्ट के लिए एक पंक्ति दिखाता है। देखें कि कौन-से डिवाइस कोई सेवा देते हैं, सूची को क्रमबद्ध या फ़िल्टर करें, और उसे CSV के रूप में निर्यात करें।
 
-स्थान और डीप स्कैन
-हर ग्राहक की साइट को उसके अपने स्थान में रखें, जिसमें अलग सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ और इतिहास हों। स्थान चयनकर्ता से सहेजे गए लक्ष्य लोड करें, फिर स्कैन दबाएँ। डीप स्कैन पोर्ट 1-1024 के साथ अतिरिक्त सेवा पोर्ट जाँचता है और ज़्यादा फ़िंगरप्रिंट जुटाता है। KillerSpeed रेल पर उपलब्ध है।
+जगहें और डीप स्कैन
+शुरू से ही स्कैन ""मेरा नेटवर्क"" में सहेजे जाते हैं। हर ग्राहक की साइट को उसकी अपनी जगह दें, जिसमें अलग सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ और इतिहास हों। जगह चयनकर्ता से सहेजे गए लक्ष्य लोड करें, फिर स्कैन दबाएँ। डीप स्कैन पोर्ट 1-1024 के साथ अतिरिक्त सेवा पोर्ट जाँचता है और ज़्यादा फ़िंगरप्रिंट जुटाता है। KillerSpeed रेल पर उपलब्ध है।
 
 त्वरित क्रियाएँ
 किसी भी डिवाइस पर राइट-क्लिक करके उसका IP, MAC या होस्टनाम कॉपी करें, या सीधे उस पर जाएँ। उसका वेब UI खोलें, या सीधे RDP या SSH चलाएँ, और हाथ से डिवाइस का प्रकार सेट करें जो बना रहता है।
@@ -1544,13 +1544,13 @@ Terminal bawaan
 Terminal sungguhan di dalam aplikasi, menjalankan PowerShell 7 jika tersedia, dengan prompt KillerShell dan modul KillerScan yang mengubah pemindaian menjadi objek yang dapat Anda filter dan pipa. Tindakan perangkat terbuka di sini: ping berwarna, SSH dengan akun yang Anda berikan untuk perangkat itu.
 
 Riwayat & perangkat yang disetujui
-Lokasi tersimpan menyimpan riwayat pemindaiannya sendiri. Perbandingan memakai pemindaian sebelumnya dari target yang sama di jaringan yang sama. Pemindaian pertama menentukan perangkat mana yang dikenal; pemindaian berikutnya menandai perangkat yang tidak dikenal. Persetujuan perangkat adalah pilihan terpisah.
+Setiap Tempat menyimpan Riwayat pemindaian dan tes kecepatannya sendiri. Perbandingan memakai pemindaian sebelumnya dari target yang sama di jaringan yang sama. Pemindaian pertama menentukan perangkat mana yang dikenal; pemindaian berikutnya menandai perangkat yang tidak dikenal. Persetujuan perangkat adalah pilihan terpisah.
 
 Tampilan Layanan
 F7 menampilkan satu baris per port terbuka, bukan per perangkat. Temukan perangkat mana yang menawarkan suatu layanan, urutkan atau filter daftar, dan ekspor sebagai CSV.
 
-Lokasi & pemindaian mendalam
-Simpan setiap situs pelanggan dalam Lokasinya sendiri, dengan pemindaian tersimpan, nama perangkat, persetujuan, dan riwayat yang terpisah. Muat target tersimpan dari pemilih Lokasi, lalu tekan Pindai. Pindai Mendalam memeriksa port 1-1024 ditambah port layanan tambahan dan mengumpulkan lebih banyak sidik jari. KillerSpeed tersedia di rail.
+Tempat & pemindaian mendalam
+Sejak awal, pemindaian disimpan ke Jaringan saya. Beri setiap situs pelanggan Tempatnya sendiri, dengan pemindaian tersimpan, nama perangkat, persetujuan, dan riwayat yang terpisah. Muat target tersimpan dari pemilih Tempat, lalu tekan Pindai. Pindai Mendalam memeriksa port 1-1024 ditambah port layanan tambahan dan mengumpulkan lebih banyak sidik jari. KillerSpeed tersedia di rail.
 
 Tindakan cepat
 Klik kanan perangkat mana pun untuk menyalin IP, MAC, atau nama hostnya, atau langsung menuju ke sana. Buka UI web-nya, atau luncurkan RDP atau SSH secara langsung, dan atur jenis perangkat manual yang tetap berlaku.
@@ -1600,13 +1600,13 @@ Ingebouwde terminal
 Een echte terminal in de app, die PowerShell 7 draait waar dat aanwezig is, met de prompt van KillerShell en een KillerScan-module die van een scan objecten maakt die je kunt filteren en doorsluizen. Acties voor apparaten openen hier: ping in kleur, SSH met het account dat je voor dat apparaat hebt opgegeven.
 
 Geschiedenis & goedgekeurde apparaten
-Elke opgeslagen locatie houdt een eigen scangeschiedenis bij. Er wordt vergeleken met eerdere scans van hetzelfde doel op hetzelfde netwerk. De eerste scan legt vast welke apparaten bekend zijn; latere scans melden onbekende apparaten. Een apparaat goedkeuren is een aparte keuze.
+Elke plek houdt een eigen geschiedenis van scans en snelheidstests bij. Er wordt vergeleken met eerdere scans van hetzelfde doel op hetzelfde netwerk. De eerste scan legt vast welke apparaten bekend zijn; latere scans melden onbekende apparaten. Een apparaat goedkeuren is een aparte keuze.
 
 Weergave Services
 F7 toont één regel per open poort in plaats van per apparaat. Zie welke apparaten een service aanbieden, sorteer of filter de lijst en exporteer die als CSV.
 
-Locaties & diepe scan
-Geef elke klant een eigen locatie, met eigen opgeslagen scans, apparaatnamen, goedkeuringen en geschiedenis. Laad opgeslagen doelen via de locatiekiezer en druk op Scannen. Diepe scan controleert de poorten 1-1024 plus extra servicepoorten en verzamelt meer fingerprints. KillerSpeed vind je in de pictogrambalk.
+Plekken & diepe scan
+Scans worden vanaf het begin opgeslagen in Mijn netwerk. Geef elke klant een eigen plek, met eigen opgeslagen scans, apparaatnamen, goedkeuringen en geschiedenis. Laad opgeslagen doelen via de plekkiezer en druk op Scannen. Diepe scan controleert de poorten 1-1024 plus extra servicepoorten en verzamelt meer fingerprints. KillerSpeed vind je in de pictogrambalk.
 
 Snelle acties
 Klik met rechts op een apparaat om het IP-adres, MAC-adres of de hostnaam te kopiëren, of ga er direct heen. Open de webinterface of start meteen RDP of SSH, en stel zelf een apparaattype in dat blijft staan.
@@ -1656,13 +1656,13 @@ Keep Alive
 เทอร์มินัลจริงภายในแอป ใช้ PowerShell 7 หากเครื่องมีอยู่ พร้อมพรอมต์ของ KillerShell และโมดูล KillerScan ที่เปลี่ยนผลสแกนเป็นออบเจกต์ให้กรองและไปป์ต่อได้ คำสั่งกับอุปกรณ์จะเปิดที่นี่ เช่น ping แบบมีสี และ SSH ด้วยบัญชีที่ระบุไว้สำหรับอุปกรณ์นั้น
 
 ประวัติและอุปกรณ์ที่อนุมัติ
-สถานที่ที่บันทึกไว้แต่ละแห่งเก็บประวัติการสแกนของตัวเอง การเปรียบเทียบใช้การสแกนก่อนหน้าของเป้าหมายเดียวกันบนเครือข่ายเดียวกัน การสแกนครั้งแรกกำหนดว่าอุปกรณ์ใดเป็นที่รู้จัก การสแกนครั้งต่อไปจะแจ้งอุปกรณ์ที่ไม่คุ้นเคย ส่วนการอนุมัติอุปกรณ์เป็นอีกขั้นตอนที่เลือกทำเอง
+แต่ละสถานที่เก็บประวัติการสแกนและการทดสอบความเร็วของตัวเอง การเปรียบเทียบใช้การสแกนก่อนหน้าของเป้าหมายเดียวกันบนเครือข่ายเดียวกัน การสแกนครั้งแรกกำหนดว่าอุปกรณ์ใดเป็นที่รู้จัก การสแกนครั้งต่อไปจะแจ้งอุปกรณ์ที่ไม่คุ้นเคย ส่วนการอนุมัติอุปกรณ์เป็นอีกขั้นตอนที่เลือกทำเอง
 
 มุมมองบริการ
 F7 แสดงหนึ่งแถวต่อพอร์ตที่เปิดแต่ละพอร์ต แทนที่จะเป็นหนึ่งแถวต่ออุปกรณ์ ค้นได้ว่าอุปกรณ์ใดให้บริการนั้น เรียงหรือกรองรายการ และส่งออกเป็น CSV
 
 สถานที่และการสแกนเชิงลึก
-แยกไซต์ของลูกค้าแต่ละรายเป็นสถานที่ของตัวเอง โดยมีการสแกนที่บันทึกไว้ ชื่ออุปกรณ์ การอนุมัติ และประวัติแยกกัน โหลดเป้าหมายที่บันทึกไว้จากตัวเลือกสถานที่ แล้วกดสแกน สแกนเชิงลึกจะตรวจพอร์ต 1-1024 กับพอร์ตบริการอื่นเพิ่มเติม และเก็บฟิงเกอร์พรินต์มากขึ้น KillerSpeed เรียกใช้ได้จากแถบไอคอน
+การสแกนจะบันทึกลงในเครือข่ายของฉันตั้งแต่แรก แยกไซต์ของลูกค้าแต่ละรายเป็นสถานที่ของตัวเอง โดยมีการสแกนที่บันทึกไว้ ชื่ออุปกรณ์ การอนุมัติ และประวัติแยกกัน โหลดเป้าหมายที่บันทึกไว้จากตัวเลือกสถานที่ แล้วกดสแกน สแกนเชิงลึกจะตรวจพอร์ต 1-1024 กับพอร์ตบริการอื่นเพิ่มเติม และเก็บฟิงเกอร์พรินต์มากขึ้น KillerSpeed เรียกใช้ได้จากแถบไอคอน
 
 คำสั่งด่วน
 คลิกขวาที่อุปกรณ์ใดก็ได้เพื่อคัดลอก IP, MAC หรือชื่อโฮสต์ หรือเข้าถึงอุปกรณ์นั้นทันที เปิดหน้าเว็บของอุปกรณ์ เรียก RDP หรือ SSH ได้โดยตรง และกำหนดประเภทอุปกรณ์เองแบบจำค่าไว้

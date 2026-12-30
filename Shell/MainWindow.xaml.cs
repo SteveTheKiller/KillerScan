@@ -68,7 +68,7 @@ namespace KillerScan.Shell
 
             OuiLookup.Load();
             // Demo mode keeps everything in the app-wide stores, in memory. Otherwise each
-            // Location owns its own, and the first start moves existing data into Unassigned.
+            // Location owns its own, and the first start moves existing data into the first Place.
             if (DemoData.Enabled)
             {
                 DeviceOverrides.Load();
@@ -77,7 +77,7 @@ namespace KillerScan.Shell
                 ScanHistory.Load();
                 ScanProfiles.Load();
             }
-            LocationService.Load(Loc("Str_Loc_Unassigned"));
+            LocationService.Load(PlaceNames.First);
 
             _about = new AboutController(this);
 

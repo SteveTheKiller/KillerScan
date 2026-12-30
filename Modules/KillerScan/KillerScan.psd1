@@ -14,6 +14,7 @@
         'probe',
         'vendor',
         'netinfo',
+        'places',
         'locations',
         'scanhistory',
         'pinghost',

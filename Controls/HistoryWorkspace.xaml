@@ -88,6 +88,13 @@
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Type}" Binding="{Binding DeviceType}" Width="130"/>
                     </DataGrid.Columns>
                 </DataGrid>
+                <!-- A speed test's figures. -->
+                <DataGrid x:Name="HistorySpeedGrid" Visibility="Collapsed" Style="{StaticResource HistoryGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{DynamicResource Str_History_Measurement}" Binding="{Binding Measurement}" Width="260"/>
+                        <DataGridTextColumn Header="{DynamicResource Str_History_Result}" Binding="{Binding Result}" Width="*" MinWidth="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
                 <!-- The snapshot as it was recorded. Same columns as the device list, minus the
                      ones history does not keep, so a saved run reads like the scan that made it. -->
                 <DataGrid x:Name="HistoryAllGrid" Visibility="Collapsed" Style="{StaticResource HistoryGrid}">

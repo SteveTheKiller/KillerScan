@@ -44,7 +44,21 @@
     <sys:String x:Key="Str_Topology_Role">บทบาท</sys:String>
     <sys:String x:Key="Str_TT_TopologyOrder">จัด&#8203;เรียง&#8203;โทโพโลยี&#8203;ตาม</sys:String>
     <sys:String x:Key="Str_Sc_CycleTopologyOrder">สลับ&#8203;รูป&#8203;แบบ&#8203;การ&#8203;จัด&#8203;เรียง&#8203;โทโพโลยี</sys:String>
-    <sys:String x:Key="Str_History_Title">ประวัติการสแกน</sys:String>
+    <sys:String x:Key="Str_History_Title">ประวัติ</sys:String>
+    <sys:String x:Key="Str_History_FilterAll">ทั้งหมด</sys:String>
+    <sys:String x:Key="Str_History_FilterScans">สแกน</sys:String>
+    <sys:String x:Key="Str_History_FilterTests">ทดสอบความเร็ว</sys:String>
+    <sys:String x:Key="Str_History_SpeedTest">ทดสอบความเร็ว</sys:String>
+    <sys:String x:Key="Str_History_Measurement">ค่าที่วัด</sys:String>
+    <sys:String x:Key="Str_History_Result">ผล</sys:String>
+    <sys:String x:Key="Str_History_LoadedDown">เวลา&#8203;แฝง&#8203;ขณะ&#8203;มี&#8203;โหลด ดาวน์โหลด</sys:String>
+    <sys:String x:Key="Str_History_LoadedUp">เวลา&#8203;แฝง&#8203;ขณะ&#8203;มี&#8203;โหลด อัปโหลด</sys:String>
+    <sys:String x:Key="Str_History_Connections">การ&#8203;เชื่อมต่อ ดาวน์โหลด / อัปโหลด</sys:String>
+    <sys:String x:Key="Str_History_MeasuredBy">วัดโดย</sys:String>
+    <sys:String x:Key="Str_History_DeleteTest">ลบ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว</sys:String>
+    <sys:String x:Key="Str_History_RenameTest">เปลี่ยน&#8203;ชื่อ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว...</sys:String>
+    <sys:String x:Key="Str_History_RemoveTestsConfirm">การ&#8203;ดำเนิน&#8203;การ&#8203;นี้&#8203;จะ&#8203;ลบ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว&#8203;ที่&#8203;บันทึก&#8203;ไว้ {0} รายการอย่างถาวร ใช้&#8203;การ&#8203;ตั้ง&#8203;ค่า&#8203;นี้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_History_RemoveBothConfirm">การ&#8203;ดำเนิน&#8203;การ&#8203;นี้&#8203;จะ&#8203;ลบ&#8203;การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ {0} รายการ และ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว&#8203;ที่&#8203;บันทึก&#8203;ไว้ {1} รายการอย่างถาวร ใช้&#8203;การ&#8203;ตั้ง&#8203;ค่า&#8203;นี้&#8203;หรือไม่</sys:String>
     <sys:String x:Key="Str_History_Empty">ยัง&#8203;ไม่มี&#8203;การ&#8203;สแกน&#8203;ที่&#8203;เสร็จ&#8203;สมบูรณ์</sys:String>
     <sys:String x:Key="Str_History_Unreadable">อ่าน&#8203;ประวัติ&#8203;การ&#8203;สแกน&#8203;ไม่ได้ ไฟล์&#8203;ยัง&#8203;คง&#8203;อยู่&#8203;เหมือน&#8203;เดิม</sys:String>
     <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">อ่าน&#8203;ประวัติ&#8203;การ&#8203;สแกน&#8203;ไม่ได้ จึง&#8203;ไม่&#8203;แสดง&#8203;ประวัติ&#8203;และ&#8203;ไม่&#8203;เพิ่ม&#8203;การ&#8203;สแกน&#8203;ใหม่&#8203;ลง&#8203;ไป&#10;&#10;{0}&#10;&#10;ไฟล์&#8203;ยัง&#8203;คง&#8203;อยู่&#8203;เหมือน&#8203;เดิม: {1}&#10;ให้ปิดหน้าต่าง KillerScan อื่น หรือ&#8203;ย้าย&#8203;ไฟล์&#8203;ออก&#8203;ไป&#8203;เพื่อ&#8203;เริ่ม&#8203;ประวัติ&#8203;ใหม่ ต้องการ&#8203;ลอง&#8203;อีก&#8203;ครั้ง&#8203;หรือไม่</sys:String>
@@ -240,8 +254,8 @@
 
     <!-- Keyboard shortcuts overlay (F1) -->
     <sys:String x:Key="Str_TT_Shortcuts">แป้นพิมพ์ลัด (F1)</sys:String>
-    <sys:String x:Key="Str_TT_ExpandSidebar">แสดง&#8203;ประวัติ&#8203;การ&#8203;สแกน</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">ซ่อน&#8203;ประวัติ&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">แสดงประวัติ</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">ซ่อนประวัติ</sys:String>
     <sys:String x:Key="Str_Shortcuts_Title">แป้นพิมพ์ลัด</sys:String>
     <sys:String x:Key="Str_KS_ViewList">รายการ</sys:String>
     <sys:String x:Key="Str_KS_ViewKeyboard">แป้นพิมพ์</sys:String>
@@ -493,12 +507,20 @@
     <sys:String x:Key="Str_Tip_AndMore">และอีก {0} รายการ</sys:String>
     <sys:String x:Key="Str_Tip_TrustHint">คลิก&#8203;ขวา&#8203;ที่&#8203;อุปกรณ์&#8203;เพื่อ&#8203;อนุมัติ</sys:String>
     <sys:String x:Key="Str_Loc_Title">สถานที่</sys:String>
-    <sys:String x:Key="Str_Loc_Temporary">สแกนชั่วคราว</sys:String>
-    <sys:String x:Key="Str_Loc_Unassigned">ไม่ได้กำหนด</sys:String>
+    <sys:String x:Key="Str_Loc_MyNetwork">เครือข่ายของฉัน</sys:String>
+    <sys:String x:Key="Str_Loc_SavesHere">บันทึก&#8203;การ&#8203;สแกน&#8203;และ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">ไม่บันทึก</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryHint">เลือก&#8203;สถานที่&#8203;เพื่อ&#8203;เก็บ&#8203;ผล&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_Loc_ScanUnsaved">สแกน&#8203;โดย&#8203;ไม่&#8203;บันทึก</sys:String>
+    <sys:String x:Key="Str_Loc_Scans">สแกน {0} ครั้ง</sys:String>
+    <sys:String x:Key="Str_Loc_ScansOne">สแกน {0} ครั้ง</sys:String>
+    <sys:String x:Key="Str_Loc_Empty">ว่าง</sys:String>
+    <sys:String x:Key="Str_Loc_FirstSaved">บันทึก&#8203;ลง&#8203;ใน&#8203;ประวัติ&#8203;ของ {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_Loc_NewNetwork">KillerScan ยัง&#8203;ไม่&#8203;เคย&#8203;พบ&#8203;เครือข่าย&#8203;นี้ ต้องการ&#8203;สร้าง&#8203;สถานที่&#8203;แยก&#8203;ให้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Loc_StayIn">อยู่ที่ {0} ต่อ</sys:String>
     <sys:String x:Key="Str_Loc_New">สถานที่ใหม่...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">สถานที่ใหม่</sys:String>
     <sys:String x:Key="Str_Loc_NewShort">+ ใหม่</sys:String>
-    <sys:String x:Key="Str_Loc_ImportedScans">การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">บันทึกการสแกน</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">หมุด</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">บ้าน</sys:String>
@@ -509,32 +531,32 @@
     <sys:String x:Key="Str_LocIcon_Cloud">คลาวด์</sys:String>
     <sys:String x:Key="Str_LocIcon_Wifi">จุด Wi-Fi</sys:String>
     <sys:String x:Key="Str_Loc_Edit">แก้ไขสถานที่...</sys:String>
-    <sys:String x:Key="Str_Loc_Manage">จัดการสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">จัดการ&#8203;สถานที่...</sys:String>
     <sys:String x:Key="Str_Loc_ManageTitle">สถานที่</sys:String>
     <sys:String x:Key="Str_Loc_Current">{0} (ปัจจุบัน)</sys:String>
     <sys:String x:Key="Str_Loc_Open">สลับ&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;นี้</sys:String>
     <sys:String x:Key="Str_Loc_Delete">ลบสถานที่...</sys:String>
     <sys:String x:Key="Str_Loc_DeleteTitle">ลบสถานที่</sys:String>
-    <sys:String x:Key="Str_Loc_DeleteDetail">ลบ {0} หรือไม่ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ และ&#8203;ประวัติ&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;จะ&#8203;ถูก&#8203;เอาออก&#8203;จาก KillerScan แต่&#8203;ไฟล์&#8203;จะ&#8203;เก็บ&#8203;ไว้&#8203;ใน&#8203;โฟลเดอร์ "deleted" ของ Locations จึงกู้คืนได้</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">ลบ {0} หรือไม่ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ และ&#8203;ประวัติ&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;จะ&#8203;ถูก&#8203;เอาออก&#8203;จาก KillerScan แต่&#8203;ไฟล์&#8203;จะ&#8203;เก็บ&#8203;ไว้&#8203;ใน&#8203;โฟลเดอร์&#8203;ข้อมูล&#8203;ของ KillerScan ภายใต้ "deleted" จึงกู้คืนได้</sys:String>
     <sys:String x:Key="Str_Loc_DeleteButton">ลบ</sys:String>
     <sys:String x:Key="Str_Loc_DeleteScan">ลบการสแกน</sys:String>
     <sys:String x:Key="Str_Loc_ScanNameTaken">มี&#8203;การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้&#8203;ชื่อ {0} อยู่แล้ว ให้&#8203;เลือก&#8203;ชื่อ&#8203;อื่น</sys:String>
     <sys:String x:Key="Str_Loc_Busy">หยุด&#8203;การ&#8203;สแกน&#8203;ก่อน&#8203;เปลี่ยน&#8203;สถานที่</sys:String>
-    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} ถูก&#8203;ลบ&#8203;ใน&#8203;หน้าต่าง&#8203;อื่น&#8203;แล้ว หาก&#8203;ต้องการ&#8203;เก็บ&#8203;ผลลัพธ์&#8203;เหล่า&#8203;นี้ ให้เลือก "บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่"</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} ถูก&#8203;ลบ&#8203;ใน&#8203;หน้าต่าง&#8203;อื่น&#8203;แล้ว ตอน&#8203;นี้&#8203;หน้าต่าง&#8203;นี้&#8203;อยู่&#8203;ที่ {1}</sys:String>
     <sys:String x:Key="Str_Loc_ImportTooLarge">ไฟล์&#8203;สถานที่&#8203;นี้&#8203;มี&#8203;ขนาด&#8203;เกิน {0} MB ซึ่งใหญ่กว่าที่ KillerScan นำเข้าได้</sys:String>
     <sys:String x:Key="Str_Loc_DiscardTitle">ทิ้ง&#8203;ผลลัพธ์&#8203;เหล่า&#8203;นี้&#8203;หรือไม่</sys:String>
-    <sys:String x:Key="Str_Loc_DiscardTemporary">ผลลัพธ์&#8203;จาก&#8203;การ&#8203;สแกน&#8203;ชั่วคราว&#8203;นี้&#8203;ยัง&#8203;ไม่ได้&#8203;บันทึก&#8203;ไว้&#8203;ที่&#8203;ใด การ&#8203;เปลี่ยน&#8203;สถานที่&#8203;จะ&#8203;ล้าง&#8203;ผลลัพธ์ หาก&#8203;ต้องการ&#8203;เก็บ&#8203;ไว้ ให้เลือก "บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่" แทน</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">ผลลัพธ์&#8203;เหล่า&#8203;นี้&#8203;ยัง&#8203;ไม่ได้&#8203;บันทึก&#8203;ไว้&#8203;ที่&#8203;ใด การ&#8203;เปลี่ยน&#8203;สถานที่&#8203;จะ&#8203;ล้าง&#8203;ผลลัพธ์ หาก&#8203;ต้องการ&#8203;เก็บ&#8203;ไว้ ให้เลือก "บันทึกการสแกน" แทน</sys:String>
     <sys:String x:Key="Str_Loc_DiscardConfirm">ทิ้ง</sys:String>
     <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">ตั้ง&#8203;ค่า&#8203;สถานที่&#8203;ไม่ได้ KillerScan จึงใช้อุปกรณ์ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ และ&#8203;ประวัติ&#8203;เดิม&#8203;เหมือน&#8203;ก่อน&#8203;หน้า&#8203;นี้&#10;&#10;{0}&#10;&#10;ไม่มี&#8203;อะไร&#8203;ถูก&#8203;เปลี่ยน&#8203;หรือ&#8203;เอาออก KillerScan จะ&#8203;ลอง&#8203;อีก&#8203;ครั้ง&#8203;เมื่อ&#8203;เริ่ม&#8203;แอป&#8203;ครั้ง&#8203;ถัด&#8203;ไป</sys:String>
     <sys:String x:Key="Str_Loc_NotesLabel">บันทึกช่วยจำ (Ctrl+Enter เพื่อบันทึก)</sys:String>
     <sys:String x:Key="Str_Loc_RouterLabel">เราเตอร์ (MAC ของเกตเวย์):</sys:String>
     <sys:String x:Key="Str_Loc_RouterNone">ยังไม่มี เมื่อ&#8203;บันทึก&#8203;การ&#8203;สแกน&#8203;ที่&#8203;นี่ ระบบ&#8203;จะ&#8203;จำ&#8203;เราเตอร์&#8203;ไว้</sys:String>
-    <sys:String x:Key="Str_Loc_Export">ส่งออกสถานที่...</sys:String>
-    <sys:String x:Key="Str_Loc_ExportDetail">บันทึกชื่อ บันทึกช่วยจำ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ อุปกรณ์&#8203;ที่&#8203;รู้จัก ประเภทอุปกรณ์ และ&#8203;ประวัติ&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;ลง&#8203;ใน&#8203;ไฟล์&#8203;เดียว ซึ่ง&#8203;นำเข้า&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;อื่น&#8203;ได้</sys:String>
+    <sys:String x:Key="Str_Loc_Export">ส่งออก&#8203;สถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">บันทึกชื่อ บันทึกช่วยจำ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ อุปกรณ์&#8203;ที่&#8203;รู้จัก ประเภทอุปกรณ์ ประวัติ และ&#8203;การ&#8203;ทดสอบ&#8203;ความเร็ว&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;ลง&#8203;ใน&#8203;ไฟล์&#8203;เดียว ซึ่ง&#8203;นำเข้า&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;อื่น&#8203;ได้</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">ส่งออก</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">รวมชื่อผู้ใช้ SSH ที่จำไว้ (ไม่มี&#8203;การ&#8203;เก็บ&#8203;รหัสผ่าน)</sys:String>
-    <sys:String x:Key="Str_Loc_Import">นำเข้าสถานที่...</sys:String>
-    <sys:String x:Key="Str_Loc_Imported">นำเข้าสถานที่ {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_Loc_Import">นำเข้า&#8203;สถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">นำเข้า&#8203;สถานที่ {0} แล้ว</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">นำเข้า&#8203;สถานที่&#8203;ไม่ได้ ไม่มี&#8203;การ&#8203;เพิ่ม&#8203;ข้อ&#8203;มูล&#8203;ใดๆ&#10;&#10;{0}</sys:String>
     <sys:String x:Key="Str_Loc_FileFilter">สถานที่ของ KillerScan</sys:String>
     <sys:String x:Key="Str_Loc_Suggest">เคย&#8203;พบ&#8203;เกตเวย์&#8203;ของ&#8203;เครือข่าย&#8203;นี้&#8203;ใน {0} ต้องการ&#8203;สลับ&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;นั้น&#8203;หรือไม่</sys:String>
@@ -546,8 +568,7 @@
     <sys:String x:Key="Str_St_AdapterOffLink">{0} ไม่ได้&#8203;อยู่&#8203;ใน&#8203;เครือข่าย&#8203;ของ {1} ({2}) และ Windows ไม่ได้&#8203;กำหนด&#8203;เส้น&#8203;ทาง&#8203;ผ่าน {1} ให้&#8203;เลือก&#8203;อัตโนมัติ&#8203;ที่&#8203;อะแดปเตอร์&#8203;เครือข่าย&#8203;เพื่อ&#8203;สแกน</sys:String>
     <sys:String x:Key="Str_Rep_Location">สถานที่</sys:String>
     <sys:String x:Key="Str_Rep_Adapter">อะแดปเตอร์</sys:String>
-    <sys:String x:Key="Str_Loc_SaveResults">บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่</sys:String>
-    <sys:String x:Key="Str_Loc_TemporaryNotice">สแกนชั่วคราว ยังไม่ได้บันทึก เลือก "บันทึกการสแกน" เพื่อเก็บไว้</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">ยัง&#8203;ไม่ได้&#8203;บันทึก เลือก "บันทึกการสแกน" เพื่อ&#8203;เก็บ&#8203;ไว้</sys:String>
     <sys:String x:Key="Str_Loc_SaveGone">{0} ถูก&#8203;ลบ&#8203;ใน&#8203;หน้าต่าง&#8203;อื่น&#8203;แล้ว จึง&#8203;ไม่ได้&#8203;ย้าย&#8203;ข้อมูล&#8203;ใด ให้&#8203;เลือก&#8203;สถานที่&#8203;อื่น</sys:String>
     <sys:String x:Key="Str_Loc_SaveRetention">ไม่ได้&#8203;ย้าย&#8203;ข้อมูล&#8203;ใด เพราะ&#8203;ขีด&#8203;จำกัด&#8203;ประวัติ {0} จะ&#8203;ลบ&#8203;การ&#8203;สแกน&#8203;นี้&#8203;ทันที ให้&#8203;เพิ่ม&#8203;ขีด&#8203;จำกัด&#8203;นั้น&#8203;หรือ&#8203;บันทึก&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;อื่น</sys:String>
     <sys:String x:Key="Str_Loc_SaveIncomplete">บันทึกลงใน {0} ได้ไม่ครบ ผลลัพธ์&#8203;จึง&#8203;ยัง&#8203;อยู่&#8203;ที่&#8203;นี่ ให้&#8203;บันทึก&#8203;อีก&#8203;ครั้ง&#8203;เพื่อ&#8203;ให้&#8203;ครบ</sys:String>
@@ -662,6 +683,8 @@
     <sys:String x:Key="Str_Speed_Ready">ป้อน URL เซิร์ฟเวอร์ทดสอบ แล้วเริ่มทดสอบ การทดสอบอาจรับส่งข้อมูลได้สูงสุด 6 GiB</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">กำลังวอร์มอัป</sys:String>
     <sys:String x:Key="Str_Speed_Completed">ทดสอบเสร็จแล้ว</sys:String>
+    <sys:String x:Key="Str_Speed_NotSaving">ไม่ได้&#8203;บันทึก&#8203;ลง&#8203;ใน&#8203;ประวัติ เพราะ&#8203;ตอน&#8203;นี้&#8203;ไม่มี&#8203;การ&#8203;บันทึก&#8203;ใดๆ</sys:String>
+    <sys:String x:Key="Str_Speed_SaveFailed">บันทึก&#8203;การ&#8203;ทดสอบ&#8203;ลง&#8203;ใน&#8203;ประวัติ&#8203;ไม่ได้: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">ยกเลิกการทดสอบแล้ว</sys:String>
     <sys:String x:Key="Str_Speed_Limited">ถึงขีดจำกัดข้อมูลแล้ว จึงลดระยะเวลาการวัดลง</sys:String>
     <sys:String x:Key="Str_Speed_Copy">คัดลอกผล</sys:String>
@@ -783,9 +806,7 @@
     <sys:String x:Key="Str_Options_AllOnTip">เปิด&#8203;การ&#8203;ตรวจ&#8203;ทุก&#8203;รายการ รวม&#8203;ถึง&#8203;พอร์ต&#8203;ที่&#8203;ไม่รู้จัก</sys:String>
     <sys:String x:Key="Str_Options_Discovery">ค้นหาเท่านั้น</sys:String>
     <sys:String x:Key="Str_Options_DiscoveryTip">ค้นหาเท่านั้น: หา&#8203;อุปกรณ์&#8203;โดย&#8203;ไม่&#8203;ตรวจ&#8203;ราย&#8203;ละเอียด</sys:String>
-    <sys:String x:Key="Str_Loc_SavedCount">บันทึกไว้ {0} รายการ</sys:String>
     <sys:String x:Key="Str_Card_New">ใหม่</sys:String>
-    <sys:String x:Key="Str_Card_Import">นำเข้า</sys:String>
     <sys:String x:Key="Str_Topology_Order">ลำดับ</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">แถบด้านข้าง</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">ซ่อน&#8203;แถบ&#8203;ไอคอน&#8203;อัตโนมัติ</sys:String>

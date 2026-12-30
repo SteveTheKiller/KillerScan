@@ -374,6 +374,27 @@
                                 Content="&#xE8B5;" Width="34" Height="26" Padding="0" Margin="6,0,0,0" Click="ImportLocation_Click"
                                 ToolTip="{DynamicResource Str_Loc_Import}"/>
                     </Grid>
+                    <!-- What History lists: everything, only the scans or only the speed tests. Plain words like Changes and
+                         All Devices, the one in use in the accent (History.cs). -->
+                    <WrapPanel x:Name="HistoryFilter" Margin="23,0,5,8">
+                        <WrapPanel.Resources>
+                            <Style x:Key="HistoryFilterButton" TargetType="Button" BasedOn="{StaticResource ViewTabButton}">
+                                <Setter Property="FontSize" Value="12"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                        <Setter Property="Opacity" Value="1"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </WrapPanel.Resources>
+                        <Button x:Name="HistoryFilterAll" Tag="all" Style="{StaticResource HistoryFilterButton}" Margin="0,0,12,0"
+                                Content="{DynamicResource Str_History_FilterAll}" IsEnabled="False" Click="HistoryFilter_Click"/>
+                        <Button x:Name="HistoryFilterScans" Tag="scans" Style="{StaticResource HistoryFilterButton}" Margin="0,0,12,0"
+                                Content="{DynamicResource Str_History_FilterScans}" Click="HistoryFilter_Click"/>
+                        <Button x:Name="HistoryFilterTests" Tag="tests" Style="{StaticResource HistoryFilterButton}"
+                                Content="{DynamicResource Str_History_FilterTests}" Click="HistoryFilter_Click"/>
+                    </WrapPanel>
                 </StackPanel>
                 <ListBox x:Name="HistoryList" Grid.Row="1" AutomationProperties.Name="{DynamicResource Str_History_Title}" Background="Transparent" BorderThickness="0"
                          Margin="14,0,5,0" HorizontalContentAlignment="Stretch"
@@ -410,6 +431,21 @@
                     </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
+                            <DockPanel>
+                            <!-- What the row is: a scan, or a speed test with the rail's own icon. -->
+                            <a11y:Glyph DockPanel.Dock="Left" Text="{Binding RowGlyph}" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                        Width="13" Margin="0,3,8,0" VerticalAlignment="Top">
+                                <a11y:Glyph.Style>
+                                    <Style TargetType="a11y:Glyph">
+                                        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </a11y:Glyph.Style>
+                            </a11y:Glyph>
                             <StackPanel>
                                 <!-- The saved date identifies the entry; the target is supporting detail. The date is
                                      drawn in Ideal mode at every app size, as it already was at any size but 100%:
@@ -425,6 +461,23 @@
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                                             <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <!-- A speed test's download and upload. -->
+                                <TextBlock FontSize="11" TextTrimming="CharacterEllipsis">
+                                    <Run FontFamily="Segoe MDL2 Assets" FontSize="9" Text="&#xE74B;"/><Run Text=" "/><Run Text="{Binding DownText, Mode=OneWay}"/><Run Text="   "/><Run FontFamily="Segoe MDL2 Assets" FontSize="9" Text="&#xE74A;"/><Run Text=" "/><Run Text="{Binding UpText, Mode=OneWay}"/>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSpeedTest}" Value="False">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
                                                 <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                                                     <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                                                 </DataTrigger>
@@ -465,6 +518,7 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                             </StackPanel>
+                            </DockPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
@@ -587,7 +641,8 @@
 
         <Border x:Name="SidebarToggleStrip" Grid.Row="1" Grid.Column="0" Panel.ZIndex="20"
                 HorizontalAlignment="Right" Width="{DynamicResource RailWidth}" Background="Transparent">
-        <Grid>
+        <!-- The free part above the icons is the chevron's too (RailToggle.cs). -->
+        <Grid x:Name="RailGrid" Background="Transparent">
         <!-- Chevron: pinned to the top of the rail on its own, per the family rail order. -->
         <Button x:Name="SidebarToggleBtn" Style="{StaticResource RailButton}"
                 Content="&#xE76C;" Panel.ZIndex="20"

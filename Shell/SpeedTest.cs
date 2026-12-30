@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using KillerScan.Engine.SpeedTest;
+using KillerScan.Services;
 using KillerScan.Terminal;
 
 namespace KillerScan.Shell
@@ -43,6 +44,31 @@ namespace KillerScan.Shell
                 run?.Cancel();
             };
             _ = RunTerminalSpeedTestAsync(terminal);
+        }
+
+        /// <summary>
+        /// Saves a finished test to the History of the Place in use, and says where it went or why it isn't there. A scan asks to
+        /// try again when it can't be saved. A test only says so, because its figures are on screen above the line.
+        /// </summary>
+        internal string KeepSpeedTest(SpeedTestResult result)
+        {
+            var place = ShellLocation;
+            if (!place.KeepsSpeedTests) return Loc("Str_Speed_NotSaving").Replace("\u200B", string.Empty);
+            var saved = place.SpeedTests.Add(new SavedSpeedTest
+            {
+                StartedAt = result.StartedAt.ToLocalTime(), Endpoint = result.Endpoint.AbsoluteUri,
+                DownloadMbps = result.Download.Mbps, UploadMbps = result.Upload.Mbps, IdleLatencyMs = result.IdleLatencyMs, JitterMs = result.JitterMs,
+                DownloadLoadedLatencyMs = result.Download.LoadedLatencyMs, UploadLoadedLatencyMs = result.Upload.LoadedLatencyMs,
+                ElapsedSeconds = result.Elapsed.TotalSeconds, DownloadStreams = result.Download.StreamCount, UploadStreams = result.Upload.StreamCount,
+                BytesTransferred = result.Download.BytesTransferred + result.Download.WarmupBytes + result.Upload.BytesTransferred + result.Upload.WarmupBytes,
+                Completed = result.Download.CompletedDuration && result.Upload.CompletedDuration, Source = AppInfo.DisplayName
+            }, place.History.Retention, out _);
+            if (saved != AdoptResult.Saved) return string.Format(Loc("Str_Speed_SaveFailed").Replace("\u200B", string.Empty), (place.SpeedTests.Error ?? string.Empty).Replace(Environment.NewLine, " "));
+            bool emptyHistory = _workspaceView == "history" && _historyWorkspace is { IsEmpty: true };
+            if (!_sidebarCollapsed || emptyHistory) RefreshHistoryList();
+            if (emptyHistory) ShowHistoryEntry();
+            // Thai has invisible word marks for the window's line breaks, which a terminal would show.
+            return string.Format(Loc("Str_Loc_FirstSaved"), place.Info!.DisplayName).Replace("\u200B", string.Empty);
         }
 
         private async Task RunTerminalSpeedTestAsync(TerminalControl terminal)
@@ -90,6 +116,7 @@ namespace KillerScan.Shell
                 terminal.WriteManaged(presentation.Result(result));
                 string key = result.Download.CompletedDuration && result.Upload.CompletedDuration ? "Str_Speed_Completed" : "Str_Speed_Limited";
                 Status(key);
+                Line(KeepSpeedTest(result) + "\r\n", 37);
             }
             catch (OperationCanceledException)
             {
