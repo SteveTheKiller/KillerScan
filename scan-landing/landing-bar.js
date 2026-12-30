@@ -40,8 +40,10 @@
     if (phone) { phone.title = words[0]; phone.setAttribute('aria-label', words[0]); }
     if (mcp && !mcp.title) mcp.title = 'KillerMCP';
     if (!store) return;
-    /* Setting the title calls this again, and by then there is nothing left to change. */
-    if (/^Get .+ from the Microsoft Store$/.test(store.title) && lang !== 'en') store.title = words[1].replace('{app}', app);
+    /* Setting the title calls this again, even to the text it has, so only a new text is set. A language without
+       a row here would otherwise never end. */
+    var got = words[1].replace('{app}', app);
+    if (lang !== 'en' && store.title !== got && /^Get .+ from the Microsoft Store$/.test(store.title)) store.title = got;
     store.setAttribute('aria-label', store.title);
   }
   name();
