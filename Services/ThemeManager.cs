@@ -46,6 +46,9 @@ namespace KillerScan.Services
         // The title bar's file name: Killer Sans over the language's fallbacks, so a CJK name is not left to the
         // system default face.
         internal static FontFamily KillerSansTitleStack { get; private set; } = TitleStack(UiLanguage);
+        // A toolbar caption and the footer: the same letters, with other scripts at a size of their own.
+        private static FontFamily _captionStack = UiFontStack.Family(FontBase, UiFontStack.ScaledCaption(UiLanguage));
+        private static FontFamily _footerStack = UiFontStack.Family(FontBase, UiFontStack.ScaledFooter(UiLanguage));
 
         // The title and heading stacks draw CJK characters at UiFontStack.CjkScale against their Latin text (#490).
         // The UI stack keeps CJK at full size: menus, dialogs and buttons draw at 10 to 13, where 90% clogs the strokes.
@@ -71,6 +74,8 @@ namespace KillerScan.Services
             KillerSansUiStack = UiStack(language);
             LacquerHeadingStack = HeadingStack(language);
             KillerSansTitleStack = TitleStack(language);
+            _captionStack = UiFontStack.Family(FontBase, UiFontStack.ScaledCaption(language));
+            _footerStack = UiFontStack.Family(FontBase, UiFontStack.ScaledFooter(language));
             LoadDict(Current);
         }
         /// <summary>
@@ -1171,10 +1176,16 @@ namespace KillerScan.Services
             // theme keeps its caption font beside its plain title.
             bool flatTitle = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool ft && ft;
             SetIfAbsent("FileNameFont", flatTitle ? combined["ChromeFontFamily"] : KillerSansTitleStack);
+            // The fonts of a toolbar caption and of the footer. 98SE keeps plain Killer Sans for both.
+            SetIfAbsent("ToolbarCaptionFont", flatTitle ? KillerSansFont : _captionStack);
+            SetIfAbsent("FooterFont", flatTitle ? KillerSansFont : _footerStack);
             // Every language keeps these sizes: the stacks scale CJK characters themselves (#490).
             SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             SetIfAbsent("ToolbarCaptionFontSize", 16.0);
             SetIfAbsent("ToolbarCaptionUnderFontSize", 14.0);
+            // The gap over a caption in ToolbarCaptionFont. An app that states ToolbarCaptionUnderMargin itself keeps its own.
+            SetIfAbsent("ToolbarCaptionTopMargin", combined["ToolbarCaptionUnderMargin"] is Thickness ownGap ? ownGap
+                : new Thickness(0, flatTitle ? UiFontStack.ToolbarCaptionUnderGap(UiLanguage) : UiFontStack.ScaledCaptionUnderGap(UiLanguage), 0, 0));
             SetIfAbsent("ToolbarCaptionUnderMargin", new Thickness(0, UiFontStack.ToolbarCaptionUnderGap(UiLanguage), 0, 0));
             if (!combined.Contains("FileNameTransform"))
             {

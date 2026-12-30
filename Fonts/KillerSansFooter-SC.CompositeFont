@@ -1,0 +1,18 @@
+<!-- The footer: Killer Sans, with other scripts at the size of its Latin letters. UiFontStack names this family for
+     Simplified Chinese. -->
+<FontFamily xmlns="http://schemas.microsoft.com/winfx/2006/xaml/composite-font"
+            xmlns:System="clr-namespace:System;assembly=mscorlib"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            LineSpacing="0.8738670694864048" Baseline="0.70770392749244715">
+  <FontFamily.FamilyNames>
+    <System:String x:Key="en-US">Killer Sans Footer SC</System:String>
+  </FontFamily.FamilyNames>
+  <FontFamily.FamilyMaps>
+    <FontFamilyMap Unicode="1100-11FF, 2E80-9FFF, A960-A97F, AC00-D7FF, F900-FAFF, FE30-FE4F, FF00-FFEF, 20000-3FFFF"
+                   Target="Microsoft YaHei UI, Microsoft JhengHei UI, Malgun Gothic" Scale="0.667"/>
+    <!-- Hebrew, Arabic, Persian, Hindi, Bengali and Thai. -->
+    <FontFamilyMap Unicode="0590-06FF, 0750-077F, 08A0-08FF, 0900-09FF, 0E00-0E7F, 200C-200D, 25CC, A8E0-A8FF, FB1D-FDFF, FE70-FEFF"
+                   Target="Segoe UI, Nirmala UI, Leelawadee UI" Scale="0.741"/>
+    <FontFamilyMap Unicode="0000-10FFFF" Target="./#Killer Sans, Segoe UI, Nirmala UI"/>
+  </FontFamily.FamilyMaps>
+</FontFamily>

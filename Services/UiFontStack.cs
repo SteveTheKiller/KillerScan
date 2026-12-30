@@ -77,6 +77,17 @@ namespace KillerScan.Services
         internal static string ScaledTitle(string? cultureName) =>
             "./Fonts/#Killer Sans " + CompositeTag(cultureName ?? "") + ", " + Title(cultureName);
 
+        /// <summary>The title stack led by the family for a toolbar caption (Fonts/KillerSansCaption-*.CompositeFont). It draws
+        /// CJK characters at 78% and Hebrew, Arabic, Persian, Hindi, Bengali and Thai at 86%, a little larger than Killer
+        /// Sans' own letters.</summary>
+        internal static string ScaledCaption(string? cultureName) =>
+            "./Fonts/#Killer Sans Caption " + CompositeTag(cultureName ?? "") + ", " + Title(cultureName);
+
+        /// <summary>The title stack led by the family for the footer (Fonts/KillerSansFooter-*.CompositeFont). It draws the
+        /// same scripts as large as Killer Sans' own letters, at 66.7% and 74.1%.</summary>
+        internal static string ScaledFooter(string? cultureName) =>
+            "./Fonts/#Killer Sans Footer " + CompositeTag(cultureName ?? "") + ", " + Title(cultureName);
+
         /// <summary>Lacquer over the scaled interface stack.</summary>
         internal static string ScaledHeading(string? cultureName) => "./Fonts/#Lacquer, " + ScaledFor(cultureName);
 
@@ -96,6 +107,10 @@ namespace KillerScan.Services
         /// still, takes 4 (#490).</summary>
         internal static double ToolbarCaptionUnderGap(string? cultureName) =>
             IsLanguage(cultureName ?? "", "ko") ? 6.0 : IsCjk(cultureName) ? 5.0 : 2.0;
+
+        /// <summary>The same space for a caption in <see cref="ScaledCaption"/>, whose smaller CJK glyphs start lower in
+        /// the line.</summary>
+        internal static double ScaledCaptionUnderGap(string? cultureName) => IsCjk(cultureName) ? 3.0 : 2.0;
 
         private static string CjkFace(string name)
         {
