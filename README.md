@@ -24,7 +24,7 @@ KillerScan is a free, open-source network scanner for Windows and Linux. It's bu
 - Read web page titles, SSH banners, certificates, NetBIOS, and SNMP
 - Dig further into one device or all of them with Deep Scan
 - Choose which checks a scan runs
-- Keep scans, device names, approvals, and history for each customer site
+- Keep scans, speed tests, device names, approvals, and history for each customer site
 - Compare a scan with earlier ones and flag devices that are new
 - See every open port on the network in one list
 - Map the network and save it as a PNG, JPG, or HTML page
