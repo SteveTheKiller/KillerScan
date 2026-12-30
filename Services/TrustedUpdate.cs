@@ -27,9 +27,22 @@ namespace KillerScan.Services
         internal int ExitCode { get; }
     }
 
-    internal static class TrustedUpdate
+    internal static partial class TrustedUpdate
     {
         internal const string HelperArgument = "/apply-verified-update";
+
+        /// <summary>APP HOOK, in the app's TrustedUpdate.Extras.cs: runs right before a permission prompt. Throw to refuse it, for
+        /// example when the environment that the administrator's copy would inherit can't be trusted.</summary>
+        static partial void OnPermissionPrompt();
+
+        /// <summary>APP HOOK: runs first in the administrator's copy, before it reads anything. Throw to stop it.</summary>
+        static partial void OnAdministrator();
+
+        /// <summary>APP HOOK: the last word on the PowerShell that the administrator's copy starts, such as its environment.</summary>
+        static partial void OnPowerShell(ProcessStartInfo start);
+
+        /// <summary>Asks the app before a permission prompt.</summary>
+        internal static void BeforePermissionPrompt() => OnPermissionPrompt();
 
         /// <summary>What a non-zero helper exit becomes. A cancel (1223) stays the Win32 cancel the
         /// app already treats as the user's own answer; every other code is kept as a number.</summary>
@@ -45,6 +58,7 @@ namespace KillerScan.Services
         /// <summary>Runs the elevated step. Its staged copy is named by <paramref name="identity"/>, 32 hex digits, or by a new one.</summary>
         internal static void Start(string download, string? version, UpdateService.Platform platform, string? identity = null)
         {
+            BeforePermissionPrompt();
             string current = Process.GetCurrentProcess().MainModule!.FileName;
             string directory = MachineDirectory;
             string target = Path.Combine(directory, AppInfo.ExeName);
@@ -84,6 +98,7 @@ namespace KillerScan.Services
         {
             try
             {
+                OnAdministrator();
                 ValidateRequest(args);
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     throw new SecurityException("The machine update operation requires a complete elevated request.");
@@ -209,10 +224,12 @@ namespace KillerScan.Services
                 + "if(-not $exited){exit 1};try{Start-KillerUpdatedApp (" + Data(target) + ") '" + UpdateService.RelaunchArgument.Replace("'", "''") + "' $true (" + Data(originalSigner) + ") ("
                 + Data(ReleaseIdentity.PublisherCommonName) + ") (" + Data(report) + ") (" + Data(originalHash) + ")}catch{};exit 1}"
                 + "finally{if($null -ne $lease){if($owned){$lease.ReleaseMutex()};$lease.Dispose()}}";
-            return new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
+            var start = new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
                 @"WindowsPowerShell\v1.0\powershell.exe"), ImmutablePowerShell.Arguments(body))
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden,
                 WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
+            OnPowerShell(start);
+            return start;
         }
 
         /// <summary>PowerShell that waits up to a minute for one process, identified by id and start

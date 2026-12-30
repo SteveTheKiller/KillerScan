@@ -51,6 +51,9 @@ namespace KillerScan.Services
             /// <summary>Opt-in for the exe swap: the new version puts itself in place (<see cref="FinishUpdate"/>), without
             /// PowerShell. The app has to answer those switches first thing at startup.</summary>
             internal bool FinishesItself { get; set; }
+            /// <summary>Opt-in for a portable copy installing the version it runs: the package must carry
+            /// exactly that version, where an update must carry a newer one (KillerBench).</summary>
+            internal bool SameVersion { get; set; }
 
             internal bool IsPackage => InstallerArguments is not null || Replace is not null;
         }
@@ -87,7 +90,19 @@ namespace KillerScan.Services
 #if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 #endif
-            var http = Handler is null ? new HttpClient(new HttpClientHandler { AllowAutoRedirect = followRedirects }) : new HttpClient(Handler, disposeHandler: false);
+            HttpClient http;
+            if (Handler is not null) http = new HttpClient(Handler, disposeHandler: false);
+            else
+            {
+                HttpClientHandler? network = null;
+                try
+                {
+                    network = new HttpClientHandler { AllowAutoRedirect = followRedirects };
+                    http = new HttpClient(network, disposeHandler: true);
+                    network = null;   // the client's now, and closed with it
+                }
+                finally { network?.Dispose(); }
+            }
             http.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.DisplayName}-UpdateCheck");
             return http;
@@ -312,7 +327,7 @@ namespace KillerScan.Services
         /// a refused download (<see cref="UpdateVerificationException"/>) is told apart from a
         /// network failure, which surfaces as the transport's own exception.</summary>
         internal static async Task<string> DownloadVerifiedAsync(HttpClient http, Uri exeUrl, Uri sumsUrl, string asset,
-            bool isPackage, string tag, string directory, long maximumBytes, TimeSpan deadline)
+            bool isPackage, string tag, string directory, long maximumBytes, TimeSpan deadline, bool sameVersion = false)
         {
             var sumsTxt = await DownloadMetadataAsync(http, sumsUrl, deadline).ConfigureAwait(false);
             string? expected = ChecksumFor(sumsTxt, asset);
@@ -333,7 +348,7 @@ namespace KillerScan.Services
             {
                 // An installer or launcher package is not this app's assembly, so it is held to the
                 // publisher's signature alone; the app's own exe also has to be a newer release of it.
-                signer = isPackage ? ReleaseIdentity.VerifyPackage(path, tag)
+                signer = isPackage ? ReleaseIdentity.VerifyPackage(path, tag, sameVersion)
                     : ReleaseIdentity.Verify(path, tag, requireInstalledSignature: false);
             }
             catch (System.Security.SecurityException ex)
@@ -481,13 +496,24 @@ namespace KillerScan.Services
         /// elevated, with its whole script in the consented command line.</summary>
         private static void StartPackage(string download, string curExe, Process self, UpdateTarget target, Platform platform)
         {
-            string replaced = target.Replace ?? curExe;
-            bool elevate = target.Machine || !platform.CanWrite(Path.GetDirectoryName(replaced)!);
-            string script = PackageHelperScript(download, replaced, target, elevate, self.Id, self.StartTime.ToUniversalTime().Ticks);
-            var start = HelperStart(script);
-            if (elevate) start.Verb = "runas";
+            var start = PackageStart(download, curExe, self.Id, self.StartTime.ToUniversalTime().Ticks, target, platform);
             if (platform.Start(start) is null)
                 throw new IOException("The update helper did not start. Download retained at: " + download);
+        }
+
+        /// <summary>The installer and launcher helper's start info. A helper that "runas" elevates, and the
+        /// helper of a copy already running as administrator (which inherits those rights), both take the
+        /// elevated settings: no report window, and the app reopens through the de-elevated path. Only
+        /// the helper that needs the prompt gets the "runas" verb.</summary>
+        internal static ProcessStartInfo PackageStart(string download, string curExe, int processId, long processStartTicks,
+            UpdateTarget target, Platform platform)
+        {
+            string replaced = target.Replace ?? curExe;
+            bool elevate = target.Machine || !platform.CanWrite(Path.GetDirectoryName(replaced)!);
+            string script = PackageHelperScript(download, replaced, target, elevate || platform.IsElevated(), processId, processStartTicks);
+            var start = HelperStart(script);
+            if (elevate) { TrustedUpdate.BeforePermissionPrompt(); start.Verb = "runas"; }
+            return start;
         }
 
         /// <summary>The installer and launcher helper's script. An unelevated helper that times out
@@ -531,13 +557,13 @@ namespace KillerScan.Services
                 actual = BitConverter.ToString(sha.ComputeHash(held)).Replace("-", "");
             if (!actual.Equals(UpdateImagePublication.VerifiedHash(path), StringComparison.OrdinalIgnoreCase))
                 throw new System.Security.SecurityException("The update installer changed after it was verified.");
-            ReleaseIdentity.VerifyPackage(path, version!);
+            ReleaseIdentity.VerifyPackage(path, version!, target.SameVersion);
             var start = new ProcessStartInfo(path, target.InstallerArguments!)
             {
                 UseShellExecute = true,
                 WorkingDirectory = Path.GetTempPath()
             };
-            if (elevate) start.Verb = "runas";
+            if (elevate) { TrustedUpdate.BeforePermissionPrompt(); start.Verb = "runas"; }
             if (platform.Start(start) is null)
                 throw new IOException("The update installer did not start. Download retained at: " + download);
         }

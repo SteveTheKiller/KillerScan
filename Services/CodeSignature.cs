@@ -46,6 +46,7 @@ namespace KillerScan.Services
         private static readonly Guid WTD_VERIFY_GENERIC =
             new("00AAC56B-CD44-11d0-8CC2-00C04FC295EE");
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("wintrust.dll", ExactSpelling = true, SetLastError = false,
                    CharSet = CharSet.Unicode)]
         private static extern uint WinVerifyTrust(
@@ -127,13 +128,16 @@ namespace KillerScan.Services
             return reader.ReadUInt32() == 0 && reader.ReadUInt32() == 0;
         }
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("wintrust.dll", ExactSpelling = true)]
         private static extern IntPtr WTHelperProvDataFromStateData(IntPtr stateData);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("wintrust.dll", ExactSpelling = true)]
         private static extern IntPtr WTHelperGetProvSignerFromChain(
             IntPtr providerData, uint signerIndex, [MarshalAs(UnmanagedType.Bool)] bool counterSigner, uint counterSignerIndex);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("wintrust.dll", ExactSpelling = true)]
         private static extern IntPtr WTHelperGetProvCertFromChain(IntPtr signer, uint certIndex);
 

@@ -112,6 +112,16 @@ namespace KillerScan.Services
             return escaped.ToString();
         }
 
+        /// <summary>Whether an upgrade of the package, or a newer folder copy unpacked over this one, put another program where the
+        /// running one came from.</summary>
+        /// <param name="link">Where the kernel says that the running program is. A program that was replaced has "(deleted)" behind its path.</param>
+        /// <param name="exists">Whether a file is there. Without one, the app was uninstalled, and there's nothing to open again.</param>
+        internal static bool IsReplaced(string? link, Func<string, bool> exists)
+        {
+            const string gone = " (deleted)";
+            return link?.EndsWith(gone, StringComparison.Ordinal) == true && exists(link[..^gone.Length]);
+        }
+
         // 2.0.1 and 2.0.1.0 are one version.
         private static Version Normal(Version v) => new(v.Major, v.Minor, Math.Max(v.Build, 0), Math.Max(v.Revision, 0));
     }

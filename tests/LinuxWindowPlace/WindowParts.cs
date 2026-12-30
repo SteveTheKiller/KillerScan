@@ -761,13 +761,13 @@ internal static class WindowParts
         {
             LinuxUpdate.AppImage = () => image;
             LinuxUpdate.FailedSwapTold = false;   // or Update goes to the release page
-            KillerScan.RunningCopy.Remember();
+            LinuxUpdate.RememberImage();
             UpdateIsTold("an AppImage update under an open window is told", "v9.9.9", image, () => File.WriteAllText(image + ".new", "the version another window downloaded"));
         }
         finally
         {
             LinuxUpdate.AppImage = running;
-            KillerScan.RunningCopy.Remember();
+            LinuxUpdate.RememberImage();
         }
     }
 

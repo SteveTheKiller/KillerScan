@@ -29,6 +29,25 @@ namespace KillerScan.Services
         internal static Func<string?> AppImage { get; set; } = () => LinuxUpdateRules.RunningAppImage(
             Environment.GetEnvironmentVariable("APPIMAGE"), Environment.GetEnvironmentVariable("APPDIR"), Environment.ProcessPath);
 
+        private static (long Size, DateTime Written)? _openedImage;
+
+        /// <summary>Notes the AppImage file this copy runs from, as it is when the app opens. The program itself is in the folder
+        /// the AppImage mounted, which stays as it was when another window's update puts a new file in place. An app that can
+        /// have two windows open calls this first thing.</summary>
+        internal static void RememberImage() => _openedImage = ImageNow();
+
+        private static (long Size, DateTime Written)? ImageNow() =>
+            AppImage() is { } path && new FileInfo(path) is { Exists: true } file ? (file.Length, file.LastWriteTimeUtc) : null;
+
+        /// <summary>Whether the program on the disk is another one than the one that runs: an upgrade of the package, a newer folder
+        /// copy unpacked over this one, or another window's AppImage update (<see cref="RememberImage"/>).</summary>
+        internal static bool IsReplaced()
+        {
+            if (_openedImage is { } opened && ImageNow() is { } now && now != opened) return true;
+            try { return LinuxUpdateRules.IsReplaced(File.ResolveLinkTarget("/proc/self/exe", returnFinalTarget: false)?.FullName, File.Exists); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return false; }
+        }
+
         /// <summary>Starts the swap. Tests keep what would start.</summary>
         internal static Func<ProcessStartInfo, bool> Start { get; set; } = info => Process.Start(info) != null;
 

@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.
 - The KillerSpeed results table has a straight right edge in Chinese, Japanese, Korean and Hindi too.
+- A file name typed with a dot at its end is saved with one dot before its type instead of two.
 
 ### Changed
 - Locations are called Places. Everybody starts in "My network", which saves every scan. "Scan without saving" is in the same list.

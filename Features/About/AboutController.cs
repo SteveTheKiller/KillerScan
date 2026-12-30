@@ -34,6 +34,10 @@ namespace KillerScan.Features.About
         /// Microsoft Store build).</summary>
         partial void SkipCardCheck(ref bool skip);
 
+        /// <summary>App hook: the question before an update, right before it shows, so the app can add a line about what
+        /// closing it would end (KillerShell names the programs in its terminals).</summary>
+        partial void UpdateQuestion(ConfirmDialog question);
+
         /// <summary>App hook: hold the update back, checked before the download starts and again
         /// once it is verified (KillerBench holds it while a repair is running). A held download
         /// is discarded and the update button comes back.</summary>
@@ -93,14 +97,14 @@ namespace KillerScan.Features.About
 
         internal static bool StartupCheckEnabled => ThemeManager.GetSetting(StartupCheckSetting) != "0";
 
-        /// <summary>Saves the startup check choice from either the App Settings checkbox or the prompt.</summary>
+        /// <summary>Saves the startup check choice from either the settings checkbox or the prompt.</summary>
         internal void SetStartupCheck(bool enabled)
         {
             ThemeManager.SetSetting(StartupCheckSetting, enabled ? "1" : "0");
             _host.StartupUpdateCheck = enabled;
         }
 
-        /// <summary>Adds or removes the app's Run value from the About checkbox, then shows what the
+        /// <summary>Adds or removes the app's Run value from the settings checkbox, then shows what the
         /// registry actually holds, so a refused write unchecks the box again.</summary>
         internal void SetStartWithWindows(bool enabled)
         {
@@ -113,7 +117,7 @@ namespace KillerScan.Features.About
         /// CloseToTray each time the window closes, so the checkbox takes effect at once.</summary>
         internal static bool CloseToTrayEnabled => ThemeManager.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1";
 
-        /// <summary>Saves the Close to system tray choice from the About checkbox.</summary>
+        /// <summary>Saves the Close to system tray choice from the settings checkbox.</summary>
         internal void SetCloseToTray(bool enabled)
         {
             ThemeManager.SetSetting(KillerFamily.Shell.CloseToTray.SettingName, enabled ? "1" : "0");
@@ -122,7 +126,7 @@ namespace KillerScan.Features.About
 
         /// <summary>Once per run, after the main window is showing: when a newer release exists, offers
         /// it in the same dialog as the About card's update, with an "Always check on startup" box so the
-        /// check can be turned off right there. The box under Startup in App Settings turns it back on.</summary>
+        /// check can be turned off right there. The checkbox in the app's settings turns it back on.</summary>
         internal async void CheckOnStartup()
         {
             bool skip = false;
@@ -145,6 +149,7 @@ namespace KillerScan.Features.About
                 _host.Loc("Str_About_StartupUpdateDetail"),
                 _host.Loc("Str_About_UpdateNow"), _host.Loc("Str_About_NotNow"),
                 _host.Loc("Str_About_AlwaysCheckOnStartup"), StartupCheckEnabled) { Owner = _host.Window };
+            UpdateQuestion(dlg);
             dlg.ShowDialog();
             SetStartupCheck(dlg.Check1Checked);
             if (dlg.Confirmed) await InstallAsync(tag);
@@ -272,6 +277,7 @@ namespace KillerScan.Features.About
                 _host.Loc("Str_About_UpdateDetail"),
                 _host.Loc("Str_About_UpdateNow"),
                 _host.Loc("Str_Btn_Cancel")) { Owner = _host.Window };
+            UpdateQuestion(dlg);
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
             await InstallAsync(tag!);
@@ -368,7 +374,7 @@ namespace KillerScan.Features.About
 #if NET48 || WINDOWS
             if (!SelfUpdate.IsReplaced()) return false;
 #else
-            if (!RunningCopy.IsReplaced()) return false;
+            if (!LinuxUpdate.IsReplaced()) return false;
 #endif
             ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName, _host.Loc("Str_Tray_Exit")), _host.Window);
             return true;

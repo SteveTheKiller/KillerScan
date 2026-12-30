@@ -150,7 +150,7 @@ namespace KillerScan.Services
 
         public IUpdateChild Start(string exe, string arguments, bool asDesktopUser)
         {
-            if (asDesktopUser && InstallerExitCodes.IsElevated()) return new UpdateProcess(DesktopLaunch.Start(exe, arguments));
+            if (asDesktopUser && InstallerExitCodes.IsElevated()) return UpdateProcess.StartAsDesktopUser(exe, arguments);
             var start = new ProcessStartInfo(exe, arguments) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(exe)! };
             var process = UpdateComputer.StartChild(start, noRuntimeMessage: "1") ?? throw new IOException("The new version didn't start.");
             return new UpdateProcess(process.SafeHandle);
@@ -158,10 +158,26 @@ namespace KillerScan.Services
     }
 
     /// <summary>One process, held by a handle, so every question about it is about the same one even when its id is used again.</summary>
-    internal sealed class UpdateProcess(SafeProcessHandle handle) : IUpdateApp, IUpdateChild
+    internal sealed class UpdateProcess : IUpdateApp, IUpdateChild
     {
         private const uint Synchronize = 0x100000, QueryLimited = 0x1000;
         private const int InvalidParameter = 87;
+
+        /// <summary>This object's own from the moment it exists, and closed only by <see cref="Dispose"/>.</summary>
+        private readonly SafeProcessHandle _handle;
+
+        internal UpdateProcess(SafeProcessHandle handle) => _handle = handle;
+
+        private UpdateProcess(string exe, string arguments) => _handle = DesktopLaunch.Start(exe, arguments);
+
+        private UpdateProcess(int id, out int error)
+        {
+            _handle = OpenProcess(Synchronize | QueryLimited, false, id);
+            error = Marshal.GetLastWin32Error();
+        }
+
+        /// <summary>Starts a program with the desktop's rights, as <see cref="DesktopLaunch"/> does.</summary>
+        internal static UpdateProcess StartAsDesktopUser(string exe, string arguments) => new(exe, arguments);
 
         /// <summary>This process, the way <see cref="Find"/> looks for it.</summary>
         internal static (int id, long start) Current()
@@ -173,13 +189,11 @@ namespace KillerScan.Services
         /// <summary>The running process with this id and start time (UTC ticks), or null when there is none.</summary>
         internal static UpdateProcess? Find(int id, long start)
         {
-            var handle = OpenProcess(Synchronize | QueryLimited, false, id);
-            int error = Marshal.GetLastWin32Error();
-            var found = new UpdateProcess(handle);
+            var found = new UpdateProcess(id, out int error);
             try
             {
-                if (handle.IsInvalid) return error == InvalidParameter ? null : throw new Win32Exception(error);
-                if (StartTime(handle) != start || found.HasExited) return null;
+                if (found._handle.IsInvalid) return error == InvalidParameter ? null : throw new Win32Exception(error);
+                if (StartTime(found._handle) != start || found.HasExited) return null;
                 var result = found;
                 found = null;
                 return result;
@@ -193,15 +207,15 @@ namespace KillerScan.Services
             {
                 var text = new StringBuilder(32768);
                 int length = text.Capacity;
-                return QueryFullProcessImageName(handle, 0, text, ref length) ? text.ToString() : throw new Win32Exception(Marshal.GetLastWin32Error());
+                return QueryFullProcessImageName(_handle, 0, text, ref length) ? text.ToString() : throw new Win32Exception(Marshal.GetLastWin32Error());
             }
         }
 
         public bool HasExited => WaitForExit(TimeSpan.Zero);
 
-        public int ExitCode => GetExitCodeProcess(handle, out int code) ? code : throw new Win32Exception(Marshal.GetLastWin32Error());
+        public int ExitCode => GetExitCodeProcess(_handle, out int code) ? code : throw new Win32Exception(Marshal.GetLastWin32Error());
 
-        public bool WaitForExit(TimeSpan time) => WaitForSingleObject(handle, (uint)time.TotalMilliseconds) switch
+        public bool WaitForExit(TimeSpan time) => WaitForSingleObject(_handle, (uint)time.TotalMilliseconds) switch
         {
             0 => true,
             0x102 /* WAIT_TIMEOUT */ => false,
@@ -211,11 +225,11 @@ namespace KillerScan.Services
         public void Kill()
         {
             // A process that ends by itself in between can't be stopped any more, and that is just as good.
-            if (!TerminateProcess(handle, InstallerExitCodes.Cancelled) && !HasExited) throw new Win32Exception(Marshal.GetLastWin32Error());
+            if (!TerminateProcess(_handle, InstallerExitCodes.Cancelled) && !HasExited) throw new Win32Exception(Marshal.GetLastWin32Error());
             WaitForExit(TimeSpan.FromSeconds(10));
         }
 
-        public void Dispose() => handle.Dispose();
+        public void Dispose() => _handle.Dispose();
 
         private static long StartTime(SafeProcessHandle process) => GetProcessTimes(process, out long created, out _, out _, out _)
             ? DateTime.FromFileTimeUtc(created).Ticks : throw new Win32Exception(Marshal.GetLastWin32Error());

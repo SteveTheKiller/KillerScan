@@ -67,13 +67,16 @@ namespace KillerScan.Services
         /// <summary>Throws unless <paramref name="package"/> (an installer or launcher, not this
         /// app's assembly) has a valid signature whose subject names the publisher, from the same
         /// publisher as the running copy when that copy is signed (any certificate of it),
-        /// and whose file version is the offered <paramref name="version"/>, newer than the running copy.</summary>
+        /// and whose file version is the offered <paramref name="version"/>, newer than the running copy,
+        /// or with <paramref name="sameVersion"/> (a portable copy's install) exactly the running one.</summary>
         /// <returns>The thumbprint of the certificate that signed it.</returns>
-        internal static string VerifyPackage(string package, string version)
+        internal static string VerifyPackage(string package, string version, bool sameVersion = false)
         {
             var file = FileVersionInfo.GetVersionInfo(package);
-            VerifyPackageVersion(new Version(file.FileMajorPart, file.FileMinorPart, file.FileBuildPart, file.FilePrivatePart),
-                version, Assembly.GetExecutingAssembly().GetName().Version!);
+            var carried = new Version(file.FileMajorPart, file.FileMinorPart, file.FileBuildPart, file.FilePrivatePart);
+            var running = Assembly.GetExecutingAssembly().GetName().Version!;
+            if (sameVersion) VerifySetupVersion(carried, version, running);
+            else VerifyPackageVersion(carried, version, running);
             var installed = CodeSignature.GetSignerInfo();
             var incoming = CodeSignature.GetSignerInfo(package);
             VerifySigner((installed.valid, installed.subject), (incoming.valid, incoming.subject), requireInstalledSignature: false, incoming.thumb);
@@ -92,6 +95,15 @@ namespace KillerScan.Services
             if (NormalizeVersion(package.ToString()) != requested
                 || Version.Parse(requested) <= Version.Parse(NormalizeVersion(installed.ToString())))
                 throw new SecurityException("The update package's version does not match a newer " + AppInfo.DisplayName + " release.");
+        }
+
+        /// <summary>Throws unless the setup package, the <paramref name="version"/> asked for and the running
+        /// copy are all the same version, for a portable copy installing itself.</summary>
+        internal static void VerifySetupVersion(Version package, string version, Version running)
+        {
+            string requested = NormalizeVersion(version);
+            if (NormalizeVersion(package.ToString()) != requested || NormalizeVersion(running.ToString()) != requested)
+                throw new SecurityException("The setup package is not the running " + AppInfo.DisplayName + " version.");
         }
 
         /// <summary>The pure form of Verify: signer subjects are the certificates' simple names, as

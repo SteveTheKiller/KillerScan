@@ -87,7 +87,7 @@ public partial class App : Application
         KillerScan.Controls.TextInputMenu.Register();   // the right-click card of every text box
         // An AppImage copy updates itself from this release asset; Linux/Package/build-packages.sh gives it that name.
         LinuxUpdate.AppImageAsset = "KillerScan-x86_64.AppImage";
-        RunningCopy.Remember();
+        LinuxUpdate.RememberImage();
         // A tooltip sits inside a margin that holds its shadow, so it moves back by that margin.
         ToolTip.HorizontalOffsetProperty.OverrideDefaultValue<Control>(-8);
         CursorTheme.PlaceTips();

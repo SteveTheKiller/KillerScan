@@ -22,12 +22,18 @@ namespace KillerScan.Services
             => Install(source, destination, new FileOperations());
 
         internal static void Install(string source, string destination, FileOperations files)
+            => Install(source, destination, files, verifyStaged: null);
+
+        /// <summary>Copies <paramref name="source"/> to a staged file beside <paramref name="destination"/> and publishes it
+        /// only when <paramref name="verifyStaged"/> returns. That check runs on the copy that will be published, in the
+        /// destination's own folder, so a source swapped after an earlier check on its path can't be published in its place.</summary>
+        internal static void Install(string source, string destination, FileOperations files, Action<string>? verifyStaged)
         {
             source = Path.GetFullPath(source);
             destination = Path.GetFullPath(destination);
             if (string.Equals(source, destination, StringComparison.OrdinalIgnoreCase)) return;
             using var input = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read);
-            Install(input, destination, files);
+            Install(input, destination, files, verifyStaged);
         }
 
         /// <summary>Publishes the bytes of <paramref name="input"/>, a stream the caller holds open
