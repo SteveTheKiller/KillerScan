@@ -395,9 +395,6 @@
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 SnapsToDevicePixels="True"/>
-                                        <!-- Film grain over the header band, inside its line, under the label. A header under the pointer is a button and has none. -->
-                                        <Border x:Name="HeaderGrain" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
-                                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                         <Border BorderBrush="Transparent"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 Padding="{TemplateBinding Padding}"
@@ -446,12 +443,10 @@
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                                                <Setter TargetName="HeaderGrain" Property="Visibility" Value="Collapsed"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                                                <Setter TargetName="HeaderGrain" Property="Visibility" Value="Collapsed"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
