@@ -466,7 +466,6 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Zostań w Miejscu {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nowe Miejsce...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nowe Miejsce</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nowe</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Zapisz skan</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Pinezka</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Dom</sys:String>

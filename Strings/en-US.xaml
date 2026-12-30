@@ -526,7 +526,6 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Stay in {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">New Place...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">New Place</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ New</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Save scan</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Pin</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Home</sys:String>

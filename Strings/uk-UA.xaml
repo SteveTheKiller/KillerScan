@@ -523,7 +523,6 @@
     <sys:String x:Key="Str_Loc_StayIn">Залишитися в місці «{0}»</sys:String>
     <sys:String x:Key="Str_Loc_New">Нове місце...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Нове місце</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Нове</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Зберегти сканування</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Шпилька</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Дім</sys:String>

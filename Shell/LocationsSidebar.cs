@@ -102,7 +102,39 @@ namespace KillerScan.Shell
             }));
         }
         private void NewLocation_Click(object sender, RoutedEventArgs e) => _scanWorkspace?.NewLocation();
-        private void ImportLocation_Click(object sender, RoutedEventArgs e) => _scanWorkspace?.ImportLocationFromSidebar();
+
+        private readonly ContextMenu _newLocationCard = ScanCards.Menu();
+
+        /// <summary>New Place and its arrow half are one split button, as Scan is. Call it once, at startup.</summary>
+        private void InitNewLocationButton()
+        {
+            Controls.ScanWorkspace.SplitCorners(NewLocationButton, "ScanSplitLeftCorners");
+            Controls.ScanWorkspace.SplitCorners(NewLocationMenuButton, "ScanSplitRightCorners");
+            NewLocationMenuButton.ContextMenu = _newLocationCard;
+            FlyoutPlacement.CloseOnSecondClick(_newLocationCard, NewLocationMenuButton);
+            NewLocationMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenNewLocationCard(); };
+            _newLocationCard.Opened += (_, _) => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_newLocationCard.IsOpen) ScanCards.FirstTile(_newLocationCard)?.Focus();
+            }), System.Windows.Threading.DispatcherPriority.Input);
+        }
+
+        private void NewLocationMenuButton_Click(object sender, RoutedEventArgs e) => OpenNewLocationCard();
+
+        /// <summary>The card behind the arrow half: New Place and Import Place, two tiles across.</summary>
+        private void OpenNewLocationCard()
+        {
+            var card = ScanCards.Prepare(_newLocationCard);
+            ScanCards.DropFrom(card, NewLocationMenuButton);
+            bool ready = _scanWorkspace is { IsScanning: false };
+            card.Items.Add(ScanCards.Header(card, Loc("Str_Loc_NewTitle")));
+            card.Items.Add(ScanCards.Grid(card, 2, new[]
+            {
+                new KillerFamily.Controls.CardTile("\uE710", Loc("Str_Loc_New"), "Ctrl+Alt+S", () => _scanWorkspace?.NewLocation(), false, ready && NewLocationButton.IsEnabled) { Id = "New", Shown = Loc("Str_Loc_NewTitle") },
+                new KillerFamily.Controls.CardTile("\uE8B5", Loc("Str_Loc_Import"), null, () => _scanWorkspace?.ImportLocationFromSidebar(), false, ready) { Id = "Import", Shown = Loc("Str_Loc_Import").TrimEnd('.') },
+            }));
+            card.IsOpen = true;
+        }
     }
 
     /// <summary>A Location in the Locations list: the Location and what its row shows.</summary>

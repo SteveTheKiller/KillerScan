@@ -524,7 +524,6 @@
     <sys:String x:Key="Str_Loc_StayIn">{0}에 그대로 있기</sys:String>
     <sys:String x:Key="Str_Loc_New">새 장소...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">새 장소</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ 새로 만들기</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">스캔 저장</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">핀</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">집</sys:String>

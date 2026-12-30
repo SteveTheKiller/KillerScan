@@ -21,14 +21,15 @@ namespace KillerScan.Controls
 
         /// <summary>
         /// Squares the inner corners of the split pair: Scan keeps its rounded left side, the
-        /// chevron its rounded right side. The keys follow the theme, so 98SE stays square all round.
+        /// chevron its rounded right side. The keys follow the theme, so 98SE stays square all round. New Place in the
+        /// sidebar is split the same way. ink and edge are what Trash Polka draws.
         /// </summary>
-        private static void SplitCorners(Button button, string key)
+        internal static void SplitCorners(Button button, string key)
         {
             void Apply()
             {
                 button.ApplyTemplate();
-                foreach (var part in new[] { "border", "tint" })
+                foreach (var part in new[] { "border", "tint", "ink", "edge" })
                     if (button.Template?.FindName(part, button) is Border border)
                         border.SetResourceReference(Border.CornerRadiusProperty, key);
             }

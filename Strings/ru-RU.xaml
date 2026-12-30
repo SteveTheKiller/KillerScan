@@ -507,7 +507,6 @@
     <sys:String x:Key="Str_Loc_StayIn">Остаться в Месте «{0}»</sys:String>
     <sys:String x:Key="Str_Loc_New">Новое Место...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Новое Место</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Новое</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Сохранить сканирование</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Булавка</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Дом</sys:String>

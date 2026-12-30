@@ -523,7 +523,6 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Bli i {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nytt Sted...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nytt Sted</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nytt</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Lagre skanning</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Nål</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Hjem</sys:String>

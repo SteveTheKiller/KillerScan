@@ -481,7 +481,6 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Rester dans {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nouveau Lieu...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nouveau Lieu</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nouveau</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Enregistrer l'analyse</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Épingle</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Maison</sys:String>

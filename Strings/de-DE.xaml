@@ -482,7 +482,6 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">In {0} bleiben</sys:String>
     <sys:String x:Key="Str_Loc_New">Neuer Ort...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Neuer Ort</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Neu</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Scan speichern</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Pin</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Zuhause</sys:String>

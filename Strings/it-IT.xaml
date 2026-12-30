@@ -497,7 +497,6 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Resta in {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nuovo Luogo...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nuovo Luogo</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nuovo</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Salva scansione</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Puntina</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Casa</sys:String>

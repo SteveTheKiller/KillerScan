@@ -525,7 +525,6 @@
     <sys:String x:Key="Str_Loc_StayIn">{0} में रहें</sys:String>
     <sys:String x:Key="Str_Loc_New">नई जगह...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">नई जगह</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ नई</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">स्कैन सहेजें</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">पिन</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">घर</sys:String>

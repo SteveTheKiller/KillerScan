@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In an enlarged app in a small window, the device filter no longer covers the Place button. The app's name makes room for it.
 - The sidebar and the icons beside it grow with the app size, like the rest of the window.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
+- On Linux, the heading over the list of Places no longer turns into "History" when you switch languages.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.
@@ -22,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - Locations are called Places. Everybody starts in "My network", which saves every scan. "Scan without saving" is in the same list.
 - The Place button opens a card with all your Places, the scans saved in this one, and a pencil to edit it.
+- The sidebar has one large New Place button. The arrow beside it opens Import Place.
 - On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - HTML reports take about half the space.

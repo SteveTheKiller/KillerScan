@@ -354,26 +354,28 @@
                     <DockPanel x:Name="HistorySidebarHeader" HorizontalAlignment="Center" Margin="8,0,8,6">
                         <a11y:Glyph x:Name="SidebarSectionIcon" DockPanel.Dock="Left" Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,6,0"
                                    Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SidebarHeading" theme:Marker.Enabled="True" Text="{DynamicResource Str_History_Title}" TextAlignment="Center"
+                        <!-- Its text is set in Sidebar.cs alone. On Linux a text given here comes back with every language switch. -->
+                        <TextBlock x:Name="SidebarHeading" theme:Marker.Enabled="True" TextAlignment="Center"
                                    Foreground="{DynamicResource PrimaryBrush}" FontFamily="{DynamicResource HeadingFont}"
                                    FontSize="20" TextWrapping="Wrap" VerticalAlignment="Center"/>
                     </DockPanel>
-                    <!-- The Locations section's actions: a standard "+ New" button, then Import.
-                         Saving a scan is in the Location picker. -->
-                    <Grid x:Name="LocationsFooter" Margin="14,0,5,6" Visibility="Collapsed">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Button x:Name="NewLocationButton" Style="{StaticResource SurfaceButton}" Click="NewLocation_Click"
-                                Content="{DynamicResource Str_Loc_NewShort}" HorizontalAlignment="Left"
-                                Height="26" FontSize="12" Padding="10,0" VerticalContentAlignment="Center">
+                    <!-- The Locations section's actions: a split button like KillerNotes' New note, with Import on the card
+                         behind its arrow half (LocationsSidebar.cs). Saving a scan is in the Location picker. -->
+                    <DockPanel x:Name="LocationsFooter" Margin="14,2,5,8" Visibility="Collapsed">
+                        <Button x:Name="NewLocationMenuButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="NewLocationMenuButton_Click"
+                                AutomationProperties.Name="{DynamicResource Str_Loc_Import}" ToolTip="{DynamicResource Str_Loc_Import}"
+                                Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Width="22" Height="30" Padding="0" Margin="1,0,0,0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                        <Button x:Name="NewLocationButton" Style="{StaticResource PrimaryButton}" Click="NewLocation_Click"
+                                AutomationProperties.Name="{DynamicResource Str_Loc_NewTitle}" Height="30" Padding="10,1" FontSize="13" FontWeight="SemiBold"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Loc_NewTitle}"/><Run Text=" (Ctrl+Alt+S)"/></TextBlock></Button.ToolTip>
+                            <StackPanel Orientation="Horizontal">
+                                <a11y:Glyph Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="NewLocationLabel" Text="{DynamicResource Str_Loc_NewTitle}" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
                         </Button>
-                        <Button Grid.Column="1" Style="{StaticResource SurfaceButton}" FontFamily="Segoe MDL2 Assets" FontSize="13"
-                                Content="&#xE8B5;" Width="34" Height="26" Padding="0" Margin="6,0,0,0" Click="ImportLocation_Click"
-                                ToolTip="{DynamicResource Str_Loc_Import}"/>
-                    </Grid>
+                    </DockPanel>
                     <!-- What History lists: everything, only the scans or only the speed tests. Plain words like Changes and
                          All Devices, the one in use in the accent (History.cs). -->
                     <WrapPanel x:Name="HistoryFilter" Margin="23,0,5,8">
@@ -647,8 +649,7 @@
         <Button x:Name="SidebarToggleBtn" Style="{StaticResource RailButton}"
                 Content="&#xE76C;" Panel.ZIndex="20"
                 VerticalAlignment="Top" HorizontalAlignment="Right" Margin="2,10,2,0"
-                Click="SidebarToggle_Click"
-                ToolTip="{DynamicResource Str_TT_ExpandSidebar}"/>
+                Click="SidebarToggle_Click"/>
 
         <!-- Right-aligned inside the sidebar lane, so it rides the panel's inner lip and stays
              put at the window edge while the panel is collapsed. Width is pinned to the rail so

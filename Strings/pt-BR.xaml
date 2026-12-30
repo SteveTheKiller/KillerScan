@@ -523,7 +523,6 @@ Suas configurações não serão removidas.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Ficar em {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Novo Lugar...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Novo Lugar</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Novo</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Salvar varredura</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Alfinete</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Casa</sys:String>

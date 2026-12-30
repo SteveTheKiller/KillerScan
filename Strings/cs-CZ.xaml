@@ -479,7 +479,6 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Zůstat v Místě {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nové Místo...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nové Místo</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nové</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Uložit sken</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Špendlík</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Domov</sys:String>

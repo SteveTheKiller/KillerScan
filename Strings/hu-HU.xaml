@@ -497,7 +497,6 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Maradás itt: {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Új Hely...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Új Hely</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Új</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Vizsgálat mentése</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Gombostű</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Otthon</sys:String>

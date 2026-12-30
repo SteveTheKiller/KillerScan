@@ -524,7 +524,6 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Stanna i {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Ny plats...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Ny plats</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Ny</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Spara skanning</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Nål</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Hem</sys:String>

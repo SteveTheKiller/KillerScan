@@ -520,7 +520,6 @@
     <sys:String x:Key="Str_Loc_StayIn">In {0} blijven</sys:String>
     <sys:String x:Key="Str_Loc_New">Nieuwe plek...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nieuwe plek</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nieuw</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Scan opslaan</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Speld</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Thuis</sys:String>

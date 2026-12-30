@@ -523,7 +523,6 @@
     <sys:String x:Key="Str_Loc_StayIn">«{0}» Орнында қалу</sys:String>
     <sys:String x:Key="Str_Loc_New">Жаңа Орын...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Жаңа Орын</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Жаңа</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Сканерлеуді сақтау</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Түйреуіш</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Үй</sys:String>

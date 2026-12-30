@@ -520,7 +520,6 @@
     <sys:String x:Key="Str_Loc_StayIn">อยู่ที่ {0} ต่อ</sys:String>
     <sys:String x:Key="Str_Loc_New">สถานที่ใหม่...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">สถานที่ใหม่</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ ใหม่</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">บันทึกการสแกน</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">หมุด</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">บ้าน</sys:String>

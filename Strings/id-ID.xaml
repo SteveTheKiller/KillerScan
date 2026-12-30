@@ -525,7 +525,6 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Tetap di {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Tempat Baru...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Tempat Baru</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Baru</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Simpan pemindaian</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Pin</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Rumah</sys:String>

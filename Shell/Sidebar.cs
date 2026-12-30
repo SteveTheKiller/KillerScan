@@ -45,9 +45,26 @@ namespace KillerScan.Shell
         {
             get
             {
-                double usual = Math.Max(SidebarDefaultPx, DateFitLogicalWidth());
-                return Math.Ceiling(Math.Min((_sidebarWidthSaved ? _sidebarBaseWidth : usual) * PanelScale, Math.Max(SidebarMaxPx, usual * PanelScale)));
+                double least = LeastPanelWidth(), usual = Math.Max(Math.Max(SidebarDefaultPx, least), DateFitLogicalWidth());
+                return Math.Ceiling(Math.Min((_sidebarWidthSaved ? Math.Max(_sidebarBaseWidth, least) : usual) * PanelScale, Math.Max(SidebarMaxPx, usual * PanelScale)));
             }
+        }
+
+        /// <summary>The narrowest panel a drag allows, in logical units: never too narrow for the words on New Place.</summary>
+        private double LeastPanelWidth()
+        {
+            var face = new Typeface(NewLocationButton.FontFamily, FontStyles.Normal, NewLocationButton.FontWeight, FontStretches.Normal);
+#if NET48
+            // At 100% Windows draws text with whole-pixel letters, which is the widest it gets at any app size.
+            double words = new FormattedText(Loc("Str_Loc_NewTitle"), CultureInfo.CurrentCulture, FlowDirection, face, NewLocationButton.FontSize,
+                Brushes.Black, null, TextFormattingMode.Display, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
+#else
+            double words = new FormattedText(Loc("Str_Loc_NewTitle"), CultureInfo.CurrentCulture, FlowDirection, face, NewLocationButton.FontSize,
+                Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
+#endif
+            // The plus sign (12), both halves, the row's margins, and 2 for the panel's edge and rounding.
+            return Math.Max(SidebarMinPx, Math.Ceiling(words + 12 + NewLocationLabel.Margin.Left + NewLocationButton.Padding.Left + NewLocationButton.Padding.Right
+                + NewLocationMenuButton.Width + NewLocationMenuButton.Margin.Left + LocationsFooter.Margin.Left + LocationsFooter.Margin.Right + 2));
         }
 
         /// <summary>Gives the panel and the rail the app size. The rail stops growing where the window is too low for it, so
@@ -138,6 +155,8 @@ namespace KillerScan.Shell
                 SidebarToggleBtn.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(Loc(_sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar"),
                     "F9");
             menu.Opened += (_, _) => UpdateSidebarSideMenu();
+            InitNewLocationButton();   // LocationsSidebar.cs
+            SidebarHeading.SetResourceReference(TextBlock.TextProperty, "Str_History_Title");
             SelectSidebarSide(string.Equals(App.GetSetting(SidebarSides.SettingName), "Right", StringComparison.OrdinalIgnoreCase), save: false);
             KillerScan.Services.ThemeManager.ThemeChanged += RefreshSidebarTheme;
             Closed += (_, _) => KillerScan.Services.ThemeManager.ThemeChanged -= RefreshSidebarTheme;
@@ -413,7 +432,7 @@ namespace KillerScan.Shell
         private void SidebarResizeGrip_DragDelta(object? sender, DragDeltaEventArgs e)
         {
             // Driven straight off the pointer with no tween; a tween here reads as lag.
-            double least = SidebarMinPx * PanelScale;
+            double least = LeastPanelWidth() * PanelScale;
             double next = Math.Min(Math.Max(SidebarMaxPx, least), Math.Max(least,
                 SidebarCol.ActualWidth - RailW + (_sidebarRight ? -e.HorizontalChange : e.HorizontalChange)));
             _sidebarBaseWidth = next / PanelScale;

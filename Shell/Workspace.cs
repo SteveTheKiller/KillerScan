@@ -408,6 +408,7 @@ namespace KillerScan.Shell
             RefreshWorkspaceLocale();
             UpdateScanLight();
             ResetTitleTabWidths();
+            if (!_sidebarCollapsed) RefreshSidebarWidth();   // Sidebar.cs: never narrower than New Place in this language
         }
 
         /// <summary>Shows a message of the window's own in the footer, and has a screen reader say it.</summary>

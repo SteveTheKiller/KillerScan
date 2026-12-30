@@ -525,7 +525,6 @@
     <sys:String x:Key="Str_Loc_StayIn">البقاء في {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">مكان جديد...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">مكان جديد</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ جديد</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">حفظ الفحص</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">دبوس</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">المنزل</sys:String>

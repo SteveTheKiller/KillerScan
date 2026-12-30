@@ -47,6 +47,7 @@ internal static class WindowParts
         TerminalLoadsOnlyItsFonts();
         RailHidesAndComesBack();
         SidebarGrowsWithTheApp();
+        NewPlaceIsASplitButton();
         SubmenusOpenOnTheirSide();
         OpenLanguageMenuChangesSides();
         FailedUpdateIsTold();
@@ -349,6 +350,78 @@ internal static class WindowParts
             if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
             using var shot = window.CaptureRenderedFrame()!;
             shot.Save(System.IO.Path.Combine(folder, $"sidebar-linux-{name}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        }
+    }
+
+    // New Place and its arrow half above the Places: the words show in full in every language, also in the narrowest
+    // sidebar, and the arrow opens a card with New Place and Import Place under it. A second click closes it.
+    private static void NewPlaceIsASplitButton()
+    {
+        var window = Open(1500, 1000);
+        var add = window.FindControl<Button>("NewLocationButton")!;
+        if (window.FindControl<Button>("NewLocationMenuButton") is not { } arrow || window.FindControl<TextBlock>("NewLocationLabel") is not { } label)
+        {
+            Program.Check("New Place has an arrow half", false, "there is none");
+            Close(window);
+            return;
+        }
+        window.FindControl<Button>("LocationsButton")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Program.Wait(900);
+        var grip = window.FindControl<Avalonia.Controls.Primitives.Thumb>("SidebarResizeGrip")!;
+        foreach (bool dragged in new[] { false, true })
+            foreach (double size in new[] { 1.0, 1.25 })
+            {
+                window.ApplyAppScale(size); Program.Wait(300);
+                var cut = new List<string>();
+                foreach (Locale language in Enum.GetValues<Locale>())
+                {
+                    LocaleManager.Apply(language);
+                    Program.Wait(40);
+                    if (dragged) { grip.RaiseEvent(new Avalonia.Input.VectorEventArgs { RoutedEvent = Avalonia.Controls.Primitives.Thumb.DragDeltaEvent, Vector = new Vector(-400, 0) }); Program.Wait(40); }
+                    double room = add.Bounds.Width;
+                    add.InvalidateMeasure();
+                    add.Measure(Size.Infinity);
+                    double needs = add.DesiredSize.Width;
+                    add.InvalidateMeasure();
+                    Program.Wait(20);
+                    if (label.Text != LocaleManager.Loc("Str_Loc_NewTitle") || needs > room + 0.5) cut.Add($"{language} \"{label.Text}\" needs {needs:0.#} of {room:0.#}");
+                    string heading = window.FindControl<TextBlock>("SidebarHeading")!.Text ?? "", fold = (ToolTip.GetTip(window.FindControl<Button>("SidebarToggleBtn")!) as string) ?? "";
+                    if (heading != LocaleManager.Loc("Str_Loc_ManageTitle")) cut.Add($"{language} heads the Places \"{heading}\"");
+                    if (!fold.StartsWith(LocaleManager.Loc("Str_TT_CollapseSidebar"))) cut.Add($"{language} says \"{fold}\" on the open sidebar's arrow");
+                    if (language is Locale.EnUS or Locale.PlPL or Locale.FaIR) Picture($"{size * 100}-{language}{(dragged ? "-narrow" : "")}");
+                }
+                Program.Check($"New Place shows its words in every language at {size * 100}%{(dragged ? " in the narrowest sidebar" : "")}", cut.Count == 0, string.Join(", ", cut));
+            }
+        LocaleManager.Apply(Locale.EnUS);
+        foreach (double size in new[] { 1.0, 1.25, 2.0 })
+        {
+            window.ApplyAppScale(size); Program.Wait(500);
+            Rect one = Program.OnScreen(add), two = Program.OnScreen(arrow);
+            Program.Check($"New Place's two halves at {size * 100}%", Math.Abs(one.Height - 30 * size) < 1.1 && Math.Abs(two.Height - 30 * size) < 1.1 && Math.Abs(two.Left - one.Right - size) < 1.1, $"New Place is at {one}, the arrow at {two}");
+            var states = new List<bool>();
+            for (int click = 0; click < 3; click++)
+            {
+                var at = arrow.TranslatePoint(new Point(arrow.Bounds.Width / 2, arrow.Bounds.Height / 2), window)!.Value;
+                window.MouseMove(at); window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left);
+                Program.Wait(500);
+                states.Add(arrow.ContextMenu?.IsOpen == true);
+            }
+            Program.Check($"a second click on New Place's arrow closes its card at {size * 100}%", states.SequenceEqual([true, false, true]), $"open after each click: {string.Join(", ", states)}");
+            var words = arrow.ContextMenu!.GetVisualDescendants().OfType<TextBlock>().Where(text => text.IsEffectivelyVisible).Select(text => text.Text).ToList();
+            Program.Check($"the card has New Place and Import Place at {size * 100}%", words.Contains("New Place") && words.Contains("Import Place"), string.Join(", ", words));
+            var card = Program.OnScreen(arrow.ContextMenu!.GetVisualDescendants().OfType<Control>().First(one => one.Name == "MenuRoot"));
+            Program.Check($"the card opens under the arrow at {size * 100}%", card.Top - two.Bottom is > -1 and < 6 && card.Left < two.Right && card.Right > two.Left, $"the arrow is at {two}, the card at {card}");
+            Picture($"card-{size * 100}");
+            arrow.ContextMenu!.Close(); Program.Wait(300);
+        }
+        window.ApplyAppScale(1); Program.Wait(300);
+        Close(window);
+
+        void Picture(string name)
+        {
+            if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
+            using var shot = window.CaptureRenderedFrame()!;
+            shot.Save(System.IO.Path.Combine(folder, $"new-place-linux-{name}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
         }
     }
 

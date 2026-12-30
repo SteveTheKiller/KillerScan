@@ -456,7 +456,6 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Loc_StayIn">Ostani v Kraju {0}</sys:String>
     <sys:String x:Key="Str_Loc_New">Nov Kraj...</sys:String>
     <sys:String x:Key="Str_Loc_NewTitle">Nov Kraj</sys:String>
-    <sys:String x:Key="Str_Loc_NewShort">+ Nov</sys:String>
     <sys:String x:Key="Str_Loc_SaveScan">Shrani pregled</sys:String>
     <sys:String x:Key="Str_LocIcon_Pin">Žebljiček</sys:String>
     <sys:String x:Key="Str_LocIcon_Home">Dom</sys:String>
