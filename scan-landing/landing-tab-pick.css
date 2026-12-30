@@ -11,6 +11,6 @@ html[dir="rtl"] .tab-pick { background-position: 15px 50%, 21px 50%, 0 0; }
 /* The tabs it stands in for stay laid out, so the script can measure them, but take no room and no key. */
 .tabs-picked { visibility: hidden; height: 0 !important; margin: 0 !important; overflow: hidden !important; }
 /* No tab stands on the page's corners anymore. */
-html body .tabs-picked + :is(.feature-stage, .lin-term) { border-radius: 7px !important; }
+html body .tabs-picked + :is(.feature-stage, .lin-term) { border-radius: 2px !important; }
 /* From 521px the Copy button stands beside the Linux tabs, over the box, so the dropdown leaves it that room. */
 @media (min-width: 521px) { .tab-pick:has(+ .lin-os) { width: calc(100% - 96px); } }

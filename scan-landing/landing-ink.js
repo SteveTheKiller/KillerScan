@@ -1,11 +1,12 @@
-/* Shared by the seven landing sites: the highlighter ink of the Light theme. A heading stands on a marker stroke. The site's
-   own stylesheet says which ones, with --marker: 1 while data-yellow-outline is on <html>.
+/* Shared by the seven landing sites: the marker strokes and the open tabs. A heading stands on a marker stroke. The styles
+   say which ones, with --marker: 1 (landing-paper.css).
    The shapes are those of the apps (Controls/MarkerStroke.cs in KillerUI): a heading's own words pick its stroke, so it is
    the same on every visit, and one too much like the seven before it is passed over for the next.
    What is the same on every site about thin parts and ink buttons is here too, in the style at the end. */
 (function () {
   'use strict';
   var root = document.documentElement, marked = [], waiting = 0;
+  var pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   var MAY = 'h1, h2, h3, h4, .acc-head, .help-cat, .eyebrow, .engine-kicker, .tb-mcp-accent, .killermcp-accent, .on-marker';
   var INKS = { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' };
 
@@ -135,9 +136,10 @@
   /* Finds the headings again, after the theme, the language or the page has changed. */
   function find() {
     waiting = 0;
-    var near = [], before = marked;
+    var near = [], before = marked, name = nameOn(getComputedStyle(root).getPropertyValue('--accent').trim());
     marked = [];
-    if (root.hasAttribute('data-yellow-outline')) Array.prototype.forEach.call(document.querySelectorAll(MAY), function (el) {
+    if (root.style.getPropertyValue('--marker-name') !== name) root.style.setProperty('--marker-name', name);
+    Array.prototype.forEach.call(document.querySelectorAll(MAY), function (el) {
       if (!asks(el) || (el.parentElement && asks(el.parentElement))) return;
       var key = pick(el.textContent.trim(), near.slice(-7)), old = before.filter(function (m) { return m.el === el; })[0];
       near.push(look(key));
@@ -161,7 +163,7 @@
     '-webkit-mask:var(--marker-stroke) 0 0/100% 100% no-repeat;mask:var(--marker-stroke) 0 0/100% 100% no-repeat}' +
     /* KillerMCP's name: the stroke goes under the "Killer" before it. */
     /* The MCP page gives it no height, so the stroke would have none. The margins keep its row as high as it was. */
-    ink + '.killermcp-accent{--marker:1;padding:0 3px;line-height:1!important;margin-block:-.5em!important;margin-inline-end:.2em!important;color:#24231C!important;text-shadow:none!important;-webkit-text-stroke:0!important}' +
+    '.killermcp-accent{--marker:1;padding:0 3px;line-height:1!important;margin-block:-.5em!important;margin-inline-end:.2em!important;color:var(--marker-name,#24231C)!important;text-shadow:none!important;-webkit-text-stroke:0!important}' +
     ':is(.tb-mcp-accent,.killermcp-accent)[data-marker]{isolation:auto}' +
     ':is(.tb-mcp-wordmark,.killermcp-wordmark):has([data-marker]){isolation:isolate}' +
     /* What is thin is dark, never ink: outlines, arrows, and the lines and words of a diagram. */
@@ -180,7 +182,7 @@
     /* The dots of the accent menu. */
     Object.keys(INKS).map(function (name) { return ink + '.acc[data-accent="' + name + '" i]{background:' + INKS[name] + '!important;color:' + INKS[name] + '!important}'; }).join('');
   document.head.appendChild(style);
-  new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['data-yellow-outline', 'lang', 'dir'] });
+  new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['data-yellow-outline', 'data-theme', 'style', 'lang', 'dir'] });
   new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
   find();
 
@@ -194,7 +196,7 @@
   /* Top left x, y and top right x, y: how far each corner is off square. A y of 0 is the top of the row, which only
      the tallest cut touches. */
   var CUTS = [[-3.5, 0, -2, 3], [2, 4, 3.5, 1], [-3, 1.5, -1, 4.2], [3, 1, 1.5, 3.4], [-1.5, 4, 3.8, 1]];
-  var rows = [], pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  var rows = [];
 
   function svg(name, set, into) {
     var e = document.createElementNS('http://www.w3.org/2000/svg', name);

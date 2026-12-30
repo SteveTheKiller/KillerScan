@@ -1,0 +1,144 @@
+/* The paper look of the landing sites (family copy, keep every site's file identical): buttons, menu rows and dropdowns
+   cut by hand, headings on a marker stroke, square scrollbars and corners of 2px. Load it last, after the page's own styles.
+   The shapes are those of the apps (Controls/CutFace.cs in KillerUI) and of killertools.net (kt-cut-paper.css): four
+   straight edges, none quite level. The open tabs and the strokes are drawn by landing-ink.js.
+   Every list starts with #paper, which is on no page: it makes the list count for more than the pages' own rules. */
+
+/* ---- Fonts and headings ---- */
+/* The names of the apps keep --kt-font-accent. */
+html[data-theme] { --kt-font-page-title: var(--kt-font-killer); --kt-font-card-title: var(--kt-font-killer); --kt-font-section: var(--kt-font-killer); }
+
+/* A heading in the accent stands on a stroke, in every theme. */
+html :is(#paper, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2,
+  .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow) {
+  --marker: 1; width: fit-content; max-width: calc(100% - 8px); padding: 1px 6px; font-family: var(--kt-font-ui); font-weight: normal; text-shadow: none; }
+html .acc-grid .acc-head { margin-bottom: 8px; flex-wrap: wrap; }
+html .engine-doc-wrap > .engine-doc > h2 { border-top: 0; }
+html .about-card h3:has(.killermcp-wordmark) { color: var(--text); }
+html .tb-mcp-accent { --marker: 1; padding: 0 3px; }
+/* landing-ink.js sets the name's color: dark or white, whichever reads better on the ink. */
+html [data-marker][data-marker][data-marker] { color: var(--marker-name, var(--accent-text)) !important; text-shadow: none !important; }
+html [data-marker][data-marker] .kbd { color: inherit; }
+
+/* ---- Scrollbars and other thin bars ---- */
+::-webkit-scrollbar-thumb { border-radius: 0; }
+:is(#paper, .feature-tab, .feature-carousel-tab, .kb-key .bar, .outcome-bar) { border-radius: 0; }
+
+/* ---- Panes, cards, menus, pictures and code ---- */
+:is(#paper, .topbar .tgrp, .lang-menu, .acc-pop, .accent-bar .pill, .egg-toast, .sums, .sums-x, .lightbox img,
+  .feature-stage, .hero-info, .about-card, .tech-sec, .acc-item, .feature-grid, .feature-card, .diagram, .mcp-fact, .mcp-example, .also-card, .callout, .c-card, .lin-term,
+  .engine-intro, .engine-stat, .result, .metric, .provenance-group, .source-links a, .t-flow li, .t-layers code, .kb-key,
+  .codeblock, .code-block, .cli-demo, pre, code, .fx-shot img, .shot-pairs img, .about-portrait, .sb-thumb, .outline a,
+  .t-lead details, .baseline-head,.engine-doc-wrap > .engine-doc, .engine-doc blockquote, .overview-band > section, .overview-tiles li, .doc-error, .docs-nav a, .docs-search input, .docs-search-results) { border-radius: 2px; }
+@media (min-width: 766px) { :is(#paper, .content) { border-radius: 2px; } }
+
+/* ---- Buttons, rows and dropdowns ---- */
+/* A browser too old for nested rules keeps the plain buttons. In a contrast theme they have the system's look. */
+@supports selector(&) {
+  @media not (forced-colors: active) {
+    :is(#paper, .topbar > :is(.tb-dl, .tb-store, .tb-linux, .tb-android, .tb-mcp-link), .tb-more-toggle, .download-btn, .gh-btn, .mcp-download, .mcp-store, .brochure-btn,
+      .help-link, .lightbox-close, .sums-close, .lin-pkg, .lin-copy, .contact-grid a, .connection-action, .corpus-dl, .engine-link, .doc-pager a,
+      .kp-tabbed .t-nav button, .kb-layers button, .kbmap-layers button) {
+      /* How far each corner is past the box, in halves of a pixel: x and y, clockwise from the top left. */
+      --c1x: 0; --c1y: 3; --c2x: 3; --c2y: 0; --c3x: 0; --c3y: 2; --c4x: 3; --c4y: 0;
+      /* 1 for a normal button, less for a small one. */
+      --cut-size: 1;
+      --cut-on: var(--bg);
+      --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on));
+      --cut-hover: color-mix(in srgb, var(--text) 30%, var(--cut-on));
+      --cut-edge: color-mix(in srgb, var(--text) 50%, var(--cut-hover));
+      --cut-lift: calc(1px / var(--ui-scale, 1));
+      isolation: isolate; overflow: visible; background: none; border-color: transparent !important; border-radius: 0; box-shadow: none; filter: none; text-shadow: none; transform: none;
+      translate: 0 0; transition: translate 130ms ease-out;
+
+      &:not(.lin-copy, .lightbox-close) { position: relative; }
+      &::before, &::after {
+        --right: calc(100% - 3px + var(--c3x) * var(--cut-size) * .5px); --right-foot: calc(100% - 3px + var(--c3y) * var(--cut-size) * .5px);
+        --left: calc(3px - var(--c4x) * var(--cut-size) * .5px); --left-foot: calc(100% - 3px + var(--c4y) * var(--cut-size) * .5px);
+        --cut-shape: polygon(
+          calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
+          calc(100% - 3px + var(--c2x) * var(--cut-size) * .5px) calc(3px - var(--c2y) * var(--cut-size) * .5px),
+          var(--right) var(--right-foot), var(--left) var(--left-foot));
+        content: ""; position: absolute; inset: -3px; z-index: -1; pointer-events: none; background: var(--cut-face); clip-path: var(--cut-shape);
+      }
+      /* The paper's edge below a raised piece: a strip along its foot, where the button was. */
+      &::after { z-index: -2; background: var(--cut-edge); opacity: 0; translate: 0 0; transition: translate 130ms ease-out;
+        clip-path: polygon(var(--right) calc(var(--right-foot) - 1.5px), var(--right) var(--right-foot), var(--left) var(--left-foot), var(--left) calc(var(--left-foot) - 1.5px)); }
+      html[dir="rtl"] &::before, html[dir="rtl"] &::after { scale: -1 1; }
+
+      &:is(.on, [aria-pressed="true"], [aria-expanded="true"]) { translate: 0 calc(-1 * var(--cut-lift)); }
+      &:is(.on, [aria-pressed="true"], [aria-expanded="true"])::after { opacity: 1; translate: 0 var(--cut-lift); }
+      @media (hover: hover) {
+        &:hover { translate: 0 calc(-1 * var(--cut-lift)); transition-duration: 90ms; }
+        &:hover::before { background: var(--cut-hover); }
+        &:hover::after { opacity: 1; translate: 0 var(--cut-lift); transition-duration: 90ms; }
+      }
+      &:active { translate: 0 0; transition-duration: 90ms; }
+      &:active::before { background: color-mix(in srgb, #000 22%, var(--cut-hover)); }
+      &:active::after { translate: 0 0; transition-duration: 90ms; }
+      /* The keyboard's frame has the same cut. */
+      &:focus-visible { outline: none; }
+      &:focus-visible::after { inset: -6px; background: var(--accent); clip-path: var(--cut-shape); opacity: 1; translate: 0 0; }
+    }
+
+    /* Each has a cut of its own. A list goes by the place in it, a button by its name, so none changes when a neighbor goes. */
+    :is(#paper, .download-btn, .tb-store, .lin-copy, .engine-link, .lin-pkg:nth-child(5n + 2), .contact-grid a:nth-child(5n + 2), .t-nav button:nth-child(5n + 2), .kb-layers button:nth-child(5n + 2), .kbmap-layers button:nth-child(5n + 2)) {
+      --c1x: 3; --c1y: 0; --c2x: 0; --c2y: 2; --c3x: 4; --c3y: 0; --c4x: 0; --c4y: 3; }
+    :is(#paper, .mcp-store, .tb-mcp-link, .sums-close, .gh-btn:nth-child(odd), .lin-pkg:nth-child(5n + 3), .contact-grid a:nth-child(5n + 3), .t-nav button:nth-child(5n + 3), .kb-layers button:nth-child(5n + 3), .kbmap-layers button:nth-child(5n + 3)) {
+      --c1x: 4; --c1y: 3; --c2x: 0; --c2y: 0; --c3x: 2; --c3y: 2; --c4x: 0; --c4y: 0; }
+    :is(#paper, .tb-more-toggle, .tb-linux, .lightbox-close, .gh-btn:nth-child(even), .lin-pkg:nth-child(5n + 4), .contact-grid a:nth-child(5n + 4), .t-nav button:nth-child(5n + 4), .kb-layers button:nth-child(5n + 4), .kbmap-layers button:nth-child(5n + 4)) {
+      --c1x: 0; --c1y: 0; --c2x: 2; --c2y: 3; --c3x: 0; --c3y: 0; --c4x: 4; --c4y: 2; }
+    :is(#paper, .tb-android, .corpus-dl.secondary, .lin-pkg:nth-child(5n), .contact-grid a:nth-child(5n), .t-nav button:nth-child(5n), .kb-layers button:nth-child(5n), .kbmap-layers button:nth-child(5n)) {
+      --c1x: 2; --c1y: 0; --c2x: 2; --c2y: 3; --c3x: 0; --c3y: 3; --c4x: 0; --c4y: 0; }
+
+    /* The bar is a gradient in some themes, so a piece on it lets it through, and the keyboard's frame there is a line. */
+    :is(#paper, .topbar > a, .tb-more-toggle) { --cut-on: transparent;
+      &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      &:focus-visible::after { opacity: 0; } }
+    :is(#paper, .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link), .tb-more-toggle, .sums-close, .lin-copy, .lightbox-close) { --cut-size: .6; }
+    :is(#paper, .t-nav button, .kb-layers button, .kbmap-layers button) { --cut-size: .7; }
+    /* On a page of the tabs, not on the pane. */
+    :is(#paper, .sums, .feature-stage, .about-card, .lin) :is(.sums-close, .lin-pkg, .lin-copy, .contact-grid a, .mcp-store, .connection-action, .t-nav button, .kb-layers button, .kbmap-layers button) { --cut-on: var(--modal); }
+    :is(#paper, .gh-btn, .mcp-store, .brochure-btn, .engine-link, .help-link, .sums-close, .lin-copy, .corpus-dl.secondary, .connection-action, .t-nav button, .topbar > a:not(.tb-dl)) { color: var(--text); }
+
+    :is(#paper, .contact-grid) a:hover .sub { color: var(--text); }
+
+    /* The main buttons. */
+    :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
+      --cut-face: var(--btn); --cut-hover: color-mix(in srgb, #fff 45%, var(--btn)); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--btn)); color: var(--btn-text); }
+    /* A lighter tone of the same color, where white would make it gray. */
+    @supports (color: oklch(from red l c h)) {
+      html:is([data-theme="dark"], [data-theme="trashpolka"]) :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) { --cut-hover: oklch(from var(--btn) calc(l + .08) calc(c * 1.05) h); }
+      html[data-theme="dark"] :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) { --cut-hover: oklch(from var(--btn) calc(l + .14) calc(c * 1.1) h); }
+    }
+
+    /* A list down the side is text until one is picked or under the pointer. In rows, above the text, each is a button. */
+    :is(#paper, .t-nav) button:not(.on) { --cut-face: transparent; --cut-lift: 0px; }
+    :is(#paper, .t-split.many) .t-nav button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); }
+    @media (max-width: 765px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); } }
+    @container page (max-width: 900px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); } }
+
+    /* The one that is on. */
+    :is(#paper, .t-nav button.on, .kb-layers button.on, .kbmap-layers button.on) {
+      --cut-face: var(--btn); --cut-hover: color-mix(in srgb, #fff 24%, var(--btn)); color: var(--btn-text); }
+
+    /* Rows of a menu and the bar's links: the piece is there under the pointer, inside the row. */
+    :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a) {
+      position: relative; isolation: isolate; border-radius: 0;
+      &:is(:hover, :focus-visible) { background: none; }
+      &:is(:hover, :focus-visible)::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--text) 18%, transparent);
+        clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 2px), 2px 100%); }
+      &:nth-child(3n + 2):is(:hover, :focus-visible)::before { clip-path: polygon(2px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 1px)); }
+      &:nth-child(3n):is(:hover, :focus-visible)::before { clip-path: polygon(0 0, calc(100% - 1px) 2px, 100% 100%, 2px calc(100% - 2px)); }
+    }
+
+    /* A dropdown can hold no other parts, so it is cut itself, inside its box. */
+    :is(#paper, .tab-pick, .side-pick, .results-pick, .contents > summary) {
+      border-color: transparent; border-radius: 0; background-color: color-mix(in srgb, var(--text) 12%, var(--modal)); clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 3px), 2px 100%);
+      @media (hover: hover) { &:hover { background-color: color-mix(in srgb, var(--text) 24%, var(--modal)); } }
+      &:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; }
+    }
+  }
+}
+@media (max-width: 520px) { .lin-term .lin-copy { position: relative; inset: auto; } }
