@@ -51,16 +51,61 @@ internal static class ScanCards
     public static ContextMenu Menu() => CardBuilder.Menu(Width);
 
     /// <summary>
-    /// Hangs a card 2px under a title-bar button with its left edge on the button's, like a dropdown.
-    /// The offsets cancel the menu template's shadow halo (22 at the sides, 18 above).
+    /// Hangs a card 2px under a title-bar button with its left edge on the button's (its right edge, right to left), like a
+    /// dropdown. Low on the screen, where it doesn't fit below, it stands 2px above the button.
     /// </summary>
     public static void DropFrom(ContextMenu menu, UIElement target)
     {
         menu.PlacementTarget = target;
+#if NET48 || WINDOWS
+        // Worked out here and not left to PlacementMode.Bottom. The menu's shadow halo has to lie over the button, and in a
+        // window at the top of the screen WPF then opened the card above the button, where nobody sees it.
+        menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Custom;
+        menu.HorizontalOffset = menu.VerticalOffset = 0;
+        menu.CustomPopupPlacementCallback = (popup, button, _) =>
+        {
+            // The sizes are pixels. The menu can be drawn larger than its button's window, so its halo is measured on its own.
+            Thickness halo = menu.Template?.FindName("MenuRoot", menu) is FrameworkElement card ? card.Margin : default;
+            double drawn = menu.ActualWidth > 0 ? popup.Width / menu.ActualWidth : 1;
+            double gap = 2 * VisualTreeHelper.GetDpi(target).DpiScaleY;
+            double below = button.Height + gap - halo.Top * drawn, above = -gap - popup.Height + halo.Bottom * drawn;
+            double cardHeight = popup.Height - (halo.Top + halo.Bottom) * drawn;
+            Point corner = target.PointToScreen(new Point());
+            var screen = ScreenOf(corner);
+            bool fitsBelow = corner.Y + button.Height + gap + cardHeight <= screen.WorkBottom, fitsAbove = corner.Y - gap - cardHeight >= screen.WorkTop;
+            double start = target is FrameworkElement { FlowDirection: FlowDirection.RightToLeft } ? halo.Right : halo.Left;
+            double x = FlyoutPlacement.ScreenX(-start * drawn, popup.Width, target);
+            return [new CustomPopupPlacement(new Point(x, fitsBelow || !fitsAbove ? below : above), PopupPrimaryAxis.None)];
+        };
+    }
+
+    /// <summary>The screen a point is on, in its own pixels.</summary>
+    private static MonitorInfo ScreenOf(Point at)
+    {
+        var info = new MonitorInfo { Size = System.Runtime.InteropServices.Marshal.SizeOf(typeof(MonitorInfo)) };
+        return GetMonitorInfo(MonitorFromPoint(new PixelPoint { X = (int)at.X, Y = (int)at.Y }, 2 /* the nearest */), ref info)
+            ? info : new MonitorInfo { WorkTop = int.MinValue, WorkBottom = int.MaxValue };
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct PixelPoint { public int X, Y; }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct MonitorInfo { public int Size, Left, Top, Right, Bottom, WorkLeft, WorkTop, WorkRight, WorkBottom, Flags; }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromPoint(PixelPoint at, uint flags);
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+#else
+        // The offsets cancel the menu template's shadow halo (22 at the sides, 18 above).
         menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
         menu.HorizontalOffset = -22;
         menu.VerticalOffset = -16;
     }
+#endif
 
     /// <summary>Forgets the point a right-click opened a card at, so it opens against its button again. It is here
     /// because in a control's own code the name ContextMenu means that control's menu.</summary>
