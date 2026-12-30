@@ -79,15 +79,10 @@ internal static class BottomTabTests
         // Film grain alone moves it by two or so.
         if (apart > 3.5) wrong.Add($"{where}: the open tab's face is {face:0.0} and its page is {page[0]:0.0} or {page[1]:0.0}");
 
-        double[] glow = AccentRows(shot, at);
-        if (theme == Theme.Dark)
-        {
-            int line = Array.IndexOf(glow, glow.Max());
-            Console.WriteLine($"{where}: the accent line is {line} px under the join.");
-            if (glow.Max() < 20 || line > 3) wrong.Add($"{where}: the accent line is {line} px under the join, not on it");
-        }
+        double[] glow = AccentRows(shot, at.Left + at.Width * 0.3, 12, at);
+        if (theme == Theme.Dark) CheckAccent(window, shot, tab, glow.Take(3), where, wrong);
 
-        // Every line of the tab is as bright as the rest of it, but for the accent line. A seam or a fade down the face isn't.
+        // Every line of the tab is as bright as the rest of it, but for the stroke. A seam or a fade down the face isn't.
         for (int y = (int)Math.Ceiling(clear.Top); y < (int)clear.Bottom; y++)
         {
             if (glow[Math.Min(glow.Length - 1, y - (int)Math.Round(at.Top))] > 8) continue;
@@ -104,23 +99,34 @@ internal static class BottomTabTests
         if (foot > 160) wrong.Add($"{where}: the open tab has no frame at its foot");
     }
 
-    /// <summary>With the tabs on top the accent line runs along the open tab's foot, where it meets its page too.</summary>
+    /// <summary>The open tab's name stands on a stroke in the accent, and no line crosses the place where the tab meets its page.</summary>
+    private static void CheckAccent(MainWindow window, BitmapSource shot, FrameworkElement tab, IEnumerable<double> join, string where, List<string> wrong)
+    {
+        var mark = AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Single();
+        // Left of the first letter, where there is nothing but the stroke.
+        double[] ink = AccentRows(shot, mark.TranslatePoint(new Point(3, 0), window).X, 4, mark.TransformToAncestor(window).TransformBounds(new Rect(mark.RenderSize)));
+        double stroke = ink.Skip(ink.Length / 4).Take(ink.Length / 2).Average(), line = join.Max();
+        Console.WriteLine($"{where}: the stroke is {stroke:0} orange, the join {line:0}.");
+        if (!mark.IsVisible || stroke < 40) wrong.Add($"{where}: the open tab's name has no stroke behind it ({stroke:0})");
+        if (line > 12) wrong.Add($"{where}: a line in the accent crosses the join ({line:0})");
+    }
+
+    /// <summary>The same with the tabs on top.</summary>
     private static void CheckOnTop(MainWindow window, double size, List<string> wrong)
     {
         var shot = RealAppHost.Capture(window);
         var strip = (Panel)typeof(MainWindow).GetField("_viewTabStrip", Any)!.GetValue(window)!;
         var tab = strip.Children.OfType<FrameworkElement>().Single(t => (string)t.Tag == "services");
-        double[] glow = AccentRows(shot, tab.TransformToAncestor(window).TransformBounds(new Rect(tab.RenderSize)));
-        int over = glow.Length - 1 - Array.IndexOf(glow, glow.Max());
-        Console.WriteLine($"Dark {size:P0}, tabs on top: the accent line is {over} px over the join.");
-        if (glow.Max() < 20 || over > 3) wrong.Add($"Dark {size:P0}, tabs on top: the accent line is {over} px over the join, not on it");
+        Rect at = tab.TransformToAncestor(window).TransformBounds(new Rect(tab.RenderSize));
+        double[] glow = AccentRows(shot, at.Left + at.Width * 0.3, 12, at);
+        CheckAccent(window, shot, tab, glow.Skip(glow.Length - 3), $"Dark {size:P0}, tabs on top", wrong);
     }
 
-    /// <summary>How orange each row of a tab is, beside its name. The tests run with the orange accent.</summary>
-    private static double[] AccentRows(BitmapSource shot, Rect tab)
+    /// <summary>How orange each row of a part of the picture is. The tests run with the orange accent.</summary>
+    private static double[] AccentRows(BitmapSource shot, double left, double wide, Rect rows)
     {
         double scale = shot.PixelWidth / shot.Width;
-        int x = (int)Math.Round((tab.Left + tab.Width * 0.3) * scale), y = (int)Math.Round(tab.Top * scale), w = (int)(12 * scale), h = (int)Math.Round(tab.Height * scale);
+        int x = (int)Math.Round(left * scale), y = (int)Math.Round(rows.Top * scale), w = (int)(wide * scale), h = (int)Math.Round(rows.Height * scale);
         var pixels = new byte[w * h * 4];
         new FormatConvertedBitmap(shot, PixelFormats.Bgra32, null, 0).CopyPixels(new Int32Rect(x, y, w, h), pixels, w * 4, 0);
         return Enumerable.Range(0, h).Select(row => Enumerable.Range(0, w).Average(i => (double)pixels[(row * w + i) * 4 + 2] - pixels[(row * w + i) * 4])).ToArray();

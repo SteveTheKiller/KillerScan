@@ -812,6 +812,10 @@
     <sys:String x:Key="Str_Card_New">جدید</sys:String>
     <sys:String x:Key="Str_Topology_Order">ترتیب</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">نوار کناری</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">اندازهٔ نمادهای نوار کناری</sys:String>
+    <sys:String x:Key="Str_Rail_Small">کوچک</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Rail_Large">بزرگ</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">سمت</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">زبانه‌های فضای کار</sys:String>

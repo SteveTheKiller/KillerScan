@@ -196,9 +196,13 @@ namespace KillerScan.Controls
             if (from <= low + 0.5) from = double.NegativeInfinity;
             if (to >= high - 0.5) to = double.PositiveInfinity;
             // The foot goes onto the page's edge itself, so tab and page are one shape. What sticks out ends where the tab does.
-            double? under = low < -0.5 || high > across + 0.5 ? Math.Max(0, edge == 0 ? foot : length - foot) : null;
+            // A cut tab on the page's end stands on it with its whole foot, and leans past it further up.
+            double leanStart = face.Cut?.StartAlong ?? 0, leanEnd = face.Cut?.EndAlong ?? 0;
+            bool turned = level ? start.X > end.X : start.Y > end.Y;
+            bool past = low + (turned ? -leanEnd : leanStart) < -0.5 || high + (turned ? -leanStart : leanEnd) > across + 0.5;
+            double? under = past || low < -0.5 || high > across + 0.5 ? Math.Max(0, edge == 0 ? foot : length - foot) : null;
             return new Stand(under,from, to, level ? new Point(start.X, edge) : new Point(edge, start.Y), level ? new Point(end.X, edge) : new Point(edge, end.Y),
-                Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve);
+                Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve, face.Cut);
         }
 
         /// <summary>The stretch along the page's edge that everything the tab is in lets it show in.</summary>
@@ -218,7 +222,7 @@ namespace KillerScan.Controls
 
         /// <summary>From and To are where a scrolling strip cuts the tab off, or endless where it doesn't. Under is how far the foot of a tab that
         /// sticks out past the page's side laps over the page's line, or null for a tab that stands wholly on the page.</summary>
-        private sealed record Stand(double? Under, double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve)
+        private sealed record Stand(double? Under, double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve, TabCut? Cut)
         {
             /// <summary>A tab above the page, whose top faces the light.</summary>
             public bool Lit => Level && First;
@@ -243,8 +247,18 @@ namespace KillerScan.Controls
                 {
                     double low = Math.Min(tab.Start.X, tab.End.X), high = Math.Max(tab.Start.X, tab.End.X), middle = Math.Min(Math.Max((low + high) / 2, strip.Left), strip.Right);
                     bool mirrored = tab.Start.X > tab.End.X;
-                    Part(drawingContext, shadow, both, new Rect(strip.Left, strip.Top, middle - strip.Left, strip.Height), low, -tab.Tall, mirrored ? tab.EndCorner : tab.StartCorner, 1);
-                    Part(drawingContext, shadow, both, new Rect(middle, strip.Top, strip.Right - middle, strip.Height), high, -tab.Tall, mirrored ? tab.StartCorner : tab.EndCorner, -1);
+                    double lowCorner = mirrored ? tab.EndCorner : tab.StartCorner, highCorner = mirrored ? tab.StartCorner : tab.EndCorner, lowTop = -tab.Tall, highTop = -tab.Tall;
+                    if (tab.Cut is { } cut)
+                    {
+                        // Around a sharp corner the shadow eases over as long a way as around a round one.
+                        lowCorner = highCorner = Ease;
+                        low += mirrored ? -cut.EndAlong : cut.StartAlong;
+                        high += mirrored ? -cut.StartAlong : cut.EndAlong;
+                        lowTop += mirrored ? cut.EndDown : cut.StartDown;
+                        highTop += mirrored ? cut.StartDown : cut.EndDown;
+                    }
+                    Part(drawingContext, shadow, both, new Rect(strip.Left, strip.Top, middle - strip.Left, strip.Height), low, lowTop, lowCorner, 1);
+                    Part(drawingContext, shadow, both, new Rect(middle, strip.Top, strip.Right - middle, strip.Height), high, highTop, highCorner, -1);
                 }
                 else Part(drawingContext, shadow, both, strip, 0, 0, 0, 0);
                 Rect place = strip;
@@ -254,7 +268,8 @@ namespace KillerScan.Controls
                     double deep = lap + Reach;
                     var under = tab.Level ? new Rect(strip.Left, tab.First ? strip.Bottom : strip.Top - deep, strip.Width, deep) : new Rect(tab.First ? strip.Right : strip.Left - deep, strip.Top, deep, strip.Height);
                     Part(drawingContext, shadow, both, under, 0, 0, 0, 0);
-                    place.Union(under);
+                    // Not Union, which on Linux returns another rectangle and leaves this one: the page's own shadow was drawn here too.
+                    place = new Rect(Math.Min(strip.Left, under.Left), Math.Min(strip.Top, under.Top), strip.Width + (tab.Level ? 0 : deep), strip.Height + (tab.Level ? deep : 0));
                 }
                 var shown = new RectangleGeometry(place);
                 parts = parts is null ? shown : new CombinedGeometry(GeometryCombineMode.Union, parts, shown);
@@ -265,6 +280,8 @@ namespace KillerScan.Controls
             if (parts is not null) drawingContext.Pop();
             drawingContext.Pop();
         }
+
+        private const double Ease = 8;
 
         private static void Part(DrawingContext drawingContext, DropShadowEffect shadow, Geometry shape, Rect area, double side, double top, double corner, int into)
         {
@@ -358,6 +375,20 @@ namespace KillerScan.Controls
             bool turned = along.X * up.Y - along.Y * up.X > 0;
             SweepDirection outer = turned ? Against : SweepDirection.Clockwise, inner = turned ? SweepDirection.Clockwise : Against;
             var shape = new StreamGeometry();
+            if (tab.Cut is { } cut)
+            {
+                using (StreamGeometryContext g = shape.Open())
+                {
+                    g.BeginFigure(At(0, -into), isFilled: true, isClosed: true);
+                    g.LineTo(At(0, 0), true, false);
+                    g.LineTo(At(cut.StartAlong, tab.Tall - cut.StartDown), true, false);
+                    g.LineTo(At(wide + cut.EndAlong, tab.Tall - cut.EndDown), true, false);
+                    g.LineTo(At(wide, 0), true, false);
+                    g.LineTo(At(wide, -into), true, false);
+                }
+                shape.Freeze();
+                return shape;
+            }
             using (StreamGeometryContext g = shape.Open())
             {
                 g.BeginFigure(At(-curveLeft, -into), isFilled: true, isClosed: true);
@@ -437,16 +468,4 @@ namespace KillerScan.Controls
             return base.MeasureOverride(constraint);
         }
     }
-
-    /// <summary>A tab whose page's shadow runs around it. Says where its face is, or null while it is closed.</summary>
-    internal interface IOpenTab
-    {
-        TabFace? Face { get; }
-    }
-
-    /// <summary>
-    /// An open tab's face in the tab's own units: its foot from one end to the other, and the far corner over the first end.
-    /// The corners are the far ones, and the curves are those at the foot, 0 for a side that runs straight into the page.
-    /// </summary>
-    internal sealed record TabFace(Point Start, Point End, Point Far, double StartCorner, double EndCorner, double StartCurve, double EndCurve);
 }

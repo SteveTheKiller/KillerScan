@@ -348,11 +348,66 @@ internal static class TopologyTests
         string dashes = string.Join(" ", sample.StrokeDashArray.Select(dash => (dash * sample.StrokeThickness).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)));
         Require(dashes.Length > 0 && Svg().Contains("stroke-dasharray=\"" + dashes + "\""),
             "The SVG export draws connector dashes the way the canvas does (" + dashes + ").");
-        // A horizontal line has a zero-height box, so a box-unit gradient on its stroke paints nothing.
-        var gradients = System.Text.RegularExpressions.Regex.Matches(Svg(), "<linearGradient [^>]*>").Cast<System.Text.RegularExpressions.Match>().ToArray();
-        Require(gradients.Length >= devices.Count && gradients.All(g => g.Value.Contains("gradientUnits=\"userSpaceOnUse\"")),
-            "Every card's type strip in the SVG export uses a gradient a flat line can paint (" + gradients.Length + " gradients).");
+        CheckCut();
         Save(RealAppHost.Capture(_window), "Topology");
+    }
+
+    private static TopologyNode[] Cards => Canvas.Children.OfType<TopologyNode>().ToArray();
+
+    private static int Count(string text, string part) => System.Text.RegularExpressions.Regex.Matches(text, System.Text.RegularExpressions.Regex.Escape(part)).Count;
+
+    // The cards are cut from paper: neighbors differ, a card keeps its shape, and the exports have it too.
+    private static void CheckCut()
+    {
+        var cards = Cards;
+        foreach (var card in cards)
+        {
+            Point[] piece = card.Piece(card.Width, card.Height) ?? throw new InvalidOperationException("Every card on the map is cut.");
+            Require(piece[0].X <= 0 && piece[3].X <= 0 && piece[1].X >= card.Width && piece[2].X >= card.Width &&
+                piece[0].Y <= 0 && piece[1].Y <= 0 && piece[2].Y >= card.Height && piece[3].Y >= card.Height,
+                "The piece covers its whole box, so the text is clear of its edges and every link ends under it: " + string.Join(" ", piece));
+            Require(piece[0].Y != piece[1].Y && piece[2].Y != piece[3].Y, "No card has a level edge.");
+        }
+        Require(cards.Zip(cards.Skip(1), (one, next) => one.Shape != next.Shape).All(differs => differs), "Two cards in a row are cut differently.");
+        Require(cards.Select(card => card.Shape).Distinct().Count() >= 3, "The map has several cuts.");
+        Dictionary<string, int> Shapes() => DeviceNodes.Cast<TopologyNode>().ToDictionary(card => ((NetworkDevice)card.Tag).IpAddress, card => card.Shape);
+        var before = Shapes();
+        Choose("Pattern", choice: "PatternGrid");
+        Require(Shapes().All(card => before[card.Key] == card.Value), "A card keeps its cut in another layout.");
+        Choose("Reset");
+        Require(Shapes().All(card => before[card.Key] == card.Value), "A card keeps its cut after the map is built again.");
+
+        // A picked card has the selection's fill and words, here and in the SVG, and its type's color stays.
+        var node = (TopologyNode)DeviceNodes.First();
+        object strip = node.StripBrush!;
+        Color Words(TopologyNode card) => ((SolidColorBrush)((StackPanel)card.Child).Children.OfType<TextBlock>().First().Foreground).Color;
+        Color Named(string key) => ((SolidColorBrush)Application.Current.FindResource(key)).Color;
+        Results.SelectedItems.Clear();
+        _workspace.SelectTopologyDevice((NetworkDevice)node.Tag, only: true);
+        Require(ReferenceEquals(node.Fill, Application.Current.FindResource("SelectionBg")) && Words(node) == Named("SelectionFg") && Equals(node.StripBrush, strip),
+            "A picked card has the selection's fill and words and keeps its type's color.");
+        string svg = Svg();
+        Require(Count(svg, "<polygon ") == cards.Length * 4 - 1 && Count(svg, "<rect ") == 0, "The SVG draws every card as the cut piece on screen, and the picked one without the sheen.");
+        var stops = ((LinearGradientBrush)node.Fill!).GradientStops;
+        Require(stops.All(stop => svg.Contains($"stop-color=\"#{stop.Color.R:X2}{stop.Color.G:X2}{stop.Color.B:X2}\"")), "The picked card's gradient is in the SVG.");
+        Save(RealAppHost.Capture(_window), "Topology-picked");
+        node.Pointed = true;
+        Require(Words(node) == Named("SelectionFg"), "The pointer leaves a picked card's words as they are.");
+        node.Pointed = false;
+        Results.SelectedItems.Clear();
+        _workspace.GetType().GetMethod("UpdateTopologySelectionVisuals", Instance)!.Invoke(_workspace, null);
+        Require(Words(node) == Named("TopologyNodeTextBrush") && ReferenceEquals(node.Fill, node.Background), "A card that is let go looks as before.");
+    }
+
+    // 98SE keeps its square cards, on screen and in the SVG.
+    private static void CheckSquare(Theme theme)
+    {
+        Require(Cards.All(card => card.Piece(card.Width, card.Height) == null), theme + ": its cards are square.");
+        string svg = Svg();
+        Require(Count(svg, "<polygon ") == 0 && Count(svg, "<rect ") == Cards.Length * 2, theme + ": the exported cards are square too.");
+        // A horizontal line has a zero-height box, so a box-unit gradient on its stroke paints nothing.
+        Require(Count(svg, "<linearGradient ") == Cards.Length && Count(svg, "gradientUnits=\"userSpaceOnUse\"") == Cards.Length,
+            theme + ": every card's type strip in the SVG export uses a gradient a flat line can paint.");
     }
 
     // Zoom by wheel and by the card, panning, and what the pointer does on a zoomed map.
@@ -639,6 +694,7 @@ internal static class TopologyTests
             {
                 Require(FilmGrain.Enabled && Svg().Contains("background: #FFFFFF;"), theme + ": the exported page is white, with film grain on.");
                 Require(!Svg().Contains("fill=\"#101010\""), theme + ": the exported cards keep their own color, with film grain on.");
+                CheckSquare(theme);
             }
             foreach (Accent accent in accents)
             {

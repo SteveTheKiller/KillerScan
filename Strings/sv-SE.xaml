@@ -811,6 +811,10 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Card_New">Ny</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordning</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidofält</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Storlek på ikonerna i sidofältet</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Små</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medelstora</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Stora</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Dölj ikonerna automatiskt</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Sida</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Arbetsytans flikar</sys:String>

@@ -30,11 +30,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - HTML reports take about half the space.
 - The icons beside the device list are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
-- In Trash Polka, headings stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
+- In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper, corners are square, and the open tab, headings and scan dates stand on a highlighter stroke. In Trash Polka that makes them easy to read over the artwork.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. PCs that only tell an administrator ask for a login, which is never saved and is forgotten when KillerScan closes.
 - Speed tests are saved to History, with their speeds in the list and all figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
+- The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
 - Dutch and Thai, bringing KillerScan to 30 languages.
 

@@ -19,9 +19,53 @@ namespace KillerScan.Controls
         {
             // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
             // foot is measured after every layout pass while the tab is shown.
-            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); PlaceRetroTop(); };
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; FindCut(); MeasureFoot(); PlaceRetroTop(); };
             Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
+            this.SetResourceReference(PaperProperty, "CutPaper");
             PaneShade.Follow(this);
+        }
+
+        // The theme's CutPaper: whether the open tab is cut from paper (CutTab).
+        private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
+            "Paper", typeof(object), typeof(TabSurfaceBorder), new PropertyMetadata(null, (d, _) => (d as TabSurfaceBorder)?.FindCut()));
+
+        // How the tab is cut, or null for one that is closed or that the theme doesn't cut.
+        private TabCut? _cut;
+
+        /// <summary>The cut goes by the tab's place, and a tab hears nothing when that changes: the one before it closes, or it is
+        /// dragged. So this runs after every layout pass, and does something only when the cut is another one.</summary>
+        private void FindCut()
+        {
+            CornerRadius r = CornerRadius;
+            bool open = GetValue(PaperProperty) is true && !RetroBottomEdges && !RetroTopEdges && (r.TopLeft > 0 || r.TopRight > 0)
+                        && r.BottomLeft <= 0 && r.BottomRight <= 0 && BorderThickness.Top > 0;
+            TabCut? cut = open ? CutTab.For(CutTab.PlaceOf(this), !FlareLeft, !FlareRight) : null;
+            if (Nullable.Equals(cut, _cut)) return;
+            _cut = cut;
+            UpdateFaceBleed();
+            InvalidateArrange();
+            InvalidateVisual();
+        }
+
+        /// <summary>The cut face, from the tab's foot up to its slanted top.</summary>
+        private static Geometry CutFace(TabCut cut, double w, double h, double line)
+        {
+            double half = line / 2;
+            return CutTab.Shape(new Point(half, h), new Point(cut.StartAlong + half, cut.StartDown + half),
+                new Point(w + cut.EndAlong - half, cut.EndDown + half), new Point(w - half, h));
+        }
+
+        private void DrawCut(DrawingContext dc, TabCut cut)
+        {
+            double w = RenderSize.Width, h = RenderSize.Height, line = CutTab.Hairline(this), half = line / 2;
+            if (Background != null) dc.DrawGeometry(Background, null, CutFace(cut, w, h, line));
+            // A fading outline is all but gone at the foot, so there the page's own edge color runs around the whole tab.
+            Brush? edge = BorderBrush is SolidColorBrush ? BorderBrush : DividerBrush ?? BorderBrush;
+            if (edge == null) return;
+            // The outline ends on the page's line, not in the row that the tab tucks under it.
+            double foot = double.IsNaN(_footLine) ? h : Math.Min(h, _footLine);
+            dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter }, CutTab.Line(new Point(half, foot),
+                new Point(cut.StartAlong + half, cut.StartDown + half), new Point(w + cut.EndAlong - half, cut.EndDown + half), new Point(w - half, foot)));
         }
 
         /// <summary>The open tab and its page are one piece, and the page's shadow (PaneShade) runs around both.</summary>
@@ -31,7 +75,9 @@ namespace KillerScan.Controls
             {
                 CornerRadius r = CornerRadius;
                 double w = RenderSize.Width, h = RenderSize.Height, most = Math.Min(h / 2, w / 4);
-                bool open = Flares(out _, out _) && Background != null && Background is not SolidColorBrush { Color.A: 0 };
+                bool painted = Background != null && Background is not SolidColorBrush { Color.A: 0 };
+                if (_cut is { } cut && painted && w > 0 && h > 0) return new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), 0, 0, 0, 0, cut);
+                bool open = Flares(out _, out _) && painted;
                 return !open || !(w > 0) || !(h > 0) ? null : new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), r.TopLeft, r.TopRight,
                     FlareLeft ? Math.Min(r.TopLeft, most) : 0, FlareRight ? Math.Min(r.TopRight, most) : 0);
             }
@@ -40,6 +86,7 @@ namespace KillerScan.Controls
         protected override void OnRender(DrawingContext drawingContext)
         {
             if (RetroTop) { DrawRetroTopEdges(drawingContext); return; }
+            if (_cut is { } cut) { DrawCut(drawingContext, cut); return; }
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
@@ -249,7 +296,7 @@ namespace KillerScan.Controls
         private (double Foot, double Row) Landing(double h)
             => double.IsNaN(_footLine) ? (h, 1) : (_footLine, _footRow);
 
-        private void OnLayoutUpdated(object? sender, EventArgs e) { MeasureFoot(); PlaceRetroTop(); }
+        private void OnLayoutUpdated(object? sender, EventArgs e) { FindCut(); MeasureFoot(); PlaceRetroTop(); }
 
         /// <summary>Finds the pane's line in the tab's units, and re-lays the tab when it moved.</summary>
         private void MeasureFoot()
@@ -311,7 +358,7 @@ namespace KillerScan.Controls
             _footRow = row;
             _shadeLeft = shadeLeft;
             _shadeRight = shadeRight;
-            if (moved) InvalidateArrange();
+            if (moved && _cut is null) InvalidateArrange();   // a cut tab's face doesn't go by the line
             InvalidateVisual();
         }
 
@@ -390,7 +437,9 @@ namespace KillerScan.Controls
 
         private void UpdateFaceBleed()
         {
-            var bleed = Flares(out CornerRadius r, out _)
+            // A cut tab leans past its own width instead, by Hang at most.
+            var bleed = _cut is not null ? new Thickness(-CutTab.Hang - 1, 0, -CutTab.Hang - 1, 0)
+                : Flares(out CornerRadius r, out _)
                 ? new Thickness(FlareLeft && r.TopLeft >= 2 ? -r.TopLeft : 0, 0, FlareRight && r.TopRight >= 2 ? -r.TopRight : 0, 0)
                 : new Thickness(0);
 #if NET48 || WINDOWS
@@ -470,7 +519,7 @@ namespace KillerScan.Controls
                     // The same inputs give the same shape, so keep it and the render pass it
                     // would otherwise invalidate.
                     var key = (new Rect(-p.Left, -p.Top, w, h), Math.Max(0, r.TopLeft - 1), Math.Max(0, r.TopRight - 1),
-                        FlareLeft, FlareRight, _footLine, _footRow);
+                        FlareLeft, FlareRight, _cut is null ? _footLine : 0, _footRow, _cut);
                     if (!_clipKey.Equals(key) || child.Clip == null || !ReferenceEquals(child.Clip, _clipShape))
                     {
                         _clipKey = key;
@@ -478,7 +527,12 @@ namespace KillerScan.Controls
                         // the ink and grain reach out over (FaceBleed). In the child's own coordinates.
                         Geometry face = TopRounded(key.Item1, key.Item2, key.Item3);
                         double fw = arranged.Width, fh = Math.Round(arranged.Height);
-                        if (Flares(out _, out _))
+                        if (_cut is { } cut)
+                        {
+                            face = CutFace(cut, fw, arranged.Height, CutTab.Hairline(this)).Clone();
+                            face.Transform = new TranslateTransform(-b.Left - p.Left, -b.Top - p.Top);
+                        }
+                        else if (Flares(out _, out _))
                         {
                             var shape = new GeometryGroup { FillRule = FillRule.Nonzero };
                             shape.Children.Add(face);
@@ -505,7 +559,7 @@ namespace KillerScan.Controls
             return arranged;
         }
 
-        private (Rect, double, double, bool, bool, double, double)? _clipKey;
+        private (Rect, double, double, bool, bool, double, double, TabCut?)? _clipKey;
         private Geometry? _clipShape;
 
         private static Geometry TopRounded(Rect rect, double left, double right)
@@ -833,7 +887,10 @@ namespace KillerScan.Controls
             base.OnPropertyChanged(e);
             if (e.Property == CornerRadiusProperty || e.Property == BorderThicknessProperty || e.Property == FlareLeftProperty
                 || e.Property == FlareRightProperty || e.Property == RetroBottomEdgesProperty || e.Property == RetroTopEdgesProperty)
+            {
                 UpdateFaceBleed();
+                FindCut();
+            }
             if (e.Property == RetroTopEdgesProperty) PlaceRetroTop();
             if (e.Property != ThemeMotif.PartProperty || e.NewValue is not MotifPart part || part == MotifPart.None) return;
             ClearValue(ThemeMotif.PartProperty);

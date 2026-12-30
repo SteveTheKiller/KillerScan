@@ -749,6 +749,10 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Card_New">Mới</sys:String>
     <sys:String x:Key="Str_Topology_Order">Thứ tự</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Thanh bên</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Kích thước biểu tượng trên thanh bên</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Nhỏ</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Vừa</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Lớn</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Tự động ẩn biểu tượng</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Phía</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Thẻ vùng làm việc</sys:String>

@@ -241,13 +241,16 @@ namespace KillerScan.Controls
                 HeadingText.ClearValue(TextOptions.TextFormattingModeProperty);
                 HeadingText.FontSize = 13;
             }
+            else if (TryFindResource("UseDialogCaption") is not true)
+            {
+                // The heading is in the interface font, its first line centered on the 28 px ring.
+                HeadingText.FontSize = 17;
+                HeadingText.Margin = new Thickness(0, 2, 0, 4);
+            }
             else if (NamesAFile(line) || !LacquerCovers(line))
             {
-                // A file name is never hand-lettered, and a line Lacquer cannot fully draw (Chinese,
-                // Cyrillic) goes whole into the interface font instead of mixing two faces.
-                // The 18 px size and the 4 px lift are tuned for Lacquer's small, low-sitting letters;
-                // in the interface font they make a line that is too big and rides above the ring.
-                // 14 px with the first line centered on the 28 px ring.
+                // 98SE's heading face is for short words. A file name, or a line in another script (Chinese,
+                // Cyrillic), goes whole into the interface font at 14 px, centered on the ring.
                 HeadingText.ClearValue(TextBlock.FontFamilyProperty);
                 HeadingText.ClearValue(TextOptions.TextFormattingModeProperty);
                 HeadingText.FontSize = 14;

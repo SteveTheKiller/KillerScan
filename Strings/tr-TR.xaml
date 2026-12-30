@@ -768,6 +768,10 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Card_New">Yeni</sys:String>
     <sys:String x:Key="Str_Topology_Order">Sıra</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Kenar çubuğu</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Kenar çubuğu simgelerinin boyutu</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Küçük</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Orta</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Büyük</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Simgeleri otomatik gizle</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Taraf</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Çalışma alanı sekmeleri</sys:String>

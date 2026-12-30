@@ -34,7 +34,10 @@ namespace KillerScan.Shell
         private double _railScale = 1;
 
         /// <summary>The rail's width in the window. Whole pixels, so the results beside it keep a sharp edge.</summary>
-        private double RailW => Math.Ceiling((TryFindResource("RailColumnWidth") is GridLength width ? width.Value : 32) * _railScale);
+        private double RailW => Math.Ceiling(RailBase * _railScale);
+
+        /// <summary>The rail's width at 100% app size: the theme's, or that of the size chosen on the sidebar card (RailSizes.cs).</summary>
+        private double RailBase => TryFindResource("RailColumnWidth") is GridLength width ? width.Value : RailSizes.Width;
 
         /// <summary>
         /// The open panel's width in the window. The default fits the widest date at full size. A width the user drags to is
@@ -62,9 +65,9 @@ namespace KillerScan.Shell
             double words = new FormattedText(Loc("Str_Loc_NewTitle"), CultureInfo.CurrentCulture, FlowDirection, face, NewLocationButton.FontSize,
                 Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
 #endif
-            // The plus sign (12), both halves, the row's margins, and 2 for the panel's edge and rounding.
+            // The plus sign (12), both halves, the row's margins, and 3 for the panel's edge and rounding.
             return Math.Max(SidebarMinPx, Math.Ceiling(words + 12 + NewLocationLabel.Margin.Left + NewLocationButton.Padding.Left + NewLocationButton.Padding.Right
-                + NewLocationMenuButton.Width + NewLocationMenuButton.Margin.Left + LocationsFooter.Margin.Left + LocationsFooter.Margin.Right + 2));
+                + NewLocationMenuButton.Width + NewLocationMenuButton.Margin.Left + LocationsFooter.Margin.Left + LocationsFooter.Margin.Right + 3));
         }
 
         /// <summary>Gives the panel and the rail the app size. The rail stops growing where the window is too low for it, so
@@ -74,6 +77,7 @@ namespace KillerScan.Shell
             _railScale = FittingRailScale();
             HistorySidebar.LayoutTransform = PanelScale == 1 ? Transform.Identity : new ScaleTransform(PanelScale, PanelScale);
             RailGrid.LayoutTransform = _railScale == 1 ? Transform.Identity : new ScaleTransform(_railScale, _railScale);
+            RailButtons.Width = RailBase;
             SidebarToggleStrip.Width = RailW;
             SidebarClip.Margin = _sidebarRight ? new Thickness(RailW, 0, 0, 0) : new Thickness(0, 0, RailW, 0);
             SidebarResizeGrip.Margin = SidebarClip.Margin;
@@ -145,7 +149,7 @@ namespace KillerScan.Shell
 
         private void InitSidebar()
         {
-            // The sidebar card: its title over a Left and a Right tile, the side in use checked, and Autohide rail.
+            // The sidebar card: its title over a Left and a Right tile, the side in use checked, Autohide rail and the rail's three sizes.
             var menu = ScanCards.Menu();
             menu.Placement = PlacementMode.MousePoint;
             _sidebarCard = menu;
@@ -155,6 +159,9 @@ namespace KillerScan.Shell
                 SidebarToggleBtn.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(Loc(_sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar"),
                     "F9");
             menu.Opened += (_, _) => UpdateSidebarSideMenu();
+            menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };
+            RailSizes.Changed += ResizeRail;   // SidebarAutohide.cs
+            Closed += (_, _) => RailSizes.Changed -= ResizeRail;
             InitNewLocationButton();   // LocationsSidebar.cs
             SidebarHeading.SetResourceReference(TextBlock.TextProperty, "Str_History_Title");
             SelectSidebarSide(string.Equals(App.GetSetting(SidebarSides.SettingName), "Right", StringComparison.OrdinalIgnoreCase), save: false);
@@ -221,7 +228,7 @@ namespace KillerScan.Shell
                     () => SelectSidebarSide(side == SidebarSide.Right))
                 { Id = "Side" + side, Checked = side == (_sidebarRight ? SidebarSide.Right : SidebarSide.Left) })
                 .Append(new KillerFamily.Controls.CardTile("\uE77A", Loc("Str_Sidebar_AutohideRail"), null, ToggleRailAutohide)
-                { Id = "RailAutohide", Checked = RailAutohides }).ToList()));
+                { Id = "RailAutohide", Checked = RailAutohides }).Concat(RailSizes.Tiles(Loc)).ToList()));
         }
 
         private ContextMenu? _sidebarCard;

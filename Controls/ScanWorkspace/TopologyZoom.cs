@@ -12,6 +12,7 @@ namespace KillerScan.Controls
     public partial class ScanWorkspace
     {
         private double _topologyZoom = 1;
+        internal double TopologyZoom => _topologyZoom;
         /// <summary>The zoom steps the topology card's Zoom tile lists, the current one checked.</summary>
         private List<object> TopologyZoomRows()
         {
@@ -187,6 +188,8 @@ namespace KillerScan.Controls
             TopologyPanShift.Y *= zoom / _topologyZoom;
             _topologyZoom = zoom;
             TopologyZoomHost.LayoutTransform = new ScaleTransform(zoom, zoom);
+            // The frame of the card with the keyboard keeps its thickness on screen.
+            if (Keyboard.FocusedElement is TopologyNode card) card.InvalidateVisual();
             FitTopologyCanvas();
             TopologyScrollViewer.UpdateLayout();
             // WPF clamps offsets at the canvas edges, where exact anchoring is impossible.

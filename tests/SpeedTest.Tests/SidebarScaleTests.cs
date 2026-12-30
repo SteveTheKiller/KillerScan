@@ -136,9 +136,61 @@ internal static class SidebarScaleTests
         Call("ToggleSidebar");
         AppDoors.AppSize(window, 1);
 
+        // The icons' own three sizes, from the keyboard and from the sidebar's card. The rail and the results move with them.
+        const System.Windows.Input.ModifierKeys altShift = System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift;
+        foreach (var (theme, right, size) in new[] { (Theme.Dark, false, 1.0), (Theme.Dark, true, 1.25), (Theme.SE98, false, 1.0) })
+        {
+            AppDoors.Theme(window, theme);
+            Call("SelectSidebarSide", right, true);
+            AppDoors.AppSize(window, size);
+            RealAppHost.Pump(700);
+            double medium = column.ActualWidth;
+            foreach (var (key, wide) in new[] { (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemMinus, 28), (System.Windows.Input.Key.OemMinus, 20), (System.Windows.Input.Key.D0, 28) })
+            {
+                AppDoors.Key(window, key, altShift);
+                RealAppHost.Pump(500);
+                string at = $"{theme}{(right ? " right" : "")} at {size * 100:0}%, icons of {wide}";
+                Check(at, Near(On(icon).Width, wide * size) && Near(On(icon).Height, wide * size), $"they are {On(icon).Width:0.#} by {On(icon).Height:0.#}");
+                Check(at + ", the rail", Near(column.ActualWidth, medium + (wide - 28) * size, 1.6), $"it is {column.ActualWidth:0.#}, with the medium icons {medium:0.#}");
+                double results = right ? X(pane) + On(pane).Width : X(pane), icons = right ? X(icon) : X(icon) + On(icon).Width;
+                Check(at + ", the results", right ? results <= icons + 1 : results >= icons - 1, $"they start or end at {results:0.#}, the icons at {icons:0.#}");
+                InRail(at);
+                Shot($"rail {theme} {(right ? "right " : "")}{wide}");
+            }
+            AppDoors.Click(PickSize("Large"));
+            RealAppHost.Pump(700);
+            Check($"{theme}, Large on the card", Near(On(icon).Width, 36 * size) && KillerScan.App.GetSetting("RailSize") == "Large", $"the icons are {On(icon).Width:0.#} wide, saved is {KillerScan.App.GetSetting("RailSize")}");
+            AppDoors.Click(PickSize("Medium"));
+            RealAppHost.Pump(700);
+            Check($"{theme}, Medium on the card", Near(column.ActualWidth, medium), $"the rail is {column.ActualWidth:0.#}, before {medium:0.#}");
+        }
+        Call("SelectSidebarSide", false, true);
+
+        // The window takes these keys before a terminal that has the keyboard, and the terminal gets nothing of them.
+        AppDoors.Tab(window, "terminal");
+        RealAppHost.Pump(900);
+        var terminal = AppDoors.Descendants(window).OfType<KillerScan.Terminal.TerminalControl>().First(t => t.IsVisible);
+        foreach (var (key, wide) in new[] { (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemMinus, 28), (System.Windows.Input.Key.OemMinus, 20), (System.Windows.Input.Key.D0, 28) })
+        {
+            AppDoors.Focus(terminal);
+            Check($"the terminal has the keyboard before {key}", ReferenceEquals(System.Windows.Input.Keyboard.FocusedElement, terminal), $"{System.Windows.Input.Keyboard.FocusedElement} has it");
+            bool taken = AppDoors.Key(window, key, altShift);
+            RealAppHost.Pump(400);
+            Check($"{key} in the terminal", taken && Near(On(icon).Width, wide), $"taken is {taken}, the icons are {On(icon).Width:0.#} wide");
+        }
+
         if (wrong.Count > 0) throw new InvalidOperationException($"{wrong.Count} of {seen} sidebar size checks fail:\n  " + string.Join("\n  ", wrong));
         Console.WriteLine($"PASS: the sidebar and its rail grow with the app size ({seen} checks).");
 
+        Button PickSize(string name)
+        {
+            var card = Part("SidebarToggleStrip").ContextMenu!;
+            card.PlacementTarget = Part("SidebarToggleStrip");
+            card.IsOpen = true;
+            RealAppHost.Pump(600);
+            RealAppHost.Save(RealAppHost.Capture(card), shots, $"sidebar-card-{ThemeManager.Current}-{name}");
+            return AppDoors.CardTiles(card).Single(tile => tile.Tile.Caption == LocaleManager.Loc("Str_Rail_" + name)).Button;
+        }
         void Check(string what, bool good, string seenThere) { seen++; if (!good) wrong.Add($"{what}: {seenThere}"); }
         void Shot(string name) => RealAppHost.Save(RealAppHost.Capture(window), shots, "sidebar-" + name.Replace(' ', '-').Replace("%", ""));
         object? Call(string name, params object[] with) => typeof(MainWindow).GetMethod(name, Any)!.Invoke(window, with);

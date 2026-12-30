@@ -768,6 +768,10 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Card_New">Nuevo</sys:String>
     <sys:String x:Key="Str_Topology_Order">Orden</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barra lateral</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Tamaño de los iconos de la barra lateral</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Pequeño</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Mediano</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Grande</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Ocultar iconos automáticamente</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Lado</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Pestañas del área de trabajo</sys:String>

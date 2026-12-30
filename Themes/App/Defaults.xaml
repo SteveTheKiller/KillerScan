@@ -22,7 +22,6 @@
     <SolidColorBrush x:Key="ExportButtonBackground" Color="#00000000" po:Freeze="True"/>
     <Visibility x:Key="RailSeparatorVisibility">Visible</Visibility>
     <GridLength x:Key="RailColumnWidth">32</GridLength>
-    <sys:Double x:Key="RailWidth">32</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0,6,0,6</Thickness>
     <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
     <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>
@@ -30,9 +29,16 @@
          margin cancels that, so the scan bar is centered in the title bar at every app size: Scan, Location and the
          address box (23 tall) sit 3px clear of the 29px bar above and below. At -7 it sat a pixel high. -->
     <Thickness x:Key="ScanTitleToolbarMargin">16,-6,0,0</Thickness>
-    <!-- Scan and its chevron are one split button: square where they meet, ControlCornerRadius outside. -->
-    <CornerRadius x:Key="ScanSplitLeftCorners">4,0,0,4</CornerRadius>
-    <CornerRadius x:Key="ScanSplitRightCorners">0,4,4,0</CornerRadius>
+    <!-- Scan and its chevron are one split button: square where they meet, ControlCornerRadius outside. Corners on the
+         outer side only are also how the kit tells the two halves from one whole button when it cuts them (CutFace.cs). -->
+    <CornerRadius x:Key="ScanSplitLeftCorners">2,0,0,2</CornerRadius>
+    <CornerRadius x:Key="ScanSplitRightCorners">0,2,2,0</CornerRadius>
+    <!-- A key on the F1 keyboard. -->
+    <CornerRadius x:Key="KeyCapCornerRadius">0</CornerRadius>
+    <!-- The icon before the sidebar's heading stands clear of the marker stroke, which starts 11 before the first letter. -->
+    <Thickness x:Key="ScanHeadingIconMargin">0,0,15,0</Thickness>
+    <!-- A scan's date in the row over History's table: the marker stroke reaches this far past it. -->
+    <Thickness x:Key="HistoryDateMargin">11,0,13,0</Thickness>
     <!-- The scan bar's inset after the wordmark; 98SE's title is plain text and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
     <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>

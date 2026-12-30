@@ -812,6 +812,10 @@
     <sys:String x:Key="Str_Card_New">חדש</sys:String>
     <sys:String x:Key="Str_Topology_Order">סדר</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">סרגל צד</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">גודל הסמלים בסרגל הצד</sys:String>
+    <sys:String x:Key="Str_Rail_Small">קטן</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">בינוני</sys:String>
+    <sys:String x:Key="Str_Rail_Large">גדול</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">הסתרה אוטומטית של הסמלים</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">צד</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">כרטיסיות סביבת העבודה</sys:String>

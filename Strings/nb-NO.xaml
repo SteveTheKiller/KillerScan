@@ -810,6 +810,10 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Card_New">Nytt</sys:String>
     <sys:String x:Key="Str_Topology_Order">Rekkefølge</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidepanel</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Størrelse på ikonene i sidepanelet</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Små</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Middels</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Store</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Skjul ikonene automatisk</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Side</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Faner i arbeidsområdet</sys:String>

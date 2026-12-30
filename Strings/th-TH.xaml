@@ -808,6 +808,10 @@
     <sys:String x:Key="Str_Card_New">ใหม่</sys:String>
     <sys:String x:Key="Str_Topology_Order">ลำดับ</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">แถบด้านข้าง</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">ขนาด&#8203;ไอคอน&#8203;ใน&#8203;แถบด้านข้าง</sys:String>
+    <sys:String x:Key="Str_Rail_Small">เล็ก</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">ปานกลาง</sys:String>
+    <sys:String x:Key="Str_Rail_Large">ใหญ่</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">ซ่อน&#8203;แถบ&#8203;ไอคอน&#8203;อัตโนมัติ</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">ด้าน</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">แท็บ&#8203;พื้นที่&#8203;ทำงาน</sys:String>

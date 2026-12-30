@@ -172,10 +172,10 @@
 <Button x:Name="FilterToggleButton" Style="{StaticResource BareButton}" FontFamily="Segoe MDL2 Assets" Content="&#xE71C;" Width="26" Height="26" Padding="0" Margin="0,2,6,2" Click="FilterToggle_Click">
 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_FilterPlaceholder}"/><Run Text=" (Ctrl+Shift+F)"/></TextBlock></Button.ToolTip>
 </Button>
-                    <Border x:Name="FilterBox" Margin="0,2,6,2" Width="150" MaxWidth="150" Visibility="Collapsed" Height="26" VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                    <controls:CutFace x:Name="FilterBox" Margin="0,2,6,2" Width="150" MaxWidth="150" Visibility="Collapsed" Height="26" VerticalAlignment="Center" HorizontalAlignment="Stretch"
                             Background="{DynamicResource TextFieldBrush}" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
-                        <Border.Style>
-                            <Style TargetType="Border">
+                        <controls:CutFace.Style>
+                            <Style TargetType="controls:CutFace">
                                 <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
                                 <Style.Triggers>
 
@@ -187,7 +187,7 @@
                                     </Trigger>
                                 </Style.Triggers>
                             </Style>
-                        </Border.Style>
+                        </controls:CutFace.Style>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -216,7 +216,7 @@
                                 <Border Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource InputBevel2DarkThickness}"/>
                             </Grid>
                         </Grid>
-                    </Border>
+                    </controls:CutFace>
                     <TextBlock x:Name="DeviceCount"
                                Text="" TextTrimming="CharacterEllipsis" MaxWidth="180"
                                Foreground="{DynamicResource MutedTextBrush}"
@@ -229,10 +229,7 @@
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Grid>
-                                    <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                                    <!-- Grain over the hover fill, under the glyph, as on menu rows and card tiles. -->
-                                    <Border x:Name="ExportGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                            Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                    <controls:CutFace x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                                     <Border x:Name="raisedLight" IsHitTestVisible="False"
                                             BorderBrush="{DynamicResource FrameOuterLightBrush}"
                                             BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
@@ -246,13 +243,17 @@
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                                        <Setter TargetName="ExportGrain" Property="Visibility" Value="Visible"/>
-                                        <Setter TargetName="ico" Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                        <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                                        <Setter TargetName="bg" Property="Lifted" Value="True"/>
+                                        <Setter TargetName="ico" Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
                                     </Trigger>
                                     <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="bg" Property="Lifted" Value="False"/>
                                         <Setter Property="Opacity" Value="0.4"/>
                                     </Trigger>
                                     <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                                        <Setter TargetName="bg" Property="Lifted" Value="False"/>
                                         <Setter TargetName="raisedLight" Property="BorderBrush" Value="{DynamicResource FrameOuterDarkBrush}"/>
                                         <Setter TargetName="raisedLight" Property="BorderThickness" Value="{DynamicResource FrameOuterLightThickness}"/>
                                         <Setter TargetName="raisedDark" Property="BorderBrush" Value="{DynamicResource FrameOuterLightBrush}"/>
@@ -394,7 +395,7 @@
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 SnapsToDevicePixels="True"/>
-                                        <!-- Film grain over the header face and its hover fill, inside the header line, under the label. -->
+                                        <!-- Film grain over the header band, inside its line, under the label. A header under the pointer is a button and has none. -->
                                         <Border x:Name="HeaderGrain" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
                                                 Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                         <Border BorderBrush="Transparent"
@@ -445,9 +446,9 @@
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                                <Setter TargetName="HeaderGrain" Property="Visibility" Value="Collapsed"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
-                                            <!-- RowSelectedBrush is see-through on several themes; no grain over it, so it never doubles. -->
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
                                                 <Setter TargetName="HeaderGrain" Property="Visibility" Value="Collapsed"/>

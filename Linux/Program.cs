@@ -114,6 +114,7 @@ public partial class App : Application
         LayoutDirection.Install();
         Mark("styles and strings");
         FilmGrain.Initialize();
+        KillerScan.Shell.RailSizes.Init();
         GrainTexture.Publish();
         // Linux desktops give no contrast palette, so while the desktop asks for high contrast the app shows Black with
         // no grain and saves neither, and goes back to the saved theme the moment it stops asking.

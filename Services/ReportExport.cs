@@ -177,15 +177,15 @@ namespace KillerScan.Services
             sb.AppendLine(".themesw button{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0;outline:none;transition:transform .1s}");
             sb.AppendLine(".themesw button:hover{transform:scale(1.15)}.themesw button.active{border-color:var(--text)}");
             sb.AppendLine(".meta{color:var(--muted);font-size:13px;margin:0 0 18px}.meta b{color:var(--text)}");
-            sb.AppendLine(".tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background-color:var(--pane);background-image:radial-gradient(rgba(255,255,255,.035) .65px,transparent .75px);background-size:3px 3px}");
+            sb.AppendLine(".tablewrap{overflow-x:auto;border:1px solid var(--border);background-color:var(--pane);background-image:radial-gradient(rgba(255,255,255,.035) .65px,transparent .75px);background-size:3px 3px}");
             // The shadow sits on a frame around the table, so a theme can clip the table itself without losing it.
-            sb.AppendLine(".tableframe{border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.45)}html.theme-se98 .tableframe{border-radius:0;box-shadow:none}");
-            sb.AppendLine("html.theme-se98 .tablewrap{border-radius:0;border-color:#000;background-image:linear-gradient(45deg,#f2f2f2 25%,transparent 25%,transparent 75%,#f2f2f2 75%),linear-gradient(45deg,#f2f2f2 25%,#fff 25%,#fff 75%,#f2f2f2 75%);background-position:0 0,1px 1px;background-size:2px 2px}");
+            sb.AppendLine(".tableframe{box-shadow:0 10px 30px rgba(0,0,0,.45)}html.theme-se98 .tableframe{box-shadow:none}");
+            sb.AppendLine("html.theme-se98 .tablewrap{border-color:#000;background-image:linear-gradient(45deg,#f2f2f2 25%,transparent 25%,transparent 75%,#f2f2f2 75%),linear-gradient(45deg,#f2f2f2 25%,#fff 25%,#fff 75%,#f2f2f2 75%);background-position:0 0,1px 1px;background-size:2px 2px}");
             sb.AppendLine("table{border-collapse:collapse;width:100%;min-width:760px}");
             sb.AppendLine("th{background:var(--surface);color:var(--muted);text-align:left;padding:10px 14px;font-size:12px;font-weight:600;font-family:Consolas,monospace;letter-spacing:.3px;position:sticky;top:0;white-space:nowrap;cursor:pointer;user-select:none}");
             sb.AppendLine("th:hover{color:var(--text)}th .arrow{display:inline-block;width:10px;font-size:10px;opacity:.7}");
             sb.AppendLine(".sortbtn{background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;white-space:nowrap;cursor:pointer}");
-            sb.AppendLine(".sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}");
+            sb.AppendLine(".sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}");
             sb.AppendLine("td{border-top:1px solid var(--border);padding:9px 14px;font-size:13px;white-space:nowrap}");
             sb.AppendLine("td.vendor{white-space:normal}tbody tr:hover td{background:var(--hover)}");
             // Addresses and port lists keep their left-to-right order inside a right-to-left table.

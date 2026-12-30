@@ -766,6 +766,10 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Card_New">Nové</sys:String>
     <sys:String x:Key="Str_Topology_Order">Pořadí</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Postranní panel</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Velikost ikon postranního panelu</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Malé</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Střední</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Velké</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Automaticky skrývat ikony</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Strana</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Karty pracovní plochy</sys:String>

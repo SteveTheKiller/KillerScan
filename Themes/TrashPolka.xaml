@@ -99,10 +99,10 @@
 
     <!-- Dark's rounded corners -->
     <CornerRadius x:Key="WindowCornerRadius">7</CornerRadius>
-    <CornerRadius x:Key="PanelCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="PanelCornerRadius">2</CornerRadius>
     <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
     <CornerRadius x:Key="SmallCornerRadius">3</CornerRadius>
-    <CornerRadius x:Key="FlyoutCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="FlyoutCornerRadius">2</CornerRadius>
     <CornerRadius x:Key="AccentSwatchCornerRadius">9</CornerRadius>
 
     <SolidColorBrush x:Key="TitleBarBrush"       Color="#000000" po:Freeze="True"/>

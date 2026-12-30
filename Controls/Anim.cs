@@ -52,6 +52,9 @@ namespace KillerScan.Controls
         /// <summary>A part sliding in over or beside the page: the hidden rail, a split pane (SlideEase).</summary>
         public const int SlideMs = 160;
 
+        /// <summary>The piece of a switch sliding to another choice (SlideSwitch.cs, SlideEase).</summary>
+        public const int SwitchMs = 200;
+
         /// <summary>One theme or accent fading into the next.</summary>
         public const int ThemeMs = 180;
 

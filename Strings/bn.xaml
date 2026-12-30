@@ -768,6 +768,10 @@
     <sys:String x:Key="Str_Card_New">নতুন</sys:String>
     <sys:String x:Key="Str_Topology_Order">ক্রম</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">সাইডবার</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">সাইডবারের আইকনের আকার</sys:String>
+    <sys:String x:Key="Str_Rail_Small">ছোট</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">মাঝারি</sys:String>
+    <sys:String x:Key="Str_Rail_Large">বড়</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">আইকন আপনাআপনি লুকান</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">পাশ</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">ওয়ার্কস্পেস ট্যাব</sys:String>

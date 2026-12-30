@@ -84,6 +84,10 @@ namespace KillerScan.Shell
             ("Alt + Shift + Down", "Str_Layout_TabsBottom", "Views"),
             ("Alt + Shift + Left", "Str_Sidebar_Left",      "Views"),
             ("Alt + Shift + Right", "Str_Sidebar_Right",    "Views"),
+            // The size of the icons beside the results, one step up or down and back to Medium (RailSizes.cs).
+            ("Alt + Shift + +",  "Str_Rail_Large",          "Views"),
+            ("Alt + Shift + -",  "Str_Rail_Small",          "Views"),
+            ("Alt + Shift + 0",  "Str_Rail_Medium",         "Views"),
 
             ("Ctrl + Shift + +", "Str_Sc_AppBigger",        "App"),
             ("Ctrl + Shift + -", "Str_Sc_AppSmaller",       "App"),
@@ -240,6 +244,13 @@ namespace KillerScan.Shell
                 if (!e.IsRepeat) SidebarSideShortcut(Services.MirroredKeys.Logical(key, FlowDirection) == Key.Right);
                 e.Handled = true; return;
             }
+            // Alt+Shift+Plus, Minus and 0 size the icons beside the results. The number pad's 0 arrives without Shift, which HandleKey knows.
+            if (RailSizes.SizeFor(key, modifiers) is { } icons)
+            {
+                if (!e.IsRepeat) RailSizes.Choose(icons);
+                e.Handled = true; return;
+            }
+            if (RailSizes.HandleKey(e)) return;
             if (alt && shift && !ctrl && key == Key.G)
             {
                 if (!e.IsRepeat) ToggleFilmGrain();
@@ -451,6 +462,7 @@ namespace KillerScan.Shell
             string? scope = descriptionKey.StartsWith("Str_Term_", StringComparison.Ordinal) ? "Str_Workspace_Terminal"
                 : descriptionKey.StartsWith("Str_Services_Copy", StringComparison.Ordinal) ? "Str_Services_Title"
                 : descriptionKey.StartsWith("Str_Watch_", StringComparison.Ordinal) || descriptionKey == "Str_Diag_Refresh" ? "Str_View_KeepAlive"
+                : descriptionKey.StartsWith("Str_Rail_", StringComparison.Ordinal) ? "Str_KS_RailSize"
                 : descriptionKey is "Str_History_CopyDetails" or "Str_History_ToggleView" ? "Str_History_Title" : null;
             return scope == null ? Loc(descriptionKey) : Loc(scope) + ": " + Loc(descriptionKey);
         }

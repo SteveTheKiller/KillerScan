@@ -757,6 +757,7 @@ public static class PropertyRegistration
             var property = Make(name, owner, meta);
             // A style can't compare a value held as an object, so the drop-down's style looks for this class (wpf2ava.py).
             if (name == "OpensUp") property.Changed.AddClassHandler<StyledElement>((e, c) => e.Classes.Set("opens-up", c.NewValue is true));
+            if (name == "TileOn") property.Changed.AddClassHandler<StyledElement>((e, c) => e.Classes.Set("tile-on", c.NewValue is true));
             return property;
         }
         public static DependencyPropertyKey RegisterReadOnly(string name, Type type, Type owner, PropertyMetadata? meta = null) => new(Make(name, owner, meta));

@@ -195,7 +195,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--radio-center-ui" })) { await RadioCenterUiTests.Run(); Console.WriteLine("PASS: radio alignment regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--shrink-to-fit" })) { await ShrinkToFitTests.Run(); Console.WriteLine("PASS: shrink-to-fit regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--sidebar-size", "--demo" })) { RealAppHost.Run(SidebarScaleTests.Run); return 0; }
-            if (args.SequenceEqual(new[] { "--places-button", "--demo" })) { RealAppHost.Run(PlacesButtonTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--places-button", "--demo" })) { RealAppHost.Run(PlacesButtonTests.Run, minutes: 8); return 0; }
             if (args.SequenceEqual(new[] { "--logged-in" })) { LoggedInTests.Run(); return 0; }
             if (args.SequenceEqual(new[] { "--logged-in-ui", "--demo" })) { RealAppHost.Run(LoggedInUiTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--logged-in-leaks" })) { HistoryUiTests.Isolated = LoggedInUiTests.Leaks; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

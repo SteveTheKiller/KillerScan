@@ -152,7 +152,8 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// Round only when the window is genuinely floating. Maximized is the easy half; SNAPPED is
+        /// The window is square in every theme. Only a Windows contrast theme gets Windows' own corner, and
+        /// only when the window is genuinely floating. Maximized is the easy half; SNAPPED is
         /// the one that got missed, because a snapped window is still WindowState.Normal - Windows
         /// resizes it and never raises a state change - so OnStateChanged alone left a half-screen
         /// window with rounded corners against the screen edge. Driven from WM_WINDOWPOSCHANGED as
@@ -163,12 +164,9 @@ namespace KillerScan.Shell
         private void SyncWindowCorners()
         {
             bool snapped = Controls.DwmChrome.IsSnapped(this, out bool fillsScreen);
-            ApplyWindowCorners(rounded: WindowState == WindowState.Normal
-                                        && !snapped
-                                        // 98SE squares even a floating window. Windows 98 had no
-                                        // rounded windows, and the DWM corner preference is the one
-                                        // rounding a palette cannot reach - WindowCornerRadius only
-                                        // governs what WPF draws inside the frame.
+            // Windows rounds a window by itself unless it is told not to, and a palette can't reach that:
+            // WindowCornerRadius only governs what WPF draws inside the frame.
+            ApplyWindowCorners(rounded: SystemParameters.HighContrast && WindowState == WindowState.Normal && !snapped
                                         && Services.ThemeManager.Current != Services.Theme.SE98);
             bool edge = Controls.DwmChrome.ShowsClientEdge(WindowState == WindowState.Maximized, snapped, fillsScreen, floatingEdge: true);
             if (WindowFrame == null || _edgeShown == edge) return;

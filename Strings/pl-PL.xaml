@@ -753,6 +753,10 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Card_New">Nowe</sys:String>
     <sys:String x:Key="Str_Topology_Order">Kolejność</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Pasek boczny</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Rozmiar ikon na pasku bocznym</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Małe</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Średnie</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Duże</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Automatycznie ukrywaj ikony</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Strona</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Karty obszaru roboczego</sys:String>

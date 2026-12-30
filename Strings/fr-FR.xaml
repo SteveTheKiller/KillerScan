@@ -768,6 +768,10 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Card_New">Nouveau</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordre</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Panneau latéral</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Taille des icônes du panneau latéral</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Petite</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Moyenne</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Grande</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Masquer automatiquement les icônes</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Côté</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Onglets de l'espace de travail</sys:String>

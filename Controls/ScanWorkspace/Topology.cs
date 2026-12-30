@@ -136,6 +136,7 @@ namespace KillerScan.Controls
                 _topologyCardSize = slot;
                 BuildTopology();
             }
+            CutTopologyCards();
             RouteTopologyLinks();
             FitTopologyCanvas();
             if (!_topologyViewSet) FitTopologyToView();
@@ -480,7 +481,7 @@ namespace KillerScan.Controls
                 HorizontalAlignment = HorizontalAlignment.Center
             };
             detailBlock.SetResourceReference(TextBlock.ForegroundProperty, "TopologyNodeTextBrush");
-            detailBlock.Opacity = 0.78;
+            detailBlock.Opacity = TopologyNode.DetailOpacity;
 
             var stack = new StackPanel();
             stack.Children.Add(titleBlock);
@@ -509,6 +510,7 @@ namespace KillerScan.Controls
                 border.MouseEnter += TopologyNode_MouseEnter;
                 border.MouseLeave += TopologyNode_MouseLeave;
             }
+            else border.ShowGrain();
 
             Panel.SetZIndex(border, 2);
             TopologyCanvas.Children.Add(border);
@@ -687,26 +689,37 @@ namespace KillerScan.Controls
 
         private static void TopologyNode_MouseEnter(object sender, MouseEventArgs e)
         {
-            if (sender is not Border border) return;
-            border.SetResourceReference(Border.BackgroundProperty, "TopologyNodeHoverBrush");
-            // The hover fill is a solid accent on some themes, navy on 98SE, so the label has to
-            // move with it. Themes that hover with a subtle tint set the same brush for both and
-            // nothing appears to change.
-            SetNodeText(border, "TopologyNodeHoverTextBrush");
+            if (sender is TopologyNode node) node.Pointed = true;
         }
 
         private static void TopologyNode_MouseLeave(object sender, MouseEventArgs e)
         {
-            if (sender is not Border border) return;
-            border.SetResourceReference(Border.BackgroundProperty, "TopologyNodeBrush");
-            SetNodeText(border, "TopologyNodeTextBrush");
+            if (sender is TopologyNode node) node.Pointed = false;
         }
 
-        private static void SetNodeText(Border border, string key)
+        private readonly Dictionary<string, int> _topologyShapes = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Gives every card one of the kit's five cuts. It goes by the card's address, and by its neighbors' where two in a row
+        /// would look alike. A card keeps the one it got, also after another scan, a move or a zoom.
+        /// </summary>
+        private void CutTopologyCards()
         {
-            if (border.Child is not StackPanel stack) return;
-            foreach (var block in stack.Children.OfType<TextBlock>())
-                block.SetResourceReference(TextBlock.ForegroundProperty, key);
+            const int Shapes = 5;
+            string Key(TopologyNode card) => (card.Tag as NetworkDevice)?.IpAddress ?? card.AccentKey;
+            int Known(TopologyNode? card) => card != null && _topologyShapes.TryGetValue(Key(card), out int shape) ? shape : -1;
+            var cards = TopologyCanvas.Children.OfType<TopologyNode>().ToList();
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (Known(cards[i]) < 0)
+                {
+                    int shape = Key(cards[i]).Aggregate(0, (sum, letter) => (sum * 31 + letter) & 0xFFFFFF) % Shapes;
+                    int before = Known(cards.ElementAtOrDefault(i - 1)), after = Known(cards.ElementAtOrDefault(i + 1));
+                    while (shape == before || shape == after) shape = (shape + 1) % Shapes;
+                    _topologyShapes[Key(cards[i])] = shape;
+                }
+                cards[i].Shape = Known(cards[i]);
+            }
         }
 
         private static string DeviceBrush(string type) => type switch

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -166,46 +168,52 @@ namespace KillerScan.Controls
                 double w = node.Width, h = node.Height;
                 if (double.IsNaN(w) || double.IsNaN(h)) continue;
 
-                // The same smoked card as on screen (TopologyNode): a view tab's corners, one pane border
-                // line all the way round, and the bottom edge lit 2px in the type's colour, fading out
-                // toward both sides. Nothing along the top.
-                double corner = node is TopologyNode card ? card.Corner(h) : 0;
-                bool pill = corner > 0;
-                const double inset = 0.5;
-                string id = "strip" + (++nodeIndex).ToString(ci);
+                string id = "card" + (++nodeIndex).ToString(ci);
                 string strip = Hex((node as TopologyNode)?.StripBrush, "#808080");
-                // User-space units: the strip is a flat line, whose zero-height box would leave a
-                // box-unit gradient unpainted.
-                svg.Append("  <g>\n    <defs><linearGradient id=\"").Append(id)
-                   .Append("\" gradientUnits=\"userSpaceOnUse\" x1=\"").Append(x.ToString("0.##", ci))
-                   .Append("\" y1=\"0\" x2=\"").Append((x + w).ToString("0.##", ci)).Append("\" y2=\"0\">")
-                   .Append("<stop offset=\"0\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
-                   .Append("<stop offset=\"0.3\" stop-color=\"").Append(strip).Append("\"/>")
-                   .Append("<stop offset=\"0.7\" stop-color=\"").Append(strip).Append("\"/>")
-                   .Append("<stop offset=\"1\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
-                   .Append("</linearGradient>")
-                   .Append("<clipPath id=\"").Append(id).Append("c\"><rect x=\"").Append(x.ToString("0.##", ci))
-                   .Append("\" y=\"").Append(y.ToString("0.##", ci)).Append("\" width=\"").Append(w.ToString("0.##", ci))
-                   .Append("\" height=\"").Append(h.ToString("0.##", ci)).Append("\" rx=\"").Append(corner.ToString("0.##", ci))
-                   .Append("\"/></clipPath></defs>\n");
-                svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
-                   .Append("\" y=\"").Append(y.ToString("0.##", ci))
-                   .Append("\" width=\"").Append(w.ToString("0.##", ci))
-                   .Append("\" height=\"").Append(h.ToString("0.##", ci))
-                   .Append("\" rx=\"").Append(corner.ToString("0.##", ci)).Append("\" fill=\"").Append(Hex(node.Background, "#101010"))
-                   .Append("\" fill-opacity=\"").Append(pill ? "0.85" : "1").Append("\"/>\n");
-                svg.Append("    <rect x=\"").Append((x + inset).ToString("0.##", ci))
-                   .Append("\" y=\"").Append((y + inset).ToString("0.##", ci))
-                   .Append("\" width=\"").Append((w - 2 * inset).ToString("0.##", ci))
-                   .Append("\" height=\"").Append((h - 2 * inset).ToString("0.##", ci))
-                   .Append("\" rx=\"").Append(Math.Max(0, corner - inset).ToString("0.##", ci))
-                   .Append("\" fill=\"none\" stroke=\"").Append(Hex(node.BorderBrush, "#404040"))
-                   .Append("\" stroke-width=\"1\"/>\n");
-                svg.Append("    <line x1=\"").Append(x.ToString("0.##", ci))
-                   .Append("\" y1=\"").Append((y + h - 1).ToString("0.##", ci))
-                   .Append("\" x2=\"").Append((x + w).ToString("0.##", ci))
-                   .Append("\" y2=\"").Append((y + h - 1).ToString("0.##", ci))
-                   .Append("\" stroke=\"url(#").Append(id).Append(")\" stroke-width=\"2\" clip-path=\"url(#").Append(id).Append("c)\"/>\n");
+                svg.Append("  <g>\n");
+                if (node is TopologyNode card && card.Piece(w, h) is { } piece)
+                {
+                    // The same cut card as on screen (TopologyNode): its fill, the sheen, one line all the way round and the
+                    // strip along its foot in the type's colour.
+                    string Corners(IEnumerable<Point> points) =>
+                        string.Join(" ", points.Select(p => (x + p.X).ToString("0.##", ci) + "," + (y + p.Y).ToString("0.##", ci)));
+                    void Polygon(IEnumerable<Point> points, string fill, string line = "")
+                        => svg.Append("    <polygon points=\"").Append(Corners(points)).Append("\" fill=\"").Append(fill).Append('"').Append(line).Append("/>\n");
+                    Polygon(piece, SvgFill(svg, card.Fill, id, y, h, "#101010"));
+                    if (!card.Selected) Polygon(piece, SvgFill(svg, TopologyNode.Sheen, id + "s", y, h, "none"));
+                    Polygon(CutFace.Inside(piece, 0.5), "none", " stroke=\"" + Hex(card.BorderBrush, "#404040") + "\" stroke-width=\"1\"");
+                    Polygon(TopologyNode.Foot(piece), strip);
+                }
+                else
+                {
+                    // A square card, whose strip fades out toward both sides. User-space units: the strip is a flat line, whose
+                    // zero-height box would leave a box-unit gradient unpainted.
+                    const double inset = 0.5;
+                    svg.Append("    <defs><linearGradient id=\"").Append(id)
+                       .Append("\" gradientUnits=\"userSpaceOnUse\" x1=\"").Append(x.ToString("0.##", ci))
+                       .Append("\" y1=\"0\" x2=\"").Append((x + w).ToString("0.##", ci)).Append("\" y2=\"0\">")
+                       .Append("<stop offset=\"0\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
+                       .Append("<stop offset=\"0.3\" stop-color=\"").Append(strip).Append("\"/>")
+                       .Append("<stop offset=\"0.7\" stop-color=\"").Append(strip).Append("\"/>")
+                       .Append("<stop offset=\"1\" stop-color=\"").Append(strip).Append("\" stop-opacity=\"0\"/>")
+                       .Append("</linearGradient></defs>\n");
+                    svg.Append("    <rect x=\"").Append(x.ToString("0.##", ci))
+                       .Append("\" y=\"").Append(y.ToString("0.##", ci))
+                       .Append("\" width=\"").Append(w.ToString("0.##", ci))
+                       .Append("\" height=\"").Append(h.ToString("0.##", ci))
+                       .Append("\" fill=\"").Append(Hex(node.Background, "#101010")).Append("\"/>\n");
+                    svg.Append("    <rect x=\"").Append((x + inset).ToString("0.##", ci))
+                       .Append("\" y=\"").Append((y + inset).ToString("0.##", ci))
+                       .Append("\" width=\"").Append((w - 2 * inset).ToString("0.##", ci))
+                       .Append("\" height=\"").Append((h - 2 * inset).ToString("0.##", ci))
+                       .Append("\" fill=\"none\" stroke=\"").Append(Hex(node.BorderBrush, "#404040"))
+                       .Append("\" stroke-width=\"1\"/>\n");
+                    svg.Append("    <line x1=\"").Append(x.ToString("0.##", ci))
+                       .Append("\" y1=\"").Append((y + h - 1).ToString("0.##", ci))
+                       .Append("\" x2=\"").Append((x + w).ToString("0.##", ci))
+                       .Append("\" y2=\"").Append((y + h - 1).ToString("0.##", ci))
+                       .Append("\" stroke=\"url(#").Append(id).Append(")\" stroke-width=\"2\"/>\n");
+                }
 
                 if (node.Child is StackPanel stack)
                 {
@@ -235,6 +243,21 @@ namespace KillerScan.Controls
                  + "  body { margin: 0; background: " + pane + "; display: flex; justify-content: center; }\n"
                  + "  svg { max-width: 100%; height: auto; }\n"
                  + "</style>\n</head>\n<body>\n" + svg + "\n</body>\n</html>\n";
+        }
+
+        /// <summary>What fills a card in the SVG: a plain color, or a gradient from its top to its foot, which it writes first.</summary>
+        private static string SvgFill(StringBuilder svg, Brush? brush, string id, double top, double height, string fallback)
+        {
+            if (brush is not LinearGradientBrush gradient || gradient.GradientStops.Count == 0) return Hex(brush, fallback);
+            var ci = CultureInfo.InvariantCulture;
+            svg.Append("    <defs><linearGradient id=\"").Append(id).Append("\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"")
+               .Append(top.ToString("0.##", ci)).Append("\" x2=\"0\" y2=\"").Append((top + height).ToString("0.##", ci)).Append("\">");
+            foreach (var stop in gradient.GradientStops)
+                svg.Append("<stop offset=\"").Append(stop.Offset.ToString("0.##", ci))
+                   .Append("\" stop-color=\"").Append($"#{stop.Color.R:X2}{stop.Color.G:X2}{stop.Color.B:X2}")
+                   .Append("\" stop-opacity=\"").Append((stop.Color.A / 255.0).ToString("0.##", ci)).Append("\"/>");
+            svg.Append("</linearGradient></defs>\n");
+            return "url(#" + id + ")";
         }
 
         /// <summary>A brush as #rrggbb, or the fallback when it stands for no one color. 98SE's white pane does, with

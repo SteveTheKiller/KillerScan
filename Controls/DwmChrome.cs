@@ -24,6 +24,7 @@ namespace KillerScan.Controls
 
         private const int DWMWCP_DONOTROUND = 1;
         private const int DWMWCP_ROUND = 2;
+        private const int DWMWCP_ROUNDSMALL = 3;
         private static readonly DependencyProperty ThemeBorderRefreshProperty = DependencyProperty.RegisterAttached(
             "ThemeBorderRefresh", typeof(Action), typeof(DwmChrome), new PropertyMetadata(null));
 
@@ -51,7 +52,7 @@ namespace KillerScan.Controls
             };
         }
 
-        /// <summary>Rounds or squares a window's corners. Square when maximized, so it sits flush
+        /// <summary>Gives a window Windows' small round corner, or squares it. A contrast theme keeps the large one. Square when maximized, so it sits flush
         /// to the screen edges. Returns true when DWM accepted the preference, so a caller can tell
         /// whether the system draws the edge (Windows 11) or the window must draw its own; callers
         /// that do not care ignore the result.</summary>
@@ -61,7 +62,7 @@ namespace KillerScan.Controls
             {
                 var hwnd = new WindowInteropHelper(w).Handle;
                 if (hwnd == IntPtr.Zero) return false;
-                int pref = rounded ? DWMWCP_ROUND : DWMWCP_DONOTROUND;
+                int pref = !rounded ? DWMWCP_DONOTROUND : SystemParameters.HighContrast ? DWMWCP_ROUND : DWMWCP_ROUNDSMALL;
                 return DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int)) == 0;
             }
             catch { return false; /* pre-Win11: attribute unsupported */ }

@@ -12,10 +12,10 @@ using System.Windows.Media;
 namespace KillerFamily.Theming
 {
     /// <summary>
-    /// A heading on a highlighter stroke. Set Marker.Enabled on a TextBlock: the stroke is there while the theme names a
-    /// HeadingMarkerBrush, as Light and Trash Polka do, and nothing changes in any other theme or in High Contrast. The
-    /// letters on it get the theme's HeadingMarkerTextBrush where it names one. A wordmark needs nothing set: Bevel finds
-    /// it by its first word. Marker.Word marks the run a stroke stands behind by hand.
+    /// A heading on a marker stroke. Set Marker.Enabled on a TextBlock and it has the open tab's stroke, in the theme's
+    /// TabMarkerBrush with letters in TabMarkerTextBrush, in every theme but 98SE and High Contrast. An app's name has
+    /// a stroke of its own in the same themes, in HeadingMarkerBrush with letters in HeadingMarkerTextBrush (InkTheme gives both). A wordmark needs nothing set: Bevel finds it by its first word. Marker.Word marks the run a stroke
+    /// stands behind by hand, and Marker.Key says whose name a text is.
     /// </summary>
     public static class Marker
     {
@@ -54,6 +54,7 @@ namespace KillerFamily.Theming
             internal string Drawn = "";
             internal double[]? Look;
             internal bool Busy;
+            internal string Ink = "";
             internal DependencyObject? Letters;
         }
 
@@ -66,7 +67,12 @@ namespace KillerFamily.Theming
 
         /// <summary>True for text whose letters stay flat: all of it on an ink theme, and a heading that has a stroke.</summary>
         internal static bool Flat(DependencyObject element) => ThemeHasInk()
-            || GetEnabled(element) && !SystemParameters.HighContrast && Application.Current?.TryFindResource("HeadingMarkerBrush") is SolidColorBrush;
+            || GetEnabled(element) && !SystemParameters.HighContrast && Application.Current?.TryFindResource(Ink(element as TextBlock)) is SolidColorBrush;
+
+        /// <summary>A name, with a stroke of its own.</summary>
+        private static bool Named(TextBlock? text) => text != null && (GetKey(text) != null || Runs(text.Inlines).Any(GetWord));
+
+        private static string Ink(TextBlock? text) => Named(text) ? "HeadingMarkerBrush" : "TabMarkerBrush";
 
         /// <summary>Puts an app's name on its stroke: "Killer" or "The", then the word in the accent.</summary>
         internal static void FindWordmark(TextBlock text)
@@ -102,7 +108,7 @@ namespace KillerFamily.Theming
                 text.Loaded += Changed;
                 text.SizeChanged += Changed;
                 text.SetBinding(WordsProperty, new Binding(nameof(TextBlock.Text)) { RelativeSource = RelativeSource.Self });
-                text.SetResourceReference(InkProperty, "HeadingMarkerBrush");
+                Update(text);
                 return;
             }
             Clear(text);
@@ -143,7 +149,7 @@ namespace KillerFamily.Theming
         /// under it and comes back with the stroke gone.</summary>
         private static void Letter(TextBlock text, Stroke stroke)
         {
-            if (!(text.TryFindResource("HeadingMarkerTextBrush") is Brush letters)) { Unletter(stroke); return; }
+            if (!(text.TryFindResource(Named(text) ? "HeadingMarkerTextBrush" : "TabMarkerTextBrush") is Brush letters)) { Unletter(stroke); return; }
             DependencyObject on = Runs(text.Inlines).FirstOrDefault(GetWord) as DependencyObject ?? text;
             if (!ReferenceEquals(on.GetValue(TextElement.ForegroundProperty), letters)) on.SetCurrentValue(TextElement.ForegroundProperty, letters);
             stroke.Letters = on;
@@ -155,6 +161,9 @@ namespace KillerFamily.Theming
             stroke.Busy = true;
             try
             {
+                // Its words can be marked as a name after the stroke was asked for.
+                string from = Ink(text);
+                if (stroke.Ink != from) { stroke.Ink = from; text.SetResourceReference(InkProperty, from); }
                 if (SystemParameters.HighContrast || !(text.GetValue(InkProperty) is SolidColorBrush ink)) Clear(text);
                 else if (text.IsLoaded && text.ActualWidth > 0) { Draw(text, stroke, ink.Color); Letter(text, stroke); }
             }
@@ -167,7 +176,8 @@ namespace KillerFamily.Theming
             var word = Runs(text.Inlines).FirstOrDefault(GetWord);
             double size = word?.FontSize ?? text.FontSize;
             double fray = MarkerStroke.Fray(size);
-            var reach = MarkerStroke.Reach(word == null ? size * 1.25 : size * 0.95, fray);
+            bool heading = !Named(text);
+            var reach = heading ? MarkerStroke.HeadingReach(size) : MarkerStroke.Reach(word == null ? size * 1.25 : size * 0.95, fray);
             // A wordmark reads from the left everywhere, and a right-to-left box counts from its right edge.
             bool turned = word != null && text.FlowDirection == FlowDirection.RightToLeft;
             double past = Math.Ceiling(MarkerStroke.WordPast(size));
@@ -203,7 +213,8 @@ namespace KillerFamily.Theming
                     Rect line = lines[i];
                     double x = turned ? line.Right : line.X - room.Left, way = turned ? -1 : 1, y = line.Y - room.Top;
                     double high = line.Height + room.Top + room.Bottom;
-                    foreach (double[] p in word == null ? MarkerStroke.Shapes(line.Width + room.Left + room.Right, high, key, fray)
+                    foreach (double[] p in heading ? MarkerStroke.Behind(line.Width + room.Left + room.Right, high, key)
+                        : word == null ? MarkerStroke.Shapes(line.Width + room.Left + room.Right, high, key, fray)
                         : MarkerStroke.Wordmark(line.Width, high, size, key))
                     {
                         pen.BeginFigure(new Point(x + way * p[0], y + p[1]), true, true);
@@ -314,8 +325,23 @@ namespace KillerFamily.Theming
         public MarkerBack()
         {
             IsHitTestVisible = false;
-            SetResourceReference(InkProperty, "MarkerBrush");
+            SetResourceReference(InkProperty, "TabMarkerBrush");
+            // The tab around it can get another cut or size without this one being drawn again.
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; };
+            Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
         }
+
+        private Point[]? _tab;
+        private double _wide, _high;
+
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            if (!IsVisible || Wide() == _wide && ActualHeight == _high && Alike(KillerScan.Controls.CutTab.Around(this), _tab)) return;
+            InvalidateVisual();
+        }
+
+        private static bool Alike(Point[]? a, Point[]? b) => a is null || b is null ? a is null && b is null
+            : a.Length == b.Length && a.Zip(b, (one, other) => (one - other).Length < 0.01).All(same => same);
 
         /// <summary>A short name in a wide tab gets a short stroke. The four units are room for the right end's strands.</summary>
         private double Wide()
@@ -328,13 +354,18 @@ namespace KillerFamily.Theming
 
         protected override void OnRender(DrawingContext context)
         {
+            (_wide, _high, _tab) = (Wide(), ActualHeight, KillerScan.Controls.CutTab.Around(this));
             if (SystemParameters.HighContrast || !(Ink is SolidColorBrush ink) || ActualWidth < 24 || string.IsNullOrEmpty(Words)) return;
+            // In a cut tab it is as large as the tab has room for.
+            var room = new Rect(0, 0, _wide, _high);
+            if (_tab != null) room = KillerScan.Controls.CutTab.Fit(_tab, room, KillerScan.Controls.CutTab.Clear);
+            if (room.Width < 20 || room.Height < 6) return;
             var pieces = new StreamGeometry { FillRule = FillRule.Nonzero };
             using (var pen = pieces.Open())
-                foreach (double[] p in MarkerStroke.Behind(Wide(), ActualHeight, Words))
+                foreach (double[] p in MarkerStroke.Behind(room.Width, room.Height, Words))
                 {
-                    pen.BeginFigure(new Point(p[0], p[1]), true, true);
-                    for (int k = 2; k < p.Length; k += 2) pen.LineTo(new Point(p[k], p[k + 1]), false, false);
+                    pen.BeginFigure(new Point(room.X + p[0], room.Y + p[1]), true, true);
+                    for (int k = 2; k < p.Length; k += 2) pen.LineTo(new Point(room.X + p[k], room.Y + p[k + 1]), false, false);
                 }
             context.DrawGeometry(ink, null, pieces);
         }

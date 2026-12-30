@@ -427,8 +427,8 @@ namespace KillerScan.Services
             // corners one at a time from first/last-tab state, so it needs the number rather than
             // a ready-made CornerRadius - and it had the numbers as literals, which is why the
             // panes kept three rounded corners on 98SE no matter what the markup said.
-            SetIfAbsent("PaneCornerRadiusValue", 6.0);
-            SetIfAbsent("BarCornerRadiusValue", 5.0);
+            SetIfAbsent("PaneCornerRadiusValue", 2.0);
+            SetIfAbsent("BarCornerRadiusValue", 1.0);   // a bar in a pane lies inside the pane's line
             // The pane card and tab-strip insets: 4 from the window edge, the family gutter (was 8).
             SetIfAbsent("PaneOuterMargin", new Thickness(0, -1, 4, 0));
             SetIfAbsent("TabBarMargin", new Thickness(0, 0, 4, 0));
@@ -571,7 +571,7 @@ namespace KillerScan.Services
             // 98SE replaces both with raised Win98 bevels.
             SetIfAbsent("SearchCardBorderThickness", new Thickness(1));
             SetIfAbsent("ModeButtonBorderThickness", new Thickness(1));
-            SetIfAbsent("ModeButtonCornerRadius", new CornerRadius(4));
+            SetIfAbsent("ModeButtonCornerRadius", new CornerRadius(2));
             // The title-bar search glyph; 98SE's 16px caption buttons need it at caption size.
             SetIfAbsent("CaptionSearchGlyphSize", 13.0);
             SetIfAbsent("CaptionSearchMargin", new Thickness(0));
@@ -767,7 +767,7 @@ namespace KillerScan.Services
             Mirror("StorageBarMargin", "MonitorInfoMargin");
             // The toolbar overflow popup's corner and shadow (FilePane.xaml). Defaults are the
             // literals the markup carried, so the ordinary themes are unchanged; 98SE squares it.
-            SetIfAbsent("OverflowCornerRadius", new CornerRadius(4));
+            SetIfAbsent("OverflowCornerRadius", new CornerRadius(2));
             SetIfAbsent("OverflowShadowOpacity", 0.5);
             SetIfAbsent("MonitorTileListMargin", new Thickness(8, 0, 4, 8));
             // The Performance cards' standard 8px: 4 around each card, so 8 between any two, and
@@ -817,11 +817,12 @@ namespace KillerScan.Services
             // Every tab padding below carries 2px more on top and 2px less below than the band
             // needs, so the icon and title sit level in the tab: the art and Killer Sans both
             // ride high in their boxes. Same total height, and the same top in every state, so
-            // nothing jumps when a tab becomes active.
-            SetIfAbsent("TabFocusPadding",      new Thickness(1, 2, 4, 3));
-            SetIfAbsent("TabFocusFirstPadding", new Thickness(2, 2, 4, 3));
-            SetIfAbsent("TabFocusLastPadding",  new Thickness(1, 2, 5, 3));
-            SetIfAbsent("TabFocusOnlyPadding",  new Thickness(2, 2, 5, 3));
+            // nothing jumps when a tab becomes active. Another 3px on top and 2px below are for the
+            // slanted top and the marker stroke of a tab cut from paper (CutTab).
+            SetIfAbsent("TabFocusPadding",      new Thickness(1, 5, 4, 5));
+            SetIfAbsent("TabFocusFirstPadding", new Thickness(2, 5, 4, 5));
+            SetIfAbsent("TabFocusLastPadding",  new Thickness(1, 5, 5, 5));
+            SetIfAbsent("TabFocusOnlyPadding",  new Thickness(2, 5, 5, 5));
             Mirror("MonitorCellBrush", "MenuBackgroundBrush");
 
             // A terminal that overrides its BACKGROUND has to override its foreground and accent
@@ -938,9 +939,10 @@ namespace KillerScan.Services
             // trigger, which kept the slim-overlay squeeze on 98SE's 16px bar (the "too skinny"
             // tree scrollbar). 98SE states 0: a Win98 thumb fills its track.
             SetIfAbsent("ScrollThumbMarginH", new Thickness(0, 4, 0, 4));
-            // 3, the radius the thumb already had. 98SE states 0 - a Win98 thumb is square.
-            SetIfAbsent("ScrollThumbRadius", new CornerRadius(3));
-            SetIfAbsent("ChartCornerRadius", new CornerRadius(4));
+            // A thin bar has square ends: a scrollbar's thumb, a slider's groove, a progress bar.
+            SetIfAbsent("ScrollThumbRadius", new CornerRadius(0));
+            SetIfAbsent("ThinBarCornerRadius", new CornerRadius(0));
+            SetIfAbsent("ChartCornerRadius", new CornerRadius(2));
             // The 45-degree cut across a tab's top corners. 0 = no chamfer, and
             // TabChamferConverter returns a null Clip for 0, so the twelve rounded themes are not
             // clipped at all. Only a flat theme states a value.
@@ -949,7 +951,7 @@ namespace KillerScan.Services
             // supplies its compact horizontal inset and state-aligned vertical padding.
             // Pulls the X into the tab's right padding, leaving 8px from the glyph to the edge.
             SetIfAbsent("TabCloseMargin", new Thickness(4, -4, -4, 0));
-            SetIfAbsent("TabPadding", new Thickness(2, 3, 5, 3));   // 2px lower: see TabFocusPadding
+            SetIfAbsent("TabPadding", new Thickness(2, 6, 5, 5));   // see TabFocusPadding
             // No PageBevel* keys: the tab page reuses the PaneBevel* set the sidebar well already
             // uses, so the two recesses are the same four Borders and cannot drift apart. A
             // single-ring PageBevel* pair was tried on 2026-08-09 and rejected - a Win98 recess is
@@ -959,15 +961,16 @@ namespace KillerScan.Services
             // both so the strip is completely flat.
             SetIfAbsent("DetailsPaneBorderThickness", new Thickness(0, 1, 0, 0));
             SetIfAbsent("DetailsDividerWidth", 1.0);
-            // The tab's outer margin. Default is the literal it replaced; a flat theme opens a 2px
-            // gap on the right so both chamfered corners are visible against the band.
-            SetIfAbsent("TabMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabActiveMargin", new Thickness(0, 3, 0, 0));
-            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabActiveFirstMargin", new Thickness(0, 3, 0, 0));
-            SetIfAbsent("TabActiveLastMargin", new Thickness(0, 3, 0, 0));
-            SetIfAbsent("TabActiveOnlyMargin", new Thickness(0, 3, 0, 0));
+            // The tab's outer margin. The highest corner of a tab cut from paper touches what is above
+            // the row, so there is none on top. A flat theme opens a 2px gap on the right so both
+            // chamfered corners are visible against the band.
+            SetIfAbsent("TabMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabActiveMargin", new Thickness(0));
+            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabActiveFirstMargin", new Thickness(0));
+            SetIfAbsent("TabActiveLastMargin", new Thickness(0));
+            SetIfAbsent("TabActiveOnlyMargin", new Thickness(0));
             SetIfAbsent("TabActiveOuterOutlineMargin", new Thickness(0));
             SetIfAbsent("TabInactiveOuterOutlineMargin", new Thickness(0));
             // The retro outer outline's brush and thickness (FilePane.xaml, MainWindow.xaml drag
@@ -1000,6 +1003,8 @@ namespace KillerScan.Services
             SetIfAbsent("ComboButtonBrush", Transparent);
             SetIfAbsent("ComboButtonMinWidth", 0.0);
             SetIfAbsent("ComboChevMargin", new Thickness(5, 0, 0, 0));
+            // How far a cut row stands inside an open dropdown's list. 98SE's goes from edge to edge.
+            SetIfAbsent("ComboRowMargin", combined["UseDialogCaption"] is true ? new Thickness(0) : new Thickness(4, 0, 4, 0));
             SetIfAbsent("ComboChevGlyphMargin", new Thickness(0, 1, 0, 0));
             SetIfAbsent("ComboChevGlyph", "\uE70D");
             SetIfAbsent("ComboChevFont", new FontFamily("Segoe MDL2 Assets"));
@@ -1159,14 +1164,13 @@ namespace KillerScan.Services
             // The UI face for everything that is not the app (mono) slot; a flat theme keeps its caption font.
             SetIfAbsent("UiFont", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fu && fu
                 ? combined["ChromeFontFamily"] : KillerSansUiStack);
-            // Primary headings (dialog headings, page and period titles): Lacquer, the app-name face of
-            // the wordmark, falling back to Killer Sans UI for scripts Lacquer does not cover. 98SE keeps
-            // Killer Sans. Secondary headings, the footer and the interface stay Killer Sans.
+            // Headings are in Killer Sans like the rest of the interface, and one in the accent stands on a marker
+            // stroke (Controls/Marker.cs). Lacquer is for the apps' names.
             SetIfAbsent("HeadingFont", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fh && fh
-                ? KillerSansFont : LacquerHeadingStack);
-            // KillerSearch is a product name, so it keeps Lacquer even on 98SE. The search box's own
+                ? KillerSansFont : KillerSansUiStack);
+            // KillerSearch is a heading. 98SE keeps the Lacquer it had there. The search box's own
             // section labels follow HeadingFont, except where 98SE sets them to its interface face.
-            SetIfAbsent("SearchTitleFont", LacquerHeadingStack);
+            SetIfAbsent("SearchTitleFont", combined["UseDialogCaption"] is true ? LacquerHeadingStack : KillerSansUiStack);
             SetIfAbsent("SearchSectionFont", combined["HeadingFont"]);
             SetIfAbsent("SearchSectionFontSize", 18.0);
             SetIfAbsent("SearchSectionFontWeight", FontWeights.Normal);
@@ -1470,7 +1474,7 @@ namespace KillerScan.Services
                     combined["TabStripeThickness"] = flat ? new Thickness(0) : new Thickness(1, 1, 1, 0);
                 if (!combined.Contains("TabActivePadding"))
                     combined["TabActivePadding"] = flat ? new Thickness(12, 4, 5, 5)
-                                                        : new Thickness(1, 2, 4, 3);
+                                                        : new Thickness(1, 5, 4, 5);
 
                 // The tab's picture: larger on the rounded themes, overlapping the tab's padding by
                 // a pixel top and bottom so the tab keeps its height. 98SE keeps its 20px box.
@@ -1501,6 +1505,8 @@ namespace KillerScan.Services
                 // stays square on the three interior edges.
                 if (!combined.Contains("CaptionCloseCornerRadius"))
                 {
+                    // Windows' small round corner, which the window asks for (DwmChrome).
+                    if (!flat) combined["WindowCornerRadius"] = new CornerRadius(4);
                     double tr = combined["WindowCornerRadius"] is CornerRadius wcr ? wcr.TopRight : 0.0;
                     combined["CaptionCloseCornerRadius"] = new CornerRadius(0, tr, 0, 0);
                 }
@@ -1559,27 +1565,9 @@ namespace KillerScan.Services
                 else combined["TabAccentDimBrush"] = combined["TabActiveRingBrush"];
             }
 
-            // The hover line on a tab that isn't open: the accent line's place and fade, with the accent drained
-            // to gray and dimmed, so a hover shows the mark a click will give without looking like a second open
-            // tab. HSL lightness, not luminance: luminance turns a strong red into near black, which vanishes on
-            // the dark themes. 98SE's ring is transparent, so its tabs get no line.
-            if (!combined.Contains("TabHoverLineBrush"))
-            {
-                if (combined["TabActiveRingBrush"] is SolidColorBrush ring)
-                {
-                    var c = ring.Color;
-                    byte gray = (byte)Math.Round((Math.Max(c.R, Math.Max(c.G, c.B)) + Math.Min(c.R, Math.Min(c.G, c.B))) / 2.0);
-                    // A dark accent (Trash Polka's red) drains to a gray that barely shows on a dark theme, so a dark
-                    // surface lifts it to at least 150, as bright as Dark's own line. A light surface keeps the darker gray.
-                    var face = (combined.Contains("SurfaceBrush") ? combined["SurfaceBrush"] : null) as SolidColorBrush;
-                    bool lightFace = face != null && 0.299 * face.Color.R + 0.587 * face.Color.G + 0.114 * face.Color.B > 140;
-                    if (!lightFace && gray < 150) gray = 150;
-                    var hover = new SolidColorBrush(Color.FromArgb(c.A, gray, gray, gray)) { Opacity = 0.75 };
-                    hover.Freeze();
-                    combined["TabHoverLineBrush"] = hover;
-                }
-                else combined["TabHoverLineBrush"] = Brushes.Transparent;
-            }
+            // The line under a closed tab the pointer is on. Its name gets brighter instead, so only a Windows
+            // contrast theme still has the line (HighContrastResources).
+            if (!combined.Contains("TabHoverLineBrush")) combined["TabHoverLineBrush"] = Brushes.Transparent;
 
             // The divider between inactive tabs fades out toward the top, so the tabs read as one
             // strip that only splits near the card (#528). 98SE keeps its solid frame.
@@ -1647,6 +1635,22 @@ namespace KillerScan.Services
                     || combined["MenuHoverBrush"] is not SolidColorBrush hoverFill
                 ? combined["ComboHighlightTextBrush"]
                 : Frozen(ColorContrast.ReadableOn(hoverAccent.Color, hoverFill.Color, 4.5));
+            // The words on a chip in a card that is on, where a cut chip has the selection's color, and on a menu row or a
+            // tile under the pointer and pressed, whose fills are further off when they are cut.
+            bool cut = combined["CutPaper"] is true;
+            // One corner for everything that isn't cut: a card or a box inside a pane has the pane's, whichever key it reads.
+            if (cut) combined["ControlCornerRadius"] = combined["SmallCornerRadius"] = combined["PanelCornerRadius"];
+            object? WordsOn(string words, string fill) => cut && combined[words] is SolidColorBrush ink && combined[fill] is SolidColorBrush under
+                ? Frozen(ColorContrast.ReadableOn(ink.Color, under.Color, 4.5)) : combined[words];
+            combined["ChipOnTextBrush"] = combined[cut ? "SelectionFg" : "MenuHoverTextBrush"];
+            combined["TilePressedTextBrush"] = WordsOn("MenuHoverTextBrush", "MenuPressedFaceBrush");
+            // The picked row of an open dropdown is filled where it is cut. 98SE colors only its words.
+            combined["ComboPickedTextBrush"] = combined[cut ? "SelectionFg" : "PrimaryBrush"];
+            combined["ComboHoverTextBrush"] = combined[cut ? "TextBrush" : "MenuHoverTextBrush"];
+            combined["ComboPickedHoverTextBrush"] = combined[cut ? "SelectionFg" : "MenuHoverTextBrush"];
+            combined["RadioHoverFgBrush"] = WordsOn("RadioHoverFgBrush", "RowHoverBrush");
+            combined["MenuRowHoverTextBrush"] = WordsOn("MenuTextBrush", "MenuHoverBrush");
+            combined["MenuRowPressedTextBrush"] = WordsOn("MenuTextBrush", "MenuPressedFaceBrush");
             // Options that sit on the hover fill without being picked (a card segment's other choices) keep the
             // plain menu text color; the accent marks only the picked one.
             combined["MenuTrackTextBrush"] = ColorContrast.MenuTrackText(combined);
@@ -1711,7 +1715,7 @@ namespace KillerScan.Services
             SetIfAbsent(d, "DialogFramePadding", new Thickness(0));
             SetIfAbsent(d, "DialogWindowFrameThickness", new Thickness(0));
             SetIfAbsent(d, "DialogWindowFramePadding", new Thickness(0));
-            SetIfAbsent(d, "DialogCloseCornerRadius", new CornerRadius(0, 6, 0, 0));
+            SetIfAbsent(d, "DialogCloseCornerRadius", new CornerRadius(0, 2, 0, 0));
             SetIfAbsent(d, "DialogTitleMargin", flat ? d["TitleBarPadding"] : new Thickness(6, 0, 0, 0));
             SetIfAbsent(d, "OverlayFrameBleed", new Thickness(0));
             SetIfAbsent(d, "InputDialogTitleBrush", Clear());
@@ -1727,7 +1731,7 @@ namespace KillerScan.Services
             SetIfAbsent(d, "ComboButtonSize", 18.0);
             SetIfAbsent(d, "ComboButtonHeight", d["ComboButtonSize"]);
             Mirror(d, "ContentPaneBrush", "PaneBrush");
-            SetIfAbsent(d, "PaneGrainCornerRadius", new CornerRadius(flat ? 0 : 5));
+            SetIfAbsent(d, "PaneGrainCornerRadius", new CornerRadius(flat ? 0 : 1));
             // Accent swatches are round pills, and square where the small corners are (98SE).
             SetIfAbsent(d, "AccentSwatchCornerRadius",
                 d.Contains("SmallCornerRadius") && d["SmallCornerRadius"] is CornerRadius small && small.TopLeft == 0

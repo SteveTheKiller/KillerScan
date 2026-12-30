@@ -768,6 +768,10 @@
     <sys:String x:Key="Str_Card_New">新增</sys:String>
     <sys:String x:Key="Str_Topology_Order">排序</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">側邊欄</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">側邊欄圖示大小</sys:String>
+    <sys:String x:Key="Str_Rail_Small">小</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">中</sys:String>
+    <sys:String x:Key="Str_Rail_Large">大</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">自動隱藏圖示</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">位置</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">工作區索引標籤</sys:String>

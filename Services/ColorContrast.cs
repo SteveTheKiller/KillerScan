@@ -106,7 +106,7 @@ namespace KillerScan.Services
             return hover;
         }
 
-        private static Color[] ColorsOf(object? brush) => brush switch
+        internal static Color[] ColorsOf(object? brush) => brush switch
         {
             SolidColorBrush solid => new[] { solid.Color },
             GradientBrush gradient => System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(gradient.GradientStops, stop => stop.Color)),
@@ -124,7 +124,10 @@ namespace KillerScan.Services
 
         /// <summary>What lies over an accent fill while its button is hovered: as little white as shows, or black where the
         /// accent is too light for white to show or white would make the words hard to read.</summary>
-        internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey)
+        internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey) => AccentHoverTint(theme, fillKey, textKey, HoverSteps);
+
+        /// <summary>The same with a step of one's own.</summary>
+        internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey, double steps)
         {
             Color[] fills = ColorsOf(theme[fillKey]);
             Color text = (theme[textKey] as SolidColorBrush)?.Color ?? Colors.White;
@@ -143,9 +146,116 @@ namespace KillerScan.Services
                     }
                     if (!readable) break;
                     if (shown > most) { most = shown; best = Color.FromArgb((byte)Math.Round(part * 255), tint.R, tint.G, tint.B); }
-                    if (shown >= HoverSteps) return Frozen(best);
+                    if (shown >= steps) return Frozen(best);
                 }
             return Frozen(most > 0 ? best : Color.FromArgb(0x2E, 0xFF, 0xFF, 0xFF));
+        }
+
+        /// <summary>What lies over a fill while its button is pressed: black, or white where black can't do it, as little as it
+        /// takes to be <paramref name="steps"/> from the fill at rest and from the fill under the pointer.</summary>
+        internal static Brush PressTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey, object? hover, double steps)
+        {
+            Color[] fills = ColorsOf(theme[fillKey]);
+            Color text = (theme[textKey] as SolidColorBrush)?.Color ?? Colors.White;
+            Color over = (hover as SolidColorBrush)?.Color ?? Colors.Transparent, best = Color.FromArgb(0x38, 0, 0, 0);
+            double most = 0;
+            foreach (Color tint in new[] { Colors.Black, Colors.White })
+                for (double part = 0.1; part <= 0.6; part += 0.01)
+                {
+                    double told = double.MaxValue;
+                    bool readable = true;
+                    foreach (Color fill in fills)
+                    {
+                        double down = Lightness(Mix(fill, tint, part));
+                        told = Math.Min(told, Math.Min(Math.Abs(down - Lightness(fill)), Math.Abs(down - Lightness(Mix(fill, Color.FromRgb(over.R, over.G, over.B), over.A / 255.0)))));
+                        readable &= Contrast(text, Mix(fill, tint, part)) >= Math.Min(4.5, Contrast(text, fill));
+                    }
+                    if (!readable) break;
+                    if (told > most) { most = told; best = Color.FromArgb((byte)Math.Round(part * 255), tint.R, tint.G, tint.B); }
+                    if (told >= steps) return Frozen(best);
+                }
+            return Frozen(best);
+        }
+
+        /// <summary>A fill that is told at a glance from everything it can lie on: the one given where it is <paramref name="steps"/>
+        /// lighter than the lightest of them already, else the same color made lighter as far as that takes. In a light theme it
+        /// is darker than the darkest. Words in <paramref name="text"/> can be read on it, at the cost of some of the steps.</summary>
+        internal static Color Stepped(Color fill, Color[] surfaces, double steps, Color text)
+        {
+            double least = double.MaxValue, most = 0;
+            foreach (Color surface in surfaces)
+            {
+                double light = Lightness(surface);
+                least = Math.Min(least, light);
+                most = Math.Max(most, light);
+            }
+            bool pale = least > 50;
+            double own = Lightness(fill);
+            if ((pale ? own <= least - steps : own >= most + steps) && Contrast(text, fill) >= 4.5) return fill;
+            Color found = fill;
+            for (double by = steps; by >= 2; by -= 0.25)
+            {
+                found = pale ? Darker(fill, least - by) : Lighter(fill, most + by);
+                if (Contrast(text, found) >= 4.5) return found;
+            }
+            return found;
+        }
+
+        /// <summary>The color with the lightness asked for, darker or lighter, in its own hue.</summary>
+        internal static Color At(Color color, double lightness) => Lightness(color) > lightness ? Darker(color, lightness) : Lighter(color, lightness);
+
+        /// <summary>The color with the lightness asked for, or the nearest one to it that is told from each of these colors by the
+        /// steps given with it and carries words in <paramref name="text"/>. One of another hue is told from it as it is. Where
+        /// nothing does all of that, it is the one that comes closest. An icon needs a contrast of 3 where a word needs 4.5.
+        /// The color is never darker than <paramref name="least"/> or lighter than <paramref name="limit"/>.</summary>
+        internal static Color Clear(Color color, double lightness, Color text, (Color From, double Steps)[] others, double ratio = 4.5, double least = 0, double limit = 100)
+        {
+            Color best = At(color, lightness);
+            double most = -1;
+            for (double off = 0; off <= 60; off += 0.5)
+                foreach (double light in off == 0 ? new[] { lightness } : new[] { lightness - off, lightness + off })
+                {
+                    if (light < least || light > limit) continue;
+                    Color c = At(color, light);
+                    if (Contrast(text, c) < ratio) continue;
+                    double told = 1;
+                    foreach (var (from, steps) in others)
+                        if (Apart(c, from) < 22) told = Math.Min(told, Math.Abs(Lightness(c) - Lightness(from)) / steps);
+                    if (told > most) { most = told; best = c; }
+                    if (told >= 1) return best;
+                }
+            return best;
+        }
+
+        /// <summary>A fill's color halfway down.</summary>
+        internal static Color Middle(object? brush)
+        {
+            Color[] stops = ColorsOf(brush);
+            return stops.Length == 0 ? Colors.Transparent : Mix(stops[0], stops[stops.Length - 1], 0.5);
+        }
+
+        // How different two colors look, in CIE Lab.
+        internal static double Apart(Color a, Color b)
+        {
+            static double[] Lab(Color color)
+            {
+                static double Line(byte v) { double x = v / 255.0; return x <= 0.04045 ? x / 12.92 : Math.Pow((x + 0.055) / 1.055, 2.4); }
+                static double Root(double v) => v > 216.0 / 24389 ? Math.Pow(v, 1.0 / 3) : (24389.0 / 27 * v + 16) / 116;
+                double r = Line(color.R), g = Line(color.G), b = Line(color.B), y = Root(0.2126 * r + 0.7152 * g + 0.0722 * b);
+                return new[] { 116 * y - 16, 500 * (Root((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505) - y), 200 * (y - Root((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089)) };
+            }
+            double[] one = Lab(a), other = Lab(b);
+            return Math.Sqrt(Math.Pow(one[0] - other[0], 2) + Math.Pow(one[1] - other[1], 2) + Math.Pow(one[2] - other[2], 2));
+        }
+
+        private static Color Darker(Color color, double lightness)
+        {
+            for (double by = 1; by > 0; by -= 0.005)
+            {
+                Color c = Mix(Colors.Black, color, by);
+                if (Lightness(c) <= lightness) return c;
+            }
+            return Colors.Black;
         }
 
         private static Brush Frozen(Color color)

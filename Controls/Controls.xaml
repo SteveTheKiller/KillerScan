@@ -94,15 +94,18 @@
                     <Grid x:Name="root" Tag="{DynamicResource UseDialogCaption}">
                     <!-- Trash Polka: the window's darker polka under a see-through face, as on OutlineButton. ThemeMotif
                          leaves it unpainted (empty) on every other theme. -->
-                    <Border x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
+                    <!-- CutFace (CutFace.cs) is a Border that the theme draws as a piece of paper cut by hand, in every state the
+                         same piece. Lifted raises the whole button by a pixel. 98SE and a contrast theme draw a plain Border. -->
+                    <kui:CutFace x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                             kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="BackgroundBrush"/>
-                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             BorderBrush="{DynamicResource ButtonEdgeBrush}" BorderThickness="0">
                         <Grid>
-                            <Border x:Name="tint" CornerRadius="{DynamicResource ControlCornerRadius}" Background="Transparent"/>
+                            <!-- A cut button has the tint on the piece itself (Tint), so the paper's edge below has it too. -->
+                            <kui:CutFace x:Name="tint" IsHitTestVisible="False" CutFill="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Background="Transparent"/>
                             <!-- Nothing but on Trash Polka, whose main button is an outline in the accent. -->
-                            <Border x:Name="edge" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            <kui:CutFace x:Name="edge" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     BorderBrush="{DynamicResource PrimaryButtonEdgeBrush}" BorderThickness="1"/>
                             <Border x:Name="room">
                             <ContentPresenter x:Name="label" Margin="{TemplateBinding Padding}"
@@ -110,7 +113,7 @@
                                               TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale"/>
                             </Border>
                         </Grid>
-                    </Border>
+                    </kui:CutFace>
                     <!-- Raised bevel. Nothing on any theme but 98SE, where a default button is a
                          real raised control rather than a flat accent slab. -->
                     <Grid x:Name="bevels">
@@ -136,6 +139,8 @@
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
                         </Trigger>
                         <!-- 98SE: the letters are measured as the window's are and the padding is around them as on the gray
@@ -171,6 +176,8 @@
                         </MultiDataTrigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonPressTintBrush}"/>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource PrimaryButtonPressTintBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
                             <!-- Sunken on 98SE, the Windows 98 pressed button: black and gray on the top and
                                  left, white and light gray on the bottom and right. The bevel brushes are
@@ -192,11 +199,9 @@
     <Style x:Key="OutlineButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
-        <!-- TRANSPARENT at rest. This is the family's outline button: an accent OUTLINE at rest
-             that fills solid on hover. It was filled with RowSelectedBrush, which on the newer
-             themes is a 27% white wash - so the Install button in the portable badge came up as
-             a milky lozenge in a color belonging to no tier, with the accent text fighting it.
-             A filled rest state also leaves nowhere for hover to go. -->
+        <!-- At rest it has the gray button's quiet fill and words and no outline, and it fills with the accent under the
+             pointer. Trash Polka's is see-through with its thin line, and 98SE's a raised gray one. All three keys come
+             from the theme (MarkerStroke.cs, CutButtons), so an app's own copy of this look follows. -->
         <Setter Property="Background" Value="{DynamicResource OutlineFaceBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource OutlineTextBrush}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -208,20 +213,20 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                    <Border x:Name="borderRing" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=border}" BorderThickness="{Binding BorderThickness, ElementName=border}" BorderBrush="{Binding Background, ElementName=border}" Margin="{Binding Margin, ElementName=border}" Visibility="{Binding Visibility, ElementName=border}" Opacity="{Binding Opacity, ElementName=border}"/>
+                    <kui:CutFace x:Name="borderRing" IsHitTestVisible="False" NoLine="True" CornerRadius="{Binding CornerRadius, ElementName=border}" BorderThickness="{Binding BorderThickness, ElementName=border}" BorderBrush="{Binding Background, ElementName=border}" Margin="{Binding Margin, ElementName=border}" Visibility="{Binding Visibility, ElementName=border}" Opacity="{Binding Opacity, ElementName=border}"/>
                     <!-- Trash Polka: the default button's face is the window's own darker polka on the black
                          base, under the see-through face, so the accent outline frames the ink and hover fills
                          over it. ThemeMotif leaves it unpainted (empty) on every other theme. BareButton hides it. -->
-                    <Border x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
+                    <kui:CutFace x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                             Visibility="{DynamicResource OutlineInkVisibility}"
                             kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="BackgroundBrush"/>
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource ControlCornerRadius}" Padding="{TemplateBinding Padding}">
                         <!-- Keep captions and icons free of effects so they stay sharp. -->
                         <ContentPresenter x:Name="label" HorizontalAlignment="Center"
                                           VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <!-- Raised button bevel. Nothing on any theme but 98SE. -->
                     <Grid x:Name="bevels">
                     <Border x:Name="rbLight" IsHitTestVisible="False"
@@ -252,6 +257,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource OutlineHoverBrush}"/>
                             <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource OutlineHoverBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/>
                             <Setter TargetName="label" Property="Effect" Value="{x:Null}"/>
                         </Trigger>
@@ -261,6 +267,7 @@
                                  The old OutlinePressedBrush wash went gray. -->
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource OutlinePressedFillBrush}"/>
                             <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource OutlinePressedFillBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
                             <Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/>
                             <Setter TargetName="label" Property="Effect" Value="{x:Null}"/>
                             <!-- Sunken on 98SE, as PrimaryButton; transparent bevels everywhere else. -->
@@ -286,6 +293,8 @@
             <SolidColorBrush x:Key="OutlineRestBrush" Color="Transparent"/>
             <Visibility x:Key="OutlineInkVisibility">Collapsed</Visibility>
         </Style.Resources>
+        <Setter Property="Background" Value="{DynamicResource BareFaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource BareTextBrush}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
 
@@ -312,19 +321,15 @@
                     <Grid>
                     <!-- The face fills the button's bounds in one piece and the edge lies over it. As one border they left a
                          thin line between them at 125%. -->
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <Border x:Name="edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
+                    <kui:CutFace x:Name="edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     <!-- Trash Polka: the secondary button's face is the chrome panes' lighter polka, inset by the
                          edge so the gray outline stays. Hover, press and "on" hide it for their own fills.
                          ThemeMotif leaves it unpainted (empty) on every other theme. -->
-                    <Border x:Name="ink" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
+                    <kui:CutFace x:Name="ink" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             kui:ThemeMotif.Part="Chrome" kui:ThemeMotif.BaseBrush="ChipFaceBrush"/>
-                    <!-- Grain over an icon-only button's hover fill, under the icon, as on menu rows and card tiles. -->
-                    <Border x:Name="SurfaceGrain" IsHitTestVisible="False" Visibility="Collapsed"
-                            CornerRadius="{DynamicResource ControlCornerRadius}"
-                            Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                     <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -371,6 +376,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource SecondaryHoverFaceBrush}"/>
                             <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource SecondaryHoverEdgeBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
                             <Setter TargetName="ink" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
                             <Setter TargetName="tbDark"  Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
@@ -390,13 +396,12 @@
                              button: no raised bevel, and on 98SE no gray face either, so it sits flat on a
                              white list or a gray bar alike and raises its 1px edge only under the pointer,
                              like Explorer's Back and Copy. Background goes on the button itself, so a face
-                             the button sets locally still wins. The three faces mirror ChipFaceBrush,
-                             ChipHoverFaceBrush and SurfaceBrush on every other theme, with the light icon and
-                             the thin edge that go with them. -->
+                             the button sets locally still wins. On every other theme it is the bare icon at rest and
+                             has a toolbar button's faces under the pointer and pressed. -->
                         <DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource Self}, Converter={StaticResource IsGlyphContent}}" Value="True">
                             <Setter Property="Background" Value="{DynamicResource IconButtonFaceBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                            <Setter Property="BorderBrush" Value="{DynamicResource ChipEdgeBrush}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource IconButtonEdgeBrush}"/>
                             <Setter TargetName="rbLight" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="rbInnerLight" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="rbDark" Property="Visibility" Value="Collapsed"/>
@@ -408,8 +413,7 @@
                                 <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
                             </MultiDataTrigger.Conditions>
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource IconButtonHoverFaceBrush}"/>
-                            <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource ChipHoverEdgeBrush}"/>
-                            <Setter TargetName="SurfaceGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource IconButtonHoverEdgeBrush}"/>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -429,9 +433,30 @@
                         <Trigger Property="Tag" Value="on">
                             <Setter TargetName="ink" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
+                            <Setter TargetName="edge" Property="NoLine" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
+                        <!-- A cut button that is on gets lighter under the pointer and darker pressed. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
                             <Setter Property="Opacity" Value="0.5"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
@@ -458,13 +483,13 @@
                 <ControlTemplate TargetType="ToggleButton">
                     <Grid>
                     <!-- The face in one piece and the edge over it, as on SurfaceButton. -->
-                    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <Border x:Name="edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
+                    <kui:CutFace x:Name="edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <Border x:Name="ink" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
+                    <kui:CutFace x:Name="ink" IsHitTestVisible="False" Margin="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             kui:ThemeMotif.Part="Chrome" kui:ThemeMotif.BaseBrush="ChipFaceBrush"/>
-                    <Border x:Name="tint" IsHitTestVisible="False" Visibility="Collapsed"
+                    <kui:CutFace x:Name="tint" IsHitTestVisible="False" Visibility="Collapsed" CutFill="Transparent"
                             CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource ToggleOnHoverTintBrush}"/>
                     <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -482,6 +507,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource SecondaryHoverFaceBrush}"/>
                             <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource SecondaryHoverEdgeBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
                             <Setter TargetName="ink" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
@@ -495,8 +521,11 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="ink" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="border" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
+                            <!-- Cut, it is in the selection's color, as every button that is on. -->
+                            <Setter TargetName="border" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>
                             <Setter TargetName="edge" Property="BorderBrush" Value="Transparent"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ToggleOnTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SwitchOnTextBrush}"/>
                             <Setter TargetName="rbLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
                             <Setter TargetName="rbInnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="rbDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
@@ -508,6 +537,7 @@
                                 <Condition Property="IsMouseOver" Value="True"/>
                             </MultiTrigger.Conditions>
                             <Setter TargetName="tint" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -515,8 +545,13 @@
                                 <Condition Property="IsPressed" Value="True"/>
                             </MultiTrigger.Conditions>
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource AccentPressTintBrush}"/>
+                            <Setter TargetName="border" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
                         </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Lifted" Value="False"/>
                             <Setter Property="Opacity" Value="0.4"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
@@ -550,7 +585,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
                     <Grid x:Name="InputRoot" Tag="{DynamicResource UseDialogCaption}">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}">
                         <Grid>
                             <!-- The field's hint (InputContentHost.Hint): dim italic, under the text, gone
@@ -564,7 +599,7 @@
                             <input:InputContentHost x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
                                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                         </Grid>
-                    </Border>
+                    </kui:CutFace>
                     <!-- Recessed field bevel - brushes CROSSED against the thicknesses so it
                          sinks rather than raises. Nothing on any theme but 98SE. The thicknesses
                          are the field's own InputBevel* keys, not the PaneBevel* ones, so a host
@@ -658,11 +693,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="PasswordBox">
                     <Grid x:Name="InputRoot" Tag="{DynamicResource UseDialogCaption}">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}">
                         <input:InputContentHost x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
                                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Border>
+                    </kui:CutFace>
                     <Border IsHitTestVisible="False"
                             BorderBrush="{DynamicResource PaneBevelDarkBrush}"  BorderThickness="{DynamicResource InputBevelLightThickness}"/>
                     <Border IsHitTestVisible="False"
@@ -722,18 +757,29 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
-                    <Border x:Name="bg" Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                        <ContentPresenter VerticalAlignment="Center"/>
-                    </Border>
+                    <!-- The cut piece stands a little inside the list. 98SE's row goes from edge to edge, and there
+                         the picked row has only its words colored. -->
+                    <Grid Background="Transparent">
+                        <kui:CutFace x:Name="bg" InRows="True" Background="Transparent" Margin="{DynamicResource ComboRowMargin}" SnapsToDevicePixels="True"/>
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ComboPickedTextBrush}"/>
                         </Trigger>
                         <!-- Hover text takes precedence when the highlighted row is also selected. -->
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ComboHoverTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsHighlighted" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ComboPickedHoverTextBrush}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -760,7 +806,7 @@
                         <!-- The theme's radii, held here so the open triggers can square only the joined corners. -->
                         <Border x:Name="radius" CornerRadius="{DynamicResource ControlCornerRadius}" Visibility="Collapsed"/>
                         <Border x:Name="menuRadius" CornerRadius="{DynamicResource MenuCornerRadius}" Visibility="Collapsed"/>
-                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                         <Grid Margin="{TemplateBinding Padding}">
                             <Grid.ColumnDefinitions>
@@ -807,19 +853,19 @@
                                  that has an instance handler, so the open list was never found and stayed flat. -->
                             <!-- The list hangs straight off the box: the 1px offset shares the box's edge, and the
                                  margin leaves the shadow room on the three free sides only. -->
-                            <Border x:Name="PopupBd" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                    kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
+                            <kui:CutFace x:Name="PopupBd" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Joined="{Binding ElementName=border}" kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
                                     Background="{DynamicResource ComboPopupBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
                                     BorderThickness="1" CornerRadius="{DynamicResource MenuCornerRadius}" Margin="22,0,22,26" UseLayoutRounding="True"
                                     Effect="{DynamicResource ComboPopupShadow}">
                                 <Grid>
+                                    <!-- Grain on the list, under its rows, which can be clicked and have none. -->
+                                    <kui:CutFace IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=PopupBd}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                     <ScrollViewer Margin="0,4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                         <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
                                     </ScrollViewer>
-                                    <!-- Grain last, over the items, so a highlighted row keeps its texture. -->
-                                    <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=PopupBd}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                 </Grid>
-                            </Border>
+                            </kui:CutFace>
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -886,19 +932,18 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarDayButton">
                     <Grid>
-                    <Border x:Name="bg" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the day number, as on menu rows and card tiles. -->
-                    <Border x:Name="DayGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                    <kui:CutFace x:Name="bg" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     <ContentPresenter Margin="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsToday" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
                         <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/></Trigger>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/><Setter TargetName="DayGrain" Property="Visibility" Value="Visible"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter TargetName="DayGrain" Property="Visibility" Value="Collapsed"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource DayPickedTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsBlackedOut" Value="True"><Setter Property="Opacity" Value="0.35"/></Trigger>
                         <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger>
@@ -919,20 +964,19 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarButton">
                     <Grid>
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the month name, as on menu rows and card tiles. -->
-                    <Border x:Name="MonthGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                    <kui:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/><Setter TargetName="MonthGrain" Property="Visibility" Value="Visible"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter TargetName="MonthGrain" Property="Visibility" Value="Collapsed"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
                         <!-- Inactive before selected, so a selected month outside the range keeps its
                              on-accent text instead of dim text on the accent fill. -->
                         <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/></Trigger>
                         <Trigger Property="HasSelectedDays" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource DayPickedTextBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -952,12 +996,12 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/><Setter TargetName="Bd" Property="Lifted" Value="True"/><Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/><Setter TargetName="Bd" Property="Lifted" Value="False"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1077,7 +1121,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DatePicker">
-                    <Border x:Name="border" Background="{DynamicResource TextFieldBrush}" BorderBrush="{DynamicResource InputBorderBrush}"
+                    <kui:CutFace x:Name="border" Background="{DynamicResource TextFieldBrush}" BorderBrush="{DynamicResource InputBorderBrush}"
                             BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
                         <Grid Margin="7,0,4,0">
                             <Grid.ColumnDefinitions>
@@ -1100,7 +1144,7 @@
                             </Button>
                             <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" StaysOpen="False" PopupAnimation="{DynamicResource PopupFade}"/>
                         </Grid>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/></Trigger>
                         <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
@@ -1460,16 +1504,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="MenuBd" Background="{TemplateBinding Background}"
+                    <kui:CutFace x:Name="MenuBd" Background="{TemplateBinding Background}"
                             CornerRadius="{DynamicResource ControlCornerRadius}">
                         <Grid>
-                        <!-- Grain goes over the row's background and under its words and icons.
-                             The popup's own grain sits under the rows, so a resting (transparent)
-                             row shows it; this one only appears on a highlighted row, laid over the
-                             solid hover fill so that row keeps the texture. -->
-                        <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <Grid Margin="{TemplateBinding Padding}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="16"/>
@@ -1537,8 +1574,7 @@
                                             BorderBrush="{DynamicResource MenuBorderBrush}"
                                             BorderThickness="1" CornerRadius="{DynamicResource FlyoutCornerRadius}">
                                         <Grid>
-                                            <!-- Grain under the rows, never over their words; a
-                                                 highlighted row adds its own grain over its fill. -->
+                                            <!-- Grain under the rows, never over them. -->
                                             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}"
                                                     CornerRadius="{DynamicResource FlyoutCornerRadius}" Background="{DynamicResource GrainTileBrush}"/>
                                             <!-- Own scope, so a submenu's columns align among its own
@@ -1556,18 +1592,29 @@
                             </Popup>
                         </Grid>
                         </Grid>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
-                        <!-- Hover uses the menu wash and its contrast text brush. -->
+                        <!-- Hover uses the menu wash and its contrast text brush. The row is up by a pixel, and down while it is
+                             pressed. 98SE has the same words and fill in both. -->
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="MenuBd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="MenuBd" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="Check" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="Gesture" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="SubArrow" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="IconPresenter" Property="TextElement.Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsHighlighted" Value="True"/><Condition Property="IsPressed" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="MenuBd" Property="CutFill" Value="{DynamicResource MenuPressedFaceBrush}"/>
+                            <Setter TargetName="MenuBd" Property="Lifted" Value="False"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="Check" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="Gesture" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="SubArrow" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="IconPresenter" Property="TextElement.Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                        </MultiTrigger>
                         <!-- Collapse the shortcut column when there is no gesture, so items without a
                              shortcut do not reserve its 24px left margin as phantom right padding. -->
                         <Trigger Property="InputGestureText" Value="">
@@ -1592,6 +1639,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="MenuBd" Property="Opacity" Value="0.4"/>
+                            <Setter TargetName="MenuBd" Property="Lifted" Value="False"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -1675,14 +1723,12 @@
         <Setter Property="Effect" Value="{DynamicResource FlyoutCardEffect}"/>
     </Style>
 
-    <!-- The flyout card's grain. Grain goes over backgrounds and fills, never over words or
-         icons: place it BEFORE the panel content so it lies under it, and give any row with a
-         solid hover or selection fill its own grain over that fill (see the MenuItem template's
-         RowGrain). Radius 5 = the card's 6 minus its 1px border, so the texture stops exactly
-         inside the frame. -->
+    <!-- The flyout card's grain. It belongs to the card, never to what lies on it: place it BEFORE
+         the panel content so it lies under it. What can be clicked has no grain in any state. Its
+         radius is the card's minus the 1px border, so the texture stops exactly inside the frame. -->
     <Style x:Key="FlyoutGrain" TargetType="Border">
         <Setter Property="IsHitTestVisible" Value="False"/>
-        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource PaneGrainCornerRadius}"/>
         <Setter Property="Background" Value="{DynamicResource GrainTileBrush}"/>
         <Setter Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
     </Style>
@@ -1753,7 +1799,7 @@
                          ellipse below is where it actually belongs; both are transparent on every
                          ordinary theme, so nothing changes there. -->
                     <Grid>
-                    <Border x:Name="bd" Background="Transparent"
+                    <kui:CutFace x:Name="bd" Background="Transparent"
                             CornerRadius="3"
                             Margin="-8,0,2,0"/>
                     <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
@@ -1786,6 +1832,10 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="bd" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Lifted" Value="False"/>
                         </Trigger>
                         <!-- Checked AND hovered: dot and label follow the same key. Declared last
                              so it wins both single triggers. -->
@@ -1835,7 +1885,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <Grid>
-                    <Border x:Name="bd" Background="Transparent"
+                    <kui:CutFace x:Name="bd" Background="Transparent"
                             CornerRadius="3"
                             Margin="-8,0,2,0"/>
                     <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
@@ -1863,6 +1913,10 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="bd" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Lifted" Value="False"/>
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -1915,17 +1969,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the content, as on menu rows and card tiles. -->
-                    <Border x:Name="MenuRowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                    <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                     <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalAlignment="Center"/>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/><Setter TargetName="MenuRowGrain" Property="Visibility" Value="Visible"/></Trigger>
-                        <!-- RowSelectedBrush is see-through on several themes, so the popup's grain
-                             already shows through it; the row's own grain would double it. -->
-                        <Trigger Property="IsPressed"   Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelectedBrush}"/><Setter TargetName="MenuRowGrain" Property="Visibility" Value="Collapsed"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/><Setter TargetName="Bd" Property="Lifted" Value="True"/><Setter Property="Foreground" Value="{DynamicResource MenuRowHoverTextBrush}"/></Trigger>
+                        <Trigger Property="IsPressed"   Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelectedBrush}"/><Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource MenuPressedFaceBrush}"/><Setter TargetName="Bd" Property="Lifted" Value="False"/><Setter Property="Foreground" Value="{DynamicResource MenuRowPressedTextBrush}"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -2004,13 +2054,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"
-                            BorderThickness="1" BorderBrush="Transparent">
+                    <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            BorderThickness="1" BorderBrush="Transparent" Apart="True">
                         <Grid>
-                        <!-- Grain over the tile's hover and pressed fill, under its glyph and words. -->
-                        <Border x:Name="TileGrain" IsHitTestVisible="False" Visibility="Collapsed"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <StackPanel HorizontalAlignment="Center" Margin="{TemplateBinding Padding}">
                             <!-- The glyph in the accent: the strip is the card's one splash of color,
                                  and the caption under it stays the plain text color. -->
@@ -2028,11 +2074,11 @@
                                        Text="{Binding (AutomationProperties.AcceleratorKey), RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static input:TileKeysConverter.Instance}}"/>
                         </StackPanel>
                         </Grid>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter TargetName="TileGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                             <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter TargetName="Shortcut" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
@@ -2046,12 +2092,32 @@
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                         </Trigger>
-                        <!-- RowSelectedBrush is see-through on several themes, so the card's grain
-                             already shows through it; the tile's own grain would double it. -->
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                            <Setter TargetName="TileGrain" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource MenuPressedFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                            <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
+                            <Setter TargetName="Shortcut" Property="Foreground" Value="{DynamicResource TilePressedTextBrush}"/>
                         </Trigger>
+                        <!-- On: a cut piece in the selection's color, with its words. CardBuilder.ShowTileState says so, and
+                             paints the tile itself in 98SE and a contrast theme. -->
+                        <Trigger Property="kui:CutFace.TileOn" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="Shortcut" Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="kui:CutFace.TileOn" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="kui:CutFace.TileOn" Value="True"/><Condition Property="IsPressed" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                        </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
                         </Trigger>
@@ -2095,9 +2161,38 @@
         </Setter>
     </Style>
 
-    <!-- One option of a segmented toggle: RadioButtons sharing a GroupName inside a Border
-         filled with MenuHoverBrush. The checked option lifts onto the menu surface with the accent;
-         the others keep the plain menu text, made readable on the fill (MenuTrackTextBrush). -->
+    <!-- One choice of a SlideSwitch (Controls/SlideSwitch.cs), which gives it this style itself. It is only
+         words, once for beside the sliding piece and once in the selection's color for on it. The switch
+         draws the piece, clips the two and fades what is off. Under the pointer a word takes the full text color. -->
+    <Style x:Key="SlideSegment" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource SlideTextBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Padding" Value="11,4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Words">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border x:Name="Over" IsHitTestVisible="False" Visibility="Collapsed" TextElement.Foreground="{DynamicResource SelectionFg}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- One option of a segmented toggle, as a SlideSwitch has them in 98SE and a contrast theme: the checked
+         option lifts onto the menu surface with the accent; the others keep the plain menu text, made readable
+         on the fill (MenuTrackTextBrush). Never put it in a Border of your own: use a SlideSwitch. -->
     <Style x:Key="CardSegment" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource MenuTrackTextBrush}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -2106,19 +2201,36 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                    <kui:CutFace x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
                             CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
-                        <!-- On: lifted onto the menu surface with the accent for its text and edge,
-                             so the current pick reads at a glance. -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource TrackHoverFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <!-- On: a cut piece in the selection's color. 98SE and a contrast theme lift it onto the menu
+                             surface with the accent for its text and edge. -->
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuBackgroundBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="NoLine" Value="True"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource OnTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
@@ -2139,7 +2251,7 @@
          outline, on takes the hover fill with its contrast text color, so on and off read apart in every
          theme without a new token. -->
     <Style x:Key="CardToggle" TargetType="ToggleButton">
-        <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ChipTextBrush}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Padding" Value="7,3"/>
         <Setter Property="Margin" Value="0,0,6,0"/>
@@ -2147,30 +2259,64 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1"
+                    <!-- Cut, it is a quiet piece while it is off and in the selection's color while it is on, with no outline. -->
+                    <kui:CutFace x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1"
+                            CutFill="{DynamicResource QuietFaceBrush}" NoLine="True"
                             CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource DimTextBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ChipOverTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietPressedFaceBrush}"/>
                         </Trigger>
                         <!-- On: the hover fill with the accent for its edge and text. -->
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ChipOnTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ChipPressedTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="NoLine" Value="False"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                         </Trigger>
                         <!-- Dimmed like CardQuickButton: the graph's Lock chip on a note not written
                              yet is disabled, and without this it looked like it would work. -->
                         <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -2196,7 +2342,7 @@
                          taller than it is wide. Every other theme is unchanged. -->
                     <Grid x:Name="root" VerticalAlignment="Center" Tag="{DynamicResource UseDialogCaption}">
                         <!-- SliderTrack: the input edge on every ordinary theme. -->
-                        <Border x:Name="groove" Height="3" CornerRadius="{DynamicResource SmallCornerRadius}" VerticalAlignment="Center"
+                        <Border x:Name="groove" Height="3" CornerRadius="{DynamicResource ThinBarCornerRadius}" VerticalAlignment="Center"
                                 Background="{DynamicResource SliderTrack}"/>
                         <Grid x:Name="classicGroove" Height="4" VerticalAlignment="Center" Visibility="Collapsed">
                             <Border BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="1,1,0,0"/>
@@ -2209,7 +2355,7 @@
                                 <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" Tag="{DynamicResource UseDialogCaption}">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Border x:Name="fill" Height="3" CornerRadius="{DynamicResource SmallCornerRadius}" VerticalAlignment="Center"
+                                            <Border x:Name="fill" Height="3" CornerRadius="{DynamicResource ThinBarCornerRadius}" VerticalAlignment="Center"
                                                     Background="{DynamicResource PrimaryBrush}"/>
                                             <ControlTemplate.Triggers>
                                                 <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
@@ -2353,12 +2499,12 @@
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
                         <Grid Margin="{DynamicResource TitleNameInset}">
-                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
                             <kui:RetroCaptionFace x:Name="face" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
                                                   Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
                             <!-- The footer dividers' color and strength: the pane edge color vanishes on some theme's bar. -->
-                            <Border IsHitTestVisible="False" Opacity="0.4" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            <kui:CutFace IsHitTestVisible="False" Opacity="0.4" NoLine="True" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     BorderBrush="{DynamicResource TextFooter}" BorderThickness="{DynamicResource TitleNameEdge}"/>
                             <ContentPresenter Margin="7,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
@@ -2434,9 +2580,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the check and label, as on menu rows and card tiles. -->
-                    <Border x:Name="CheckRowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                    <kui:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
                     <DockPanel LastChildFill="True" Margin="4,3,10,3">
                         <TextBlock x:Name="check" DockPanel.Dock="Left" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets"
                                    FontSize="10" Width="16" VerticalAlignment="Center" Visibility="Hidden"/>
@@ -2449,11 +2593,11 @@
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                            <Setter TargetName="CheckRowGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter TargetName="CheckRowGrain" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -2570,8 +2714,11 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border Background="Transparent">
+                    <Border>
                         <Grid>
+                            <!-- The cut piece behind a hovered, pressed or active icon. 98SE and a contrast theme show none. It is
+                                 also what takes the pointer, in the button's whole box. -->
+                            <kui:CutFace x:Name="glyphFace" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
                             <!-- Light/Yellow: the active or hovered glyph shows the yellow accent with the wordmark's
                                  dark halo behind it, so it reads on white. WordmarkAccentShadowOpacity is 0 on every
                                  other theme, which leaves both extra layers invisible. -->
@@ -2584,11 +2731,11 @@
                                         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
                                             </DataTrigger>
                                             <!-- Tag="on" marks a rail toggle whose panel is open. -->
                                             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="on">
-                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource OnTextBrush}"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -2597,17 +2744,54 @@
                             <TextBlock kl:GlyphInk.Center="True" Text="{TemplateBinding Content}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource AccentLogo}" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="on"><Setter Property="Visibility" Value="Visible"/></DataTrigger><DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
                         </Grid>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="glyphFace" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="glyphFace" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="glyphFace" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="on">
+                            <Setter TargetName="glyphFace" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="glyphFace" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="glyphFace" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="glyphFace" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="glyphFace" Property="Lifted" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="glyphFace" Property="Lifted" Value="False"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <!-- The sidebar icon rail's button: a 20px glyph in a 28px button, on a rail of 32 (Shell/SidebarChrome.cs).
-         Override FontFamily and FontSize for a text glyph; the "?" is 22 in Consolas. -->
+    <!-- The sidebar icon rail's button: a 20px glyph in a 28px button, on a rail of 32. These are Medium's sizes, and
+         Shell/RailSizes.cs puts Small's and Large's over them. For a text glyph override FontFamily, and FontSize with
+         RailTextGlyphSize: the "?" is 22 in Consolas. -->
+    <sys:Double x:Key="RailButtonSize">28</sys:Double>
+    <sys:Double x:Key="RailGlyphSize">20</sys:Double>
+    <sys:Double x:Key="RailTextGlyphSize">22</sys:Double>
     <Style x:Key="RailButton" TargetType="Button" BasedOn="{StaticResource SmallGlyphButton}">
-        <Setter Property="Width" Value="28"/>
-        <Setter Property="Height" Value="28"/>
-        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="Width" Value="{DynamicResource RailButtonSize}"/>
+        <Setter Property="Height" Value="{DynamicResource RailButtonSize}"/>
+        <Setter Property="FontSize" Value="{DynamicResource RailGlyphSize}"/>
     </Style>
 
     <!-- View-mode toggles (results pane list / icons / details). Tag="on" marks the active one,
@@ -2623,10 +2807,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="bg" Background="{DynamicResource SortButtonBrush}"
+                        <kui:CutFace x:Name="bg" Background="{DynamicResource SortButtonBrush}"
                                 CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                        <!-- Grain over the hover fill, under the glyph, as on menu rows and card tiles. -->
-                        <Border x:Name="ViewToggleGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         <!-- Toolbar button edge: a Win98 toolbar button is FLAT at rest, raises a
                              1px white/#808080 edge on hover and sinks it on press. The rest and
@@ -2643,20 +2825,43 @@
                              accent - the later trigger wins the Foreground, never accent-on-accent. -->
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
-                            <Setter TargetName="ViewToggleGrain" Property="Visibility" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
                             <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
                             <Setter TargetName="tbDark"  Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Trigger>
                         <!-- PRESSED: the hover edge inverts so the button sinks. Inert off 98SE,
                              where both thicknesses are 0. -->
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
                             <Setter TargetName="tbLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="tbDark"  Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="on">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -2675,21 +2880,19 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the label, as on menu rows and card tiles. -->
-                    <Border x:Name="ColHeaderGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                    <kui:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
                     <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                       VerticalAlignment="Center"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                            <Setter TargetName="ColHeaderGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter TargetName="ColHeaderGrain" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -2797,12 +3000,12 @@
                                       ClickMode="Press" VerticalAlignment="Center"
                                       IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"/>
 
-                        <Border x:Name="Bd" Grid.Column="1" CornerRadius="{DynamicResource SmallCornerRadius}" Margin="2,0,0,0"
+                        <kui:CutFace x:Name="Bd" InRows="True" Grid.Column="1" CornerRadius="{DynamicResource SmallCornerRadius}" Margin="2,0,0,0"
                                 Background="Transparent" Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter x:Name="PART_Header" ContentSource="Header"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
-                        </Border>
+                        </kui:CutFace>
 
                         <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" Grid.Column="1"/>
                     </Grid>
@@ -2834,6 +3037,10 @@
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" SourceName="Bd" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                         <!-- Last sibling: cut the vertical to an elbow. Bound to the container
                              itself so a recycled container re-evaluates (LastChildConverter.cs). -->
                         <DataTrigger Value="True">
@@ -3250,9 +3457,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" Padding="6,1" Margin="2,0">
+                    <kui:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" Padding="6,1" Margin="2,0">
                         <ContentPresenter/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
@@ -3261,6 +3468,10 @@
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -3270,6 +3481,7 @@
     <!-- Row container: hover + the shared selection gradient. It sits at the top of its slot, so
          an icon tile with a short name does not stretch to match a taller one beside it. -->
     <Style x:Key="PickerRow" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="8,5"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalAlignment" Value="Top"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -3277,9 +3489,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8,5" Margin="2,1">
+                    <kui:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="{TemplateBinding Padding}" Margin="2,1">
                         <ContentPresenter/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
@@ -3288,6 +3500,10 @@
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -3357,10 +3573,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="bg" Background="{DynamicResource SortButtonBrush}"
+                        <kui:CutFace x:Name="bg" Background="{DynamicResource SortButtonBrush}"
                                 CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                        <!-- Grain over the hover fill, under the glyph, as on menu rows and card tiles. -->
-                        <Border x:Name="PickerViewGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         <!-- Toolbar button edge: a Win98 toolbar button is FLAT at rest, raises a
                              1px white/#808080 edge on hover and sinks it on press. The rest and
@@ -3377,20 +3591,43 @@
                              accent - the later trigger wins the Foreground, never accent-on-accent. -->
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
-                            <Setter TargetName="PickerViewGrain" Property="Visibility" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
                             <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
                             <Setter TargetName="tbDark"  Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Trigger>
                         <!-- PRESSED: the hover edge inverts so the button sinks. Inert off 98SE,
                              where both thicknesses are 0. -->
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
                             <Setter TargetName="tbLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="tbDark"  Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="on">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -3410,15 +3647,19 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <!-- The negative margin lets the pressed fill clear the label without moving it. -->
-                    <Border x:Name="Bd" Background="Transparent" Padding="4,3" Margin="-4,0"
+                    <kui:CutFace x:Name="Bd" Background="Transparent" Padding="4,3" Margin="-4,0"
                             CornerRadius="{DynamicResource ControlCornerRadius}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </Trigger>
@@ -3648,28 +3889,53 @@
         <Setter Property="Padding" Value="7,3"/>
         <Setter Property="Margin" Value="0,0,6,0"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource QuietTextBrush}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
+                    <!-- Cut, it is a quiet piece while it is off and in the selection's color while it is on, with no outline. -->
+                    <kui:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
                             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            CutFill="{DynamicResource QuietFaceBrush}" NoLine="True"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource QuietHoverTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource QuietPressedFaceBrush}"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="on">
                             <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource OnTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
+                            <Setter Property="Foreground" Value="{DynamicResource ChipPressedTextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -3691,9 +3957,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"/>
-                        <!-- Grain over the hover fill, under the glyph, as on menu rows and card tiles. -->
-                        <Border x:Name="AnnotationGrain" IsHitTestVisible="False" Visibility="Collapsed" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}"/>
                         <Border x:Name="bTopLeft" IsHitTestVisible="False" BorderThickness="0"/>
                         <Border x:Name="bBotRight" IsHitTestVisible="False" BorderThickness="0"/>
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -3701,18 +3965,17 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
-                            <Setter TargetName="AnnotationGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                             <!-- 98SE raises a toolbar button's edge under the pointer. 0 on every other theme. -->
                             <Setter TargetName="bTopLeft" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                             <Setter TargetName="bTopLeft" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
                             <Setter TargetName="bBotRight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="bBotRight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Trigger>
-                        <!-- RowSelectedBrush is see-through on several themes, so the bar's grain
-                             already shows through it; the button's own grain would double it. -->
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                            <Setter TargetName="AnnotationGrain" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter TargetName="bTopLeft" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="bTopLeft" Property="BorderThickness" Value="{DynamicResource BevelLightThickness}"/>
                             <Setter TargetName="bBotRight" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
@@ -3737,7 +4000,7 @@
                     <Grid VerticalAlignment="Center" Background="Transparent">
                         <Grid Height="4" VerticalAlignment="Center">
                             <Border Background="{DynamicResource SliderTrack}"
-                                    CornerRadius="{DynamicResource SmallCornerRadius}"/>
+                                    CornerRadius="{DynamicResource ThinBarCornerRadius}"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelDarkBrush}"
                                     BorderThickness="{DynamicResource BevelLightThickness}"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelLightBrush}"
@@ -3844,9 +4107,10 @@
          background and nothing else: no colored border, no glyph recolor. KillerPDF has always
          worked this way and it is the family standard (2026-07-30). Deliberately NO fixed
          Width/Height: a toolbar with text-beside / text-under display modes has to grow, so this
-         sizes to content and the app varies only Padding per mode. An ACTIVE toolbar button is
-         marked by the caller setting Background, not by a border. -->
+         sizes to content and the app varies only Padding per mode. Tag="on" marks the button that is
+         on, as on every other button here. HorizontalContentAlignment moves its content. -->
     <Style x:Key="ToolbarButton" TargetType="Button">
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -3857,11 +4121,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                    <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                             CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                    <!-- Grain over the hover fill, under the glyph, as on menu rows and card tiles. -->
-                    <Border x:Name="ToolbarGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                    <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
                     <!-- 98SE raises a toolbar button's edge under the pointer and sinks it on press. 0 on every
                          other theme. -->
                     <Border x:Name="tbLight" IsHitTestVisible="False"
@@ -3872,16 +4134,35 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
-                            <Setter TargetName="ToolbarGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                             <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
                             <Setter TargetName="tbDark"  Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
                             <Setter TargetName="tbLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="tbDark"  Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
+                        <Trigger Property="Tag" Value="on">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="Tag" Value="on"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="Tag" Value="on"/><Condition Property="IsPressed" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter Property="Opacity" Value="0.4"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -3922,11 +4203,19 @@
         </Setter>
     </Style>
 
-    <!-- The sidebar rail is always 32 logical pixels. Its 28px buttons sit in an asymmetric
+    <!-- The X on a tab: the card's X, red for the keyboard too. The strip says its size, font and glyph where they differ. -->
+    <Style x:Key="TabCloseButton" TargetType="Button" BasedOn="{StaticResource DangerCloseButton}">
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- The sidebar rail is 32 logical pixels at Medium (Shell/RailSizes.cs). Its buttons sit in an asymmetric
          2,0,0,0 host margin: that is a one-pixel optical shift toward the content pane and fixes
          the family-wide left-heavy glyph appearance without widening the rail. -->
     <Style x:Key="RailButtonHost" TargetType="StackPanel">
-        <Setter Property="Width" Value="32"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="2,0,0,0"/>
     </Style>
@@ -4028,10 +4317,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
-                    <Border x:Name="ItemBd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter/>
-                    </Border>
+                    <Grid Background="Transparent">
+                        <kui:CutFace x:Name="ItemBd" InRows="True" Background="{TemplateBinding Background}" Margin="{DynamicResource ComboRowMargin}"/>
+                        <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsHighlighted" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="ItemBd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                         </Trigger>
@@ -4065,7 +4359,7 @@
                     <Grid x:Name="root" Tag="{DynamicResource UseDialogCaption}">
                         <!-- Holds the theme's corner radius for the open-list triggers, which square its joined side. -->
                         <Border x:Name="radius" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"/>
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                        <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource SmallCornerRadius}">
                             <Grid>
@@ -4106,7 +4400,7 @@
                                               Style="{StaticResource DarkComboToggle}"
                                               IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
                             </Grid>
-                        </Border>
+                        </kui:CutFace>
                         <!-- The sunken field edge: #808080 then black on the top and left, white then
                              #dfdfdf on the bottom and right. Every thickness is 0 off 98SE. -->
                         <Grid x:Name="classicField" IsHitTestVisible="False" Visibility="Collapsed">
@@ -4127,23 +4421,23 @@
                             <!-- ComboPopupBrush (the menu surface), not PaneBrush: ThemeMotif paints ComboPopupBrush with the
                                  popup piece, so an open list under Trash Polka carries the art like a menu does. Marked
                                  here: WPF never sends Loaded into the list, so the popup pass could not find it. -->
-                            <Border x:Name="PopupBd" Background="{DynamicResource ComboPopupBrush}"
-                                    kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
+                            <kui:CutFace x:Name="PopupBd" Background="{DynamicResource ComboPopupBrush}"
+                                    Joined="{Binding ElementName=Bd}" kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
                                     BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1"
                                     CornerRadius="{DynamicResource SmallCornerRadius}" Padding="2" Margin="22,0,22,26" UseLayoutRounding="True"
                                     MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="220"
                                     Effect="{DynamicResource ComboPopupShadow}">
                                 <Grid>
+                                    <!-- Grain on the list, under its rows, which can be clicked and have none. -->
+                                    <kui:CutFace IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=PopupBd}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                     <!-- An app with a long list sets ScrollViewer.CanContentScroll, and only the rows in sight are made. -->
                                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                                   CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}">
                                         <ItemsPresenter/>
                                     </ScrollViewer>
-                                    <!-- Grain last, over the items, so a highlighted row keeps its texture. -->
-                                    <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=PopupBd}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                 </Grid>
-                            </Border>
+                            </kui:CutFace>
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -4208,6 +4502,23 @@
                             <Setter TargetName="cbInnerLight" Property="BorderThickness" Value="0"/>
                         </MultiDataTrigger>
                     </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A tag: a small piece of colored paper with a word on it and no outline. Its color is the Label's Background. -->
+    <Style x:Key="PaperTag" TargetType="Label">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="7,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Label">
+                    <kui:CutFace Background="{TemplateBinding Background}" CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </kui:CutFace>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

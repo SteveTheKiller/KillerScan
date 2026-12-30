@@ -810,6 +810,10 @@
     <sys:String x:Key="Str_Card_New">Жаңа</sys:String>
     <sys:String x:Key="Str_Topology_Order">Рет</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Бүйірлік панель</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Бүйірлік панель белгішелерінің өлшемі</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Кіші</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Орташа</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Үлкен</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Белгішелерді автоматты жасыру</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Жақ</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Жұмыс аймағының қойындылары</sys:String>

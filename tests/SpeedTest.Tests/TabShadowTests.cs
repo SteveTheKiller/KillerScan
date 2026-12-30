@@ -71,7 +71,9 @@ internal static class TabShadowTests
         Rect tab = Bounds(Strip(window).Children.OfType<FrameworkElement>().First(each => (each.Tag as string) == opened), window);
         Rect page = Bounds((FrameworkElement)window.FindName("DevicesPane"), window);
         double middle = tab.Top + tab.Height / 2;
-        int left = Dark(tab.Left - 3, middle), right = Dark(tab.Right + 2, middle), on = Dark(tab.Left + 4, middle);
+        // The tab is cut by hand, so each side leans a few pixels in or out. The shadow is darkest right at the paper.
+        int Beside(double edge) => Enumerable.Range(-8, 15).Max(step => Dark(edge + step, middle));
+        int left = Beside(tab.Left), right = Beside(tab.Right), on = Dark(tab.Left + 14, middle);
         // Beside the page, clear of its corners: on the window's side, where nothing else stands.
         int[] side = [.. Enumerable.Range(0, (int)(page.Height - 48) / 4).Select(step => Dark(page.Right + 1, page.Top + 24 + step * 4))];
         Console.WriteLine($"{when}: {left} left of the tab, {right} right of it, {side.Min()} to {side.Max()} down the page's side. The tab starts {tab.Left - page.Left:0} from the page's left side.");

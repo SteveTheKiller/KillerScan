@@ -19,14 +19,13 @@ namespace KillerScan.Controls
     /// items named after their device, with the same selection as the device table.
     /// </summary>
     /// <summary>
-    /// A topology card drawn as a smoked rounded rectangle: corners as round as a view tab's
-    /// (TabCornerRadius, 8px, not fully round ends), a face of TopologyNodeBrush the
-    /// pane shows faintly through, with a soft sheen across its top half. The outline is one
-    /// PaneBorderBrush line all the way round, the same as a view tab's, and the bottom edge is lit
-    /// 2px in the device type's colour, fading out toward both sides, like the tab's foot. There is
-    /// no strip along the top, only the bottom one.
-    /// A selected card lights its bottom strip in the accent instead. A theme with square corners
-    /// (TabCornerRadius 0, 98SE) gets a solid square card with the same outline and strip.
+    /// A topology card, cut from paper like every other piece (CutFace.cs): a solid face of TopologyNodeBrush with a
+    /// soft sheen across its top half, one PaneBorderBrush line all the way round, and the bottom edge lit
+    /// 2px in the device type's colour. A picked card has the selection's fill and words and keeps its type's
+    /// colour, and the card with the keyboard has a frame. A card that is no device can't be picked, so it has the
+    /// film grain, as every piece has that can't be clicked.
+    /// In 98SE and in a Windows contrast theme it is a square card: the strip fades out toward both sides, and
+    /// takes the accent while the card is picked.
     /// BorderBrush holds the outline colour and StripBrush the strip's, which the SVG export reads.
     /// </summary>
     internal sealed class TopologyNode : Border
@@ -34,16 +33,19 @@ namespace KillerScan.Controls
         internal ScanWorkspace Owner { get; }
         /// <summary>The resource key of the device type's colour, which lights the bottom strip.</summary>
         internal string AccentKey { get; set; } = "PrimaryBrush";
-        /// <summary>The bottom strip's plain colour: the type's, or the accent while selected.</summary>
+        /// <summary>The bottom strip's plain colour: the type's, or on a square card the accent while selected.</summary>
         internal Brush? StripBrush { get; private set; }
-        private bool _selected;
-        private bool _round = true;
+        private bool _selected, _pointed, _cut;
+        private int _shape;
+        private string? _words;
 
-        // Extra room inside each round end, so the longer line clears the curve.
+        // Room at each end of the longer line.
         private const double PillInset = 5;
-        // The face's opacity: enough to read as glass over the pane and the links, never enough
-        // to muddy the text.
-        private const byte SmokeAlpha = 0xD8;
+
+        private static readonly DependencyProperty TileProperty = DependencyProperty.Register(
+            "Tile", typeof(object), typeof(TopologyNode), new PropertyMetadata(null, (d, _) => (d as TopologyNode)?.InvalidateVisual()));
+        private static readonly DependencyProperty GrainProperty = DependencyProperty.Register(
+            "Grain", typeof(object), typeof(TopologyNode), new PropertyMetadata(null, (d, _) => (d as TopologyNode)?.InvalidateVisual()));
 
         internal TopologyNode(ScanWorkspace owner)
         {
@@ -53,77 +55,146 @@ namespace KillerScan.Controls
             Padding = new Thickness(PillInset, 1, PillInset, 1);
             Loaded += (_, _) => { Services.ThemeManager.ThemeChanged += RefreshRing; RefreshRing(); };
             Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= RefreshRing;
+            this.GotKeyboardFocus += (_, _) => InvalidateVisual();
+            this.LostKeyboardFocus += (_, _) => InvalidateVisual();
         }
 
         internal bool Selected
         {
             get => _selected;
-            set { if (_selected == value) return; _selected = value; RefreshRing(); }
+            set
+            {
+                if (_selected == value) return;
+                _selected = value;
+                if (!_cut) { RefreshRing(); return; }
+                ColorWords();   // a cut card keeps its line and its strip, and hundreds can be picked at once
+                InvalidateVisual();
+            }
         }
 
-        /// <summary>
-        /// The card's corner radius: a view tab's top corner, never more than half the card's height,
-        /// and 0 on a square-cornered theme. Read when the card draws, since a theme can change under a
-        /// card without rebuilding it. The padding stays the same either way, so the card's pinned size
-        /// and its links never move.
-        /// </summary>
-        internal double Corner(double height) =>
-            Math.Min(height / 2, TryFindResource("TabCornerRadius") is CornerRadius cr ? cr.TopLeft : 8);
+        /// <summary>The pointer is on the card.</summary>
+        internal bool Pointed
+        {
+            get => _pointed;
+            set
+            {
+                if (_pointed == value) return;
+                _pointed = value;
+                this.SetResourceReference(BackgroundProperty, value ? "TopologyNodeHoverBrush" : "TopologyNodeBrush");
+                ColorWords();
+                InvalidateVisual();
+            }
+        }
 
-        /// <summary>True while the card has round corners; false on a square-cornered theme.</summary>
-        internal bool IsPill => Corner(double.MaxValue) > 0;
+        /// <summary>Which of the kit's cuts the card has (ScanWorkspace.CutTopologyCards).</summary>
+        internal int Shape
+        {
+            get => _shape;
+            set { if (_shape == value) return; _shape = value; InvalidateVisual(); }
+        }
+
+        /// <summary>For a card that can't be clicked.</summary>
+        internal void ShowGrain()
+        {
+            this.SetResourceReference(TileProperty, "GrainTileBrush");
+            this.SetResourceReference(GrainProperty, "GrainOpacity");
+        }
+
+        /// <summary>The card's four corners, clockwise from the top left, or null while it is a square card. The piece covers the
+        /// whole box and reaches a little past it, so the box and its links stay as they are.</summary>
+        internal Point[]? Piece(double width, double height) =>
+            _cut ? CutFace.Corners(_shape, width, height, false, false, grows: true) : null;
+
+        /// <summary>The strip along the foot of a cut card, 2 units high between its two slanted sides.</summary>
+        internal static Point[] Foot(Point[] piece)
+        {
+            Point Up(Point foot, Point head) => foot + (head - foot) * (2 / Math.Max(2, foot.Y - head.Y));
+            return [Up(piece[3], piece[0]), Up(piece[2], piece[1]), piece[2], piece[3]];
+        }
+
+        /// <summary>The fill of a cut card now: the selection's while it is picked.</summary>
+        internal Brush? Fill => _cut && _selected ? TryFindResource("SelectionBg") as Brush : Background;
 
         internal void RefreshRing()
         {
+            _cut = TryFindResource("CutPaper") is true;
             BorderBrush = TryFindResource("PaneBorderBrush") as Brush;
-            StripBrush = TryFindResource(_selected ? "PrimaryBrush" : AccentKey) as Brush;
+            StripBrush = TryFindResource(_selected && !_cut ? "PrimaryBrush" : AccentKey) as Brush;
+#if NET48
+            if (_cut) FocusVisualStyle = null;   // it draws its own frame
+            else ClearValue(FocusVisualStyleProperty);
+#else
+            KillerFamily.Compat.Wpf.SetNoRing(this, _cut);
+#endif
+            ColorWords();
             InvalidateVisual();
         }
+
+        // The hover fill is navy on 98SE and a colour on some other themes, so the words move with it. A theme that hovers with a
+        // subtle tint has one brush for both.
+        private void ColorWords()
+        {
+            string key = _cut && _selected ? "SelectionFg" : _pointed ? "TopologyNodeHoverTextBrush" : "TopologyNodeTextBrush";
+            if (key == _words || Child is not StackPanel stack) return;
+            _words = key;
+            foreach (var block in stack.Children.OfType<TextBlock>()) block.SetResourceReference(TextBlock.ForegroundProperty, key);
+            // The address is a little fainter than the name, but not on the selection's color, where it would be hard to read.
+            if (_cut && stack.Children.Count > 1) stack.Children[1].Opacity = _selected ? 1 : DetailOpacity;
+        }
+
+        /// <summary>How strong the second line is.</summary>
+        internal const double DetailOpacity = 0.78;
 
         protected override void OnRender(DrawingContext dc)
         {
             double w = RenderSize.Width, h = RenderSize.Height;
             if (w <= 2 || h <= 2) return;
-            double r = Corner(h);
-            _round = r > 0;
-            var outer = new Rect(0, 0, w, h);
-            var line = new Rect(0.5, 0.5, w - 1, h - 1);
-
-            if (Background is SolidColorBrush face)
-            {
-                var c = face.Color;
-                var smoke = new SolidColorBrush(_round ? Color.FromArgb((byte)(c.A * SmokeAlpha / 255), c.R, c.G, c.B) : c);
-                smoke.Freeze();
-                dc.DrawRoundedRectangle(smoke, null, outer, r, r);
-                if (_round)
-                {
-                    var sheen = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
-                    sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF), 0));
-                    sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 0.55));
-                    sheen.Freeze();
-                    dc.DrawRoundedRectangle(sheen, null, outer, r, r);
-                }
-            }
-            else if (Background != null)
-                dc.DrawRoundedRectangle(Background, null, outer, r, r);
-
-            // One 1px outline all the way round, the pane border the view tabs wear.
-            if (BorderBrush is Brush rim)
-            {
-                double lr = Math.Max(0, r - 0.5);
-                dc.DrawRoundedRectangle(null, new Pen(rim, 1), line, lr, lr);
-            }
-            // The bottom strip: 2px over the outline's bottom row and the one above it, on whole pixels,
-            // fading out toward both sides and clipped to the card's corners. Nothing along the top.
-            if (EndsBrush(StripBrush) is Brush strip)
-            {
-                dc.PushClip(new RectangleGeometry(outer, r, r));
-                dc.DrawLine(new Pen(strip, 2), new Point(0, h - 1), new Point(w, h - 1));
-                dc.Pop();
-            }
+            if (Piece(w, h) is { } corners) DrawCut(dc, corners);
+            else DrawSquare(dc, w, h);
         }
 
-        /// <summary>The strip colour, full across the middle and fading out toward both sides.</summary>
+        private void DrawCut(DrawingContext dc, Point[] corners)
+        {
+            Geometry piece = CutTab.Shape(corners);
+            if (Fill is Brush fill) dc.DrawGeometry(fill, null, piece);
+            if (_selected && _pointed && TryFindResource("OnHoverTintBrush") is Brush tint) dc.DrawGeometry(tint, null, piece);
+            if (!_selected) dc.DrawGeometry(Sheen, null, piece);
+            if (GetValue(TileProperty) is Brush tile && GetValue(GrainProperty) is double strength and > 0)
+            {
+                dc.PushOpacity(strength);
+                dc.DrawGeometry(tile, null, piece);
+                dc.Pop();
+            }
+            if (BorderBrush is Brush rim) Frame(dc, corners, rim, 1);
+            // Two units thick on screen on a map that is zoomed out, too.
+            if (this.IsKeyboardFocused && TryFindResource(_selected ? "SelectionFg" : "PrimaryBrush") is Brush frame)
+                Frame(dc, corners, frame, 2 / Math.Min(1, Owner.TopologyZoom));
+            if (StripBrush is Brush strip) dc.DrawGeometry(strip, null, CutTab.Shape(Foot(corners)));
+        }
+
+        private static void Frame(DrawingContext dc, Point[] corners, Brush brush, double thick) =>
+            dc.DrawGeometry(null, new Pen(brush, thick) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(CutFace.Inside(corners, thick / 2)));
+
+        internal static readonly Brush Sheen = MakeSheen();
+        private static Brush MakeSheen()
+        {
+            var sheen = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
+            sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x1C, 0xFF, 0xFF, 0xFF), 0));
+            sheen.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 0.55));
+            sheen.Freeze();
+            return sheen;
+        }
+
+        private void DrawSquare(DrawingContext dc, double w, double h)
+        {
+            if (Background != null) dc.DrawRectangle(Background, null, new Rect(0, 0, w, h));
+            // One 1px outline all the way round, the pane border the view tabs wear.
+            if (BorderBrush is Brush rim) dc.DrawRectangle(null, new Pen(rim, 1), new Rect(0.5, 0.5, w - 1, h - 1));
+            // The bottom strip: 2px over the outline's bottom row and the one above it, on whole pixels. Nothing along the top.
+            if (EndsBrush(StripBrush) is Brush strip) dc.DrawLine(new Pen(strip, 2), new Point(0, h - 1), new Point(w, h - 1));
+        }
+
+        /// <summary>98SE's strip: the colour full across the middle and fading out toward both sides.</summary>
         internal static Brush? EndsBrush(Brush? brush)
         {
             if (brush is not SolidColorBrush solid) return brush;

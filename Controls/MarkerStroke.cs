@@ -2,15 +2,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using KillerScan.Services;
 
 namespace KillerFamily.Theming;
 
-/// <summary>The marker stroke's outline in layout units: the same numbers for WPF, Avalonia and the sites' script.
-/// Every heading gets its own stroke, picked from its own words.</summary>
+/// <summary>The marker stroke's outline in layout units: the same numbers for WPF, Avalonia, the phones and the sites' script.
+/// Every heading gets its own stroke, picked from its own words. Nothing here is drawn or asks for a type of either, so any
+/// project can compile this file alone.</summary>
 internal static class MarkerStroke
 {
     /// <summary>0 is the lighter fraying, up to 13 px; 1 is the heavy one, from 20 px.</summary>
@@ -25,6 +22,9 @@ internal static class MarkerStroke
         double h = lineHeight + 4;
         return (Math.Round(4 + h * (.3 + .13 * fray)), Math.Round(1 + h * .07), Math.Round((5 + h * (.5 + .3 * fray)) * 1.15));
     }
+
+    /// <summary>The same for a heading, whose stroke is the open tab's: the room a tab gives it at 13 px, and more with the size.</summary>
+    internal static (double Left, double Edge, double Right) HeadingReach(double fontSize) => (7 * fontSize / 13, 3, 8 * fontSize / 13);
 
     private static uint Hash(string s) { uint h = 2166136261; foreach (char c in s) h = unchecked((h ^ c) * 16777619); return h; }
 
@@ -152,205 +152,4 @@ internal static class MarkerStroke
                 }
         return shapes;
     }
-}
-
-/// <summary>A theme that names a MarkerBrush, which only Light does, writes its accents in highlighter ink: fills are the flat
-/// ink with dark words and never get darker. Every other theme only gets the keys the styles ask for.</summary>
-internal static class InkTheme
-{
-    /// <summary>Run on a theme once its accent and its button brushes are in place.</summary>
-    internal static void Finish(ResourceDictionary theme)
-    {
-        void Give(string key, object? value) { if (!theme.Contains(key)) theme[key] = value; }
-        Give("AccentFillBrush", theme["PrimaryBrush"]);        // a flat accent fill; the ink on Light
-        Give("OutlineFillBrush", theme[theme["MarkerBrush"] is SolidColorBrush ? "MarkerBrush" : "OutlineBtnBrush"]);   // a fill in the outline's own color
-        Give("AccentPressTintBrush", new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
-        bool ink = theme["MarkerBrush"] is SolidColorBrush;
-        // The strokes behind headings. A theme can have those without writing its accents in ink, as Trash Polka does.
-        if (ink) Give("HeadingMarkerBrush", theme["MarkerBrush"]);
-        // What a link has under it: a thick line of ink on Light, elsewhere whatever the app gives it.
-        var line = ink && theme["MarkerBrush"] is Brush marker ? Marker.Line(marker) : new TextDecorationCollection();
-        theme["LinkLine"] = line;
-        theme["LinkUnderline"] = ink ? line : TextDecorations.Underline;
-        // The open tab's name stands on a stroke there, so the line at the tab's foot goes.
-        theme["TabFootLineBrush"] = ink ? Brushes.Transparent : theme["TabActiveRingBrush"];
-        if (ink) Ink(theme);
-        MainButton(theme);
-        SecondaryButton.Finish(theme);
-        DangerButton.Finish(theme);
-        // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
-        theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    // The main button is its fill, with no edge. Trash Polka's buttons show their artwork, so there it is OutlineButton: see
-    // through with an outline in the accent, filling under the pointer.
-    private static void MainButton(ResourceDictionary theme)
-    {
-        bool artwork = theme["ThemeMotif"] is true;
-        if (artwork)
-        {
-            theme["PrimaryButtonFaceBrush"] = Brushes.Transparent;
-            theme["PrimaryButtonTextBrush"] = theme["OutlineTextBrush"];
-            theme["PrimaryButtonHoverTintBrush"] = theme["OutlineHoverBrush"];
-        }
-        theme["PrimaryButtonEdgeBrush"] = artwork ? theme["OutlineRestBrush"] : Brushes.Transparent;
-        theme["PrimaryButtonPressTintBrush"] = theme[artwork ? "OutlinePressedFillBrush" : "AccentPressTintBrush"];
-        // The words of a toggle that is on, which has the same fill. OutlineHoverTextBrush isn't there yet.
-        theme["PrimaryButtonHoverTextBrush"] = theme[artwork ? "ToggleOnTextBrush" : "PrimaryButtonTextBrush"];
-    }
-
-    private static void Ink(ResourceDictionary theme)
-    {
-        theme["PrimaryFillBrush"] = theme["PrimaryButtonFaceBrush"] = theme["PrimaryFillBaseBrush"];
-        theme["OutlineHoverBrush"] = theme["OutlineHoverFillBaseBrush"];
-        // Under the pointer a button is its fill and nothing else: no edge around it in the dark color of the thin accents
-        // or of the words. Pressed, an outline button is as pale as a filled one is under the pointer.
-        if (theme["OutlineHoverFillBaseBrush"] is SolidColorBrush full && theme["AccentHoverTintBrush"] is SolidColorBrush { Color: var over })
-        {
-            byte Pale(byte of, byte with) => (byte)(of + (with - of) * over.A / 255);
-            theme["OutlinePressedFillBrush"] = new SolidColorBrush(Color.FromRgb(Pale(full.Color.R, over.R), Pale(full.Color.G, over.G), Pale(full.Color.B, over.B)));
-        }
-        theme["ChipHoverEdgeBrush"] = theme["ChipEdgeBrush"];
-        if (theme["CaptionHoverBrush"] is GradientBrush) theme["CaptionHoverBrush"] = theme["OutlineHoverFillBaseBrush"];
-        theme["ToggleOnTextBrush"] = theme["OnPrimaryBrush"];
-        theme["PrimaryButtonHoverTintBrush"] = theme["ToggleOnHoverTintBrush"] = theme["AccentHoverTintBrush"];
-    }
-}
-
-/// <summary>The gray button beside the accent one: the same shape and shading without the color, and no outline.
-/// SecondaryGrayBrush is its gray and everything else follows from it. A theme that names one gets that gray. For the others
-/// it is worked out here, so that it can be told from every surface it stands on.</summary>
-internal static class SecondaryButton
-{
-    // Steps of lightness (CIE L*, 0 is black and 100 is white). Middle is the gray of a dark theme.
-    private const double Middle = 62, Apart = 8.2, Hover = 7, Pressed = 14, Shade = 5.5;
-
-    // The file picker's list pane is not here: its buttons stand on the window below it.
-    private static readonly string[] Surfaces =
-    {
-        "BackgroundBrush", "TitleBarBrush", "FooterBackgroundBrush", "SurfaceBrush", "PaneBrush", "ContentPaneBrush",
-        "MenuBackgroundBrush", "AboutPanelBrush",
-    };
-
-    /// <summary>Run on a theme once its accent button is in place.</summary>
-    internal static void Finish(ResourceDictionary theme)
-    {
-        // A Windows 98 button is told by its bevel and Trash Polka's by its artwork and its outline.
-        if (theme["UseDialogCaption"] is true || theme["ThemeMotif"] is true || theme["PrimaryButtonFaceBrush"] is not Brush primary)
-        {
-            theme["SecondaryGrayBrush"] = theme["SecondaryFaceBrush"] = theme["ChipFaceBrush"];
-            theme["SecondaryHoverFaceBrush"] = theme["ChipHoverFaceBrush"];
-            theme["SecondaryPressedFaceBrush"] = theme["SurfaceBrush"];
-            theme["SecondaryTextBrush"] = theme["TextBrush"];
-            theme["SecondaryEdgeBrush"] = theme["ChipEdgeBrush"];
-            theme["SecondaryHoverEdgeBrush"] = theme["ChipHoverEdgeBrush"];
-            return;
-        }
-        double[] under = Surfaces.SelectMany(key => ColorsOf(theme.Contains(key) ? theme[key] : null)).Select(ColorContrast.Lightness).ToArray();
-        bool light = under.Min() > 50;
-        // One gray for all accents of a theme, shaded from top to bottom where the accent button is.
-        double shade = ColorsOf(primary).Length > 1 ? Shade : 0;
-        if (!theme.Contains("SecondaryGrayBrush"))
-            theme["SecondaryGrayBrush"] = Frozen(new SolidColorBrush(Gray(light ? under.Min() - Apart : Math.Max(Middle, under.Max() + Apart + shade))));
-        double gray = theme["SecondaryGrayBrush"] is SolidColorBrush { Color: var named } ? ColorContrast.Lightness(named) : Middle;
-        Brush Face(double by) => shade == 0 ? Frozen(new SolidColorBrush(Gray(gray + by)))
-            : Frozen(GradientPoint.Down(Gray(gray + by + shade), Gray(gray + by - shade)));
-        theme["SecondaryFaceBrush"] = Face(0);
-        theme["SecondaryHoverFaceBrush"] = Face(light ? -Hover : Hover);
-        double pressed = light ? Pressed : Hover;
-        theme["SecondaryPressedFaceBrush"] = Face(-pressed);
-        var words = (theme["PrimaryButtonTextBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
-        theme["SecondaryTextBrush"] = Frozen(new SolidColorBrush(Darker(words, Gray(gray - pressed - shade))));
-        theme["SecondaryEdgeBrush"] = theme["SecondaryHoverEdgeBrush"] = Brushes.Transparent;
-    }
-
-    private static Brush Frozen(Brush brush) { brush.Freeze(); return brush; }
-
-    private static Color[] ColorsOf(object? brush) => brush switch
-    {
-        SolidColorBrush { Color.A: 255 } solid => new[] { solid.Color },
-        GradientBrush gradient => gradient.GradientStops.Select(stop => stop.Color).ToArray(),
-        _ => Array.Empty<Color>(),
-    };
-
-    // The accent button's own dark words, darker only as far as the pressed gray needs, so the two captions match.
-    private static Color Darker(Color words, Color under)
-    {
-        if (ColorContrast.Luminance(words) > ColorContrast.Luminance(under)) return Colors.Black;
-        for (double part = 1; part > 0; part -= 0.05)
-        {
-            var c = Color.FromRgb((byte)(words.R * part), (byte)(words.G * part), (byte)(words.B * part));
-            if (ColorContrast.Contrast(c, under) >= 4.6) return c;
-        }
-        return Colors.Black;
-    }
-
-    private static Color Gray(double lightness) => Enumerable.Range(0, 256).Select(v => Color.FromRgb((byte)v, (byte)v, (byte)v))
-        .OrderBy(c => Math.Abs(ColorContrast.Lightness(c) - lightness)).First();
-}
-
-/// <summary>The button that deletes, discards or replaces something: the main button in red. DangerFillBrush is its red and
-/// everything else follows from it. A theme that names one gets that red. 98SE keeps its gray raised button, with its words in
-/// DangerRed.</summary>
-internal static class DangerButton
-{
-    // For a theme whose DangerRed is a pale one, made for words on a dark pane. White reads on this one at 4.5:1.
-    private static readonly Color Red = Color.FromRgb(0xD9, 0x3A, 0x3A);
-
-    private static readonly string[] Painted =
-    {
-        "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", "PrimaryButtonHoverTextBrush", "PrimaryButtonHoverTintBrush",
-        "PrimaryButtonPressTintBrush", "PrimaryButtonEdgeBrush", "OutlineTextBrush", "OutlineHoverTextBrush",
-    };
-
-    /// <summary>Run on a theme once its accent button is in place.</summary>
-    internal static void Finish(ResourceDictionary theme)
-    {
-        if (!theme.Contains("DangerFillBrush"))
-            theme["DangerFillBrush"] = theme["DangerRed"] is SolidColorBrush own && ColorContrast.Contrast(Colors.White, own.Color) >= 4.5
-                ? own : Frozen(new SolidColorBrush(Red));
-        Color red = theme["DangerFillBrush"] is SolidColorBrush named ? named.Color : Red;
-        // Shaded from top to bottom where the accent button is, and never lighter than the red itself, for the words' sake.
-        theme["DangerFillFaceBrush"] = theme["PrimaryButtonFaceBrush"] is GradientBrush
-            ? Frozen(GradientPoint.Down(red, Darker(red, 0.8))) : theme["DangerFillBrush"];
-        theme["DangerFillTextBrush"] = On(red);
-        theme["DangerHoverTintBrush"] = Frozen(new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
-        theme["DangerPressTintBrush"] = Frozen(new SolidColorBrush(Color.FromArgb(0x66, 0, 0, 0)));
-    }
-
-    /// <summary>Makes a button the red one. The styles read their brushes by key, so the button's own resources answer those
-    /// keys. They are copies: a window that stays open through a theme change paints its button again. A Windows contrast theme
-    /// keeps its own colors, so there it is the plain outline button.</summary>
-    internal static void Paint(Button button)
-    {
-        foreach (string key in Painted) button.Resources.Remove(key);
-        bool classic = button.TryFindResource("UseDialogCaption") is true;
-        bool contrast = KillerFamily.Accessibility.HighContrastResources.GetIsActive(button) || SystemParameters.HighContrast;
-        button.Style = (Style)button.FindResource(classic || contrast ? "OutlineButton" : "PrimaryButton");
-        if (contrast) return;
-        void Take(string key, object? value) { if (value != null) button.Resources[key] = value; }
-        if (!classic)
-        {
-            Take("PrimaryButtonFaceBrush", button.TryFindResource("DangerFillFaceBrush"));
-            Take("PrimaryButtonTextBrush", button.TryFindResource("DangerFillTextBrush"));
-            Take("PrimaryButtonHoverTextBrush", button.TryFindResource("DangerFillTextBrush"));
-            Take("PrimaryButtonHoverTintBrush", button.TryFindResource("DangerHoverTintBrush"));
-            Take("PrimaryButtonPressTintBrush", button.TryFindResource("DangerPressTintBrush"));
-            Take("PrimaryButtonEdgeBrush", Brushes.Transparent);   // Trash Polka's main button is an outline in the accent
-            return;
-        }
-        Take("OutlineTextBrush", button.TryFindResource("DangerRed"));
-        Take("OutlineHoverTextBrush", button.TryFindResource("DangerRed"));
-    }
-
-    // White, or near-black where that reads better.
-    private static Brush On(Color red)
-    {
-        var dark = Color.FromRgb(0x14, 0x14, 0x14);
-        return ColorContrast.Contrast(Colors.White, red) >= ColorContrast.Contrast(dark, red) ? Brushes.White : Frozen(new SolidColorBrush(dark));
-    }
-
-    private static Brush Frozen(Brush brush) { brush.Freeze(); return brush; }
-
-    private static Color Darker(Color c, double part) => Color.FromRgb((byte)(c.R * part), (byte)(c.G * part), (byte)(c.B * part));
 }

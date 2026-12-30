@@ -169,6 +169,7 @@ def trigger(t,root,nm,classes=None):
         key=(c.getAttribute('Property'),c.getAttribute('Value'))
         if key[0].startswith('snap:'): dropped['Windows snap layout state']+=1; return []
         if key[0]=='kl:ComboDrop.OpensUp': sel+='.opens-up'; continue   # set with the property (Compat/Shell.cs, RegisterAttached)
+        if key[0].endswith(':CutFace.TileOn'): sel+='.tile-on'; continue   # the same way, under the app's own name for the namespace
         sel+=pseudo(*key) or f'[{key[0]}={key[1]}]'
     groups=collections.OrderedDict()
     for s in kids(t):
@@ -554,6 +555,8 @@ def dictionary(p,keys=None,dest=None,parts=()):
     """parts names hand-written themes in Kit, such as Slider, for the controls whose WPF template Avalonia cannot take."""
     ch=[]
     root=load(p)
+    # A SlideSwitch gives its choices one of the two, whichever the theme calls for, so an app that lists one has both.
+    if keys is not None and 'CardSegment' in keys: keys={*keys,'SlideSegment'}
     # No combo here is typed into, so the dark one's edit field and the trigger that shows it stay behind.
     for t in list(root.getElementsByTagName('TextBox'))+list(root.getElementsByTagName('Trigger')):
         if t.getAttribute('x:Name')=='PART_EditableTextBox' or t.getAttribute('Property')=='IsEditable': t.parentNode.removeChild(t)
@@ -561,7 +564,8 @@ def dictionary(p,keys=None,dest=None,parts=()):
         while kids(root)[0].tagName in('Application.Resources','ResourceDictionary'): root=kids(root)[0]
     for k in kids(root):
         key=k.getAttribute('x:Key') or k.getAttribute('TargetType')
-        if keys is not None and key not in keys: continue
+        # A plain number is a size that a style or a page reads. It always comes along, or the style that needs it has none.
+        if keys is not None and key not in keys and k.tagName!='sys:Double': continue
         ch.append(conv(k))
     extra=''
     if p=='Controls/Controls.xaml': extra=''.join(open(os.path.join(KIT,f+'.axaml.txt')).read() for f in('ScrollBar','Menus')); hand['lines in ScrollBar and Menus']+=extra.count('\n')

@@ -168,7 +168,7 @@ internal static partial class HistoryUiTests
         Call(history, "SetView", false);
         var grid = (DataGrid)history.FindName("HistoryChangesGrid");
         var all = (DataGrid)history.FindName("HistoryAllGrid");
-        var title = (TextBlock)history.FindName("HistoryIdentity");
+        var title = (FrameworkElement)history.FindName("HistoryIdentity");
         var sidebarTitle = (TextBlock)window.FindName("SidebarHeading");
 
         // History keeps the scan bar, so a scan can start from it; the entry's dates sit in the row under it.
@@ -225,9 +225,9 @@ internal static partial class HistoryUiTests
         selectedField.SetValue(window, shownPane);
         viewField.SetValue(window, shownView);
 
-        Require(title.FontSize == sidebarTitle.FontSize && Equals(title.FontFamily, sidebarTitle.FontFamily),
+        Require(((Panel)title).Children.OfType<TextBlock>().All(part => part.FontSize == sidebarTitle.FontSize && Equals(part.FontFamily, sidebarTitle.FontFamily)),
             "The history table header is the same size and face as the Scan History heading.");
-        string Identity() => string.Concat(title.Inlines.OfType<Run>().Select(run => run.Text));
+        string Identity() => string.Concat(((Panel)title).Children.OfType<TextBlock>().Select(part => part.Text));
         var header = (TextBlock)history.FindName("HistorySummary");
         var metadata = (TextBlock)history.FindName("HistoryEntryContext");
         var comparison = (TextBlock)history.FindName("HistoryComparisonContext");
@@ -317,8 +317,9 @@ internal static partial class HistoryUiTests
             Theme(theme); Call(window, "ApplyFlatChrome");
             Save(Render(root, 1200, 780), Path.Combine(output, "History-" + theme + ".png"));
             Require(header.ActualHeight > 0 && grid.ActualHeight > 0, theme + ": compact history title and rows render.");
-            Require(Equals(((Run)history.FindName("HistoryCurrentTimestamp")).Foreground, app.FindResource("PrimaryBrush")) &&
-                Equals(((Run)history.FindName("HistoryPreviousTimestamp")).Foreground, app.FindResource("PrimaryBrush")), theme + ": both outer timestamps use the current accent.");
+            // The stroke itself is drawn once a window is on screen, which this one never is.
+            Require(new[] { "HistoryCurrentTimestamp", "HistoryPreviousTimestamp" }.Select(name => (TextBlock)history.FindName(name)).All(date =>
+                Equals(date.Foreground, app.FindResource("PrimaryBrush")) && KillerFamily.Theming.Marker.GetEnabled(date)), theme + ": both dates use the current accent and have a marker stroke.");
             Require(Equals(((Button)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")) &&
                 ((Button)history.FindName("HistoryChangesViewButton")).Opacity == 1, theme + ": selected view is fully visible in the accent.");
         }
@@ -327,7 +328,7 @@ internal static partial class HistoryUiTests
         {
             themeManager.GetMethod("LoadDict", Static)!.Invoke(null, new[] { Enum.Parse(themeType, "Black"), Enum.Parse(accentType, accent) });
             Render(root, 1200, 780);
-            Require(Equals(((Run)history.FindName("HistoryCurrentTimestamp")).Foreground, app.FindResource("PrimaryBrush")) &&
+            Require(Equals(((TextBlock)history.FindName("HistoryCurrentTimestamp")).Foreground, app.FindResource("PrimaryBrush")) &&
                 Equals(((Button)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")),
                 accent + ": timestamps and selected view follow an accent change.");
         }
@@ -509,7 +510,7 @@ internal static partial class HistoryUiTests
         var frame = (Border)window.FindName("DevicesPane");
         var summary = (TextBlock)history.FindName("HistorySummary");
         var toggle = (Button)history.FindName("HistoryAllViewButton");
-        var identity = (TextBlock)history.FindName("HistoryIdentity");
+        var identity = (FrameworkElement)history.FindName("HistoryIdentity");
         var supplemental = (FrameworkElement)Field(window, "_workspaceSummary")!;
         Rect Bounds(FrameworkElement element) => new Rect(element.TranslatePoint(new Point(), root), element.RenderSize);
         BitmapSource Draw(int width)

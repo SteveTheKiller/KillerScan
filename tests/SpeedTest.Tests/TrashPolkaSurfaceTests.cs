@@ -211,6 +211,8 @@ internal static class TrashPolkaSurfaceTests
         Cards = !name.StartsWith("watch") ? [] : AppDoors.Descendants(_window).OfType<Border>()
             .Where(b => b.IsVisible && b.Width == 264 && ThemeMotif.GetPart(b) == MotifPart.Popup)
             .Select(Bounds).ToList();
+        // The stroke behind the open tab's name is paint over the page, so there is no ink to compare on it either.
+        Cards.AddRange(AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Where(m => m.IsVisible).Select(Bounds));
         Frames[name] = new Frame(Pixels(on), Pixels(off), on.PixelWidth, tabBounds, AccentBounds(tab), Cards.ToList(),
             OnHeader: top && (string)tab.Tag is "scan" or "services");
         if (top)

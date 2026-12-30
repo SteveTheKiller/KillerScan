@@ -784,6 +784,10 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Card_New">Új</sys:String>
     <sys:String x:Key="Str_Topology_Order">Sorrend</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Oldalsáv</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Az oldalsáv ikonjainak mérete</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Kicsi</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Közepes</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Nagy</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Ikonok automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Oldal</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Munkaterület lapjai</sys:String>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:controls="clr-namespace:KillerScan.Controls"
+             xmlns:theme="clr-namespace:KillerFamily.Theming"
              Background="{DynamicResource ScanContentPaneBrush}" UseLayoutRounding="True"
              controls:ThemeMotif.Part="Window" controls:ThemeMotif.BaseBrush="ScanContentPaneBrush">
     <UserControl.Resources>
@@ -50,15 +51,19 @@
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <!-- Dates, then the device count on the same line; a narrow window moves the count under the dates. -->
                     <WrapPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                        <!-- Lacquer (HeadingFont) at its regular weight, since it has no bold cut. -->
-                        <TextBlock x:Name="HistoryIdentity" Foreground="{DynamicResource TextBrush}" FontSize="20"
-                                   FontFamily="{DynamicResource HeadingFont}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,16,0">
-                            <Run x:Name="HistoryTarget"/><Run x:Name="HistoryDateSeparator"/><Run x:Name="HistoryPreviousTimestamp" Foreground="{DynamicResource PrimaryBrush}"/><Run x:Name="HistoryComparisonSeparator"/><Run x:Name="HistoryCurrentTimestamp" Foreground="{DynamicResource PrimaryBrush}"/>
-                            <TextBlock.ToolTip><StackPanel>
+                        <!-- Each date is a text of its own, because a marker stroke lies behind a whole text. -->
+                        <WrapPanel x:Name="HistoryIdentity" Background="Transparent" VerticalAlignment="Center" Margin="0,0,16,0"
+                                   TextElement.Foreground="{DynamicResource TextBrush}" TextElement.FontSize="20" TextElement.FontFamily="{DynamicResource HeadingFont}">
+                            <TextBlock x:Name="HistoryTarget" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="HistoryDateSeparator"/>
+                            <TextBlock x:Name="HistoryPreviousTimestamp" theme:Marker.Enabled="True" Foreground="{DynamicResource PrimaryBrush}" Margin="{DynamicResource HistoryDateMargin}"/>
+                            <TextBlock x:Name="HistoryComparisonSeparator"/>
+                            <TextBlock x:Name="HistoryCurrentTimestamp" theme:Marker.Enabled="True" Foreground="{DynamicResource PrimaryBrush}" Margin="{DynamicResource HistoryDateMargin}"/>
+                            <WrapPanel.ToolTip><StackPanel>
                                 <TextBlock x:Name="HistoryEntryContext" TextWrapping="Wrap"/>
                                 <TextBlock x:Name="HistoryComparisonContext" TextWrapping="Wrap"/>
-                            </StackPanel></TextBlock.ToolTip>
-                        </TextBlock>
+                            </StackPanel></WrapPanel.ToolTip>
+                        </WrapPanel>
                         <TextBlock x:Name="HistorySummary" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
                                    TextWrapping="Wrap" VerticalAlignment="Center"/>
                     </WrapPanel>

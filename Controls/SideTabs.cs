@@ -162,7 +162,7 @@ namespace KillerScan.Controls
                 Text = ((char)page.Icon).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
                 Margin = new Thickness(0, 2, 8, 0), VerticalAlignment = VerticalAlignment.Center,
             };
-            // The open tab's name stands on a marker stroke where the theme has ink.
+            // The open tab's name stands on a marker stroke. 98SE has none.
             var name = new Grid { VerticalAlignment = VerticalAlignment.Center };
             name.Children.Add(new KillerFamily.Theming.MarkerBack { Words = page.Name, Margin = new Thickness(-7, -3, -8, -3) });
             name.Children.Add(new TextBlock { Text = page.Name });
@@ -179,6 +179,8 @@ namespace KillerScan.Controls
             AutomationProperties.SetName(tab, page.Name);
             tab.GotKeyboardFocus += (_, _) => Ink(tab, true);
             tab.LostKeyboardFocus += (_, _) => Ink(tab, false);
+            tab.MouseEnter += (_, _) => Ink(tab, tab.IsKeyboardFocused);
+            tab.MouseLeave += (_, _) => Ink(tab, tab.IsKeyboardFocused);
             return tab;
         }
 
@@ -212,9 +214,21 @@ namespace KillerScan.Controls
 
         private bool Raised => GetValue(RetroProperty) is Visibility.Visible;
 
-        // A closed tab's name is quiet, but Windows 98 wrote them all in black, and a contrast theme has no quiet color.
-        private void Ink(RadioButton tab, bool keyed) => tab.SetResourceReference(Control.ForegroundProperty,
-            keyed ? "PrimaryBrush" : Raised || _tabs.IndexOf(tab) == _open ||KillerFamily.Accessibility.HighContrastResources.GetIsActive(tab) ? "TextBrush" : "MutedTextBrush");
+        // A closed tab's name is quiet until the pointer is on it, but Windows 98 wrote them all in black, and a contrast theme
+        // has no quiet color. The open one's is made for the stroke under it, where the accent color couldn't be read, so with
+        // the keyboard on it that one has the focus ring.
+        private void Ink(RadioButton tab, bool keyed)
+        {
+            bool open = _tabs.IndexOf(tab) == _open, paper = tab.TryFindResource("CutPaper") is true;
+#if NET48 || WINDOWS
+            if (open && paper) tab.ClearValue(FocusVisualStyleProperty); else tab.FocusVisualStyle = null;
+#endif
+            tab.SetResourceReference(Control.ForegroundProperty, keyed && !(open && paper) ? "PrimaryBrush"
+                : Raised || open || tab.IsMouseOver || KillerFamily.Accessibility.HighContrastResources.GetIsActive(tab) ? "TextBrush" : "MutedTextBrush");
+            // Only the name stands on the stroke. The icon beside it is on the tab.
+            var name = (TextBlock)((Grid)((StackPanel)tab.Content!).Children[1]).Children[1];
+            if (open && paper) name.SetResourceReference(TextBlock.ForegroundProperty, "TabMarkerTextBrush"); else name.ClearValue(TextBlock.ForegroundProperty);
+        }
 
         private void Refresh()
         {

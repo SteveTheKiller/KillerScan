@@ -769,6 +769,10 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Card_New">Neu</sys:String>
     <sys:String x:Key="Str_Topology_Order">Ordnung</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Seitenleiste</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Größe der Symbole in der Seitenleiste</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Klein</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Mittel</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Groß</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Symbole automatisch ausblenden</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Seite</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Arbeitsbereich-Tabs</sys:String>

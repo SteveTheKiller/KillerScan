@@ -812,6 +812,10 @@
     <sys:String x:Key="Str_Card_New">नई</sys:String>
     <sys:String x:Key="Str_Topology_Order">क्रम</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">साइडबार</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">साइडबार के आइकन का आकार</sys:String>
+    <sys:String x:Key="Str_Rail_Small">छोटा</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">मध्यम</sys:String>
+    <sys:String x:Key="Str_Rail_Large">बड़ा</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">आइकन अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">ओर</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">वर्कस्पेस टैब</sys:String>

@@ -812,6 +812,10 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Card_New">Baru</sys:String>
     <sys:String x:Key="Str_Topology_Order">Urutan</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Bilah samping</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Ukuran ikon bilah sisi</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Kecil</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Sedang</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Besar</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Sembunyikan ikon otomatis</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Sisi</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Tab ruang kerja</sys:String>

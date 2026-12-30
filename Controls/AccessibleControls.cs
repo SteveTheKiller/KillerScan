@@ -383,6 +383,13 @@ namespace KillerFamily.Accessibility
 
 #endif
 
+    /// <summary>A button's face that is cut from paper (CutFace.cs), for the frame that marks the button with the keyboard.</summary>
+    internal interface ICutPiece
+    {
+        /// <summary>Its four corners, moved inward by this much, in the button's units. Null where the theme doesn't cut buttons.</summary>
+        Point[]? Piece(double inset);
+    }
+
     /// <summary>
     /// The keyboard focus outline: a thin dotted ring in the theme accent, one pixel on and one
     /// off, rounded like the controls. When the accent is too faint against the window surfaces
@@ -523,12 +530,35 @@ namespace KillerFamily.Accessibility
             _gray = Has("defaultFrame");
         }
 
+        // The four corners of a button that is cut from paper (CutFace.cs), in this ring's units, or null.
+        private Point[]? CutPiece(double inset)
+        {
+#if NET48 || WINDOWS
+            var face = _button?.Template?.FindName("border", _button) as ICutPiece;
+#else
+            var face = _button is null ? null : Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(_button).OfType<ICutPiece>().FirstOrDefault(one => one is Avalonia.StyledElement { Name: "border" });
+#endif
+            // From the button's own box and not from the face, which goes up and down inside it.
+            return face?.Piece(inset)?.Select(corner => new Point(corner.X - Margin.Left, corner.Y - Margin.Top)).ToArray();
+        }
+
         // One frame on the button's own edge and corners, two pixels thick. A gray button's has the focus color. The accent can't
         // be seen on the accent, so a filled button's has the color of the window's text, which is seen on every window.
         private void ButtonFrame(DrawingContext dc, double px, double py)
         {
             if ((_gray ? Stroke : TryFindResource("TextBrush") as Brush ?? Stroke) is not { } color) return;
             double t = Math.Max(1, Math.Round(2 / px)) * px, u = Math.Max(1, Math.Round(2 / py)) * py;
+            if (CutPiece(t / 2) is { } corners)
+            {
+                var shape = new StreamGeometry();
+                using (var pen = shape.Open())
+                {
+                    pen.BeginFigure(corners[0], false, true);
+                    foreach (Point corner in corners.Skip(1)) pen.LineTo(corner, true, false);
+                }
+                dc.DrawGeometry(null, new Pen(color, t) { LineJoin = PenLineJoin.Miter }, shape);
+                return;
+            }
             double left = Margin.Left, top = Margin.Top, r = Math.Max(0, _corner - t / 2);
             var edge = new Rect(-left + t / 2, -top + u / 2, Math.Max(0, ActualWidth + left + Margin.Right - t), Math.Max(0, ActualHeight + top + Margin.Bottom - u));
             dc.DrawRoundedRectangle(null, new Pen(color, t), edge, r, r);

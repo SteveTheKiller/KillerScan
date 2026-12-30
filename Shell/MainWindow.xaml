@@ -352,7 +352,7 @@
                      language needs it; short titles still size to their text and stay centered. -->
                 <StackPanel Grid.Row="0">
                     <DockPanel x:Name="HistorySidebarHeader" HorizontalAlignment="Center" Margin="8,0,8,6">
-                        <a11y:Glyph x:Name="SidebarSectionIcon" DockPanel.Dock="Left" Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,6,0"
+                        <a11y:Glyph x:Name="SidebarSectionIcon" DockPanel.Dock="Left" Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="{DynamicResource ScanHeadingIconMargin}"
                                    Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
                         <!-- Its text is set in Sidebar.cs alone. On Linux a text given here comes back with every language switch. -->
                         <TextBlock x:Name="SidebarHeading" theme:Marker.Enabled="True" TextAlignment="Center"
@@ -410,21 +410,20 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ListBoxItem">
                                         <Grid Margin="0,0,0,2">
-                                            <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                                            <!-- Grain over the hover fill, under the row, as on menu rows and card tiles. -->
-                                            <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                            <controls:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                                             <ContentPresenter Margin="{TemplateBinding Padding}"/>
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                                                <Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/>
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                                                <Setter TargetName="RowGrain" Property="Visibility" Value="Collapsed"/>
                                             </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                                                <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                                            </MultiTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Setter.Value>
@@ -553,22 +552,21 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="ListBoxItem">
                                         <Grid Margin="0,0,0,2">
-                                            <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                                            <!-- Grain over the hover fill, under the row, as on menu rows and card tiles. -->
-                                            <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                            <controls:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                                             <ContentPresenter Margin="{TemplateBinding Padding}"/>
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                                                <Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/>
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                                                <Setter TargetName="RowGrain" Property="Visibility" Value="Collapsed"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                                             </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                                                <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                                            </MultiTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Setter.Value>
@@ -642,7 +640,7 @@
         </Thumb>
 
         <Border x:Name="SidebarToggleStrip" Grid.Row="1" Grid.Column="0" Panel.ZIndex="20"
-                HorizontalAlignment="Right" Width="{DynamicResource RailWidth}" Background="Transparent">
+                HorizontalAlignment="Right" Background="Transparent">
         <!-- The free part above the icons is the chevron's too (RailToggle.cs). -->
         <Grid x:Name="RailGrid" Background="Transparent">
         <!-- Chevron: pinned to the top of the rail on its own, per the family rail order. -->
@@ -652,10 +650,10 @@
                 Click="SidebarToggle_Click"/>
 
         <!-- Right-aligned inside the sidebar lane, so it rides the panel's inner lip and stays
-             put at the window edge while the panel is collapsed. Width is pinned to the rail so
-             the glyphs stay centred on their own strip however wide the lane gets. -->
+             put at the window edge while the panel is collapsed. Its width is the rail's (Sidebar.cs
+             ScaleSidebar), so the glyphs stay centred on their own strip however wide the lane gets. -->
         <StackPanel x:Name="RailButtons" VerticalAlignment="Bottom" Panel.ZIndex="20"
-                    HorizontalAlignment="Right" Width="{DynamicResource RailWidth}" Margin="2,0,0,6">
+                    HorizontalAlignment="Right" Margin="2,0,0,6">
             <Button x:Name="SpeedTestButton" Style="{StaticResource RailButton}" Content="&#xE9D2;"
                     Click="SpeedTestButton_Click" Margin="0,0,0,10">
                 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_SpeedTest}"/><Run Text=" (F4)"/></TextBlock></Button.ToolTip>
@@ -678,7 +676,7 @@
                 </Button.ToolTip>
             </Button>
             <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
-                    Content="?" FontFamily="Consolas" FontSize="22"
+                    Content="?" FontFamily="Consolas" FontSize="{DynamicResource RailTextGlyphSize}"
                     Click="ShortcutHelp_Click" Margin="0,0,0,10"
                     ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
             <Button x:Name="LangButton" Style="{StaticResource RailButton}"

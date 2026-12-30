@@ -169,13 +169,13 @@ namespace KillerFamily.Accessibility
             // Menu hover is a selection, so it takes the Highlight pair the way Windows' own menus do.
             Brushes(highlightBrush, "PrimaryBrush", "PrimaryHoverBrush", "PrimaryPressedBrush",
                 "PrimaryFillBaseBrush", "PrimaryFillBrush", "AccentFillBrush", "OutlineFillBrush", "PrimaryButtonFaceBrush", "SelectionBg", "RowSelectedBrush", "SelectionAccent",
-                "OutlineHoverBrush", "OutlineHoverFillBrush", "CaptionHoverBrush", "CaptionCloseHoverBrush",
+                "OutlineHoverBrush", "OutlineHoverFillBrush", "OutlinePressedFillBrush", "CaptionHoverBrush", "CaptionCloseHoverBrush",
                 "CalendarViewSelectedBrush", "MenuHoverBrush", "ChipHoverEdgeBrush", "SecondaryHoverEdgeBrush");
             Brushes(highlightBrush, "DatabaseSelectionBrush", "TextSelectionBrush", "SelectionFillBrush", "TabActiveRingBrush", "TabFootLineBrush",
                 "CheckBoxCheckedBackgroundBrush", "CheckBoxCheckedBrush", "FocusedPaneBrush", "SettingsOpenRowBg");
             Brushes(highlightTextBrush, "OnPrimaryBrush", "PrimaryButtonTextBrush", "PrimaryButtonHoverTextBrush", "ToggleOnTextBrush", "SelectionFg", "OutlineHoverTextBrush",
                 "ComboHighlightTextBrush", "CaptionHoverTextBrush", "CaptionCloseHoverTextBrush", "MenuHoverTextBrush",
-                "MenuTrackTextBrush");
+                "MenuTrackTextBrush", "DayPickedTextBrush");
             Brushes(highlightTextBrush, "CaptionCloseHoverFgBrush", "AboutCloseHoverFg", "CaptionPressedTextBrush",
                 "DatabaseSelectionTextBrush", "TextSelectionTextBrush", "GridSelectedTextBrush", "GridSelectedTypeTextBrush", "CheckMarkBrush",
                 "CheckBoxCheckBrush", "OnOutlineBtnBrush", "TileCheckedTextBrush");
@@ -183,6 +183,15 @@ namespace KillerFamily.Accessibility
             var danger = new SolidColorBrush(Color.FromRgb(0xE0, 0x44, 0x44)); danger.Freeze();
             Brushes(danger, "DangerRed");
             Brushes(System.Windows.Media.Brushes.Transparent, "CaptionButtonBrush", "PrimaryButtonEdgeBrush");
+            // Straight tabs and buttons, and the open tab has its line instead of a stroke behind its name.
+            d["CutPaper"] = false;
+            Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush");
+            Brushes(windowTextBrush, "TabMarkerTextBrush", "BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush",
+                "MenuRowHoverTextBrush", "MenuRowPressedTextBrush");
+            Brushes(windowBrush, "BareFaceBrush");
+            d["ComboRowMargin"] = new Thickness(0);
+            Brushes(highlightBrush, "ToolHoverTextBrush", "QuietHoverTextBrush", "OnTextBrush", "IconButtonHoverEdgeBrush", "ComboPickedTextBrush");
+            Brushes(highlightTextBrush, "ComboHoverTextBrush", "ComboPickedHoverTextBrush", "TilePressedTextBrush", "SwitchOnTextBrush", "ChipOnTextBrush", "ChipPressedTextBrush");
             // The main button under the pointer and pressed: a little of its words' color over the Highlight.
             var over = highlightTextBrush.Clone(); over.Opacity = 0.22; over.Freeze();
             Brushes(over, "PrimaryButtonHoverTintBrush", "PrimaryButtonPressTintBrush");

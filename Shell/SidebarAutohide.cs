@@ -49,6 +49,14 @@ namespace KillerScan.Shell
             ApplyPaneInset();
         }
 
+        /// <summary>Another size was picked for the icons. The panel keeps its width, and the results give or take the
+        /// difference.</summary>
+        private void ResizeRail()
+        {
+            RailGrid.UpdateLayout();   // whether the icons fit goes by their new size (FittingRailScale)
+            RefreshSidebarWidth();
+        }
+
         private void ToggleRailAutohide()
         {
             App.SetSetting(RailAutohideSetting, RailAutohides ? "0" : "1");

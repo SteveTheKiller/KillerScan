@@ -794,6 +794,10 @@
     <sys:String x:Key="Str_Card_New">Создать</sys:String>
     <sys:String x:Key="Str_Topology_Order">Порядок</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Боковая панель</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Размер значков боковой панели</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Мелкие</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Средние</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Крупные</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматически скрывать значки</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Сторона</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Вкладки рабочей области</sys:String>

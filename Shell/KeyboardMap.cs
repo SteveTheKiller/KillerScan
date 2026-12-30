@@ -264,10 +264,10 @@ namespace KillerScan.Shell
                 Width = KeyboardUnit * width - 4,
                 Height = 40,
                 Margin = new Thickness(0, 0, 4, 0),
-                CornerRadius = new CornerRadius(3),
                 BorderThickness = new Thickness(1),
                 Child = grid
             };
+            key.SetResourceReference(Border.CornerRadiusProperty, "KeyCapCornerRadius");
             // KeyCapBrush, not SurfaceBrush directly: the cap tracks SurfaceBrush on every theme
             // that does not declare it, but 98SE paints its caps white so the map does not read
             // as a slab of button-face gray. Same key in KillerNotes and KillerShell.

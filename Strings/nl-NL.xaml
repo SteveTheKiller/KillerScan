@@ -808,6 +808,10 @@
     <sys:String x:Key="Str_Card_New">Nieuw</sys:String>
     <sys:String x:Key="Str_Topology_Order">Volgorde</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Zijbalk</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Grootte van de pictogrammen in de zijbalk</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Klein</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Middelgroot</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Groot</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Balk automatisch verbergen</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Kant</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Werktabbladen</sys:String>

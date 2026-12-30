@@ -15,10 +15,7 @@ namespace KillerScan.Shell
         // The five views are permanent tabs joined to the content pane, below it by default and
         // above it on request (KillerShell's placement choice, same strings and shortcuts). The
         // active tab wears the pane's own fill and edge, open on the side it shares with the pane,
-        // so the pane and its tab read as one sheet; the pane squares its corners on that side.
-        // The pane's corner on the tab side, beside a tab that is not at an end. The active tab's own tops come from
-        // TabCornerRadius (8px, KillerPDF's tab).
-        private const double TabRadius = 3.0;
+        // so the pane and its tab read as one sheet; the pane squares its corner where the active tab is the end tab.
         private readonly Dictionary<string, ViewTab> _viewTabs = [];
         // One row, equal shares: the tabs span the pane's width, as KillerShell's do, until each is ViewTabMaxWidth
         // wide. Past that a wide window would stretch five tabs into long empty bars, so the strip stops and sits at
@@ -245,8 +242,8 @@ namespace KillerScan.Shell
             caption.SetResourceReference(System.Windows.Documents.Run.TextProperty, key);
             if (tip.Inlines is { } words) { words.Add(caption); words.Add(" (" + shortcut + ")"); }
             tab.ToolTip = tip;
-            tab.MouseEnter += (_, _) => ShowTabHoverLine(tab, true);
-            tab.MouseLeave += (_, _) => ShowTabHoverLine(tab, false);
+            tab.MouseEnter += (_, _) => ShowTabHover(tab, true);
+            tab.MouseLeave += (_, _) => ShowTabHover(tab, false);
             tab.MouseLeftButtonUp += (_, e) => { action(); e.Handled = true; };
             tab.KeyDown += (_, e) =>
             {
@@ -317,9 +314,15 @@ namespace KillerScan.Shell
             tab.HoverLine.Margin = tab.AccentLine.Margin;
         }
 
-        /// <summary>The hover line shows while the pointer is on a tab that isn't the open one.</summary>
-        private void ShowTabHoverLine(ViewTab tab, bool over) =>
-            tab.HoverLine.Visibility = over && tab.View != _workspaceView ? Visibility.Visible : Visibility.Collapsed;
+        /// <summary>The hover line shows, and the name brightens, while the pointer is on a tab that isn't the open one. The
+        /// open tab's name has the color that reads on its stroke; its icon beside the stroke keeps the tab's own.</summary>
+        private void ShowTabHover(ViewTab tab, bool over)
+        {
+            bool open = tab.View == _workspaceView;
+            tab.HoverLine.Visibility = over && !open ? Visibility.Visible : Visibility.Collapsed;
+            if (Services.ThemeManager.Current == Services.Theme.SE98) return;   // StyleViewTab: every name is the caption's black
+            tab.Title.SetResourceReference(TextBlock.ForegroundProperty, open ? "TabMarkerTextBrush" : over ? "TextBrush" : "MutedTextBrush");
+        }
 
         private static readonly Transform FlipVertical = (Transform)new ScaleTransform(1, -1).GetAsFrozen();
 
@@ -338,18 +341,19 @@ namespace KillerScan.Shell
 
         private void StyleViewTab(ViewTab tab)
         {
-            // KillerPDF's tab, on the kit's TabSurfaceBorder (Controls/TabSurfaceBorder.cs). The
-            // active tab is the page's own fill and grain, outlined in PaneBorderBrush at
-            // TabStripeThickness with 8px tops, its foot curving out into the pane's border, and a
-            // fading accent line along the foot, so the tab and the page are one sheet. Inactive tabs
-            // are bare, split by TabDividerFadeBrush, with a gray hover line in the accent line's place. The control
+            // The kit's TabSurfaceBorder (Controls/TabSurfaceBorder.cs). The active tab is the page's
+            // own fill and grain, cut from paper by hand (CutTab.cs) and outlined in PaneBorderBrush at
+            // TabStripeThickness, its foot running into the pane's border, with its name on a marker
+            // stroke, so the tab and the page are one sheet. Inactive tabs are bare, split by
+            // TabDividerFadeBrush, and their name brightens under the pointer. A line along the foot is
+            // left to Windows' high contrast (TabFootLineBrush, TabHoverLineBrush). The control
             // only knows a top strip, so a bottom strip is the same tab drawn upside down with
             // its contents turned back (KillerShell's TabPlacementTransform).
             bool active = tab.View == _workspaceView;
             bool bottom = _tabsAtBottom;
             Border grain = tab.Grain, ink = tab.Ink;
             tab.AccentLine.Visibility = tab.Mark.Visibility = Visibility.Collapsed;
-            ShowTabHoverLine(tab, tab.IsMouseOver);
+            ShowTabHover(tab, tab.IsMouseOver);
             Controls.ThemeMotif.SetPart(ink, Controls.MotifPart.None);
             ink.Visibility = Visibility.Collapsed;
             tab.InkBrushKey = null;
@@ -375,11 +379,15 @@ namespace KillerScan.Shell
             bool retroTerminal = retro && active && tab.View == "terminal";
             RetroTabs.StyleTab(tab, retro, active, bottom, _stripScale, retroTerminal ? "TerminalBackgroundBrush" : face);
             if (retroTerminal) tab.SetResourceReference(TextElement.ForegroundProperty, "TerminalForegroundBrush");
-            if (retro) { ApplyTabInsets(tab); return; }
+            if (retro)
+            {
+                tab.Title.SetResourceReference(TextBlock.ForegroundProperty, retroTerminal ? "TerminalForegroundBrush" : "TextBrush");
+                ApplyTabInsets(tab);
+                return;
+            }
             if (active)
             {
-                // KillerPDF's tab: 8px tops (TabCornerRadius), outlined in the pane's own border, which the foot curves
-                // out into, with the accent line along the foot.
+                // Corners above 0 are what the kit cuts to its paper shape.
                 tab.SetResourceReference(Border.CornerRadiusProperty, "TabCornerRadius");
                 tab.AccentLine.Visibility = tab.Mark.Visibility = Visibility.Visible;
                 tab.SetResourceReference(Border.BackgroundProperty, face);
@@ -470,15 +478,15 @@ namespace KillerScan.Shell
         /// <summary>
         /// KillerShell's TabSideCorners (Shell/Tabs.cs): the pane keeps its full radius on the side
         /// away from the tabs. On the tab side a corner is square where the active tab is the end
-        /// tab, so the pane's edge runs straight up into the tab, and TabRadius anywhere else.
+        /// tab, so the pane's edge runs straight up into the tab, and the same as the others anywhere else.
         /// </summary>
         private void ApplyPaneCorners()
         {
-            double r = PaneRadius(), t = Math.Min(TabRadius, r);
+            double r = PaneRadius();
             // In the title bar the tabs land inside the pane's top edge, clear of both corners.
             bool left = !_tabsInTitle && (_viewTabStrip.Children[0] as ViewTab)?.View == _workspaceView;
             bool right = _stripAtRightEdge && (_viewTabStrip.Children[^1] as ViewTab)?.View == _workspaceView;
-            double l = left ? 0 : _tabsInTitle ? r : t, rt = right ? 0 : _tabsInTitle ? r : t;
+            double l = left ? 0 : r, rt = right ? 0 : r;
             var corners = _tabsAtBottom ? new CornerRadius(r, r, rt, l) : new CornerRadius(l, rt, r, r);
             DevicesPane.CornerRadius = corners;
             DevicesPaneShadow.Corners = corners;
@@ -525,7 +533,7 @@ namespace KillerScan.Shell
             if (_viewTabBand.Margin != margin) _viewTabBand.Margin = margin;
         }
 
-        private double PaneRadius() => TryFindResource("PaneCornerRadiusValue") is double d && d >= 0 ? d : 6.0;
+        private double PaneRadius() => TryFindResource("PaneCornerRadiusValue") is double d && d >= 0 ? d : 0;
 
         private void UpdateWorkspaceNavigation()
         {

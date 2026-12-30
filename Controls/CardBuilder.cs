@@ -2295,6 +2295,8 @@ namespace KillerFamily.Controls
                     // After ShowTileState's own Loaded paint, which would otherwise put the theme's color back.
                     button.Loaded += (_, _) =>
                     {
+                        // A tile that is on has the selection's color, and its glyph the words' color.
+                        if (on && button.TryFindResource("CutPaper") is true) return;
                         if (button.Template?.FindName("Glyph", button) is TextBlock g) g.Foreground = glyphColor;
                     };
                 if (tile.Drawing != IconDrawing.None) ShowDrawing(button, tile.Drawing);
@@ -2369,6 +2371,13 @@ namespace KillerFamily.Controls
         {
             if (on) button.SetResourceReference(Control.BackgroundProperty, "RowSelectedBrush");
             else button.ClearValue(Control.BackgroundProperty);
+            // A cut tile takes the selection's color and its words from the template, in every state.
+            KillerScan.Controls.CutFace.SetTileOn(button, on);
+            if (button.TryFindResource("CutPaper") is true)
+            {
+                foreach (string part in new[] { "Glyph", "Caption", "Shortcut" }) (button.Template?.FindName(part, button) as TextBlock)?.ClearValue(TextBlock.ForegroundProperty);
+                return;
+            }
             bool stated = on && button.TryFindResource("TileCheckedTextBrush") is Brush;
             // A theme that derives the selected-row color from its accent (Light) also makes it a solid fill without
             // stating a text color, so any part that no longer reads on an opaque fill (4.5:1 for text, 3:1 for the
@@ -2578,7 +2587,7 @@ namespace KillerFamily.Controls
             return Labeled(label, wrap);
         }
 
-        /// <summary>A labeled segmented toggle (CardSegment): one choice of several. A click on
+        /// <summary>A labeled switch (SlideSwitch): one choice of several. A click on
         /// the choice that is already on just closes the card.</summary>
         public static MenuItem SegmentRow(string label, IEnumerable<CardChoice> choices)
         {
@@ -2587,7 +2596,6 @@ namespace KillerFamily.Controls
             foreach (var c in choices)
             {
                 var r = new RadioButton { Content = c.Text, GroupName = group, IsChecked = c.On, IsEnabled = c.Enabled, ToolTip = Tip(c.Tip, c.Gesture) };
-                r.SetResourceReference(FrameworkElement.StyleProperty, "CardSegment");
                 AutomationProperties.SetName(r, c.Tip);
                 ToolTipService.SetShowOnDisabled(r, true);
                 if (!string.IsNullOrEmpty(c.Gesture)) AutomationProperties.SetAcceleratorKey(r, c.Gesture);
@@ -2596,10 +2604,7 @@ namespace KillerFamily.Controls
                 r.Click += (_, _) => { Close(r); if (!was) run(); };
                 stack.Children.Add(r);
             }
-            var track = new Border { HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(2), Child = stack };
-            track.SetResourceReference(Border.BackgroundProperty, "MenuHoverBrush");
-            track.SetResourceReference(Border.CornerRadiusProperty, "ControlCornerRadius");
-            return Labeled(label, track);
+            return Labeled(label, new KillerScan.Controls.SlideSwitch { Child = stack });
         }
 
         /// <summary>A labeled row holding any control, its label on the card's label column.</summary>

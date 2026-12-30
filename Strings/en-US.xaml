@@ -815,6 +815,10 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Card_New">New</sys:String>
     <sys:String x:Key="Str_Topology_Order">Order</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidebar</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Sidebar icon size</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Small</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medium</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Large</sys:String>
     <sys:String x:Key="Str_Sidebar_AutohideRail">Autohide rail</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Side</sys:String>
     <sys:String x:Key="Str_Layout_TabsTitle">Workspace tabs</sys:String>

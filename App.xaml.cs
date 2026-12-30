@@ -80,6 +80,7 @@ namespace KillerScan
             AddContrastNames();
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
+            Controls.SharpEdges.Install();   // lines stay sharp at every app size and display scaling
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
             Controls.TextInputMenu.Register();   // the right-click card of every text box
             Controls.TooltipOwner.Register();   // a tooltip goes when its view does
@@ -208,6 +209,7 @@ namespace KillerScan
             KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
             Services.ThemeManager.Initialize();
             Services.FilmGrain.Initialize();   // after the theme, before the window is built
+            Shell.RailSizes.Init();
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new Shell.MainWindow(uiScanTarget, startUiScan);
             MainWindow.Show();

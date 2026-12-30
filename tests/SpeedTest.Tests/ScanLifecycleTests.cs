@@ -86,9 +86,10 @@ internal static class ScanLifecycleTests
             Call(window, "NewScan", "");
             var workspace = (ScanWorkspace)Field("_scanWorkspace");
             workspace.Location.History.SeedDemo([]);
+            workspace.Location.SpeedTests.SeedDemo([]);
             Call(window, "RefreshHistoryList");
             Call(window, "HistoryButton_Click", null, new System.Windows.RoutedEventArgs());
-            string Shown() => ((System.Windows.Documents.Run)((HistoryWorkspace)Field("_historyWorkspace")).FindName("HistoryTarget")).Text;
+            string Shown() => ((System.Windows.Controls.TextBlock)((HistoryWorkspace)Field("_historyWorkspace")).FindName("HistoryTarget")).Text;
             string empty = (string)System.Windows.Application.Current.FindResource("Str_History_Empty");
             Require((string)Field("_workspaceView") == "history" && Shown() == empty, "History opens empty before the first scan: " + Shown());
 
@@ -133,7 +134,7 @@ internal static class ScanLifecycleTests
                 "A canceled automatic deep phase saves one explicitly canceled snapshot.");
             var history = new HistoryWorkspace();
             history.ShowEntry(ScanHistory.Entries.Last());
-            Require(((System.Windows.Documents.Run)history.FindName("HistoryTarget")).Text.Contains("Scan canceled"),
+            Require(((System.Windows.Controls.TextBlock)history.FindName("HistoryTarget")).Text.Contains("Scan canceled"),
                 "Canceled history exposes its status in the selected snapshot's heading.");
             scanner.Results.Enqueue(() => Task.FromResult(new List<NetworkDevice>
                 { new() { IpAddress = "192.0.2.1", OpenPorts = [80] } }));
@@ -142,7 +143,7 @@ internal static class ScanLifecycleTests
             Require(ScanHistory.Entries.Count == 4 && recorded == 3 && ScanHistory.Entries.Last().Completion == ScanCompletion.Partial,
                 "A failed deep phase saves one explicitly partial snapshot.");
             history.ShowEntry(ScanHistory.Entries.Last());
-            Require(((System.Windows.Documents.Run)history.FindName("HistoryTarget")).Text.Contains("Partial scan"),
+            Require(((System.Windows.Controls.TextBlock)history.FindName("HistoryTarget")).Text.Contains("Partial scan"),
                 "Partial history exposes its status in the selected snapshot's heading.");
             Require(ScanHistory.Entries.Last().ToString().Contains("Partial scan"), "The history row's accessible name includes the partial status.");
             scanner.DeepResult = ip => Task.FromResult(new NetworkDevice { IpAddress = ip, OpenPorts = [443] });

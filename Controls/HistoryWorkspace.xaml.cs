@@ -128,10 +128,7 @@ namespace KillerScan.Controls
                 HistoryTarget.Text += " · " + state;
                 HistoryEntryContext.Text += " · " + state;
             }
-            HistoryDateSeparator.Text = _entry == null ? string.Empty : " · ";
-            HistoryPreviousTimestamp.Text = comparing ? comparison!.Previous!.ScannedAt.ToString("g") : string.Empty;
-            HistoryComparisonSeparator.Text = comparing ? " / " : string.Empty;
-            HistoryCurrentTimestamp.Text = _entry?.ScannedAt.ToString("g") ?? string.Empty;
+            ShowDates(comparing ? comparison!.Previous!.ScannedAt.ToString("g") : string.Empty, _entry?.ScannedAt.ToString("g") ?? string.Empty);
             if (_entry == null)
             {
                 HistorySummary.Text = empty;
@@ -156,13 +153,23 @@ namespace KillerScan.Controls
                     comparison.Removed.Count, comparison.Changed.Count);
         }
 
+        /// <summary>The dates after the target: the older scan's too when two are compared. One without a text takes no room.</summary>
+        private void ShowDates(string previous, string current)
+        {
+            foreach (var (part, text) in new[] { (HistoryDateSeparator, current.Length > 0 ? " · " : string.Empty), (HistoryPreviousTimestamp, previous),
+                (HistoryComparisonSeparator, previous.Length > 0 ? " / " : string.Empty), (HistoryCurrentTimestamp, current) })
+            {
+                part.Text = text;
+                part.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
         private void ShowSpeedTest(ScanHistoryEntry entry, SavedSpeedTest test)
         {
             string when = entry.ScannedAt.ToString("g");
             HistoryTarget.Text = entry.Name.Length > 0 ? entry.Name : Loc("Str_History_SpeedTest");
-            HistoryDateSeparator.Text = " · ";
-            HistoryPreviousTimestamp.Text = HistoryComparisonSeparator.Text = HistoryComparisonContext.Text = string.Empty;
-            HistoryCurrentTimestamp.Text = when;
+            HistoryComparisonContext.Text = string.Empty;
+            ShowDates(string.Empty, when);
             HistoryEntryContext.Text = $"{Loc("Str_History_SpeedTest")} · {test.Server} · {when}";
             HistorySummary.Text = Loc(test.Completed ? "Str_Speed_Completed" : "Str_Speed_Limited");
             string Value(double? value, string unit) => value is { } number ? number.ToString("N1") + " " + unit : Loc("Str_Speed_Unavailable");

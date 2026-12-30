@@ -11,6 +11,10 @@
     <Thickness x:Key="ScanToolbarInset">0</Thickness>
     <CornerRadius x:Key="ScanSplitLeftCorners">0</CornerRadius>
     <CornerRadius x:Key="ScanSplitRightCorners">0</CornerRadius>
+    <CornerRadius x:Key="KeyCapCornerRadius">3</CornerRadius>
+    <!-- No strokes here. -->
+    <Thickness x:Key="ScanHeadingIconMargin">0,0,6,0</Thickness>
+    <Thickness x:Key="HistoryDateMargin">0</Thickness>
     <!-- Win98's caption buttons sit 2px in from the right, in the middle of the caption (Shell/Theme.cs SizeTitleBar). -->
     <Thickness x:Key="ScanCaptionButtonsMargin">0,0,2,0</Thickness>
     <!-- Plain white, as a Win98 list view. With Film Grain on, the theme's FieldGrainOpacity puts the grain on it
@@ -47,7 +51,6 @@
     <SolidColorBrush x:Key="ExportButtonBackground" Color="#c0c0c0" po:Freeze="True"/>
     <Visibility x:Key="RailSeparatorVisibility">Collapsed</Visibility>
     <GridLength x:Key="RailColumnWidth">28</GridLength>
-    <sys:Double x:Key="RailWidth">28</sys:Double>
     <Thickness x:Key="RailSeparatorMargin">0</Thickness>
     <!-- Win98 leaves 7 face columns between a tab page's gray and black edge and the window frame's; at 2 the two edges
          read as one zebra stripe. The frame's own 2 (WindowFramePadding) count, so 5 are left for the page. -->
