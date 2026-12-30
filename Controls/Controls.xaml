@@ -91,7 +91,7 @@
                          theme + accent gets identical feedback from this one template. The old
                          PrimaryHoverBrush swap was invisible whenever a palette left hover ==
                          primary (which most did) - no per-palette hover brushes to sync now. -->
-                    <Grid>
+                    <Grid x:Name="root" Tag="{DynamicResource UseDialogCaption}">
                     <!-- Trash Polka: the window's darker polka under a see-through face, as on OutlineButton. ThemeMotif
                          leaves it unpainted (empty) on every other theme. -->
                     <Border x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
@@ -104,9 +104,11 @@
                             <!-- Nothing but on Trash Polka, whose main button is an outline in the accent. -->
                             <Border x:Name="edge" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     BorderBrush="{DynamicResource PrimaryButtonEdgeBrush}" BorderThickness="1"/>
+                            <Border x:Name="room">
                             <ContentPresenter x:Name="label" Margin="{TemplateBinding Padding}"
                                               HorizontalAlignment="Center" VerticalAlignment="Center"
                                               TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale"/>
+                            </Border>
                         </Grid>
                     </Border>
                     <!-- Raised bevel. Nothing on any theme but 98SE, where a default button is a
@@ -136,6 +138,37 @@
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
                         </Trigger>
+                        <!-- 98SE: the letters are measured as the window's are and the padding is around them as on the gray
+                             button beside it, so both words stand on the same line (tests/ButtonText). A window measures them
+                             the second way at an app size other than 100%. The Linux translation leaves these out, as letters
+                             are measured in one way only there. -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, ElementName=root}" Value="True"/>
+                                <Condition Binding="{Binding Path=(TextOptions.TextFormattingMode), RelativeSource={RelativeSource Self}}" Value="Display"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="room" Property="Padding" Value="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="room" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="label" Property="Margin" Value="0"/>
+                            <Setter TargetName="label" Property="TextOptions.TextFormattingMode" Value="Display"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, ElementName=root}" Value="True"/>
+                                <Condition Binding="{Binding Path=(TextOptions.TextFormattingMode), RelativeSource={RelativeSource Self}}" Value="Ideal"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="room" Property="Padding" Value="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Setter TargetName="room" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="label" Property="Margin" Value="0"/>
+                        </MultiDataTrigger>
+                        <!-- Without a height of its own the button would grow by that edge. -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, ElementName=root}" Value="True"/>
+                                <Condition Binding="{Binding Height, RelativeSource={RelativeSource Self}}" Value="NaN"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="room" Property="BorderThickness" Value="0"/>
+                        </MultiDataTrigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonPressTintBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
