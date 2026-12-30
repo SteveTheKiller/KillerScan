@@ -105,6 +105,11 @@ internal static class ReportLogoTests
         if (!unknown.Contains("class='theme-dark'") || !unknown.Contains("setTheme(saved||'dark')"))
             throw new InvalidOperationException("A report in an unknown theme falls back to Dark.");
 
+        // Malaise's accent and its name are peach, as in the app. Mourning keeps its pink.
+        foreach (var (key, accent) in new[] { ("malaise", "#ffb199"), ("mourning", "#ff6f91") })
+            if (!Line("html.theme-" + key + "{").Contains("--accent:" + accent + ";") || ReportLogoColors.Variants[key][3] != accent)
+                throw new InvalidOperationException("The report's accent and logo in " + key + " are " + accent + ".");
+
         if (!ReportLogoColors.Variants.TryGetValue("light-yellow", out var yellow) || yellow[4] == "none"
             || ReportLogoColors.Variants.Where(v => v.Key != "light-yellow").Any(v => v.Value[4] != "none"))
             throw new InvalidOperationException("Only light-yellow carries the outline layer.");

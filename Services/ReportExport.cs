@@ -371,7 +371,7 @@ namespace KillerScan.Services
             new("cyanotic", "#001a28", "#00263a", "#003a5a", "#3aa0d8", "#fffde8", "#e0d49a", "#2c5a86", "#0a5478"),
             new("ectoplasm","linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#293c3f", "#ead900", "#f4f4f0", "#d7d7cf", "#096366", "#25232c"),
             new("decay",    "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#403f3b", "#8fa88d", "#f2f4f3", "#d8cfb5", "#5c554c", "#5f6258"),
-            new("malaise",  "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#343b3d", "#ff6f91", "#f2f4f3", "#d8cfb5", "#394742", "#4b5b57"),
+            new("malaise",  "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#343b3d", "#ffb199", "#f2f4f3", "#d8cfb5", "#394742", "#4b5b57"),
             new("sepulchre","linear-gradient(90deg,#25282b 0%,#2c5458 100%)", "#454039", "#3a352f", "#4faaa8", "#f4f4f0", "#d7d7cf", "#4d3d2b", "#2d595d"),
             new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#343344", "#dd8500", "#f4f4f0", "#d7d7cf", "#5c527d", "#312958"),
             new("mourning", "#3b3642", "#34373e", "#554c5d", "#ff6f91", "#f4f4f0", "#d7d7cf", "#756b79", "#a75167"),
