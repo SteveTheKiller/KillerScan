@@ -751,6 +751,6 @@
     if (!words) return;
     keys.forEach(function (key, i) { if (texts[locale][i]) words[key] = texts[locale][i]; });
     if (tab[locale]) words.grp_sites = tab[locale];
-    if (card[locale]) words.help_cards_custom = words.help_cards_custom.split(card[locale][0]).join(card[locale][1]);
+    if (card[locale] && words.help_cards_custom) words.help_cards_custom = words.help_cards_custom.split(card[locale][0]).join(card[locale][1]);
   });
 }());
