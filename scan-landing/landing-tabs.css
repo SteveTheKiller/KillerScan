@@ -46,16 +46,15 @@ html[data-theme] body.kp-tabbed .content .feature-stage > [data-panel].on { disp
 /* Front page hero: the pitch on the left, the app crossfading on the right. */
 body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 .hero2 { --hero-icon-h: clamp(112px, 11.5vw / var(--ui-scale, 1), 156px); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); gap: 10px 44px; align-items: start; padding: 40px 0 30px; text-align: left; }
-/* The logo runs centered across the top of the hero, and the pitch and the screenshot start together
-   under it, the screenshot level with the tagline. */
-.hero2 > .hero-lockup { grid-column: 1 / -1; }
-.hero2 .hero2-shots { margin-top: 18px; }
+/* The logo and the tagline under it run centered across the top of the hero. The pitch and the screenshot
+   start level with each other below them. */
+.hero2 > :is(.hero-lockup, .tagline) { grid-column: 1 / -1; }
 .hero2 .hero-lockup { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: nowrap; }
 .hero2 .hero-icon { height: var(--hero-icon-h); width: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); }
 .hero2 .hero-lockup > * { min-width: 0; }
 /* A wide wordmark shrinks to its column instead of running into the screenshots. */
 .hero2 .wm-logo { height: clamp(76px, 7.8vw / var(--ui-scale, 1), 108px); width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin: 0; filter: drop-shadow(0 4px 7px rgba(0,0,0,0.5)); }
-.hero2 .tagline { margin: 18px 0 24px; max-width: 520px; font-size: 16.5px; color: var(--text2); text-align: left; }
+.hero2 .tagline { justify-self: center; margin: 6px 0 16px; max-width: 760px; font-size: 16.5px; color: var(--text2); text-align: center; text-wrap: balance; }
 /* The pitch column below the tagline is one width: buttons, package commands, links and facts all
    start and end on the same edges. The first button takes the full row; the rest pair up, and a lone
    second button takes the full row too. */
@@ -214,7 +213,7 @@ html[data-theme] body.kp-tabbed .content .mcp-install-side > .about-card:first-c
 
 @container page (max-width: 900px) {
   .hero2 { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 26px; }
-  .hero2 .hero2-shots { margin-top: 0; }
+  .hero2 .tagline { margin: 0; }
   /* Stacked, the pitch column sits in the middle instead of hugging the left edge with a bare band beside it. */
   .hero2 .hero2-copy { justify-self: center; width: 100%; max-width: var(--cta-w); }
   /* The screenshot under it stays a picture, not a wall: capped and centered. */
