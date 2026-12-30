@@ -42,12 +42,12 @@
   function reach(h, fray) { return [Math.round(4 + h * (.3 + .13 * fray)), Math.round((5 + h * (.5 + .3 * fray)) * 1.15)]; }
 
   /* back is for a name such as "MCP" after "Killer": the ink begins at the name, and only a few thin strands reach that far
-     under the letter before it. */
-  function stroke(w, h, key, fray, dx, dy, back) {
+     under the letter before it. fit is for a stroke that must stay in its box: how much of each end's length it has room for. */
+  function stroke(w, h, key, fray, dx, dy, back, fit) {
     var v = look(key), r = random(hash('ends ' + key)), path = '', k = back / 8.56;
     function u(a, b) { return a + (b - a) * r(); }
     var streaks = h >= 18, top = streaks ? Math.max(1.6, h * (.095 + .035 * fray)) : .6;
-    var left = back || 3 + h * (.3 + .15 * fray), right = (4 + h * (.55 + .32 * fray)) * 1.15, tilt = v[6] * Math.min(h * .1, w * .02);
+    var fl = fit ? fit[0] : 1, fr = fit ? fit[1] : 1, left = back || (3 + h * (.3 + .15 * fray)) * fl, right = (4 + h * (.55 + .32 * fray)) * 1.15 * fr, tilt = v[6] * Math.min(h * .1, w * .02);
     function add(p) {
       for (var i = 0; i < p.length; i += 2)
         path += (i ? 'L' : 'M') + (p[i] + dx).toFixed(1) + ' ' + (Math.min(h, Math.max(0, p[i + 1] + tilt * (.5 - p[i] / w))) + dy).toFixed(1);
@@ -60,7 +60,7 @@
     var most = Math.min(9 + Math.round(2 * fray), Math.max(5, Math.round((h - 2 * top) / 2.1)));
     [0, 1].forEach(function (a) {
       var m = Math.max(4, Math.round(most * v[2 + a])), step = (h - 2 * top) / m, from = a ? x1 : x0, s = a ? 1 : -1, shape = v[4 + a];
-      var long = a ? (4 + h * (.55 + .32 * fray)) * v[1] : Math.min(left, (3 + h * (.3 + .15 * fray)) * v[0]);
+      var long = a ? (4 + h * (.55 + .32 * fray)) * v[1] * fr : Math.min(left, (3 + h * (.3 + .15 * fray)) * v[0] * fl);
       var odd = r() < .5 ? 0 : 1, lone = Math.floor(r() * m);
       for (var i = 0; i < m; i++) {
         var t = i / (m - 1), c = Math.abs(2 * t - 1);
@@ -75,6 +75,7 @@
             : foot.concat(from - 1.4 * k, y + .55 * k, far, y + .3 * k, far, y - .3 * k, from - 1.4 * k, y - .55 * k, head));
           continue;
         }
+        if (fit && long) e = Math.min(e, (a ? right : left) / long);
         var tip = from + s * long * e, half = step * .53 * s, end = step * (.3 - .05 * fray) * s;
         var neck = from + s * long * Math.min(.12, e * .5);
         add([from - s, y - half, neck, y - half, tip - s, y - end, tip, y, tip - s, y + end, neck, y + half, from - s, y + half]);
@@ -188,6 +189,8 @@
      tabs down the side, are left alone. */
   /* How far a first tab reaches past its page, and a last one that stands on the page's other edge. */
   var HANG = 4;
+  /* The least paper between the stroke, its ragged ends included, and the tab's edge. */
+  var KEEP = 3;
   /* Top left x, y and top right x, y: how far each corner is off square. A y of 0 is the top of the row, which only
      the tallest cut touches. */
   var CUTS = [[-3.5, 0, -2, 3], [2, 4, 3.5, 1], [-3, 1.5, -1, 4.2], [3, 1, 1.5, 3.4], [-1.5, 4, 3.8, 1]];
@@ -248,7 +251,10 @@
     if (old.length) words.setEndBefore(old[0]);
     var b = words.getBoundingClientRect(), look = getComputedStyle(tab), said = words.toString().trim(), ink = look.getPropertyValue('--accent').trim();
     var shadow = /^(.+\)) (-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/.exec(getComputedStyle(page).boxShadow);
-    var key = [w, h, l, r, at, b.left - t.left, b.top - t.top, b.width, said, ink, look.font, rtl, shadow && shadow[0]].join('|');
+    /* Room for the shadow's blur around the tab, but never past the side of the window, where it would make the page wider. */
+    var blur = shadow ? +shadow[4] : 0, room = shadow ? blur * 1.5 + Math.abs(shadow[2]) + 8 : 0;
+    var before = Math.max(0, Math.min(room, (t.left + scrollX) / k)), after = Math.max(0, Math.min(room, (root.clientWidth - t.right - scrollX) / k));
+    var key = [w, h, l, r, at, before, after, b.left - t.left, b.top - t.top, b.width, said, ink, look.font, rtl, shadow && shadow[0]].join('|');
     if (key === row.key && old.length === 1 && old[0].parentNode === tab && old[0] === row.made) return;
     row.key = key;
     [].forEach.call(old, function (o) { o.remove(); });
@@ -270,25 +276,31 @@
     svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
     pen.font = look.font;
     var m = pen.measureText('AShb'), rise = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent;
-    var base = (b.top + b.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise, high = cap + 11.5, ends = reach(high, 0);
-    svg('path', { 'class': 'cut-ink', d: stroke(b.width / k + ends[0] + ends[1], high, said, 0, (b.left - t.left) / k - ends[0], base - cap - 5, 0) }, art);
+    var base = (b.top + b.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise, ends = reach(cap + 11.5, 0);
+    /* The stroke ends inside the paper on every side, whatever the cut and however long the name. */
+    var high = Math.max(base - cap - 5, edge[1][1] + KEEP, edge[2][1] + KEEP), low = Math.min(base + 6.5, h - KEEP);
+    function side(foot, head, y) { return head[0] + (foot[0] - head[0]) * (y - head[1]) / (foot[1] - head[1]); }
+    var from = (b.left - t.left) / k, to = from + b.width / k;
+    var start = Math.max(from - ends[0], Math.max(side(edge[0], edge[1], high), side(edge[0], edge[1], low)) + KEEP);
+    var stop = Math.min(to + ends[1], Math.min(side(edge[3], edge[2], high), side(edge[3], edge[2], low)) - KEEP);
+    svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said, 0, start, high, 0,
+      [Math.max(.2, (from - start) / ends[0]), Math.max(.2, (stop - to) / ends[1])]) }, art);
     tab.appendChild(made);
     tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
 
     /* The tab throws the page's own shadow. It is left out where the page lies, so no shadow falls between the two. */
     row.shade.hidden = !shadow;
     if (!shadow) return;
-    var blur = +shadow[4], room = blur * 1.5 + Math.abs(shadow[2]) + 8, host = row.shade.offsetParent;
+    var host = row.shade.offsetParent, wide = w + before + after, deep = h + 2 * room, pl = Math.max(0, l + before), pr = Math.min(wide, r + before), pt = h - 1 + room;
     row.shade.replaceChildren();
-    row.shade.style.cssText = 'left:0;top:0;width:' + (w + 2 * room) + 'px;height:' + (h + 2 * room) + 'px';
-    var wide = w + 2 * room, deep = h + 2 * room, pl = Math.max(0, l + room), pr = Math.min(wide, r + room), pt = h - 1 + room;
+    row.shade.style.cssText = 'left:0;top:0;width:' + wide + 'px;height:' + deep + 'px';
     row.shade.style.clipPath = 'path(evenodd,"M0 0H' + wide + 'V' + deep + 'H0ZM' + pl + ' ' + pt + 'H' + pr + 'V' + deep + 'H' + pl + 'Z")';
-    var from = row.shade.getBoundingClientRect();
+    var spot = row.shade.getBoundingClientRect();
     if (!host) return;
-    row.shade.style.left = (t.left - from.left) / k - room + 'px';
-    row.shade.style.top = (t.top - from.top) / k - room + 'px';
-    var cast = svg('svg', { width: w + 2 * room, height: h + 2 * room }, row.shade);
-    svg('polygon', { points: points(edge, room + +shadow[2], room + +shadow[3]), fill: shadow[1], style: 'filter:blur(' + blur / 2 + 'px)' }, cast);
+    row.shade.style.left = (t.left - spot.left) / k - before + 'px';
+    row.shade.style.top = (t.top - spot.top) / k - room + 'px';
+    var cast = svg('svg', { width: wide, height: deep }, row.shade);
+    svg('polygon', { points: points(edge, before + +shadow[2], room + +shadow[3]), fill: shadow[1], style: 'filter:blur(' + blur / 2 + 'px)' }, cast);
   }
 
   function rowsAgain() {
@@ -331,6 +343,7 @@
   new MutationObserver(function () { rows.forEach(cut); }).observe(root, { attributes: true });
   new MutationObserver(function () { if ([].some.call(document.querySelectorAll('.features2 > .tabs, .lin-os'), function (s) { return !rows.some(function (row) { return row.strip === s; }); })) rowsAgain(); })
     .observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', function () { rows.forEach(cut); });
   if (document.fonts) document.fonts.ready.then(function () { rows.forEach(cut); });
   rowsAgain();
 })();
