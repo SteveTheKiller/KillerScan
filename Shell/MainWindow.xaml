@@ -770,7 +770,7 @@
                     <TextBlock x:Name="StatusText" Text="Ready" TextTrimming="CharacterEllipsis"
                                AutomationProperties.LiveSetting="Polite"
                                Margin="{DynamicResource FooterCellPadding}" HorizontalAlignment="Left"
-                               Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource BrandSansFont}"
+                               Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                ToolTip=" " ToolTipOpening="StatusText_ToolTipOpening"
                                ToolTipService.ShowDuration="30000" ToolTipService.InitialShowDelay="400"/>
@@ -792,14 +792,14 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <a11y:Glyph x:Name="NetworkFooterIcon" FontSize="13" FontFamily="Segoe MDL2 Assets"
                                        Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="NetworkFooter" FontSize="16" FontFamily="{DynamicResource BrandSansFont}" TextOptions.TextFormattingMode="Ideal"
+                            <TextBlock x:Name="NetworkFooter" FontSize="16" FontFamily="{DynamicResource FooterFont}" TextOptions.TextFormattingMode="Ideal"
                                        Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
                             <!-- Adapter and link speed, each whole or not at all. No trimming: an
                                  ellipsis mid-adapter reads as damage rather than as a fit, so the
                                  speed goes first when the bar tightens and the adapter follows. -->
-                            <TextBlock x:Name="NetworkFooterAdapter" FontSize="16" FontFamily="{DynamicResource BrandSansFont}" TextOptions.TextFormattingMode="Ideal"
+                            <TextBlock x:Name="NetworkFooterAdapter" FontSize="16" FontFamily="{DynamicResource FooterFont}" TextOptions.TextFormattingMode="Ideal"
                                        Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="NetworkFooterSpeed" FontSize="16" FontFamily="{DynamicResource BrandSansFont}" TextOptions.TextFormattingMode="Ideal"
+                            <TextBlock x:Name="NetworkFooterSpeed" FontSize="16" FontFamily="{DynamicResource FooterFont}" TextOptions.TextFormattingMode="Ideal"
                                        Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
@@ -813,7 +813,7 @@
                     <!-- The version, PORTABLE and the copyright are three links with one hover and press look
                          (Controls/FooterLink.cs). -->
                     <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v1.5.2"
-                               Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                               Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"/>
                     <kfc:FooterDivider/>
@@ -823,7 +823,7 @@
                          the markup compiler drops kfc:FooterLink.Click written here, without an error. -->
                     <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
                                ToolTip="{DynamicResource Str_TT_Portable}" kfc:FooterLink.IsLink="True"
-                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"/>
                     <!-- Comes and goes with PORTABLE (Shell/Workspace.cs). -->
                     <kfc:FooterDivider x:Name="PortableDivider" Visibility="Collapsed"/>
@@ -831,7 +831,7 @@
                     <!-- The English copyright line keeps its own reading order, so its sign stays in front. -->
                     <TextBlock x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
-                               VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
+                               VerticalAlignment="Center" FontFamily="{DynamicResource FooterFont}" Margin="0,0,25,0"/>
                 </StackPanel>
                     <kfc:FooterSunken/>
                 </Grid>

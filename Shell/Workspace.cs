@@ -210,7 +210,7 @@ namespace KillerScan.Shell
                 count.Margin = new Thickness(8, 0, 0, 0);
                 // The footer's own type, so the count reads as part of the status line.
                 count.FontSize = 16;
-                count.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+                count.SetResourceReference(TextBlock.FontFamilyProperty, "FooterFont");
                 TextOptions.SetTextFormattingMode(count, TextFormattingMode.Ideal);
                 DeviceCountFooter.Children.Add(count);
                 // Export lives on the rail with the other app actions rather than on the view bar.
