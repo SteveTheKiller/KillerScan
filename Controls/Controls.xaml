@@ -1737,7 +1737,7 @@
                                 <Ellipse x:Name="dot" Width="6" Height="6"
                                          Fill="{DynamicResource PrimaryBrush}" Visibility="Collapsed"/>
                             </Grid>
-                            <ContentPresenter VerticalAlignment="Center"><ContentPresenter.Margin><MultiBinding Converter="{x:Static kl:CapCenterMargin.Lift}" ConverterParameter="0"><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontFamily"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontSize"/></MultiBinding></ContentPresenter.Margin></ContentPresenter>
+                            <ContentPresenter VerticalAlignment="Center"><ContentPresenter.Margin><MultiBinding Converter="{x:Static kl:CapCenterMargin.Lift}" ConverterParameter="0"><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontFamily"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontSize"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="(TextOptions.TextFormattingMode)"/></MultiBinding></ContentPresenter.Margin></ContentPresenter>
                         </DockPanel>
                     </Border>
                     </Grid>
@@ -1817,7 +1817,7 @@
 <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="10" x:Name="dot"
                                          Foreground="{DynamicResource PrimaryBrush}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
-                            <ContentPresenter VerticalAlignment="Center"><ContentPresenter.Margin><MultiBinding Converter="{x:Static kl:CapCenterMargin.Lift}" ConverterParameter="0"><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontFamily"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontSize"/></MultiBinding></ContentPresenter.Margin></ContentPresenter>
+                            <ContentPresenter VerticalAlignment="Center"><ContentPresenter.Margin><MultiBinding Converter="{x:Static kl:CapCenterMargin.Lift}" ConverterParameter="0"><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontFamily"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontSize"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="(TextOptions.TextFormattingMode)"/></MultiBinding></ContentPresenter.Margin></ContentPresenter>
                         </DockPanel>
                     </Border>
                     </Grid>

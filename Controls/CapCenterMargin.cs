@@ -23,8 +23,10 @@ namespace KillerFamily.Layout
     /// is not enough: for a fallback list such as "Killer Sans UI, Segoe UI" WPF reports the
     /// metrics of Segoe UI while the label draws in Killer Sans UI.
     /// The H is laid out in Display mode because the family's windows, and the flyouts they open,
-    /// draw text in Display mode. Ideal mode put 98SE's capitals at the line box's middle while
+    /// draw text in Display mode at 100%. Ideal mode puts 98SE's capitals at the line box's middle while
     /// Display mode draws them 1.2px below it, which left every ring in its theme menu 1.5px high.
+    /// At any other app size they are drawn in Ideal mode, so a third binding, to
+    /// TextOptions.TextFormattingMode, says which one it is.
     /// </remarks>
     public sealed class CapCenterMargin : IMultiValueConverter
     {
@@ -39,6 +41,14 @@ namespace KillerFamily.Layout
             Thickness margin = ParseMargin(parameter as string);
             if (values.Length < 2 || values[0] is not FontFamily family || values[1] is not double size)
                 return margin;
+
+            // At any app size but 100% the letters are drawn in Ideal mode, on parts of a pixel (DialogScale.cs, AppScale.cs).
+            // There the capitals go exactly to the middle, and nothing is rounded.
+            if (values.Length > 2 && values[2] is TextFormattingMode.Ideal)
+            {
+                double exact = _sign * Offset(family, size, ideal: true);
+                return new Thickness(margin.Left, margin.Top + exact, margin.Right, margin.Bottom - exact);
+            }
 
             double raw = Offset(family, size);
             // A line box an odd number of pixels tall centers in the 16px indicator row half a pixel
@@ -91,17 +101,20 @@ namespace KillerFamily.Layout
         }
 
         /// <summary>How far below the line box's middle the middle of the capitals sits, in px.</summary>
-        public static double Offset(FontFamily family, double size)
+        public static double Offset(FontFamily family, double size, bool ideal = false)
         {
-            string key = Key(family) + "|" + size.ToString("R", CultureInfo.InvariantCulture);
+            string key = (ideal ? "ideal|" : "") + Key(family) + "|" + size.ToString("R", CultureInfo.InvariantCulture);
             lock (Cache)
                 if (Cache.TryGetValue(key, out double cached)) return cached;
             double shift = 0;
             try
             {
                 var typeface = new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
-                var text = new FormattedText("H", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                    typeface, size, Brushes.Black, null, TextFormattingMode.Display, 1.0);
+                // Without a mode it is Ideal.
+                var text = ideal
+                    ? new FormattedText("H", CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, size, Brushes.Black, 1.0)
+                    : new FormattedText("H", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                        typeface, size, Brushes.Black, null, TextFormattingMode.Display, 1.0);
                 Rect ink = text.BuildGeometry(new Point(0, 0)).Bounds;
                 if (!ink.IsEmpty) shift = (ink.Top + ink.Bottom) / 2 - text.Height / 2;
                 if (double.IsNaN(shift) || double.IsInfinity(shift)) shift = 0;

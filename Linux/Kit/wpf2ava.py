@@ -375,6 +375,8 @@ def conv(e,intemplate=False):
     tag=e.tagName; hk=e.getAttribute('x:Name') or tag
     if tag=='DataTemplate' and e.getAttribute('x:Key') in ROWS: hk=e.getAttribute('x:Key')
     if tag=='TextBlock' and any(h in e.getAttribute('Text') for h in OWN_HINTS): hand['filter hint']+=1; return None
+    # Letters are measured in one way only here, so a label isn't told how its text is drawn (Controls/CapCenterMargin.cs).
+    if tag=='Binding' and e.getAttribute('Path')=='(TextOptions.TextFormattingMode)': dropped['text mode binding']+=1; return None
     if hk in HAND_EL and (hk!='HintText' or intemplate): hand['lines in '+hk]+=HAND_EL[hk].count('\n') or 1; return HAND_EL[hk]
     # A page's own keyed style: the elements that use it carry the classes. A dictionary's are in WATCH.
     if tag=='Style' and e.ownerDocument.documentElement.tagName!='ResourceDictionary' and e.getAttribute('x:Key') not in WATCH and any(g.tagName=='Style.Triggers' and 'DataTrigger' in g.toxml() for g in kids(e)) and COMPACT not in e.toxml():
