@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 2.1.0 saves your scans from the first one on, keeps speed tests in History, and adds Dutch and Thai.
 
 ### Fixed
-- On Windows, the Scan menu, the scan settings and the Place card open under their buttons in a maximized window too.
+- On Windows, the card behind the Place button opens under it in a maximized window too. It opened above the screen's edge there.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
