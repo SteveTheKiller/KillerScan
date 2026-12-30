@@ -167,7 +167,7 @@ internal static class ReleaseUiTests
         Console.WriteLine($"  {states} theme/accent states.");
     }
 
-    // 98SE: a caption that holds the whole scan bar, with 16 by 14 drawn caption buttons in the middle of it.
+    // 98SE: a caption that holds the whole scan bar, with drawn caption buttons that fill it (KillerUI TitleTabs.ClassicButton).
     private static void CheckClassicCaption()
     {
         var maximize = (Button)_window.FindName("MaximizeBtn");
@@ -178,9 +178,9 @@ internal static class ReleaseUiTests
         double caption = captionRoot.RowDefinitions[0].ActualHeight;
         Require(toolsBox.Top >= 1 && toolsBox.Bottom <= caption - 1,
             "The scan toolbar stands inside the 98SE caption with room over and under it: " + toolsBox.Top + " to " + toolsBox.Bottom + " of " + caption + ".");
-        Require(Math.Abs(caption - 27) < 0.1 && Math.Abs(captionBox.Height - 14) < 0.1 && Math.Abs(captionBox.Width - 16) < 0.1 &&
-            Math.Abs(captionBox.Top + captionBox.Bottom - caption) < 1.1,
-            "98SE has a 27px caption with 16 by 14 caption buttons in the middle of it: caption "
+        Require(Math.Abs(caption - 27) < 0.1 && Math.Abs(captionBox.Width - 25) < 0.1 &&
+            Math.Abs(captionBox.Top - 2) < 0.1 && Math.Abs(caption - captionBox.Bottom - 2) < 0.1,
+            "98SE has a 27px caption whose 25px wide buttons fill it but for two pixels over and under: caption "
                 + caption + ", button " + captionBox.Top + " to " + captionBox.Bottom + ", width " + captionBox.Width + ".");
         foreach (string name in new[] { "MinimizeGlyph", "MaximizeGlyph", "CloseGlyph" })
         {
@@ -441,7 +441,8 @@ internal static class ReleaseUiTests
             card = AppDoors.MenuKey(_window, grid);
             tiles = VisibleTiles(card);
             Require(HeaderText(card) == named.Hostname && live.All(id => tiles[id].IsEnabled),
-                "The card is titled with the device's name and its tiles are live: '" + HeaderText(card) + "', dead: "
+                "The card is titled with the device's name and its tiles are live: '" + HeaderText(card) + "' for row " + namedAt + ", " + named.Hostname + " at " + named.IpAddress
+                + ", selected " + (grid.SelectedItem as NetworkDevice)?.IpAddress + ", dead: "
                 + string.Join(", ", live.Where(id => !tiles[id].IsEnabled)));
             Require(!tiles.ContainsKey("ClearName") && !tiles.ContainsKey("ClearOverride"), "A device with no hand-set name or type has no clear tiles.");
             Require(CopyGestures(tiles["Copy"]).SequenceEqual(new[] { "Ctrl+C", "Ctrl+Shift+C", "Ctrl+Alt+C" }),

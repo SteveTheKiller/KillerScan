@@ -316,9 +316,13 @@ internal static class AppDoors
     internal static void SelectRow(ItemsControl list, int index)
     {
         var peer = (ItemsControlAutomationPeer)UIElementAutomationPeer.CreatePeerForElement(list);
+        if (index >= list.Items.Count) throw new InvalidOperationException($"{list.Name} has {list.Items.Count} rows, no row {index}.");
+        // By the item, not by its place among the peers: a scrolled table doesn't have to start them at its first row.
+        object wanted = list.Items[index];
         var rows = peer.GetChildren()?.OfType<ItemAutomationPeer>().ToList() ?? [];
-        if (index >= rows.Count) throw new InvalidOperationException($"{list.Name} shows {rows.Count} rows, no row {index}.");
-        ((ISelectionItemProvider)rows[index].GetPattern(PatternInterface.SelectionItem)).Select();
+        var row = rows.FirstOrDefault(shown => ReferenceEquals(shown.Item, wanted))
+            ?? throw new InvalidOperationException($"{list.Name} shows {rows.Count} rows, and row {index} is not one of them.");
+        ((ISelectionItemProvider)row.GetPattern(PatternInterface.SelectionItem)).Select();
         RealAppHost.Pump(300);
     }
 

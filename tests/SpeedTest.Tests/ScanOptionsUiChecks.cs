@@ -37,8 +37,7 @@ internal static class ScanOptionsUiChecks
         var scanCard = OpenScanCard(button);
         Require(AppDoors.CardTiles(scanCard).Where(t => t.Button.IsVisible).Select(t => t.Tile.Id).SequenceEqual(new[] { "DeepScan", "ScanSettings" }),
             "The chevron opens a tile card with Deep scan and Scan settings.");
-        Require(ReferenceEquals(scanCard.PlacementTarget, scan) && scanCard.VerticalOffset == -16,
-            "The chevron's card hangs from the split button like a dropdown.");
+        HangsUnder(scanCard, scan, "The chevron's card");
         Require(scanCard.Items.Count == 1 && Math.Abs(scanCard.MaxWidth - (ScanCards.Width / ScanCards.Columns * 2 + 44)) < 0.01,
             "The chevron's card has no heading and is two tiles wide.");
         var scanEdge = scan.Template.FindName("border", scan) as Border;
@@ -49,8 +48,8 @@ internal static class ScanOptionsUiChecks
             "Scan and its chevron are square where they meet.");
         AppDoors.Close(scanCard);
         var menu = OpenRealSettings(button);
-        Require(menu.IsOpen && ReferenceEquals(menu.PlacementTarget, scan) && menu.HorizontalOffset == -22 && menu.VerticalOffset == -16,
-            "Scan settings drops from the split button, 2px under it with Scan's left edge.");
+        Require(menu.IsOpen, "Scan settings stays open.");
+        HangsUnder(menu, scan, "Scan settings");
         var probes = Chips(menu).Where(chip => chip.Tag is string).ToList();
         Require(probes.Count == 13, "All thirteen probe choices are available.");
         Require(probes.All(chip => chip.IsChecked == true), "All probe choices start enabled.");
@@ -97,6 +96,17 @@ internal static class ScanOptionsUiChecks
             "A legacy or null-options profile retains enabled defaults.");
         AppDoors.Close(menu);
         Console.WriteLine("PASS: scan chevron, its card, scan settings chips, saved profile, reset and null-options defaults.");
+    }
+
+    /// <summary>The card's own edge, without its shadow, is 2px under the button and starts at its left edge, as drawn.</summary>
+    private static void HangsUnder(ContextMenu menu, Button button, string what)
+    {
+        var card = (FrameworkElement)menu.Template.FindName("MenuRoot", menu);
+        double pixel = System.Windows.Media.VisualTreeHelper.GetDpi(button).DpiScaleY;
+        Point at = card.PointToScreen(new Point()), under = button.PointToScreen(new Point(0, button.ActualHeight));
+        double across = (at.X - under.X) / pixel, down = (at.Y - under.Y) / pixel;
+        Require(ReferenceEquals(menu.PlacementTarget, button) && Math.Abs(across) <= 1.5 && Math.Abs(down - 2) <= 1.5,
+            what + " hangs 2px under the split button from its left edge: " + across.ToString("0.##") + " across, " + down.ToString("0.##") + " under it.");
     }
 
     /// <summary>Clicks the chevron beside Scan in the real app. Returns the card it opened.</summary>
