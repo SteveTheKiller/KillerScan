@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -42,7 +43,26 @@ internal static class TitleCardTests
                 Require(card.Bottom <= from.Top && card.Bottom >= from.Top - 4 && card.Top >= 0, $"{at}, low on the screen: the card opens above its button, not over it: card {card}, button {from}.");
             }
         }
-        Console.WriteLine("PASS: the Place card opens at its button wherever the window is.");
+        window.FlowDirection = FlowDirection.LeftToRight; window.Top = 0;
+        foreach (double size in new[] { 1.0, 1.25 })
+        {
+            typeof(MainWindow).GetMethod("ApplyAppScale", Any)!.Invoke(window, new object[] { size, false }); RealAppHost.Pump(400);
+            DetailsEndTogether(scan, button, size);
+        }
+        Console.WriteLine("PASS: the Place card opens at its button wherever the window is, and what its rows say at the right ends in one line.");
+    }
+
+    /// <summary>The scan counts and the saved scans' addresses share a column, and each ends at the card's right edge.</summary>
+    private static void DetailsEndTogether(ScanWorkspace scan, Button button, double size)
+    {
+        typeof(ScanWorkspace).GetMethod("OpenLocationMenu", Any)!.Invoke(scan, null); RealAppHost.Pump(400);
+        var menu = button.ContextMenu!;
+        var details = menu.Items.OfType<DetailMenuItem>().Select(row => (FrameworkElement)row.Template.FindName("Gesture", row))
+            .Where(text => text.IsVisible).Select(text => (Text: ((TextBlock)text).Text, Box: On(text))).ToList();
+        string seen = string.Join(", ", details.Select(d => $"\"{d.Text}\" {d.Box.Left:0.#} to {d.Box.Right:0.#}"));
+        Require(details.Count >= 3 && details.Max(d => d.Box.Width) > details.Min(d => d.Box.Width) + 10, $"The card has short and long details to compare: {seen}.");
+        Require(details.Max(d => d.Box.Right) - details.Min(d => d.Box.Right) < 1.5, $"At {size * 100:0}% the details end in one line: {seen}.");
+        menu.IsOpen = false; RealAppHost.Pump(200);
     }
 
     private static void Hangs(ScanWorkspace scan, Button button, bool rightToLeft, string where)

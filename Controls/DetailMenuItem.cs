@@ -18,6 +18,21 @@ namespace KillerScan.Controls
             SetResourceReference(StyleProperty, typeof(MenuItem));
         }
 
+        // A shortcut starts where the others start. A detail ends where the others end, at the card's right edge.
+#if NET48
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            var detail = GetTemplateChild("Gesture") as FrameworkElement;
+#else
+        protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
+        {
+            base.OnApplyTemplate(e);
+            var detail = e.NameScope.Find("Gesture") as FrameworkElement;
+#endif
+            if (detail != null) detail.HorizontalAlignment = HorizontalAlignment.Right;
+        }
+
         protected override AutomationPeer OnCreateAutomationPeer() => new DetailPeer(this);
 
         private sealed class DetailPeer(DetailMenuItem owner) : MenuItemAutomationPeer(owner)
