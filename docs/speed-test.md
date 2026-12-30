@@ -8,6 +8,17 @@ Latency is HTTP round-trip time to the selected endpoint, including server proce
 
 When you start a speed test, the app connects to `https://speed.killerscan.net/`, the dedicated [KillerScan endpoint](../server/speedtest/README.md) hosted on Cloudflare Workers. Users do not need an account or server setup. Deployment credentials are kept outside the source and app.
 
+## In History
+
+A test finished in the app is saved to History in the Place in use, beside its scans. While nothing is being saved, the line after the test says so. `killerscan speedtest` in a console saves nothing, as before.
+
+- The figures are in `speedtests.json` in the Place's folder, apart from the scans in `history.json`. Versions before 2.1.0 don't know the file and leave it alone.
+- The Place's history setting counts scans and speed tests separately, so a run of tests never pushes a scan out.
+- A speed test is never a baseline and is left out of device exports.
+- An exported Place carries its speed tests in a property of its own beside `Files`. Older versions import the rest and skip it.
+
+`killerscan speedtest --record <file.json>` saves a test another program measured. It runs no test and sends nothing. The file is one JSON object with `startedAt`, `endpoint` and the figures. With `--place` it goes to that Place, and without it to the one Place that knows this network's router. The same test is saved once, however often it is recorded. Exit codes: 0 saved or already there, 1 not written, 2 the file or the arguments are wrong, 3 no single Place fits.
+
 Run the retained tests on Windows with the .NET SDK and Node.js 22 or newer:
 
 ```powershell

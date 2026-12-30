@@ -1,6 +1,14 @@
-# Locations
+# Places (called Locations up to 2.0.2)
 
-Status: agreed in planning on October 21, 2026, and built in 1.9.0. "As built" at the end records where the build differs from this plan and what is still open.
+Status: agreed in planning on October 21, 2026, and built in 1.9.0. "As built" at the end records where the build differs from this plan and what is still open. The rest of this page keeps the names of its time.
+
+## Since 2.1.0
+
+- **The name.** People read Place everywhere. In the code, on disk (`locations.json`, the `locations` folder, `.ksloc`) and in JSON output it is still a Location, so older versions and scripts keep working. `/location`, `--location`, `locations` and the module's `-Location` work as before, beside `/place`, `--place`, `places` and `-Place`.
+- **My network.** Everybody has a first Place, with the ID `unassigned`. It is shown as "My network" in the language in use unless the person renamed it, it can't be deleted, and a new install starts in it. The first scan says it was saved there. Saved scans stay in it. 2.0.2 and older still move them to their own "Saved scans" Location if somebody goes back.
+- **Not saving.** "Scan without saving" in the list replaces the Temporary scan. It isn't remembered, so the next start saves again.
+- **The bar.** Nothing switches by itself. On a network another Place knows, the bar offers to switch. On one no Place knows, it offers a new Place, unless the Place in use knows no network yet. Staying is remembered for that router. My network learns its router from the first network scanned in it.
+- **Speed tests.** They are kept beside the scans, in `speedtests.json` in the Place's folder. See [speed test](speed-test.md).
 
 Locations keep each customer site's saved scans, device names, approvals, history and remembered usernames separate. Today all of that is global and keyed by MAC or IP, so two sites that both use `192.168.1.x` can share names, trust and SSH usernames (review finding BF-003). Locations fix that and replace the Scan Profiles list with Saved scans inside each Location.
 
