@@ -203,11 +203,12 @@
     var c = rgb.map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
     return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
   }
-  /* The name is dark or white, whichever reads better on the ink. */
+  /* The name is dark or white, whichever reads better on the ink, and black where neither reaches 4.5 to 1. */
   function nameOn(color) {
     pen.clearRect(0, 0, 1, 1); pen.fillStyle = '#000'; pen.fillStyle = color; pen.fillRect(0, 0, 1, 1);
     var a = light([].slice.call(pen.getImageData(0, 0, 1, 1).data, 0, 3)), dark = light([0x24, 0x23, 0x1C]);
-    return (a + .05) / (dark + .05) >= 1.05 / (a + .05) ? '#24231C' : '#fff';
+    var onDark = (a + .05) / (dark + .05), onWhite = 1.05 / (a + .05);
+    return Math.max(onDark, onWhite) < 4.5 ? '#000' : onDark >= onWhite ? '#24231C' : '#fff';
   }
 
   /* A class is written only when it changes, because every write wakes the observer that calls this. */
