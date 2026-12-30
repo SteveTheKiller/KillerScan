@@ -334,8 +334,18 @@ namespace KillerFamily.Windowing
             bool turned = menu.Placement is not (System.Windows.Controls.Primitives.PlacementMode.Mouse or System.Windows.Controls.Primitives.PlacementMode.MousePoint
                 or System.Windows.Controls.Primitives.PlacementMode.Absolute or System.Windows.Controls.Primitives.PlacementMode.AbsolutePoint);
             double side = menu.FlowDirection != FlowDirection.RightToLeft ? halo.Left : turned ? halo.Right : -halo.Right;
-            menu.SetCurrentValue(ContextMenu.HorizontalOffsetProperty, menu.HorizontalOffset - side * (scale - 1));
-            menu.SetCurrentValue(ContextMenu.VerticalOffsetProperty, menu.VerticalOffset - halo.Top * (scale - 1));
+            // WPF counts the distance from a control in that control's own units, which are larger in a page or a card that grows.
+            double own = turned ? ScaleOf(menu.PlacementTarget) : 1;
+            menu.SetCurrentValue(ContextMenu.HorizontalOffsetProperty, menu.HorizontalOffset - side * (scale / own - 1));
+            menu.SetCurrentValue(ContextMenu.VerticalOffsetProperty, menu.VerticalOffset - halo.Top * (scale / own - 1));
+        }
+
+        /// <summary>How much larger than its own units a control is drawn in its window.</summary>
+        private static double ScaleOf(UIElement? control)
+        {
+            if (control == null || PresentationSource.FromVisual(control)?.RootVisual is not { } root || root == control) return 1;
+            double drawn = control.TransformToAncestor(root) is Transform to ? new Vector(to.Value.M11, to.Value.M12).Length : 1;
+            return drawn > 0 ? drawn : 1;
         }
 
         private static void MenuAsItWas(ContextMenu menu)
