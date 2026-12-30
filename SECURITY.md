@@ -8,4 +8,4 @@ Include the KillerScan version, your Windows or Linux version, and the steps tha
 
 ## Supported versions
 
-Only the latest release gets security fixes. KillerScan checks for updates itself, so staying current is the fix path.
+Only the latest release gets security fixes.
