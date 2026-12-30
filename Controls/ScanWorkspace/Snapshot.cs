@@ -224,7 +224,8 @@ namespace KillerScan.Controls
                         textY += text.Margin.Top + text.FontSize;
                         svg.Append("    <text text-anchor=\"middle\" x=\"").Append((x + w / 2).ToString("0.##", ci))
                            .Append("\" y=\"").Append(textY.ToString("0.##", ci))
-                           .Append("\" font-family=\"").Append(Escape(text.FontFamily?.Source ?? "Segoe UI"))
+                           .Append("\" font-family=\"").Append(Escape(SvgFonts(text.FontFamily?.Source)))
+                           .Append("\" font-weight=\"").Append(text.FontWeight == FontWeights.SemiBold ? "600" : "400")
                            .Append("\" font-size=\"").Append(text.FontSize.ToString("0.##", ci))
                            .Append("\" fill=\"").Append(Hex(text.Foreground, "#e0e0e0"))
                            .Append("\" opacity=\"").Append(text.Opacity.ToString("0.##", ci))
@@ -244,6 +245,11 @@ namespace KillerScan.Controls
                  + "  svg { max-width: 100%; height: auto; }\n"
                  + "</style>\n</head>\n<body>\n" + svg + "\n</body>\n</html>\n";
         }
+
+        /// <summary>A list of fonts without the folders the app's own fonts have in front ("./Fonts/#Killer Sans UI"). A browser
+        /// reads none of the list when one name in it isn't a plain name.</summary>
+        private static string SvgFonts(string? fonts) =>
+            string.Join(", ", (fonts ?? "Segoe UI").Split(',').Select(font => font.Substring(font.LastIndexOf('#') + 1).Trim()));
 
         /// <summary>What fills a card in the SVG: a plain color, or a gradient from its top to its foot, which it writes first.</summary>
         private static string SvgFill(StringBuilder svg, Brush? brush, string id, double top, double height, string fallback)

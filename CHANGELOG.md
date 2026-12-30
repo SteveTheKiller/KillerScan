@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the heading over the list of Places no longer turns into "History" when you switch languages.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
+- Device names in a topology map saved as a web page are no longer in Times.
 - The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.
 - The KillerSpeed results table has a straight right edge in Chinese, Japanese, Korean and Hindi too.
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.

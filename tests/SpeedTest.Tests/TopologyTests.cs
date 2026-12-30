@@ -388,6 +388,9 @@ internal static class TopologyTests
             "A picked card has the selection's fill and words and keeps its type's color.");
         string svg = Svg();
         Require(Count(svg, "<polygon ") == cards.Length * 4 - 1 && Count(svg, "<rect ") == 0, "The SVG draws every card as the cut piece on screen, and the picked one without the sheen.");
+        // A browser drops the whole list of fonts, and draws Times, when one name in it has the app's folder in front.
+        Require(!svg.Contains("/#") && svg.Contains("font-family=\"Killer Sans UI, Segoe UI, ") && Count(svg, "font-weight=\"600\"") == cards.Length,
+            "The names of the devices have the app's font and weight in the SVG.");
         var stops = ((LinearGradientBrush)node.Fill!).GradientStops;
         Require(stops.All(stop => svg.Contains($"stop-color=\"#{stop.Color.R:X2}{stop.Color.G:X2}{stop.Color.B:X2}\"")), "The picked card's gradient is in the SVG.");
         Save(RealAppHost.Capture(_window), "Topology-picked");
