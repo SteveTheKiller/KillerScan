@@ -182,4 +182,154 @@
   new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['data-yellow-outline', 'lang', 'dir'] });
   new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
   find();
+
+  /* The open tab of a row is a piece of paper cut by hand, joined to its page, and its name stands on a marker stroke.
+     Its place in the row picks the cut, so a tab looks the same on every visit. A row that shows as a dropdown, and
+     tabs down the side, are left alone. */
+  /* How far a first tab reaches past its page, and a last one that stands on the page's other edge. */
+  var HANG = 4;
+  /* Top left x, y and top right x, y: how far each corner is off square. A y of 0 is the top of the row, which only
+     the tallest cut touches. */
+  var CUTS = [[-3.5, 0, -2, 3], [2, 4, 3.5, 1], [-3, 1.5, -1, 4.2], [3, 1, 1.5, 3.4], [-1.5, 4, 3.8, 1]];
+  var rows = [], pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+
+  function svg(name, set, into) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (var k in set) e.setAttribute(k, set[k]);
+    return into ? into.appendChild(e) : e;
+  }
+  function isOpen(t) { return t.classList.contains('on') || t.getAttribute('aria-selected') === 'true'; }
+  function light(rgb) {
+    var c = rgb.map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  }
+  /* The name is dark or white, whichever reads better on the ink. */
+  function nameOn(color) {
+    pen.clearRect(0, 0, 1, 1); pen.fillStyle = '#000'; pen.fillStyle = color; pen.fillRect(0, 0, 1, 1);
+    var a = light([].slice.call(pen.getImageData(0, 0, 1, 1).data, 0, 3)), dark = light([0x24, 0x23, 0x1C]);
+    return (a + .05) / (dark + .05) >= 1.05 / (a + .05) ? '#24231C' : '#fff';
+  }
+
+  /* A class is written only when it changes, because every write wakes the observer that calls this. */
+  function set(e, name, on) { if (e.classList.contains(name) !== on) e.classList.toggle(name, on); }
+  function plain(t) { set(t, 'cut-on', false); [].forEach.call(t.querySelectorAll('.cut'), function (c) { c.remove(); }); }
+
+  function bare(row) {
+    row.key = '';
+    row.shade.hidden = true;
+    set(row.strip, 'cut-row', false);
+    ['cut-page', 'cut-l', 'cut-r'].forEach(function (name) { set(row.page, name, false); });
+    [].forEach.call(row.strip.children, plain);
+  }
+
+  function cut(row) {
+    var strip = row.strip, page = row.page, tabs = [].slice.call(strip.children), at = tabs.findIndex(isOpen), tab = tabs[at];
+    var css = getComputedStyle(strip);
+    if (!tab || !strip.offsetWidth || strip.classList.contains('tabs-picked') || css.flexDirection !== 'row') { bare(row); return; }
+    set(strip, 'cut-row', true);
+    tabs.forEach(function (t) { if (t !== tab) plain(t); });
+    set(tab, 'cut-on', true);
+
+    /* Everything is measured in page pixels from the tab's own corner. */
+    var s = strip.getBoundingClientRect(), k = s.width / strip.offsetWidth || 1, t = tab.getBoundingClientRect(), p = page.getBoundingClientRect();
+    var w = t.width / k, h = (p.top - t.top) / k + 1, l = (p.left - t.left) / k, r = (p.right - t.left) / k, rtl = css.direction === 'rtl';
+    var c = CUTS[at % CUTS.length].slice();
+    if (rtl) c = [-c[2], c[3], -c[0], c[1]];
+    var onLeft = l > -1.5, onRight = r < w + 1.5, x0 = onLeft ? l : 0, x1 = onRight ? r : w;
+    if (onLeft) c[0] = -HANG;
+    if (onRight) c[2] = HANG;
+    set(page, 'cut-page', true);
+    set(page, 'cut-l', onLeft);
+    set(page, 'cut-r', onRight);
+
+    var words = document.createRange(), old = tab.querySelectorAll('.cut');
+    words.selectNodeContents(tab);
+    if (old.length) words.setEndBefore(old[0]);
+    var b = words.getBoundingClientRect(), look = getComputedStyle(tab), said = words.toString().trim(), ink = look.getPropertyValue('--accent').trim();
+    var shadow = /^(.+\)) (-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/.exec(getComputedStyle(page).boxShadow);
+    var key = [w, h, l, r, at, b.left - t.left, b.top - t.top, b.width, said, ink, look.font, rtl, shadow && shadow[0]].join('|');
+    if (key === row.key && old.length === 1 && old[0].parentNode === tab && old[0] === row.made) return;
+    row.key = key;
+    [].forEach.call(old, function (o) { o.remove(); });
+
+    var left = x0 + c[0] + .5, right = x1 + c[2] - .5, edge = [[x0 + .5, h], [left, c[1] + .5], [right, c[3] + .5], [x1 - .5, h]];
+    function points(list, dx, dy) { return list.map(function (q) { return (q[0] + dx).toFixed(2) + ',' + (q[1] + dy).toFixed(2); }).join(' '); }
+    var made = row.made = document.createElement('i');
+    made.className = 'cut';
+    made.setAttribute('aria-hidden', 'true');
+    /* The paper covers the page's top line under the tab, so the two are one surface. */
+    var paper = made.appendChild(document.createElement('i')), foot = h + .6;
+    paper.className = 'cut-paper';
+    paper.style.width = w + 24 + 'px';
+    paper.style.height = h + 24 + 'px';
+    paper.style.clipPath = 'polygon(' + [[x0 + 1, foot], [x0 + 1, h - 1], edge[1], edge[2], [x1 - 1, h - 1], [x1 - 1, foot]].map(function (q) {
+      return (q[0] + 12).toFixed(2) + 'px ' + (q[1] + 12).toFixed(2) + 'px';
+    }).join(',') + ')';
+    var art = svg('svg', { width: 1, height: 1 }, made);
+    svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
+    pen.font = look.font;
+    var m = pen.measureText('AShb'), rise = m.fontBoundingBoxAscent, cap = m.actualBoundingBoxAscent;
+    var base = (b.top + b.bottom - t.top * 2) / 2 / k - (rise + m.fontBoundingBoxDescent) / 2 + rise, high = cap + 11.5, ends = reach(high, 0);
+    svg('path', { 'class': 'cut-ink', d: stroke(b.width / k + ends[0] + ends[1], high, said, 0, (b.left - t.left) / k - ends[0], base - cap - 5, 0) }, art);
+    tab.appendChild(made);
+    tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
+
+    /* The tab throws the page's own shadow. It is left out where the page lies, so no shadow falls between the two. */
+    row.shade.hidden = !shadow;
+    if (!shadow) return;
+    var blur = +shadow[4], room = blur * 1.5 + Math.abs(shadow[2]) + 8, host = row.shade.offsetParent;
+    row.shade.replaceChildren();
+    row.shade.style.cssText = 'left:0;top:0;width:' + (w + 2 * room) + 'px;height:' + (h + 2 * room) + 'px';
+    var wide = w + 2 * room, deep = h + 2 * room, pl = Math.max(0, l + room), pr = Math.min(wide, r + room), pt = h - 1 + room;
+    row.shade.style.clipPath = 'path(evenodd,"M0 0H' + wide + 'V' + deep + 'H0ZM' + pl + ' ' + pt + 'H' + pr + 'V' + deep + 'H' + pl + 'Z")';
+    var from = row.shade.getBoundingClientRect();
+    if (!host) return;
+    row.shade.style.left = (t.left - from.left) / k - room + 'px';
+    row.shade.style.top = (t.top - from.top) / k - room + 'px';
+    var cast = svg('svg', { width: w + 2 * room, height: h + 2 * room }, row.shade);
+    svg('polygon', { points: points(edge, room + +shadow[2], room + +shadow[3]), fill: shadow[1], style: 'filter:blur(' + blur / 2 + 'px)' }, cast);
+  }
+
+  function rowsAgain() {
+    rows = rows.filter(function (row) {
+      if (row.strip.isConnected && row.page.isConnected) return true;
+      row.seen.disconnect(); row.sized.disconnect(); row.shade.remove();
+      return false;
+    });
+    [].forEach.call(document.querySelectorAll('.features2 > .tabs, .lin-os'), function (strip) {
+      var page = strip.nextElementSibling;
+      if (!page || rows.some(function (row) { return row.strip === strip; })) return;
+      var row = { strip: strip, page: page, key: '', shade: document.createElement('div') };
+      row.shade.className = 'cut-shade';
+      row.shade.hidden = true;
+      strip.parentNode.classList.add('cut-host');
+      strip.parentNode.appendChild(row.shade);
+      row.seen = new MutationObserver(function () { cut(row); });
+      row.seen.observe(strip, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'aria-selected'] });
+      row.sized = new ResizeObserver(function () { cut(row); });
+      row.sized.observe(strip);
+      row.sized.observe(page);
+      [].forEach.call(strip.children, function (t) { row.sized.observe(t); });
+      rows.push(row);
+    });
+    rows.forEach(cut);
+  }
+  var CUT = '.cut-row>.cut-on';
+  style.textContent += '.cut-row:not(.tabs-picked){overflow:visible!important}' +
+    'html body .cut-row>*{padding-top:11px!important;padding-bottom:12px!important}' +
+    'html body ' + CUT + '{background:none!important;border-color:transparent!important;color:var(--cut-name,#24231C)!important}' +
+    'html body ' + CUT + '::before,html body ' + CUT + '::after{content:none!important}' +
+    CUT + '{isolation:isolate}' +
+    '.cut{position:absolute;left:-1px;top:-1px;width:0;height:0;z-index:-1;pointer-events:none}' +
+    '.cut-paper{position:absolute;left:-12px;top:-12px;background:var(--modal) var(--grain-img) repeat fixed;background-size:256px 256px}' +
+    '.cut svg{position:absolute;left:0;top:0;overflow:visible}' +
+    '.cut-line{fill:none;stroke:var(--tab-line);stroke-width:1}.cut-ink{fill:var(--accent)}' +
+    '.cut-page.cut-l{border-top-left-radius:0!important}.cut-page.cut-r{border-top-right-radius:0!important}' +
+    '.cut-host{isolation:isolate}.cut-shade{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.cut-shade[hidden]{display:none}' +
+    '.cut-shade svg{display:block}';
+  new MutationObserver(function () { rows.forEach(cut); }).observe(root, { attributes: true });
+  new MutationObserver(function () { if ([].some.call(document.querySelectorAll('.features2 > .tabs, .lin-os'), function (s) { return !rows.some(function (row) { return row.strip === s; }); })) rowsAgain(); })
+    .observe(document.body, { childList: true, subtree: true });
+  if (document.fonts) document.fonts.ready.then(function () { rows.forEach(cut); });
+  rowsAgain();
 })();
