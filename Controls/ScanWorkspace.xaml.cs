@@ -155,6 +155,15 @@ namespace KillerScan.Controls
         internal event Action? ScanRefused;
         public void Stop() { _active.Cts?.Cancel(); _rescanCts?.Cancel(); }
         public void DeepScan() { if (!_disposed) DeepScanAll_Click(this, new RoutedEventArgs()); }
+        /// <summary>
+        /// The app's name in the title bar, which the shell owns: how wide it is and how much of that the scan bar has already,
+        /// in the scan bar's pixels, and the call that takes the name away (true) or puts it back (false). It goes only when
+        /// the scan bar would lie under the filter otherwise.
+        /// </summary>
+        internal Func<(double Width, double Given)>? TitleNameRoom;
+        internal Action<bool>? GiveTitleNameRoom;
+        private const double NarrowestTarget = 40, NarrowestFilter = 60;
+
         internal void FitToolbarInputs()
         {
             if (ScanToolbar.ActualWidth <= 0 || SubnetInput.Parent is not Panel row) return;
@@ -168,19 +177,38 @@ namespace KillerScan.Controls
                 // Measured by its own width, the target box got narrower each time it was fitted and never wide again. So the
                 // room goes up to the filter's far edge, which stays put while the boxes change. The app size scales the scan
                 // bar and not the filter: unit is one of the filter's pixels in the scan bar's.
+                if (!tools.IsVisible) SubnetInput.Visibility = Visibility.Visible;   // a view without the filter
                 if (!ScanToolbar.IsVisible || !tools.IsVisible || tools.ActualWidth <= 0) return;
                 room = tools.TranslatePoint(new Point(tools.ActualWidth, 0), ScanToolbar).X;
                 unit = (room - tools.TranslatePoint(new Point(0, 0), ScanToolbar).X) / tools.ActualWidth;
                 fixedWidth += (FilterToggleButton.DesiredSize.Width + FilterBox.Margin.Left + FilterBox.Margin.Right) * unit;
             }
-            double available = Math.Max(0, room - fixedWidth - SubnetInput.Margin.Left - SubnetInput.Margin.Right);
+            double available = room - fixedWidth - SubnetInput.Margin.Left - SubnetInput.Margin.Right;
             bool filtering = FilterBox.Visibility == Visibility.Visible;
-            double filterWidth = filtering ? Math.Min(150, Math.Max(60, (available - 100) / 2 / unit)) : 0;
-            SubnetInput.Width = Math.Max(40, Math.Min(220, available - filterWidth * unit - (filtering ? 6 : 0)));
+            double needed = NarrowestTarget + (filtering ? NarrowestFilter * unit + 6 : 0);
+            // An enlarged app in a small window: the app's name makes room first, and its icon stays.
+            if (TitleNameRoom is { } titleName && GiveTitleNameRoom is { } give)
+            {
+                var (width, given) = titleName();
+                available -= given;
+                bool away = available < needed;
+                if (away) available += width;
+                give(away);
+            }
+            // When that is not enough, the open filter has the target box's place until it closes.
+            SubnetInput.Visibility = filtering && available < needed ? Visibility.Collapsed : Visibility.Visible;
+            available = Math.Max(0, available);
+            double filterWidth = filtering ? Math.Min(150, Math.Max(NarrowestFilter, (available - 100) / 2 / unit)) : 0;
+            SubnetInput.Width = Math.Max(NarrowestTarget, Math.Min(220, available - filterWidth * unit - (filtering ? 6 : 0)));
             if (filtering) FilterBox.Width = filterWidth;
         }
 
-        public void FocusTargets() { SubnetInput.Focus(); SubnetInput.SelectAll(); }
+        public void FocusTargets()
+        {
+            if (SubnetInput.Visibility != Visibility.Visible) CloseFilter();
+            SubnetInput.Focus();
+            SubnetInput.SelectAll();
+        }
         internal FrameworkElement DetachToolbar()
         {
             if (ScanToolbar.Parent is Panel home) home.Children.Remove(ScanToolbar);

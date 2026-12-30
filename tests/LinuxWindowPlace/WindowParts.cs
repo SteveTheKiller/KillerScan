@@ -39,6 +39,7 @@ internal static class WindowParts
         DialogsFollowTheAppSize(window);
         SelectedWordsCanBeRead(window);
         Close(window);
+        FilterCoversNothing();
         ClosedWindowKeepsItsPlace();
         EdgesSizeTheWindow();
         ArrowKeysSizeAndMoveTheWindow();
@@ -420,6 +421,38 @@ internal static class WindowParts
         bool filled = Shown();
         page.ClearFilter();
         Program.Check("the empty filter box says what it is", !typing && empty && !filled, $"the hint shows with the keyboard in it {typing}, empty {empty}, with text {filled}");
+    }
+
+    // An enlarged app in a small window: the app's name makes room before the filter covers the button beside Scan, and the
+    // name and the target box are back once there is room again.
+    private static void FilterCoversNothing()
+    {
+        var window = Open(1025, 700);
+        var page = Page(window);
+        Control Part(string name) => page.FindControl<Control>(name)!;
+        double Edge(Control part, bool end) => part.TranslatePoint(new Point(end ? part.Bounds.Width : 0, 0), window)!.Value.X;
+        var name = window.FindControl<Control>("LogoBar")!;
+        void Look(string when, bool nameShown, bool targetShown)
+        {
+            Program.Wait(700);
+            double ends = Edge(Part("LocationButton"), true), starts = Edge(Part("FilterToggleButton"), false);
+            Program.Check($"the filter covers nothing {when}", ends <= starts && name.Opacity == (nameShown ? 1 : 0) && Part("SubnetInput").IsVisible == targetShown,
+                $"the button ends at {ends:F0}, the filter starts at {starts:F0}, the name's opacity is {name.Opacity}, the target box shows {Part("SubnetInput").IsVisible}");
+            if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
+            using var shot = window.CaptureRenderedFrame()!;
+            shot.Save(System.IO.Path.Combine(folder, $"filter-linux-{when.Replace(' ', '-').Replace("%", "")}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        }
+        void Toggle() => Part("FilterToggleButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Look("at 100%", nameShown: true, targetShown: true);
+        window.ApplyAppScale(2);
+        Look("at 200%", nameShown: false, targetShown: true);
+        Toggle();
+        Look("at 200% while open", nameShown: false, targetShown: false);
+        Toggle();
+        Look("at 200% closed again", nameShown: false, targetShown: true);
+        window.ApplyAppScale(1);
+        Look("back at 100%", nameShown: true, targetShown: true);
+        Close(window);
     }
 
     // One notch of the wheel moves the device table, and any other view, 40 pixels for each of the desktop's three lines.

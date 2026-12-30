@@ -100,8 +100,7 @@ namespace KillerScan.Shell
         private void UpdateViewToolbar()
         {
             // A view with a bar of its own (Keep Alive) shows it. Every other view, the terminal and History
-            // included, keeps the scan bar, so a scan can start from anywhere and brings Devices forward
-            // (Steve 2026-11-28).
+            // included, keeps the scan bar, so a scan can start from anywhere and brings Devices forward.
             string key = ActiveScan == null && _viewToolbars.ContainsKey(_workspaceView) ? _workspaceView : "scan";
             foreach (var pair in _viewToolbars)
                 pair.Value.Visibility = pair.Key == key ? Visibility.Visible : Visibility.Collapsed;
@@ -157,6 +156,20 @@ namespace KillerScan.Shell
                     TakeOut(part);
                     TitleTools.Children.Add(part);
                 }
+                // The wordmark, or 98SE's plain title. Taken away it is still laid out, so its width stays known, but over no
+                // room of its own. The icon beside it keeps the wheel that changes the app size.
+                FrameworkElement TitleName() => LogoBar.Visibility == Visibility.Visible ? LogoBar : PlainTitle;
+                _scanWorkspace.TitleNameRoom = () => (TitleName().ActualWidth, -TitleName().Margin.Right);
+                _scanWorkspace.GiveTitleNameRoom = away =>
+                {
+                    foreach (var name in new FrameworkElement[] { LogoBar, PlainTitle })
+                    {
+                        bool gone = away && name == TitleName();
+                        name.Opacity = gone ? 0 : 1;
+                        name.IsHitTestVisible = !gone;
+                        name.Margin = new Thickness(name.Margin.Left, name.Margin.Top, gone ? -name.ActualWidth : 0, name.Margin.Bottom);
+                    }
+                };
                 // The target box and the filter share the title bar's room, which changes with the window, and with the views
                 // that have no filter.
                 TitleBarGrid.SizeChanged += (_, _) => _scanWorkspace.FitToolbarInputs();
