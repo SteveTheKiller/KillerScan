@@ -422,7 +422,7 @@ internal static class TitleBarTabsTests
         // Longer names, and scripts whose letters stand taller than Latin ones. The longest names need a wider caption.
         window.Width = 2000;
         widestTab = 240;
-        foreach (var language in new[] { Locale.RuRU, Locale.JaJP, Locale.HiIN })
+        foreach (var language in new[] { Locale.RuRU, Locale.JaJP, Locale.HiIN, Locale.ThTH })
         {
             AppDoors.Language(window, language);
             InCaption("98SE in " + language);

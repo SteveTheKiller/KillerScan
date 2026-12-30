@@ -41,7 +41,7 @@ KillerScan is a free, open-source network scanner for Windows and Linux. It's bu
 - Hide the sidebar's icons until the mouse comes near
 - Hear its messages through a screen reader, on Windows and Linux
 - Press F1 for a map of every keyboard shortcut
-- 14 themes, 28 languages, and app sizes from 70% to 250%
+- 14 themes, 30 languages, and app sizes from 70% to 250%
 
 ## Install
 

@@ -59,15 +59,19 @@ internal static class RightToLeftTests
         Require(LayoutDirection.For(LocaleManager.CultureFor(Locale.De)) == FlowDirection.LeftToRight, "German stays left to right.");
 
         var locales = Enum.GetValues(typeof(Locale)).Cast<Locale>().ToArray();
-        Require(locales.Length == 28, $"The family's 28 languages are in the enum (found {locales.Length}).");
+        Require(locales.Length == 30, $"The family's 30 languages are in the enum (found {locales.Length}).");
         foreach (var locale in locales)
             Require(ShippedLanguages.Ships(LocaleManager.FileFor(locale)), $"KillerScan builds in {locale}'s strings file.");
 
-        // Hindi and Indonesian read left to right and match on first run, including Indonesian's old "in" code.
+        // Hindi, Indonesian, Dutch and Thai read left to right and match on first run, including Indonesian's old "in" code.
         Require(LocaleManager.LocaleForCulture(new CultureInfo("hi")) == Locale.HiIN, "Neutral Hindi maps to hi-IN.");
         Require(LocaleManager.LocaleForCulture(new CultureInfo("id")) == Locale.IdID, "Neutral Indonesian maps to id-ID.");
         Require(LocaleManager.LocaleForCulture(new CultureInfo("in")) == Locale.IdID, "Indonesian's old code maps to id-ID.");
-        foreach (var locale in new[] { Locale.HiIN, Locale.IdID })
+        foreach (string culture in new[] { "nl", "nl-NL", "nl-BE" })
+            Require(LocaleManager.LocaleForCulture(new CultureInfo(culture)) == Locale.NlNL, $"Windows in {culture} starts KillerScan in Dutch.");
+        foreach (string culture in new[] { "th", "th-TH" })
+            Require(LocaleManager.LocaleForCulture(new CultureInfo(culture)) == Locale.ThTH, $"Windows in {culture} starts KillerScan in Thai.");
+        foreach (var locale in new[] { Locale.HiIN, Locale.IdID, Locale.NlNL, Locale.ThTH })
             Require(LayoutDirection.For(LocaleManager.CultureFor(locale)) == FlowDirection.LeftToRight, $"{locale} stays left to right.");
     }
 
@@ -103,13 +107,13 @@ internal static class RightToLeftTests
         Apply(Locale.Ar);
         Require(window.FlowDirection == FlowDirection.RightToLeft, "Switching to Arabic turns the open window around.");
 
-        // The language menu lists all 28 and reads each name in its own direction.
+        // The language menu lists all 30 and reads each name in its own direction.
         var button = (Button)window.FindName("LangButton");
         button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var radios = Descendants(button.ContextMenu.Items.OfType<MenuItem>().Single().Header as DependencyObject).OfType<RadioButton>().ToList();
         button.ContextMenu.IsOpen = false;
-        Require(radios.Count == 28, $"The language menu lists 28 languages (found {radios.Count}).");
-        foreach (var (tag, expected) in new[] { ("Ar", FlowDirection.RightToLeft), ("UrPK", FlowDirection.RightToLeft), ("PtBR", FlowDirection.LeftToRight), ("HiIN", FlowDirection.LeftToRight), ("IdID", FlowDirection.LeftToRight) })
+        Require(radios.Count == 30, $"The language menu lists 30 languages (found {radios.Count}).");
+        foreach (var (tag, expected) in new[] { ("Ar", FlowDirection.RightToLeft), ("UrPK", FlowDirection.RightToLeft), ("PtBR", FlowDirection.LeftToRight), ("HiIN", FlowDirection.LeftToRight), ("IdID", FlowDirection.LeftToRight), ("NlNL", FlowDirection.LeftToRight), ("ThTH", FlowDirection.LeftToRight) })
         {
             var name = ((Grid)radios.Single(r => (string)r.Tag == tag).Content).Children.OfType<TextBlock>().First();
             Require(name.FlowDirection == expected, $"The {tag} name reads {expected} in the menu.");
@@ -185,7 +189,7 @@ internal static class RightToLeftTests
     }
 
     // A folder path reads left to right in every language, and the path box, sort button and file
-    // list carry their own screen reader names in each of the 28 languages.
+    // list carry their own screen reader names in each of the 30 languages.
     private static void CheckFileDialog()
     {
         var names = new[] { "Str_FD_Location", "Str_FD_Sort", "Str_FD_Files" };

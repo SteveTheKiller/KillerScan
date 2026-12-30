@@ -6,17 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 makes HTML reports half the size, lets right-click cards and menus grow with the app size, and gives Linux reports and the Linux terminal the same look as on Windows.
+2.1.0 adds Dutch and Thai, makes HTML reports half the size, and lets right-click cards and menus grow with the app size.
 
 ### Fixed
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.
+- The KillerSpeed results table has a straight right edge in Chinese, Japanese, Korean and Hindi too.
 
 ### Changed
 - HTML reports take about half the space.
+- The icons beside the device list are larger, sharper and easier to press.
 - Right-click cards and menus grow with the app size.
+
+### Added
+- Dutch and Thai, bringing KillerScan to 30 languages.
 
 ## [2.0.2] - 2026-12-28
 

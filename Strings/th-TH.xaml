@@ -1,0 +1,841 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerScan  -  Thai (th-TH) strings.
+         x:Key values are looked up at runtime - never change them.
+         Other locales layer over this file; any key they omit falls back here.
+         ================================================================ -->
+
+    <!-- Title bar / chrome -->
+    <sys:String x:Key="Str_Subtitle">ตัว&#8203;สแกน&#8203;เครือข่าย</sys:String>
+    <sys:String x:Key="Str_TT_Language">ภาษา</sys:String>
+    <sys:String x:Key="Str_TT_AppSize">เลื่อน&#8203;ล้อ&#8203;เมาส์&#8203;บน&#8203;ชื่อ&#8203;แอป&#8203;เพื่อ&#8203;ปรับ&#8203;ขนาด</sys:String>
+    <sys:String x:Key="Str_TT_Theme">ธีม</sys:String>
+    <sys:String x:Key="Str_TT_SpeedTest">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_TT_FooterNetwork">แสดง&#8203;หรือ&#8203;ซ่อน&#8203;อะแดปเตอร์&#8203;และ&#8203;ความเร็ว&#8203;ลิงก์</sys:String>
+    <sys:String x:Key="Str_Light_Idle">ยังไม่ได้สแกน</sys:String>
+    <sys:String x:Key="Str_Light_Scanning">กำลังสแกน</sys:String>
+    <sys:String x:Key="Str_Light_Deep">กำลัง&#8203;สแกน&#8203;เชิง&#8203;ลึก</sys:String>
+    <sys:String x:Key="Str_Light_Done">สแกนเสร็จแล้ว</sys:String>
+    <sys:String x:Key="Str_TT_Export">ส่งออก</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">ธีม</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">สีเน้น</sys:String>
+
+    <!-- Scan bar -->
+    <sys:String x:Key="Str_Lbl_Subnet">ซับเน็ต</sys:String>
+    <sys:String x:Key="Str_Btn_Scan">สแกน</sys:String>
+    <sys:String x:Key="Str_Btn_DeepScanAll">สแกนเชิงลึก</sys:String>
+    <sys:String x:Key="Str_Lbl_Local">เครื่องนี้</sys:String>
+    <sys:String x:Key="Str_Lbl_Gateway">เกตเวย์</sys:String>
+    <sys:String x:Key="Str_Lbl_Dns">DNS</sys:String>
+
+    <!-- Status bar + counts ({0}/{1} are filled in by the app - keep them) -->
+    <sys:String x:Key="Str_Btn_Stop">หยุด</sys:String>
+    <sys:String x:Key="Str_Status_Ready">พร้อม - โหลด&#8203;ราย&#8203;ชื่อ&#8203;ผู้ผลิต OUI แล้ว {0} ราย</sys:String>
+    <sys:String x:Key="Str_Count_Found">พบอุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Count_FoundOne">พบอุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Count_Shown">แสดง {0} จาก {1}</sys:String>
+
+    <!-- Results pane -->
+    <sys:String x:Key="Str_DiscoveredDevices">อุปกรณ์ที่พบ</sys:String>
+    <sys:String x:Key="Str_Topology_Title">โทโพโลยี&#8203;เครือข่าย</sys:String>
+    <sys:String x:Key="Str_Topology_Role">บทบาท</sys:String>
+    <sys:String x:Key="Str_TT_TopologyOrder">จัด&#8203;เรียง&#8203;โทโพโลยี&#8203;ตาม</sys:String>
+    <sys:String x:Key="Str_Sc_CycleTopologyOrder">สลับ&#8203;รูป&#8203;แบบ&#8203;การ&#8203;จัด&#8203;เรียง&#8203;โทโพโลยี</sys:String>
+    <sys:String x:Key="Str_History_Title">ประวัติการสแกน</sys:String>
+    <sys:String x:Key="Str_History_Empty">ยัง&#8203;ไม่มี&#8203;การ&#8203;สแกน&#8203;ที่&#8203;เสร็จ&#8203;สมบูรณ์</sys:String>
+    <sys:String x:Key="Str_History_Unreadable">อ่าน&#8203;ประวัติ&#8203;การ&#8203;สแกน&#8203;ไม่ได้ ไฟล์&#8203;ยัง&#8203;คง&#8203;อยู่&#8203;เหมือน&#8203;เดิม</sys:String>
+    <sys:String x:Key="Str_History_LoadFailed" xml:space="preserve">อ่าน&#8203;ประวัติ&#8203;การ&#8203;สแกน&#8203;ไม่ได้ จึง&#8203;ไม่&#8203;แสดง&#8203;ประวัติ&#8203;และ&#8203;ไม่&#8203;เพิ่ม&#8203;การ&#8203;สแกน&#8203;ใหม่&#8203;ลง&#8203;ไป&#10;&#10;{0}&#10;&#10;ไฟล์&#8203;ยัง&#8203;คง&#8203;อยู่&#8203;เหมือน&#8203;เดิม: {1}&#10;ให้ปิดหน้าต่าง KillerScan อื่น หรือ&#8203;ย้าย&#8203;ไฟล์&#8203;ออก&#8203;ไป&#8203;เพื่อ&#8203;เริ่ม&#8203;ประวัติ&#8203;ใหม่ ต้องการ&#8203;ลอง&#8203;อีก&#8203;ครั้ง&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_History_Change">สถานะ</sys:String>
+    <sys:String x:Key="Str_History_Added">เพิ่มมา</sys:String>
+    <sys:String x:Key="Str_History_Removed">หายไป</sys:String>
+    <sys:String x:Key="Str_History_Changed">เปลี่ยนไป</sys:String>
+    <sys:String x:Key="Str_History_FirstScan">สแกน&#8203;เป้าหมาย&#8203;นี้&#8203;เป็น&#8203;ครั้ง&#8203;แรก อุปกรณ์&#8203;ทั้งหมด&#8203;จึง&#8203;เป็น&#8203;อุปกรณ์&#8203;ใหม่</sys:String>
+    <sys:String x:Key="Str_History_Summary">เพิ่มมา {0} หายไป {1} เปลี่ยนไป {2}</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges">การเปลี่ยนแปลง</sys:String>
+    <sys:String x:Key="Str_History_ViewAll">อุปกรณ์ทั้งหมด</sys:String>
+    <sys:String x:Key="Str_History_AllSummary">การ&#8203;สแกน&#8203;นี้&#8203;มี&#8203;อุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_TT_Topology">เปิด&#8203;หรือ&#8203;ปิด&#8203;โทโพโลยี&#8203;เครือข่าย</sys:String>
+    <sys:String x:Key="Str_Topology_Network">เครือข่ายภายใน</sys:String>
+    <sys:String x:Key="Str_Topology_Inferred">การ&#8203;เชื่อมต่อ&#8203;ที่&#8203;อนุมาน</sys:String>
+    <sys:String x:Key="Str_Topology_Empty">สแกน&#8203;เครือข่าย&#8203;เพื่อ&#8203;เพิ่ม&#8203;อุปกรณ์&#8203;ที่&#8203;พบ</sys:String>
+    <sys:String x:Key="Str_FilterPlaceholder">กรองอุปกรณ์...</sys:String>
+    <sys:String x:Key="Str_Export_Csv">ส่งออกเป็น CSV</sys:String>
+    <sys:String x:Key="Str_Export_Html">ส่งออกเป็น HTML</sys:String>
+    <sys:String x:Key="Str_Export_TopologyPng">ส่งออก&#8203;โทโพโลยี&#8203;เป็น PNG</sys:String>
+    <sys:String x:Key="Str_Export_SnapPngAlpha">ส่งออกเป็น PNG พื้นโปร่งใส</sys:String>
+    <sys:String x:Key="Str_Export_SnapJpeg">ส่งออกเป็น JPG</sys:String>
+    <sys:String x:Key="Str_Export_SnapSvg">ส่งออกเป็น HTML</sys:String>
+    <sys:String x:Key="Str_Export_WatchPng">ส่งออกการ์ดเป็น PNG</sys:String>
+    <sys:String x:Key="Str_Export_TerminalTxt">ส่งออก&#8203;เซสชัน&#8203;เป็น TXT</sys:String>
+    <sys:String x:Key="Str_Filter_Text">ไฟล์ข้อความ</sys:String>
+    <sys:String x:Key="Str_Filter_Jpeg">รูปภาพ JPEG</sys:String>
+    <sys:String x:Key="Str_Export_ServicesCsv">ส่งออก&#8203;บริการ&#8203;เป็น CSV</sys:String>
+
+    <!-- Results columns -->
+    <sys:String x:Key="Str_Col_Ip">ที่อยู่ IP</sys:String>
+    <sys:String x:Key="Str_Col_Host">ชื่อโฮสต์</sys:String>
+    <sys:String x:Key="Str_Col_Mac">ที่อยู่ MAC</sys:String>
+    <sys:String x:Key="Str_Col_Vendor">ผู้ผลิต</sys:String>
+    <sys:String x:Key="Str_Col_Type">ประเภท</sys:String>
+    <sys:String x:Key="Str_Col_Ports">พอร์ตที่เปิด</sys:String>
+
+    <!-- Right-click device menu -->
+    <sys:String x:Key="Str_Ctx_RescanOne">สแกน IP ซ้ำ</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanMany">สแกน IP ซ้ำ</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyIp">คัดลอกที่อยู่ IP</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyMac">คัดลอกที่อยู่ MAC</sys:String>
+    <sys:String x:Key="Str_Ctx_CopyHost">คัดลอกชื่อโฮสต์</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_OpenBrowser">เปิด&#8203;ใน&#8203;เบราว์เซอร์</sys:String>
+    <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
+    <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs">SSH ในชื่อ...</sys:String>
+    <sys:String x:Key="Str_Ctx_SetType">กำหนด&#8203;ประเภท&#8203;อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Ctx_ClearOverride">ล้าง&#8203;ค่าที่&#8203;กำหนด&#8203;เอง</sys:String>
+    <!-- Access: each way into a device and what the scan actually saw there. -->
+    <sys:String x:Key="Str_Access_Menu">เข้าถึง</sys:String>
+    <sys:String x:Key="Str_Access_None">ไม่มี&#8203;พอร์ต&#8203;ที่&#8203;เปิด&#8203;บันทึก&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_Access_CopyMenu">คัดลอกที่อยู่</sys:String>
+    <sys:String x:Key="Str_Access_Item">{0} {1}: {2}</sys:String>
+    <sys:String x:Key="Str_Access_Answered">ตอบ {0}</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequested">ขอ&#8203;ให้&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้</sys:String>
+    <sys:String x:Key="Str_Access_LoginRequestedScheme">ขอ&#8203;ให้&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้ ({0})</sys:String>
+    <sys:String x:Key="Str_Access_LoginForm">หน้า&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้</sys:String>
+    <sys:String x:Key="Str_Access_Banner">ได้&#8203;รับ&#8203;แบนเนอร์&#8203;แล้ว</sys:String>
+    <sys:String x:Key="Str_Access_PortOpen">พอร์ตเปิดอยู่</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Http">เว็บเซิร์ฟเวอร์&#8203;ที่&#8203;ที่อยู่&#8203;นี้&#8203;ตอบ&#8203;กลับ HTTP {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Requested">เซิร์ฟเวอร์&#8203;ขอ&#8203;ข้อมูล&#8203;รับรอง แต่ KillerScan ไม่ได้ส่งไป</sys:String>
+    <sys:String x:Key="Str_Access_Tip_LoginForm">หน้า&#8203;นี้&#8203;มี&#8203;ช่อง&#8203;รหัสผ่าน จึง&#8203;เป็น&#8203;หน้า&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้ แต่&#8203;ไม่&#8203;ทราบ&#8203;ว่า&#8203;จะ&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้ได้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Unknown">ไม่&#8203;ทราบ&#8203;ว่า&#8203;ต้อง&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Banner">เซิร์ฟเวอร์ SSH ส่ง&#8203;แบนเนอร์&#8203;มา&#8203;แล้ว ไม่ได้&#8203;พยายาม&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้</sys:String>
+    <sys:String x:Key="Str_Access_Tip_PortOpen">พอร์ต&#8203;รับ&#8203;การ&#8203;เชื่อมต่อ โปรโตคอล&#8203;เป็นการ&#8203;คาด&#8203;เดา&#8203;จาก&#8203;หมายเลข&#8203;พอร์ต</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Seen">พบเมื่อ {0}</sys:String>
+    <sys:String x:Key="Str_Access_Tip_Copy">ไม่มี&#8203;แอป&#8203;ที่&#8203;เปิด&#8203;โปรโตคอล&#8203;นี้&#8203;ได้ การ&#8203;คลิก&#8203;จึง&#8203;คัด&#8203;ลอก&#8203;ที่อยู่&#8203;ให้&#8203;แทน</sys:String>
+    <!-- Recognition evidence: why a device has its type. -->
+    <sys:String x:Key="Str_Rec_Menu">ทำไม&#8203;เป็น&#8203;ประเภท&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Rec_Heading">{0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Low">ความเชื่อมั่น&#8203;ต่ำ</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Medium">ความเชื่อมั่น&#8203;ปานกลาง</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_High">ความเชื่อมั่น&#8203;สูง</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_Manual">กำหนดเอง</sys:String>
+    <sys:String x:Key="Str_Rec_Conf_None">ไม่มี&#8203;หลัก&#8203;ฐาน&#8203;บันทึก&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_Rec_None">ไม่มี&#8203;หลัก&#8203;ฐาน&#8203;บันทึก&#8203;ไว้&#8203;สำหรับ&#8203;อุปกรณ์&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Rec_Evidence">หลักฐาน</sys:String>
+    <sys:String x:Key="Str_Rec_Alternatives">อาจเป็นได้อีก</sys:String>
+    <sys:String x:Key="Str_Rec_More">และอีก {0} รายการ</sys:String>
+    <sys:String x:Key="Str_Rec_Conflict">มี&#8203;ประเภท&#8203;อื่น&#8203;ได้&#8203;คะแนน&#8203;ใกล้&#8203;เคียง&#8203;กัน จึง&#8203;ลด&#8203;ระดับ&#8203;ความเชื่อมั่น&#8203;ลง</sys:String>
+    <sys:String x:Key="Str_Rec_Automatic">ผลอัตโนมัติ: {0} ({1})</sys:String>
+    <sys:String x:Key="Str_Rec_Caveat">ความเชื่อมั่น&#8203;บอก&#8203;ว่า&#8203;หลัก&#8203;ฐาน&#8203;เข้า&#8203;กับ&#8203;ประเภท&#8203;นั้น&#8203;ได้&#8203;ดี&#8203;เพียง&#8203;ใด ไม่ใช่&#8203;ค่า&#8203;ความ&#8203;น่า&#8203;จะ&#8203;เป็น และ&#8203;อุปกรณ์&#8203;จะ&#8203;รายงาน&#8203;ข้อมูล&#8203;ของ&#8203;ตัว&#8203;เอง&#8203;เป็น&#8203;อะไร&#8203;ก็ได้</sys:String>
+    <sys:String x:Key="Str_RecSrc_hostname">ชื่อ</sys:String>
+    <sys:String x:Key="Str_RecSrc_vendor">ผู้ผลิตตาม MAC</sys:String>
+    <sys:String x:Key="Str_RecSrc_ports">พอร์ตที่เปิด</sys:String>
+    <sys:String x:Key="Str_RecSrc_ttl">TTL</sys:String>
+    <sys:String x:Key="Str_RecSrc_http">หน้าเว็บ</sys:String>
+    <sys:String x:Key="Str_RecSrc_tls">ใบรับรอง TLS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssh">แบนเนอร์ SSH</sys:String>
+    <sys:String x:Key="Str_RecSrc_snmp">SNMP</sys:String>
+    <sys:String x:Key="Str_RecSrc_netbios">ชื่อ NetBIOS</sys:String>
+    <sys:String x:Key="Str_RecSrc_mdns">บริการ mDNS</sys:String>
+    <sys:String x:Key="Str_RecSrc_ssdp">เซิร์ฟเวอร์ UPnP</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway">Windows ใช้&#8203;เป็น&#8203;เกตเวย์&#8203;เริ่ม&#8203;ต้น</sys:String>
+    <sys:String x:Key="Str_RecRule_gateway-dns">Windows ใช้&#8203;เป็น&#8203;เกตเวย์&#8203;เริ่ม&#8203;ต้น&#8203;และ&#8203;เซิร์ฟเวอร์ DNS</sys:String>
+    <sys:String x:Key="Str_RecRule_private-mac-few-ports">ที่อยู่ MAC แบบส่วนตัว (สุ่ม) และ&#8203;เปิด&#8203;พอร์ต&#8203;น้อย ซึ่ง&#8203;มัก&#8203;พบ&#8203;ใน&#8203;โทรศัพท์&#8203;และ&#8203;แท็บเล็ต</sys:String>
+    <sys:String x:Key="Str_RecRule_ssh-port">พอร์ต 22 (SSH) เปิดอยู่</sys:String>
+    <sys:String x:Key="Str_RecRule_windows-ports">พอร์ต&#8203;สำหรับ&#8203;การ&#8203;แชร์&#8203;ไฟล์&#8203;ของ Windows หรือ&#8203;เดสก์ท็อประยะไกล&#8203;เปิด&#8203;อยู่</sys:String>
+    <sys:String x:Key="Str_RecRule_web-port">มี&#8203;พอร์ต&#8203;เว็บ&#8203;เปิด&#8203;อยู่</sys:String>
+    <sys:String x:Key="Str_RecRule_pc-vendor-no-ports">ที่อยู่ MAC เป็น&#8203;ของ&#8203;ผู้ผลิต&#8203;พีซี&#8203;และ&#8203;ไม่มี&#8203;พอร์ต&#8203;เปิด ซึ่ง&#8203;มัก&#8203;เป็น&#8203;คอมพิวเตอร์&#8203;ที่อยู่&#8203;ใน&#8203;โหมด&#8203;สลีป</sys:String>
+    <sys:String x:Key="Str_RecRule_no-ports-with-mac">ตอบ&#8203;สนอง&#8203;บน&#8203;เครือข่าย&#8203;แต่&#8203;ไม่มี&#8203;พอร์ต&#8203;เปิด ซึ่ง&#8203;มัก&#8203;พบ&#8203;ใน&#8203;อุปกรณ์&#8203;สมาร์ตโฮม</sys:String>
+    <sys:String x:Key="Str_RecRule_no-evidence">ไม่&#8203;พบ&#8203;ข้อมูล&#8203;ที่&#8203;ระบุ&#8203;ตัว&#8203;อุปกรณ์&#8203;ได้</sys:String>
+    <sys:String x:Key="Str_RecRule_open-ports-only">มีพอร์ตเปิด แต่&#8203;ไม่&#8203;ตรง&#8203;กับ&#8203;ประเภท&#8203;ใด&#8203;ที่&#8203;รู้จัก</sys:String>
+
+    <!-- SSH username prompt ({0} is the device, filled in by the app) -->
+    <sys:String x:Key="Str_Ssh_Head">เชื่อมต่อกับ {0} ผ่าน SSH</sys:String>
+    <sys:String x:Key="Str_Ssh_Detail">บัญชี&#8203;ที่&#8203;จะ&#8203;ใช้&#8203;ลงชื่อ&#8203;เข้า&#8203;ใช้ KillerScan จะ&#8203;จำ&#8203;ไว้&#8203;สำหรับ&#8203;อุปกรณ์&#8203;นี้ จึง&#8203;ถาม&#8203;เพียง&#8203;ครั้ง&#8203;เดียว หากเว้นว่างไว้ ไคลเอนต์ SSH จะ&#8203;เป็น&#8203;ผู้&#8203;เลือก&#8203;เอง</sys:String>
+    <sys:String x:Key="Str_Ssh_User">ชื่อผู้ใช้</sys:String>
+    <sys:String x:Key="Str_Ssh_Connect">เชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Btn_Cancel">ยกเลิก</sys:String>
+
+    <!-- Theme names, shown in the rail's theme flyout. Shared with KillerShell and KillerNotes
+         key for key, so the same fourteen themes read the same way across the family. SE98 is
+         listed here ahead of the theme itself landing, because the name is not translated. -->
+    <sys:String x:Key="Str_Theme_Dark">มืด</sys:String>
+    <sys:String x:Key="Str_Theme_Light">สว่าง</sys:String>
+    <sys:String x:Key="Str_Theme_Black">ดำ</sys:String>
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">เลือด</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">ความโลภ</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">เขียวคล้ำ</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">ไอวิญญาณ</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">ผุพัง</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">หม่นหมอง</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">สุสาน</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">เพ้อคลั่ง</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">ไว้ทุกข์</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">ไอคอน Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">ใช้ไอคอน Killer กับ&#8203;ไฟล์&#8203;และ&#8203;โฟลเดอร์ ปิด&#8203;เพื่อ&#8203;ใช้&#8203;ไอคอน&#8203;ของ Windows</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">ใช้ไอคอน Killer กับ&#8203;ไฟล์&#8203;และ&#8203;โฟลเดอร์ ปิด&#8203;เพื่อ&#8203;ใช้&#8203;ไอคอน&#8203;จาก&#8203;ธีม&#8203;เดสก์ท็อป&#8203;ของ&#8203;ระบบ</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">เกรนฟิล์ม</sys:String>
+
+    <!-- About overlay -->
+    <sys:String x:Key="Str_About_Version">เวอร์ชัน</sys:String>
+    <sys:String x:Key="Str_About_Publisher">ผู้เผยแพร่</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">ลาย&#8203;นิ้ว&#8203;มือ&#8203;ใบรับรอง</sys:String>
+    <sys:String x:Key="Str_About_Sha">SHA-256 ของ EXE</sys:String>
+    <sys:String x:Key="Str_About_Db">ฐานข้อมูล&#8203;ผู้ผลิต</sys:String>
+    <sys:String x:Key="Str_About_DbUpdate">อัปเดต&#8203;จาก&#8203;ทะเบียน&#8203;ล่าสุด</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">ปิดไปที่ถาดระบบ</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">เมื่อ&#8203;เปิด&#8203;ตัว&#8203;เลือก&#8203;นี้ การ&#8203;ปิด&#8203;หน้าต่าง&#8203;จะ&#8203;ให้&#8203;แอป&#8203;ทำงาน&#8203;ต่อ&#8203;ใน&#8203;พื้นที่&#8203;แจ้ง&#8203;เตือน</sys:String>
+    <sys:String x:Key="Str_Tray_Open">เปิด {0}</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">ออก</sys:String>
+    <sys:String x:Key="Str_About_DbHint">จากรายการ OUI ของ Wireshark</sys:String>
+    <sys:String x:Key="Str_About_DbEntries">{0} รายการ</sys:String>
+    <sys:String x:Key="Str_About_DbRefreshed">รีเฟรชเมื่อ {0}</sys:String>
+    <sys:String x:Key="Str_About_DbBundled">มาพร้อมกับแอป</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">กวาดสแกนด้วย ARP และ IP พร้อม&#8203;ค้นหา&#8203;ผู้ผลิต จำแนก&#8203;ประเภท&#8203;อุปกรณ์ และส่งออก HTML ที่&#8203;เปลี่ยน&#8203;ธีม&#8203;และ&#8203;เรียง&#8203;ลำดับ&#8203;ได้ เป็นยูทิลิตีจาก </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> อีกหนึ่งตัว</sys:String>
+
+    <!-- Status bar messages (composed in code - {0}/{1} are filled in by the app) -->
+    <sys:String x:Key="Str_St_Discovering">กำลัง&#8203;ค้นหา&#8203;โฮสต์&#8203;ใน {0}...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingMacs">กำลัง&#8203;ค้นหา&#8203;ที่อยู่ MAC {0} รายการ...</sys:String>
+    <sys:String x:Key="Str_St_Probing">กำลัง&#8203;ตรวจ&#8203;โฮสต์&#8203;ที่&#8203;ตอบ&#8203;สนอง {0} เครื่อง...</sys:String>
+    <sys:String x:Key="Str_St_ResolvingHosts">กำลัง&#8203;ค้นหา&#8203;ชื่อ&#8203;โฮสต์ {0} เครื่อง...</sys:String>
+    <sys:String x:Key="Str_St_ScanComplete">สแกนเสร็จแล้ว - พบอุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_St_ScanCompleteOne">สแกนเสร็จแล้ว - พบอุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_St_Ready">พร้อม</sys:String>
+    <sys:String x:Key="Str_St_ScanCanceled">ยกเลิกการสแกนแล้ว</sys:String>
+    <sys:String x:Key="Str_St_Rescanning">กำลัง&#8203;สแกน&#8203;เชิง&#8203;ลึก {0} ...</sys:String>
+    <sys:String x:Key="Str_St_RescanDone">สแกน&#8203;ซ้ำ&#8203;เสร็จ&#8203;แล้ว - รีเฟรชโฮสต์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_St_RescanPartial">สแกน&#8203;ซ้ำ&#8203;สิ้น&#8203;สุด&#8203;แล้ว - รีเฟรชโฮสต์ {0} จาก {1} เครื่อง ไม่ตอบสนอง {2} เครื่อง</sys:String>
+    <sys:String x:Key="Str_St_Exported">ส่งออกไปยัง {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_St_OverrideSet">กำหนดค่าเองแล้ว: {0} = {1}</sys:String>
+    <sys:String x:Key="Str_St_OverrideCleared">ล้าง&#8203;ค่าที่&#8203;กำหนด&#8203;เอง&#8203;ของ {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_St_AppSize">ขนาดแอป {0}%</sys:String>
+    <sys:String x:Key="Str_St_BadTarget">เป้าหมาย&#8203;ไม่&#8203;ถูก&#8203;ต้อง: "{0}" - ให้ใช้ 192.168.1.0/24, 192.168.1.7 หรือ 192.168.1.10-50 โดย&#8203;คั่น&#8203;ด้วย&#8203;จุลภาค</sys:String>
+    <sys:String x:Key="Str_St_TooManyAddresses">มีทั้งหมด {0} ที่อยู่ ซึ่ง&#8203;มาก&#8203;เกิน&#8203;ไป&#8203;สำหรับ&#8203;การ&#8203;สแกน&#8203;ครั้ง&#8203;เดียว (จำกัด {1}) ให้&#8203;ลด&#8203;ช่วง&#8203;ลง&#8203;หรือ&#8203;แบ่ง&#8203;สแกน&#8203;เป็น&#8203;ส่วนๆ</sys:String>
+    <sys:String x:Key="Str_St_NoTarget">ป้อนซับเน็ต ที่อยู่ หรือ&#8203;ช่วง&#8203;ที่&#8203;จะ&#8203;สแกน</sys:String>
+
+    <!-- Portable footer badge + install dialog -->
+    <sys:String x:Key="Str_Portable">พกพา</sys:String>
+    <sys:String x:Key="Str_TT_Portable">โหมดพกพา - คลิก&#8203;เพื่อ&#8203;ติดตั้ง KillerScan</sys:String>
+    <sys:String x:Key="Str_InstallBtn">ติดตั้ง KillerScan</sys:String>
+    <sys:String x:Key="Str_Install_AllUsers">ติดตั้ง&#8203;ให้&#8203;ผู้ใช้&#8203;ทุก&#8203;คน (ต้อง&#8203;เป็น&#8203;ผู้&#8203;ดูแล&#8203;ระบบ)</sys:String>
+    <sys:String x:Key="Str_Install_AllUsersNote">ติดตั้งลงใน Program Files ให้&#8203;ทุก&#8203;บัญชี&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;นี้ Windows จะขออนุญาต</sys:String>
+    <sys:String x:Key="Str_Install_HeadUser">ติดตั้ง KillerScan ลง&#8203;ใน&#8203;โปรไฟล์&#8203;ผู้ใช้&#8203;ของ&#8203;คุณ&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Install_HeadAll">ติดตั้ง KillerScan ให้&#8203;ผู้ใช้&#8203;ทุก&#8203;คน&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;นี้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Install_AlreadyAllUsers">มี KillerScan ติดตั้ง&#8203;ให้&#8203;ผู้ใช้&#8203;ทุก&#8203;คน&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;นี้&#8203;อยู่&#8203;แล้ว การ&#8203;ดำเนิน&#8203;การ&#8203;นี้&#8203;จึง&#8203;จะ&#8203;อัปเดต&#8203;สำเนา&#8203;นั้น Windows จะขออนุญาต</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">ยกเลิก&#8203;การ&#8203;ติดตั้ง&#8203;แล้ว</sys:String>
+
+    <!-- Themed window system menu (right-click the title bar / Alt+Space) -->
+    <sys:String x:Key="Str_Sys_Restore">คืนค่า</sys:String>
+    <sys:String x:Key="Str_Sys_Move">ย้าย</sys:String>
+    <sys:String x:Key="Str_Sys_Size">ปรับขนาด</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">แท็บ&#8203;บน&#8203;แถบ&#8203;ชื่อเรื่อง</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">ย่อเล็กสุด</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">ขยายใหญ่สุด</sys:String>
+    <sys:String x:Key="Str_Sys_Close">ปิด</sys:String>
+
+    <!-- Keyboard shortcuts overlay (F1) -->
+    <sys:String x:Key="Str_TT_Shortcuts">แป้นพิมพ์ลัด (F1)</sys:String>
+    <sys:String x:Key="Str_TT_ExpandSidebar">แสดง&#8203;ประวัติ&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">ซ่อน&#8203;ประวัติ&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_Shortcuts_Title">แป้นพิมพ์ลัด</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">รายการ</sys:String>
+    <sys:String x:Key="Str_KS_ViewKeyboard">แป้นพิมพ์</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">คู่มือ&#8203;ฉบับ&#8203;เต็ม&#8203;และ&#8203;วิธี&#8203;ใช้&#8203;ออนไลน์</sys:String>
+    <sys:String x:Key="Str_KS_Views">มุมมอง</sys:String>
+    <sys:String x:Key="Str_KS_Scan">การสแกน</sys:String>
+    <sys:String x:Key="Str_KS_Device">อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_KS_Topology">โทโพโลยี</sys:String>
+    <sys:String x:Key="Str_KS_Toolbar">แถบเครื่องมือ</sys:String>
+    <sys:String x:Key="Str_KS_App">แอป</sys:String>
+    <sys:String x:Key="Str_Sc_Scan">เริ่ม&#8203;หรือ&#8203;หยุด&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_Sc_Cancel">ยกเลิกการสแกน หรือปิดหน้านี้</sys:String>
+    <sys:String x:Key="Str_Sc_Rescan">สแกน&#8203;เชิง&#8203;ลึก&#8203;โฮสต์&#8203;ที่&#8203;เลือก&#8203;อีก&#8203;ครั้ง</sys:String>
+    <sys:String x:Key="Str_Sc_Subnet">ไป&#8203;ที่&#8203;ช่อง&#8203;ซับเน็ต</sys:String>
+    <sys:String x:Key="Str_Sc_SelectAll">เลือก&#8203;อุปกรณ์&#8203;ทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Sc_Export">บันทึก&#8203;อุปกรณ์&#8203;เป็น CSV</sys:String>
+    <sys:String x:Key="Str_Sc_Browser">เปิด&#8203;อุปกรณ์&#8203;ที่&#8203;เลือก&#8203;ใน&#8203;เบราว์เซอร์</sys:String>
+    <sys:String x:Key="Str_Sc_Ping">Ping อุปกรณ์ที่เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_Rdp">เปิด&#8203;เดสก์ท็อประยะไกล&#8203;ไป&#8203;ยัง&#8203;อุปกรณ์&#8203;ที่&#8203;เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_Ssh">เชื่อมต่อ&#8203;กับ&#8203;อุปกรณ์&#8203;ที่&#8203;เลือก&#8203;ผ่าน SSH</sys:String>
+    <sys:String x:Key="Str_Sc_SshAs">เลือกบัญชี SSH แล้วเชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Sc_CopyIp">คัดลอกที่อยู่ IP ที่เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_CopyMac">คัดลอกที่อยู่ MAC ที่เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_CopyHost">คัด&#8203;ลอก&#8203;ชื่อ&#8203;โฮสต์&#8203;ที่&#8203;เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_DeviceMenu">เปิด&#8203;คำ&#8203;สั่ง&#8203;ทั้งหมด&#8203;ของ&#8203;อุปกรณ์&#8203;ที่&#8203;เลือก</sys:String>
+    <sys:String x:Key="Str_Sc_AppBigger">ขยายขนาดแอป</sys:String>
+    <sys:String x:Key="Str_Sc_AppSmaller">ลดขนาดแอป</sys:String>
+    <sys:String x:Key="Str_Sc_AppReset">รีเซ็ตขนาดแอป</sys:String>
+    <sys:String x:Key="Str_Sc_MoveWindow">ย้ายหน้าต่าง</sys:String>
+    <sys:String x:Key="Str_Sc_ResizeWindow">ปรับ&#8203;ขนาด&#8203;หน้าต่าง&#8203;จาก&#8203;ขอบ&#8203;หรือ&#8203;มุม&#8203;ที่&#8203;ใกล้&#8203;ที่สุด</sys:String>
+    <sys:String x:Key="Str_Sc_Help">แสดง&#8203;หรือ&#8203;ซ่อน&#8203;แป้นพิมพ์&#8203;ลัด</sys:String>
+    <sys:String x:Key="Str_Sc_Devices">แสดงอุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Sc_Terminal">แสดงเทอร์มินัล</sys:String>
+    <sys:String x:Key="Str_Sc_Diagnostics">แสดง&#8203;อุปกรณ์&#8203;ที่&#8203;เลือก&#8203;ใน Keep Alive</sys:String>
+    <sys:String x:Key="Str_Ctx_Cut">ตัด</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">คัดลอก</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">วาง</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">เลือกทั้งหมด</sys:String>
+    <!-- Card menu captions: the short word under a quick button or on a chip. The full action
+         name is the button's tooltip, so these stay one or two words to fit the card. -->
+    <sys:String x:Key="Str_Card_Actions">คำสั่ง</sys:String>
+    <sys:String x:Key="Str_Card_Browser">เบราว์เซอร์</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose">วินิจฉัย</sys:String>
+    <sys:String x:Key="Str_Card_Devices">อุปกรณ์ {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Card_Services">บริการ {0} รายการ</sys:String>
+    <sys:String x:Key="Str_Card_Endpoint">ปลายทาง</sys:String>
+    <sys:String x:Key="Str_Card_Port">พอร์ต</sys:String>
+    <sys:String x:Key="Str_Card_Open">เปิด</sys:String>
+    <sys:String x:Key="Str_Card_Edit">แก้ไข</sys:String>
+    <sys:String x:Key="Str_Card_Export">ส่งออก</sys:String>
+    <sys:String x:Key="Str_Card_Details">รายละเอียด</sys:String>
+    <sys:String x:Key="Str_Card_Rename">เปลี่ยนชื่อ</sys:String>
+    <sys:String x:Key="Str_Card_Check">ตรวจสอบ</sys:String>
+    <sys:String x:Key="Str_Card_Reset">รีเซ็ต</sys:String>
+    <sys:String x:Key="Str_Card_Remove">เอาออก</sys:String>
+    <sys:String x:Key="Str_Card_CopyAll">คัดลอกทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Card_Clear">ล้าง</sys:String>
+    <sys:String x:Key="Str_Sc_About">เปิด&#8203;หน้าต่าง&#8203;เกี่ยว&#8203;กับ</sys:String>
+    <sys:String x:Key="Str_Sc_Hint">ปรับ&#8203;ขนาด&#8203;แอป&#8203;ได้&#8203;ด้วย&#8203;การ&#8203;เลื่อน&#8203;ล้อ&#8203;เมาส์&#8203;บน&#8203;ชื่อ&#8203;แอป</sys:String>
+    <sys:String x:Key="Str_KS_HoldHint">กด Ctrl / Shift / Alt ค้าง&#8203;เพื่อ&#8203;ดู&#8203;แป้นลัด&#8203;ของ&#8203;แต่ละ&#8203;ชั้น</sys:String>
+
+    <!-- ==== DIALOGS, UPDATES AND ERRORS ==== -->
+    <sys:String x:Key="Str_About_Title">เกี่ยวกับ KillerScan</sys:String>
+    <sys:String x:Key="Str_TT_About">เกี่ยวกับ KillerScan</sys:String>
+    <sys:String x:Key="Str_About_Aka" xml:space="preserve">ฉายา </sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(ไม่ได้&#8203;ลง&#8203;นาม&#8203;หรือ&#8203;ตรวจสอบ&#8203;สาย&#8203;ใบรับรอง&#8203;ไม่&#8203;ผ่าน)</sys:String>
+    <sys:String x:Key="Str_About_Computing">กำลังคำนวณ...</sys:String>
+    <sys:String x:Key="Str_Ssh_Title">บัญชี SSH</sys:String>
+    <sys:String x:Key="Str_Btn_Install">ติดตั้ง</sys:String>
+    <sys:String x:Key="Str_Install_BulletShortcut">- ทาง&#8203;ลัด&#8203;ใน&#8203;เมนู&#8203;เริ่ม</sys:String>
+    <sys:String x:Key="Str_Install_BulletArp">- แสดง&#8203;ใน&#8203;เพิ่ม&#8203;หรือ&#8203;เอา&#8203;โปรแกรม&#8203;ออก</sys:String>
+
+    <!-- Vendor database. {0} is a count, already formatted with the locale's own separators. -->
+    <sys:String x:Key="Str_Db_Checking">กำลัง&#8203;ตรวจ&#8203;หา&#8203;ข้อมูล&#8203;ผู้ผลิต&#8203;ที่&#8203;ใหม่&#8203;กว่า...</sys:String>
+    <sys:String x:Key="Str_Db_Downloading">กำลัง&#8203;ดาวน์โหลด&#8203;ข้อมูล&#8203;ผู้ผลิต...</sys:String>
+    <sys:String x:Key="Str_Db_Fallback">กำลัง&#8203;ลอง&#8203;แหล่ง&#8203;สำรอง...</sys:String>
+    <sys:String x:Key="Str_Db_Blocked">อัปเดตไม่สำเร็จ - การ&#8203;ดาวน์โหลด&#8203;ถูก&#8203;บล็อก&#8203;หรือ&#8203;ได้&#8203;ข้อมูล&#8203;ว่าง รายการ&#8203;เดิม&#8203;ไม่&#8203;เปลี่ยนแปลง</sys:String>
+    <sys:String x:Key="Str_Db_Smaller">ข้อมูลล่าสุดมี {0} รายการ น้อย&#8203;กว่า&#8203;ปัจจุบัน&#8203;ที่&#8203;มี {1} รายการ จึง&#8203;เก็บ&#8203;รายการ&#8203;เดิม&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_Db_UpToDate">ฐานข้อมูล&#8203;เป็น&#8203;รุ่น&#8203;ล่าสุด&#8203;แล้ว ({0} รายการ)</sys:String>
+    <sys:String x:Key="Str_Db_Updated">อัปเดตแล้ว มี {0} รายการ</sys:String>
+    <sys:String x:Key="Str_Db_SaveFailed">บันทึก&#8203;ฐานข้อมูล&#8203;ไม่ได้: {0}</sys:String>
+    <sys:String x:Key="Str_Db_Failed">อัปเดตไม่สำเร็จ: {0}</sys:String>
+
+    <!-- Self-update. {0} is the release tag; in the heading {0} is the app name and {1} the tag. -->
+    <sys:String x:Key="Str_About_CheckFailed">ตรวจ&#8203;หา&#8203;การ&#8203;อัปเดต&#8203;ไม่ได้</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">การอัปเดตเป็น {0} ไม่สำเร็จ</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">ขณะนี้ยังใช้ {0} อยู่</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">ติดตั้ง {0} แล้ว แต่&#8203;ขั้น&#8203;ตอน&#8203;สุดท้าย&#8203;ยัง&#8203;ไม่&#8203;เสร็จ</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">เปิดรายงาน</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">หน้าดาวน์โหลด</sys:String>
+    <sys:String x:Key="Str_About_UpdateAvailable">มีอัปเดต: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">ตรวจสอบ&#8203;ยืนยัน&#8203;อัปเดต&#8203;ที่&#8203;ดาวน์โหลด&#8203;มา&#8203;ไม่ได้ จึงทิ้งไปแล้ว ไม่มี&#8203;การ&#8203;ติดตั้ง&#8203;ใดๆ</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} ได้&#8203;รับ&#8203;การ&#8203;อัปเดต&#8203;ใน&#8203;ระหว่าง&#8203;ที่&#8203;หน้าต่าง&#8203;นี้&#8203;เปิด&#8203;อยู่ ให้&#8203;ปิด&#8203;หน้าต่าง&#8203;นี้ และหาก {0} ยัง&#8203;อยู่&#8203;ใน&#8203;พื้นที่&#8203;แจ้ง&#8203;เตือน ให้&#8203;คลิก&#8203;ขวา&#8203;ที่&#8203;ไอคอน&#8203;แล้ว&#8203;เลือก {1} จากนั้นเปิด {0} อีกครั้ง</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">เริ่ม&#8203;การ&#8203;อัปเดต&#8203;ไม่ได้&#10;{0}&#10;&#10;เปิด&#8203;หน้า&#8203;รุ่น&#8203;ที่&#8203;เผย&#8203;แพร่&#8203;เพื่อ&#8203;ดาวน์โหลด&#8203;เอง&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_About_Downloading">กำลังดาวน์โหลด...</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">ดาวน์โหลด&#8203;และ&#8203;ติดตั้ง {0} {1} หรือไม่</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">แอป&#8203;จะ&#8203;ปิด&#8203;แล้ว&#8203;เปิด&#8203;ใหม่&#8203;โดย&#8203;อัตโนมัติ</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">ตรวจ&#8203;หา&#8203;อัปเดต&#8203;เมื่อ&#8203;เริ่ม&#8203;แอป</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">แสดง&#8203;แป้นลัด&#8203;ใน&#8203;เมนู</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} พร้อมใช้งานแล้ว</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">ต้องการ&#8203;ดาวน์โหลด&#8203;และ&#8203;ติดตั้ง&#8203;ตอน&#8203;นี้&#8203;หรือไม่ แอป&#8203;จะ&#8203;ปิด&#8203;แล้ว&#8203;เปิด&#8203;ใหม่&#8203;โดย&#8203;อัตโนมัติ</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">อัปเดต</sys:String>
+    <sys:String x:Key="Str_About_NotNow">ไว้ทีหลัง</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">หาก&#8203;ต้องการ&#8203;อัปเดต ให้&#8203;เรียกใช้&#8203;คำ&#8203;สั่ง&#8203;นี้&#8203;ใน&#8203;เทอร์มินัล:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">คัดลอกคำสั่ง</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">ดาวน์โหลด&#8203;เวอร์ชัน&#8203;ใหม่&#8203;จาก&#8203;หน้า&#8203;รุ่น&#8203;ที่&#8203;เผย&#8203;แพร่</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">เปิดหน้า</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">เลิกทำ</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">ทำซ้ำ</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">ตรวจ&#8203;ทุก&#8203;ครั้ง&#8203;ที่&#8203;เริ่ม&#8203;แอป</sys:String>
+
+    <!-- Install conflict, uninstall. Two whole sentences rather than one with the scope
+         substituted in: a language that inflects the noun cannot take a drop-in word. -->
+    <sys:String x:Key="Str_Conflict_Title">การ&#8203;ติดตั้ง&#8203;ขัด&#8203;แย้ง&#8203;กัน</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveUser" xml:space="preserve">มี KillerScan ติดตั้ง&#8203;อยู่&#8203;สอง&#8203;ชุด ต้องการ&#8203;เอา&#8203;ชุด&#8203;ของ&#8203;ผู้ใช้&#8203;อีก&#8203;ชุด&#8203;ออก&#8203;ตอน&#8203;นี้&#8203;หรือไม่&#10;&#10;การ&#8203;ตั้ง&#8203;ค่า&#8203;จะ&#8203;ไม่&#8203;ถูก&#8203;ลบ</sys:String>
+    <sys:String x:Key="Str_Conflict_RemoveMachine" xml:space="preserve">มี KillerScan ติดตั้ง&#8203;อยู่&#8203;สอง&#8203;ชุด ต้องการ&#8203;เอา&#8203;ชุด&#8203;ของ&#8203;ผู้ใช้&#8203;ทุก&#8203;คน&#8203;อีก&#8203;ชุด&#8203;ออก&#8203;ตอน&#8203;นี้&#8203;หรือไม่&#10;&#10;การ&#8203;ตั้ง&#8203;ค่า&#8203;จะ&#8203;ไม่&#8203;ถูก&#8203;ลบ</sys:String>
+    <sys:String x:Key="Str_Install_Failed" xml:space="preserve">ติดตั้ง&#8203;ไม่&#8203;สำเร็จ:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Uninstall_Title">ถอนการติดตั้ง</sys:String>
+    <sys:String x:Key="Str_Uninstall_Confirm">ถอนการติดตั้ง KillerScan จาก&#8203;คอมพิวเตอร์&#8203;เครื่อง&#8203;นี้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Uninstall_Done">ถอนการติดตั้ง KillerScan แล้ว</sys:String>
+    <sys:String x:Key="Str_Uninstall_CloseFirst">KillerScan ยังเปิดอยู่ ให้ปิดหน้าต่าง KillerScan ทุกบาน แล้ว&#8203;เลือก&#8203;ลอง&#8203;อีก&#8203;ครั้ง</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">ลองอีกครั้ง</sys:String>
+    <sys:String x:Key="Str_Conflict_Busy">KillerScan ชุด&#8203;ของ&#8203;ผู้ใช้&#8203;ทุก&#8203;คน&#8203;เปิด&#8203;อยู่&#8203;ใน&#8203;หน้าต่าง&#8203;หรือ&#8203;เซสชัน&#8203;อื่น จึง&#8203;ยัง&#8203;ไม่ได้&#8203;เอาออก ให้&#8203;ปิด&#8203;ชุด&#8203;นั้น&#8203;แล้ว&#8203;เริ่ม KillerScan อีกครั้ง</sys:String>
+    <sys:String x:Key="Str_Conflict_Failed">เอา KillerScan ชุด&#8203;ของ&#8203;ผู้ใช้&#8203;ทุก&#8203;คน&#8203;ออก&#8203;ไม่ได้ (ข้อผิดพลาด {0})</sys:String>
+
+    <!-- Errors and file dialogs. The text before the | in a save filter is what Windows shows
+         in its type dropdown; the *.ext pattern after it is not interface text. -->
+    <sys:String x:Key="Str_Err_Export">ข้อผิดพลาด&#8203;ใน&#8203;การ&#8203;ส่งออก: {0}</sys:String>
+    <sys:String x:Key="Str_Err_Scan">ข้อผิดพลาด&#8203;ใน&#8203;การ&#8203;สแกน: {0}</sys:String>
+    <sys:String x:Key="Str_Filter_Csv">ไฟล์ CSV</sys:String>
+    <sys:String x:Key="Str_Filter_Html">รายงาน HTML</sys:String>
+    <sys:String x:Key="Str_Filter_Png">รูปภาพ PNG</sys:String>
+
+    <!-- Adapter kind and the randomized-MAC vendor placeholder. -->
+    <sys:String x:Key="Str_Iface_WiFi">Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Iface_Ethernet">อีเทอร์เน็ต</sys:String>
+    <sys:String x:Key="Str_Vendor_Randomized">(สุ่ม)</sys:String>
+
+    <!-- ==== EXPORTED HTML REPORT ====
+         The report reuses the grid's Str_Col_* headers and the picker's Str_Theme_* names, so it
+         can never disagree with the app that produced it. Only these are its own. Accent names
+         are new: the app's accent dots are swatches with no text, but the report's need titles. -->
+    <sys:String x:Key="Str_Rep_Theme">ธีม</sys:String>
+    <sys:String x:Key="Str_Rep_Title">รายงาน KillerScan</sys:String>
+    <sys:String x:Key="Str_Rep_Accent">สีเน้น</sys:String>
+    <sys:String x:Key="Str_Rep_Subnet">ซับเน็ต</sys:String>
+    <sys:String x:Key="Str_Rep_Scanned">สแกนเมื่อ</sys:String>
+    <sys:String x:Key="Str_Rep_Devices">อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Rep_Refreshed">รีเฟรชภายหลัง</sys:String>
+    <sys:String x:Key="Str_Rep_RefreshPartial">รีเฟรชบางส่วน</sys:String>
+    <sys:String x:Key="Str_Rep_GeneratedBy">สร้างโดย</sys:String>
+    <sys:String x:Key="Str_Accent_Red">แดง</sys:String>
+    <sys:String x:Key="Str_Accent_Orange">ส้ม</sys:String>
+    <sys:String x:Key="Str_Accent_Green">เขียว</sys:String>
+    <sys:String x:Key="Str_Accent_Teal">เขียวน้ำทะเล</sys:String>
+    <sys:String x:Key="Str_Accent_Blue">น้ำเงิน</sys:String>
+    <sys:String x:Key="Str_Accent_Purple">ม่วง</sys:String>
+    <sys:String x:Key="Str_Accent_Yellow">เหลือง</sys:String>
+    <sys:String x:Key="Str_Accent_Magenta">บานเย็น</sys:String>
+
+    <!-- ==== DEVICE TYPES ====================================================================
+         DISPLAY LABELS ONLY. The stored value stays English in every locale - it is written to
+         the override registry, matched by the Type column's color triggers, used as a CSS class
+         in the exported report and accepted by the CLI's /type filter. DeviceTypeConverter maps
+         one to the other on the way to the screen, and derives each key by stripping everything
+         that is not a letter or digit ("Switch/AP" -> Str_Dev_SwitchAP).
+
+         The list covers the classifier's whole vocabulary, not just the 21 rows in the "Set
+         device type" menu: a type the menu cannot set can still be detected and shown.
+
+         Product names (Windows, Linux, NAS, IoT, DNS, Apple, Android) are proper nouns and stay
+         as they are when translated - only the surrounding words change. -->
+    <sys:String x:Key="Str_Dev_Router">Router</sys:String>
+    <sys:String x:Key="Str_Dev_RouterDNS">Router/DNS</sys:String>
+    <sys:String x:Key="Str_Dev_SwitchAP">Switch/AP</sys:String>
+    <sys:String x:Key="Str_Dev_Network">Network</sys:String>
+    <sys:String x:Key="Str_Dev_Windows">Windows</sys:String>
+    <sys:String x:Key="Str_Dev_WindowsServer">Windows Server</sys:String>
+    <sys:String x:Key="Str_Dev_LinuxSSH">Linux/SSH</sys:String>
+    <sys:String x:Key="Str_Dev_Server">Server</sys:String>
+    <sys:String x:Key="Str_Dev_Printer">Printer</sys:String>
+    <sys:String x:Key="Str_Dev_SmartTV">Smart TV</sys:String>
+    <sys:String x:Key="Str_Dev_AppleTV">Apple TV</sys:String>
+    <sys:String x:Key="Str_Dev_MediaStreamer">Media Streamer</sys:String>
+    <sys:String x:Key="Str_Dev_AppleDevice">Apple Device</sys:String>
+    <sys:String x:Key="Str_Dev_iPhone">iPhone</sys:String>
+    <sys:String x:Key="Str_Dev_Android">Android</sys:String>
+    <sys:String x:Key="Str_Dev_Mobile">Mobile</sys:String>
+    <sys:String x:Key="Str_Dev_IoT">IoT</sys:String>
+    <sys:String x:Key="Str_Dev_NAS">NAS</sys:String>
+    <sys:String x:Key="Str_Dev_Camera">Camera</sys:String>
+    <sys:String x:Key="Str_Dev_Hypervisor">Hypervisor</sys:String>
+    <sys:String x:Key="Str_Dev_HomeAssistant">Home Assistant</sys:String>
+    <sys:String x:Key="Str_Dev_DNSServer">DNS Server</sys:String>
+    <sys:String x:Key="Str_Dev_WebDevice">Web Device</sys:String>
+    <sys:String x:Key="Str_Dev_Other">Other</sys:String>
+    <sys:String x:Key="Str_Dev_Unknown">Unknown</sys:String>
+
+    <sys:String x:Key="Str_Btn_Open">เปิด</sys:String>
+    <sys:String x:Key="Str_Btn_Save">บันทึก</sys:String>
+    <sys:String x:Key="Str_Btn_Select">เลือก</sys:String>
+    <sys:String x:Key="Str_Col_Modified">แก้ไขเมื่อ</sys:String>
+    <sys:String x:Key="Str_Col_Name">ชื่อ</sys:String>
+    <sys:String x:Key="Str_Col_DeviceName">ชื่อ</sys:String>
+    <sys:String x:Key="Str_Col_Size">ขนาด</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">ไฟล์ทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">ชื่อไฟล์:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">ชนิดไฟล์:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">ตำแหน่ง</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">ไม่มี&#8203;รายการ&#8203;ที่&#8203;ตรง&#8203;กับ&#8203;ชนิด&#8203;ไฟล์&#8203;ที่&#8203;เลือก</sys:String>
+    <sys:String x:Key="Str_Dlg_NoPreview">ไม่มีตัวอย่าง</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">ไม่มีไฟล์นั้น</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">ไม่มี&#8203;โฟลเดอร์&#8203;นั้น</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">ป้อน&#8203;ชื่อ&#8203;ไฟล์&#8203;หรือ&#8203;เส้น&#8203;ทาง&#8203;ที่&#8203;ถูก&#8203;ต้อง</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">แทนที่ {0} หรือไม่</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">แทนที่</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">ตัวอย่าง</sys:String>
+    <sys:String x:Key="Str_Menu_PinPlace">ปัก&#8203;หมุด&#8203;ไว้&#8203;ใน&#8203;ตำแหน่ง</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">เอาออก&#8203;จาก&#8203;ตำแหน่ง</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">เดสก์ท็อป</sys:String>
+    <sys:String x:Key="Str_QA_Documents">เอกสาร</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">ดาวน์โหลด</sys:String>
+    <sys:String x:Key="Str_QA_Home">โฮม</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">รูปภาพ</sys:String>
+    <sys:String x:Key="Str_QA_Music">เพลง</sys:String>
+    <sys:String x:Key="Str_QA_Videos">วิดีโอ</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">ดิสก์&#8203;ภายใน&#8203;เครื่อง</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} โฟลเดอร์, {1} ไฟล์</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">ตำแหน่งล่าสุด</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">แสดง&#8203;รายการ&#8203;ที่&#8203;ซ่อน&#8203;ไว้&#8203;และ&#8203;รายการ&#8203;ระบบ</sys:String>
+    <sys:String x:Key="Str_TT_Up">ขึ้น&#8203;หนึ่ง&#8203;โฟลเดอร์</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">มุมมอง&#8203;ราย&#8203;ละเอียด</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">มุมมองไอคอน</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">มุมมองรายการ</sys:String>
+    <sys:String x:Key="Str_Wordmark_A">Killer</sys:String>
+    <sys:String x:Key="Str_Wordmark_B">Scan</sys:String>
+    <sys:String x:Key="Str_Rename_Title">เปลี่ยน&#8203;ชื่อ&#8203;อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Rename_Label">ชื่อ:</sys:String>
+    <sys:String x:Key="Str_Rename_Save">บันทึก</sys:String>
+    <sys:String x:Key="Str_Rename_Clear">ล้าง&#8203;ชื่อ&#8203;ที่&#8203;ตั้ง&#8203;เอง</sys:String>
+    <sys:String x:Key="Str_Trust_Device">อุปกรณ์&#8203;ที่&#8203;อนุมัติ</sys:String>
+    <sys:String x:Key="Str_TT_TrustMark">เขียว: อนุมัติแล้ว เหลืองอำพัน: ใหม่&#8203;เมื่อ&#8203;เทียบ&#8203;กับ&#8203;ค่าอ้างอิง&#8203;ของ&#8203;สถานที่&#8203;นี้ เทา: รู้จัก&#8203;แล้ว&#8203;แต่&#8203;ยัง&#8203;ไม่&#8203;อนุมัติ</sys:String>
+    <sys:String x:Key="Str_St_TrustedBaseline">สร้าง&#8203;ค่าอ้างอิง&#8203;ที่&#8203;เชื่อ&#8203;ถือ&#8203;ได้&#8203;จาก&#8203;อุปกรณ์ {0} เครื่องแล้ว</sys:String>
+    <sys:String x:Key="Str_St_KnownBaseline">กำหนด&#8203;ค่าอ้างอิง&#8203;แล้ว: ตอน&#8203;นี้&#8203;รู้จัก&#8203;อุปกรณ์ {0} เครื่อง ยัง&#8203;ไม่มี&#8203;เครื่อง&#8203;ใด&#8203;ได้&#8203;รับ&#8203;อนุมัติ</sys:String>
+    <sys:String x:Key="Str_St_KnownBaselineOne">กำหนด&#8203;ค่าอ้างอิง&#8203;แล้ว: ตอน&#8203;นี้&#8203;รู้จัก&#8203;อุปกรณ์ {0} เครื่อง แต่&#8203;ยัง&#8203;ไม่ได้&#8203;รับ&#8203;อนุมัติ</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevices">แจ้งเตือน: พบ&#8203;อุปกรณ์&#8203;ที่&#8203;ไม่รู้จัก {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_St_UnknownDevicesOne">แจ้งเตือน: พบ&#8203;อุปกรณ์&#8203;ที่&#8203;ไม่รู้จัก {0} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Tip_UnknownHead">ใหม่&#8203;เมื่อ&#8203;เทียบ&#8203;กับ&#8203;ค่าอ้างอิง&#8203;ของ&#8203;สถานที่&#8203;นี้:</sys:String>
+    <sys:String x:Key="Str_Tip_AndMore">และอีก {0} รายการ</sys:String>
+    <sys:String x:Key="Str_Tip_TrustHint">คลิก&#8203;ขวา&#8203;ที่&#8203;อุปกรณ์&#8203;เพื่อ&#8203;อนุมัติ</sys:String>
+    <sys:String x:Key="Str_Loc_Title">สถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_Temporary">สแกนชั่วคราว</sys:String>
+    <sys:String x:Key="Str_Loc_Unassigned">ไม่ได้กำหนด</sys:String>
+    <sys:String x:Key="Str_Loc_New">สถานที่ใหม่...</sys:String>
+    <sys:String x:Key="Str_Loc_NewTitle">สถานที่ใหม่</sys:String>
+    <sys:String x:Key="Str_Loc_NewShort">+ ใหม่</sys:String>
+    <sys:String x:Key="Str_Loc_ImportedScans">การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_Loc_SaveScan">บันทึกการสแกน</sys:String>
+    <sys:String x:Key="Str_LocIcon_Pin">หมุด</sys:String>
+    <sys:String x:Key="Str_LocIcon_Home">บ้าน</sys:String>
+    <sys:String x:Key="Str_LocIcon_Office">สำนักงาน</sys:String>
+    <sys:String x:Key="Str_LocIcon_Shop">ร้านค้า</sys:String>
+    <sys:String x:Key="Str_LocIcon_School">โรงเรียน</sys:String>
+    <sys:String x:Key="Str_LocIcon_Server">ห้องเซิร์ฟเวอร์</sys:String>
+    <sys:String x:Key="Str_LocIcon_Cloud">คลาวด์</sys:String>
+    <sys:String x:Key="Str_LocIcon_Wifi">จุด Wi-Fi</sys:String>
+    <sys:String x:Key="Str_Loc_Edit">แก้ไขสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_Manage">จัดการสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_ManageTitle">สถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_Current">{0} (ปัจจุบัน)</sys:String>
+    <sys:String x:Key="Str_Loc_Open">สลับ&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Loc_Delete">ลบสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteTitle">ลบสถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteDetail">ลบ {0} หรือไม่ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ และ&#8203;ประวัติ&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;จะ&#8203;ถูก&#8203;เอาออก&#8203;จาก KillerScan แต่&#8203;ไฟล์&#8203;จะ&#8203;เก็บ&#8203;ไว้&#8203;ใน&#8203;โฟลเดอร์ "deleted" ของ Locations จึงกู้คืนได้</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteButton">ลบ</sys:String>
+    <sys:String x:Key="Str_Loc_DeleteScan">ลบการสแกน</sys:String>
+    <sys:String x:Key="Str_Loc_ScanNameTaken">มี&#8203;การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้&#8203;ชื่อ {0} อยู่แล้ว ให้&#8203;เลือก&#8203;ชื่อ&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Loc_Busy">หยุด&#8203;การ&#8203;สแกน&#8203;ก่อน&#8203;เปลี่ยน&#8203;สถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_DeletedElsewhere">{0} ถูก&#8203;ลบ&#8203;ใน&#8203;หน้าต่าง&#8203;อื่น&#8203;แล้ว หาก&#8203;ต้องการ&#8203;เก็บ&#8203;ผลลัพธ์&#8203;เหล่า&#8203;นี้ ให้เลือก "บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่"</sys:String>
+    <sys:String x:Key="Str_Loc_ImportTooLarge">ไฟล์&#8203;สถานที่&#8203;นี้&#8203;มี&#8203;ขนาด&#8203;เกิน {0} MB ซึ่งใหญ่กว่าที่ KillerScan นำเข้าได้</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTitle">ทิ้ง&#8203;ผลลัพธ์&#8203;เหล่า&#8203;นี้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardTemporary">ผลลัพธ์&#8203;จาก&#8203;การ&#8203;สแกน&#8203;ชั่วคราว&#8203;นี้&#8203;ยัง&#8203;ไม่ได้&#8203;บันทึก&#8203;ไว้&#8203;ที่&#8203;ใด การ&#8203;เปลี่ยน&#8203;สถานที่&#8203;จะ&#8203;ล้าง&#8203;ผลลัพธ์ หาก&#8203;ต้องการ&#8203;เก็บ&#8203;ไว้ ให้เลือก "บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่" แทน</sys:String>
+    <sys:String x:Key="Str_Loc_DiscardConfirm">ทิ้ง</sys:String>
+    <sys:String x:Key="Str_Loc_LoadFailed" xml:space="preserve">ตั้ง&#8203;ค่า&#8203;สถานที่&#8203;ไม่ได้ KillerScan จึงใช้อุปกรณ์ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ และ&#8203;ประวัติ&#8203;เดิม&#8203;เหมือน&#8203;ก่อน&#8203;หน้า&#8203;นี้&#10;&#10;{0}&#10;&#10;ไม่มี&#8203;อะไร&#8203;ถูก&#8203;เปลี่ยน&#8203;หรือ&#8203;เอาออก KillerScan จะ&#8203;ลอง&#8203;อีก&#8203;ครั้ง&#8203;เมื่อ&#8203;เริ่ม&#8203;แอป&#8203;ครั้ง&#8203;ถัด&#8203;ไป</sys:String>
+    <sys:String x:Key="Str_Loc_NotesLabel">บันทึกช่วยจำ (Ctrl+Enter เพื่อบันทึก)</sys:String>
+    <sys:String x:Key="Str_Loc_RouterLabel">เราเตอร์ (MAC ของเกตเวย์):</sys:String>
+    <sys:String x:Key="Str_Loc_RouterNone">ยังไม่มี เมื่อ&#8203;บันทึก&#8203;การ&#8203;สแกน&#8203;ที่&#8203;นี่ ระบบ&#8203;จะ&#8203;จำ&#8203;เราเตอร์&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_Loc_Export">ส่งออกสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_ExportDetail">บันทึกชื่อ บันทึกช่วยจำ การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ ชื่ออุปกรณ์ การอนุมัติ อุปกรณ์&#8203;ที่&#8203;รู้จัก ประเภทอุปกรณ์ และ&#8203;ประวัติ&#8203;ของ&#8203;สถานที่&#8203;นี้&#8203;ลง&#8203;ใน&#8203;ไฟล์&#8203;เดียว ซึ่ง&#8203;นำเข้า&#8203;บน&#8203;พีซี&#8203;เครื่อง&#8203;อื่น&#8203;ได้</sys:String>
+    <sys:String x:Key="Str_Loc_ExportButton">ส่งออก</sys:String>
+    <sys:String x:Key="Str_Loc_ExportUsernames">รวมชื่อผู้ใช้ SSH ที่จำไว้ (ไม่มี&#8203;การ&#8203;เก็บ&#8203;รหัสผ่าน)</sys:String>
+    <sys:String x:Key="Str_Loc_Import">นำเข้าสถานที่...</sys:String>
+    <sys:String x:Key="Str_Loc_Imported">นำเข้าสถานที่ {0} แล้ว</sys:String>
+    <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">นำเข้า&#8203;สถานที่&#8203;ไม่ได้ ไม่มี&#8203;การ&#8203;เพิ่ม&#8203;ข้อ&#8203;มูล&#8203;ใดๆ&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Loc_FileFilter">สถานที่ของ KillerScan</sys:String>
+    <sys:String x:Key="Str_Loc_Suggest">เคย&#8203;พบ&#8203;เกตเวย์&#8203;ของ&#8203;เครือข่าย&#8203;นี้&#8203;ใน {0} ต้องการ&#8203;สลับ&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;นั้น&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Loc_SuggestMany">เคย&#8203;พบ&#8203;เกตเวย์&#8203;ของ&#8203;เครือข่าย&#8203;นี้&#8203;ใน&#8203;หลาย&#8203;สถานที่: {0} ให้&#8203;เลือก&#8203;สถานที่&#8203;จาก&#8203;ปุ่ม&#8203;สถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_Switch">สลับ</sys:String>
+    <sys:String x:Key="Str_Loc_Dismiss">ปิดข้อความ</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterTitle">อะแดปเตอร์&#8203;เครือข่าย&#8203;ไม่ได้&#8203;เชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Loc_AdapterMissing">การ&#8203;สแกน&#8203;นี้&#8203;กำหนด&#8203;ให้&#8203;ใช้ {0} ซึ่ง&#8203;ไม่ได้&#8203;เชื่อมต่อ&#8203;อยู่ ต้องการ&#8203;สแกน&#8203;ด้วย&#8203;อะแดปเตอร์&#8203;ที่ Windows เลือกแทนหรือไม่</sys:String>
+    <sys:String x:Key="Str_St_AdapterOffLink">{0} ไม่ได้&#8203;อยู่&#8203;ใน&#8203;เครือข่าย&#8203;ของ {1} ({2}) และ Windows ไม่ได้&#8203;กำหนด&#8203;เส้น&#8203;ทาง&#8203;ผ่าน {1} ให้&#8203;เลือก&#8203;อัตโนมัติ&#8203;ที่&#8203;อะแดปเตอร์&#8203;เครือข่าย&#8203;เพื่อ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_Rep_Location">สถานที่</sys:String>
+    <sys:String x:Key="Str_Rep_Adapter">อะแดปเตอร์</sys:String>
+    <sys:String x:Key="Str_Loc_SaveResults">บันทึก&#8203;ผลลัพธ์&#8203;ไป&#8203;ยัง&#8203;สถานที่</sys:String>
+    <sys:String x:Key="Str_Loc_TemporaryNotice">สแกนชั่วคราว ยังไม่ได้บันทึก เลือก "บันทึกการสแกน" เพื่อเก็บไว้</sys:String>
+    <sys:String x:Key="Str_Loc_SaveGone">{0} ถูก&#8203;ลบ&#8203;ใน&#8203;หน้าต่าง&#8203;อื่น&#8203;แล้ว จึง&#8203;ไม่ได้&#8203;ย้าย&#8203;ข้อมูล&#8203;ใด ให้&#8203;เลือก&#8203;สถานที่&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Loc_SaveRetention">ไม่ได้&#8203;ย้าย&#8203;ข้อมูล&#8203;ใด เพราะ&#8203;ขีด&#8203;จำกัด&#8203;ประวัติ {0} จะ&#8203;ลบ&#8203;การ&#8203;สแกน&#8203;นี้&#8203;ทันที ให้&#8203;เพิ่ม&#8203;ขีด&#8203;จำกัด&#8203;นั้น&#8203;หรือ&#8203;บันทึก&#8203;ไป&#8203;ยัง&#8203;สถานที่&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Loc_SaveIncomplete">บันทึกลงใน {0} ได้ไม่ครบ ผลลัพธ์&#8203;จึง&#8203;ยัง&#8203;อยู่&#8203;ที่&#8203;นี่ ให้&#8203;บันทึก&#8203;อีก&#8203;ครั้ง&#8203;เพื่อ&#8203;ให้&#8203;ครบ</sys:String>
+    <sys:String x:Key="Str_Tip_Scan">อุปกรณ์ {0} เครื่อง มีพอร์ตเปิด {1} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Tip_Watch">กำลังเฝ้าดู {0} เป้าหมาย ไม่ตอบกลับ {1}</sys:String>
+    <sys:String x:Key="Str_Tip_History">{0} เวลา {1} บันทึก&#8203;อุปกรณ์&#8203;ไว้ {2} เครื่อง</sys:String>
+    <sys:String x:Key="Str_Services_Title">บริการ</sys:String>
+    <sys:String x:Key="Str_Services_Service">บริการ</sys:String>
+    <sys:String x:Key="Str_Watch_Title">เฝ้า&#8203;ดู&#8203;การ&#8203;เชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Watch_Targets">ที่อยู่ IP (ไม่เกิน 16 รายการ คั่นด้วยจุลภาค)</sys:String>
+    <sys:String x:Key="Str_Watch_Start">เริ่ม</sys:String>
+    <sys:String x:Key="Str_Watch_Stop">หยุด</sys:String>
+    <sys:String x:Key="Str_Watch_Hint">ตรวจด้วย ICMP ทุกสองวินาที การ&#8203;ไม่&#8203;ตอบ&#8203;กลับ&#8203;อาจ&#8203;เกิด&#8203;จาก&#8203;การกรอง ไม่ได้&#8203;หมายความ&#8203;ว่า&#8203;ระบบ&#8203;ล่ม</sys:String>
+    <sys:String x:Key="Str_Watch_Invalid">ป้อนที่อยู่ IP ที่ถูกต้อง 1 ถึง 16 รายการ</sys:String>
+    <sys:String x:Key="Str_Watch_Reply">ตอบกลับ</sys:String>
+    <sys:String x:Key="Str_Watch_NoReply">ไม่ตอบกลับ</sys:String>
+    <sys:String x:Key="Str_Watch_Waiting">กำลังรอ</sys:String>
+    <sys:String x:Key="Str_Watch_Sent">ส่งแล้ว</sys:String>
+    <sys:String x:Key="Str_Watch_Loss">สูญหาย</sys:String>
+    <sys:String x:Key="Str_Watch_Latency">ล่าสุด / เฉลี่ย (ms)</sys:String>
+    <sys:String x:Key="Str_Watch_Changed">เปลี่ยนล่าสุด</sys:String>
+    <sys:String x:Key="Str_Watch_Events">การ&#8203;เปลี่ยนแปลง&#8203;ล่าสุด</sys:String>
+    <sys:String x:Key="Str_Export_Txt">ส่งออกเป็น TXT</sys:String>
+    <sys:String x:Key="Str_Watch_Clear">ล้างบันทึก</sys:String>
+    <sys:String x:Key="Str_Watch_CopyAddress">คัดลอกที่อยู่</sys:String>
+    <sys:String x:Key="Str_Watch_ResetStats">รีเซ็ตสถิติ</sys:String>
+    <sys:String x:Key="Str_Watch_Remove">หยุด&#8203;เฝ้า&#8203;ดู&#8203;เป้าหมาย&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Trace_Run">ติดตามเส้นทาง</sys:String>
+    <sys:String x:Key="Str_Trace_Hop">ฮอป {0}</sys:String>
+    <sys:String x:Key="Str_Trace_Timeout">ไม่ตอบกลับ</sys:String>
+    <sys:String x:Key="Str_Diag_Working">กำลังตรวจ</sys:String>
+    <sys:String x:Key="Str_Diag_Refresh">ตรวจอีกครั้ง</sys:String>
+    <sys:String x:Key="Str_Diag_Pick">เลือก&#8203;การ์ด&#8203;เพื่อ&#8203;ตรวจสอบ&#8203;เป้าหมาย&#8203;นั้น</sys:String>
+    <sys:String x:Key="Str_Watch_Event">{0}: {1}</sys:String>
+    <sys:String x:Key="Str_Watch_Stopped">หยุดแล้ว</sys:String>
+    <sys:String x:Key="Str_Diag_Title">การ&#8203;วินิจฉัย&#8203;อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Diag_Run">เริ่มตรวจ</sys:String>
+    <sys:String x:Key="Str_Diag_Hint">ตรวจ DNS, ICMP, เส้น&#8203;ทาง&#8203;ภายใน&#8203;เครื่อง และพอร์ต TCP ที่&#8203;ใช้&#8203;ทั่วไป&#8203;หรือ&#8203;เคย&#8203;พบ การ&#8203;ตรวจ&#8203;ที่&#8203;ไม่&#8203;ผ่าน&#8203;ไม่ได้&#8203;พิสูจน์&#8203;ว่า&#8203;อุปกรณ์&#8203;ออฟไลน์</sys:String>
+    <sys:String x:Key="Str_Diag_Check">การตรวจ</sys:String>
+    <sys:String x:Key="Str_Diag_Result">ผล</sys:String>
+    <sys:String x:Key="Str_Diag_Dns">Reverse DNS</sys:String>
+    <sys:String x:Key="Str_Diag_Match">Forward DNS ตรงกัน</sys:String>
+    <sys:String x:Key="Str_Diag_Mismatch">Forward DNS ไม่ตรงกัน</sys:String>
+    <sys:String x:Key="Str_Diag_Route">เส้น&#8203;ทาง&#8203;ภายใน&#8203;เครื่อง</sys:String>
+    <sys:String x:Key="Str_Diag_RouteValue">อินเทอร์เฟซ: {0}; ฮอปถัดไป: {1}</sys:String>
+    <sys:String x:Key="Str_Diag_OnLink">ลิงก์เดียวกัน</sys:String>
+    <sys:String x:Key="Str_Diag_Open">เชื่อมต่อได้</sys:String>
+    <sys:String x:Key="Str_Diag_Failed">ไม่&#8203;ตอบ&#8203;สนอง&#8203;หรือ&#8203;ปฏิเสธ&#8203;การ&#8203;เชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Diag_Unavailable">ไม่มีข้อมูล</sys:String>
+    <sys:String x:Key="Str_Diag_Select">เลือก&#8203;อุปกรณ์&#8203;ก่อน</sys:String>
+    <sys:String x:Key="Str_Diag_Error">ตรวจสอบ&#8203;จน&#8203;เสร็จ&#8203;ไม่ได้</sys:String>
+    <sys:String x:Key="Str_Diag_Time">ตรวจเมื่อ</sys:String>
+    <sys:String x:Key="Str_Watch_Reset">การ&#8203;เริ่ม&#8203;ใหม่&#8203;จะ&#8203;ล้าง&#8203;ผลลัพธ์&#8203;ก่อน&#8203;หน้า</sys:String>
+    <sys:String x:Key="Str_Watch_Add">เฝ้าดูอุปกรณ์</sys:String>
+    <sys:String x:Key="Str_Workspace_NewScan">สแกนใหม่</sys:String>
+    <sys:String x:Key="Str_View_Devices">อุปกรณ์</sys:String>
+    <sys:String x:Key="Str_View_Topology">โทโพโลยี</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive">Keep Alive</sys:String>
+    <sys:String x:Key="Str_Workspace_Terminal">เทอร์มินัล</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">แท็บอยู่ด้านบน</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">แท็บ&#8203;อยู่&#8203;ด้าน&#8203;ล่าง</sys:String>
+    <sys:String x:Key="Str_Term_InputRefused">เทอร์มินัล&#8203;รับ&#8203;ข้อมูล&#8203;มาก&#8203;ขนาด&#8203;นั้น&#8203;ใน&#8203;ครั้ง&#8203;เดียว&#8203;ไม่ได้ จึงไม่ได้ส่ง</sys:String>
+    <sys:String x:Key="Str_Term_Copy">คัดลอก</sys:String>
+    <sys:String x:Key="Str_Term_Paste">วาง</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">เลือกทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Term_CopyAll">คัดลอกทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Term_Clear">ล้าง</sys:String>
+    <!-- Asked before KillerScan closes or updates. The last three are list items under Str_Running_Stops. -->
+    <sys:String x:Key="Str_Running_ExitHeading">ออกจาก KillerScan หรือไม่</sys:String>
+    <sys:String x:Key="Str_Running_UpdateHeading">อัปเดต KillerScan ตอนนี้หรือไม่</sys:String>
+    <sys:String x:Key="Str_Running_Stops">การ&#8203;ดำเนิน&#8203;การ&#8203;นี้&#8203;จะ&#8203;หยุด&#8203;สิ่ง&#8203;ที่&#8203;ยัง&#8203;ทำงาน&#8203;อยู่:</sys:String>
+    <sys:String x:Key="Str_Running_Scan">การ&#8203;สแกน&#8203;เครือข่าย</sys:String>
+    <sys:String x:Key="Str_Running_Watch">การเฝ้าดูใน Keep Alive</sys:String>
+    <sys:String x:Key="Str_Running_Terminal">เซสชัน&#8203;เทอร์มินัล</sys:String>
+    <sys:String x:Key="Str_Term_ReplaceRunning">มี&#8203;บาง&#8203;อย่าง&#8203;ทำงาน&#8203;อยู่&#8203;ใน&#8203;เทอร์มินัล ต้องการ&#8203;หยุด&#8203;แล้ว&#8203;เริ่ม {0} แทนหรือไม่</sys:String>
+    <sys:String x:Key="Str_Term_Replace">หยุดแล้วเริ่ม</sys:String>
+    <sys:String x:Key="Str_Term_PasteTitle">วาง&#8203;หลาย&#8203;บรรทัด&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Term_PasteDetail">ข้อความนี้มี {0} บรรทัด เมื่อวางที่นี่ แต่ละ&#8203;บรรทัด&#8203;จะ&#8203;ทำงาน&#8203;ทันที&#8203;ที่&#8203;ไป&#8203;ถึง</sys:String>
+    <sys:String x:Key="Str_Workspace_EscStop">กด Esc เพื่อหยุด</sys:String>
+    <sys:String x:Key="Str_Workspace_Split">แบ่งบานหน้าต่าง</sys:String>
+    <sys:String x:Key="Str_Workspace_Move">ย้าย&#8203;ไป&#8203;บานหน้าต่าง&#8203;อีก&#8203;ด้าน</sys:String>
+    <sys:String x:Key="Str_Workspace_Close">ปิดแท็บ</sys:String>
+    <sys:String x:Key="Str_Workspace_Next">แท็บถัดไป</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenTab">เปิดในแท็บ</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenBeside">เปิดด้านข้าง</sys:String>
+    <sys:String x:Key="Str_Workspace_OpenExternal">เปิด&#8203;ใน&#8203;หน้าต่าง&#8203;แยก</sys:String>
+    <sys:String x:Key="Str_Workspace_Exited">โปรเซส&#8203;สิ้น&#8203;สุด&#8203;แล้ว ({0})</sys:String>
+    <sys:String x:Key="Str_Workspace_StartFailed">เริ่ม&#8203;เทอร์มินัล&#8203;ไม่ได้: {0}</sys:String>
+    <sys:String x:Key="Str_Clipboard_Failed">คัด&#8203;ลอก&#8203;ไป&#8203;ยัง&#8203;คลิปบอร์ด&#8203;ไม่ได้ ให้ลองอีกครั้ง</sys:String>
+    <sys:String x:Key="Str_KS_Base">พื้นฐาน</sys:String>
+    <sys:String x:Key="Str_Speed_Title">KillerSpeed</sys:String>
+    <sys:String x:Key="Str_Speed_Tagline">วัดความเร็วดาวน์โหลด อัปโหลด และเวลาแฝงขณะมีโหลด</sys:String>
+    <sys:String x:Key="Str_Speed_Consent">กด Enter เพื่อเริ่ม หรือ Esc เพื่อยกเลิก</sys:String>
+    <sys:String x:Key="Str_Speed_NotInstalled">ยังไม่ได้ติดตั้ง speedtest CLI ของ Ookla</sys:String>
+    <sys:String x:Key="Str_Speed_Offer">KillerScan ดาวน์โหลดเครื่องมือนี้จาก install.speedtest.net ให้ได้ (ประมาณ 4 MB) หรือจะทดสอบทรูพุต HTTP ด้วยตัวเองก็ได้ ซึ่งไม่ต้องติดตั้งอะไร</sys:String>
+    <sys:String x:Key="Str_Speed_Prompt">ดาวน์โหลด Ookla CLI หรือไม่ (y/N)</sys:String>
+    <sys:String x:Key="Str_Speed_DownloadFailed" xml:space="preserve">ดาวน์โหลดไม่สำเร็จ: </sys:String>
+    <sys:String x:Key="Str_Speed_Server">เซิร์ฟเวอร์</sys:String>
+    <sys:String x:Key="Str_Speed_Isp">ISP</sys:String>
+    <sys:String x:Key="Str_Speed_Latency">เวลาแฝง</sys:String>
+    <sys:String x:Key="Str_Speed_Download">ดาวน์โหลด</sys:String>
+    <sys:String x:Key="Str_Speed_Upload">อัปโหลด</sys:String>
+    <sys:String x:Key="Str_Speed_Jitter">jitter</sys:String>
+    <sys:String x:Key="Str_Speed_Builtin">กำลังทดสอบทรูพุต HTTP ด้วยเครื่องมือในตัว ตัวเลขเหล่านี้เป็นค่าโดยประมาณ ไม่ใช่ผลอย่างเป็นทางการของ speedtest.net</sys:String>
+    <sys:String x:Key="Str_Speed_NoReply">ไม่ตอบกลับ</sys:String>
+    <sys:String x:Key="Str_Speed_Failed" xml:space="preserve">ทดสอบจนเสร็จไม่ได้: </sys:String>
+    <sys:String x:Key="Str_Speed_Endpoint">URL เซิร์ฟเวอร์ทดสอบ</sys:String>
+    <sys:String x:Key="Str_Speed_Start">เริ่มทดสอบ</sys:String>
+    <sys:String x:Key="Str_Speed_Stop">หยุดทดสอบ</sys:String>
+    <sys:String x:Key="Str_Speed_Idle">เวลาแฝงขณะว่าง</sys:String>
+    <sys:String x:Key="Str_Speed_Loaded">เวลาแฝงขณะมีโหลด</sys:String>
+    <sys:String x:Key="Str_Speed_Ready">ป้อน URL เซิร์ฟเวอร์ทดสอบ แล้วเริ่มทดสอบ การทดสอบอาจรับส่งข้อมูลได้สูงสุด 6 GiB</sys:String>
+    <sys:String x:Key="Str_Speed_Warmup">กำลังวอร์มอัป</sys:String>
+    <sys:String x:Key="Str_Speed_Completed">ทดสอบเสร็จแล้ว</sys:String>
+    <sys:String x:Key="Str_Speed_Canceled">ยกเลิกการทดสอบแล้ว</sys:String>
+    <sys:String x:Key="Str_Speed_Limited">ถึงขีดจำกัดข้อมูลแล้ว จึงลดระยะเวลาการวัดลง</sys:String>
+    <sys:String x:Key="Str_Speed_Copy">คัดลอกผล</sys:String>
+    <sys:String x:Key="Str_Speed_Error">ทดสอบไม่สำเร็จ: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_EndpointInvalid">ป้อน URL เซิร์ฟเวอร์ทดสอบแบบ HTTPS</sys:String>
+    <sys:String x:Key="Str_Speed_Streams">การเชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Speed_Transferred">รับส่งแล้ว</sys:String>
+    <sys:String x:Key="Str_Speed_Unavailable">ไม่ได้วัด</sys:String>
+    <sys:String x:Key="Str_Speed_Run">กำลังทดสอบ</sys:String>
+    <sys:String x:Key="Str_Speed_Native">วัดทรูพุตและเวลาแฝง HTTP ไปกลับถึงเซิร์ฟเวอร์ที่เลือก ผลจะขึ้นอยู่กับเส้นทางและเซิร์ฟเวอร์นั้น</sys:String>
+    <sys:String x:Key="Str_Speed_Timeout">เซิร์ฟเวอร์ทดสอบไม่ตอบสนองภายในเวลาที่กำหนด</sys:String>
+    <sys:String x:Key="Str_Speed_Unreachable">เชื่อมต่อกับเซิร์ฟเวอร์ทดสอบไม่ได้</sys:String>
+    <sys:String x:Key="Str_Speed_Tls">เซิร์ฟเวอร์ทดสอบสร้างการเชื่อมต่อที่ปลอดภัยไม่ได้</sys:String>
+    <sys:String x:Key="Str_Speed_RateLimited">เซิร์ฟเวอร์ทดสอบไม่ว่าง ให้ลองอีกครั้งภายหลัง</sys:String>
+    <sys:String x:Key="Str_Speed_BadResponse">เซิร์ฟเวอร์ทดสอบส่งการตอบกลับที่ไม่ถูกต้อง</sys:String>
+    <sys:String x:Key="Str_Speed_Challenged">Cloudflare บล็อกการทดสอบด้วยการตรวจสอบความปลอดภัย</sys:String>
+    <sys:String x:Key="Str_Speed_Detail">รายละเอียด: {0}</sys:String>
+    <sys:String x:Key="Str_Speed_TransferFailed">รับส่งข้อมูลไม่สำเร็จ ให้ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</sys:String>
+    <sys:String x:Key="Str_Speed_ClipboardFailed">คัดลอกผลไม่ได้ ให้ลองอีกครั้ง</sys:String>
+    <sys:String x:Key="Str_Speed_ReplaceRunning">มี&#8203;บาง&#8203;อย่าง&#8203;ทำงาน&#8203;อยู่&#8203;ใน&#8203;เทอร์มินัล ต้องการ&#8203;หยุด&#8203;แล้ว&#8203;ทดสอบ&#8203;ความเร็ว&#8203;แทน&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_Term_Font">ฟอนต์และขนาด</sys:String>
+    <sys:String x:Key="Str_Topology_Settings">การ&#8203;ตั้ง&#8203;ค่า&#8203;โทโพโลยี</sys:String>
+    <sys:String x:Key="Str_Topology_Pattern">รูปแบบ</sys:String>
+    <sys:String x:Key="Str_Topology_Orientation">ทิศทาง</sys:String>
+    <sys:String x:Key="Str_Topology_NodeScale">ขนาดกล่อง</sys:String>
+    <sys:String x:Key="Str_Topology_Font">ฟอนต์</sys:String>
+    <sys:String x:Key="Str_Topology_FontSize">ขนาดฟอนต์</sys:String>
+    <sys:String x:Key="Str_Topology_Hierarchy">ลำดับชั้น</sys:String>
+    <sys:String x:Key="Str_Topology_Radial">รัศมี</sys:String>
+    <sys:String x:Key="Str_Topology_Vertical">บนลงล่าง</sys:String>
+    <sys:String x:Key="Str_Topology_Horizontal">ซ้ายไปขวา</sys:String>
+    <sys:String x:Key="Str_Topology_VerticalUp">ล่างขึ้นบน</sys:String>
+    <sys:String x:Key="Str_Topology_HorizontalLeft">ขวาไปซ้าย</sys:String>
+    <sys:String x:Key="Str_Topology_Ring">วงแหวน</sys:String>
+    <sys:String x:Key="Str_Topology_Grid">ตาราง</sys:String>
+    <sys:String x:Key="Str_Topology_ByRole">เรียงตามบทบาท</sys:String>
+    <sys:String x:Key="Str_Topology_ByType">เรียงตามประเภท</sys:String>
+    <sys:String x:Key="Str_Topology_ByIp">เรียงตาม IP</sys:String>
+    <sys:String x:Key="Str_Topology_ByVendor">เรียงตามผู้ผลิต</sys:String>
+    <sys:String x:Key="Str_Topology_Default">ค่าเริ่มต้น</sys:String>
+    <sys:String x:Key="Str_Topology_Links">แสดง&#8203;การ&#8203;เชื่อมต่อ</sys:String>
+    <sys:String x:Key="Str_Topology_LinkStyle">ลักษณะเส้น</sys:String>
+    <sys:String x:Key="Str_Topology_Straight">เส้นตรง</sys:String>
+    <sys:String x:Key="Str_Topology_Curved">เส้นโค้ง</sys:String>
+    <sys:String x:Key="Str_Topology_Reset">รีเซ็ต&#8203;การ&#8203;ตั้ง&#8203;ค่า&#8203;โทโพโลยี</sys:String>
+    <sys:String x:Key="Str_ColCard_Meta">คอลัมน์</sys:String>
+    <sys:String x:Key="Str_ColCard_Hide">ซ่อนคอลัมน์</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetWidth">รีเซ็ตความกว้าง</sys:String>
+    <sys:String x:Key="Str_ColCard_ResetAll">รีเซ็ตคอลัมน์</sys:String>
+    <sys:String x:Key="Str_ColCard_Columns">คอลัมน์</sys:String>
+    <sys:String x:Key="Str_Services_CopyEndpoint">คัดลอกปลายทาง</sys:String>
+    <sys:String x:Key="Str_Services_CopyName">คัด&#8203;ลอก&#8203;ชื่อ&#8203;บริการ</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort">คัดลอกพอร์ต</sys:String>
+    <sys:String x:Key="Str_History_ComparedWith">เปรียบเทียบกับ {0}</sys:String>
+    <sys:String x:Key="Str_History_CopyDetails">คัด&#8203;ลอก&#8203;ราย&#8203;ละเอียด&#8203;อุปกรณ์&#8203;ที่&#8203;บันทึก&#8203;ไว้</sys:String>
+    <sys:String x:Key="Str_History_ToggleView">สลับ&#8203;มุมมอง&#8203;ประวัติ</sys:String>
+    <sys:String x:Key="Str_Sc_ContextMenu">เมนูบริบท</sys:String>
+    <sys:String x:Key="Str_History_Settings">การ&#8203;ตั้ง&#8203;ค่า&#8203;ประวัติ</sys:String>
+    <sys:String x:Key="Str_History_AllLocations">แสดงทุกสถานที่</sys:String>
+    <sys:String x:Key="Str_History_KeepFor">เก็บ&#8203;การ&#8203;สแกน&#8203;ไว้&#8203;นาน</sys:String>
+    <sys:String x:Key="Str_History_Days">วัน</sys:String>
+    <sys:String x:Key="Str_History_KeepLatest">เก็บล่าสุด</sys:String>
+    <sys:String x:Key="Str_History_Scans">รายการ</sys:String>
+    <sys:String x:Key="Str_History_SaveAll">บันทึก&#8203;การ&#8203;สแกน&#8203;ทั้งหมด</sys:String>
+    <sys:String x:Key="Str_History_InvalidRetention">ป้อน 1-36500 วัน หรือ&#8203;จำนวน&#8203;การ&#8203;สแกน&#8203;ที่&#8203;มากกว่า&#8203;ศูนย์</sys:String>
+    <sys:String x:Key="Str_History_RemoveConfirm">การ&#8203;ดำเนิน&#8203;การ&#8203;นี้&#8203;จะ&#8203;ลบ&#8203;การ&#8203;สแกน&#8203;ที่&#8203;บันทึก&#8203;ไว้ {0} รายการอย่างถาวร ใช้&#8203;การ&#8203;ตั้ง&#8203;ค่า&#8203;นี้&#8203;หรือไม่</sys:String>
+    <sys:String x:Key="Str_History_SaveFailed">บันทึก&#8203;การ&#8203;ตั้ง&#8203;ค่า&#8203;ประวัติ&#8203;ไม่ได้: {0}</sys:String>
+    <sys:String x:Key="Str_History_ComparisonIdentity">เปรียบ&#8203;เทียบ&#8203;การ&#8203;สแกน: {0} / {1}</sys:String>
+    <sys:String x:Key="Str_History_Delete">ลบการสแกน</sys:String>
+    <sys:String x:Key="Str_History_Rename">เปลี่ยน&#8203;ชื่อ&#8203;การ&#8203;สแกน...</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">เลื่อนขึ้น</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">เดือนก่อนหน้า</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">เดือนถัดไป</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">เลื่อนลง</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">เลื่อนไปทางซ้าย</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">เลื่อนไปทางขวา</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">เลื่อน&#8203;ขึ้น&#8203;หนึ่ง&#8203;หน้า</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">เลื่อน&#8203;ลง&#8203;หนึ่ง&#8203;หน้า</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">เลื่อน&#8203;ซ้าย&#8203;หนึ่ง&#8203;หน้า</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">เลื่อน&#8203;ขวา&#8203;หนึ่ง&#8203;หน้า</sys:String>
+    <sys:String x:Key="Str_SaveFailed" xml:space="preserve">บันทึก&#8203;การ&#8203;เปลี่ยนแปลง&#8203;ไม่ได้ แต่&#8203;ยัง&#8203;ใช้ได้&#8203;ใน&#8203;เซสชัน&#8203;นี้ ต้องการ&#8203;ลอง&#8203;บันทึก&#8203;อีก&#8203;ครั้ง&#8203;หรือไม่&#10;&#10;{0}</sys:String>
+    <sys:String x:Key="Str_History_Partial">สแกนบางส่วน</sys:String>
+
+    <!-- Scan settings -->
+    <sys:String x:Key="Str_Options_Title">การ&#8203;ตั้ง&#8203;ค่า&#8203;การ&#8203;สแกน</sys:String>
+    <sys:String x:Key="Str_Btn_ScanMenu">ตัวเลือกการสแกน</sys:String>
+    <sys:String x:Key="Str_Options_Detail">มีผลกับแท็บนี้ และ&#8203;บันทึก&#8203;ไป&#8203;กับ&#8203;โปรไฟล์ หากลดการตรวจ ผลลัพธ์&#8203;อาจ&#8203;น้อย&#8203;ลง HTTP, TLS และ SSH ต้อง&#8203;สแกน&#8203;พอร์ต&#8203;ก่อน ส่วน SNMP และ NetBIOS ไม่ต้อง</sys:String>
+    <sys:String x:Key="Str_Options_Defaults">คืนค่าเริ่มต้น (เปิดทั้งหมด)</sys:String>
+    <sys:String x:Key="Str_Options_neighbor-cache">อ่าน&#8203;แคช&#8203;อุปกรณ์&#8203;ข้าง&#8203;เคียง</sys:String>
+    <sys:String x:Key="Str_Options_arp">หา MAC ผ่าน ARP</sys:String>
+    <sys:String x:Key="Str_Options_icmp">ค้นหาด้วย ICMP และอ่าน TTL</sys:String>
+    <sys:String x:Key="Str_Options_tcp-liveness">ค้นหาด้วย TCP เป็นทางสำรอง</sys:String>
+    <sys:String x:Key="Str_Options_dns">Reverse DNS แบบยืนยันแล้ว (และล้างแคช DNS ในเครื่อง)</sys:String>
+    <sys:String x:Key="Str_Options_mdns">เพิ่มข้อมูลจาก mDNS</sys:String>
+    <sys:String x:Key="Str_Options_ssdp">เพิ่มข้อมูลจาก SSDP</sys:String>
+    <sys:String x:Key="Str_Options_ports">สแกนพอร์ต TCP</sys:String>
+    <sys:String x:Key="Str_Options_http">ชื่อ&#8203;หน้า&#8203;และ&#8203;เซิร์ฟเวอร์ HTTP/HTTPS</sys:String>
+    <sys:String x:Key="Str_Options_tls">ราย&#8203;ละเอียด&#8203;ใบรับรอง TLS</sys:String>
+    <sys:String x:Key="Str_Options_ssh">แบนเนอร์ SSH</sys:String>
+    <sys:String x:Key="Str_Options_snmp">คำอธิบายจาก SNMP</sys:String>
+    <sys:String x:Key="Str_Options_netbios">ชื่อ NetBIOS</sys:String>
+    <sys:String x:Key="Str_Options_ProbeUnknownPorts">สแกนเชิงลึก: เก็บ&#8203;ฟิงเกอร์พรินต์&#8203;ของ&#8203;พอร์ต&#8203;ที่&#8203;ไม่รู้จัก (ยกเว้น&#8203;พอร์ต&#8203;เครื่องพิมพ์&#8203;เสมอ)</sys:String>
+    <sys:String x:Key="Str_Options_Adapter">อะแดปเตอร์&#8203;เครือข่าย</sys:String>
+    <sys:String x:Key="Str_Options_AdapterAuto">อัตโนมัติ (Windows เลือก)</sys:String>
+    <sys:String x:Key="Str_Table_KeyboardHelp">ใช้&#8203;แป้น&#8203;ลูก&#8203;ศร&#8203;เพื่อ&#8203;เลื่อน&#8203;ดู&#8203;ใน&#8203;ตาราง</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">ซ้าย</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">ขวา</sys:String>
+    <sys:String x:Key="Str_Sidebar">แถบด้านข้าง</sys:String>
+    <sys:String x:Key="Str_Card_Delete">ลบ</sys:String>
+    <sys:String x:Key="Str_History_DeleteScan">ลบการสแกน</sys:String>
+    <sys:String x:Key="Str_Options_ChipCache">แคช</sys:String>
+    <sys:String x:Key="Str_Options_ChipPorts">พอร์ต TCP</sys:String>
+    <sys:String x:Key="Str_Options_ChipUnknown">พอร์ตไม่รู้จัก</sys:String>
+    <sys:String x:Key="Str_Options_GroupFind">ค้นหา</sys:String>
+    <sys:String x:Key="Str_Options_GroupPorts">พอร์ต</sys:String>
+    <sys:String x:Key="Str_Options_GroupNames">ชื่อ</sys:String>
+    <sys:String x:Key="Str_Options_GroupDeep">เชิงลึก</sys:String>
+    <sys:String x:Key="Str_Options_AllOn">เปิดทั้งหมด</sys:String>
+    <sys:String x:Key="Str_Options_AllOnTip">เปิด&#8203;การ&#8203;ตรวจ&#8203;ทุก&#8203;รายการ รวม&#8203;ถึง&#8203;พอร์ต&#8203;ที่&#8203;ไม่รู้จัก</sys:String>
+    <sys:String x:Key="Str_Options_Discovery">ค้นหาเท่านั้น</sys:String>
+    <sys:String x:Key="Str_Options_DiscoveryTip">ค้นหาเท่านั้น: หา&#8203;อุปกรณ์&#8203;โดย&#8203;ไม่&#8203;ตรวจ&#8203;ราย&#8203;ละเอียด</sys:String>
+    <sys:String x:Key="Str_Loc_SavedCount">บันทึกไว้ {0} รายการ</sys:String>
+    <sys:String x:Key="Str_Card_New">ใหม่</sys:String>
+    <sys:String x:Key="Str_Card_Import">นำเข้า</sys:String>
+    <sys:String x:Key="Str_Topology_Order">ลำดับ</sys:String>
+    <sys:String x:Key="Str_Sidebar_Title">แถบด้านข้าง</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">ซ่อน&#8203;แถบ&#8203;ไอคอน&#8203;อัตโนมัติ</sys:String>
+    <sys:String x:Key="Str_Sidebar_Side">ด้าน</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTitle">แท็บ&#8203;พื้นที่&#8203;ทำงาน</sys:String>
+    <sys:String x:Key="Str_Layout_TabsPlace">ตำแหน่ง</sys:String>
+    <sys:String x:Key="Str_Layout_Top">บน</sys:String>
+    <sys:String x:Key="Str_Layout_Bottom">ล่าง</sys:String>
+    <sys:String x:Key="Str_History_Show">แสดง</sys:String>
+    <sys:String x:Key="Str_History_ThisLocation">สถานที่นี้</sys:String>
+    <sys:String x:Key="Str_History_AllShort">ทุกสถานที่</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">โฟลเดอร์ใหม่ (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">โฟลเดอร์ใหม่</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">พิมพ์&#8203;ชื่อ&#8203;โฟลเดอร์</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">ชื่อ&#8203;โฟลเดอร์&#8203;ต้อง&#8203;ไม่มี&#8203;อักขระ&#8203;ต่อ&#8203;ไป&#8203;นี้: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows สงวนชื่อนี้ไว้ ให้&#8203;เลือก&#8203;ชื่อ&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">ชื่อ&#8203;โฟลเดอร์&#8203;ต้อง&#8203;ไม่&#8203;ลงท้าย&#8203;ด้วย&#8203;จุด&#8203;หรือ&#8203;ช่อง&#8203;ว่าง</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">ชื่อยาวเกินไป ใช้ได้ไม่เกิน 255 อักขระ</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">มี&#8203;โฟลเดอร์&#8203;หรือ&#8203;ไฟล์&#8203;ชื่อ&#8203;นี้&#8203;อยู่&#8203;ที่&#8203;นี่&#8203;แล้ว</sys:String>
+    <sys:String x:Key="Str_FD_Sort">เรียง</sys:String>
+    <sys:String x:Key="Str_FD_Location">ตำแหน่ง</sys:String>
+    <sys:String x:Key="Str_FD_Files">ไฟล์</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">สร้าง&#8203;โฟลเดอร์&#8203;ไม่ได้:</sys:String>
+    <sys:String x:Key="Str_Card_Quick">คำสั่งด่วน</sys:String>
+    <sys:String x:Key="Str_Card_Customize">ปรับ&#8203;แต่ง&#8203;การ์ด&#8203;นี้</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">เสร็จ</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">รีเซ็ต&#8203;เป็น&#8203;ค่า&#8203;เริ่ม&#8203;ต้น</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">รีเซ็ต</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">ซ่อนอยู่</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">ลาก&#8203;ไทล์&#8203;มา&#8203;ที่&#8203;นี่&#8203;เพื่อ&#8203;ซ่อน</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">แสดงเสมอ</sys:String>
+    <sys:String x:Key="Str_Card_Moved">{0} ตำแหน่งที่ {1} จาก {2}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">มีอะไรใหม่ใน {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">รับทราบ</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">ความปลอดภัย</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">แก้ไขแล้ว</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">เปลี่ยนแปลง</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">เพิ่มใหม่</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">เอาออก</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">เลิกแนะนำให้ใช้</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">แสดง&#8203;บันทึก&#8203;การ&#8203;เปลี่ยนแปลง&#8203;หลัง&#8203;อัปเดต</sys:String>
+    <sys:String x:Key="Str_Settings_Title">การตั้งค่าแอป</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">การเริ่มต้น</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">การทำงาน</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">ภาพเคลื่อนไหว</sys:String>
+    <sys:String x:Key="Str_Settings_VendorDb">ฐานข้อมูล&#8203;ผู้ผลิต</sys:String>
+    <sys:String x:Key="Str_Settings_Switches">การค้นหาสวิตช์</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunity">SNMP community</sys:String>
+    <sys:String x:Key="Str_Settings_SnmpCommunityHint">อ่าน&#8203;ข้อมูล&#8203;จาก&#8203;สวิตช์&#8203;แบบ&#8203;จัดการ&#8203;ได้&#8203;เพื่อ&#8203;แสดง&#8203;ว่า&#8203;อุปกรณ์&#8203;แต่ละ&#8203;เครื่อง&#8203;อยู่&#8203;พอร์ต&#8203;ใด ให้คงค่า public ไว้ เว้น&#8203;แต่&#8203;สวิตช์&#8203;จะ&#8203;ใช้&#8203;คำ&#8203;อื่น</sys:String>
+    <sys:String x:Key="Str_Topology_PluggedInto">เสียบอยู่กับ {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Linux_ToolMissing">ยัง&#8203;ไม่ได้&#8203;ติดตั้ง {0}</sys:String>
+    <sys:String x:Key="Str_Linux_NoTerminal">ยัง&#8203;ไม่ได้&#8203;ติดตั้ง&#8203;โปรแกรม&#8203;เทอร์มินัล</sys:String>
+</ResourceDictionary>

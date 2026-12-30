@@ -120,9 +120,9 @@ internal static class RightToLeftUiTests
             Save(RealAppHost.Capture(window), name + "-scan");
         }
 
-        // Hindi and Indonesian stay left to right. Devanagari falls back to Nirmala UI, so the shots are
-        // checked for vowel marks clipped above the line in the grid, tabs and device card tiles.
-        foreach (var (locale, name) in new[] { (Locale.HiIN, "hi-IN"), (Locale.IdID, "id-ID") })
+        // Hindi, Dutch, Thai and Indonesian stay left to right. Devanagari and Thai fall back to a system face, so
+        // the shots are checked for vowel and tone marks clipped above the line in the grid, tabs and device card tiles.
+        foreach (var (locale, name) in new[] { (Locale.HiIN, "hi-IN"), (Locale.NlNL, "nl-NL"), (Locale.ThTH, "th-TH"), (Locale.IdID, "id-ID") })
         {
             AppDoors.Language(window, locale);
             Require(window.FlowDirection == FlowDirection.LeftToRight, name + " keeps the main window left to right.");
@@ -168,7 +168,7 @@ internal static class RightToLeftUiTests
         AppDoors.Dialog<KillerScan.Controls.FileDialog>(() => AppDoors.Key(window, Key.E, ModifierKeys.Control),
             d => Save(RealAppHost.Capture(d), "98se-file-dialog"));
         AppDoors.Theme(window, Theme.Black);
-        Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app, plus Hindi and Indonesian left to right (1 selected).");
+        Console.WriteLine("PASS: Arabic, Hebrew, Persian and Urdu on the real app, plus Hindi, Dutch, Thai and Indonesian left to right (1 selected).");
         Console.WriteLine("Right-to-left shots: " + _output);
     }
 
