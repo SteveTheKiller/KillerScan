@@ -2832,6 +2832,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="glyphFace" Property="Lifted" Value="False"/>
+                            <Setter Property="Opacity" Value="{DynamicResource OffOpacity}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -3993,6 +3994,10 @@
                             <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                         </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bg" Property="Lifted" Value="False"/>
+                            <Setter Property="Opacity" Value="{DynamicResource OffOpacity}"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

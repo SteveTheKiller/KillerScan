@@ -4,6 +4,11 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+#if NET48 || WINDOWS
+using BorderBase = System.Windows.Controls.Border;
+#else
+using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own Border's drawing
+#endif
 
 namespace KillerScan.Controls
 {
@@ -11,13 +16,14 @@ namespace KillerScan.Controls
     /// The family's side tab: a document tab that stands down the left of its page and joins it on the right
     /// (KillerShell 1.8.1's App Settings is the reference). The open tab is the page's own face, grain and ink, cut from
     /// paper on the left (CutTab) and open on the right. In a Windows contrast theme it is rounded instead, with a curve
-    /// above and below carrying its outline into the page's left line. Closed tabs are see-through with a divider above that fades out to the left. 98SE draws a raised Windows 98 tab.
+    /// above and below carrying its outline into the page's left line. Closed tabs are see-through with a divider above that fades out to the left, and
+    /// have a loose piece under the pointer that rises by a pixel. 98SE draws a raised Windows 98 tab.
     /// It only draws. Put it first in the template of whatever is clicked, a RadioButton, a ListBoxItem or a Button,
     /// with the icon and title over it, and let the host run over the page's left line: 1px, or 2px on 98SE.
     /// <see cref="Mark"/> tells a column of hosts which one is open. The page squares its top left corner while a tab
     /// level with its top is open, as it does for a first tab along the top.
     /// </summary>
-    public sealed class SideTabFace : Grid, IOpenTab
+    public sealed class SideTabFace : Grid, IOpenTab, ILiftedTab
     {
         private const FrameworkPropertyMetadataOptions Inherit = FrameworkPropertyMetadataOptions.Inherits;
 
@@ -131,6 +137,11 @@ namespace KillerScan.Controls
             // would grow by the line's end, the line with the row, and so on without end.
             _cutTab.Children.Add(new Canvas { Children = { _cutLine } });
             Children.Add(_cutTab);
+            // Behind the icon and name of a closed tab while the pointer is on it.
+            _loose = new LooseFace(this) { Visibility = Visibility.Collapsed };
+            Children.Add(_loose);
+            _pointer = new TabPointer(this, Refresh);
+            this.IsEnabledChanged += (_, _) => Refresh();
             SizeChanged += (_, _) => ShapeCut();
             // The cut goes by the tab's place in the column, and a tab hears nothing when that changes.
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; Refresh(); };
@@ -170,8 +181,41 @@ namespace KillerScan.Controls
         private TabCut? _cut;
         private (double, double, double, TabCut?) _shaped;
 
-        private TabCut? CutNow() => GetIsOpen(this) && GetValue(PaperProperty) is true && GetValue(RetroProperty) is not Visibility.Visible
-            ? CutTab.For(CutTab.PlaceOf(this), GetAtTop(this), false) : null;
+        private bool Paper => GetValue(PaperProperty) is true && GetValue(RetroProperty) is not Visibility.Visible;
+
+        private TabCut? CutNow() => GetIsOpen(this) && Paper ? CutTab.For(this, GetAtTop(this), false, level: false) : null;
+
+        private readonly LooseFace? _loose;
+        private readonly TabPointer? _pointer;
+        private TranslateTransform? _carry;
+
+        // The icon and the name lie over this face in the tab's template, and they go up with the piece.
+        void ILiftedTab.PlaceLoose()
+        {
+            _loose?.InvalidateVisual();
+            double up = CutTab.Raised(this);
+            if (up > 0 && VisualTreeHelper.GetParent(this) is Panel panel)
+                foreach (UIElement part in panel.Children) if (!ReferenceEquals(part, this)) CutTab.Carry(part, _carry ??= new TranslateTransform());
+            if (_carry is not null) _carry.Y = -up;
+        }
+
+        private sealed class LooseFace : BorderBase
+        {
+            private static readonly DependencyProperty FillProperty = DependencyProperty.Register("Fill", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
+            private static readonly DependencyProperty RimProperty = DependencyProperty.Register("Rim", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
+            private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as LooseFace)?.InvalidateVisual();
+            private readonly SideTabFace _tab;
+
+            public LooseFace(SideTabFace tab)
+            {
+                _tab = tab;
+                this.SetResourceReference(FillProperty, "RowHoverBrush");
+                this.SetResourceReference(RimProperty, "CutEdgeBrush");
+            }
+
+            protected override void OnRender(DrawingContext drawingContext) =>
+                CutTab.DrawLoose(drawingContext, CutTab.Loose(_tab, level: false, PaneShade.OpenBeside(_tab)), CutTab.Raised(_tab), false, GetValue(FillProperty) as Brush, GetValue(RimProperty) as Brush);
+        }
 
         private void OnLayoutUpdated(object? sender, System.EventArgs e)
         {
@@ -225,6 +269,12 @@ namespace KillerScan.Controls
             // No line for the focus: a click gives the tab the focus too, and the keyboard has the focus ring.
             Show(_line, !retro && (open || IsHot));
             _line.SetResourceReference(Border.BackgroundProperty, open ? "TabFootLineBrush" : "TabHoverLineBrush");
+            if (_loose is not null)
+            {
+                bool loose = IsHot && !open && Paper && this.IsEnabled, down = _pointer is { Down: true };
+                Show(_loose, loose);
+                CutTab.Lift(this, loose && !down, Anim.Length(loose || down ? Anim.LiftMs : Anim.LowerMs), Anim.SlideEase);
+            }
 
             Show(_retroTab, retro);
             Show(_retroFoot, open);

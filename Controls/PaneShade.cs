@@ -97,6 +97,23 @@ namespace KillerScan.Controls
             tab.Unloaded += (_, _) => { if (!tab.IsLoaded) _tabs?.Remove(tab); };
         }
 
+        /// <summary>The corners of the open tabs in the same window, in the units of this one (CutTab.Corners).</summary>
+        internal static IEnumerable<Point[]> OpenBeside(FrameworkElement tab)
+        {
+            foreach (FrameworkElement one in (_tabs ?? []).ToArray())
+            {
+                if (ReferenceEquals(one, tab) || !one.IsVisible || Window.GetWindow(one) != Window.GetWindow(tab) || CutTab.Corners((one as IOpenTab)?.Face) is not { } corners) continue;
+                Point[]? here = null;
+                try
+                {
+                    var to = one.TransformToVisual(tab);
+                    here = corners.Select(corner => to.Transform(corner)).ToArray();
+                }
+                catch (InvalidOperationException) { }   // not in the same tree
+                if (here is not null) yield return here;
+            }
+        }
+
         private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as PaneShade)?.Refresh();
 
         private DropShadowEffect? Shadow => GetValue(StrengthProperty) is double strength && strength > 0 ? GetValue(ShadowProperty) as DropShadowEffect : null;
@@ -165,7 +182,10 @@ namespace KillerScan.Controls
             if (_tabs is not null && ActualWidth > 0 && ActualHeight > 0)
                 foreach (FrameworkElement tab in _tabs)
                     if (tab.IsVisible && tab is IOpenTab { Face: { } face } && Window.GetWindow(tab) == Window.GetWindow(this) && StandOf(tab, face) is { } stand)
+                    {
                         found.Add(stand);
+                        if (tab is IOnPage on) on.StandsOn(this.TransformToVisual(tab).Transform(stand.Start).Y);
+                    }
             if (found.SequenceEqual(_open)) return;
             _open = found;
             InvalidateVisual();

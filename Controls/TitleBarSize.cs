@@ -25,7 +25,8 @@ namespace KillerFamily.Windowing
     /// </remarks>
     public static class TitleBarSize
     {
-        private const string Bar = "TitleBarHeight", ButtonHeight = "CaptionButtonHeight", ButtonWidth = "CaptionButtonWidth";
+        private const string Bar = "TitleBarHeight", ButtonHeight = "CaptionButtonHeight", ButtonWidth = "CaptionButtonWidth",
+            SideWidth = "TitleSideWidth";   // the button beside the open file's name, as wide as a caption button in 98SE
 
         /// <param name="parts">The grid with everything that is in the bar.</param>
         /// <param name="tall">The bar's height at 100%: the theme's TitleBarHeight, or in 98SE the height its tabs need (TitleTabs.ClassicBar).</param>
@@ -83,13 +84,14 @@ namespace KillerFamily.Windowing
             var own = parts.Resources;
             if (!classic)
             {
-                foreach (string key in new[] { Bar, ButtonHeight, ButtonWidth }) own.Remove(key);
+                foreach (string key in new[] { Bar, ButtonHeight, ButtonWidth, SideWidth }) own.Remove(key);
                 return;
             }
             var (width, height) = TitleTabs.ClassicButton(bar, scale * display);
             Set(Bar, bar);
             Set(ButtonHeight, height);
             Set(ButtonWidth, width);
+            Set(SideWidth, width);
 
             void Set(string key, double value)
             {

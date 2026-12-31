@@ -32,6 +32,7 @@ internal static class InkTheme
         bool classic = theme["UseDialogCaption"] is true;
         theme["CutPaper"] = !classic;
         theme["UncutVisibility"] = classic ? Visibility.Visible : Visibility.Hidden;   // what only shows where nothing is cut
+        theme["OffOpacity"] = classic ? 1.0 : 0.5;   // a small button that can't be clicked, which was never faded where nothing is cut
         theme["TabFootLineBrush"] = classic ? theme["TabActiveRingBrush"] : Brushes.Transparent;
         TabStroke(theme, classic);
         NameStroke(theme, classic);

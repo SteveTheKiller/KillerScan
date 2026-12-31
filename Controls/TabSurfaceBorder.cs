@@ -13,10 +13,14 @@ using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own 
 namespace KillerScan.Controls
 {
     /// <summary>Joins a selected tab's face to its content as the intervening menu collapses.</summary>
-    public class TabSurfaceBorder : BorderBase, IOpenTab
+    public class TabSurfaceBorder : BorderBase, IOpenTab, IOnPage, ILiftedTab
     {
         public TabSurfaceBorder()
         {
+            _pointer = new TabPointer(this, PointAt);
+            this.IsEnabledChanged += (_, _) => PointAt();
+            this.SetResourceReference(LooseFillProperty, "RowHoverBrush");
+            this.SetResourceReference(LooseRimProperty, "CutEdgeBrush");
             // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
             // foot is measured after every layout pass while the tab is shown.
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; FindCut(); MeasureFoot(); PlaceRetroTop(); };
@@ -27,7 +31,7 @@ namespace KillerScan.Controls
 
         // The theme's CutPaper: whether the open tab is cut from paper (CutTab).
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
-            "Paper", typeof(object), typeof(TabSurfaceBorder), new PropertyMetadata(null, (d, _) => (d as TabSurfaceBorder)?.FindCut()));
+            "Paper", typeof(object), typeof(TabSurfaceBorder), new PropertyMetadata(null, (d, _) => { if (d is TabSurfaceBorder tab) { tab.FindCut(); tab.PointAt(); } }));
 
         // How the tab is cut, or null for one that is closed or that the theme doesn't cut.
         private TabCut? _cut;
@@ -39,18 +43,64 @@ namespace KillerScan.Controls
             CornerRadius r = CornerRadius;
             bool open = GetValue(PaperProperty) is true && !RetroBottomEdges && !RetroTopEdges && (r.TopLeft > 0 || r.TopRight > 0)
                         && r.BottomLeft <= 0 && r.BottomRight <= 0 && BorderThickness.Top > 0;
-            TabCut? cut = open ? CutTab.For(CutTab.PlaceOf(this), !FlareLeft, !FlareRight) : null;
+            TabCut? cut = open ? CutTab.For(this, !FlareLeft, !FlareRight, level: true) : null;
             if (Nullable.Equals(cut, _cut)) return;
             _cut = cut;
             UpdateFaceBleed();
             InvalidateArrange();
             InvalidateVisual();
+            PointAt();
         }
 
-        /// <summary>The cut face, from the tab's foot up to its slanted top.</summary>
-        private static Geometry CutFace(TabCut cut, double w, double h, double line)
+        // ---- a closed tab under the pointer
+
+        private static readonly DependencyProperty LooseFillProperty = DependencyProperty.Register("LooseFill", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
+        private static readonly DependencyProperty LooseRimProperty = DependencyProperty.Register("LooseRim", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
+
+        private readonly TabPointer _pointer;
+        private bool _loose;
+        private TranslateTransform? _carry;
+
+        /// <summary>A closed tab has a loose piece behind its icon and name while the pointer is on it. An open one has none, and one that can't be opened doesn't react.</summary>
+        private void PointAt()
         {
-            double half = line / 2;
+            CornerRadius r = CornerRadius;
+            bool on = _pointer.Over && this.IsEnabled && _cut is null && GetValue(PaperProperty) is true && !RetroBottomEdges && !RetroTopEdges && r.TopLeft <= 0 && r.TopRight <= 0;
+            if (_loose != on)
+            {
+                _loose = on;
+                InvalidateVisual();
+            }
+            bool up = on && !_pointer.Down;
+            CutTab.Lift(this, up, Anim.Length(up || _pointer.Down ? Anim.LiftMs : Anim.LowerMs), Anim.SlideEase);
+        }
+
+        void ILiftedTab.PlaceLoose()
+        {
+            InvalidateVisual();
+            double up = CutTab.Raised(this);
+            if (up > 0) CutTab.Carry(Child, _carry ??= new TranslateTransform());
+            if (_carry is not null) _carry.Y = Flipped() ? up : -up;
+        }
+
+        // A strip below its page draws its tabs upside down.
+        private bool Flipped()
+        {
+            if (PresentationSource.FromVisual(this) is not { RootVisual: FrameworkElement root }) return false;
+            try
+            {
+                var there = TransformToVisual(root);
+                return there.Transform(new Point(0, 1)).Y < there.Transform(new Point(0, 0)).Y;
+            }
+            catch (InvalidOperationException) { return false; }   // not in the same tree
+        }
+
+        /// <summary>The cut face, from the tab's foot up to its slanted top. With <paramref name="within"/> it ends inside the outline,
+        /// so that the ink and the grain on it leave the line as it is. Else it goes to the line's middle, and nothing shows between the two.</summary>
+        private Geometry CutFace(TabCut cut, double w, double h, double line, bool within = false)
+        {
+            // Half a pixel more than the line is thick. A slanted line shares its pixels with what is beside it, and the ink would cover its part.
+            double half = within ? line + 0.5 / VisualTreeHelper.GetDpi(this).DpiScaleX : line / 2;
             return CutTab.Shape(new Point(half, h), new Point(cut.StartAlong + half, cut.StartDown + half),
                 new Point(w + cut.EndAlong - half, cut.EndDown + half), new Point(w - half, h));
         }
@@ -58,15 +108,38 @@ namespace KillerScan.Controls
         private void DrawCut(DrawingContext dc, TabCut cut)
         {
             double w = RenderSize.Width, h = RenderSize.Height, line = CutTab.Hairline(this), half = line / 2;
-            if (Background != null) dc.DrawGeometry(Background, null, CutFace(cut, w, h, line));
+            if (Background != null) dc.DrawGeometry(Background, null, CutFace(cut, w, FaceEnd(h, line), line));
             // A fading outline is all but gone at the foot, so there the page's own edge color runs around the whole tab.
             Brush? edge = BorderBrush is SolidColorBrush ? BorderBrush : DividerBrush ?? BorderBrush;
             if (edge == null) return;
             // The outline ends on the page's line, not in the row that the tab tucks under it.
-            double foot = double.IsNaN(_footLine) ? h : Math.Min(h, _footLine);
-            dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter }, CutTab.Line(new Point(half, foot),
-                new Point(cut.StartAlong + half, cut.StartDown + half), new Point(w + cut.EndAlong - half, cut.EndDown + half), new Point(w - half, foot)));
+            double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, _footLine);
+            // Both sides go on a little below it and are cut off level, because the end of a slanted line is slanted too.
+            Point start = new(half, foot), end = new(w - half, foot), startFar = new(cut.StartAlong + half, cut.StartDown + half), endFar = new(w + cut.EndAlong - half, cut.EndDown + half);
+            double beyond = foot > 1 ? line / foot : 0;
+            dc.PushClip(new RectangleGeometry(new Rect(-3 * CutTab.Hang, -line, w + 6 * CutTab.Hang, foot + line)));
+            dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter },
+                CutTab.Line(start + (start - startFar) * beyond, startFar, endFar, end + (end - endFar) * beyond));
+            dc.Pop();
         }
+
+        private double _pageEdge = double.NaN;
+
+        /// <summary>The page's shadow (PaneShade) says where the page under this tab begins. A strip that names no FootEdge has its outline end there.</summary>
+        void IOnPage.StandsOn(double edge)
+        {
+            edge = Math.Round(edge, 2);
+            if (edge == _pageEdge) return;
+            _pageEdge = edge;
+            if (_cut is null) return;
+            InvalidateArrange();
+            InvalidateVisual();
+        }
+
+        // Where only the page's shadow knows about the page, the tab covers the page's line and no more: the page's own grain begins
+        // right under it, and a row that has both, or neither, would show across the foot. With a FootEdge the strip's shadow may lie
+        // under the rest, and the tab covers that too.
+        private double FaceEnd(double h, double line) => FootEdge is null && !double.IsNaN(_pageEdge) ? Math.Min(h, _pageEdge + line) : h;
 
         /// <summary>The open tab and its page are one piece, and the page's shadow (PaneShade) runs around both.</summary>
         TabFace? IOpenTab.Face
@@ -90,6 +163,7 @@ namespace KillerScan.Controls
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
+            if (_loose) CutTab.DrawLoose(drawingContext, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush, GetValue(LooseRimProperty) as Brush);
         }
 
         /// <summary>
@@ -518,8 +592,10 @@ namespace KillerScan.Controls
                 {
                     // The same inputs give the same shape, so keep it and the render pass it
                     // would otherwise invalidate.
-                    var key = (new Rect(-p.Left, -p.Top, w, h), Math.Max(0, r.TopLeft - 1), Math.Max(0, r.TopRight - 1),
-                        FlareLeft, FlareRight, _cut is null ? _footLine : 0, _footRow, _cut);
+                    // A cut tab's shape goes by where the child really is: at 150% the border's one unit is laid out as one and a third.
+                    Vector at = _cut is null ? new Vector(b.Left + p.Left, b.Top + p.Top) : VisualTreeHelper.GetOffset(child);
+                    var key = (new Rect(-at.X, -at.Y, w, h), Math.Max(0, r.TopLeft - 1), Math.Max(0, r.TopRight - 1),
+                        FlareLeft, FlareRight, _cut is null ? _footLine : FaceEnd(arranged.Height, CutTab.Hairline(this)), _footRow, _cut);
                     if (!_clipKey.Equals(key) || child.Clip == null || !ReferenceEquals(child.Clip, _clipShape))
                     {
                         _clipKey = key;
@@ -529,8 +605,8 @@ namespace KillerScan.Controls
                         double fw = arranged.Width, fh = Math.Round(arranged.Height);
                         if (_cut is { } cut)
                         {
-                            face = CutFace(cut, fw, arranged.Height, CutTab.Hairline(this)).Clone();
-                            face.Transform = new TranslateTransform(-b.Left - p.Left, -b.Top - p.Top);
+                            face = CutFace(cut, fw, FaceEnd(arranged.Height, CutTab.Hairline(this)), CutTab.Hairline(this), within: true).Clone();
+                            face.Transform = new TranslateTransform(-at.X, -at.Y);
                         }
                         else if (Flares(out _, out _))
                         {
@@ -890,6 +966,7 @@ namespace KillerScan.Controls
             {
                 UpdateFaceBleed();
                 FindCut();
+                PointAt();
             }
             if (e.Property == RetroTopEdgesProperty) PlaceRetroTop();
             if (e.Property != ThemeMotif.PartProperty || e.NewValue is not MotifPart part || part == MotifPart.None) return;

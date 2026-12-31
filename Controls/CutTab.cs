@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 
 namespace KillerScan.Controls
@@ -38,6 +39,58 @@ namespace KillerScan.Controls
         TabFace? Face { get; }
     }
 
+    /// <summary>A tab whose outline ends on its page's line, wherever that is. The page's shadow says so, in the tab's own units.</summary>
+    internal interface IOnPage
+    {
+        void StandsOn(double edge);
+    }
+
+    /// <summary>A tab with a loose piece on it while it is closed and the pointer is there. Moves the piece to where it is now.</summary>
+    internal interface ILiftedTab
+    {
+        void PlaceLoose();
+    }
+
+    /// <summary>
+    /// Whether the pointer is on a tab and holds it down. The tab is what its template belongs to, or the face itself where that is no
+    /// control. A press on a button in the tab, such as its X, is none on the tab.
+    /// </summary>
+    internal sealed class TabPointer
+    {
+        private readonly FrameworkElement _face;
+        private readonly Action _changed;
+        private readonly System.Collections.Generic.List<FrameworkElement> _heard = new();
+
+        public TabPointer(FrameworkElement face, Action changed)
+        {
+            (_face, _changed) = (face, changed);
+            face.Loaded += (_, _) => { Hear(face); if (face.TemplatedParent is Control host) Hear(host); };
+            face.Unloaded += (_, _) => { _on.Clear(); Down = false; _changed(); };
+        }
+
+        private readonly System.Collections.Generic.HashSet<FrameworkElement> _on = new();
+
+        public bool Over => _on.Count > 0;
+        public bool Down { get; private set; }
+
+        private void Hear(FrameworkElement one)
+        {
+            if (_heard.Contains(one)) return;
+            _heard.Add(one);
+            one.MouseEnter += (_, _) => { _on.Add(one); _changed(); };
+            one.MouseLeave += (_, _) => { _on.Remove(one); if (!Over) Down = false; _changed(); };
+            one.PreviewMouseLeftButtonDown += (_, e) => { Down = !OnButton(e.OriginalSource as DependencyObject); _changed(); };
+            one.PreviewMouseLeftButtonUp += (_, _) => { Down = false; _changed(); };
+            one.LostMouseCapture += (_, _) => { Down = false; _changed(); };
+        }
+
+        private bool OnButton(DependencyObject? at)
+        {
+            for (; at is Visual && !_heard.Contains(at as FrameworkElement ?? _face); at = VisualTreeHelper.GetParent(at)) if (at is ButtonBase) return true;
+            return false;
+        }
+    }
+
     /// <summary>
     /// An open tab's face in the tab's own units: its foot from one end to the other, and the far corner over the first end.
     /// The corners are the far ones, and the curves are those at the foot, 0 for a side that runs straight into the page.
@@ -49,11 +102,13 @@ namespace KillerScan.Controls
     /// The open tab looks cut from paper by hand: four straight edges, none of them quite level or upright. TabSurfaceBorder
     /// draws it across the top and SideTabFace down the side, PaneShade runs the shadow around it, and MarkerBack keeps its
     /// stroke inside. Which of the five cuts a tab has goes by its place in the row, so it keeps it from one start to the next.
+    /// <para>A closed tab under the pointer has a loose piece behind its icon and name that rises by a pixel, as a button does, and
+    /// goes down while it is pressed.</para>
     /// <para>The theme's CutPaper key says whether tabs are cut. 98SE and a Windows contrast theme have it false.</para>
     /// </summary>
     public static class CutTab
     {
-        /// <summary>How far the tab at the page's end hangs past it.</summary>
+        /// <summary>How far the tab at the page's end hangs past it, where there is that much room.</summary>
         internal const double Hang = 4;
         /// <summary>What stays free between the marker stroke and the tab's edges.</summary>
         internal const double Clear = 2;
@@ -99,11 +154,187 @@ namespace KillerScan.Controls
         public static int GetPlace(DependencyObject element) => element.GetValue(PlaceProperty) is int place ? place : -1;
         public static void SetPlace(DependencyObject element, int value) => element.SetValue(PlaceProperty, value);
 
-        /// <summary>The cut for a place. A tab on the page's end hangs over it there.</summary>
+        /// <summary>The cut for a place, in a window without end. A tab on the page's end hangs over it there.</summary>
         internal static TabCut For(int place, bool onStart, bool onEnd)
         {
             TabCut cut = Cuts[Math.Max(0, place) % Cuts.Length];
             return new TabCut(onStart ? -Hang : cut.StartAlong, cut.StartDown, onEnd ? Hang : cut.EndAlong, cut.EndDown);
+        }
+
+        /// <summary>The cut for a tab, with every corner inside the window and clear of a button beside the strip. Only a corner that
+        /// would go past that moves in. <paramref name="level"/> is a tab above or below its page, and the others stand beside it.</summary>
+        internal static TabCut For(FrameworkElement tab, bool onStart, bool onEnd, bool level)
+        {
+            TabCut cut = For(PlaceOf(tab), onStart, onEnd);
+            if (Space(tab, level) is not { } free) return cut;
+            double length = level ? tab.RenderSize.Width : tab.RenderSize.Height;
+            double first = level ? free.Left : free.Top, last = (level ? free.Right : free.Bottom) - length, far = level ? free.Top : free.Left;
+            // A tab that is scrolled away or on its way somewhere is as far outside as it is, whatever its corners do.
+            const double most = 3 * Hang;
+            static double In(double now, double limit) => Math.Abs(limit - now) > most ? now : limit;
+            return new TabCut(cut.StartAlong < first ? In(cut.StartAlong, first) : cut.StartAlong, cut.StartDown < far ? In(cut.StartDown, far) : cut.StartDown,
+                cut.EndAlong > last ? In(cut.EndAlong, last) : cut.EndAlong, cut.EndDown < far ? In(cut.EndDown, far) : cut.EndDown);
+        }
+
+        /// <summary>The space a tab's paper has, in the tab's own units: the window without the line around it and one pixel more, what a
+        /// strip that scrolls shows, and up to the next button beside the tabs. Null while the tab is in no window.</summary>
+        internal static Rect? Space(FrameworkElement tab, bool level)
+        {
+            if (!(tab.RenderSize.Width > 0) || !(tab.RenderSize.Height > 0) || PresentationSource.FromVisual(tab) is not { RootVisual: FrameworkElement root }) return null;
+            try
+            {
+                Rect In(FrameworkElement of, double less) => of.TransformToVisual(tab).TransformBounds(new Rect(less, less, Math.Max(0, of.RenderSize.Width - 2 * less), Math.Max(0, of.RenderSize.Height - 2 * less)));
+                double edge = 2 * Hairline(tab);
+                Rect free = In(root, edge);
+                // A maximized window can be larger than its screen, and its content then has a margin.
+                if (Window.GetWindow(tab) is { WindowState: WindowState.Maximized, Content: FrameworkElement content }) free = Both(free, In(content, edge));
+                var own = new Rect(0, 0, tab.RenderSize.Width, tab.RenderSize.Height);
+                DependencyObject inside = tab;
+                bool beside = true;
+                for (DependencyObject? up = VisualTreeHelper.GetParent(tab); up is FrameworkElement around; inside = up, up = VisualTreeHelper.GetParent(up))
+                {
+                    Rect box = In(around, 0);
+                    beside &= level ? box.Height < own.Height * 2.5 : box.Width < own.Width * 1.5;
+                    // What cuts off the tab itself has scrolled it away.
+                    if ((around is ScrollContentPresenter || around.ClipToBounds) && (level ? box.Left <= 0.5 && box.Right >= own.Right - 0.5 : box.Top <= 0.5 && box.Bottom >= own.Bottom - 0.5))
+                        free = Both(free, level ? new Rect(box.Left, free.Top, box.Width, free.Height) : new Rect(free.Left, box.Top, free.Width, box.Height));
+                    if (!beside || around is not Panel panel) continue;
+                    foreach (UIElement one in panel.Children)
+                    {
+                        if (ReferenceEquals(one, inside) || one is not FrameworkElement { IsVisible: true } next || !(next.RenderSize.Width > 0)) continue;
+                        Rect at = In(next, 0);
+                        if (level ? at.Bottom <= 1 || at.Top >= own.Bottom - 1 : at.Right <= 1 || at.Left >= own.Right - 1) continue;
+                        // Next to it, and no other tab.
+                        const double near = 0.5, reach = Hang + 1;
+                        double before = level ? -at.Right : -at.Bottom, after = level ? at.Left - own.Right : at.Top - own.Bottom;
+                        bool first = before >= -near && before < reach, last = after >= -near && after < reach;
+                        if (!first && !last || !HasButton(next)) continue;
+                        double from = level ? free.Left : free.Top, to = level ? free.Right : free.Bottom;
+                        if (first) from = Math.Max(from, 1 - before);
+                        if (last) to = Math.Min(to, (level ? own.Right : own.Bottom) + after - 1);
+                        if (to > from) free = level ? new Rect(from, free.Top, to - from, free.Height) : new Rect(free.Left, from, free.Width, to - from);
+                    }
+                }
+                static double Even(double value) => Math.Round(value, 2);   // the same value again after every layout pass
+                double left = Even(free.Left), top = Even(free.Top);
+                return new Rect(left, top, Math.Max(0, Even(free.Right) - left), Math.Max(0, Even(free.Bottom) - top));
+            }
+            catch (InvalidOperationException) { return null; }   // not in the same tree yet
+        }
+
+        private static Rect Both(Rect a, Rect b)
+        {
+            double left = Math.Max(a.Left, b.Left), top = Math.Max(a.Top, b.Top);
+            return new Rect(left, top, Math.Max(0, Math.Min(a.Right, b.Right) - left), Math.Max(0, Math.Min(a.Bottom, b.Bottom) - top));
+        }
+
+        // A button that is no tab, by itself or in a row with others.
+        private static bool HasButton(DependencyObject part) => !Holds(part, one => one is IOpenTab, 8) && Holds(part, one => one is ButtonBase { IsVisible: true }, 4);
+
+        private static bool Holds(DependencyObject part, Func<DependencyObject, bool> what, int deep)
+        {
+            if (what(part)) return true;
+            for (int i = 0; deep > 0 && i < VisualTreeHelper.GetChildrenCount(part); i++) if (Holds(VisualTreeHelper.GetChild(part, i), what, deep - 1)) return true;
+            return false;
+        }
+
+        // ---- a closed tab under the pointer --------------------------------------------------------------------------
+
+        // How far each corner stands inside the piece's box: x and y of the top left, top right, bottom right, bottom left.
+        private static readonly double[][] Pieces =
+        {
+            new double[] { 0, 2, 4, 0, 0, 3, 3, 0 }, new double[] { 3, 0, 0, 3, 3, 0, 0, 2 }, new double[] { 0, 0, 2, 3, 0, 0, 4, 2 },
+            new double[] { 4, 3, 0, 0, 2, 2, 0, 0 }, new double[] { 0, 3, 2, 0, 4, 0, 2, 3 },
+        };
+
+        /// <summary>The four corners of the loose piece behind the icon and the name of a closed tab while the pointer is on it, clockwise
+        /// from the top left in the tab's own units. It is cut otherwise than its neighbors, and it touches neither the page nor an
+        /// open tab beside it. <paramref name="beside"/> are the outlines of the open tabs around it (PaneShade.OpenBeside).</summary>
+        internal static Point[] Loose(FrameworkElement tab, bool level, System.Collections.Generic.IEnumerable<Point[]> beside)
+        {
+            double w = tab.RenderSize.Width, h = tab.RenderSize.Height;
+            double[] cut = Pieces[PlaceOf(tab) % Pieces.Length];
+            // The page is under a level tab and to the right of one beside it, and the piece keeps the most room there.
+            Rect box = level ? new Rect(2, 3, Math.Max(0, w - 4), Math.Max(0, h - 7)) : new Rect(3, 2, Math.Max(0, w - 7), Math.Max(0, h - 4));
+            double lean = 0.9 * Math.Min(1, box.Width / 40), slope = 0.7 * Math.Min(1, box.Width / 70);
+            var piece = new[]
+            {
+                new Point(box.Left + cut[0] * lean, box.Top + cut[1] * slope), new Point(box.Right - cut[2] * lean, box.Top + cut[3] * slope),
+                new Point(box.Right - cut[4] * lean, box.Bottom - cut[5] * slope), new Point(box.Left + cut[6] * lean, box.Bottom - cut[7] * slope),
+            };
+            const double clear = 1.5;
+            foreach (Point[] open in beside)
+            {
+                // Turned so that both kinds of tab stand in a row from left to right.
+                Point Turned(Point p) => level ? p : new Point(p.Y, p.X);
+                Point a = Turned(open[0]), b = Turned(open[1]), c = Turned(open[2]), d = Turned(open[3]);
+                double across = level ? w : h, deep = level ? h : w, middle = (a.X + d.X) / 2;
+                if (Math.Min(Math.Max(a.Y, b.Y), deep) - Math.Max(Math.Min(a.Y, b.Y), 0) < deep / 2) continue;   // in another row
+                bool before = middle < across / 2, startSide = a.X > d.X == before;
+                (Point foot, Point far) = startSide ? (a, b) : (d, c);
+                for (int i = 0; i < 4; i++)
+                {
+                    Point p = Turned(piece[i]);
+                    if (p.X < across / 2 != before) continue;
+                    double edge = foot.X + (far.X - foot.X) * (p.Y - foot.Y) / (far.Y - foot.Y);
+                    double x = before ? Math.Max(p.X, edge + clear) : Math.Min(p.X, edge - clear);
+                    if (Math.Abs(x - p.X) < across / 4) piece[i] = Turned(new Point(x, p.Y));
+                }
+            }
+            if (Space(tab, level) is { } free)
+                for (int i = 0; i < 4; i++)
+                {
+                    double x = Math.Max(free.Left, Math.Min(free.Right, piece[i].X)), y = Math.Max(free.Top, Math.Min(free.Bottom, piece[i].Y));
+                    if (Math.Abs(x - piece[i].X) < 3 * Hang && Math.Abs(y - piece[i].Y) < 3 * Hang) piece[i] = new Point(x, y);
+                }
+            return piece;
+        }
+
+        // How much of the lift the piece has, from 0 to 1.
+        private static readonly DependencyProperty UpProperty = DependencyProperty.RegisterAttached(
+            "Up", typeof(double), typeof(CutTab), new PropertyMetadata(0.0, (d, _) => (d as ILiftedTab)?.PlaceLoose()));
+
+        /// <summary>Has the piece go up or down in the time a button takes (Anim), and at once where nothing moves.</summary>
+        internal static void Lift(FrameworkElement tab, bool up, Duration length, System.Windows.Media.Animation.EasingFunctionBase ease)
+        {
+            double to = up ? 1 : 0;
+            if (tab.GetValue(GoalProperty) is double goal && goal == to) return;
+            tab.SetValue(GoalProperty, to);
+            bool moves = tab.IsLoaded && length.TimeSpan > TimeSpan.Zero;
+            tab.BeginAnimation(UpProperty, moves ? new System.Windows.Media.Animation.DoubleAnimation(to, length) { EasingFunction = ease } : null);
+            if (!moves) tab.SetValue(UpProperty, to);
+        }
+        private static readonly DependencyProperty GoalProperty = DependencyProperty.RegisterAttached("Goal", typeof(double), typeof(CutTab), new PropertyMetadata(0.0));
+
+        /// <summary>How far the piece is up now, in units: one whole pixel at the most, or as many as fit in one unit.</summary>
+        internal static double Raised(FrameworkElement tab)
+        {
+            if (tab.GetValue(UpProperty) is not double part || part <= 0) return 0;
+            double scale = VisualTreeHelper.GetDpi(tab).DpiScaleY;
+            return part * (scale > 0 ? Math.Max(1, Math.Floor(scale)) / scale : 1);
+        }
+
+        /// <summary>The loose piece, up by <paramref name="up"/>, with the paper's edge where it was. Below its page a tab is drawn
+        /// upside down (<paramref name="flipped"/>), and the piece goes up on the screen all the same.</summary>
+        internal static void DrawLoose(DrawingContext dc, Point[] corners, double up, bool flipped, Brush? fill, Brush? rim)
+        {
+            double away = flipped ? up : -up;
+            Point[] piece = corners.Select(p => new Point(p.X, p.Y + away)).ToArray();
+            if (up > 0)
+            {
+                (int one, int other) = flipped ? (0, 1) : (3, 2);
+                double under = flipped ? 0.5 : -0.5;   // a little of the edge lies under the piece, so nothing shows between the two
+                Geometry edge = Shape(new Point(piece[one].X, piece[one].Y + under), new Point(piece[other].X, piece[other].Y + under), corners[other], corners[one]);
+                if (fill is not null) dc.DrawGeometry(fill, null, edge);
+                if (rim is not null) dc.DrawGeometry(rim, null, edge);
+            }
+            if (fill is not null) dc.DrawGeometry(fill, null, Shape(piece));
+        }
+
+        /// <summary>Has what stands on the piece go with it, unless its app moves it in a way of its own.</summary>
+        internal static void Carry(UIElement? part, TranslateTransform with)
+        {
+            if (part is { RenderTransform: null or MatrixTransform { Value.IsIdentity: true } }) part.RenderTransform = with;
         }
 
         /// <summary>The place its app gave the tab, else its place in the list it is in, else among the others in its panel.</summary>
