@@ -746,10 +746,43 @@
     "pt": ["local", "lugar"], "sl": ["lokacije", "kraja"], "ko": ["위치", "장소"], "ar": ["والموقع", "والمكان"], "he": ["המיקום", "המקום"],
     "ur": ["مقام", "جگہ"], "hi": ["स्थान", "जगह"], "id": ["lokasi", "tempat"], "nl": ["locatie", "plek"]
   };
+  // The last sentence of tk_cmd_scanhistory and tk_cli_historycmd: how the runs are numbered.
+  var order = {
+    "ru": " Тесты скорости идут после сканирований, поэтому 1 всегда означает самое новое сканирование.",
+    "it": " I test di velocità vengono dopo le scansioni, quindi 1 è sempre la scansione più recente.",
+    "hu": " A sebességtesztek a vizsgálatok után következnek, így az 1 mindig a legújabb vizsgálat.",
+    "pl": " Testy prędkości są po skanach, więc 1 to zawsze najnowszy skan.",
+    "cs": " Testy rychlosti následují za skeny, takže 1 je vždy nejnovější sken.",
+    "es": " Las pruebas de velocidad van después de los escaneos, así que 1 es siempre el escaneo más reciente.",
+    "de": " Die Geschwindigkeitstests kommen nach den Scans, daher ist 1 immer der neueste Scan.",
+    "fr": " Les tests de vitesse viennent après les scans, donc 1 est toujours le scan le plus récent.",
+    "tr": " Hız testleri taramalardan sonra gelir, bu yüzden 1 her zaman en yeni taramadır.",
+    "zh": "速度測試排在掃描之後，因此 1 始終是最新的掃描。",
+    "zh-cn": "速度测试排在扫描之后，因此 1 始终是最新的扫描。",
+    "bn": " গতি পরীক্ষাগুলো স্ক্যানের পরে থাকে, তাই 1 সবসময় সবচেয়ে নতুন স্ক্যান।",
+    "ja": "速度テストはスキャンの後に並ぶため、1 は常に最新のスキャンです。",
+    "kk": " Жылдамдық сынақтары сканерлеулерден кейін тұрады, сондықтан 1 әрқашан ең жаңа сканерлеу болады.",
+    "vi": " Các lần kiểm tra tốc độ nằm sau các lần quét, nên 1 luôn là lần quét mới nhất.",
+    "uk": " Тести швидкості йдуть після сканувань, тому 1 завжди означає найновіше сканування.",
+    "nb": " Hastighetstestene kommer etter skanningene, så 1 er alltid den nyeste skanningen.",
+    "pt": " Os testes de velocidade vêm depois das varreduras, então 1 é sempre a varredura mais recente.",
+    "sl": " Preizkusi hitrosti so za pregledi, zato je 1 vedno najnovejši pregled.",
+    "sv": " Hastighetstesten kommer efter skanningarna, så 1 är alltid den nyaste skanningen.",
+    "ko": " 속도 테스트는 스캔 뒤에 나오므로 1은 항상 최신 스캔입니다.",
+    "ar": " تأتي اختبارات السرعة بعد عمليات الفحص، لذلك 1 هو دائمًا أحدث فحص.",
+    "he": " בדיקות המהירות מופיעות אחרי הסריקות, ולכן 1 היא תמיד הסריקה החדשה ביותר.",
+    "fa": " آزمون‌های سرعت پس از اسکن‌ها می‌آیند، بنابراین 1 همیشه جدیدترین اسکن است.",
+    "ur": " اسپیڈ ٹیسٹ اسکینز کے بعد آتے ہیں، اس لیے 1 ہمیشہ سب سے نیا اسکین ہوتا ہے۔",
+    "hi": " स्पीड टेस्ट स्कैन के बाद आते हैं, इसलिए 1 हमेशा सबसे नया स्कैन होता है।",
+    "id": " Tes kecepatan berada setelah pemindaian, jadi 1 selalu pemindaian terbaru.",
+    "nl": " De snelheidstests komen na de scans, dus 1 is altijd de nieuwste scan.",
+    "th": " การทดสอบความเร็วอยู่หลังการสแกน ดังนั้น 1 คือการสแกนล่าสุดเสมอ"
+  };
   Object.keys(texts).forEach(function (locale) {
     var words = I18N[locale];
     if (!words) return;
     keys.forEach(function (key, i) { if (texts[locale][i]) words[key] = texts[locale][i]; });
+    if (order[locale]) { words.tk_cmd_scanhistory += order[locale]; words.tk_cli_historycmd += order[locale]; }
     if (tab[locale]) words.grp_sites = tab[locale];
     if (card[locale] && words.help_cards_custom) words.help_cards_custom = words.help_cards_custom.split(card[locale][0]).join(card[locale][1]);
   });
