@@ -231,6 +231,26 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
       &:nth-child(3n):is(:hover, :focus-visible)::before { clip-path: polygon(0 0, calc(100% - 1px) 2px, 100% 100%, 2px calc(100% - 2px)); }
     }
 
+    /* A closed tab under the pointer is a loose piece that rises, as in the apps (Controls/CutTab.cs in KillerUI). It touches
+       neither the page nor the open tab beside it. The open tab is drawn by landing-ink.js. */
+    @media (hover: hover) {
+      :is(#paper, .features2 > .tabs > .tab, .lin-os > *):not(.on, [aria-selected="true"]) {
+        translate: 0 0; transition: translate 130ms ease-out;
+        &:hover {
+          --loose: polygon(1px 2px, calc(100% - 3px) 0, 100% calc(100% - 2px), 2px 100%);
+          isolation: isolate; color: var(--text) !important; translate: 0 calc(-1px / var(--ui-scale, 1)); transition-duration: 90ms;
+          &::before, &::after { content: ""; position: absolute; inset: 3px 4px 6px; z-index: -1; width: auto; height: auto; clip-path: var(--loose);
+            background: color-mix(in srgb, var(--text) 22%, var(--bg)); }
+          &::after { z-index: -2; translate: 0 calc(1.5px / var(--ui-scale, 1)); background: color-mix(in srgb, var(--text) 52%, var(--bg)); }
+        }
+        &:nth-child(3n + 2):hover { --loose: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 2px)); }
+        &:nth-child(3n):hover { --loose: polygon(0 0, calc(100% - 2px) 2px, calc(100% - 1px) 100%, 3px calc(100% - 2px)); }
+        &:active { translate: 0 0; &::after { translate: 0 0; } }
+      }
+      .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { &::before, &::after { inset: 2px 6px 3px 2px; } }
+      html[dir="rtl"] .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { &::before, &::after { inset: 2px 2px 3px 6px; } }
+    }
+
     /* A dropdown or a field can hold no other parts, so it is cut itself, inside its box. */
     :is(#paper, .tab-pick, .side-pick, .results-pick, .contents > summary, .docs-search input) {
       border-color: transparent; border-radius: 0; background-color: color-mix(in srgb, var(--text) 12%, var(--modal)); clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 3px), 2px 100%);
