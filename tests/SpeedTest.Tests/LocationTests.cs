@@ -41,6 +41,7 @@ internal static class LocationTests
             Transfer(Path.Combine(root, "transfer"));
             Suggestions(Path.Combine(root, "suggest"));
             Deletion(Path.Combine(root, "delete"));
+            HoldingPlaceKeepsItsRuns(Path.Combine(root, "holding"));
             DeletionThatCannotFinish(Path.Combine(root, "stuck"));
             ImportIsPublishedLast(Path.Combine(root, "publish"));
             ImportSurvivesAKill(Path.Combine(root, "kill"));
@@ -1016,6 +1017,52 @@ internal static class LocationTests
         reloaded.Load("Unassigned");
         Require(reloaded.Items.Count == 2, "The deletion survives a restart.");
         Require(!reloaded.Delete("no-such-id", out _), "Deleting an unknown Location changes nothing.");
+    }
+
+    // The "Saved scans" Place from an earlier version goes by itself with its last saved scan, but only while nothing else is
+    // in it. Scans that ran there have their history in it, and nobody was asked about that.
+    private static void HoldingPlaceKeepsItsRuns(string root)
+    {
+        const string setting = "ImportedScansLocation";
+        string before = LocationService.Root;
+        string? saved = KillerScan.App.GetSetting(setting);
+        try
+        {
+            LocationService.Root = root;
+            LocationService.Load("Unassigned");
+            LocationInfo Holding(string name)
+            {
+                Require(LocationService.Create(name, out var info), "A Location is created.");
+                KillerScan.App.SetSetting(setting, info!.Id);
+                return info;
+            }
+            var empty = Holding("Empty");
+            Require(LocationService.RetireImportedScansIfEmpty() && LocationService.Find(empty.Id) == null, "An empty one goes by itself.");
+
+            void Stays(string what, Action<LocationData> fill)
+            {
+                var info = Holding(what);
+                fill(LocationService.Get(info));
+                Require(!LocationService.RetireImportedScansIfEmpty() && LocationService.Find(info.Id) != null, "It stays with " + what + " in it.");
+                Require(!LocationService.IsImportedScans(info), "It is a Place like any other then, with " + what + ".");
+            }
+            Stays("a scan", place => place.History.Record("10.4.0.0/24", [Device("10.4.0.1", "AA:AA:AA:04:00:01")]));
+            Stays("a speed test", place => place.SpeedTests.Add(new SavedSpeedTest { StartedAt = DateTimeOffset.Now, Endpoint = "https://192.0.2.1/", DownloadMbps = 5 }, place.History.Retention, out _));
+            Stays("a device name", place => place.Devices.SetName(Device("10.4.0.2", "AA:AA:AA:04:00:02"), "Door camera"));
+            Stays("a device type", place => place.Overrides.Set("AA:AA:AA:04:00:03", "Printer"));
+            Stays("an SSH user name", place => place.Logins.Set("AA:AA:AA:04:00:04", "10.4.0.4", "root"));
+
+            var broken = Holding("Unreadable");
+            string folder = Path.Combine(root, "locations", broken.Id);
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "history.json"), "{broken");
+            Require(!LocationService.RetireImportedScansIfEmpty() && LocationService.Find(broken.Id) != null, "What can't be read is not taken for empty.");
+        }
+        finally
+        {
+            LocationService.Root = before;
+            if (saved == null) KillerScan.App.RemoveSetting(setting); else KillerScan.App.SetSetting(setting, saved);
+        }
     }
 
     // Deleting either finishes or changes nothing, and nothing it reports is untrue. A folder that

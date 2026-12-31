@@ -107,6 +107,7 @@ internal static class LocationWorkspaceTests
             FirstStart(Path.Combine(root, "fresh"));
             Suggestion(Path.Combine(root, "service"));
             NewNetwork(Path.Combine(root, "newnetwork"));
+            NewPlaceTakesItsRouter(Path.Combine(root, "router"));
             PlaceCard(Path.Combine(root, "card"));
             AdapterPreference(Path.Combine(root, "adapter"));
             LocationControls(Path.Combine(root, "controls"));
@@ -1009,6 +1010,51 @@ internal static class LocationWorkspaceTests
             LocationService.StayedNetworks = stayed;
             if (saved == null) KillerScan.App.RemoveSetting("StayedNetworks"); else KillerScan.App.SetSetting("StayedNetworks", saved);
         }
+    }
+
+    // My network learned its router from the scan that moves into a new Place. The router goes along, or two Places would know
+    // it and KillerScan couldn't tell anymore which of them a network belongs to. With another scan from there left, it stays.
+    private static void NewPlaceTakesItsRouter(string root)
+    {
+        const string Router = "AA:BB:CC:20:00:01";
+        var original = NetworkPlatform.Current;
+        try
+        {
+            NetworkPlatform.Current = new CachePlatform("192.168.1.1", Router);
+            foreach (int scans in new[] { 1, 2 })
+            {
+                LocationService.Root = Path.Combine(root, scans.ToString());
+                LocationService.Load(PlaceNames.First);
+                var first = LocationService.Get(LocationService.Find(LocationCatalog.UnassignedId)!);
+                using var workspace = new ScanWorkspace("192.168.1.10", false, new SiteScanner());
+                workspace.ConfirmDiscard = _ => true;
+                workspace.FindAdapter = _ => new ScanBinding("Ethernet", System.Net.IPAddress.Parse("192.168.1.5"), 24);
+                workspace.AdapterGateway = _ => "192.168.1.1";
+                workspace.SetLocation(first);
+                workspace.AdapterChoice = "Ethernet";
+                for (int run = 1; run <= scans; run++)
+                {
+                    workspace.Scan();
+                    PumpUntil(() => !workspace.IsScanning && first.History.Entries.Count == run);
+                }
+                IEnumerable<string> Knowing() => LocationCatalog.Matching(LocationService.Items, Router).Select(item => item.DisplayName).OrderBy(name => name);
+                Require(Knowing().SequenceEqual(["My network"]), "My network learns its router from its first scan.");
+#if NET48
+                var login = new AdminLogin("ACME\\admin", new System.Security.SecureString());
+                HeldLogin.Hold(login);
+#endif
+                workspace.AskNewLocation = () => ("Office", LocationIcons.Default, string.Empty);
+                workspace.NewLocation();
+                Require(workspace.LocationName == "Office", "The scan moves into the new Place.");
+                PumpUntil(() => Knowing().Contains("Office"));
+                Require(Knowing().SequenceEqual(scans == 1 ? ["Office"] : ["My network", "Office"]), $"After {scans} scan(s) the router belongs to: " + string.Join(", ", Knowing()));
+#if NET48
+                Require(HeldLogin.Current == login, "The network is still the same, so a login typed for it is kept.");
+                HeldLogin.Forget();
+#endif
+            }
+        }
+        finally { NetworkPlatform.Current = original; }
     }
 
     // The Place card: every Place with its scans counted, the open one checked, Scan without saving, and full rows of tiles.

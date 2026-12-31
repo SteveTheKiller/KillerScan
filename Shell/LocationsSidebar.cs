@@ -66,7 +66,7 @@ namespace KillerScan.Shell
         {
             if (_scanWorkspace is { InImportedScans: true } inside
                 && LocationService.Items.FirstOrDefault(LocationService.IsImportedScans) is { } held
-                && LocationService.Get(held).SavedScans.Items.Count == 0
+                && LocationService.Get(held) is { SavedScans.Items.Count: 0, HoldsWork: false }
                 && LocationService.Find(LocationCatalog.UnassignedId) is { } first)
                 inside.SetLocation(LocationService.Get(first));
             LocationService.RetireImportedScansIfEmpty();

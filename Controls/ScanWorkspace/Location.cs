@@ -556,8 +556,11 @@ namespace KillerScan.Controls
                 && (source.IsTemporary || heldHere.Count == 0
                     || PersistenceFeedback.Attempt(() => heldHere.All(source.History.Remove), () => source.History.SaveError));
             if (saved)
+            {
+                foreach (var run in heldHere) LocationService.UnlearnFirstGateway(source, run.GatewayMac);
                 // The results now belong to the target, so they stay on screen there.
                 SetLocation(target, keepResults: true);
+            }
             else StatusText.Text = string.Format(Loc("Str_Loc_SaveIncomplete"), targetName);
             HistoryRecorded?.Invoke(this, EventArgs.Empty);
             return saved;

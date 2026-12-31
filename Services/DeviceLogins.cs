@@ -41,6 +41,8 @@ namespace KillerScan.Services
 
         public bool Save() => MemoryOnly || _store.Save();
 
+        internal bool Any => _logins.Count > 0;
+
         /// <summary>MAC when there is one, otherwise the IP. Empty when neither is known, which the
         /// callers treat as "do not remember this one".</summary>
         private static string KeyFor(string? mac, string? ip) =>

@@ -140,6 +140,10 @@ namespace KillerScan.Services
         /// <summary>The first store that could not be read when this Location was opened, if any.</summary>
         internal string? ReadError => Devices.SaveError ?? Overrides.SaveError ?? Logins.SaveError ?? SavedScans.SaveError ?? History.LoadError ?? SpeedTests.Error;
 
+        /// <summary>Whether anything but saved scans is in here. What can't be read counts, because nothing proves it is empty.</summary>
+        internal bool HoldsWork => ReadError != null || History.Entries.Count > 0 || SpeedTests.Tests.Count > 0
+            || Devices.Names.Count > 0 || Devices.HasTrustedDevices || Overrides.All.Count > 0 || Logins.Any;
+
         private void Load()
         {
             Devices.Load();
@@ -445,6 +449,9 @@ namespace KillerScan.Services
                 if (!item.GatewayMacs.Contains(normalized)) item.GatewayMacs.Add(normalized);
             });
         }
+
+        internal bool RemoveGatewayMac(string id, string normalized) =>
+            Items.FirstOrDefault(item => item.Id == id)?.GatewayMacs.Contains(normalized) != true || Update(id, item => item.GatewayMacs.Remove(normalized));
 
         /// <summary>The Locations whose completed scans have seen this gateway MAC.</summary>
         internal static IReadOnlyList<LocationInfo> Matching(IEnumerable<LocationInfo> items, string gatewayMac)

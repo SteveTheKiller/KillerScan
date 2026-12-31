@@ -91,12 +91,15 @@ namespace KillerScan.Services
         /// <summary>
         /// Deletes the migrated "Saved scans" Location once its last saved scan has been moved out
         /// or deleted: it is a holding pen, not a place. Through the normal delete, so its folder
-        /// is kept in the Locations "deleted" folder.
+        /// is kept in the Locations "deleted" folder. One that was scanned in holds more than that. It
+        /// stays, as a Place like any other.
         /// </summary>
         internal static bool RetireImportedScansIfEmpty()
         {
             if (!Editable || Items.FirstOrDefault(IsImportedScans) is not { } held) return false;
-            if (Get(held).SavedScans.Items.Count > 0) return false;
+            var data = Get(held);
+            if (data.SavedScans.Items.Count > 0) return false;
+            if (data.HoldsWork) { App.SetSetting(ImportedScansSetting, string.Empty); return false; }
             if (!Delete(held, out _)) return false;
             App.SetSetting(ImportedScansSetting, string.Empty);
             return true;
@@ -268,6 +271,18 @@ namespace KillerScan.Services
         {
             if (Editable && info.IsFirst && Find(info.Id) is { GatewayMacs.Count: 0 } && LocationCatalog.Matching(Items, mac).Count == 0)
                 _catalog!.AddGatewayMac(info.Id, mac);
+        }
+
+        /// <summary>
+        /// The router goes along when the scan the first Place learned it from moves into another Place, because two Places
+        /// that know one router can't be told apart by it. It stays while the first Place has something else from that network.
+        /// </summary>
+        public static void UnlearnFirstGateway(LocationData first, string mac)
+        {
+            string normalized = LocationInfo.NormalizeMac(mac);
+            if (Editable && normalized.Length > 0 && first is { IsShared: false, Info: { IsFirst: true } info } && first.SavedScans.Items.Count == 0
+                && !first.History.Entries.Any(entry => LocationInfo.NormalizeMac(entry.GatewayMac) == normalized))
+                _catalog!.RemoveGatewayMac(info.Id, normalized);
         }
 
         private const string StayedSetting = "StayedNetworks";
