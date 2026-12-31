@@ -123,9 +123,82 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 /* ---- Square corners ---- */
 /* What is round by nature stays round. */
 ::-webkit-scrollbar-thumb { border-radius: 0; }
-:is(#paper, body *):not(.swatch, .acc, .acc-toggle, .theme-toggle, .lang-toggle, .lang-flag, .mcp-github, .drip, .round) { border-radius: 0; }
+:is(#paper, body *):not(.mcp-github, .drip, .round) { border-radius: 0; }
 :is(#paper, .legend-key)::before { border-radius: 0; }
 :is(#paper, .diagram) rect { rx: 0; ry: 0; }
+
+/* ---- Small pieces ---- */
+/* The theme, color and language buttons, and the colors and flags in their menus: killertools.net's five calm shapes, which
+   go around by position. The rim is a line inside the same shape. */
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag) {
+  --ax: 0%; --ay: 0%; --bx: 100%; --by: 5.6%; --cx: 96.4%; --cy: 100%; --dx: 3.6%; --dy: 96.3%;
+  --rim: color-mix(in srgb, #fff 45%, var(--bg)); --line: 1.5px /*=keep*/;
+}
+:is(#paper, .swatch, .acc):nth-child(5n + 2), :is(#paper, .theme-toggle > .swatch), :is(#paper, .lang-item:nth-child(5n + 2)) .lang-flag {
+  --ax: 3.6%; --ay: 7.4%; --bx: 96.4%; --by: 0%; --cx: 100%; --cy: 96.3%; --dx: 0%; --dy: 100%; }
+:is(#paper, .swatch, .acc):nth-child(5n + 3), :is(#paper, .lang-toggle), :is(#paper, .lang-item:nth-child(5n + 3)) .lang-flag {
+  --ax: 7.1%; --ay: 0%; --bx: 100%; --by: 3.7%; --cx: 94.6%; --cy: 100%; --dx: 0%; --dy: 94.4%; }
+:is(#paper, .swatch, .acc):nth-child(5n + 4), :is(#paper, .lang-item:nth-child(5n + 4)) .lang-flag {
+  --ax: 0%; --ay: 3.7%; --bx: 94.6%; --by: 0%; --cx: 100%; --cy: 100%; --dx: 5.4%; --dy: 95.4%; }
+:is(#paper, .swatch, .acc):nth-child(5n), :is(#paper, .lang-item:nth-child(5n)) .lang-flag {
+  --ax: 3.6%; --ay: 3.7%; --bx: 100%; --by: 0%; --cx: 95.4%; --cy: 94.4%; --dx: 0%; --dy: 100%; }
+:is(#paper, .swatch, .acc, .acc-toggle, .theme-toggle, .lang-toggle, .lang-flag) {
+  position: relative; box-sizing: border-box; border: 0; box-shadow: none; forced-color-adjust: none; transform: none; translate: 0 0; transition: translate 130ms ease-out; }
+:is(#paper, .theme-toggle, .lang-toggle) { overflow: visible; background: none; }
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag), :is(#paper, .swatch)::after {
+  clip-path: polygon(var(--ax) var(--ay), var(--bx) var(--by), var(--cx) var(--cy), var(--dx) var(--dy)); }
+/* The rim reaches to the box, and the piece itself cuts it, so no color shows outside it. */
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag)::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--rim);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line)), calc(var(--bx) - var(--line)) calc(var(--by) + var(--line)),
+    calc(var(--cx) - var(--line)) calc(var(--cy) - var(--line)), calc(var(--dx) + var(--line)) calc(var(--dy) - var(--line)),
+    calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line))); }
+:is(#paper, .swatch)::after { inset: 27%; border-radius: 0; }
+/* The flags are square, so the piece shows nearly all of one. */
+:is(#paper, .lang-toggle, .lang-flag) svg { position: absolute; inset: -1px 0; width: 100%; height: calc(100% + 2px); }
+:is(.lang-toggle, .lang-flag) svg text { translate: 0 -3px /*=keep*/; } /* the letter's tail stays inside */
+:is(#paper, .acc-toggle, .lang-toggle) { width: 28px /*=31px*/; height: 26px /*=29px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .acc-toggle, .lang-toggle){width:31px;height:29px}}/*09*/
+:is(#paper, .theme-toggle) { flex: 0 0 28px /*=31px*/; width: 28px /*=31px*/; height: 26px /*=29px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .theme-toggle){flex:0 0 31px;width:31px;height:29px}}/*09*/
+:is(#paper, .theme-toggle) > .swatch { width: 100%; height: 100%; }
+:is(#paper, .swatch) { width: 25px /*=25px*/; height: 24px /*=24px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .swatch){width:25px;height:24px}}/*09*/
+:is(#paper, .acc) { width: 20px /*=23px*/; height: 19px /*=22px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .acc){width:23px;height:22px}}/*09*/
+:is(#paper, .lang-flag) { width: 20px /*=20px*/; height: 18px /*=18px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .lang-flag){width:20px;height:18px}}/*09*/
+/* Seven in a row, so no piece stands below one of its own shape. */
+:is(#paper, .topbar) > .tgrp { width: 249px /*=241px*/; gap: 8px /*=7px*/; }
+/*90*/@media(min-width:766px){:is(#paper, .topbar) > .tgrp{width:241px;gap:7px}}/*09*/
+@media (min-width: 766px) { .lang-menu, .acc-pop { top: calc(100% + 8px) /*=keep*/; } } /* level with the theme menu */
+/* The picked one has the accent as its rim. A picked color has a gap inside its own. */
+:is(#paper, .swatch[aria-pressed="true"]) { --rim: var(--accent); --line: 2px; }
+html[data-theme="light"] :is(#paper, .swatch, .acc-toggle, .lang-toggle, .lang-flag, .acc) { --rim: color-mix(in srgb, #000 45%, var(--bg)); }
+html[data-theme="light"] :is(#paper, .swatch[aria-pressed="true"]) { --rim: #24231C; }
+:is(#paper, .acc[aria-pressed="true"])::before {
+  background: var(--modal); --line: 4px;
+  clip-path: polygon(evenodd, calc(var(--ax) + 2px) calc(var(--ay) + 2px), calc(var(--bx) - 2px) calc(var(--by) + 2px), calc(var(--cx) - 2px) calc(var(--cy) - 2px),
+    calc(var(--dx) + 2px) calc(var(--dy) - 2px), calc(var(--ax) + 2px) calc(var(--ay) + 2px), calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line)),
+    calc(var(--bx) - var(--line)) calc(var(--by) + var(--line)), calc(var(--cx) - var(--line)) calc(var(--cy) - var(--line)),
+    calc(var(--dx) + var(--line)) calc(var(--dy) - var(--line)), calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line))); }
+html[data-theme="light"] :is(#paper, .acc[aria-pressed="true"])::before { background: #24231C; } /* a pale gap hides beside yellow */
+.acc-pop { white-space: nowrap; }
+@media (max-width: 400px) { /* at the bar's edge, as the language menu, so it stays on the screen */
+  :is(#paper, .acc-fly) { position: static; }
+  :is(#paper, .acc-pop) { top: calc(100% + 7px); left: auto; right: 8px; gap: 5px; }
+  html[dir="rtl"] :is(#paper, .acc-pop) { left: 8px; right: auto; }
+}
+@media (max-width: 400px) { :is(#paper, .accent-bar) > .pill { gap: round(down, clamp(3px, (100vw - 276px) / 10, 11px), 1px); } :is(#paper, .accent-bar .acc) { flex: none; } }
+@media (hover: hover) {
+  :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):hover { transform: none; translate: 0 -1px; }
+  :is(#paper, .swatch:not([aria-pressed="true"]), .acc:not([aria-pressed="true"]), .acc-toggle, .lang-toggle, .theme-toggle > .swatch):hover { --rim: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+}
+/* The shape cuts an outline off, so the keyboard's place is a wide rim. */
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):focus-visible, :is(#paper, .theme-toggle:focus-visible) > .swatch { --rim: var(--text) !important; --line: 3px; }
+:is(#paper, .theme-toggle):focus-visible { outline: 0; }
+:is(#paper, .acc[aria-pressed="true"]):focus-visible::before { background: var(--text); --line: 5px; }
 
 /* ---- The edges of a raised piece ---- */
 /* Light at the top and the left and dark at the bottom and the right, one pixel of the screen wide, as in the apps (CutShape in
