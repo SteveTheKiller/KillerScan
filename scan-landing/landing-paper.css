@@ -17,13 +17,13 @@ html[data-theme="dark"][style*="#1FB8A8" i] { --sel-top: #387573; --sel-foot: #1
 html[data-theme="dark"][style*="#50AEE8" i] { --sel-top: #385575; --sel-foot: #102D4E; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html[data-theme="dark"][style*="#C08FE6" i] { --sel-top: #5A3875; --sel-foot: #33104E; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html[data-theme="dark"][style*="#FF6CD1" i] { --sel-top: #FF96E4; --sel-foot: #EE32B2; --sel-text: #1E1F22; --sel-tint: 30%; }
-html[data-theme="light"][style*="#FF6F61" i] { --sel-top: #FF6F61; --sel-foot: #E36356; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FF6F61" i] { --sel-top: #FF6F61; --sel-foot: #E06255; --sel-text: #24231C; --sel-tint: 30%; }
 html[data-theme="light"][style*="#FF9F33" i] { --sel-top: #FF9F33; --sel-foot: #DB892C; --sel-text: #24231C; --sel-tint: 30%; }
-html[data-theme="light"][style*="#FFE81A" i] { --sel-top: #FFE81A; --sel-foot: #DBC816; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#FFE81A" i] { --sel-top: #FFE81A; --sel-foot: #FFD000; --sel-text: #24231C; --sel-tint: 30%; }
 html[data-theme="light"][style*="#6BE45C" i] { --sel-top: #6BE45C; --sel-foot: #5CC44F; --sel-text: #24231C; --sel-tint: 30%; }
 html[data-theme="light"][style*="#38DCCB" i] { --sel-top: #38DCCB; --sel-foot: #30BDAF; --sel-text: #24231C; --sel-tint: 30%; }
 html[data-theme="light"][style*="#5CC4FF" i] { --sel-top: #5CC4FF; --sel-foot: #4FA9DB; --sel-text: #24231C; --sel-tint: 30%; }
-html[data-theme="light"][style*="#BB80FF" i] { --sel-top: #BB80FF; --sel-foot: #A672E3; --sel-text: #24231C; --sel-tint: 30%; }
+html[data-theme="light"][style*="#BB80FF" i] { --sel-top: #BB80FF; --sel-foot: #A571E0; --sel-text: #24231C; --sel-tint: 30%; }
 html[data-theme="light"][style*="#FF7AD0" i] { --sel-top: #FF7AD0; --sel-foot: #DB69B3; --sel-text: #24231C; --sel-tint: 30%; }
 html:is([data-theme="hc"], [data-theme="black"])[style*="#FF3131" i] { --sel-top: #712020; --sel-foot: #510707; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html:is([data-theme="hc"], [data-theme="black"])[style*="#FF910A" i] { --sel-top: #FFA428; --sel-foot: #E67E00; --sel-text: #1E1F22; --sel-tint: 30%; }
@@ -35,12 +35,12 @@ html:is([data-theme="hc"], [data-theme="black"])[style*="#C34AFF" i] { --sel-top
 html:is([data-theme="hc"], [data-theme="black"])[style*="#FF2BBD" i] { --sel-top: #FF48CE; --sel-foot: #F31FB1; --sel-text: #17171B; --sel-tint: 30%; }
 html[data-theme="trashpolka"][style*="#D7263D" i] { --sel-top: #D7263D; --sel-foot: #B92134; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html[data-theme="trashpolka"][style*="#EE7B22" i] { --sel-top: #EE7B22; --sel-foot: #CD6A1D; --sel-text: #111111; --sel-tint: 30%; }
-html[data-theme="trashpolka"][style*="#EED500" i] { --sel-top: #EED500; --sel-foot: #CDB700; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#EED500" i] { --sel-top: #EED500; --sel-foot: #F5C800; --sel-text: #111111; --sel-tint: 30%; }
 html[data-theme="trashpolka"][style*="#7A9A3A" i] { --sel-top: #7A9A3A; --sel-foot: #6A8632; --sel-text: #111111; --sel-tint: 30%; }
 html[data-theme="trashpolka"][style*="#1E9A96" i] { --sel-top: #1E9A96; --sel-foot: #1B8B87; --sel-text: #111111; --sel-tint: 30%; }
 html[data-theme="trashpolka"][style*="#3A6FD0" i] { --sel-top: #3A6FD0; --sel-foot: #325FB3; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html[data-theme="trashpolka"][style*="#8A4CC2" i] { --sel-top: #8A4CC2; --sel-foot: #7741A7; --sel-text: #FFFFFF; --sel-tint: 14%; }
-html[data-theme="trashpolka"][style*="#E4588E" i] { --sel-top: #E4588E; --sel-foot: #CF5081; --sel-text: #111111; --sel-tint: 30%; }
+html[data-theme="trashpolka"][style*="#E4588E" i] { --sel-top: #E4588E; --sel-foot: #CD4F80; --sel-text: #111111; --sel-tint: 30%; }
 html[data-theme="blood"] { --sel-top: #F8C99E; --sel-foot: #D0A884; --sel-text: #2C1012; --sel-tint: 30%; }
 html[data-theme="greed"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #002E1C; --sel-tint: 30%; }
 html[data-theme="cyanotic"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #00263A; --sel-tint: 30%; }
@@ -94,6 +94,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 72px; }
 html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px; } /* the stroke's long end is on this side */
 .engine-doc-wrap > .engine-doc:has(> h1)::before { content: ""; position: absolute; inset-inline-start: 34px; top: 20px; width: 52px; height: 52px; background: url("brand/kb-icon.png") center / contain no-repeat; }
+@media (max-width: 765px) { .engine-doc-wrap { overflow-x: clip; } } /* a title as wide as the phone: its stroke ends at the screen's edge */
 @media (max-width: 560px) { .engine-doc-wrap > .engine-doc:has(> h1)::before { inset-inline-start: 18px; top: 14px; } }
 
 /* ---- Square corners ---- */
