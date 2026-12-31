@@ -509,8 +509,22 @@ namespace KillerScan.Controls
         // XAML sets it, and there that takes a property that says its type.
         public static readonly Avalonia.AttachedProperty<Avalonia.Media.IBrush?> LineProperty =
             Avalonia.AvaloniaProperty.RegisterAttached<PaneEdge, Avalonia.StyledElement, Avalonia.Media.IBrush?>("Line");
-        static PaneEdge() => LineProperty.Changed.AddClassHandler<Avalonia.StyledElement>((on, _) => { if (on is FrameworkElement pane) Follow(pane); });
+        static PaneEdge()
+        {
+            LineProperty.Changed.AddClassHandler<Avalonia.StyledElement>((on, _) => { if (on is FrameworkElement pane) Follow(pane); });
+            IsBarProperty.Changed.AddClassHandler<Avalonia.StyledElement>((on, _) => { if (on is FrameworkElement bar && GetLine(bar) is not null) Follow(bar); });
+        }
 #endif
+        /// <summary>Set on a tool bar that has a Line: its light edge is as strong as a button's, not as soft as a pane's.</summary>
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty IsBarProperty = DependencyProperty.RegisterAttached("IsBar", typeof(bool), typeof(PaneEdge), new PropertyMetadata(false, OnBar));
+        private static void OnBar(DependencyObject on, DependencyPropertyChangedEventArgs e) { if (on is FrameworkElement bar && GetLine(bar) is not null) Follow(bar); }
+#else
+        public static readonly Avalonia.AttachedProperty<bool> IsBarProperty = Avalonia.AvaloniaProperty.RegisterAttached<PaneEdge, Avalonia.StyledElement, bool>("IsBar");
+#endif
+        public static bool GetIsBar(DependencyObject bar) => bar.GetValue(IsBarProperty) is true;
+        public static void SetIsBar(DependencyObject bar, bool value) => bar.SetValue(IsBarProperty, value);
+
         public static Brush? GetLine(DependencyObject pane) => pane.GetValue(LineProperty) as Brush;
         public static void SetLine(DependencyObject pane, Brush? value) => pane.SetValue(LineProperty, value);
 
@@ -576,14 +590,14 @@ namespace KillerScan.Controls
         internal static bool Raises(FrameworkElement on, Brush? line) => line is not null && on.TryFindResource("CutPaper") is true
             && on.TryFindResource("PaneBorderBrush") is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color);
 
-        /// <summary>The two colors of the edges on this fill, as strong as a button's. Artwork has no color of its own and counts as the face it is drawn on.</summary>
+        /// <summary>The two colors of a pane's edges, or a tool bar's (IsBar), on this fill. Artwork has no color of its own and counts as the face it is drawn on.</summary>
         internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill)
         {
             bool bare = !CutTab.Shows(fill);
             Color face = ColorContrast.Middle(fill);
             if (!bare && face.A == 0 && InkedOn?.Invoke(on) is { } key) face = ColorContrast.Middle(on.TryFindResource(key));
             if (bare || face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
-            var (light, dark) = CutShape.Strength(ColorContrast.Lightness(face));
+            var (light, dark) = GetIsBar(on) ? CutShape.Strength(ColorContrast.Lightness(face)) : CutShape.PaneStrength(ColorContrast.Lightness(face));
             return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))
                 : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark));
         }

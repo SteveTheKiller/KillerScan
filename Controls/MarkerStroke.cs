@@ -246,6 +246,9 @@ internal static class CutShape
     /// more light and less shade, so they look alike on both.</summary>
     internal static (double Light, double Dark) Strength(double lightness) => lightness > 60 ? (0.70, 0.40) : (0.38, 0.55);
 
+    /// <summary>The same for a pane and its open tab. Their edges are long, so on a dark one the light is softer than a button's.</summary>
+    internal static (double Light, double Dark) PaneStrength(double lightness) => lightness > 60 ? Strength(lightness) : (0.25, Strength(lightness).Dark);
+
     /// <summary>The two sides of a raised piece the light falls on, and the two that lie in the shade, as bands of one thickness inside its
     /// outline, whose points go clockwise. The light comes from the top left as it is seen: a piece drawn from right to left is
     /// <paramref name="mirrored"/>, and one drawn upside down is <paramref name="flipped"/>. An open side, such as the slit of a split
