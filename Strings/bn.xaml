@@ -83,7 +83,7 @@
     <sys:String x:Key="Str_Ctx_CopyIp">IP ঠিকানা কপি করুন</sys:String>
     <sys:String x:Key="Str_Ctx_CopyMac">MAC ঠিকানা কপি করুন</sys:String>
     <sys:String x:Key="Str_Ctx_CopyHost">হোস্টনেম কপি করুন</sys:String>
-    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">পিং</sys:String>
     <sys:String x:Key="Str_Ctx_OpenBrowser">ব্রাউজারে খুলুন</sys:String>
     <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
     <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>

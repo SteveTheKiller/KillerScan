@@ -102,7 +102,7 @@
     <sys:String x:Key="Str_Ctx_CopyIp">Копіювати IP-адресу</sys:String>
     <sys:String x:Key="Str_Ctx_CopyMac">Копіювати MAC-адресу</sys:String>
     <sys:String x:Key="Str_Ctx_CopyHost">Копіювати ім'я хоста</sys:String>
-    <sys:String x:Key="Str_Ctx_Ping">Ping</sys:String>
+    <sys:String x:Key="Str_Ctx_Ping">Пінг</sys:String>
     <sys:String x:Key="Str_Ctx_OpenBrowser">Відкрити в браузері</sys:String>
     <sys:String x:Key="Str_Ctx_Rdp">RDP</sys:String>
     <sys:String x:Key="Str_Ctx_Ssh">SSH</sys:String>
