@@ -122,13 +122,14 @@ namespace KillerScan.Controls
             corners.OrderByDescending(p => p.X + p.Y).First(), corners.OrderBy(p => p.X - p.Y).First(),
         }, Free);
 
-        /// <summary>The same four edges moved inward by this much, for a line of one thickness all round.</summary>
+        /// <summary>The same edges moved inward by this much, for a line of one thickness all round.</summary>
         internal static Point[] Inside(Point[] corners, double by)
         {
-            var moved = new Point[4];
-            for (int i = 0; i < 4; i++)
+            int all = corners.Length;
+            var moved = new Point[all];
+            for (int i = 0; i < all; i++)
             {
-                Vector before = corners[i] - corners[(i + 3) % 4], after = corners[(i + 1) % 4] - corners[i];
+                Vector before = corners[i] - corners[(i + all - 1) % all], after = corners[(i + 1) % all] - corners[i];
                 before /= before.Length;   // not Normalize, which changes nothing on Linux: it returns another one there
                 after /= after.Length;
                 Vector one = new(-before.Y, before.X), other = new(-after.Y, after.X);

@@ -84,8 +84,9 @@ namespace KillerScan.Controls
             nameof(Apart), typeof(bool), typeof(CutFace), new PropertyMetadata(false, Redraw));
         public bool Apart { get => GetValue(ApartProperty) is true; set => SetValue(ApartProperty, value); }
 
-        /// <summary>A large piece, such as a tile with a picture on it: its edges slant more the larger it is, or it would look square.
-        /// Up to the size of a button with a word it is cut as any other.</summary>
+        /// <summary>A card or a tile with a picture on it: its edges slant more the larger it is, or it would look square. Once an edge is
+        /// longer than 150 it is a large card (<see cref="Card"/>), some of whose long edges have a turn. Up to the size of a button with
+        /// a word it is cut as any other.</summary>
         public static readonly DependencyProperty GrowsProperty = DependencyProperty.Register(
             nameof(Grows), typeof(bool), typeof(CutFace), new PropertyMetadata(false, Redraw));
         public bool Grows { get => GetValue(GrowsProperty) is true; set => SetValue(GrowsProperty, value); }
@@ -199,6 +200,66 @@ namespace KillerScan.Controls
         /// <summary>The close button in a window's corner: flush at the top and on the outer side, a few units of slant on the others.</summary>
         internal static Point[] InTheCorner(double w, double h) => new[] { new Point(-3, 0), new Point(w, 0), new Point(w, h - 1.5), new Point(2, h + 2) };
 
+        // ---- large cards ---------------------------------------------------------------------------------------------
+
+        // An edge longer than Long can have a turn. A list row is lower than Low and has none. The outline stays between Near and
+        // Deep inside the card's box, so two cards that stand side by side keep a gap of three.
+        private const double Long = 150, Low = 48, Near = 1.5, Deep = 7.5;
+
+        internal static bool IsLarge(double w, double h) => Math.Min(w, h) >= Low && Math.Max(w, h) > Long;
+
+        /// <summary>The outline of a large card, clockwise from the top left. Its edges lean each in a way of its own, and about half of the
+        /// long ones have one turn of 3 to 6 in or out: at least one of them, and never all four. The same <paramref name="cut"/> gives the
+        /// same card at every size. <paramref name="foot"/> says where the lower right and the lower left corner are among the points.</summary>
+        internal static Point[] Card(int cut, double w, double h, out (int Right, int Left) foot)
+        {
+            uint state = unchecked((uint)cut * 2654435761u + 0x9E3779B9u);
+            double Next() { unchecked { state += 0x6D2B79F5; uint t = (state ^ state >> 15) * (1 | state); t = t + (t ^ t >> 7) * (61 | t) ^ t; return (t ^ t >> 14) / 4294967296.0; } }
+
+            // Top, right, bottom, left, each from its first corner to its last, going round.
+            double[] length = { w, h, w, h };
+            int[] able = Enumerable.Range(0, 4).Where(i => length[i] > Long).OrderBy(_ => Next()).ToArray();
+            int turns = able.Length == 4 ? 1 + (int)(Next() * 3) : 1;
+            double[] from = new double[4], to = new double[4], turn = new double[4], at = new double[4];
+            for (int i = 0; i < 4; i++)
+            {
+                double room = Deep - Near, a = Next(), b = Next();
+                at[i] = 0.3 + 0.4 * Next();
+                if (Array.IndexOf(able, i, 0, turns) >= 0)
+                {
+                    double deep = 3 + 3 * Next();
+                    bool inward = Next() < 0.5;
+                    double start = inward ? Near : Near + deep;
+                    (from[i], to[i], turn[i]) = (start + a * (room - deep), start + b * (room - deep), inward ? deep : -deep);
+                }
+                else
+                {
+                    // One end at the box and the other some way inside it.
+                    double lean = Near + 1.5 + 3.5 * b;
+                    (from[i], to[i]) = a < 0.5 ? (Near, lean) : (lean, Near);
+                }
+            }
+            // How far inside its side of the box a point of an edge is, and that point in the card.
+            Point On(int edge, double part, double inside) => edge switch
+            {
+                0 => new Point(part * w, inside), 1 => new Point(w - inside, part * h), 2 => new Point(w - part * w, h - inside), _ => new Point(inside, h - part * h),
+            };
+            var points = new System.Collections.Generic.List<Point>();
+            foot = default;
+            for (int i = 0; i < 4; i++)
+            {
+                int before = (i + 3) % 4;
+                Point own = On(i, 0, from[i]), other = On(before, 1, to[before]);
+                if (i == 2) foot.Right = points.Count;
+                if (i == 3) foot.Left = points.Count;
+                points.Add(i % 2 == 0 ? new Point(other.X, own.Y) : new Point(own.X, other.Y));
+                if (turn[i] != 0) points.Add(On(i, at[i], from[i] + (to[i] - from[i]) * at[i] + turn[i]));
+            }
+            return points.ToArray();
+        }
+
+        private (int Right, int Left) _foot = (2, 3);
+
         // ---- split buttons -------------------------------------------------------------------------------------------
 
         // The slit is as wide as the gap between the buttons, and at least this. It leans by a part of the button's height.
@@ -275,9 +336,11 @@ namespace KillerScan.Controls
             InvalidateVisual();
         }
 
-        /// <summary>Its corners now, in its own units.</summary>
+        /// <summary>Its corners now, in its own units, and with them the turns of a large card.</summary>
         internal virtual Point[] Corners()
         {
+            _foot = (2, 3);
+            if (Grows && SplitName() is null && IsLarge(RenderSize.Width, RenderSize.Height)) return Card(CutOf(this), RenderSize.Width, RenderSize.Height, out _foot);
             if (InCorner) return InTheCorner(RenderSize.Width, RenderSize.Height);
             _part = Parts() is { } parts ? Part(parts.Cut, parts.Boxes, parts.Which) : null;
             if (_part is not null) return _part;
@@ -388,8 +451,8 @@ namespace KillerScan.Controls
         private void Edge(DrawingContext dc, Point[] corners, double up, Brush? fill)
         {
             const double under = 0.5;   // a little of it lies under the piece, so nothing shows between the two
-            Geometry strip = CutTab.Shape(new Point(corners[3].X, corners[3].Y - under), new Point(corners[2].X, corners[2].Y - under),
-                new Point(corners[2].X, corners[2].Y + up), new Point(corners[3].X, corners[3].Y + up));
+            var along = corners.Skip(_foot.Right).Take(_foot.Left - _foot.Right + 1);   // from right to left, with the turn if it has one
+            Geometry strip = CutTab.Shape(along.Select(p => new Point(p.X, p.Y - under)).Concat(along.Reverse().Select(p => new Point(p.X, p.Y + up))).ToArray());
             Brush? foot = fill is GradientBrush gradient && gradient.GradientStops.Count > 0
                 ? new SolidColorBrush(gradient.GradientStops.OrderBy(stop => stop.Offset).Last().Color) : fill;
             if (foot is SolidColorBrush && Shows(foot)) dc.DrawGeometry(foot, null, strip);
