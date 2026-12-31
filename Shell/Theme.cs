@@ -397,8 +397,10 @@ namespace KillerScan.Shell
             {
                 if (icon.Drawn is null) { icon.ClearValue(RenderTransformProperty); continue; }
                 double middle = icon.TransformToVisual(root).Transform(new Point(0, icon.RenderSize.Height / 2)).Y * device;
-                double own = (icon.RenderTransform as TranslateTransform)?.Y ?? 0;
-                icon.RenderTransform = new TranslateTransform(0, own + ((top + bottom) / 2 - middle) / k);
+                // Only its Y changes afterwards, because a new transform starts another layout pass.
+                if (icon.RenderTransform is not TranslateTransform own || own.IsFrozen) icon.RenderTransform = own = new TranslateTransform();
+                double off = ((top + bottom) / 2 - middle) / k;
+                if (Math.Abs(off) > 0.001) own.Y += off;
             }
         }
 
