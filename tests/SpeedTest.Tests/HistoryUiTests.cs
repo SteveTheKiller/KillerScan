@@ -897,7 +897,21 @@ internal static partial class HistoryUiTests
         Require(pill.Width > 0 && Math.Abs(pill.Top - 8) < 0.5 && Math.Abs(w - pill.Right - 8) < 0.5 && Math.Abs(w - lastPill.Right - 8) < 0.5,
             "The accent pills sit 8px from the card's top and right edges: " + report + ".");
         card.Opacity = 1;   // the template fades in from 0
-        Save(Render(menu, (int)Math.Ceiling(menu.ActualWidth), (int)Math.Ceiling(menu.ActualHeight)), path);
+        var picture = Render(menu, (int)Math.Ceiling(menu.ActualWidth), (int)Math.Ceiling(menu.ActualHeight));
+        Save(picture, path);
+        // A color to pick is a raised piece like any other: light along its top edge at rest. The picked one has its ring there.
+        string picked = KillerScan.Services.ThemeManager.AccentChoiceFor(KillerScan.Services.ThemeManager.Current).ToString();
+        for (int i = 0; i < 8; i++)
+        {
+            var color = (FrameworkElement)window.FindName("AccentStripDot" + i);
+            if ((string)color.Tag == picked) continue;
+            var at = color.TransformToAncestor(menu).TransformBounds(new Rect(color.RenderSize));
+            var column = new byte[8 * 4];
+            picture.CopyPixels(new Int32Rect((int)(at.Left + at.Width / 2), (int)at.Top, 1, 8), column, 4, 0);
+            double Light(int row) => 0.114 * column[row * 4] + 0.587 * column[row * 4 + 1] + 0.299 * column[row * 4 + 2];
+            double edge = Enumerable.Range(0, 4).Max(Light);
+            Require(edge > Light(7) + 15, $"The color {color.Tag} in the theme menu has a raised edge: {edge:0} at its top, {Light(7):0} inside.");
+        }
     }
 
     private static object? Property(object value, string name) => value.GetType().GetProperty(name, Instance)!.GetValue(value);

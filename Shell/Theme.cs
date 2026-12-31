@@ -689,6 +689,7 @@ namespace KillerScan.Shell
             foreach (var dot in StripDots)
             {
                 CutTab.SetPlace(dot, place++);
+                dot.Stands = true;
                 dot.SetResourceReference(Border.CornerRadiusProperty, "AccentSwatchCornerRadius");
                 dot.RenderTransformOrigin = Services.GradientPoint.At(0.5, 0.5);
                 dot.RenderTransform = new ScaleTransform();
