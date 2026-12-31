@@ -104,6 +104,24 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 :is(#paper, .legend-key)::before { border-radius: 0; }
 :is(#paper, .diagram) rect { rx: 0; ry: 0; }
 
+/* ---- The edges of a raised piece ---- */
+/* Light at the top and the left and dark at the bottom and the right, one pixel of the screen wide, as in the apps (CutShape in
+   KillerUI's Controls/MarkerStroke.cs). A pale fill takes more light and less shade. --edges paints the four sides in bands
+   of --band, and the piece shows only the outer pixel of them. */
+:is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x) {
+  --fill: color-mix(in srgb, var(--text) 30%, var(--bg)); --lit: rgb(255 255 255 / 45%); --dim: rgb(0 0 0 / 48%);
+  --hair: calc(1px / var(--ui-scale, 1)); --band: 4px; --from: left; --to: right;
+  --edges:
+    linear-gradient(var(--lit) 0 0) var(--from) 0 top 0 / calc(100% - var(--band)) var(--band) no-repeat,
+    linear-gradient(var(--lit) 0 0) var(--from) 0 top var(--band) / var(--band) calc(100% - 2 * var(--band)) no-repeat,
+    linear-gradient(var(--dim) 0 0) var(--to) 0 top 0 / var(--band) calc(100% - var(--band)) no-repeat,
+    linear-gradient(var(--dim) 0 0) left 0 bottom 0 / 100% var(--band) no-repeat;
+}
+@supports (color: lab(from red 100 0 0 / calc(l * 1))) {
+  :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x) {
+    --lit: lab(from var(--fill) 100 0 0 / calc(.38 + .32 * clamp(0, (l - 60) * 1000, 1))); --dim: lab(from var(--fill) 0 0 0 / calc(.55 - .15 * clamp(0, (l - 60) * 1000, 1))); }
+}
+
 /* ---- Buttons, rows and dropdowns ---- */
 /* A browser too old for nested rules keeps the plain buttons. In a contrast theme they have the system's look. */
 @supports selector(&) {
@@ -118,7 +136,7 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
       --cut-on: var(--bg);
       --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on));
       --cut-hover: color-mix(in srgb, var(--text) 30%, var(--cut-on));
-      --cut-edge: color-mix(in srgb, var(--text) 50%, var(--cut-hover));
+      --band: 5px;
       --cut-lift: calc(1px / var(--ui-scale, 1));
       isolation: isolate; overflow: visible; background: none; border-color: transparent !important; border-radius: 0; box-shadow: none; filter: none; text-shadow: none; transform: none;
       translate: 0 0; transition: translate 130ms ease-out;
@@ -133,24 +151,35 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
           var(--right) var(--right-foot), var(--left) var(--left-foot));
         content: ""; position: absolute; inset: -3px; z-index: -1; pointer-events: none; background: var(--cut-face); clip-path: var(--cut-shape);
       }
-      /* The paper's edge below a raised piece: a strip along its foot, where the button was. */
-      &::after { z-index: -2; background: var(--cut-edge); opacity: 0; translate: 0 0; transition: translate 130ms ease-out;
-        clip-path: polygon(var(--right) calc(var(--right-foot) - 1.5px), var(--right) var(--right-foot), var(--left) var(--left-foot), var(--left) calc(var(--left-foot) - 1.5px)); }
+      /* A raised piece's edges: the line between its outline and the same outline a pixel further in. */
+      &::after { background: var(--edges); opacity: 0;
+        --cut-line: polygon(evenodd,
+          calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
+          calc(100% - 3px + var(--c2x) * var(--cut-size) * .5px) calc(3px - var(--c2y) * var(--cut-size) * .5px),
+          var(--right) var(--right-foot), var(--left) var(--left-foot),
+          calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
+          calc(3px + var(--hair) - var(--c1x) * var(--cut-size) * .5px) calc(3px + var(--hair) - var(--c1y) * var(--cut-size) * .5px),
+          calc(100% - 3px - var(--hair) + var(--c2x) * var(--cut-size) * .5px) calc(3px + var(--hair) - var(--c2y) * var(--cut-size) * .5px),
+          calc(var(--right) - var(--hair)) calc(var(--right-foot) - var(--hair)), calc(var(--left) + var(--hair)) calc(var(--left-foot) - var(--hair)),
+          calc(3px + var(--hair) - var(--c1x) * var(--cut-size) * .5px) calc(3px + var(--hair) - var(--c1y) * var(--cut-size) * .5px));
+        clip-path: var(--cut-line); }
+      /* The cut is turned around here, and the light still comes from the left. */
+      html[dir="rtl"] & { --from: right; --to: left; }
       html[dir="rtl"] &::before, html[dir="rtl"] &::after { scale: -1 1; }
 
       &:is(.on, [aria-pressed="true"], [aria-expanded="true"]) { translate: 0 calc(-1 * var(--cut-lift)); }
-      &:is(.on, [aria-pressed="true"], [aria-expanded="true"])::after { opacity: 1; translate: 0 var(--cut-lift); }
+      &:is(.on, [aria-pressed="true"], [aria-expanded="true"])::after { opacity: 1; }
       @media (hover: hover) {
         &:hover { translate: 0 calc(-1 * var(--cut-lift)); transition-duration: 90ms; }
         &:hover::before { background: var(--cut-hover); }
-        &:hover::after { opacity: 1; translate: 0 var(--cut-lift); transition-duration: 90ms; }
+        &:hover::after { opacity: 1; }
       }
       &:active { translate: 0 0; transition-duration: 90ms; }
       &:active::before { background: linear-gradient(rgb(0 0 0 / 22%) 0 0), var(--cut-hover); }
-      &:active::after { translate: 0 0; transition-duration: 90ms; }
+      &:active::after { opacity: 0; }
       /* The keyboard's frame has the same cut. */
       &:focus-visible { outline: none; }
-      &:focus-visible::after { inset: -6px; background: var(--accent); clip-path: var(--cut-shape); opacity: 1; translate: 0 0; }
+      &:focus-visible::after { z-index: -2; inset: -6px; background: var(--accent); clip-path: var(--cut-shape); opacity: 1; }
     }
 
     /* Each has a cut of its own. A list goes by the place in it, a button by its name, so none changes when a neighbor goes. */
@@ -175,13 +204,15 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 
     :is(#paper, .contact-grid) a:hover .sub { color: var(--text); }
 
-    /* The main buttons have the selection's colors. */
+    /* The main buttons have the selection's colors, and their edges at rest too. */
     :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
-      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--sel-foot)); color: var(--sel-text); }
+      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)); color: var(--sel-text);
+      &:not(:active)::after { opacity: 1; } }
     /* In Trash Polka each is an outline that fills under the pointer. */
     html[data-theme="trashpolka"] :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
       --cut-face: var(--sel-top); --cut-hover: var(--sel-fill);
       &:not(:hover, :active) { color: var(--text); }
+      &:not(:hover, :active, :focus-visible)::after { opacity: 0; }
       &:not(:hover, :active)::before { clip-path: polygon(evenodd,
         calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
         calc(100% - 3px + var(--c2x) * var(--cut-size) * .5px) calc(3px - var(--c2y) * var(--cut-size) * .5px),
@@ -195,12 +226,12 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 
     /* A small window's X is thin and red. Under the pointer it is white on a red piece. */
     :is(#paper, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x) {
-      --cut-face: transparent; --cut-hover: #c42b1c; --cut-edge: color-mix(in srgb, #fff 55%, #c42b1c);
+      --cut-face: transparent; --cut-hover: #c42b1c; --fill: #c42b1c;
       display: grid; place-items: center; border: 0; color: #ff6b66 !important; font-weight: normal;
       &:is(:hover, :focus-visible, :active) { color: #fff !important; }
       &:focus-visible::before { background: var(--cut-hover); }
     }
-    html[data-theme="light"] :is(#paper, .sums-x, .accent-bar .pill .x) { --cut-edge: #6e150d;
+    html[data-theme="light"] :is(#paper, .sums-x, .accent-bar .pill .x) {
       &:not(:hover, :focus-visible, :active) { color: #a8201a !important; } }
     :is(#paper, .accent-bar .pill .x) { width: 22px; height: 22px; padding: 0; }
 
@@ -212,14 +243,16 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 
     /* The one that is on. */
     :is(#paper, .t-nav button.on, .kb-layers button.on, .kbmap-layers button.on) {
-      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --cut-edge: color-mix(in srgb, var(--text) 60%, var(--sel-foot)); color: var(--sel-text); }
+      --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)); color: var(--sel-text); }
 
     /* Rows of a menu, of a list of pages and the bar's links: the piece is there under the pointer, inside the row, and in
        the list also for the page that is open. */
     :is(#paper, .outline a.on, .docs-nav-group > a.on) {
-      background: none; border-color: transparent; color: var(--sel-text) !important;
-      &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--sel-fill) !important;
+      background: none; border-color: transparent; color: var(--sel-text) !important; --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot));
+      &::before, &::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--sel-fill) !important;
         clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 2px), 2px 100%); }
+      &::before { background: var(--edges), var(--sel-fill) !important; }
+      &::after { inset: var(--hair); }
     }
     :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a, .outline a, .docs-nav a) {
       position: relative; isolation: isolate; border-radius: 0;
@@ -239,16 +272,16 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
         &:hover {
           --loose: polygon(1px 2px, calc(100% - 3px) 0, 100% calc(100% - 2px), 2px 100%);
           isolation: isolate; color: var(--text) !important; translate: 0 calc(-1px / var(--ui-scale, 1)); transition-duration: 90ms;
-          &::before, &::after { content: ""; position: absolute; inset: 3px 4px 6px; z-index: -1; width: auto; height: auto; clip-path: var(--loose);
-            background: color-mix(in srgb, var(--text) 22%, var(--bg)); }
-          &::after { z-index: -2; translate: 0 calc(1.5px / var(--ui-scale, 1)); background: color-mix(in srgb, var(--text) 52%, var(--bg)); }
+          --fill: color-mix(in srgb, var(--text) 22%, var(--bg)); --room: 3px 4px 6px 4px;
+          &::before, &::after { content: ""; position: absolute; inset: var(--room); z-index: -1; width: auto; height: auto; clip-path: var(--loose); background: var(--edges), var(--fill); }
+          &::after { margin: var(--hair); background: var(--fill); }
         }
         &:nth-child(3n + 2):hover { --loose: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 2px)); }
         &:nth-child(3n):hover { --loose: polygon(0 0, calc(100% - 2px) 2px, calc(100% - 1px) 100%, 3px calc(100% - 2px)); }
-        &:active { translate: 0 0; &::after { translate: 0 0; } }
+        &:active { translate: 0 0; &::before { background: var(--fill); } }
       }
-      .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { &::before, &::after { inset: 2px 6px 3px 2px; } }
-      html[dir="rtl"] .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { &::before, &::after { inset: 2px 2px 3px 6px; } }
+      .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { --room: 2px 6px 3px 2px; }
+      html[dir="rtl"] .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { --room: 2px 2px 3px 6px; }
     }
 
     /* A dropdown or a field can hold no other parts, so it is cut itself, inside its box. */
