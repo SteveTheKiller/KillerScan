@@ -188,7 +188,8 @@ internal static class WindowParts
         Program.Wait(200);
     }
 
-    // Every edge and corner sizes the window and shows its arrows, in both reading directions. The grip pulls the corner it stands in.
+    // Every edge and corner sizes the window and shows its arrows, in both reading directions, but for the corner the close
+    // button fills. The grip pulls the corner it stands in.
     private static void EdgesSizeTheWindow()
     {
         var window = Open(1000, 700);
@@ -207,6 +208,14 @@ internal static class WindowParts
             })
             {
                 window.MouseMove(at);
+                if (what == (language == Locale.FaIR ? "top left corner" : "top right corner"))
+                {
+                    // The button is square and reaches right into the corner, so a click there closes the window.
+                    var button = (window.InputHitTest(at) as Visual)?.GetSelfAndVisualAncestors().OfType<Button>().FirstOrDefault();
+                    bool closes = button?.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Name == "CloseGlyph") == true;
+                    Program.Check($"the {what} is the close button's{there}", closes && window.Cursor == null, $"there is {button?.Name ?? button?.ToString() ?? "no button"}, the pointer is {window.Cursor?.ToString() ?? "the usual arrow"}");
+                    continue;
+                }
                 Program.Check($"the {what} sizes the window{there}", window.Cursor == arrows, $"the pointer is {window.Cursor?.ToString() ?? "the usual arrow"}");
             }
             window.MouseMove(new Point(w / 2, h / 2));

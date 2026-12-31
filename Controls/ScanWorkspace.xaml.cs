@@ -88,8 +88,9 @@ namespace KillerScan.Controls
             InitializeLinux();
 #endif
             InitTopologyPan();
-            SplitCorners(ScanBtn, "ScanSplitLeftCorners");
-            SplitCorners(ScanMenuButton, "ScanSplitRightCorners");
+            // Scan and its arrow are one split button.
+            CutFace.SetSplit(ScanBtn, "scan");
+            CutFace.SetSplit(ScanMenuButton, "scan");
             ActivateSession();
             StartVendorNoticeTimer();
             AddUserColumn();

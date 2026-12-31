@@ -155,11 +155,10 @@ namespace KillerScan.Shell
                 ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center,
                 Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { title } }
             };
-            // The open tab's name stands on a marker stroke where the theme has ink. The stroke reaches past the words.
-            var mark = new KillerFamily.Theming.MarkerBack { Margin = new Thickness(-7, -3, -8, -3), Visibility = Visibility.Collapsed };
+            // A marker stroke fills the open tab where the theme has ink. Its own shape comes from the name.
+            var mark = new KillerFamily.Theming.MarkerBack { Fills = true, Visibility = Visibility.Collapsed };
             mark.SetResourceReference(KillerFamily.Theming.MarkerBack.WordsProperty, key);
             var name = new Grid { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(TabIconRoom, 0, TabIconRoom, 0) };
-            name.Children.Add(mark);
             name.Children.Add(label);
             // Icon at the tab's left edge, title centred in the whole tab.
             var content = new Grid { VerticalAlignment = VerticalAlignment.Center };
@@ -194,6 +193,7 @@ namespace KillerScan.Shell
             var body = new Grid();
             body.Children.Add(grainLayer);
             body.Children.Add(shadeLayer);
+            body.Children.Add(mark);   // over the shade, which would make the ink muddy
             body.Children.Add(content);
             body.Children.Add(accentLine);
             // KillerShell's tabInk: the active tab's Trash Polka ink. The kit's TabSurfaceBorder never takes a motif
@@ -315,7 +315,7 @@ namespace KillerScan.Shell
         }
 
         /// <summary>The hover line shows, and the name brightens, while the pointer is on a tab that isn't the open one. The
-        /// open tab's name has the color that reads on its stroke; its icon beside the stroke keeps the tab's own.</summary>
+        /// open tab's name has the color that reads on its stroke, and so does its icon (StyleViewTab).</summary>
         private void ShowTabHover(ViewTab tab, bool over)
         {
             bool open = tab.View == _workspaceView;
@@ -343,7 +343,7 @@ namespace KillerScan.Shell
         {
             // The kit's TabSurfaceBorder (Controls/TabSurfaceBorder.cs). The active tab is the page's
             // own fill and grain, cut from paper by hand (CutTab.cs) and outlined in PaneBorderBrush at
-            // TabStripeThickness, its foot running into the pane's border, with its name on a marker
+            // TabStripeThickness, its foot running into the pane's border, filled by a marker
             // stroke, so the tab and the page are one sheet. Inactive tabs are bare, split by
             // TabDividerFadeBrush, and their name brightens under the pointer. A line along the foot is
             // left to Windows' high contrast (TabFootLineBrush, TabHoverLineBrush). The control
@@ -387,7 +387,6 @@ namespace KillerScan.Shell
             }
             if (active)
             {
-                // Corners above 0 are what the kit cuts to its paper shape.
                 tab.SetResourceReference(Border.CornerRadiusProperty, "TabCornerRadius");
                 tab.AccentLine.Visibility = tab.Mark.Visibility = Visibility.Visible;
                 tab.SetResourceReference(Border.BackgroundProperty, face);
@@ -407,9 +406,9 @@ namespace KillerScan.Shell
                 }
                 tab.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
                 tab.SetResourceReference(Border.BorderThicknessProperty, "TabStripeThickness");
-                tab.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
-                // The column header carries the film grain, so a tab joined to it does too and the two stay one band.
-                grain.SetResourceReference(UIElement.OpacityProperty, "GrainOpacity");
+                tab.SetResourceReference(TextElement.ForegroundProperty, "TabMarkerTextBrush");
+                // The page has film grain, so its tab does too. The column header has none, and a tab joined to it stays one band with it.
+                if (!onHeader) grain.SetResourceReference(UIElement.OpacityProperty, "GrainOpacity");
             }
             else
             {

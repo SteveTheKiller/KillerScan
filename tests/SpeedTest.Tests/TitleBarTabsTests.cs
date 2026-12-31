@@ -771,7 +771,7 @@ internal static class TitleBarTabsTests
     // The widest a tab may be right now: a language with a long name gets wider tabs.
     private static double widestTab = TitleTabMax;
 
-    private static Grid Content(FrameworkElement tab) => (Grid)((Grid)((Border)tab).Child).Children[2];
+    private static Grid Content(FrameworkElement tab) => ((Grid)((Border)tab).Child).Children.OfType<Grid>().Single();
     private static FrameworkElement Glyph(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[0];
     private static FrameworkElement Label(FrameworkElement tab) => (FrameworkElement)Content(tab).Children[1];
 
@@ -846,7 +846,8 @@ internal static class TitleBarTabsTests
         Pump(200);
         Name(tab, "MutedTextBrush", "the pointer gone from Topology");
         Name(open, "TabMarkerTextBrush", "Devices open");
-        if (!open.Mark.IsVisible || tab.Mark.IsVisible) Failures.Add($"{when}: the stroke isn't behind the open tab's name alone.");
+        if (!open.Mark.IsVisible || tab.Mark.IsVisible) Failures.Add($"{when}: the stroke isn't in the open tab alone.");
+        if (Glyph(open) is not KillerFamily.Accessibility.Glyph icon || !Equals(icon.Foreground, window.FindResource("TabMarkerTextBrush"))) Failures.Add($"{when}: the open tab's icon hasn't the color that reads on the stroke.");
         Pointer(open, System.Windows.Input.Mouse.MouseEnterEvent);
         Pump(200);
         Name(open, "TabMarkerTextBrush", "the pointer on the open tab");
@@ -883,12 +884,16 @@ internal static class TitleBarTabsTests
         var pane = (FrameworkElement)window.FindName("DevicesPane");
         Rect t = Bounds(tab, root), p = Bounds(pane, root);
         var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        // The marker stroke fills the open tab, so the picture is of the tab under it.
+        ((ViewTab)tab).Mark.Opacity = 0;
+        root.UpdateLayout();
         bitmap.Render(root);
+        ((ViewTab)tab).Mark.Opacity = 1;
         int width = bitmap.PixelWidth;
         var pixels = new byte[width * bitmap.PixelHeight * 4];
         bitmap.CopyPixels(pixels, width * 4, 0);
-        // Right of the name and its stroke, and clear of the tab's cut edge.
-        double beside = Bounds(((ViewTab)tab).Mark, root).Right + 3;
+        // Right of the name, and clear of the tab's cut edge.
+        double beside = Bounds(((ViewTab)tab).Title, root).Right + 3;
         double Mean(int top, int bottom)
         {
             double sum = 0; int n = 0;

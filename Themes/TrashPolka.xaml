@@ -50,7 +50,7 @@
     <SolidColorBrush x:Key="RowAltBrush"         Color="#18FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="RowHoverBrush"       Color="#404040" po:Freeze="True"/>
     <SolidColorBrush x:Key="RowSelectedBrush"    Color="#4A1218" po:Freeze="True"/>
-    <SolidColorBrush x:Key="SelectionBg"         Color="#D7263D" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#D7263D" Offset="0"/><GradientStop Color="#B92134" Offset="1"/></LinearGradientBrush>
     <SolidColorBrush x:Key="SelectionFg"         Color="#FFFFFF" po:Freeze="True"/>
     <!-- A selected table row is the accent's dark shade (RowSelectedBrush), so its text is the light text color in
          every accent: the accent itself read teal on teal, and SelectionFg is dark on most accents for the bright

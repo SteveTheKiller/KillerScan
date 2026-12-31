@@ -57,6 +57,38 @@ namespace KillerScan.Controls
         internal const double Hang = 4;
         /// <summary>What stays free between the marker stroke and the tab's edges.</summary>
         internal const double Clear = 2;
+        /// <summary>What a stroke that fills the tab leaves free all round.</summary>
+        internal const double Free = 3;
+
+        /// <summary>The room for such a stroke, clockwise from the top left as it is seen in <paramref name="corners"/>' own units.</summary>
+        internal static Point[] Room(Point[] corners) => Inside(new[]
+        {
+            corners.OrderBy(p => p.X + p.Y).First(), corners.OrderByDescending(p => p.X - p.Y).First(),
+            corners.OrderByDescending(p => p.X + p.Y).First(), corners.OrderBy(p => p.X - p.Y).First(),
+        }, Free);
+
+        /// <summary>The same four edges moved inward by this much, for a line of one thickness all round.</summary>
+        internal static Point[] Inside(Point[] corners, double by)
+        {
+            var moved = new Point[4];
+            for (int i = 0; i < 4; i++)
+            {
+                Vector before = corners[i] - corners[(i + 3) % 4], after = corners[(i + 1) % 4] - corners[i];
+                before /= before.Length;   // not Normalize, which changes nothing on Linux: it returns another one there
+                after /= after.Length;
+                Vector one = new(-before.Y, before.X), other = new(-after.Y, after.X);
+                moved[i] = corners[i] + (one + other) / (1 + one.X * other.X + one.Y * other.Y) * by;
+            }
+            return moved;
+        }
+
+        /// <summary>A place in a level box of this size, moved to the same place between four corners.</summary>
+        internal static Point Into(Point[] room, double wide, double high, double x, double y)
+        {
+            double along = x / wide, down = y / high;
+            Point top = room[0] + (room[1] - room[0]) * along, foot = room[3] + (room[2] - room[3]) * along;
+            return top + (foot - top) * down;
+        }
 
         // The first is the only one that reaches the top of the row at its start.
         private static readonly TabCut[] Cuts = { new(-3.5, 0, -2, 3), new(2, 4, 3.5, 1), new(-3, 1.5, -1, 4.2), new(3, 1, 1.5, 3.4), new(-1.5, 4, 3.8, 1) };

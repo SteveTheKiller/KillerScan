@@ -7,12 +7,9 @@ using System.Windows.Media;
 namespace KillerScan.Controls
 {
     /// <summary>
-    /// The DWM frame attributes any WindowStyle="None" window in the app needs: rounded corners and
+    /// The DWM frame attributes any WindowStyle="None" window in the app needs: square corners and
     /// a themed 1px border. Both are no-ops before Windows 11, which is why every call swallows its
     /// failure rather than guarding on a version.
-    ///
-    /// A window with square corners also gets no system drop shadow, so this is what makes a
-    /// borderless window look like a window at all.
     /// </summary>
     internal static class DwmChrome
     {
@@ -23,8 +20,6 @@ namespace KillerScan.Controls
         private const int DWMWA_BORDER_COLOR = 34;
 
         private const int DWMWCP_DONOTROUND = 1;
-        private const int DWMWCP_ROUND = 2;
-        private const int DWMWCP_ROUNDSMALL = 3;
         private static readonly DependencyProperty ThemeBorderRefreshProperty = DependencyProperty.RegisterAttached(
             "ThemeBorderRefresh", typeof(Action), typeof(DwmChrome), new PropertyMetadata(null));
 
@@ -52,8 +47,8 @@ namespace KillerScan.Controls
             };
         }
 
-        /// <summary>Gives a window Windows' small round corner, or squares it. A contrast theme keeps the large one. Square when maximized, so it sits flush
-        /// to the screen edges. Returns true when DWM accepted the preference, so a caller can tell
+        /// <summary>Squares a window's corners. <paramref name="rounded"/> says only whether the window floats: every corner is square.
+        /// Returns true when DWM accepted the preference, so a caller can tell
         /// whether the system draws the edge (Windows 11) or the window must draw its own; callers
         /// that do not care ignore the result.</summary>
         internal static bool SetRoundedCorners(Window w, bool rounded)
@@ -62,7 +57,7 @@ namespace KillerScan.Controls
             {
                 var hwnd = new WindowInteropHelper(w).Handle;
                 if (hwnd == IntPtr.Zero) return false;
-                int pref = !rounded ? DWMWCP_DONOTROUND : SystemParameters.HighContrast ? DWMWCP_ROUND : DWMWCP_ROUNDSMALL;
+                int pref = DWMWCP_DONOTROUND;
                 return DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int)) == 0;
             }
             catch { return false; /* pre-Win11: attribute unsupported */ }

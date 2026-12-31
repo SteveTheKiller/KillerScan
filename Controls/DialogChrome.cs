@@ -230,9 +230,8 @@ namespace KillerScan.Controls
         /// ConfirmDialog, FileDialog, About and the F1 overlay use, on the AboutClose* box and
         /// vertically centered in the caption band.
         ///
-        /// Only the GLYPH reddens on hover, never a filled red block: a filled block is the Windows
-        /// CAPTION treatment (ChromeCloseButton, the main window's own X) and reads wrong on a
-        /// window floating over the app. On a flat-caption theme (98SE) the same style draws the
+        /// Under the pointer its X is white on a small red piece. The main window's own X fills the window's
+        /// corner instead (ChromeCloseButton). On a flat-caption theme (98SE) the same style draws the
         /// Win98 caption X on its beveled face, from the AboutClose* tokens ThemeManager derives.
         ///
         /// PreviewMouseLeftButtonDown, NOT Click: the caption band under this handles ButtonDown to

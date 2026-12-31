@@ -310,10 +310,16 @@ namespace KillerFamily.Theming
     /// <summary>
     /// A stroke that lies behind something else, for a title whose own box is measured, such as a tab's. It is as wide as
     /// the title that comes after it in the same panel, at most as wide as its space, and its margin says how far it
-    /// reaches past the words.
+    /// reaches past the words. With <see cref="Fills"/> it fills the open tab it is in instead.
     /// </summary>
     public sealed class MarkerBack : FrameworkElement
     {
+        /// <summary>The stroke has the tab's size and not the name's. It lies over the tab's ink and grain and under everything else in
+        /// the tab, so it comes right after those two in the tab's panel. Its own box doesn't matter.</summary>
+        public static readonly DependencyProperty FillsProperty = DependencyProperty.Register(
+            nameof(Fills), typeof(bool), typeof(MarkerBack), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+        public bool Fills { get => (bool)GetValue(FillsProperty); set => SetValue(FillsProperty, value); }
+
         public static readonly DependencyProperty WordsProperty = DependencyProperty.Register(
             nameof(Words), typeof(string), typeof(MarkerBack), new FrameworkPropertyMetadata("", FrameworkPropertyMetadataOptions.AffectsRender));
         public string Words { get => (string)GetValue(WordsProperty); set => SetValue(WordsProperty, value); }
@@ -355,17 +361,32 @@ namespace KillerFamily.Theming
         protected override void OnRender(DrawingContext context)
         {
             (_wide, _high, _tab) = (Wide(), ActualHeight, KillerScan.Controls.CutTab.Around(this));
-            if (SystemParameters.HighContrast || !(Ink is SolidColorBrush ink) || ActualWidth < 24 || string.IsNullOrEmpty(Words)) return;
+            if (SystemParameters.HighContrast || !(Ink is SolidColorBrush ink) || string.IsNullOrEmpty(Words)) return;
+            if (Fills)
+            {
+                if (_tab == null) return;
+                Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
+                double wide = ((corners[1] - corners[0]).Length + (corners[2] - corners[3]).Length) / 2, high = ((corners[3] - corners[0]).Length + (corners[2] - corners[1]).Length) / 2;
+                if (wide < 28 || high < 6) return;
+                Draw(context, ink, MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+                return;
+            }
+            if (ActualWidth < 24) return;
             // In a cut tab it is as large as the tab has room for.
             var room = new Rect(0, 0, _wide, _high);
             if (_tab != null) room = KillerScan.Controls.CutTab.Fit(_tab, room, KillerScan.Controls.CutTab.Clear);
             if (room.Width < 20 || room.Height < 6) return;
+            Draw(context, ink, MarkerStroke.Behind(room.Width, room.Height, Words), (x, y) => new Point(room.X + x, room.Y + y));
+        }
+
+        private static void Draw(DrawingContext context, Brush ink, System.Collections.Generic.List<double[]> shapes, Func<double, double, Point> at)
+        {
             var pieces = new StreamGeometry { FillRule = FillRule.Nonzero };
             using (var pen = pieces.Open())
-                foreach (double[] p in MarkerStroke.Behind(room.Width, room.Height, Words))
+                foreach (double[] p in shapes)
                 {
-                    pen.BeginFigure(new Point(room.X + p[0], room.Y + p[1]), true, true);
-                    for (int k = 2; k < p.Length; k += 2) pen.LineTo(new Point(room.X + p[k], room.Y + p[k + 1]), false, false);
+                    pen.BeginFigure(at(p[0], p[1]), true, true);
+                    for (int k = 2; k < p.Length; k += 2) pen.LineTo(at(p[k], p[k + 1]), false, false);
                 }
             context.DrawGeometry(ink, null, pieces);
         }

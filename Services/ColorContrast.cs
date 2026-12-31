@@ -126,11 +126,12 @@ namespace KillerScan.Services
         /// accent is too light for white to show or white would make the words hard to read.</summary>
         internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey) => AccentHoverTint(theme, fillKey, textKey, HoverSteps);
 
-        /// <summary>The same with a step of one's own.</summary>
-        internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey, double steps)
+        /// <summary>The same with a step of one's own. With <paramref name="middle"/> the words only have to read on the middle of a
+        /// gradient, where they stand, so a deep fill gets lighter under the pointer instead of darker.</summary>
+        internal static Brush AccentHoverTint(System.Windows.ResourceDictionary theme, string fillKey, string textKey, double steps, bool middle = false)
         {
             Color[] fills = ColorsOf(theme[fillKey]);
-            Color text = (theme[textKey] as SolidColorBrush)?.Color ?? Colors.White;
+            Color text = (theme[textKey] as SolidColorBrush)?.Color ?? Colors.White, under = Middle(theme[fillKey]);
             Color best = Colors.White;
             double most = 0;
             foreach (Color tint in new[] { Colors.White, Colors.Black })
@@ -142,7 +143,7 @@ namespace KillerScan.Services
                     {
                         Color lit = Mix(fill, tint, part);
                         shown = Math.Min(shown, Math.Abs(Lightness(lit) - Lightness(fill)));
-                        readable &= Contrast(text, lit) >= Math.Min(4.5, Contrast(text, fill));
+                        readable &= middle ? Contrast(text, Mix(under, tint, part)) >= Math.Min(4.5, Contrast(text, under)) : Contrast(text, lit) >= Math.Min(4.5, Contrast(text, fill));
                     }
                     if (!readable) break;
                     if (shown > most) { most = shown; best = Color.FromArgb((byte)Math.Round(part * 255), tint.R, tint.G, tint.B); }
@@ -227,6 +228,28 @@ namespace KillerScan.Services
             return best;
         }
 
+        /// <summary>The red given, or the nearest one to it that has a contrast of 3 with each of these surfaces and carries a white
+        /// mark at 3. A brighter one is a stronger red before it is a paler one. Where no red does both, the one that shows best on the
+        /// surfaces and still carries the mark.</summary>
+        internal static Color CloseRed(Color red, Color[] surfaces)
+        {
+            double full = 255.0 / Math.Max(red.R, Math.Max(red.G, red.B)), most = 0;
+            Color best = red;
+            for (double off = 0; off <= 1; off += 0.02)
+                foreach (bool up in new[] { false, true })
+                {
+                    double by = up ? 1 + off : 1 - off / 2, strong = Math.Min(by, full);
+                    Color c = Color.FromRgb((byte)Math.Round(red.R * strong), (byte)Math.Round(red.G * strong), (byte)Math.Round(red.B * strong));
+                    if (by > full) c = Mix(c, Colors.White, by - full);
+                    if (Contrast(Colors.White, c) < 3) continue;
+                    double told = double.MaxValue;
+                    foreach (Color surface in surfaces) told = Math.Min(told, Contrast(c, surface));
+                    if (told >= 3) return c;
+                    if (told > most) { most = told; best = c; }
+                }
+            return best;
+        }
+
         /// <summary>A fill's color halfway down.</summary>
         internal static Color Middle(object? brush)
         {
@@ -302,7 +325,7 @@ namespace KillerScan.Services
             return Colors.White;
         }
 
-        private static Color Mix(Color a, Color b, double t) => Color.FromArgb(255,
+        internal static Color Mix(Color a, Color b, double t) => Color.FromArgb(255,
             (byte)Math.Round(a.R + (b.R - a.R) * t), (byte)Math.Round(a.G + (b.G - a.G) * t), (byte)Math.Round(a.B + (b.B - a.B) * t));
     }
 }

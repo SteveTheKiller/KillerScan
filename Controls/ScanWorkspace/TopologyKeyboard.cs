@@ -103,7 +103,7 @@ namespace KillerScan.Controls
         /// <summary>The card's four corners, clockwise from the top left, or null while it is a square card. The piece covers the
         /// whole box and reaches a little past it, so the box and its links stay as they are.</summary>
         internal Point[]? Piece(double width, double height) =>
-            _cut ? CutFace.Corners(_shape, width, height, false, false, grows: true) : null;
+            _cut ? CutFace.Corners(_shape, width, height, grows: true) : null;
 
         /// <summary>The strip along the foot of a cut card, 2 units high between its two slanted sides.</summary>
         internal static Point[] Foot(Point[] piece)

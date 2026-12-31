@@ -35,19 +35,22 @@ internal static class PlacesButtonTests
         Call("ShowSidebarSection", "locations");
         RealAppHost.Pump(700);
 
-        // The kit's filled button, both halves, square where they meet.
+        // The kit's filled button, both halves, cut as one piece with a slanted slit of even width. 98SE has two square halves.
         foreach (var theme in new[] { Theme.Dark, Theme.TrashPolka, Theme.SE98 })
         {
             AppDoors.Theme(window, theme);
             RealAppHost.Pump(400);
             object kit = Application.Current.FindResource("PrimaryButton");
             Check($"{theme}, the face", ReferenceEquals(add.Style, kit) && ReferenceEquals(arrow.Style, kit), "a half isn't the kit's filled button");
-            foreach (string part in new[] { "border", "tint", "ink", "edge" })
+            Check($"{theme}, square corners", Corner(add, "border") == new CornerRadius(0) && Corner(arrow, "border") == new CornerRadius(0),
+                $"New Place has {Corner(add, "border")}, the arrow {Corner(arrow, "border")}");
+            foreach (var (one, other) in new[] { (add, arrow), (Scan("ScanBtn"), Scan("ScanMenuButton")) })
             {
-                CornerRadius left = Corner(add, part), right = Corner(arrow, part);
-                bool square = left.TopRight == 0 && left.BottomRight == 0 && right.TopLeft == 0 && right.BottomLeft == 0;
-                bool round = theme == Theme.SE98 ? left.TopLeft == 0 && right.TopRight == 0 : left.TopLeft > 0 && right.TopRight > 0;
-                Check($"{theme}, corners of {part}", square && round, $"New Place has {left}, the arrow {right}");
+                CutFace left = (CutFace)one.Template.FindName("border", one), right = (CutFace)other.Template.FindName("border", other);
+                if (theme == Theme.SE98) { Check($"98SE, {one.Name}", !left.IsCut && !right.IsCut, "a half is cut"); continue; }
+                Point[] a = [.. left.Corners().Select(p => left.TranslatePoint(p, window))], b = [.. right.Corners().Select(p => right.TranslatePoint(p, window))];
+                double upper = b[0].X - a[1].X, lower = b[3].X - a[2].X, lean = Math.Abs(a[1].X - a[2].X);
+                Check($"{theme}, the slit of {one.Name}", Math.Abs(upper - lower) < 0.3 && upper is > 1.5 and < 4 && lean > 1, $"it is {upper:0.##} wide at the top and {lower:0.##} at the foot, and leans by {lean:0.##}");
             }
         }
         AppDoors.Theme(window, Theme.Dark);
@@ -156,6 +159,7 @@ internal static class PlacesButtonTests
         void Call(string name, params object[] with) => typeof(MainWindow).GetMethod(name, Any)!.Invoke(window, with);
         Rect Box(FrameworkElement e) => e.TransformToAncestor(window).TransformBounds(new Rect(e.RenderSize));
         static bool Near(double a, double b) => Math.Abs(a - b) <= 1.1;
+        Button Scan(string name) => AppDoors.Descendants(window).OfType<Button>().First(button => button.Name == name && button.IsVisible);
         static CornerRadius Corner(Button button, string part) => ((Border)button.Template.FindName(part, button)).CornerRadius;
         static Rect OnScreen(FrameworkElement e) => new(e.PointToScreen(new Point()), e.PointToScreen(new Point(e.ActualWidth, e.ActualHeight)));
         static bool Press(UIElement on, RoutedEvent routed, int time)

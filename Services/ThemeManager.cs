@@ -427,8 +427,8 @@ namespace KillerScan.Services
             // corners one at a time from first/last-tab state, so it needs the number rather than
             // a ready-made CornerRadius - and it had the numbers as literals, which is why the
             // panes kept three rounded corners on 98SE no matter what the markup said.
-            SetIfAbsent("PaneCornerRadiusValue", 2.0);
-            SetIfAbsent("BarCornerRadiusValue", 1.0);   // a bar in a pane lies inside the pane's line
+            SetIfAbsent("PaneCornerRadiusValue", 0.0);
+            SetIfAbsent("BarCornerRadiusValue", 0.0);
             // The pane card and tab-strip insets: 4 from the window edge, the family gutter (was 8).
             SetIfAbsent("PaneOuterMargin", new Thickness(0, -1, 4, 0));
             SetIfAbsent("TabBarMargin", new Thickness(0, 0, 4, 0));
@@ -571,7 +571,7 @@ namespace KillerScan.Services
             // 98SE replaces both with raised Win98 bevels.
             SetIfAbsent("SearchCardBorderThickness", new Thickness(1));
             SetIfAbsent("ModeButtonBorderThickness", new Thickness(1));
-            SetIfAbsent("ModeButtonCornerRadius", new CornerRadius(2));
+            SetIfAbsent("ModeButtonCornerRadius", new CornerRadius(0));
             // The title-bar search glyph; 98SE's 16px caption buttons need it at caption size.
             SetIfAbsent("CaptionSearchGlyphSize", 13.0);
             SetIfAbsent("CaptionSearchMargin", new Thickness(0));
@@ -767,7 +767,7 @@ namespace KillerScan.Services
             Mirror("StorageBarMargin", "MonitorInfoMargin");
             // The toolbar overflow popup's corner and shadow (FilePane.xaml). Defaults are the
             // literals the markup carried, so the ordinary themes are unchanged; 98SE squares it.
-            SetIfAbsent("OverflowCornerRadius", new CornerRadius(2));
+            SetIfAbsent("OverflowCornerRadius", new CornerRadius(0));
             SetIfAbsent("OverflowShadowOpacity", 0.5);
             SetIfAbsent("MonitorTileListMargin", new Thickness(8, 0, 4, 8));
             // The Performance cards' standard 8px: 4 around each card, so 8 between any two, and
@@ -942,7 +942,7 @@ namespace KillerScan.Services
             // A thin bar has square ends: a scrollbar's thumb, a slider's groove, a progress bar.
             SetIfAbsent("ScrollThumbRadius", new CornerRadius(0));
             SetIfAbsent("ThinBarCornerRadius", new CornerRadius(0));
-            SetIfAbsent("ChartCornerRadius", new CornerRadius(2));
+            SetIfAbsent("ChartCornerRadius", new CornerRadius(0));
             // The 45-degree cut across a tab's top corners. 0 = no chamfer, and
             // TabChamferConverter returns a null Clip for 0, so the twelve rounded themes are not
             // clipped at all. Only a flat theme states a value.
@@ -1202,10 +1202,15 @@ namespace KillerScan.Services
             // The title bar lost 3px at the bottom. The file name takes a 3px top margin, so it stays centered
             // where it was and only the toolbar moves up. The logo row's offset lives in TitleLogoTransform.
             SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));
-            // The open database's button (TitleNameButton): an outline 21px tall in the 29px bar, or on a flat
+            // The open database's button (TitleNameButton): a face 21px tall in the 29px bar, or on a flat
             // theme a raised caption button as tall as the others.
             SetIfAbsent("TitleNameInset", flatTitle ? new Thickness(8, 0, 0, 0) : new Thickness(8, 4, 0, 4));
             SetIfAbsent("TitleNameEdge", new Thickness(flatTitle ? 0 : 1));
+            // The half on its right (TitleSideButton), with the slit before it and a clear gap to the next button. On a flat
+            // theme it's a caption button like the others.
+            SetIfAbsent("TitleSideInset", flatTitle ? new Thickness(0) : new Thickness(2, 4, 0, 4));
+            SetIfAbsent("TitleSideWidth", flatTitle ? combined["CaptionButtonWidth"] : 32.0);
+            SetIfAbsent("TitleSideMargin", flatTitle ? combined["CaptionButtonMargin"] : new Thickness(0, 0, 6, 0));
             // The app (mono) slot: Killer Sans UI, the family UI face, over the Segoe stack. It is
             // completed here rather than in AppStyles.xaml so 98SE can state its own face; a font
             // picked in Fonts still overrides it from the top-level application dictionary.
@@ -1482,34 +1487,16 @@ namespace KillerScan.Services
                 if (!combined.Contains("TabIconMargin"))
                     combined["TabIconMargin"] = flat ? new Thickness(2, 0, 3, 0) : new Thickness(1, -1, 4, -1);
 
-                // A TAB is the panel radius on its TOP corners only - the bottom two are where it
-                // joins the pane and must stay square. Derived so it tracks PanelCornerRadius and
-                // squares off automatically on a flat theme rather than needing its own token.
-                // A rounded theme's tab is at least 8px, the corner KillerPDF's redesigned tabs
-                // settled on (#528), so the tab reads rounder than the panels below it.
+                // Every corner is square, in every theme: windows, panes, dialogs, menus and boxes. The numbers a theme's file
+                // or an app states don't count.
+                foreach (string corner in new[] { "WindowCornerRadius", "PanelCornerRadius", "MenuCornerRadius", "FlyoutCornerRadius", "ControlCornerRadius",
+                             "SmallCornerRadius", "PaneGrainCornerRadius", "AccentSwatchCornerRadius", "CaptionCloseCornerRadius", "DialogCloseCornerRadius" })
+                    combined[corner] = new CornerRadius(0);
+
+                // The open tab is known by this one (TabSurfaceBorder), and only a Windows contrast theme draws it round. The
+                // others cut the tab from paper.
                 if (!combined.Contains("TabCornerRadius"))
-                {
-                    double p = combined["PanelCornerRadius"] is CornerRadius pcr2 ? pcr2.TopLeft : 6.0;
-                    if (p > 0) p = Math.Max(p, 8.0);
-                    combined["TabCornerRadius"] = new CornerRadius(p, p, 0, 0);
-                }
-
-                // Menus, cards and dropdowns use their own copy of the panel radius. The workspace
-                // pane overrides PanelCornerRadius for its subtree to square the tab side, and a
-                // popup resolves resources through its placement target, so a card opened inside
-                // the pane came out with a square corner where it read the pane's key.
-                if (!combined.Contains("MenuCornerRadius"))
-                    combined["MenuCornerRadius"] = combined["PanelCornerRadius"] is CornerRadius mcr ? mcr : new CornerRadius(6);
-
-                // The close button's hover block follows the CARD's radius on its own corner and
-                // stays square on the three interior edges.
-                if (!combined.Contains("CaptionCloseCornerRadius"))
-                {
-                    // Windows' small round corner, which the window asks for (DwmChrome).
-                    if (!flat) combined["WindowCornerRadius"] = new CornerRadius(4);
-                    double tr = combined["WindowCornerRadius"] is CornerRadius wcr ? wcr.TopRight : 0.0;
-                    combined["CaptionCloseCornerRadius"] = new CornerRadius(0, tr, 0, 0);
-                }
+                    combined["TabCornerRadius"] = flat ? new CornerRadius(0) : new CornerRadius(8, 8, 0, 0);
             }
 
             // OutlineButton's hover fills with OutlineBtnBrush but used to put OnPrimaryBrush on
@@ -1638,8 +1625,6 @@ namespace KillerScan.Services
             // The words on a chip in a card that is on, where a cut chip has the selection's color, and on a menu row or a
             // tile under the pointer and pressed, whose fills are further off when they are cut.
             bool cut = combined["CutPaper"] is true;
-            // One corner for everything that isn't cut: a card or a box inside a pane has the pane's, whichever key it reads.
-            if (cut) combined["ControlCornerRadius"] = combined["SmallCornerRadius"] = combined["PanelCornerRadius"];
             object? WordsOn(string words, string fill) => cut && combined[words] is SolidColorBrush ink && combined[fill] is SolidColorBrush under
                 ? Frozen(ColorContrast.ReadableOn(ink.Color, under.Color, 4.5)) : combined[words];
             combined["ChipOnTextBrush"] = combined[cut ? "SelectionFg" : "MenuHoverTextBrush"];
@@ -1681,6 +1666,7 @@ namespace KillerScan.Services
             // black) still wins, since this only fills a gap.
             if (!combined.Contains("OutlineHoverTextBrush"))
                 combined["OutlineHoverTextBrush"] = combined["OnOutlineBtnBrush"];
+            if (combined["CaptionHoverTextBrush"] is null) combined["CaptionHoverTextBrush"] = combined["OnOutlineBtnBrush"];
 
             // About and Keyboard Shortcuts use the app's outer window surface verbatim. Assign
             // after every palette/accent merge so gradient brushes remain gradients.
@@ -1715,7 +1701,6 @@ namespace KillerScan.Services
             SetIfAbsent(d, "DialogFramePadding", new Thickness(0));
             SetIfAbsent(d, "DialogWindowFrameThickness", new Thickness(0));
             SetIfAbsent(d, "DialogWindowFramePadding", new Thickness(0));
-            SetIfAbsent(d, "DialogCloseCornerRadius", new CornerRadius(0, 2, 0, 0));
             SetIfAbsent(d, "DialogTitleMargin", flat ? d["TitleBarPadding"] : new Thickness(6, 0, 0, 0));
             SetIfAbsent(d, "OverlayFrameBleed", new Thickness(0));
             SetIfAbsent(d, "InputDialogTitleBrush", Clear());
@@ -1731,11 +1716,6 @@ namespace KillerScan.Services
             SetIfAbsent(d, "ComboButtonSize", 18.0);
             SetIfAbsent(d, "ComboButtonHeight", d["ComboButtonSize"]);
             Mirror(d, "ContentPaneBrush", "PaneBrush");
-            SetIfAbsent(d, "PaneGrainCornerRadius", new CornerRadius(flat ? 0 : 1));
-            // Accent swatches are round pills, and square where the small corners are (98SE).
-            SetIfAbsent(d, "AccentSwatchCornerRadius",
-                d.Contains("SmallCornerRadius") && d["SmallCornerRadius"] is CornerRadius small && small.TopLeft == 0
-                    ? new CornerRadius(0) : new CornerRadius(9));
             Mirror(d, "FilenameBrush", "MutedTextBrush");
             SetIfAbsent(d, "TitleSubtitleSize", 18.0);
             Mirror(d, "TreeLineBrush", "PaneBorderBrush");

@@ -83,7 +83,21 @@ internal static class MarkerStroke
     /// left and 8 on the right, and the body reaches the whole name.</summary>
     internal static List<double[]> Behind(double w, double h, string key) => Shapes(w, h, key, 0, 0, true);
 
-    private static List<double[]> Shapes(double w, double h, string key, double fray, double back, bool close = false)
+    /// <summary>The stroke that fills the open tab, for the room inside the tab's edges. The tab says how large it is, and the name
+    /// only which one. A wider tab gets a longer body between the same two ends, so it doesn't change its shape with every pixel
+    /// while a window is made wider, and a higher one gets more strands and not thicker ones.</summary>
+    internal static List<double[]> InTab(double w, double h, string key)
+    {
+        const double step = 90, end = 12;
+        double drawn = Math.Max(1, Math.Ceiling(w / step)) * step, less = drawn - w;
+        var shapes = Shapes(drawn, h, key, 0, 0, true, 16);
+        foreach (double[] p in shapes)
+            for (int i = 0; i < p.Length; i += 2)
+                p[i] = p[i] > drawn - end ? p[i] - less : p[i] > end ? end + (p[i] - end) * (w - 2 * end) / (drawn - 2 * end) : p[i];
+        return shapes;
+    }
+
+    private static List<double[]> Shapes(double w, double h, string key, double fray, double back, bool close = false, double strands = 9)
     {
         double[] v = Look(key);
         var r = Random(Hash("ends " + key));
@@ -109,7 +123,7 @@ internal static class MarkerStroke
         Add(body.ToArray());
 
         double Round(double x) => Math.Floor(x + .5);
-        double most = Math.Min(9 + Round(2 * fray), Math.Max(5, Round((h - 2 * top) / 2.1)));
+        double most = Math.Min(strands + Round(2 * fray),Math.Max(5, Round((h - 2 * top) / 2.1)));
         for (int a = 0; a < 2; a++)
         {
             int m = (int)Math.Max(4, Round(most * v[2 + a])), shape = (int)v[4 + a];

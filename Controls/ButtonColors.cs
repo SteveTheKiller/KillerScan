@@ -31,11 +31,12 @@ internal static class InkTheme
         // the line at the tab's foot goes.
         bool classic = theme["UseDialogCaption"] is true;
         theme["CutPaper"] = !classic;
+        theme["UncutVisibility"] = classic ? Visibility.Visible : Visibility.Hidden;   // what only shows where nothing is cut
         theme["TabFootLineBrush"] = classic ? theme["TabActiveRingBrush"] : Brushes.Transparent;
         TabStroke(theme, classic);
         NameStroke(theme, classic);
         if (ink) Ink(theme);
-        MainButton(theme);
+        MainButton(theme, classic);
         SecondaryButton.Finish(theme);
         DangerButton.Finish(theme);
         CutButtons.Finish(theme, classic);
@@ -64,21 +65,32 @@ internal static class InkTheme
         theme["HeadingMarkerTextBrush"] = new SolidColorBrush(ColorContrast.Contrast(bone, stroke.Color) >= 3 ? bone : charcoal);
     }
 
-    // The main button is its fill, with no edge. Trash Polka's buttons show their artwork, so there it is OutlineButton: see
-    // through with an outline in the accent, filling under the pointer.
-    private static void MainButton(ResourceDictionary theme)
+    // The main button has the selection's color and its gradient, with no edge. Trash Polka's buttons show their artwork, so there
+    // it is OutlineButton: see through with an outline in the accent, and it fills with that color under the pointer.
+    private static void MainButton(ResourceDictionary theme, bool classic)
     {
         bool artwork = theme["ThemeMotif"] is true;
+        // The outline button fills with that color under the pointer too. Minimize and maximize keep the accent.
+        theme["CaptionHoverTextBrush"] = theme["OutlineHoverTextBrush"];
+        if (!classic)
+        {
+            theme["OutlineHoverBrush"] = theme["SelectionBg"];
+            theme["OutlineHoverTextBrush"] = theme["SelectionFg"];
+        }
         if (artwork)
         {
             theme["PrimaryButtonFaceBrush"] = Brushes.Transparent;
             theme["PrimaryButtonTextBrush"] = theme["OutlineTextBrush"];
-            theme["PrimaryButtonHoverTintBrush"] = theme["OutlineHoverBrush"];
+            theme["PrimaryButtonHoverTintBrush"] = theme["SelectionBg"];
+        }
+        else if (!classic)
+        {
+            theme["PrimaryButtonFaceBrush"] = theme["SelectionBg"];
+            theme["PrimaryButtonTextBrush"] = theme["SelectionFg"];
         }
         theme["PrimaryButtonEdgeBrush"] = artwork ? theme["OutlineRestBrush"] : Brushes.Transparent;
         theme["PrimaryButtonPressTintBrush"] = theme[artwork ? "OutlinePressedFillBrush" : "AccentPressTintBrush"];
-        // The words of a toggle that is on, which has the same fill. OutlineHoverTextBrush isn't there yet.
-        theme["PrimaryButtonHoverTextBrush"] = theme[artwork ? "ToggleOnTextBrush" : "PrimaryButtonTextBrush"];
+        theme["PrimaryButtonHoverTextBrush"] = theme[artwork ? "SelectionFg" : "PrimaryButtonTextBrush"];
     }
 
     private static void Ink(ResourceDictionary theme)
@@ -106,7 +118,8 @@ internal static class SecondaryButton
 {
     // Steps of lightness (CIE L*, 0 is black and 100 is white). Middle is the gray of a dark theme.
     // Hover is seen at a glance, as on every button (CutButtons). Pressed is the way back in a dark theme, and further on in a light one.
-    private const double Middle = 62, Apart = 8.2, Hover = 14, Pressed = 7, Shade = 5.5;
+    // A light theme has less room between its surfaces and the words, so its gray is shaded less, and not at all while it is pressed.
+    private const double Middle = 62, Apart = 8.2, Hover = 14, Pressed = 7, Shade = 5.5, LightPressed = 6, LightShade = 3;
 
     // The file picker's list pane is not here: its buttons stand on the window below it.
     private static readonly string[] Surfaces =
@@ -132,18 +145,18 @@ internal static class SecondaryButton
         double[] under = Surfaces.SelectMany(key => ColorsOf(theme.Contains(key) ? theme[key] : null)).Select(ColorContrast.Lightness).ToArray();
         bool light = under.Min() > 50;
         // One gray for all accents of a theme, shaded from top to bottom where the accent button is.
-        double shade = ColorsOf(primary).Length > 1 ? Shade : 0;
+        double shade = ColorsOf(primary).Length > 1 ? light ? LightShade : Shade : 0;
         if (!theme.Contains("SecondaryGrayBrush"))
-            theme["SecondaryGrayBrush"] = Frozen(new SolidColorBrush(Gray(light ? under.Min() - Apart : Math.Max(Middle, under.Max() + Apart + shade))));
+            theme["SecondaryGrayBrush"] = Frozen(new SolidColorBrush(Gray(light ? under.Min() - Apart - shade : Math.Max(Middle, under.Max() + Apart + shade))));
         double gray = theme["SecondaryGrayBrush"] is SolidColorBrush { Color: var named } ? ColorContrast.Lightness(named) : Middle;
         Brush Face(double by) => shade == 0 ? Frozen(new SolidColorBrush(Gray(gray + by)))
             : Frozen(GradientPoint.Down(Gray(gray + by + shade), Gray(gray + by - shade)));
         theme["SecondaryFaceBrush"] = Face(0);
         theme["SecondaryHoverFaceBrush"] = Face(light ? -Hover : Hover);
-        double pressed = light ? Hover + Pressed : Pressed;
-        theme["SecondaryPressedFaceBrush"] = Face(-pressed);
-        var words = (theme["PrimaryButtonTextBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
-        theme["SecondaryTextBrush"] = Frozen(new SolidColorBrush(Darker(words, Gray(gray - pressed - shade))));
+        double pressed = light ? Hover + LightPressed : Pressed;
+        theme["SecondaryPressedFaceBrush"] = light ? Frozen(new SolidColorBrush(Gray(gray - pressed))) : Face(-pressed);
+        var words = (theme["OnPrimaryBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
+        theme["SecondaryTextBrush"] = Frozen(new SolidColorBrush(Darker(words, Gray(gray - pressed - (light ? 0 : shade)))));
         theme["SecondaryEdgeBrush"] = theme["SecondaryHoverEdgeBrush"] = Brushes.Transparent;
     }
 
@@ -156,7 +169,7 @@ internal static class SecondaryButton
         _ => Array.Empty<Color>(),
     };
 
-    // The accent button's own dark words, darker only as far as the pressed gray needs, so the two captions match.
+    // The words of an accent fill, darker only as far as the pressed gray needs.
     private static Color Darker(Color words, Color under)
     {
         if (ColorContrast.Luminance(words) > ColorContrast.Luminance(under)) return Colors.Black;
@@ -207,6 +220,10 @@ internal static class CutButtons
         bool artwork = theme["ThemeMotif"] is true;
         Same("IconButtonEdgeBrush", "ChipEdgeBrush");
         Same("IconButtonHoverEdgeBrush", "ChipHoverEdgeBrush");
+        // The open database's name in the title bar and the button beside it. A caption button on 98SE.
+        Same("TitleNameTextBrush", "CaptionGlyphBrush");
+        Same("TitleHoverTextBrush", "OutlineHoverTextBrush");
+        Same("TitlePressedTextBrush", "SelectionFg");
         if (classic || theme["TextBrush"] is not SolidColorBrush { Color: var text }) return;
 
         // The paper's edge under a button that is up: darker than the button on Light, lighter in the dark themes.
@@ -266,13 +283,18 @@ internal static class CutButtons
         // A button an app draws itself keeps the theme's words under the pointer, so its fill stops where they can still be read.
         Color plain = ColorContrast.Clear(gray, up, text, new[] { (gray, HardlyTold) });
 
-        // The outline button's accent fill, pressed: the shade nearest to the theme's own that is told and whose words can be read.
-        if ((theme["OutlineHoverTextBrush"] ?? theme["OnOutlineBtnBrush"]) is SolidColorBrush { Color: var ink } && theme["OutlinePressedFillBrush"] is SolidColorBrush { Color: var deep })
+        // The outline button's fill, pressed: a darker shade of it that is told and whose words can be read. Trash Polka's main
+        // button is one of those.
+        if (theme["SelectionFg"] is SolidColorBrush { Color: var picked })
         {
-            Color rest = ColorContrast.Middle(theme[artwork ? "BackgroundBrush" : "SecondaryFaceBrush"]);
-            theme["OutlinePressedFillBrush"] = Frozen(ColorContrast.Clear(deep, ColorContrast.Lightness(deep), ink, new[] { (rest, Told), (ColorContrast.Middle(theme["OutlineHoverBrush"]), Told) }));
+            // One without a face at rest stands right on the window or a pane.
+            var around = main.Append(ColorContrast.Middle(theme["SecondaryFaceBrush"])).Append(on).Select(c => (c, Told)).ToArray();
+            theme["OutlinePressedFillBrush"] = Frozen(ColorContrast.Clear(on, ColorContrast.Lightness(on) * 0.72, picked, around));
             if (artwork) Same("PrimaryButtonPressTintBrush", "OutlinePressedFillBrush");
         }
+        Same("TitleNameTextBrush", "TextBrush");
+        Same("TitleHoverTextBrush", "QuietHoverTextBrush");
+        Same("TitlePressedTextBrush", "ChipPressedTextBrush");
 
         // What is on: lighter under the pointer, darker pressed.
         theme["OnHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "SelectionBg", "SelectionFg", Told);
@@ -287,7 +309,7 @@ internal static class CutButtons
         Same("OutlineFaceBrush", "SecondaryFaceBrush");
         Same("OutlineTextBrush", "SecondaryTextBrush");
         theme["OutlineRestBrush"] = Brushes.Transparent;
-        theme["PrimaryButtonHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", Glance);
+        theme["PrimaryButtonHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", Glance, true);
         theme["PrimaryButtonPressTintBrush"] = ColorContrast.PressTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", theme["PrimaryButtonHoverTintBrush"], Told);
 
         Color Wash(string key) => theme[key] is SolidColorBrush { Color.A: 255 } wash ? wash.Color : theme["SurfaceHoverBrush"] is SolidColorBrush own ? own.Color : under[0];
@@ -335,12 +357,31 @@ internal static class DangerButton
             theme["DangerFillBrush"] = theme["DangerRed"] is SolidColorBrush own && ColorContrast.Contrast(Colors.White, own.Color) >= 4.5
                 ? own : Frozen(new SolidColorBrush(Red));
         Color red = theme["DangerFillBrush"] is SolidColorBrush named ? named.Color : Red;
-        // Shaded from top to bottom where the accent button is, and never lighter than the red itself, for the words' sake.
-        theme["DangerFillFaceBrush"] = theme["PrimaryButtonFaceBrush"] is GradientBrush
+        Close(theme);
+        // Shaded from top to bottom where the selection is, and never lighter than the red itself, for the words' sake.
+        theme["DangerFillFaceBrush"] = theme["UseDialogCaption"] is not true && theme["SelectionBg"] is GradientBrush
             ? Frozen(GradientPoint.Down(red, Darker(red, 0.8))) : theme["DangerFillBrush"];
         theme["DangerFillTextBrush"] = On(red);
         theme["DangerHoverTintBrush"] = Frozen(new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
         theme["DangerPressTintBrush"] = Frozen(new SolidColorBrush(Color.FromArgb(0x66, 0, 0, 0)));
+    }
+
+    // What a close button can stand on.
+    private static readonly string[] Surfaces =
+        { "BackgroundBrush", "TitleBarBrush", "SurfaceBrush", "PaneBrush", "ContentPaneBrush", "MenuBackgroundBrush" };
+
+    // The X that closes: red at rest on a card, a dialog and a tab, and white on a red piece under the pointer. The window's own
+    // has the same red. It is one red for a theme, picked so that it stands out from everything it can lie on.
+    private static void Close(ResourceDictionary theme)
+    {
+        bool classic = theme["UseDialogCaption"] is true;
+        theme["CloseMarkBrush"] = theme[classic ? "MutedTextBrush" : "DangerRed"];
+        if (classic) return;
+        theme["AboutCloseFg"] = theme["DangerRed"];
+        Color red = ColorContrast.CloseRed(Color.FromRgb(0xC4, 0x2B, 0x1C),
+            Surfaces.SelectMany(key => ColorContrast.ColorsOf(theme.Contains(key) ? theme[key] : null)).Where(c => c.A == 255).ToArray());
+        theme["CloseRedBrush"] = theme["CaptionCloseHoverBrush"] = Frozen(new SolidColorBrush(red));
+        theme["CloseRedPressedBrush"] = Frozen(new SolidColorBrush(Darker(red, 0.72)));
     }
 
     /// <summary>Makes a button the red one. The styles read their brushes by key, so the button's own resources answer those

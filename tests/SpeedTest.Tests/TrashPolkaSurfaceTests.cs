@@ -190,7 +190,11 @@ internal static class TrashPolkaSurfaceTests
 
     private static void CheckPane(FrameworkElement pane, FrameworkElement? tab, string name)
     {
+        // The marker stroke fills the open tab and covers its ink, so the two pictures are of the tab under it.
+        var stroke = tab is null ? null : AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Single();
+        if (stroke != null) stroke.Opacity = 0;
         var (on, off) = RenderBoth(_window, name);
+        if (stroke != null) stroke.Opacity = 1;
         Captures[name] = (on, off);
         var bounds = Bounds(pane);
         var inner = Inset(bounds, 16);
@@ -211,8 +215,6 @@ internal static class TrashPolkaSurfaceTests
         Cards = !name.StartsWith("watch") ? [] : AppDoors.Descendants(_window).OfType<Border>()
             .Where(b => b.IsVisible && b.Width == 264 && ThemeMotif.GetPart(b) == MotifPart.Popup)
             .Select(Bounds).ToList();
-        // The stroke behind the open tab's name is paint over the page, so there is no ink to compare on it either.
-        Cards.AddRange(AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Where(m => m.IsVisible).Select(Bounds));
         Frames[name] = new Frame(Pixels(on), Pixels(off), on.PixelWidth, tabBounds, AccentBounds(tab), Cards.ToList(),
             OnHeader: top && (string)tab.Tag is "scan" or "services");
         if (top)

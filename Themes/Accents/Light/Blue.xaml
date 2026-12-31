@@ -8,7 +8,7 @@
     <SolidColorBrush x:Key="OutlineHoverFillBaseBrush" Color="#5CC4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="OutlinePressedBrush" Color="#5CC4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="RowSelectedBrush" Color="#5CC4FF" po:Freeze="True"/>
-    <SolidColorBrush x:Key="SelectionBg" Color="#5CC4FF" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#5CC4FF" Offset="0"/><GradientStop Color="#4FA9DB" Offset="1"/></LinearGradientBrush>
     <SolidColorBrush x:Key="CheckBoxCheckedBackgroundBrush" Color="#5CC4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextSelectionBrush" Color="#5CC4FF" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryBrush" Color="#24231C" po:Freeze="True"/>

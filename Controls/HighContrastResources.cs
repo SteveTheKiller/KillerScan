@@ -185,8 +185,10 @@ namespace KillerFamily.Accessibility
             Brushes(System.Windows.Media.Brushes.Transparent, "CaptionButtonBrush", "PrimaryButtonEdgeBrush");
             // Straight tabs and buttons, and the open tab has its line instead of a stroke behind its name.
             d["CutPaper"] = false;
+            d["UncutVisibility"] = Visibility.Visible;
             Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush");
-            Brushes(windowTextBrush, "TabMarkerTextBrush", "BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush",
+            Brushes(highlightTextBrush, "TitleHoverTextBrush", "TitlePressedTextBrush");
+            Brushes(windowTextBrush, "TitleNameTextBrush", "CloseMarkBrush", "TabMarkerTextBrush","BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush",
                 "MenuRowHoverTextBrush", "MenuRowPressedTextBrush");
             Brushes(windowBrush, "BareFaceBrush");
             d["ComboRowMargin"] = new Thickness(0);

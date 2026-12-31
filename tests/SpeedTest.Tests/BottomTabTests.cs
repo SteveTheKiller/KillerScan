@@ -61,7 +61,12 @@ internal static class BottomTabTests
         var strip = (Panel)typeof(MainWindow).GetField("_viewTabStrip", Any)!.GetValue(window)!;
         var tab = strip.Children.OfType<FrameworkElement>().Single(t => (string)t.Tag == view);
         Rect at = tab.TransformToAncestor(window).TransformBounds(new Rect(tab.RenderSize));
-        var grid = AppDoors.Descendants(window).OfType<DataGrid>().Where(g => g.IsVisible).OrderByDescending(g => g.ActualHeight).First();
+        // The marker stroke fills the open tab, so the tab's own surface is read from a picture without it.
+        var stroke = AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Single();
+        stroke.Opacity = 0;
+        BitmapSource bare = RealAppHost.Capture(window);
+        stroke.Opacity = 1;
+        var grid =AppDoors.Descendants(window).OfType<DataGrid>().Where(g => g.IsVisible).OrderByDescending(g => g.ActualHeight).First();
         var scroller = AppDoors.Descendants(grid).OfType<ScrollViewer>().First();
         if (scroller.ScrollableHeight < 1) wrong.Add(where + ": the list has to scroll for this check.");
 
@@ -73,7 +78,7 @@ internal static class BottomTabTests
 
         // The tab between its icon and its name, from the join to just inside its foot.
         var clear = new Rect(at.Left + 38 * size, at.Top + 2, 16 * size, at.Height - 7 * size);
-        double face = Mean(shot, new Rect(clear.Left, clear.Top + 4 * size, clear.Width, clear.Height - 4 * size));   // below the accent line
+        double face = Mean(bare, new Rect(clear.Left, clear.Top + 4 * size, clear.Width, clear.Height - 4 * size));   // below the accent line
         double apart = page.Min(p => Math.Abs(p - face));
         Console.WriteLine($"{where}: tab {face:0.0}, rows {string.Join(" and ", page.Select(p => p.ToString("0.0")))}.");
         // Film grain alone moves it by two or so.
@@ -82,11 +87,10 @@ internal static class BottomTabTests
         double[] glow = AccentRows(shot, at.Left + at.Width * 0.3, 12, at);
         if (theme == Theme.Dark) CheckAccent(window, shot, tab, glow.Take(3), where, wrong);
 
-        // Every line of the tab is as bright as the rest of it, but for the stroke. A seam or a fade down the face isn't.
+        // Every line of the tab is as bright as the rest of it. A seam or a fade down the face isn't.
         for (int y = (int)Math.Ceiling(clear.Top); y < (int)clear.Bottom; y++)
         {
-            if (glow[Math.Min(glow.Length - 1, y - (int)Math.Round(at.Top))] > 8) continue;
-            double line = Mean(shot, new Rect(at.Left + 34 * size, y, at.Width * 0.5 - 70 * size, 1));
+            double line = Mean(bare,new Rect(at.Left + 34 * size, y, at.Width * 0.5 - 70 * size, 1));
             if (Math.Abs(line - face) > 9) { wrong.Add($"{where}: a line {y - at.Top:0} px under the join is {line:0.0} on a face of {face:0.0}"); break; }
         }
 
@@ -99,15 +103,20 @@ internal static class BottomTabTests
         if (foot > 160) wrong.Add($"{where}: the open tab has no frame at its foot");
     }
 
-    /// <summary>The open tab's name stands on a stroke in the accent, and no line crosses the place where the tab meets its page.</summary>
+    /// <summary>A stroke in the accent fills the open tab, and no line crosses the place where the tab meets its page.</summary>
     private static void CheckAccent(MainWindow window, BitmapSource shot, FrameworkElement tab, IEnumerable<double> join, string where, List<string> wrong)
     {
         var mark = AppDoors.Descendants(tab).OfType<KillerFamily.Theming.MarkerBack>().Single();
-        // Left of the first letter, where there is nothing but the stroke.
-        double[] ink = AccentRows(shot, mark.TranslatePoint(new Point(3, 0), window).X, 4, mark.TransformToAncestor(window).TransformBounds(new Rect(mark.RenderSize)));
-        double stroke = ink.Skip(ink.Length / 4).Take(ink.Length / 2).Average(), line = join.Max();
+        // Between the icon and the name and near the tab's right end, where there is nothing but the stroke.
+        Rect at = tab.TransformToAncestor(window).TransformBounds(new Rect(tab.RenderSize));
+        double stroke = new[] { at.Left + at.Width * 0.22, at.Right - at.Width * 0.15 }.Min(x =>
+        {
+            double[] ink = AccentRows(shot, x, 4, at);
+            return ink.Skip(ink.Length / 3).Take(ink.Length / 3).Average();
+        });
+        double line = join.Max();
         Console.WriteLine($"{where}: the stroke is {stroke:0} orange, the join {line:0}.");
-        if (!mark.IsVisible || stroke < 40) wrong.Add($"{where}: the open tab's name has no stroke behind it ({stroke:0})");
+        if (!mark.IsVisible || stroke < 40) wrong.Add($"{where}: the open tab isn't filled by its stroke ({stroke:0})");
         if (line > 12) wrong.Add($"{where}: a line in the accent crosses the join ({line:0})");
     }
 

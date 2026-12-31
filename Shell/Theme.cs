@@ -6,7 +6,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
 using KillerScan.Controls;
 using KillerScan.Services;
 
@@ -499,12 +498,11 @@ namespace KillerScan.Shell
             MaximizeGlyph.Text = ((char)(WindowState == WindowState.Maximized ? 0xE923 : 0xE922)).ToString();
         }
 
-        // KillerShell's accent pills: AccentDot borders (AccentSwatchCornerRadius) stretched down
-        // the strip. They were ThemeSwatch buttons, whose template is an Ellipse, so stretching
-        // them drew tall ovals instead of the family's pills.
+        // The accent swatches are pieces of paper stretched down the strip, each with a cut of its own
+        // (WireAccentStripHover), as in the kit's theme picker.
         private void AccentStripDot_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            if (sender is Border b && b.Tag is string name && Enum.TryParse<Accent>(name, out var accent))
+            if (sender is CutFace swatch && swatch.Tag is string name && Enum.TryParse<Accent>(name, out var accent))
             {
                 CrossFade(() =>
                 {
@@ -619,7 +617,7 @@ namespace KillerScan.Shell
         // 7 gap from the divider, the 26px pill, its 2px right margin: no slack, so the pill's
         // right edge lands 8px inside the card (the content's 5 plus the 1px border).
         private const double AccentStripWidth = 35;
-        private Border[] StripDots =>
+        private CutFace[] StripDots =>
             [AccentStripDot0, AccentStripDot1, AccentStripDot2, AccentStripDot3, AccentStripDot4, AccentStripDot5, AccentStripDot6, AccentStripDot7];
 
         // Each pill shows its accent the way a selection does: the palette's own SelectionBg
@@ -656,8 +654,11 @@ namespace KillerScan.Shell
         {
             if (_stripHoverWired) return;
             _stripHoverWired = true;
+            int place = 0;
             foreach (var dot in StripDots)
             {
+                CutTab.SetPlace(dot, place++);
+                dot.SetResourceReference(Border.CornerRadiusProperty, "AccentSwatchCornerRadius");
                 dot.RenderTransformOrigin = Services.GradientPoint.At(0.5, 0.5);
                 dot.RenderTransform = new ScaleTransform();
                 dot.MouseEnter += (_, _) => RingAccentStrip();
@@ -697,10 +698,6 @@ namespace KillerScan.Shell
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
                         new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(Anim.HoverMs)));
                 }
-                dot.Effect = pop
-                    ? new DropShadowEffect
-                    { Color = Colors.Black, BlurRadius = 4, ShadowDepth = 1, Opacity = 0.25 }
-                    : null;
             }
         }
 

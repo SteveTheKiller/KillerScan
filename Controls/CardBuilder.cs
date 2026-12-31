@@ -1635,9 +1635,7 @@ namespace KillerFamily.Controls
                 on = on || ReferenceEquals(cursor, done);
                 if (on == doneHot) return;
                 doneHot = on;
-                // Only the glyph's color: the style's own Foreground comes back when the hover ends.
-                if (on) done.SetResourceReference(Control.ForegroundProperty, "AboutCloseHoverFg");
-                else done.ClearValue(Control.ForegroundProperty);
+                done.Tag = on ? "hot" : null;   // the style's own hover
             }
             bool Over(MouseEventArgs e, FrameworkElement el)
             {
@@ -2086,10 +2084,8 @@ namespace KillerFamily.Controls
             return b;
         }
 
-        // The family's small-window close X (OverlayCloseButton with the AboutClose glyph, as the dialogs and About use):
-        // the glyph alone reddens on hover, never a filled red block, which is the main window's caption treatment and
-        // read wrong on a drawer floating over the app. The card drives the hover itself while it
-        // holds the mouse (HotDone).
+        // The family's small-window close X (OverlayCloseButton with the AboutClose glyph, as the dialogs and About use).
+        // The card drives the hover itself while it holds the mouse (HotDone).
         internal static Button CloseButton(string tip)
         {
             var b = new Button { ToolTip = tip, Width = 22, Height = 22, Padding = new Thickness(0), Focusable = true };

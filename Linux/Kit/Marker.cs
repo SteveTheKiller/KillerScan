@@ -299,7 +299,12 @@ public sealed class MarkerBack : Avalonia.Controls.Control
     public static readonly Avalonia.StyledProperty<object?> InkProperty = Avalonia.AvaloniaProperty.Register<MarkerBack, object?>(nameof(Ink));
     public object? Ink { get => GetValue(InkProperty); set => SetValue(InkProperty, value); }
 
-    static MarkerBack() => AffectsRender<MarkerBack>(WordsProperty, InkProperty);
+    /// <summary>The stroke has the tab's size and not the name's. It lies over the tab's ink and grain and under everything else in
+    /// the tab, so it comes right after those two in the tab's panel. Its own box doesn't matter.</summary>
+    public static readonly Avalonia.StyledProperty<bool> FillsProperty = Avalonia.AvaloniaProperty.Register<MarkerBack, bool>(nameof(Fills));
+    public bool Fills { get => GetValue(FillsProperty); set => SetValue(FillsProperty, value); }
+
+    static MarkerBack() => AffectsRender<MarkerBack>(WordsProperty, InkProperty, FillsProperty);
 
     public MarkerBack()
     {
@@ -335,19 +340,35 @@ public sealed class MarkerBack : Avalonia.Controls.Control
     public override void Render(Avalonia.Media.DrawingContext context)
     {
         (_wide, _high, _tab) = (Wide(), Bounds.Height, KillerScan.Controls.CutTab.Around(this));
-        if (System.Windows.SystemParameters.HighContrast || Ink is not Avalonia.Media.ISolidColorBrush ink || Bounds.Width < 24 || Words is not { Length: > 0 } words) return;
+        if (System.Windows.SystemParameters.HighContrast || Ink is not Avalonia.Media.ISolidColorBrush ink || Words is not { Length: > 0 } words) return;
+        if (Fills)
+        {
+            if (_tab == null) return;
+            Avalonia.Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
+            double Far(int a, int b) => Avalonia.Point.Distance(corners[a], corners[b]);
+            double wide = (Far(0, 1) + Far(3, 2)) / 2, high = (Far(0, 3) + Far(1, 2)) / 2;
+            if (wide < 28 || high < 6) return;
+            Draw(context, ink, MarkerStroke.InTab(wide, high, words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+            return;
+        }
+        if (Bounds.Width < 24) return;
         // In a cut tab it is as large as the tab has room for.
         var room = new Avalonia.Rect(0, 0, _wide, _high);
         if (_tab != null) room = KillerScan.Controls.CutTab.Fit(_tab, room, KillerScan.Controls.CutTab.Clear);
         if (room.Width < 20 || room.Height < 6) return;
+        Draw(context, ink, MarkerStroke.Behind(room.Width, room.Height, words), (x, y) => new Avalonia.Point(room.X + x, room.Y + y));
+    }
+
+    private static void Draw(Avalonia.Media.DrawingContext context, Avalonia.Media.IBrush ink, List<double[]> shapes, Func<double, double, Avalonia.Point> at)
+    {
         var pieces = new Avalonia.Media.StreamGeometry();
         using (var pen = pieces.Open())
         {
             pen.SetFillRule(Avalonia.Media.FillRule.NonZero);
-            foreach (double[] p in MarkerStroke.Behind(room.Width, room.Height, words))
+            foreach (double[] p in shapes)
             {
-                pen.BeginFigure(new Avalonia.Point(room.X + p[0], room.Y + p[1]), true);
-                for (int k = 2; k < p.Length; k += 2) pen.LineTo(new Avalonia.Point(room.X + p[k], room.Y + p[k + 1]));
+                pen.BeginFigure(at(p[0], p[1]), true);
+                for (int k = 2; k < p.Length; k += 2) pen.LineTo(at(p[k], p[k + 1]));
                 pen.EndFigure(true);
             }
         }

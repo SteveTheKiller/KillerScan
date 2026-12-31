@@ -1800,7 +1800,7 @@
                          ordinary theme, so nothing changes there. -->
                     <Grid>
                     <kui:CutFace x:Name="bd" Background="Transparent"
-                            CornerRadius="3"
+                            CornerRadius="{DynamicResource SmallCornerRadius}"
                             Margin="-8,0,2,0"/>
                     <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
                         <!-- DockPanel (not a horizontal StackPanel) so the content fills the row
@@ -1886,7 +1886,7 @@
                 <ControlTemplate TargetType="CheckBox">
                     <Grid>
                     <kui:CutFace x:Name="bd" Background="Transparent"
-                            CornerRadius="3"
+                            CornerRadius="{DynamicResource SmallCornerRadius}"
                             Margin="-8,0,2,0"/>
                     <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
                         <DockPanel LastChildFill="True" Background="Transparent">
@@ -2463,10 +2463,10 @@
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource CaptionHoverTextBrush}"/></Trigger>
                         <!-- Snap layouts put the maximize button in the non-client area, where WPF
                              sees no mouse, so SnapLayouts reports the hover itself. -->
-                        <Trigger Property="snap:SnapLayouts.IsHovered" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/></Trigger>
+                        <Trigger Property="snap:SnapLayouts.IsHovered" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource CaptionHoverTextBrush}"/></Trigger>
                         <!-- Pressed takes the selection pair like every other button, so the glyph
                              keeps its contrast on the fill in every theme. -->
                         <Trigger Property="IsPressed" Value="True">
@@ -2485,13 +2485,16 @@
         </Setter>
     </Style>
 
-    <!-- The open database in the title bar: its icon and its name in one button with one outline, one hover and
-         one press, so the two read as one thing and apart from the tabs beside them. The outline stands clear
-         of the bar's top and foot. A flat theme draws it as one raised caption button. -->
+    <!-- The open database in the title bar: its icon and its name in one button with one face, one hover and
+         one press, so the two read as one thing and apart from the tabs beside them. The face stands clear
+         of the bar's top and foot. A flat theme draws it as one raised caption button.
+         TitleSideButton right after it in the same panel is the other half of one split button. Hidden, it leaves
+         the first one as a whole piece. -->
     <Style x:Key="TitleNameButton" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
+        <Setter Property="kui:CutFace.Split" Value="title"/>
         <Setter Property="Background" Value="{DynamicResource CaptionButtonBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource CaptionGlyphBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TitleNameTextBrush}"/>
         <Setter Property="Height" Value="{DynamicResource CaptionButtonHeight}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
@@ -2499,12 +2502,12 @@
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
                         <Grid Margin="{DynamicResource TitleNameInset}">
-                            <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CutFill="{DynamicResource QuietFaceBrush}" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
                             <kui:RetroCaptionFace x:Name="face" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
                                                   Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
-                            <!-- The footer dividers' color and strength: the pane edge color vanishes on some theme's bar. -->
-                            <kui:CutFace IsHitTestVisible="False" Opacity="0.4" NoLine="True" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            <!-- The outline of a Windows contrast theme, in the footer dividers' color and strength. A cut piece has none. -->
+                            <Border IsHitTestVisible="False" Opacity="0.4" Visibility="{DynamicResource UncutVisibility}"
                                     BorderBrush="{DynamicResource TextFooter}" BorderThickness="{DynamicResource TitleNameEdge}"/>
                             <ContentPresenter Margin="7,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
@@ -2512,11 +2515,15 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource OutlineHoverTextBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TitleHoverTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietPressedFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TitlePressedTextBrush}"/>
                             <Setter TargetName="face" Property="IsSunken" Value="True"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -2525,8 +2532,45 @@
         </Setter>
     </Style>
 
-    <!-- Main-window close button: the WHOLE button fills danger red with a white glyph on
-         hover, like KillerPDF's. The dialog close X's keep the glyph-only treatment. -->
+    <!-- The half beside the open database's name, such as sync: ChromeButton on a flat theme and in a Windows contrast theme. -->
+    <Style x:Key="TitleSideButton" TargetType="Button" BasedOn="{StaticResource ChromeButton}">
+        <Setter Property="kui:CutFace.Split" Value="title"/>
+        <Setter Property="Foreground" Value="{DynamicResource TitleNameTextBrush}"/>
+        <Setter Property="Width" Value="{DynamicResource TitleSideWidth}"/>
+        <Setter Property="Margin" Value="{DynamicResource TitleSideMargin}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Grid Margin="{DynamicResource TitleSideInset}">
+                            <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CutFill="{DynamicResource QuietFaceBrush}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
+                            <kui:RetroCaptionFace x:Name="face" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
+                                                  Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TitleHoverTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource QuietPressedFaceBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TitlePressedTextBrush}"/>
+                            <Setter TargetName="face" Property="IsSunken" Value="True"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Main-window close button: danger red with a white glyph on hover. The red piece lies flush in the window's corner and
+         slants on its other two sides (CutFace.InCorner). A small window's X has a small red piece of its own (OverlayCloseButton). -->
     <!-- Inherits geometry and the bevel from ChromeButton; only the corner and the hover differ.
          On a flat theme it is a beveled gray button with a black glyph and NO hover fill, which
          is how Win98 drew it - it reacted to being pressed, not hovered. -->
@@ -2537,14 +2581,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <!-- The corner follows the WINDOW's radius: this button sits IN the
-                             top-right corner, so a square red fill runs past the curve and the
-                             DWM slices the overhang off, leaving a chewed edge on hover. Squares
-                             itself on a flat theme, where the window is square too. -->
-                        <Border x:Name="Bd" Background="{DynamicResource CaptionButtonBrush}"
-                                CornerRadius="{DynamicResource CaptionCloseCornerRadius}" Visibility="{DynamicResource CaptionFontGlyphVisibility}">
+                        <!-- What can be clicked is the whole box, right into the window's corner. -->
+                        <kui:CutFace x:Name="Bd" InCorner="True" Background="{DynamicResource CaptionButtonBrush}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
+                        <Grid Visibility="{DynamicResource CaptionFontGlyphVisibility}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
+                        </Grid>
                         <!-- 98SE's button with its pixel X. -->
                         <kui:RetroCaptionFace x:Name="face" IsClose="True" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
                                               Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
@@ -2556,8 +2597,9 @@
                         </Trigger>
                         <!-- PRESSED: the bevel inverts, so the button visibly sinks. That is the
                              only feedback a Win98 caption button ever gave - it had no hover
-                             state at all. Only 98SE shows this face. -->
+                             state at all. Only 98SE shows this face. A cut one is a darker red. -->
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedPressedBrush}"/>
                             <Setter TargetName="face" Property="IsSunken" Value="True"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -2607,11 +2649,10 @@
     </Style>
 
     <!-- Close X for the About card and the Shortcuts card. Theme-split entirely through tokens
-         (AboutClose* in ThemeManager): on every ordinary theme it renders the ORIGINAL treatment
-         - a bare muted U+2715 that reddens on hover, no fill - and on 98SE it is a real Win98
-         caption button: gray beveled face, black bold E8BB, sinks on press, no hover state.
-         ChromeCloseButton was tried here first and dragged the main window's red hover fill and
-         glyph onto the cards, which read wrong on the ordinary themes. -->
+         (AboutClose* in ThemeManager): a thin red X that CutFace draws, white on a small red piece under
+         the pointer, which lifts, and on a darker one while it is pressed. On 98SE it is a real Win98
+         caption button: gray beveled face, black bold E8BB, sinks on press, no hover state. A Windows
+         contrast theme has the bare glyph. -->
     <Style x:Key="OverlayCloseButton" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -2624,22 +2665,38 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid>
+                    <Grid Background="Transparent">
                         <Border Background="{DynamicResource CaptionButtonBrush}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
-                        <TextBlock kl:GlyphInk.Center="True" Text="{TemplateBinding Content}"
-                                   FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"
-                                   FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}"
-                                   TextOptions.TextFormattingMode="Ideal" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
+                        <kui:CutFace x:Name="Bd" MaxWidth="17" MaxHeight="17" Cross="{TemplateBinding Foreground}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
+                        <Grid Visibility="{DynamicResource UncutVisibility}">
+                            <TextBlock kl:GlyphInk.Center="True" Text="{TemplateBinding Content}"
+                                       FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}"
+                                       TextOptions.TextFormattingMode="Ideal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
+                        </Grid>
                         <!-- The same button and pixel X as ChromeCloseButton on a flat theme. -->
                         <kui:RetroCaptionFace x:Name="face" IsClose="True" Background="{DynamicResource CaptionButtonBrush}" BorderBrush="{TemplateBinding Foreground}"
                                               Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <!-- A card that holds the mouse says itself that the pointer or its keyboard cursor is here (CardBuilder). -->
+                        <Trigger Property="Tag" Value="hot">
+                            <Setter Property="Foreground" Value="{DynamicResource AboutCloseHoverFg}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedBrush}"/>
+                            <Setter TargetName="Bd" Property="Cross" Value="{DynamicResource CaptionCloseHoverFgBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource AboutCloseHoverFg}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedBrush}"/>
+                            <Setter TargetName="Bd" Property="Cross" Value="{DynamicResource CaptionCloseHoverFgBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedPressedBrush}"/>
+                            <Setter TargetName="Bd" Property="Cross" Value="{DynamicResource CaptionCloseHoverFgBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                             <Setter TargetName="face" Property="IsSunken" Value="True"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -4171,13 +4228,13 @@
         </Setter>
     </Style>
 
-    <!-- Card / overlay close X. Only the GLYPH reddens on hover - never a filled red block, which
-         is the Windows caption treatment and wrong on a card floating over the app. Same rule
-         ChromeCloseButton follows for the caption X. Content is MDL2 E711, not a literal cross. -->
+    <!-- Card / overlay close X, the same as OverlayCloseButton's: a thin red X, white on a small red piece under the pointer.
+         The content is for 98SE and a Windows contrast theme, where only the glyph reddens: MDL2 E711, not a literal cross.
+         On an open tab's stroke the button's Foreground is TabMarkerTextBrush. -->
     <Style x:Key="DangerCloseButton" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource CloseMarkBrush}"/>
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Width" Value="24"/>
@@ -4187,15 +4244,24 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
-                        <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Grid Background="Transparent">
+                        <kui:CutFace x:Name="Bd" MaxWidth="17" MaxHeight="17" Cross="{TemplateBinding Foreground}"/>
+                        <Grid Visibility="{DynamicResource UncutVisibility}">
+                            <ContentPresenter x:Name="Cp" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedBrush}"/>
+                            <Setter TargetName="Bd" Property="Cross" Value="{DynamicResource CaptionCloseHoverFgBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
+                            <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource CloseRedPressedBrush}"/>
+                            <Setter TargetName="Bd" Property="Cross" Value="{DynamicResource CaptionCloseHoverFgBrush}"/>
+                            <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

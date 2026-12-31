@@ -87,7 +87,7 @@ namespace KillerScan.Shell
             catch { }
         }
 
-        // ---- Windows 11 rounded corners (DWMWA_WINDOW_CORNER_PREFERENCE = 33) ----
+        // ---- Windows 11 window corners (DWMWA_WINDOW_CORNER_PREFERENCE = 33) ----
         // No-op on Windows 10 and earlier; the OS draws the drop shadow for us either way.
 
         [DllImport("dwmapi.dll")]
@@ -95,7 +95,6 @@ namespace KillerScan.Shell
 
         private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
         private const int DWMWCP_DONOTROUND = 1;
-        private const int DWMWCP_ROUND      = 2;
         private const int DWMWA_BORDER_COLOR = 34;
 
         /// <summary>Tints the Win11 DWM frame border to the theme's WindowEdgeBrush first,
@@ -133,41 +132,35 @@ namespace KillerScan.Shell
             catch { /* pre-Win11: attribute unsupported */ }
         }
 
-        // Last preference actually pushed to DWM, so the WM_WINDOWPOSCHANGED path can run on every
-        // move without hammering the API. -1 = nothing set yet.
-        private int _cornerPref = -1;
+        // Set once Windows has been told, because WM_WINDOWPOSCHANGED comes with every move.
+        private bool _cornersSquared;
 
-        private void ApplyWindowCorners(bool rounded)
+        private void SquareWindowCorners()
         {
+            if (_cornersSquared) return;
             try
             {
                 var hwnd = new WindowInteropHelper(this).Handle;
                 if (hwnd == IntPtr.Zero) return;
-                int pref = rounded ? DWMWCP_ROUND : DWMWCP_DONOTROUND;
-                if (pref == _cornerPref) return;
-                _cornerPref = pref;
+                _cornersSquared = true;
+                int pref = DWMWCP_DONOTROUND;
                 DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int));
             }
             catch { /* pre-Win11: no rounded-corner API */ }
         }
 
         /// <summary>
-        /// The window is square in every theme. Only a Windows contrast theme gets Windows' own corner, and
-        /// only when the window is genuinely floating. Maximized is the easy half; SNAPPED is
-        /// the one that got missed, because a snapped window is still WindowState.Normal - Windows
-        /// resizes it and never raises a state change - so OnStateChanged alone left a half-screen
-        /// window with rounded corners against the screen edge. Driven from WM_WINDOWPOSCHANGED as
-        /// well, which is the only message a snap does raise. The window's 1px edge rides along:
-        /// it goes when the window fills the screen, maximized or snapped to the whole work area,
-        /// and stays on a half or quarter snap (kit DwmChrome.ShowsClientEdge).
+        /// The window is square in every theme, and in a Windows contrast theme too. Its 1px edge goes when the window
+        /// fills the screen, maximized or snapped to the whole work area, and stays on a half or quarter snap (kit
+        /// DwmChrome.ShowsClientEdge). A snapped window is still WindowState.Normal and raises no state change, so
+        /// this runs from WM_WINDOWPOSCHANGED as well.
         /// </summary>
         private void SyncWindowCorners()
         {
             bool snapped = Controls.DwmChrome.IsSnapped(this, out bool fillsScreen);
             // Windows rounds a window by itself unless it is told not to, and a palette can't reach that:
             // WindowCornerRadius only governs what WPF draws inside the frame.
-            ApplyWindowCorners(rounded: SystemParameters.HighContrast && WindowState == WindowState.Normal && !snapped
-                                        && Services.ThemeManager.Current != Services.Theme.SE98);
+            SquareWindowCorners();
             bool edge = Controls.DwmChrome.ShowsClientEdge(WindowState == WindowState.Maximized, snapped, fillsScreen, floatingEdge: true);
             if (WindowFrame == null || _edgeShown == edge) return;
             _edgeShown = edge;
@@ -186,7 +179,6 @@ namespace KillerScan.Shell
         protected override void OnStateChanged(EventArgs e)
         {
             base.OnStateChanged(e);
-            // Square the corners when maximized (flush to screen edges), round when floating.
             SyncWindowCorners();
             // Maximize glyph toggles to a restore glyph when maximized (matches KillerPDF).
             UpdateCaptionGlyphs();

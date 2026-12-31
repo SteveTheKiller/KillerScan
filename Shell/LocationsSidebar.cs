@@ -108,8 +108,8 @@ namespace KillerScan.Shell
         /// <summary>New Place and its arrow half are one split button, as Scan is. Call it once, at startup.</summary>
         private void InitNewLocationButton()
         {
-            Controls.ScanWorkspace.SplitCorners(NewLocationButton, "ScanSplitLeftCorners");
-            Controls.ScanWorkspace.SplitCorners(NewLocationMenuButton, "ScanSplitRightCorners");
+            Controls.CutFace.SetSplit(NewLocationButton, "place");
+            Controls.CutFace.SetSplit(NewLocationMenuButton, "place");
             NewLocationMenuButton.ContextMenu = _newLocationCard;
             FlyoutPlacement.CloseOnSecondClick(_newLocationCard, NewLocationMenuButton);
             NewLocationMenuButton.ContextMenuOpening += (_, e) => { e.Handled = true; OpenNewLocationCard(); };

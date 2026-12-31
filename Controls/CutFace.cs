@@ -26,8 +26,9 @@ namespace KillerScan.Controls
     /// <para>The drawn piece covers the button's box and reaches a little past it, by 2 at most. The box itself, what it takes
     /// up in a layout and where it can be clicked, stays as it is. Which of the five cuts it has goes by the button's name in the
     /// code, so it is the same in every state, in every language, and when a button beside it goes.</para>
-    /// <para>A button that has another one right against it, as the two halves of a split button have, says so with its corners:
-    /// round ones on the outer side only. There the piece leans inward, and the cut between the halves is what parts them.</para>
+    /// <para>Buttons that belong together, such as the two halves of a split button, stand in one panel and carry the same
+    /// <see cref="SplitProperty"/> name. They are cut as one piece with a slanted slit of even width between them. When one of them is
+    /// hidden, what is left is a whole piece again.</para>
     /// <para><see cref="Lifted"/> raises the whole button by one pixel, words and icon included, and shows the paper's edge below
     /// it. A template sets it on its main face only: true under the pointer and while the button is on, false while it is pressed
     /// and when it is off, in that order. No button has a shadow.</para>
@@ -44,6 +45,9 @@ namespace KillerScan.Controls
             this.SetResourceReference(TileProperty, "GrainTileBrush");
             this.SetResourceReference(GrainProperty, "GrainOpacity");
             this.IsEnabledChanged += (_, _) => InvalidateVisual();
+            // A part of a split button hears nothing when the part beside it changes its size or goes.
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; if (SplitName() is not null) LayoutUpdated += OnLayoutUpdated; };
+            Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
         }
 
         // ---- what a template says ------------------------------------------------------------------------------------
@@ -103,6 +107,29 @@ namespace KillerScan.Controls
         public static bool GetTileOn(DependencyObject tile) => tile.GetValue(TileOnProperty) is true;
         public static void SetTileOn(DependencyObject tile, bool value) => tile.SetValue(TileOnProperty, value);
 
+        /// <summary>Set on a button: the name it shares with the others it is one split button with. They are children of the same panel.</summary>
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty SplitProperty = DependencyProperty.RegisterAttached(
+            "Split", typeof(string), typeof(CutFace), new PropertyMetadata(null));
+#else
+        // A style sets it, and there that takes a property that says its type.
+        public static readonly Avalonia.AttachedProperty<string?> SplitProperty =
+            Avalonia.AvaloniaProperty.RegisterAttached<CutFace, Avalonia.StyledElement, string?>("Split");
+#endif
+        public static string? GetSplit(DependencyObject button) => button.GetValue(SplitProperty) as string;
+        public static void SetSplit(DependencyObject button, string? value) => button.SetValue(SplitProperty, value);
+
+        /// <summary>A window's close button: its top and its outer side lie on the window's edges with a right angle in the corner. The
+        /// other two sides slant. It has no lift, or a gap would open at the edge.</summary>
+        public static readonly DependencyProperty InCornerProperty = DependencyProperty.Register(
+            nameof(InCorner), typeof(bool), typeof(CutFace), new PropertyMetadata(false, Redraw));
+        public bool InCorner { get => GetValue(InCornerProperty) is true; set => SetValue(InCornerProperty, value); }
+
+        /// <summary>The color of the thin X in the middle of a small close button. Drawn only where pieces are cut.</summary>
+        public static readonly DependencyProperty CrossProperty = DependencyProperty.Register(
+            nameof(Cross), typeof(Brush), typeof(CutFace), new PropertyMetadata(null, Redraw));
+        public Brush? Cross { get => GetValue(CrossProperty) as Brush; set => SetValue(CrossProperty, value); }
+
         // ---- what the theme says -------------------------------------------------------------------------------------
 
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
@@ -155,27 +182,106 @@ namespace KillerScan.Controls
         }
 
         /// <summary>The four corners of a cut piece over a box of this size, clockwise from the top left. Each edge touches the box
-        /// at one end and is past it at the other. On a side named in <paramref name="inward"/> it leans into the box instead.</summary>
-        internal static Point[] Corners(int cut, double w, double h, bool inwardLeft, bool inwardRight, bool grows = false)
+        /// at one end and is past it at the other.</summary>
+        internal static Point[] Corners(int cut, double w, double h, bool grows = false)
         {
-            double[] c = Cuts[(cut % Cuts.Length + Cuts.Length) % Cuts.Length];
-            double k = Share(w, h, grows), top = Math.Max(c[1], c[3]), bottom = Math.Max(c[5], c[7]),
-                right = inwardRight ? 0 : Math.Max(c[2], c[4]), left = inwardLeft ? 0 : Math.Max(c[0], c[6]);
-            // At a joint the first piece has the slant. The one after it stands back evenly, or the two slants could cancel out.
-            double tl = inwardLeft ? 2 : c[0], bl = inwardLeft ? 2 : c[6];
+            double[] c = Cut(cut);
+            double k = Share(w, h, grows), top = Math.Max(c[1], c[3]), bottom = Math.Max(c[5], c[7]), right = Math.Max(c[2], c[4]), left = Math.Max(c[0], c[6]);
             return new[]
             {
-                new Point((tl - left) * k, (c[1] - top) * k), new Point(w + (right - c[2]) * k, (c[3] - top) * k),
-                new Point(w + (right - c[4]) * k, h + (bottom - c[5]) * k), new Point((bl - left) * k, h + (bottom - c[7]) * k),
+                new Point((c[0] - left) * k, (c[1] - top) * k), new Point(w + (right - c[2]) * k, (c[3] - top) * k),
+                new Point(w + (right - c[4]) * k, h + (bottom - c[5]) * k), new Point((c[6] - left) * k, h + (bottom - c[7]) * k),
             };
+        }
+
+        private static double[] Cut(int cut) => Cuts[(cut % Cuts.Length + Cuts.Length) % Cuts.Length];
+
+        /// <summary>The close button in a window's corner: flush at the top and on the outer side, a few units of slant on the others.</summary>
+        internal static Point[] InTheCorner(double w, double h) => new[] { new Point(-3, 0), new Point(w, 0), new Point(w, h - 1.5), new Point(2, h + 2) };
+
+        // ---- split buttons -------------------------------------------------------------------------------------------
+
+        // The slit is as wide as the gap between the buttons, and at least this. It leans by a part of the button's height.
+        private const double Slit = 2, Lean = 0.11;
+
+        /// <summary>One part of a split button. The boxes of all of them, from the first to the last, are cut as one piece by
+        /// <paramref name="cut"/>, and the slits part it. All slits lean the same way.</summary>
+        internal static Point[] Part(int cut, Rect[] boxes, int which)
+        {
+            double top = boxes.Min(b => b.Top), foot = boxes.Max(b => b.Bottom), start = boxes[0].Left, high = foot - top;
+            Point[] whole = Corners(cut, boxes[boxes.Length - 1].Right - start, high).Select(p => new Point(p.X + start, p.Y + top)).ToArray();
+            double[] c = Cut(cut);
+            double lean = high * Lean * (c[4] >= c[2] ? 1 : -1);
+            Point On(int joint, int side, bool upper)
+            {
+                double gap = boxes[joint + 1].Left - boxes[joint].Right, middle = boxes[joint].Right + gap / 2 + side * Math.Max(Slit, gap) / 2;
+                Point a = whole[upper ? 0 : 3], b = whole[upper ? 1 : 2];
+                // Where the slit's side meets the piece's own slanted edge.
+                double slope = (b.Y - a.Y) / (b.X - a.X), by = lean / high, x = (middle + lean / 2 - by * (a.Y - slope * a.X - top)) / (1 + by * slope);
+                return new Point(x, a.Y + slope * (x - a.X));
+            }
+            bool first = which == 0, last = which == boxes.Length - 1;
+            return new[]
+            {
+                first ? whole[0] : On(which - 1, 1, true), last ? whole[1] : On(which, -1, true),
+                last ? whole[2] : On(which, -1, false), first ? whole[3] : On(which - 1, 1, false),
+            };
+        }
+
+        private string? SplitName() => TemplatedParent is DependencyObject owner && GetSplit(owner) is { Length: > 0 } name ? name : null;
+
+        // The boxes of the split button it is a part of, in its own units, which of them is its own, and the first one's cut. Null for
+        // a button that stands alone.
+        private (Rect[] Boxes, int Which, int Cut)? Parts()
+        {
+            if (SplitName() is not { } name || TemplatedParent is not UIElement owner || VisualTreeHelper.GetParent(owner) is not Panel panel) return null;
+            var found = new System.Collections.Generic.List<(Rect Box, UIElement Button, CutFace Face)>();
+            foreach (UIElement one in panel.Children)
+                if (GetSplit(one) == name && one.Visibility == Visibility.Visible && FaceOf(one) is { } face && face.RenderSize.Width > 0)
+                {
+                    try
+                    {
+                        // Where it is while it is down: a lifted half leaves the others as they are.
+                        Point at = face.TransformToVisual(panel).Transform(new Point(0, 0));
+                        found.Add((new Rect(at.X, at.Y + face.Raised, face.RenderSize.Width, face.RenderSize.Height), one, face));
+                    }
+                    catch (InvalidOperationException) { return null; }   // not in the same tree yet
+                }
+            if (found.Count < 2) return null;
+            found = found.OrderBy(part => part.Box.X).ToList();
+            int which = found.FindIndex(part => ReferenceEquals(part.Button, owner));
+            if (which < 0) return null;
+            Rect own = found[which].Box;
+            return (found.Select(part => new Rect(part.Box.X - own.X, part.Box.Y - own.Y, part.Box.Width, part.Box.Height)).ToArray(), which, CutOf(found[0].Face));
+        }
+
+        private static CutFace? FaceOf(DependencyObject under)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(under, i);
+                if ((child as CutFace ?? FaceOf(child)) is { } face) return face;
+            }
+            return null;
+        }
+
+        private Point[]? _part;   // the corners it was last drawn with as a part of a split button
+
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            if (!IsCut || RenderSize.Width <= 0) return;
+            Point[]? now = Parts() is { } parts ? Part(parts.Cut, parts.Boxes, parts.Which) : null;
+            if (now is null ? _part is null : _part is not null && now.Zip(_part, (a, b) => (a - b).Length < 0.01).All(same => same)) return;
+            InvalidateVisual();
         }
 
         /// <summary>Its corners now, in its own units.</summary>
         internal virtual Point[] Corners()
         {
-            CornerRadius r = CornerRadius;
-            bool atLeft = r.TopLeft > 0 || r.BottomLeft > 0, atRight = r.TopRight > 0 || r.BottomRight > 0;
-            Point[] own = Corners(CutOf(this), RenderSize.Width, RenderSize.Height, atRight && !atLeft, atLeft && !atRight, Grows);
+            if (InCorner) return InTheCorner(RenderSize.Width, RenderSize.Height);
+            _part = Parts() is { } parts ? Part(parts.Cut, parts.Boxes, parts.Which) : null;
+            if (_part is not null) return _part;
+            Point[] own = Corners(CutOf(this), RenderSize.Width, RenderSize.Height, Grows);
             if (InRows)
             {
                 double down = -Math.Min(own[0].Y, own[1].Y), up = Math.Max(own[2].Y, own[3].Y) - RenderSize.Height;
@@ -234,20 +340,7 @@ namespace KillerScan.Controls
             return VisualTreeHelper.GetParent(own) is Panel panel ? Math.Max(0, panel.Children.IndexOf(own)) : 0;
         }
 
-        /// <summary>The same four edges moved inward by this much, for a line of one thickness all round.</summary>
-        internal static Point[] Inside(Point[] corners, double by)
-        {
-            var moved = new Point[4];
-            for (int i = 0; i < 4; i++)
-            {
-                Vector before = corners[i] - corners[(i + 3) % 4], after = corners[(i + 1) % 4] - corners[i];
-                before /= before.Length;   // not Normalize, which changes nothing on Linux: it returns another one there
-                after /= after.Length;
-                Vector one = new(-before.Y, before.X), other = new(-after.Y, after.X);
-                moved[i] = corners[i] + (one + other) / (1 + one.X * other.X + one.Y * other.Y) * by;
-            }
-            return moved;
-        }
+        internal static Point[] Inside(Point[] corners, double by) => CutTab.Inside(corners, by);
 
         // ---- drawing -------------------------------------------------------------------------------------------------
 
@@ -267,6 +360,13 @@ namespace KillerScan.Controls
             if (Shows(fill)) dc.DrawGeometry(fill, null, piece);
             if (Shows(Tint)) dc.DrawGeometry(Tint, null, piece);
             if (Shows(fill)) Grained(dc, piece, fill);
+            if (Shows(Cross))
+            {
+                double arm = Math.Min(4, Math.Min(w, h) / 4), x = w / 2, y = h / 2;
+                var pen = new Pen(Cross!, 1.3);
+                dc.DrawLine(pen, new Point(x - arm, y - arm), new Point(x + arm, y + arm));
+                dc.DrawLine(pen, new Point(x + arm, y - arm), new Point(x - arm, y + arm));
+            }
             if (BorderThickness.Top <= 0 || !Shows(BorderBrush) || NoLine && GetValue(ArtworkProperty) is not true) return;
             double line = CutTab.Hairline(this) * BorderThickness.Top;
             Point[] middle = Inside(corners, line / 2);
@@ -312,6 +412,13 @@ namespace KillerScan.Controls
 #if NET48 || WINDOWS
         // WPF trims a drawing to the room its parent gave it, and the corners reach past that.
         protected override Geometry? GetLayoutClip(Size layoutSlotSize) => IsCut ? null : base.GetLayoutClip(layoutSlotSize);
+
+        // A button that is made with its face up already has no size then, and what goes up depends on that.
+        protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+        {
+            base.OnRenderSizeChanged(sizeInfo);
+            if (_shift is not null) Place();
+        }
 
         // Its line and its lift are whole pixels of the scaling it is on.
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -363,14 +470,22 @@ namespace KillerScan.Controls
         {
             InvalidateVisual();
             UIElement whole = this;
-            if (TemplatedParent is Control control && VisualTreeHelper.GetChildrenCount(control) > 0 && VisualTreeHelper.GetChild(control, 0) is UIElement root) whole = root;
-            double up = Raised;
-            if (_shift is null)
+            if (TemplatedParent is Control control && VisualTreeHelper.GetChildrenCount(control) > 0 && VisualTreeHelper.GetChild(control, 0) is UIElement root)
             {
-                if (up == 0) return;
-                whole.RenderTransform = _shift = new TranslateTransform();
+                // A face smaller than its button leaves the panel that takes the clicks where it is, and only what holds the face goes up.
+                if (root is Panel { Background: not null } && RenderSize.Height < root.RenderSize.Height - 1)
+                    for (DependencyObject? above = VisualTreeHelper.GetParent(this); above is UIElement part && !ReferenceEquals(above, root); above = VisualTreeHelper.GetParent(above)) whole = part;
+                else whole = root;
+            }
+            double up = Raised;
+            if (_shift is null || !ReferenceEquals(whole, _moved))
+            {
+                if (_shift is null && up == 0) return;
+                if (_moved is not null) _moved.RenderTransform = null;
+                (_moved = whole).RenderTransform = _shift = new TranslateTransform();
             }
             _shift.Y = -up;
         }
+        private UIElement? _moved;
     }
 }

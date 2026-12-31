@@ -9,8 +9,6 @@
     <!-- The scan bar stands in the middle of the caption, whose title row is not pushed down as the other themes' is. -->
     <Thickness x:Key="ScanTitleToolbarMargin">12,0,0,0</Thickness>
     <Thickness x:Key="ScanToolbarInset">0</Thickness>
-    <CornerRadius x:Key="ScanSplitLeftCorners">0</CornerRadius>
-    <CornerRadius x:Key="ScanSplitRightCorners">0</CornerRadius>
     <CornerRadius x:Key="KeyCapCornerRadius">3</CornerRadius>
     <!-- No strokes here. -->
     <Thickness x:Key="ScanHeadingIconMargin">0,0,6,0</Thickness>
