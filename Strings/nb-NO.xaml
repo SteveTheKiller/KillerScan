@@ -887,4 +887,17 @@ Brannmuren dens blokkerer kanskje Windows Management Instrumentation (WMI).</sys
     <sys:String x:Key="Str_Login_Refused">{0} avviste påloggingen.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan stoppet der.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Spør PC-ene</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Kopier IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Kopier MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Kopier navn</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Fjern navn</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Fjern type</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Godkjenn</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filtrer</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Panel til venstre</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Panel til høyre</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Overvåk</sys:String>
+    <sys:String x:Key="Str_History_Settings_Key">Valg for historikk</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Oppsett</sys:String>
+    <sys:String x:Key="Str_Rec_Menu_Key">Hvorfor denne?</sys:String>
 </ResourceDictionary>

@@ -845,4 +845,19 @@ Son pare-feu bloque peut-être Windows Management Instrumentation (WMI).</sys:St
     <sys:String x:Key="Str_Login_Refused">{0} a refusé cette connexion.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan s'est arrêté là.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Interroger les PC</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Copier l'IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Copier la MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Copier le nom</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Effacer le nom</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Effacer le type</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Approuver</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filtrer</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Panneau à gauche</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Panneau à droite</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Suivi</sys:String>
+    <sys:String x:Key="Str_History_Settings_Key">Réglages historique</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll_Key">Tout choisir</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Vérifier</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges_Key">Écarts</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Réglages</sys:String>
 </ResourceDictionary>

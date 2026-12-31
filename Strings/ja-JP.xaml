@@ -856,4 +856,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} がこのログインを拒否しました。</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan はそこで停止しました。</sys:String>
     <sys:String x:Key="Str_Login_Ask">PC に問い合わせる</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">IP をコピー</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">MAC をコピー</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">名前をコピー</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">名前を消去</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">種類を消去</sys:String>
+    <sys:String x:Key="Str_Key_Approve">承認</sys:String>
+    <sys:String x:Key="Str_Key_Filter">絞り込み</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">サイドバー左</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">サイドバー右</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs_Key">別名で SSH</sys:String>
 </ResourceDictionary>

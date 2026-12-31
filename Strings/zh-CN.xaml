@@ -845,4 +845,13 @@
     <sys:String x:Key="Str_Login_Refused">{0} 拒绝了此登录。</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan 已在此停止。</sys:String>
     <sys:String x:Key="Str_Login_Ask">查询电脑</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">复制 IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">复制 MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">复制名称</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">清除名称</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">清除类型</sys:String>
+    <sys:String x:Key="Str_Key_Approve">批准</sys:String>
+    <sys:String x:Key="Str_Key_Filter">筛选</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">侧边栏靠左</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">侧边栏靠右</sys:String>
 </ResourceDictionary>

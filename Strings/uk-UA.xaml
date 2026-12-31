@@ -887,4 +887,19 @@
     <sys:String x:Key="Str_Login_Refused">{0} відхилив цей вхід.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan на ньому зупинився.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Опитати</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Копіювати IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Копіювати MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Копіювати ім'я</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Скинути ім'я</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Скинути тип</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Схвалити</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Фільтр</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Панель ліворуч</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Панель праворуч</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Стежити</sys:String>
+    <sys:String x:Key="Str_History_Settings_Key">Параметри історії</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">Скан ще раз</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Перевірка</sys:String>
+    <sys:String x:Key="Str_Card_Rename_Key">Нове ім'я</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain_Key">Зерно плівки</sys:String>
 </ResourceDictionary>

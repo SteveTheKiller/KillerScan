@@ -830,4 +830,16 @@ Jego zapora może blokować Instrumentację zarządzania Windows (WMI).</sys:Str
     <sys:String x:Key="Str_Login_Refused">{0} odrzucił to logowanie.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan zatrzymał się na nim.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Zapytaj komputery</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Kopiuj IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Kopiuj MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Kopiuj nazwę</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Wyczyść nazwę</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Usuń typ</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Zatwierdź</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filtruj</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Pasek po lewej</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Pasek po prawej</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Monitoruj</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">Skanuj znowu</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Diagnoza</sys:String>
 </ResourceDictionary>

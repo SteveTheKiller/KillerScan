@@ -23,7 +23,7 @@ internal static class ShortcutListTests
         {
             AppDoors.Theme(window, theme);
             AppDoors.Key(window, Key.F1);
-            AppDoors.Click((Button)window.FindName("ShortcutListViewButton"));
+            AppDoors.ShortcutView(window, map: false);
             RealAppHost.Pump(500);
             var list = (ScrollViewer)window.FindName("ShortcutListHost");
             if (list.ComputedVerticalScrollBarVisibility != Visibility.Visible) wrong.Add($"{theme}: the list has no scroll bar.");

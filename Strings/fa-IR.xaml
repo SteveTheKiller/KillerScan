@@ -889,4 +889,13 @@
     <sys:String x:Key="Str_Login_Refused">رایانه {0} این ورود را نپذیرفت.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan همان‌جا متوقف شد.</sys:String>
     <sys:String x:Key="Str_Login_Ask">پرسیدن از رایانه‌ها</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">کپی IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">کپی MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">کپی نام</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">حذف نام</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">حذف نوع</sys:String>
+    <sys:String x:Key="Str_Key_Approve">تأیید</sys:String>
+    <sys:String x:Key="Str_Key_Filter">فیلتر</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">نوار چپ</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">نوار راست</sys:String>
 </ResourceDictionary>

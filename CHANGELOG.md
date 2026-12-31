@@ -29,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - HTML reports take about half the space.
+- In every theme but 98SE, the F1 list and keyboard show their keys as pieces of paper. Each key on the keyboard says in a word or two what it does, on a stroke in its group's color.
 - The icons beside the device list are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper, corners are square, and the open tab, headings and scan dates stand on a highlighter stroke. In Trash Polka that makes them easy to read over the artwork.

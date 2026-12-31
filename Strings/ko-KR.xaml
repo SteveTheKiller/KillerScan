@@ -888,4 +888,13 @@
     <sys:String x:Key="Str_Login_Refused">{0}이(가) 이 로그인을 거부했습니다.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan이 거기서 멈췄습니다.</sys:String>
     <sys:String x:Key="Str_Login_Ask">PC에 묻기</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">IP 복사</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">MAC 복사</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">이름 복사</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">이름 지우기</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">유형 지우기</sys:String>
+    <sys:String x:Key="Str_Key_Approve">승인</sys:String>
+    <sys:String x:Key="Str_Key_Filter">필터</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">사이드바 왼쪽</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">사이드바 오른쪽</sys:String>
 </ResourceDictionary>

@@ -18,6 +18,8 @@ for gesture,key,category in rows:
         'Str_Services_Title' if key.startswith('Str_Services_Copy') else
         'Str_Profiles_Title' if key.startswith('Str_Profiles_') and key!='Str_Profiles_Title' else
         'Str_View_KeepAlive' if key.startswith('Str_Watch_') or key=='Str_Diag_Refresh' else
+        'Str_KS_RailSize' if key.startswith('Str_Rail_') else
+        'Str_Sidebar_Title' if key in ('Str_Sidebar_Left','Str_Sidebar_Right') else
         'Str_History_Title' if key in ('Str_History_CopyDetails','Str_History_ToggleView') else None)
     entries.append({'gesture':gesture,'category':category,'labels':{locale:
         ((values['Str_TT_TopologyOrder']+' ') if gesture in ['Ctrl + '+str(i) for i in range(1,5)] else '')+

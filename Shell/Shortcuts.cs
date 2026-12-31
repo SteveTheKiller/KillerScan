@@ -342,6 +342,12 @@ namespace KillerScan.Shell
 
         private void ShowShortcuts()
         {
+            if (!_shortcutsFollow)
+            {
+                // Keys and strokes have the colors of the theme they were made in.
+                _shortcutsFollow = true;
+                Services.ThemeManager.ThemeChanged += () => { if (ShortcutsOverlay.Visibility == Visibility.Visible) ApplyShortcutView(_shortcutMapView, layer: _kbPicked); };
+            }
             ApplyShortcutView(read: true);
             FadeOverlayIn(ShortcutsOverlay);
         }
@@ -357,7 +363,7 @@ namespace KillerScan.Shell
         private void ShortcutListView_Click(object sender, RoutedEventArgs e) => ApplyShortcutView(false, persist: true);
         private void ShortcutMapView_Click(object sender, RoutedEventArgs e) => ApplyShortcutView(true, persist: true);
 
-        private void ApplyShortcutView(bool map = false, bool persist = false, bool read = false)
+        private void ApplyShortcutView(bool map = false, bool persist = false, bool read = false, KbLayer layer = KbLayer.Base)
         {
             if (read) map = App.GetSetting("ShortcutsMapView") == "1";
             _shortcutMapView = map;
@@ -370,9 +376,40 @@ namespace KillerScan.Shell
                 map ? "MutedTextBrush" : "PrimaryBrush");
             ShortcutMapViewButton.SetResourceReference(ForegroundProperty,
                 map ? "PrimaryBrush" : "MutedTextBrush");
-            // Two columns need room; the map needs more still.
-            ShortcutCardGrid.MaxWidth = map ? 900 : 760;
-            if (map) BuildKeyboardMap(); else BuildShortcutRows();
+            // Two columns need room; the map needs more still, and keys cut from paper are larger.
+            bool cut = PaperKey.Cut(this);
+            ShortcutCardGrid.MaxWidth = map ? cut ? 1180 : 900 : cut ? 840 : 760;
+            ShowShortcutSwitch(map, cut);
+            if (map) BuildKeyboardMap(layer); else BuildShortcutRows();
+        }
+
+        private bool _shortcutsFollow;
+        private SlideSwitch? _shortcutSwitch;
+        private RadioButton? _shortcutListChoice, _shortcutMapChoice;
+
+        // List or keyboard is one sliding switch where the theme cuts its pieces from paper (KillerUI ShortcutsOverlay). It stands where
+        // the card has its two buttons, which 98SE and a contrast theme keep.
+        private void ShowShortcutSwitch(bool map, bool cut)
+        {
+            if (_shortcutSwitch == null)
+            {
+                if (!cut || ShortcutListViewButton.Parent is not Panel buttons) return;
+                RadioButton Choice(string words, bool forMap)
+                {
+                    var choice = new RadioButton { GroupName = "ShortcutView" };
+                    choice.SetResourceReference(ContentControl.ContentProperty, words);
+                    // Checked and not Click: a screen reader picks it without a click.
+                    choice.Checked += (_, _) => { if (_shortcutMapView != forMap) ApplyShortcutView(forMap, persist: true); };
+                    return choice;
+                }
+                _shortcutListChoice = Choice("Str_KS_ViewList", false);
+                _shortcutMapChoice = Choice("Str_KS_ViewKeyboard", true);
+                _shortcutSwitch = new SlideSwitch { Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _shortcutListChoice, _shortcutMapChoice } } };
+                buttons.Children.Insert(0, _shortcutSwitch);
+            }
+            (map ? _shortcutMapChoice : _shortcutListChoice)!.IsChecked = true;
+            _shortcutSwitch.Visibility = cut ? Visibility.Visible : Visibility.Collapsed;
+            ShortcutListViewButton.Visibility = ShortcutMapViewButton.Visibility = cut ? Visibility.Collapsed : Visibility.Visible;
         }
 
         /// <summary>Fill the list once. Rebuilt on every show so a language switch is picked up.</summary>
@@ -394,10 +431,18 @@ namespace KillerScan.Shell
             host.Children.Clear();
             Grid.SetIsSharedSizeScope(host, true);
 
+            bool cut = PaperKey.Cut(this);
+            int place = right ? 500 : 0;   // how each small key is cut
             var groups = ShortcutGroups.Where(g => g.Right == right).ToArray();
             for (int s = 0; s < groups.Length; s++)
             {
                 var (cat, titleKey, _) = groups[s];
+                if (cut)
+                {
+                    var stroke = PaperKey.Stroke(this, Loc(titleKey), "KsCat" + cat);
+                    stroke.Margin = new Thickness(0, s == 0 ? 0 : 12, 0, 7);
+                    host.Children.Add(stroke);
+                }
                 var header = new TextBlock
                 {
                     Text = Loc(titleKey),
@@ -409,7 +454,7 @@ namespace KillerScan.Shell
                 // The category's own color, the same key the keyboard map lights its keys with,
                 // so a section reads as the same color in both views.
                 header.SetResourceReference(TextBlock.ForegroundProperty, "KsCat" + cat);
-                host.Children.Add(header);
+                if (!cut) host.Children.Add(header);
 
                 var rows = ShortcutRows.Where(r => r.Cat == cat).ToArray();
                 for (int i = 0; i < rows.Length; i++)
@@ -429,8 +474,15 @@ namespace KillerScan.Shell
                         HorizontalAlignment = HorizontalAlignment.Right,
                     };
                     k.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-                    Grid.SetColumn(k, 0);
-                    row.Children.Add(k);
+                    if (cut)
+                    {
+                        row.Margin = new Thickness(0);
+                        var pieces = PaperKey.Keys(this, keys.Replace(" + ", "+"), place);
+                        pieces.Margin = new Thickness(0, 0, 6, 0);
+                        row.Children.Add(pieces);
+                        place += 5;
+                    }
+                    else row.Children.Add(k);
 
                     var d = new TextBlock
                     {
@@ -439,6 +491,7 @@ namespace KillerScan.Shell
                         TextWrapping = TextWrapping.Wrap,
                         VerticalAlignment = VerticalAlignment.Center,
                     };
+                    if (cut) { d.VerticalAlignment = VerticalAlignment.Top; d.Margin = new Thickness(0, 3, 0, 3); }
                     d.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
                     Grid.SetColumn(d, 1);
                     row.Children.Add(d);
@@ -463,6 +516,7 @@ namespace KillerScan.Shell
                 : descriptionKey.StartsWith("Str_Services_Copy", StringComparison.Ordinal) ? "Str_Services_Title"
                 : descriptionKey.StartsWith("Str_Watch_", StringComparison.Ordinal) || descriptionKey == "Str_Diag_Refresh" ? "Str_View_KeepAlive"
                 : descriptionKey.StartsWith("Str_Rail_", StringComparison.Ordinal) ? "Str_KS_RailSize"
+                : descriptionKey is "Str_Sidebar_Left" or "Str_Sidebar_Right" ? "Str_Sidebar_Title"
                 : descriptionKey is "Str_History_CopyDetails" or "Str_History_ToggleView" ? "Str_History_Title" : null;
             return scope == null ? Loc(descriptionKey) : Loc(scope) + ": " + Loc(descriptionKey);
         }

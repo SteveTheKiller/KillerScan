@@ -885,4 +885,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} ปฏิเสธ&#8203;การ&#8203;เข้าสู่ระบบ&#8203;นี้</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan หยุด&#8203;ที่นั่น</sys:String>
     <sys:String x:Key="Str_Login_Ask">ถาม&#8203;พีซี</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">คัดลอก IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">คัดลอก MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">คัดลอกชื่อ</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">ล้างชื่อ</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">ล้างประเภท</sys:String>
+    <sys:String x:Key="Str_Key_Approve">อนุมัติ</sys:String>
+    <sys:String x:Key="Str_Key_Filter">กรอง</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">แถบซ้าย</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">แถบขวา</sys:String>
+    <sys:String x:Key="Str_History_ViewChanges_Key">ที่เปลี่ยน</sys:String>
 </ResourceDictionary>

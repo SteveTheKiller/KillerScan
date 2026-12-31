@@ -889,4 +889,14 @@ Firewall-nya mungkin memblokir Windows Management Instrumentation (WMI).</sys:St
     <sys:String x:Key="Str_Login_Refused">{0} menolak login ini.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan berhenti di sana.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Tanya PC</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Salin IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Salin MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Salin nama</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Hapus nama</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Hapus jenis</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Setujui</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filter</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Bilah kiri</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Bilah kanan</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Pantau koneksi</sys:String>
 </ResourceDictionary>

@@ -462,6 +462,16 @@ internal static class AppDoors
         while (dialog.IsVisible && clock.ElapsedMilliseconds < 5000) RealAppHost.Pump(50);
     }
 
+    /// <summary>Shows the F1 card's list or its keyboard, with the switch where the theme has one and with the two buttons elsewhere.</summary>
+    internal static void ShortcutView(MainWindow window, bool map)
+    {
+        var button = (Button)window.FindName(map ? "ShortcutMapViewButton" : "ShortcutListViewButton");
+        if (button.IsVisible) { Click(button); return; }
+        var choice = Descendants((DependencyObject)button.Parent).OfType<RadioButton>().Where(r => r.IsVisible).ElementAt(map ? 1 : 0);
+        ((ISelectionItemProvider)UIElementAutomationPeer.CreatePeerForElement(choice).GetPattern(PatternInterface.SelectionItem)).Select();
+        RealAppHost.Pump(300);
+    }
+
     /// <summary>Opens the rail's language menu with its button. Returns the open menu.</summary>
     internal static ContextMenu LanguageMenu(MainWindow window)
     {

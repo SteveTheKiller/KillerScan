@@ -887,4 +887,19 @@ O firewall dele pode estar bloqueando a Instrumentação de Gerenciamento do Win
     <sys:String x:Key="Str_Login_Refused">{0} recusou este login.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">O KillerScan parou ali.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Perguntar aos PCs</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Copiar IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Copiar MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Copiar nome</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Limpar nome</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Limpar tipo</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Aprovar</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filtrar</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Barra à esquerda</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Barra à direita</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Monitorar</sys:String>
+    <sys:String x:Key="Str_History_Settings_Key">Ajustes do histórico</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Testar</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop_Key">Guias em cima</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom_Key">Guias embaixo</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Ajustes</sys:String>
 </ResourceDictionary>

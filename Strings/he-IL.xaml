@@ -889,4 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">המחשב {0} סירב לכניסה הזו.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan עצר שם.</sys:String>
     <sys:String x:Key="Str_Login_Ask">שאילת המחשבים</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">העתקת IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">העתקת MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">העתקת שם</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">ניקוי השם</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">ניקוי הסוג</sys:String>
+    <sys:String x:Key="Str_Key_Approve">אישור</sys:String>
+    <sys:String x:Key="Str_Key_Filter">סינון</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">סרגל משמאל</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">סרגל מימין</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">סריקה חוזרת</sys:String>
 </ResourceDictionary>

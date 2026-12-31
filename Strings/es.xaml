@@ -845,4 +845,16 @@ Puede que su firewall bloquee Instrumental de administración de Windows (WMI).<
     <sys:String x:Key="Str_Login_Refused">{0} rechazó este inicio de sesión.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan se detuvo ahí.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Preguntar</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Copiar IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Copiar MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Copiar nombre</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Borrar nombre</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Borrar tipo</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Aprobar</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filtrar</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Barra izquierda</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Barra derecha</sys:String>
+    <sys:String x:Key="Str_History_Settings_Key">Ajustes del historial</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Revisar</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Ajustes</sys:String>
 </ResourceDictionary>

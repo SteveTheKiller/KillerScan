@@ -6,6 +6,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using KillerScan.Controls;
 
 namespace KillerScan.Shell
 {
@@ -17,9 +18,10 @@ namespace KillerScan.Shell
 
         // The layer shown, the one picked with a button, and the one the held modifier keys ask for.
         private KbLayer _kbLayer = KbLayer.Base, _kbPicked = KbLayer.Base, _kbHeld = KbLayer.Base;
-        private bool _kbHooked;
+        // Whether the keys on the board are cut from paper. 98SE and a contrast theme have the plain ones.
+        private bool _kbHooked, _kbCut;
         private TextBlock? _kbLine;
-        private readonly Dictionary<string, (KeyCap Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
+        private readonly Dictionary<string, (KeyCap Cap, TextBlock? Act, Rectangle? Bar)> _kbKeys = [];
         private readonly Dictionary<KbLayer, ToggleButton> _kbLayerBtns = [];
 
         private static readonly (KbLayer Layer, string Caption)[] KbLayerTabs =
@@ -39,8 +41,7 @@ namespace KillerScan.Shell
             [KbLayer.AltShift] = ["Alt", "RAlt", "Shift", "RShift"],
         };
 
-        // The physical keyboard, moved here from Shortcuts.cs since nothing else in that file
-        // needs it any more - the list view reads ShortcutRows directly.
+        // The physical keyboard, the family's (KillerUI ShortcutsOverlay, KsBoard).
         private static readonly (string Id, string Cap, double Width)[][] KeyboardRows =
         [
             [("Esc", "Esc", 1), ("", "", .8), ("F1", "F1", 1), ("F2", "F2", 1), ("F3", "F3", 1),
@@ -48,19 +49,21 @@ namespace KillerScan.Shell
              ("F8", "F8", 1), ("", "", .6), ("F9", "F9", 1), ("F10", "F10", 1), ("F11", "F11", 1), ("F12", "F12", 1)],
             [("Grave", "`", 1), ("D1", "1", 1), ("D2", "2", 1), ("D3", "3", 1), ("D4", "4", 1),
              ("D5", "5", 1), ("D6", "6", 1), ("D7", "7", 1), ("D8", "8", 1), ("D9", "9", 1),
-             ("D0", "0", 1), ("Minus", "-", 1), ("Equals", "=", 1), ("Back", "Back", 2)],
+             ("D0", "0", 1), ("Minus", "-", 1), ("Equals", "=", 1), ("Back", "Back", 2),
+             ("", "", .6), ("Ins", "Ins", 1), ("Home", "Home", 1), ("PgUp", "PgUp", 1)],
             [("Tab", "Tab", 1.5), ("Q", "Q", 1), ("W", "W", 1), ("E", "E", 1), ("R", "R", 1),
              ("T", "T", 1), ("Y", "Y", 1), ("U", "U", 1), ("I", "I", 1), ("O", "O", 1),
-             ("P", "P", 1), ("LBr", "[", 1), ("RBr", "]", 1), ("BSl", "\\", 1.5)],
+             ("P", "P", 1), ("LBr", "[", 1), ("RBr", "]", 1), ("BSl", "\\", 1.5),
+             ("", "", .6), ("Delete", "Del", 1), ("End", "End", 1), ("PgDn", "PgDn", 1)],
             [("Caps", "Caps", 1.8), ("A", "A", 1), ("S", "S", 1), ("D", "D", 1), ("F", "F", 1),
              ("G", "G", 1), ("H", "H", 1), ("J", "J", 1), ("K", "K", 1), ("L", "L", 1),
              ("Semi", ";", 1), ("Quote", "'", 1), ("Enter", "Enter", 2.2)],
             [("Shift", "Shift", 2.3), ("Z", "Z", 1), ("X", "X", 1), ("C", "C", 1), ("V", "V", 1),
              ("B", "B", 1), ("N", "N", 1), ("M", "M", 1), ("Comma", ",", 1), ("Period", ".", 1),
              ("Slash", "/", 1), ("RShift", "Shift", 2.7),
-             ("", "", 2.6), ("Up", "↑", 1)],   // over Down: the bottom row is a key longer (Del)
+             ("", "", 1.6), ("Up", "↑", 1)],
             [("Ctrl", "Ctrl", 1.5), ("Win", "Win", 1.2), ("Alt", "Alt", 1.5), ("Space", "", 6.8),
-             ("RAlt", "Alt", 1.5), ("Delete", "Del", 1), ("Menu", "Menu", 1), ("RCtrl", "Ctrl", 1.5),
+             ("RAlt", "Alt", 1.5), ("Menu", "Menu", 1), ("RCtrl", "Ctrl", 1.5),
              ("", "", 0.6), ("Left", "←", 1), ("Down", "↓", 1), ("Right", "→", 1)]
         ];
 
@@ -153,8 +156,10 @@ namespace KillerScan.Shell
 
         /// <summary>Builds the layer tabs and the board. Called once; SetKbLayer repaints it
         /// afterwards, same split KillerNotes uses.</summary>
-        private void BuildKeyboardMap()
+        private void BuildKeyboardMap(KbLayer picked = KbLayer.Base)
         {
+            _kbCut = PaperKey.Cut(this);
+            double unit = _kbCut ? PaperKey.Unit : KeyboardUnit;
             ShortcutMapRows.Children.Clear();
             _kbKeys.Clear();
             _kbLayerBtns.Clear();
@@ -192,18 +197,27 @@ namespace KillerScan.Shell
             hint.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
             tabRow.Children.Add(hint);
             ShortcutMapRows.Children.Add(tabRow);
+            if (_kbCut)
+            {
+                // Which color stands for what. The plain keys have it in the list alone.
+                var groups = PaperKey.Groups(this, ShortcutGroups.Select(g => (Loc(g.TitleKey), "KsCat" + g.Cat)));
+                groups.Margin = new Thickness(0, 0, 0, 6);
+                ShortcutMapRows.Children.Add(groups);
+            }
 
             foreach (var row in KeyboardRows)
             {
                 var panel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };
+                // A keyboard has its Esc on the left in every language.
+                if (_kbCut) panel.FlowDirection = FlowDirection.LeftToRight;
                 foreach (var (id, cap, width) in row)
                 {
                     if (id.Length == 0)
                     {
-                        panel.Children.Add(new Border { Width = KeyboardUnit * width });
+                        panel.Children.Add(new Border { Width = unit * width });
                         continue;
                     }
-                    panel.Children.Add(BuildKeyboardKey(id, cap, width));
+                    panel.Children.Add(_kbCut ? BuildPaperKey(id, cap, width) : BuildKeyboardKey(id, cap, width));
                 }
                 ShortcutMapRows.Children.Add(panel);
             }
@@ -212,14 +226,70 @@ namespace KillerScan.Shell
             _kbLine = new TextBlock
             {
                 FontFamily = new FontFamily("Consolas"), FontSize = 12.5, Height = 18, Margin = new Thickness(0, 4, 0, 0),
-                Width = KeyboardRows.Max(row => row.Sum(key => key.Width)) * KeyboardUnit,
+                Width = KeyboardRows.Max(row => row.Sum(key => key.Width)) * unit,
                 TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis,
             };
             _kbLine.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             ShortcutMapRows.Children.Add(_kbLine);
             ShortcutsTitle.Text = Loc("Str_Shortcuts_Title");
-            _kbPicked = _kbHeld = KbLayer.Base;
-            SetKbLayer(KbLayer.Base);
+            _kbHeld = KbLayer.Base;
+            _kbPicked = picked;
+            SetKbLayer(picked);
+        }
+
+        /// <summary>The place of a key cut from paper. It holds the focus and the words, and SetKbLayer puts the key itself in it,
+        /// another one for each layer, so the focus stays where it is while Ctrl, Shift or Alt is held.</summary>
+        private KeyCap BuildPaperKey(string id, string cap, double width)
+        {
+            var place = new KeyCap { Cap = cap, Units = width, Place = _kbKeys.Count + 1, Margin = new Thickness(0, 0, PaperKey.Gap, 0) };
+#if NET48 || WINDOWS
+            // The key measures its words in this mode before it's in the window, whose own is wider. It's also the one for a board
+            // that a small window shrinks, as in AppScale.cs.
+            TextOptions.SetTextFormattingMode(place, TextFormattingMode.Ideal);
+#endif
+            Listen(place);
+            _kbKeys[id] = (place, null, null);
+            return place;
+        }
+
+        /// <summary>The key that belongs in this place now. A name too long to read on it leaves the stroke in its group's color,
+        /// and the line under the board says it in full.</summary>
+        private PaperKey CutKey(KeyCap place, (string Keys, string Desc, string Cat)? does, bool held)
+        {
+            PaperKey Make(string? words) => PaperKey.Key(this, place.Cap, place.Units, place.Place, words, does is { } one ? "KsCat" + one.Cat : null, held);
+            var key = Make(does is { } action ? KeyWords(action.Keys, action.Desc) : null);
+            if (does != null && key.WordSize < SmallestKeyWords) key = Make(" ");
+            key.Margin = new Thickness(0);
+            return key;
+        }
+
+        // The smallest words on a key, in the size the board has before a small window shrinks it.
+        private const double SmallestKeyWords = 9;
+
+        /// <summary>The text a key has on the map, where the row's own is a sentence or belongs to a page. build/shortcut-catalog.py
+        /// reads this table too, so the website's keyboard says the same.</summary>
+        private static readonly Dictionary<string, string> KeyTexts = new()
+        {
+            ["F8"] = "Str_View_Topology", ["Ctrl + T"] = "Str_View_Devices", ["Ctrl + Shift + T"] = "Str_Workspace_Terminal",
+            ["F5"] = "Str_Btn_Scan", ["Esc"] = "Str_Btn_Cancel", ["Ctrl + R"] = "Str_Ctx_RescanOne", ["Ctrl + F"] = "Str_Lbl_Subnet",
+            ["Ctrl + Shift + F"] = "Str_Key_Filter", ["Ctrl + A"] = "Str_Ctx_SelectAll", ["Enter"] = "Str_Card_Browser",
+            ["F3"] = "Str_Card_Diagnose", ["Ctrl + P"] = "Str_Ctx_Ping", ["Ctrl + D"] = "Str_Ctx_Rdp", ["Ctrl + S"] = "Str_Ctx_Ssh",
+            ["Ctrl + Shift + S"] = "Str_Ctx_SshAs", ["Ctrl + C"] = "Str_Key_CopyIp", ["Ctrl + Shift + C"] = "Str_Key_CopyMac",
+            ["Ctrl + Alt + C"] = "Str_Key_CopyHost", ["F2"] = "Str_Card_Rename", ["Ctrl + Alt + N"] = "Str_Key_ClearName",
+            ["Ctrl + Alt + T"] = "Str_Key_ClearType", ["Ctrl + Shift + B"] = "Str_Key_Approve", ["Ctrl + Shift + Y"] = "Str_Ctx_Copy",
+            ["Ctrl + Shift + H"] = "Str_History_ViewChanges", ["Delete"] = "Str_Card_Remove", ["Ctrl + Shift + V"] = "Str_Ctx_Paste",
+            ["Ctrl + Shift + A"] = "Str_Ctx_SelectAll", ["Ctrl + Shift + L"] = "Str_Card_Clear", ["Ctrl + G"] = "Str_Topology_Order",
+            ["Ctrl + 3"] = "IP",   // the same in every language, so it's in no language file
+            // By the side you see in every language, so ShortcutDescription's exchange from right to left isn't for these.
+            ["Alt + Shift + Left"] = "Str_Key_SidebarLeft", ["Alt + Shift + Right"] = "Str_Key_SidebarRight",
+        };
+
+        /// <summary>What a key does in the few words it has room for. A text too long for a key has a short one beside it in the
+        /// language files, under the same name with _Key behind it.</summary>
+        private string KeyWords(string keys, string desc)
+        {
+            string text = KeyTexts.TryGetValue(keys, out string? other) ? other : desc;
+            return (TryFindResource(text + "_Key") as string ?? Loc(text)).TrimEnd('.', '…', ' ');
         }
 
         /// <summary>A blank keycap; SetKbLayer fills in the caption, color and dim state for the
@@ -274,6 +344,14 @@ namespace KillerScan.Shell
             key.SetResourceReference(Border.BackgroundProperty, "KeyCapBrush");
             key.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
 
+            Listen(key);
+            _kbKeys[id] = (key, actionText, bar);
+            return key;
+        }
+
+        // The line under the board follows the pointer and the focus.
+        private void Listen(KeyCap key)
+        {
 #if NET48 || WINDOWS
             // A border gets Windows' black dots for a focus frame, which a dark theme swallows.
             key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
@@ -282,9 +360,6 @@ namespace KillerScan.Shell
             key.MouseLeave += (_, _) => ShowKbLine(null);
             key.GotKeyboardFocus += (_, _) => ShowKbLine(key);
             key.LostKeyboardFocus += (_, _) => { key.Focusable = key.Says.Length > 0; ShowKbLine(null); };
-
-            _kbKeys[id] = (key, actionText, bar);
-            return key;
         }
 
         /// <summary>Says under the board what this key does, or nothing.</summary>
@@ -295,12 +370,26 @@ namespace KillerScan.Shell
         {
             /// <summary>The key's shortcuts on the layer shown and what they do. Empty while it has none.</summary>
             internal string Says = "";
+            /// <summary>For a key cut from paper: what is printed on it, its width, its number on the board, and what it shows now.</summary>
+            internal string Cap = "", Shows = "?";
+            internal double Units;
+            internal int Place;
 #if NET48 || WINDOWS
-            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
-                new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+
+            // The key in it would be read a second time.
+            private sealed class Peer(KeyCap key) : System.Windows.Automation.Peers.FrameworkElementAutomationPeer(key)
+            {
+                protected override List<System.Windows.Automation.Peers.AutomationPeer>? GetChildrenCore() => null;
+            }
 #else
-            protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
-                new Avalonia.Automation.Peers.ControlAutomationPeer(this);
+            protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+
+            // The key in it would be read a second time.
+            private sealed class Peer(KeyCap key) : Avalonia.Automation.Peers.ControlAutomationPeer(key)
+            {
+                protected override IReadOnlyList<Avalonia.Automation.Peers.AutomationPeer>? GetChildrenCore() => null;
+            }
 #endif
         }
 
@@ -316,11 +405,21 @@ namespace KillerScan.Shell
                 var (cap, act, bar) = kv.Value;
                 bool lit = map.TryGetValue(kv.Key, out var actions);
                 cap.Says = lit ? string.Join("   ", actions!.ConvertAll(a => $"{a.Keys}  {ShortcutDescription(a.Keys, a.Desc)}")) : "";
+                // A color says which group a key is in, and so do the words, for whoever can't tell the colors apart.
+                if (lit && _kbCut) cap.Says += "  (" + Loc(ShortcutGroups.First(g => g.Cat == actions![0].Cat).TitleKey) + ")";
                 System.Windows.Automation.AutomationProperties.SetName(cap, cap.Says);
                 // Tab stops on the lit keys. One that goes dark under the focus keeps it until the focus moves on, or it
                 // would be lost to the window each time Shift is held for Shift+Tab.
                 cap.Focusable = lit || cap.IsKeyboardFocused;
                 if (cap.IsKeyboardFocused || cap.IsMouseOver) ShowKbLine(cap);
+                if (act == null || bar == null)
+                {
+                    bool held = System.Array.IndexOf(KbLayerMods[layer], kv.Key) >= 0;
+                    string shows = lit ? cap.Says : held ? "held" : "";
+                    if (cap.Shows != shows) cap.Child = CutKey(cap, lit ? actions![0] : null, held);
+                    cap.Shows = shows;
+                    continue;
+                }
                 if (lit)
                 {
                     string categoryBrush = "KsCat" + actions![0].Cat;
@@ -344,7 +443,7 @@ namespace KillerScan.Shell
             // Modifier caps that define the layer glow accent, matching KillerNotes.
             string[] allMods = ["Ctrl", "RCtrl", "Shift", "RShift", "Alt", "RAlt"];
             foreach (var m in allMods)
-                if (_kbKeys.TryGetValue(m, out var vis))
+                if (!_kbCut && _kbKeys.TryGetValue(m, out var vis))
                     vis.Cap.SetResourceReference(Border.BorderBrushProperty,
                         System.Array.IndexOf(KbLayerMods[layer], m) >= 0 ? "PrimaryBrush" : "CardBorderBrush");
             foreach (var kv in _kbLayerBtns) kv.Value.IsChecked = kv.Key == layer;

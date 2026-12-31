@@ -826,4 +826,13 @@ Có thể tường lửa của máy chặn Windows Management Instrumentation (W
     <sys:String x:Key="Str_Login_Refused">{0} đã từ chối đăng nhập này.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan đã dừng ở đó.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Hỏi các máy</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Sao chép IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Sao chép MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Sao chép tên</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Xóa tên</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Xóa loại</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Phê duyệt</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Lọc</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Thanh bên trái</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Thanh bên phải</sys:String>
 </ResourceDictionary>

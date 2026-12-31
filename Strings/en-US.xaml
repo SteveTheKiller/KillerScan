@@ -893,4 +893,15 @@ Its firewall may block Windows Management Instrumentation (WMI).</sys:String>
     <sys:String x:Key="Str_Login_Refused">{0} refused this login.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan stopped there.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Ask the PCs</sys:String>
+    <!-- The words on a key of the keyboard map (Shell/KeyboardMap.cs). Where a text used there is too long for a key, its language has a
+         short one under the same name with _Key behind it. Where it fits, there is none. -->
+    <sys:String x:Key="Str_Key_CopyIp">Copy IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Copy MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Copy name</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Clear name</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Clear type</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Approve</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Filter</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Sidebar left</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Sidebar right</sys:String>
 </ResourceDictionary>

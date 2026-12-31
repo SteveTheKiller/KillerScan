@@ -871,4 +871,23 @@
     <sys:String x:Key="Str_Login_Refused">{0} отклонил этот вход.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan на нём остановился.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Опросить</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">Копия IP</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">Копия MAC</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Копия имени</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Удалить имя</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Сбросить тип</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Одобрить</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Фильтр</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Панель слева</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Панель справа</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Следить</sys:String>
+    <sys:String x:Key="Str_Btn_Scan_Key">Скан</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">Скан ещё раз</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Проверка</sys:String>
+    <sys:String x:Key="Str_Card_Rename_Key">Новое имя</sys:String>
+    <sys:String x:Key="Str_Services_CopyPort_Key">Копия порта</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy_Key">Копия</sys:String>
+    <sys:String x:Key="Str_Col_Vendor_Key">Вендор</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain_Key">Зерно плёнки</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Настройки</sys:String>
 </ResourceDictionary>

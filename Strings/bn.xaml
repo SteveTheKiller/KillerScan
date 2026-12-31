@@ -845,4 +845,16 @@
     <sys:String x:Key="Str_Login_Refused">{0} এই লগইন প্রত্যাখ্যান করেছে।</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan সেখানেই থেমেছে।</sys:String>
     <sys:String x:Key="Str_Login_Ask">পিসিগুলোকে জিজ্ঞাসা করুন</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">IP কপি</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">MAC কপি</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">নাম কপি</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">নাম মুছুন</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">ধরন মুছুন</sys:String>
+    <sys:String x:Key="Str_Key_Approve">অনুমোদন</sys:String>
+    <sys:String x:Key="Str_Key_Filter">ফিল্টার</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">সাইডবার বাঁয়ে</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">সাইডবার ডানে</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">আবার স্ক্যান</sys:String>
+    <sys:String x:Key="Str_Ctx_SshAs_Key">অন্য নামে SSH</sys:String>
+    <sys:String x:Key="Str_Col_Vendor_Key">নির্মাতা</sys:String>
 </ResourceDictionary>

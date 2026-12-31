@@ -861,4 +861,19 @@ Lehet, hogy a tűzfala blokkolja a Windows Management Instrumentation (WMI) szol
     <sys:String x:Key="Str_Login_Refused">{0} elutasította ezt a bejelentkezést.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">A KillerScan itt megállt.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Gépek kérdezése</sys:String>
+    <sys:String x:Key="Str_Key_CopyIp">IP másolása</sys:String>
+    <sys:String x:Key="Str_Key_CopyMac">MAC másolása</sys:String>
+    <sys:String x:Key="Str_Key_CopyHost">Név másolása</sys:String>
+    <sys:String x:Key="Str_Key_ClearName">Név törlése</sys:String>
+    <sys:String x:Key="Str_Key_ClearType">Típus törlése</sys:String>
+    <sys:String x:Key="Str_Key_Approve">Jóváhagyás</sys:String>
+    <sys:String x:Key="Str_Key_Filter">Szűrés</sys:String>
+    <sys:String x:Key="Str_Key_SidebarLeft">Oldalsáv balra</sys:String>
+    <sys:String x:Key="Str_Key_SidebarRight">Oldalsáv jobbra</sys:String>
+    <sys:String x:Key="Str_Services_Title_Key">Szolgál-tatások</sys:String>
+    <sys:String x:Key="Str_View_KeepAlive_Key">Figyelés</sys:String>
+    <sys:String x:Key="Str_Ctx_RescanOne_Key">Vizsgálat újra</sys:String>
+    <sys:String x:Key="Str_Card_Diagnose_Key">Ellenőrzés</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain_Key">Szemcse</sys:String>
+    <sys:String x:Key="Str_Settings_Title_Key">Beállítás</sys:String>
 </ResourceDictionary>
