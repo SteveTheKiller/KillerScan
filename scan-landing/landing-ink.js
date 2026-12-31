@@ -413,7 +413,8 @@
     'html body ' + CUT + '::before,html body ' + CUT + '::after{content:none!important}' +
     CUT + '{isolation:isolate}' +
     '.cut{position:absolute;left:-1px;top:-1px;width:0;height:0;z-index:-1;pointer-events:none}' +
-    '.cut-paper{position:absolute;left:-12px;top:-12px;background:var(--modal) var(--grain-img) repeat fixed;background-size:256px 256px}' +
+    /* Its paper is in landing-paper.css, because the grain's picture is found from the folder of the styles. */
+    '.cut-paper{position:absolute;left:-12px;top:-12px}' +
     '.cut svg{position:absolute;left:0;top:0;overflow:visible}' +
     '.cut-line{fill:none;stroke-width:1}.cut-lit{stroke:var(--lit)}.cut-dim{stroke:var(--dim)}.cut-ink{fill:var(--accent)}' +
     '.cut-page.cut-l{border-top-left-radius:0!important}.cut-page.cut-r{border-top-right-radius:0!important}' +

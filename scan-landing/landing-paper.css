@@ -140,6 +140,7 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 }
 :is(#paper, .content) { --fill: var(--bg); }
 :is(#paper, .feature-stage, .lin-term, .cut) { --fill: var(--modal); }
+.cut-paper { background: var(--modal) var(--grain-img) repeat fixed; background-size: 256px 256px; }
 :is(#paper, .content, .feature-stage, .lin-term) { border-color: var(--lit) var(--dim) var(--dim) var(--lit); }
 /* ---- Buttons, rows and dropdowns ---- */
 /* A browser too old for nested rules keeps the plain buttons. In a contrast theme they have the system's look. */
