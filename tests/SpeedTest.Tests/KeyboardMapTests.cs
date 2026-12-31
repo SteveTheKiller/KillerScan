@@ -61,6 +61,12 @@ internal static class KeyboardMapTests
                 {
                     string name = AutomationProperties.GetName((UIElement)paper.Parent), words = "";
                     if (name.Length == 0) continue;
+                    // The line under the board has room for all of it.
+                    var line = ((Panel)window.FindName("ShortcutMapRows")).Children.OfType<TextBlock>().Last();
+                    var whole = new TextBlock { Text = name, FontFamily = line.FontFamily, FontSize = line.FontSize };
+                    System.Windows.Media.TextOptions.SetTextFormattingMode(whole, System.Windows.Media.TextFormattingMode.Display);
+                    whole.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    if (whole.DesiredSize.Width > line.Width) wrong.Add($"{locale}: the line has {line.Width:0} px and needs {whole.DesiredSize.Width:0} for \"{name}\".");
                     words = AppDoors.Descendants(paper).OfType<TextBlock>().Last().Text;
                     string keys = name.Substring(0, name.IndexOf("  ", StringComparison.Ordinal));
                     if (words.Trim().Length > 0)

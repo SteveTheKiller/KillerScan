@@ -266,8 +266,7 @@ namespace KillerScan.Shell
         // The smallest words on a key, in the size the board has before a small window shrinks it.
         private const double SmallestKeyWords = 9;
 
-        /// <summary>The text a key has on the map, where the row's own is a sentence or belongs to a page. build/shortcut-catalog.py
-        /// reads this table too, so the website's keyboard says the same.</summary>
+        /// <summary>The text a key has on the map, where the row's own is a sentence or belongs to a page.</summary>
         private static readonly Dictionary<string, string> KeyTexts = new()
         {
             ["F8"] = "Str_View_Topology", ["Ctrl + T"] = "Str_View_Devices", ["Ctrl + Shift + T"] = "Str_Workspace_Terminal",
@@ -405,8 +404,14 @@ namespace KillerScan.Shell
                 var (cap, act, bar) = kv.Value;
                 bool lit = map.TryGetValue(kv.Key, out var actions);
                 cap.Says = lit ? string.Join("   ", actions!.ConvertAll(a => $"{a.Keys}  {ShortcutDescription(a.Keys, a.Desc)}")) : "";
-                // A color says which group a key is in, and so do the words, for whoever can't tell the colors apart.
-                if (lit && _kbCut) cap.Says += "  (" + Loc(ShortcutGroups.First(g => g.Cat == actions![0].Cat).TitleKey) + ")";
+                // A color says which group a key is in, and so do the words, for whoever can't tell the colors apart. The key has the
+                // color of what it does first, and the keys themselves are said once.
+                if (lit && _kbCut)
+                {
+                    var does = actions!.ConvertAll(a => ShortcutDescription(a.Keys, a.Desc));
+                    does[0] += " (" + Loc(ShortcutGroups.First(g => g.Cat == actions[0].Cat).TitleKey) + ")";
+                    cap.Says = actions[0].Keys + "  " + string.Join("   ", does);
+                }
                 System.Windows.Automation.AutomationProperties.SetName(cap, cap.Says);
                 // Tab stops on the lit keys. One that goes dark under the focus keeps it until the focus moves on, or it
                 // would be lost to the window each time Shift is held for Shift+Tab.
