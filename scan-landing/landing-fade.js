@@ -68,3 +68,54 @@
     [].forEach.call(table.children, function (part) { sized.observe(part); });
   });
 }());
+/* In Arabic, Hebrew, Persian and Urdu a table's "75 MB", ".deb" and "/silent" keep their order. A browser would turn them
+   around, because they begin with a number or a sign and not with a letter. */
+(function () {
+  var tables = document.querySelectorAll('table'), root = document.documentElement;
+  if (!tables.length) return;
+  var script = '\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc', theirs = new RegExp('[' + script + ']'), others = new RegExp('[^' + script + ']+', 'g');
+  /* Up to the next comma, bracket or end of a sentence. */
+  var unit = /[.%\/\\~$#@+<>=-]*[A-Za-z0-9](?:(?![.;:,!?]\s|\s?[()\[\]])[^])*/g;
+  function pieces(text) {
+    var found = [], run, one;
+    others.lastIndex = 0;
+    while ((run = others.exec(text))) {
+      /* A hyphen or slash right behind one of their own letters belongs to that word. */
+      var words = run.index ? run[0].replace(/^[\/-]+/, function (sign) { return sign.replace(/./g, ' '); }) : run[0];
+      unit.lastIndex = 0;
+      while ((one = unit.exec(words))) {
+        var piece = one[0].match(/^[^]*[A-Za-z0-9%+#\\\/\u00b0\u00d7]/)[0];
+        if (!/^[\d.,:]+$/.test(piece) && !/^[A-Za-z](?:[^]*[A-Za-z0-9])?$/.test(piece)) found.push([run.index + one.index, piece.length]);
+      }
+    }
+    return found;
+  }
+  function order(table) {
+    if (root.dir !== 'rtl') return;
+    [].forEach.call(table.querySelectorAll('td, th, caption'), function (cell) {
+      var own = !theirs.test(cell.textContent);
+      cell.classList.toggle('reads-ltr', own);
+      if (own) return;
+      var walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), nodes = [], node;
+      while ((node = walk.nextNode())) if (!node.parentElement.closest('code, kbd, pre, bdi')) nodes.push(node);
+      nodes.forEach(function (text) {
+        pieces(text.data).reverse().forEach(function (at) {
+          var part = text.splitText(at[0]), box = document.createElement('bdi');
+          part.splitText(at[1]);
+          box.dir = 'ltr';
+          part.parentNode.replaceChild(box, part);
+          box.appendChild(part);
+        });
+      });
+    });
+  }
+  var css = document.createElement('style');
+  css.textContent = 'html[dir="rtl"] .reads-ltr { unicode-bidi: plaintext; } html[dir="rtl"] :is(td, th).reads-ltr { text-align: right; }';
+  document.head.appendChild(css);
+  /* The texts of a language come after the page, and again with every change of the language. */
+  [].forEach.call(tables, function (table) {
+    order(table);
+    new MutationObserver(function () { order(table); }).observe(table, { childList: true, characterData: true, subtree: true });
+  });
+  new MutationObserver(function () { [].forEach.call(tables, order); }).observe(root, { attributes: true, attributeFilter: ['dir'] });
+}());
