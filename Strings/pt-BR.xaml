@@ -887,6 +887,14 @@ O firewall dele pode estar bloqueando a Instrumentação de Gerenciamento do Win
     <sys:String x:Key="Str_Login_Refused">{0} recusou este login.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">O KillerScan parou ali.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Perguntar aos PCs</sys:String>
+    <sys:String x:Key="Str_Key_Export">Exportar {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Ícones maiores</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Ícones menores</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Ampliar</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Reduzir</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Atalhos</sys:String>
+    <sys:String x:Key="Str_Key_About">Sobre</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Copiar IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Copiar MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Copiar nome</sys:String>

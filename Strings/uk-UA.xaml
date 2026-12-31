@@ -887,6 +887,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} відхилив цей вхід.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan на ньому зупинився.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Опитати</sys:String>
+    <sys:String x:Key="Str_Key_Export">Експорт {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Меню</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Більші значки</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Менші значки</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Наблизити</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Віддалити</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Комбінації клавіш</sys:String>
+    <sys:String x:Key="Str_Key_About">Про програму</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Копіювати IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Копіювати MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Копіювати ім'я</sys:String>

@@ -36,15 +36,12 @@ internal static class KeyboardMapTests
         NextTheme(window);
     }
 
-    /// <summary>In every language, a key with a shortcut says what it does in words that can be read, or has its stroke alone.</summary>
+    /// <summary>In every language, a key with a shortcut says what it does in words that can be read.</summary>
     private static void Words(MainWindow window)
     {
         var wrong = new List<string>();
         var alone = new SortedDictionary<string, List<string>>();
         int read = 0;
-        // Shared with KillerShell and KillerUI, whose words for them come later.
-        string[] later = { "Ctrl + E", "Ctrl + Shift + E", "Ctrl + Shift + X", "Ctrl + Shift + G", "Ctrl + Shift + J", "Ctrl + Alt + H", "Shift + F10", "Menu",
-            "Alt + Shift + +", "Alt + Shift + -", "Alt + Shift + 0", "Ctrl + Shift + +", "Ctrl + Shift + -", "Ctrl + Shift + 0", "F1", "F12" };
         AppDoors.Key(window, Key.F1);
         AppDoors.ShortcutView(window, map: true);
         foreach (Locale locale in Enum.GetValues(typeof(Locale)))
@@ -94,11 +91,7 @@ internal static class KeyboardMapTests
         LocaleManager.Apply(Locale.EnUS);
         AppDoors.Key(window, Key.Escape);
         RealAppHost.Pump(400);
-        foreach (var one in alone)
-        {
-            Console.WriteLine($"stroke alone: {one.Key} in {one.Value.Count}: {string.Join(" ", one.Value)}");
-            if (!later.Contains(one.Key)) wrong.Add($"{one.Key} has no words in {string.Join(", ", one.Value)}.");
-        }
+        foreach (var one in alone) wrong.Add($"{one.Key} has no words in {string.Join(", ", one.Value)}.");
         if (wrong.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, wrong));
         Console.WriteLine($"PASS: {read} keys have words of 9 px or more, over all layers and languages.");
     }

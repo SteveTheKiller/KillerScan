@@ -889,6 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">کمپیوٹر {0} نے یہ لاگ ان مسترد کر دیا۔</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan وہیں رک گیا۔</sys:String>
     <sys:String x:Key="Str_Login_Ask">کمپیوٹرز سے پوچھیں</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} برآمد</sys:String>
+    <sys:String x:Key="Str_Key_Menu">مینیو</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">بڑے آئیکنز</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">چھوٹے آئیکنز</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">زوم ان</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">زوم آؤٹ</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">شارٹ کٹس</sys:String>
+    <sys:String x:Key="Str_Key_About">تعارف</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP کاپی</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC کاپی</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">نام کاپی</sys:String>

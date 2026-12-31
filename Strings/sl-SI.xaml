@@ -822,6 +822,14 @@ Morda njegov požarni zid blokira Windows Management Instrumentation (WMI).</sys
     <sys:String x:Key="Str_Login_Refused">{0} je zavrnil to prijavo.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan se je tam ustavil.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Vprašaj računalnike</sys:String>
+    <sys:String x:Key="Str_Key_Export">Izvozi {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Meni</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Večje ikone</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Manjše ikone</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Povečaj</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Pomanjšaj</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Bližnjice</sys:String>
+    <sys:String x:Key="Str_Key_About">O programu</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Kopiraj IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Kopiraj MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Kopiraj ime</sys:String>

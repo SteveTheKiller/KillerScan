@@ -861,6 +861,15 @@ Lehet, hogy a tűzfala blokkolja a Windows Management Instrumentation (WMI) szol
     <sys:String x:Key="Str_Login_Refused">{0} elutasította ezt a bejelentkezést.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">A KillerScan itt megállt.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Gépek kérdezése</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} export</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menü</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Nagyobb ikonok</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Kisebb ikonok</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Nagyítás</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Kicsinyítés</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Parancsikonok</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts_Key">Billentyűk</sys:String>
+    <sys:String x:Key="Str_Key_About">Névjegy</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP másolása</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC másolása</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Név másolása</sys:String>

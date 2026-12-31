@@ -888,6 +888,15 @@ Dess brandvägg kanske blockerar Windows Management Instrumentation (WMI).</sys:
     <sys:String x:Key="Str_Login_Refused">{0} nekade inloggningen.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan stannade där.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Fråga datorerna</sys:String>
+    <sys:String x:Key="Str_Key_Export">Exportera {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Meny</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Större ikoner</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Mindre ikoner</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Zooma in</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Zooma ut</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Kortkommandon</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts_Key">Genvägar</sys:String>
+    <sys:String x:Key="Str_Key_About">Om</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Kopiera IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Kopiera MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Kopiera namn</sys:String>

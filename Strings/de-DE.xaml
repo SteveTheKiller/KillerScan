@@ -846,6 +846,15 @@ Vielleicht blockiert seine Firewall die Windows-Verwaltungsinstrumentation (WMI)
     <sys:String x:Key="Str_Login_Refused">{0} hat diese Anmeldung abgelehnt.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan hat dort angehalten.</sys:String>
     <sys:String x:Key="Str_Login_Ask">PCs fragen</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} exportieren</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menü</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Größere Symbole</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Kleinere Symbole</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Größer</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Kleiner</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Kurzbefehle</sys:String>
+    <sys:String x:Key="Str_Key_About">Info</sys:String>
+    <sys:String x:Key="Str_Card_Reset_Key">Standard</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP kopieren</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC kopieren</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Namen kopieren</sys:String>

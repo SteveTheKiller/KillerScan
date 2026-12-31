@@ -845,6 +845,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} এই লগইন প্রত্যাখ্যান করেছে।</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan সেখানেই থেমেছে।</sys:String>
     <sys:String x:Key="Str_Login_Ask">পিসিগুলোকে জিজ্ঞাসা করুন</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} এক্সপোর্ট</sys:String>
+    <sys:String x:Key="Str_Key_Menu">মেনু</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">বড় আইকন</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">ছোট আইকন</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">জুম ইন</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">জুম আউট</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">শর্টকাট</sys:String>
+    <sys:String x:Key="Str_Key_About">অ্যাবাউট</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP কপি</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC কপি</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">নাম কপি</sys:String>

@@ -889,6 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">המחשב {0} סירב לכניסה הזו.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan עצר שם.</sys:String>
     <sys:String x:Key="Str_Login_Ask">שאילת המחשבים</sys:String>
+    <sys:String x:Key="Str_Key_Export">ייצוא {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">תפריט</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">סמלים גדולים</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">סמלים קטנים</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">הגדלה</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">הקטנה</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">קיצורי דרך</sys:String>
+    <sys:String x:Key="Str_Key_About">אודות</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">העתקת IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">העתקת MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">העתקת שם</sys:String>

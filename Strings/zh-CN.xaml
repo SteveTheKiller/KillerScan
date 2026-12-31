@@ -845,6 +845,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} 拒绝了此登录。</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan 已在此停止。</sys:String>
     <sys:String x:Key="Str_Login_Ask">查询电脑</sys:String>
+    <sys:String x:Key="Str_Key_Export">导出 {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">菜单</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">放大图标</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">缩小图标</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">放大</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">缩小</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">快捷键</sys:String>
+    <sys:String x:Key="Str_Key_About">关于</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">复制 IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">复制 MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">复制名称</sys:String>

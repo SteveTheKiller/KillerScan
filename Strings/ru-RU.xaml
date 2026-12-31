@@ -871,6 +871,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} отклонил этот вход.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan на нём остановился.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Опросить</sys:String>
+    <sys:String x:Key="Str_Key_Export">Экспорт {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Меню</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Значки крупнее</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Значки мельче</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Крупнее</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Мельче</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Сочетания клавиш</sys:String>
+    <sys:String x:Key="Str_Key_About">О программе</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Копия IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Копия MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Копия имени</sys:String>

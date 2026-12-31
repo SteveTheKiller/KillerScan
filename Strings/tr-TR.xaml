@@ -845,6 +845,14 @@ Güvenlik duvarı Windows Yönetim Araçları'nı (WMI) engelliyor olabilir.</sy
     <sys:String x:Key="Str_Login_Refused">{0} bu oturumu reddetti.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan orada durdu.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Bilgisayarlara sor</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} dışa aktar</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menü</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Büyük simgeler</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Küçük simgeler</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Yakınlaştır</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Uzaklaştır</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Kısayollar</sys:String>
+    <sys:String x:Key="Str_Key_About">Hakkında</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP kopyala</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC kopyala</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Adı kopyala</sys:String>

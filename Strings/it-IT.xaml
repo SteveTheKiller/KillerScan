@@ -861,6 +861,14 @@ Forse il suo firewall blocca Strumentazione gestione Windows (WMI).</sys:String>
     <sys:String x:Key="Str_Login_Refused">{0} ha rifiutato questo accesso.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan si è fermato lì.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Chiedi ai PC</sys:String>
+    <sys:String x:Key="Str_Key_Export">Esporta {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Icone più grandi</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Icone più piccole</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Ingrandisci</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Riduci</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Scorciatoie</sys:String>
+    <sys:String x:Key="Str_Key_About">Info</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Copia IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Copia MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Copia nome</sys:String>

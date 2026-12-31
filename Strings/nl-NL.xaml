@@ -885,6 +885,14 @@ Misschien blokkeert de firewall Windows Management Instrumentation (WMI).</sys:S
     <sys:String x:Key="Str_Login_Refused">{0} weigerde deze aanmelding.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan is daar gestopt.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Pc's vragen</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} exporteren</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Grotere iconen</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Kleinere iconen</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Inzoomen</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Uitzoomen</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Sneltoetsen</sys:String>
+    <sys:String x:Key="Str_Key_About">Info</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP kopiëren</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC kopiëren</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Naam kopiëren</sys:String>

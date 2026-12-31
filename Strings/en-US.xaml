@@ -895,6 +895,14 @@ Its firewall may block Windows Management Instrumentation (WMI).</sys:String>
     <sys:String x:Key="Str_Login_Ask">Ask the PCs</sys:String>
     <!-- The words on a key of the keyboard map (Shell/KeyboardMap.cs). Where a text used there is too long for a key, its language has a
          short one under the same name with _Key behind it. Where it fits, there is none. -->
+    <sys:String x:Key="Str_Key_Export">Export {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Larger icons</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Smaller icons</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Zoom in</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Zoom out</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Shortcuts</sys:String>
+    <sys:String x:Key="Str_Key_About">About</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Copy IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Copy MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Copy name</sys:String>

@@ -889,6 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} ने यह लॉगिन अस्वीकार कर दिया।</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan वहीं रुक गया।</sys:String>
     <sys:String x:Key="Str_Login_Ask">पीसी से पूछें</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} निर्यात</sys:String>
+    <sys:String x:Key="Str_Key_Menu">मेनू</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">बड़े आइकन</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">छोटे आइकन</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">ज़ूम इन</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">ज़ूम आउट</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_Key_About">परिचय</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP कॉपी करें</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC कॉपी करें</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">नाम कॉपी करें</sys:String>

@@ -885,6 +885,14 @@
     <sys:String x:Key="Str_Login_Refused">{0} ปฏิเสธ&#8203;การ&#8203;เข้าสู่ระบบ&#8203;นี้</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan หยุด&#8203;ที่นั่น</sys:String>
     <sys:String x:Key="Str_Login_Ask">ถาม&#8203;พีซี</sys:String>
+    <sys:String x:Key="Str_Key_Export">ส่งออก {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">เมนู</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">ไอคอนใหญ่ขึ้น</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">ไอคอนเล็กลง</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">ซูมเข้า</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">ซูมออก</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">คีย์ลัด</sys:String>
+    <sys:String x:Key="Str_Key_About">เกี่ยวกับ</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">คัดลอก IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">คัดลอก MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">คัดลอกชื่อ</sys:String>

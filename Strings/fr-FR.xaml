@@ -845,6 +845,14 @@ Son pare-feu bloque peut-être Windows Management Instrumentation (WMI).</sys:St
     <sys:String x:Key="Str_Login_Refused">{0} a refusé cette connexion.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan s'est arrêté là.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Interroger les PC</sys:String>
+    <sys:String x:Key="Str_Key_Export">Exporter {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Icônes + grandes</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Icônes + petites</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Zoom avant</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Zoom arrière</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Raccourcis</sys:String>
+    <sys:String x:Key="Str_Key_About">À propos</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Copier l'IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Copier la MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Copier le nom</sys:String>

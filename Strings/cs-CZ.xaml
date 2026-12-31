@@ -843,6 +843,14 @@ Jeho firewall možná blokuje službu Windows Management Instrumentation (WMI).<
     <sys:String x:Key="Str_Login_Refused">{0} toto přihlášení odmítl.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan se tam zastavil.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Zeptat se počítačů</sys:String>
+    <sys:String x:Key="Str_Key_Export">Export {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Nabídka</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Větší ikony</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Menší ikony</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Přiblížit</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Oddálit</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Klávesové zkratky</sys:String>
+    <sys:String x:Key="Str_Key_About">O aplikaci</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">Kopírovat IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">Kopírovat MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Kopírovat název</sys:String>

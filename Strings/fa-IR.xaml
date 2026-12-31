@@ -889,6 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">رایانه {0} این ورود را نپذیرفت.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan همان‌جا متوقف شد.</sys:String>
     <sys:String x:Key="Str_Login_Ask">پرسیدن از رایانه‌ها</sys:String>
+    <sys:String x:Key="Str_Key_Export">برون‌بری {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">منو</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">نماد بزرگ‌تر</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">نماد کوچک‌تر</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">بزرگ‌نمایی</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">کوچک‌نمایی</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">میان‌برها</sys:String>
+    <sys:String x:Key="Str_Key_About">درباره</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">کپی IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">کپی MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">کپی نام</sys:String>

@@ -889,6 +889,14 @@
     <sys:String x:Key="Str_Login_Refused">رفض {0} تسجيل الدخول هذا.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">توقف KillerScan هناك.</sys:String>
     <sys:String x:Key="Str_Login_Ask">سؤال الأجهزة</sys:String>
+    <sys:String x:Key="Str_Key_Export">تصدير {0}</sys:String>
+    <sys:String x:Key="Str_Key_Menu">القائمة</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">أيقونات أكبر</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">أيقونات أصغر</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">تكبير</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">تصغير</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">الاختصارات</sys:String>
+    <sys:String x:Key="Str_Key_About">حول</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">نسخ IP</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">نسخ MAC</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">نسخ الاسم</sys:String>

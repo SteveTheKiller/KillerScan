@@ -266,7 +266,8 @@ namespace KillerScan.Shell
         // The smallest words on a key, in the size the board has before a small window shrinks it.
         private const double SmallestKeyWords = 9;
 
-        /// <summary>The text a key has on the map, where the row's own is a sentence or belongs to a page.</summary>
+        /// <summary>The text a key has on the map, where the row's own is a sentence or belongs to a page. A kind of file behind
+        /// the name goes into the text. build/shortcut-catalog.py reads this table too, for the website's keyboard.</summary>
         private static readonly Dictionary<string, string> KeyTexts = new()
         {
             ["F8"] = "Str_View_Topology", ["Ctrl + T"] = "Str_View_Devices", ["Ctrl + Shift + T"] = "Str_Workspace_Terminal",
@@ -279,6 +280,11 @@ namespace KillerScan.Shell
             ["Ctrl + Shift + H"] = "Str_History_ViewChanges", ["Delete"] = "Str_Card_Remove", ["Ctrl + Shift + V"] = "Str_Ctx_Paste",
             ["Ctrl + Shift + A"] = "Str_Ctx_SelectAll", ["Ctrl + Shift + L"] = "Str_Card_Clear", ["Ctrl + G"] = "Str_Topology_Order",
             ["Ctrl + 3"] = "IP",   // the same in every language, so it's in no language file
+            ["Ctrl + E"] = "Str_Key_Export CSV", ["Ctrl + Shift + E"] = "Str_Key_Export HTML", ["Ctrl + Shift + X"] = "Str_Key_Export TXT",
+            ["Ctrl + Shift + G"] = "Str_Key_Export PNG", ["Ctrl + Shift + J"] = "Str_Key_Export JPG", ["Ctrl + Alt + H"] = "Str_Key_Export SVG",
+            ["Shift + F10"] = "Str_Key_Menu", ["Menu"] = "Str_Key_Menu", ["F1"] = "Str_Key_Shortcuts", ["F12"] = "Str_Key_About",
+            ["Alt + Shift + +"] = "Str_Key_IconsLarger", ["Alt + Shift + -"] = "Str_Key_IconsSmaller", ["Alt + Shift + 0"] = "Str_Card_Reset",
+            ["Ctrl + Shift + +"] = "Str_Key_ZoomIn", ["Ctrl + Shift + -"] = "Str_Key_ZoomOut", ["Ctrl + Shift + 0"] = "Str_Card_Reset",
             // By the side you see in every language, so ShortcutDescription's exchange from right to left isn't for these.
             ["Alt + Shift + Left"] = "Str_Key_SidebarLeft", ["Alt + Shift + Right"] = "Str_Key_SidebarRight",
         };
@@ -287,8 +293,8 @@ namespace KillerScan.Shell
         /// language files, under the same name with _Key behind it.</summary>
         private string KeyWords(string keys, string desc)
         {
-            string text = KeyTexts.TryGetValue(keys, out string? other) ? other : desc;
-            return (TryFindResource(text + "_Key") as string ?? Loc(text)).TrimEnd('.', '…', ' ');
+            string[] text = (KeyTexts.TryGetValue(keys, out string? other) ? other : desc).Split(' ');
+            return (TryFindResource(text[0] + "_Key") as string ?? Loc(text[0])).Replace("{0}", text[text.Length - 1]).TrimEnd('.', '…', ' ');
         }
 
         /// <summary>A blank keycap; SetKbLayer fills in the caption, color and dim state for the

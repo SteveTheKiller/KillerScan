@@ -887,6 +887,16 @@
     <sys:String x:Key="Str_Login_Refused">{0} бұл кіруді қабылдамады.</sys:String>
     <sys:String x:Key="Str_Login_Stopped">KillerScan сол жерде тоқтады.</sys:String>
     <sys:String x:Key="Str_Login_Ask">Сұрау</sys:String>
+    <sys:String x:Key="Str_Key_Export">{0} экспорт</sys:String>
+    <sys:String x:Key="Str_Key_Menu">Мәзір</sys:String>
+    <sys:String x:Key="Str_Key_IconsLarger">Үлкен белгілер</sys:String>
+    <sys:String x:Key="Str_Key_IconsSmaller">Кіші белгілер</sys:String>
+    <sys:String x:Key="Str_Key_ZoomIn">Үлкейту</sys:String>
+    <sys:String x:Key="Str_Key_ZoomOut">Кішірейту</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Пернелер тіркесімдері</sys:String>
+    <sys:String x:Key="Str_Key_About">Бағдарлама туралы</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts_Key">Пернелер</sys:String>
+    <sys:String x:Key="Str_Key_About_Key">Ақпарат</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP көшіру</sys:String>
     <sys:String x:Key="Str_Key_CopyMac">MAC көшіру</sys:String>
     <sys:String x:Key="Str_Key_CopyHost">Атауын көшіру</sys:String>
