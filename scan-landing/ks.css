@@ -920,7 +920,7 @@ html[data-theme] body .content .doc-pager a {
 }
 
 /* Trash Polka: the tattoo theme, ported from KillerUI (Controls/TrashPolkaInk.cs) through
-   killertools.net. trash-polka.js draws the pieces in the chosen accent and sets --tp-page,
+   killertools.net. landing-paper.css and trash-polka.js set the pictures of the chosen accent: --tp-page,
    --tp-chrome, --tp-card, --tp-popup and --tp-size. Window surfaces pin the ink to the viewport
    like the apps pin it to the window; popups draw from their own corner. A flat gray pane here
    means a layer lost its ink, which is a bug, not a style. */

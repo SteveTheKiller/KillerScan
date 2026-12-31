@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   var root = document.documentElement, marked = [], waiting = 0;
-  var pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  /* Turns any color into red, green and blue. No canvas, because some browsers have none that works. */
+  var probe = document.body.appendChild(document.createElement('i'));
+  probe.hidden = true;
   var MAY = 'h1, h2, h3, h4, .acc-head, .help-cat, .eyebrow, .engine-kicker, .tb-mcp-accent, .killermcp-accent, .on-marker';
   var INKS = { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' };
 
@@ -216,8 +218,9 @@
   }
   /* The name is dark or white, whichever reads better on the ink, and black where neither reaches 4.5 to 1. */
   function nameOn(color) {
-    pen.clearRect(0, 0, 1, 1); pen.fillStyle = '#000'; pen.fillStyle = color; pen.fillRect(0, 0, 1, 1);
-    var a = light([].slice.call(pen.getImageData(0, 0, 1, 1).data, 0, 3)), dark = light([0x24, 0x23, 0x1C]);
+    probe.style.color = '#000'; probe.style.color = color;
+    var is = getComputedStyle(probe).color, rgb = is.replace(/^color\(\S+/, '').match(/[\d.]+(e-?\d+)?/g).slice(0, 3).map(function (v) { return is.indexOf('color(') ? +v : v * 255; });
+    var a = light(rgb), dark = light([0x24, 0x23, 0x1C]);
     var onDark = (a + .05) / (dark + .05), onWhite = 1.05 / (a + .05);
     return Math.max(onDark, onWhite) < 4.5 ? '#000' : onDark >= onWhite ? '#24231C' : '#fff';
   }
