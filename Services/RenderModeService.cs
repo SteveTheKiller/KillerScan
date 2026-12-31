@@ -38,10 +38,11 @@ namespace KillerScan.Services
             return false;
         }
 
-        /// <summary>Called at startup before any window exists.</summary>
+        /// <summary>Called at startup before any window exists. A start that follows one the graphics driver kept from drawing
+        /// (Shell/DrawingGuard.cs) stays without the graphics card.</summary>
         internal static void Apply()
         {
-            RenderOptions.ProcessRenderMode = RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
+            RenderOptions.ProcessRenderMode = KillerFamily.Shell.DrawingGuard.Again || RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
         }
     }
 }

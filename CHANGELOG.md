@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 2.1.0 saves your scans from the first one on, keeps speed tests in History, and adds Dutch and Thai.
 
 ### Fixed
+- On Windows, when the graphics driver hangs as KillerScan starts, KillerScan starts again without the graphics card instead of staying invisible and keeping the processor busy.
 - On Windows, the card behind the Place button opens under it in a maximized window too. It opened above the screen's edge there.
 - In an enlarged app in a small window, the device filter no longer covers the Place button. The app's name makes room for it.
 - The sidebar and the icons beside it grow with the app size, like the rest of the window.

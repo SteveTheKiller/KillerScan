@@ -102,6 +102,7 @@ internal static class Program
             if (args.SequenceEqual(new[] { "--terminal" })) { await View(); return 0; }
             if (args.SequenceEqual(new[] { "--menu-separators" })) { await MenuSeparatorThemeTests.Run(); Console.WriteLine("PASS: menu separator regression suite (1 selected)."); return 0; }
             if (args.SequenceEqual(new[] { "--startup-fade" })) { await StartupFadeTests.Run(); Console.WriteLine("PASS: startup fade regression suite (1 selected)."); return 0; }
+            if (args.SequenceEqual(new[] { "--drawing-guard", "--demo" })) { DrawingGuardTests.Prepare(); RealAppHost.Run(DrawingGuardTests.Run, minutes: 2); return 0; }
             if (args.SequenceEqual(new[] { "--release-ui", "--demo" })) { RealAppHost.Run(ReleaseUiTests.Run, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--scan-options-ui", "--demo" })) { RealAppHost.Run(ReleaseUiTests.RunScanOptions, minutes: 9); return 0; }
             if (args.SequenceEqual(new[] { "--history-ui" })) { await HistoryUiTests.Run(); return 0; }

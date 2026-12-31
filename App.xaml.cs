@@ -94,6 +94,8 @@ namespace KillerScan
             Controls.ContextMenuFlip.Register();   // a card that flips at a screen edge keeps the 5px gap
             // The motif cache builder: a windowless child the main window starts at idle priority
             // (Controls/ThemeMotif.cs). It runs first, so the child never opens a window or a prompt.
+            // Nobody would end one that a hung graphics driver keeps from drawing, so it tries that out first.
+            if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) KillerFamily.Shell.DrawingGuard.TryOut();
             if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
             {
                 Shutdown(builderExit);
@@ -124,6 +126,11 @@ namespace KillerScan
                     w.SetResourceReference(Control.FontFamilyProperty, "UiFont");
             }));
             Services.EngineHost.Configure();
+            // The first drawing. A start that a hung graphics driver keeps from it ends and is tried once more without the graphics
+            // card (Shell/DrawingGuard.cs). The demo counts only when it stands alone, because "/demo /scan" is a command.
+            bool demoAlone = e.Args.Length == 1;
+            KillerFamily.Shell.DrawingGuard.Watch(e.Args, KillerFamily.Deployment.StartupRegistration.MinimizedArgument, "--uiscan", "/uiscan", "uiscan",
+                Services.FinishUpdate.FailedArgument, demoAlone ? "--demo" : "--uiscan", demoAlone ? "/demo" : "/uiscan");
             Shell.MainWindow.PublishGrainTile();   // install and uninstall dialogs open before any main window
             // Startup prompts can close before the main window exists.
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
