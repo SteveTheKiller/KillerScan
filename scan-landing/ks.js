@@ -65,7 +65,7 @@
     }
     function syncPreview(name) {
       var active = group.querySelector('.swatch[data-theme="' + name + '"]') || group.querySelector('.swatch');
-      if (active) preview.className = active.className;
+      if (active) { preview.className = active.className; preview.style.cssText = active.style.cssText; }   // the accent stands in the style
       preview.removeAttribute('aria-pressed');
     }
     toggle.addEventListener('click', function (e) {
