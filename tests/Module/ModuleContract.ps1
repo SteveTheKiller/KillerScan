@@ -113,12 +113,12 @@ try {
     Require (@(scan 192.0.2.0/30).Count -eq 0) 'Without -Place no /location is passed.'
 
     $speed = '{"endpoint":"https://speed.cloudflare.com/","downloadMbps":91.4,"uploadMbps":40.2,"source":"KillerMCP"}'
-    $env:KS_EXE = New-FakeExe 'runs' ('[{"number":1,"scannedAt":"2026-12-29T10:00:00.0000000-08:00","location":"Office","target":"speed.cloudflare.com","name":"","devices":0,"completion":"Complete","adapter":"","kind":"speedtest","speed":' + $speed + '},{"number":2,"scannedAt":"2026-12-29T09:00:00.0000000-08:00","location":"Office","target":"192.0.2.0/30","name":"","devices":2,"completion":"Complete","adapter":"","kind":"scan","speed":null}]') '' 0
+    $env:KS_EXE = New-FakeExe 'runs' ('[{"number":1,"scannedAt":"2026-12-29T09:00:00.0000000-08:00","location":"Office","target":"192.0.2.0/30","name":"","devices":2,"completion":"Complete","adapter":"","kind":"scan","speed":null},{"number":2,"scannedAt":"2026-12-29T10:00:00.0000000-08:00","location":"Office","target":"speed.cloudflare.com","name":"","devices":0,"completion":"Complete","adapter":"","kind":"speedtest","speed":' + $speed + '}]') '' 0
     $runs = @(scanhistory)
-    Require ($runs.Count -eq 2 -and $runs[0].Kind -eq 'speedtest' -and $runs[0].Speed.downloadMbps -eq 91.4 -and $runs[1].Kind -eq 'scan' -and $null -eq $runs[1].Speed) 'scanhistory tells speed tests from scans and gives their figures.'
+    Require ($runs.Count -eq 2 -and $runs[0].Kind -eq 'scan' -and $null -eq $runs[0].Speed -and $runs[1].Kind -eq 'speedtest' -and $runs[1].Speed.downloadMbps -eq 91.4) 'scanhistory tells speed tests from scans and gives their figures.'
     Require ($runs[0].Place -eq 'Office' -and $runs[0].Location -eq 'Office') 'scanhistory names the Place, and keeps the earlier property.'
     $env:KS_EXE = New-FakeExe 'onetest' ('{"scannedAt":"2026-12-29T10:00:00.0000000-08:00","location":"Office","target":"speed.cloudflare.com","name":"","completion":"Complete","adapter":"","devices":[],"kind":"speedtest","speed":' + $speed + '}') '' 0
-    Require ((scanhistory -Run 1).uploadMbps -eq 40.2) 'One speed test comes back with its figures.'
+    Require ((scanhistory -Run 2).uploadMbps -eq 40.2) 'One speed test comes back with its figures.'
 
     $skipped = Join-Path $work 'skipped.cmd'
     Set-Content -LiteralPath $skipped -Encoding Ascii -Value @(
