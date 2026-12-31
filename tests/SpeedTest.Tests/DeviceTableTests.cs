@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -72,6 +73,7 @@ internal static class DeviceTableTests
 
             DeviceCardCorners(workspace, grid, device);
             SelectedTypeText(workspace, grid);
+            LightTypeText(workspace, grid);
         }
         finally { window.Close(); }
     }
@@ -109,6 +111,46 @@ internal static class DeviceTableTests
         Require(checkedPairs == 112 && unreadable.Count == 0,
             $"A selected row's Type text is readable: {unreadable.Count} of {checkedPairs} theme and accent pairs are not: {string.Join(", ", unreadable)}.");
         Console.WriteLine("PASS: a selected row's Type text reads in every theme and accent.");
+    }
+
+    // In Light, each type's word reads at 4.5:1 on a plain and on a striped row. The pane is #E0E0E0, and with its grain #DADADA
+    // on average; a stripe is 10% black on that. The report's Light page has the same colors, and its 98SE page has that theme's.
+    private static void LightTypeText(ScanWorkspace workspace, DataGrid grid)
+    {
+        string[] types = ["Router", "Router/DNS", "Windows", "Windows Server", "Printer", "Switch/AP", "Hypervisor", "NAS", "IoT", "Server", "Linux/SSH",
+            "DNS Server", "Home Assistant", "Mobile", "Camera", "Apple Device", "Smart TV", "Apple TV", "Media Streamer"];
+        var devices = types.Select((type, i) => new NetworkDevice { IpAddress = "192.0.2." + (i + 1), DeviceType = type, OpenPorts = [80] }).ToArray();
+        workspace.LoadSnapshot("192.0.2.0/24", devices);
+        Pump();
+        grid.UnselectAll();
+        var palette = Application.Current.Resources.MergedDictionaries[0];
+        var paper = Color.FromRgb(0xDA, 0xDA, 0xDA);
+        var stripe = Over(Color.FromArgb(26, 0, 0, 0), paper);
+        var wrong = new List<string>();
+        var report = typeof(KillerScan.App).Assembly.GetType("KillerScan.Services.ReportExport", true)!;
+        try
+        {
+            foreach (var theme in new[] { KillerScan.Services.Theme.Light, KillerScan.Services.Theme.SE98 })
+            {
+                KillerScan.Services.ThemeManager.LoadDict(theme, KillerScan.Services.Accent.Green);
+                var page = (Dictionary<string, string>)report.GetMethod("TypeMapFor", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [theme == KillerScan.Services.Theme.Light ? "light" : "se98"])!;
+                foreach (var device in devices)
+                {
+                    grid.ScrollIntoView(device);
+                    Pump();
+                    var column = (DataGridColumn)workspace.FindName("ColType");
+                    var cell = column.GetCellContent(device);
+                    var ink = ((SolidColorBrush)(cell as TextBlock ?? Descendants(cell).OfType<TextBlock>().First()).Foreground).Color;
+                    string slug = (string)report.GetMethod("TypeSlug", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [device.DeviceType])!;
+                    if (slug.Length > 0 && (Color)ColorConverter.ConvertFromString(page[slug]) != ink) wrong.Add($"{theme} {device.DeviceType} is {ink} in the table and {page[slug]} in the report");
+                    double low = Math.Min(KillerScan.Services.ColorContrast.Contrast(ink, paper), KillerScan.Services.ColorContrast.Contrast(ink, stripe));
+                    if (theme == KillerScan.Services.Theme.Light && low < 4.5) wrong.Add($"{device.DeviceType} {ink} {low:0.00}:1");
+                }
+            }
+        }
+        finally { Application.Current.Resources.MergedDictionaries[0] = palette; }
+        Require(wrong.Count == 0, "Light's device types can be read on every row: " + string.Join(", ", wrong) + ".");
+        Console.WriteLine("PASS: each device type reads at 4.5:1 on Light's plain and striped rows, in the table and in the report.");
     }
 
     private static IEnumerable<Color> Fills(Brush brush) =>

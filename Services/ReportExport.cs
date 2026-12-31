@@ -383,16 +383,19 @@ namespace KillerScan.Services
         private static readonly string[] TypeSlugs =
         ["router","windows","printer","switch","hypervisor","nas","iot","server","linux","dns","ha","mobile","camera","smarttv","media"];
 
-        // Bright set (for the dark-paned themes) and the darkened set (for the light pane).
+        // Bright set (for the dark-paned themes), the darkened set (for 98SE's white pane) and Light's, darker still for its
+        // gray one (Themes/App/Light.xaml).
         private static readonly string[] TypeBright =
         ["#F0A030","#60A0F0","#D080A0","#C0C0C0","#E06060","#40C080","#B060D0","#E08050","#D0C050","#50B0D0","#50D0A0","#A0A0F0","#F0C060","#E0A0E0","#70C0E0"];
         private static readonly string[] TypeDarkened =
         ["#B06000","#1D5FB0","#9C3F66","#5A5A5A","#B02A2A","#157A45","#6A2A9C","#B0481A","#7A6A10","#1A6A8C","#157A4F","#4040A8","#9A6800","#864A86","#256A9C"];
+        private static readonly string[] TypeOnLight =
+        ["#794200","#185094","#833556","#505050","#982424","#105C34","#6A2A9C","#873714","#5C500C","#155672","#105C3B","#4040A8","#6C4900","#703E70","#1D547C"];
 
         /// <summary>Per-theme type color map, mirroring the in-app theme overrides.</summary>
         private static Dictionary<string, string> TypeMapFor(string themeKey)
         {
-            string[] basePal = themeKey == "light" || themeKey == "se98" ? TypeDarkened : TypeBright;
+            string[] basePal = themeKey == "light" ? TypeOnLight : themeKey == "se98" ? TypeDarkened : TypeBright;
             var map = new Dictionary<string, string>();
             for (int i = 0; i < TypeSlugs.Length; i++) map[TypeSlugs[i]] = basePal[i];
             // Same-hue-as-pane tweaks the app applies in the RGB themes:

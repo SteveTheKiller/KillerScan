@@ -48,6 +48,7 @@ internal static class WindowParts
         EveryAppsKeysWork();
         HeadingsStandOverTheirColumns();
         SettingsColumnsAreEven();
+        LightTypesCanBeRead();
         RailHidesAndComesBack();
         SidebarGrowsWithTheApp();
         NewPlaceIsASplitButton();
@@ -780,22 +781,40 @@ internal static class WindowParts
         static double Left(Control part, DataGrid table) => part.TranslatePoint(new Point(0, 0), table)!.Value.X;
     }
 
-    // App Settings' columns stand 32 apart and end together, and the Update button's words stay in their column, on two lines where they
-    // need them. From right to left the first column is the right one.
+    // In Light each type's word reads at 4.5:1 on a striped row, which is 10% black on the pane's paper (#DADADA with its grain).
+    private static void LightTypesCanBeRead()
+    {
+        var before = ThemeManager.Current;
+        var window = Open(1200, 640);
+        ThemeManager.Apply(Theme.Light);
+        Program.Wait(700);
+        var stripe = Color.FromRgb(196, 196, 196);
+        string[] words = [.. new[] { "Router", "Windows", "Printer", "Switch", "Hypervisor", "Nas", "Iot", "Server", "Linux", "Dns", "Ha", "Mobile", "Camera", "Smarttv", "Media" }.Select(name => "Type" + name)];
+        var weak = words.Where(key => !(window.TryFindResource(key, window.ActualThemeVariant, out object? found) && found is ISolidColorBrush ink && ColorContrast.Contrast(ink.Color, stripe) >= 4.5)).ToList();
+        Program.Check("the device types can be read in Light", weak.Count == 0, string.Join(", ", weak));
+        if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is { Length: > 0 } shots)
+            using (var shot = window.CaptureRenderedFrame()!) shot.Save(System.IO.Path.Combine(shots, "types-linux-Light.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+        ThemeManager.Apply(before);
+        Close(window);
+    }
+
+    // App Settings' columns stand 32 apart and in English end together. In every language each button and field stays in its column with
+    // all its words, on two lines where they need them. From right to left the first column is the right one.
     private static void SettingsColumnsAreEven()
     {
         var before = ThemeManager.Current;
         var window = Open(1000, 700);
         string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
-        foreach (var (theme, language) in new[] { (Theme.Dark, Locale.EnUS), (Theme.Dark, Locale.De), (Theme.Dark, Locale.Ar), (Theme.SE98, Locale.EnUS) })
+        var opened = typeof(MainWindow).GetField("_openSettings", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        foreach (var (theme, language) in Enum.GetValues<Locale>().Select(one => (Theme.Dark, one)).Append((Theme.SE98, Locale.EnUS)))
         {
             ThemeManager.Apply(theme);
             LocaleManager.Apply(language);
-            Program.Wait(1000);
+            Program.Wait(700);
             string wrong = "it never opened";
-            var dialog = new AppSettingsDialog { Owner = window };
             DispatcherTimer.RunOnce(() =>
             {
+                if (opened.GetValue(window) is not AppSettingsDialog dialog) return;
                 T Part<T>(string name) where T : Control => dialog.FindControl<T>(name)!;
                 Rect At(Control part)
                 {
@@ -803,20 +822,29 @@ internal static class WindowParts
                     return new Rect(new Point(Math.Min(one.X, two.X), Math.Min(one.Y, two.Y)), new Point(Math.Max(one.X, two.X), Math.Max(one.Y, two.Y)));
                 }
                 var (first, second) = (At(Part<Control>("SettingsLeft")), At(Part<Control>("SettingsRight")));
-                if (language == Locale.Ar) (first, second) = (second, first);
+                if (first.Left > second.Left) (first, second) = (second, first);
                 var update = Part<Button>("DbUpdateButton");
-                var words = update.GetVisualDescendants().OfType<TextBlock>().First(text => text.Text?.Length > 1);
                 double ends = At(Part<Control>("SnmpCommunityBox")).Bottom - At(Part<Control>("CloseButton")).Bottom, free = At(Part<Control>("CloseButton")).Top - At(update).Bottom;
                 var wrongs = new List<string>();
                 if (Math.Abs(second.Left - first.Right - 32) > 0.6) wrongs.Add($"{second.Left - first.Right} apart");
                 if (language == Locale.EnUS && (Math.Abs(ends) > 30 || free > 30)) wrongs.Add($"they end {ends} apart with {free} free above Close");
-                if (At(words).Left < At(update).Left || At(words).Right > At(update).Right || words.TextLayout.Width > words.Bounds.Width + 0.6 || words.TextLayout.Height > words.Bounds.Height + 0.6)
-                    wrongs.Add($"\"{words.Text}\" needs {words.TextLayout.Width} by {words.TextLayout.Height} and has {words.Bounds.Size}");
+                foreach (var column in new[] { Part<Control>("SettingsLeft"), Part<Control>("SettingsRight") })
+                {
+                    Rect room = At(column);
+                    foreach (var part in column.GetVisualDescendants().OfType<Control>().Where(one => one.IsEffectivelyVisible && one is Button or TextBox or CheckBox))
+                        if (At(part) is var at && (at.Left < room.Left - 5 || at.Right > room.Right + 0.6 || at.Bottom > room.Bottom + 0.6)) wrongs.Add($"{part.Name} leaves its column");
+                    foreach (var words in column.GetVisualDescendants().OfType<TextBlock>().Where(one => one.IsEffectivelyVisible && one.Text?.Length > 1))
+                    {
+                        Rect holder = words.FindAncestorOfType<Button>() is { } button ? At(button) : room, at = At(words);
+                        if (at.Left < holder.Left - 0.6 || at.Right > holder.Right + 0.6 || words.TextLayout.Width > words.Bounds.Width + 0.6 || words.TextLayout.Height > words.Bounds.Height + 0.6)
+                            wrongs.Add($"\"{words.Text}\" needs {words.TextLayout.Width} by {words.TextLayout.Height} and has {words.Bounds.Size}");
+                    }
+                }
                 wrong = string.Join("; ", wrongs);
-                if (shots is { Length: > 0 }) using (var shot = dialog.CaptureRenderedFrame()!) shot.Save(System.IO.Path.Combine(shots, $"settings-linux-{theme}-{language}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                if (shots is { Length: > 0 } && language is Locale.EnUS or Locale.De or Locale.Ar) using (var shot = dialog.CaptureRenderedFrame()!) shot.Save(System.IO.Path.Combine(shots, $"settings-linux-{theme}-{language}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
                 dialog.Close();
             }, TimeSpan.FromMilliseconds(900));
-            dialog.ShowDialog();
+            window.ShowAppSettings();
             Program.Wait(300);
             Program.Check($"App Settings' columns are even and 32 apart ({theme}, {language})", wrong.Length == 0, wrong);
         }

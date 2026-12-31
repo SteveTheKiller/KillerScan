@@ -10,4 +10,19 @@
     <SolidColorBrush x:Key="KsCatTopology" Color="#a316b5" />
     <SolidColorBrush x:Key="KsCatToolbar" Color="#0077b3" />
     <SolidColorBrush x:Key="KsCatApp" Color="#cc6a00" />
+    <!-- The device types, each the family's color made darker until it reads at 4.5:1 on a striped row. IoT and Mobile do already.
+         Services/ReportExport.cs has the same ones for the report. -->
+    <SolidColorBrush x:Key="TypeRouter"     Color="#794200" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows"    Color="#185094" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter"    Color="#833556" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch"     Color="#505050" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#982424" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas"        Color="#105C34" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer"     Color="#873714" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux"      Color="#5C500C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns"        Color="#155672" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa"         Color="#105C3B" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera"     Color="#6C4900" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv"    Color="#703E70" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia"      Color="#1D547C" po:Freeze="True"/>
 </ResourceDictionary>
