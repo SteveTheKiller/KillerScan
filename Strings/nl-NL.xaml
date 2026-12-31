@@ -554,6 +554,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">Bewaart de naam, notities, opgeslagen scans, apparaatnamen, goedkeuringen, bekende apparaten, apparaattypen, geschiedenis en snelheidstests van deze plek in één bestand dat je op een andere pc kunt importeren.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exporteren</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Onthouden SSH-gebruikersnamen meenemen (wachtwoorden worden nooit opgeslagen)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Plekopties</sys:String>
     <sys:String x:Key="Str_Loc_Import">Plek importeren...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Plek {0} geïmporteerd.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">De plek kon niet worden geïmporteerd. Er is niets toegevoegd.&#10;&#10;{0}</sys:String>

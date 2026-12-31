@@ -515,6 +515,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Enregistre le nom, les notes, les analyses enregistrées, les noms d’appareils, les approbations, les appareils connus, les types d’appareils, l’historique et les tests de vitesse de ce Lieu dans un fichier que vous pouvez importer sur un autre PC.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exporter</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Inclure les noms d’utilisateur SSH mémorisés (les mots de passe ne sont jamais stockés)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Options de Lieu</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importer un Lieu...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Lieu {0} importé.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Le Lieu n’a pas pu être importé. Rien n’a été ajouté.&#10;&#10;{0}</sys:String>

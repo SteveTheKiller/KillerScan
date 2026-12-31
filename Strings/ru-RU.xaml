@@ -541,6 +541,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">Сохраняет название этого Места, заметки, сохранённые сканирования, имена устройств, одобрения, известные устройства, типы устройств, историю и тесты скорости в один файл, который можно импортировать на другом компьютере.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Экспорт</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Включить запомненные имена пользователей SSH (пароли никогда не сохраняются)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Параметры Места</sys:String>
     <sys:String x:Key="Str_Loc_Import">Импорт Места...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Место {0} импортировано.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Не удалось импортировать Место. Ничего не добавлено.&#10;&#10;{0}</sys:String>

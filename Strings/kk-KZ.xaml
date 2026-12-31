@@ -557,6 +557,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">Осы Орынның атауын, жазбаларын, сақталған сканерлеулерін, құрылғы атауларын, мақұлдауларын, белгілі құрылғыларын, құрылғы түрлерін, тарихын және жылдамдық сынақтарын басқа PC-де импорттауға болатын бір файлға сақтайды.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Экспорттау</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Есте сақталған SSH пайдаланушы аттарын қосу (құпиясөздер ешқашан сақталмайды)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Орын опциялары</sys:String>
     <sys:String x:Key="Str_Loc_Import">Орынды импорттау...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">{0} Орны импортталды.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Орынды импорттау мүмкін болмады. Ештеңе қосылған жоқ.&#10;&#10;{0}</sys:String>

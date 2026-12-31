@@ -490,6 +490,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Shrani ime tega Kraja, opombe, shranjene preglede, imena naprav, odobritve, znane naprave, vrste naprav, zgodovino in preizkuse hitrosti v eno datoteko, ki jo lahko uvoziš na drugem računalniku.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Izvozi</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Vključi zapomnjena uporabniška imena SSH (gesla se nikoli ne shranjujejo)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Možnosti Kraja</sys:String>
     <sys:String x:Key="Str_Loc_Import">Uvozi Kraj...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Kraj {0} je uvožen.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Kraja ni bilo mogoče uvoziti. Nič ni bilo dodano.&#10;&#10;{0}</sys:String>

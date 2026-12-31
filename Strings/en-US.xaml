@@ -560,6 +560,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Saves this Place's name, notes, saved scans, device names, approvals, known devices, device types, history and speed tests to one file you can import on another PC.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Export</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Include remembered SSH usernames (passwords are never stored)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Place options</sys:String>
     <sys:String x:Key="Str_Loc_Import">Import Place...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Imported Place {0}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">The Place could not be imported. Nothing was added.&#10;&#10;{0}</sys:String>

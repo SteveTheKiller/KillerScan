@@ -559,6 +559,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">نام، یادداشت‌ها، اسکن‌های ذخیره‌شده، نام دستگاه‌ها، تأییدها، دستگاه‌های شناخته‌شده، نوع دستگاه‌ها، تاریخچه و آزمون‌های سرعت این مکان را در یک فایل ذخیره می‌کند که می‌توانید آن را در رایانه دیگری درون‌ریزی کنید.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">صادر کردن</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">شامل نام‌های کاربری SSH به‌خاطرسپرده‌شده (گذرواژه‌ها هرگز ذخیره نمی‌شوند)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">گزینه‌های مکان</sys:String>
     <sys:String x:Key="Str_Loc_Import">درون‌ریزی مکان...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">مکان {0} درون‌ریزی شد.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">مکان درون‌ریزی نشد. چیزی افزوده نشد.&#10;&#10;{0}</sys:String>

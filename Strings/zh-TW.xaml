@@ -515,6 +515,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">將此地點的名稱、備註、已儲存的掃描、裝置名稱、核准記錄、已知裝置、裝置類型、歷史記錄與速度測試儲存到單一檔案，可在另一台 PC 上匯入。</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">匯出</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">包含記住的 SSH 使用者名稱（絕不儲存密碼）</sys:String>
+    <sys:String x:Key="Str_Loc_Options">地點選項</sys:String>
     <sys:String x:Key="Str_Loc_Import">匯入地點...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">已匯入地點 {0}。</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">無法匯入地點。未新增任何內容。&#10;&#10;{0}</sys:String>

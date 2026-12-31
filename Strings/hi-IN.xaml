@@ -559,6 +559,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">इस जगह का नाम, नोट्स, सहेजे गए स्कैन, डिवाइस के नाम, स्वीकृतियाँ, जाने-पहचाने डिवाइस, डिवाइस के प्रकार, इतिहास और स्पीड टेस्ट एक फ़ाइल में सहेजता है, जिसे आप दूसरे PC पर आयात कर सकते हैं।</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">निर्यात करें</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">याद रखे गए SSH उपयोगकर्ता नाम शामिल करें (पासवर्ड कभी सहेजे नहीं जाते)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">जगह के विकल्प</sys:String>
     <sys:String x:Key="Str_Loc_Import">जगह आयात करें...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">जगह {0} आयात की गई।</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">जगह आयात नहीं हो सकी। कुछ भी जोड़ा नहीं गया।&#10;&#10;{0}</sys:String>

@@ -558,6 +558,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Sparar platsens namn, anteckningar, sparade skanningar, enhetsnamn, godkännanden, kända enheter, enhetstyper, historik och hastighetstest i en fil som du kan importera på en annan dator.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportera</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Ta med sparade SSH-användarnamn (lösenord sparas aldrig)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Platsalternativ</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importera plats...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Platsen {0} importerades.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Platsen kunde inte importeras. Inget lades till.&#10;&#10;{0}</sys:String>

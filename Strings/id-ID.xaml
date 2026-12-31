@@ -559,6 +559,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Menyimpan nama, catatan, pemindaian tersimpan, nama perangkat, persetujuan, perangkat yang dikenal, jenis perangkat, riwayat, dan tes kecepatan Tempat ini ke satu file yang dapat diimpor di PC lain.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Ekspor</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Sertakan nama pengguna SSH yang diingat (kata sandi tidak pernah disimpan)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Opsi Tempat</sys:String>
     <sys:String x:Key="Str_Loc_Import">Impor Tempat...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Tempat {0} diimpor.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Tempat tidak dapat diimpor. Tidak ada yang ditambahkan.&#10;&#10;{0}</sys:String>

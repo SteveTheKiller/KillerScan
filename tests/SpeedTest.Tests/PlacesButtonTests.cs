@@ -94,8 +94,10 @@ internal static class PlacesButtonTests
                         add.InvalidateMeasure();
                         window.UpdateLayout();
                         Check(at, label.Text == word && needs <= room + 0.01, $"\"{label.Text}\" for \"{word}\" needs {needs:0.#} of {room:0.#}");
-                        string import = LocaleManager.Loc("Str_Loc_Import");
-                        Check(at + ", names", AutomationProperties.GetName(add) == word && AutomationProperties.GetName(arrow) == import && Equals(arrow.ToolTip, import),
+                        // The arrow opens a card with more than Import Place, so it's named after the card.
+                        string options = LocaleManager.Loc("Str_Loc_Options");
+                        bool own = language == Locale.EnUS ? options == "Place options" : options is not ("" or "Str_Loc_Options" or "Place options");
+                        Check(at + ", names", own && AutomationProperties.GetName(add) == word && AutomationProperties.GetName(arrow) == options && Equals(arrow.ToolTip, options),
                             $"a screen reader reads \"{AutomationProperties.GetName(add)}\" and \"{AutomationProperties.GetName(arrow)}\"");
                         if (language is Locale.EnUS or Locale.KkKZ or Locale.FaIR or Locale.UkUA) Shot($"{theme}-{size * 100:0}-{language}{(dragged ? "-narrow" : "")}");
                         if (language == Locale.FaIR && !dragged && theme == Theme.Dark) CardUnderArrow($"in Persian at {size * 100:0}%");

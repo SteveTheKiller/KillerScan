@@ -516,6 +516,7 @@ Ihre Einstellungen bleiben erhalten.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Speichert Namen, Notizen, gespeicherte Scans, Gerätenamen, Freigaben, bekannte Geräte, Gerätetypen, Verlauf und Geschwindigkeitstests dieses Orts in einer Datei, die Sie auf einem anderen PC importieren können.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportieren</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Gemerkte SSH-Benutzernamen einschließen (Passwörter werden nie gespeichert)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Ortsoptionen</sys:String>
     <sys:String x:Key="Str_Loc_Import">Ort importieren...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Ort {0} importiert.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Der Ort konnte nicht importiert werden. Es wurde nichts hinzugefügt.&#10;&#10;{0}</sys:String>

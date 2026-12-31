@@ -495,6 +495,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Lưu tên, ghi chú, các lần quét đã lưu, tên thiết bị, phê duyệt, thiết bị đã biết, loại thiết bị, lịch sử và các lần kiểm tra tốc độ của địa điểm này vào một tệp mà bạn có thể nhập trên PC khác.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Xuất</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Bao gồm tên người dùng SSH đã ghi nhớ (mật khẩu không bao giờ được lưu)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Tùy chọn địa điểm</sys:String>
     <sys:String x:Key="Str_Loc_Import">Nhập địa điểm...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Đã nhập địa điểm {0}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Không thể nhập địa điểm. Không có gì được thêm.&#10;&#10;{0}</sys:String>

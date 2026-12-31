@@ -531,6 +531,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Egyetlen fájlba menti ennek a Helynek a nevét, jegyzeteit, mentett vizsgálatait, eszközneveit, jóváhagyásait, ismert eszközeit, eszköztípusait, előzményeit és sebességtesztjeit, amelyet egy másik PC-n importálhat.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportálás</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Megjegyzett SSH-felhasználónevek belefoglalása (jelszavakat soha nem tárol)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Hely lehetőségei</sys:String>
     <sys:String x:Key="Str_Loc_Import">Hely importálása...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Hely importálva: {0}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">A Helyet nem sikerült importálni. Semmi sem lett hozzáadva.&#10;&#10;{0}</sys:String>

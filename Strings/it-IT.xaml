@@ -531,6 +531,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Salva in un unico file, importabile su un altro PC, nome, note, scansioni salvate, nomi dei dispositivi, approvazioni, dispositivi noti, tipi di dispositivo, cronologia e test di velocità di questo Luogo.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Esporta</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Includi i nomi utente SSH memorizzati (le password non vengono mai salvate)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Opzioni Luogo</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importa Luogo...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Luogo {0} importato.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Impossibile importare il Luogo. Non è stato aggiunto nulla.&#10;&#10;{0}</sys:String>

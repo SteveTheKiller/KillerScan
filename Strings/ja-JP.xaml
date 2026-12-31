@@ -526,6 +526,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">この場所の名前、メモ、保存済みスキャン、デバイス名、承認、既知のデバイス、デバイスの種類、履歴、速度テストを、別の PC でインポートできる 1 つのファイルに保存します。</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">エクスポート</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">記憶した SSH ユーザー名を含める (パスワードは保存されません)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">場所のオプション</sys:String>
     <sys:String x:Key="Str_Loc_Import">場所をインポート...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">場所 {0} をインポートしました。</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">場所をインポートできませんでした。何も追加されていません。&#10;&#10;{0}</sys:String>

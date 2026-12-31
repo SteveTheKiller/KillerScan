@@ -558,6 +558,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">이 장소의 이름, 메모, 저장된 스캔, 장치 이름, 승인, 알려진 장치, 장치 유형, 기록 및 속도 테스트를 다른 PC에서 가져올 수 있는 하나의 파일로 저장합니다.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">내보내기</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">기억된 SSH 사용자 이름 포함(암호는 저장되지 않음)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">장소 옵션</sys:String>
     <sys:String x:Key="Str_Loc_Import">장소 가져오기...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">장소 {0}을(를) 가져왔습니다.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">장소를 가져올 수 없습니다. 아무것도 추가되지 않았습니다.&#10;&#10;{0}</sys:String>

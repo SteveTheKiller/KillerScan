@@ -557,6 +557,7 @@ Innstillingene dine fjernes ikke.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Lagrer navnet, notatene, lagrede skanninger, enhetsnavn, godkjenninger, kjente enheter, enhetstyper, historikk og hastighetstester for dette Stedet i én fil du kan importere på en annen PC.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Eksporter</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Ta med lagrede SSH-brukernavn (passord lagres aldri)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Stedsalternativer</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importer Sted...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Importerte Stedet {0}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Stedet kunne ikke importeres. Ingenting ble lagt til.&#10;&#10;{0}</sys:String>

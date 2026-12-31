@@ -365,7 +365,7 @@
                          behind its arrow half (LocationsSidebar.cs). Saving a scan is in the Location picker. -->
                     <DockPanel x:Name="LocationsFooter" Margin="14,2,5,8" Visibility="Collapsed">
                         <Button x:Name="NewLocationMenuButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Click="NewLocationMenuButton_Click"
-                                AutomationProperties.Name="{DynamicResource Str_Loc_Import}" ToolTip="{DynamicResource Str_Loc_Import}"
+                                AutomationProperties.Name="{DynamicResource Str_Loc_Options}" ToolTip="{DynamicResource Str_Loc_Options}"
                                 Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Width="22" Height="30" Padding="0" Margin="1,0,0,0"
                                 HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                         <Button x:Name="NewLocationButton" Style="{StaticResource PrimaryButton}" Click="NewLocation_Click"

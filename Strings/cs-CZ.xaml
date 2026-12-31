@@ -513,6 +513,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Uloží název, poznámky, uložené skeny, názvy zařízení, schválení, známá zařízení, typy zařízení, historii a testy rychlosti tohoto Místa do jednoho souboru, který můžete importovat na jiném PC.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportovat</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Zahrnout zapamatovaná uživatelská jména SSH (hesla se nikdy neukládají)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Možnosti Místa</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importovat Místo...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Místo {0} importováno.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Místo se nepodařilo importovat. Nic nebylo přidáno.&#10;&#10;{0}</sys:String>

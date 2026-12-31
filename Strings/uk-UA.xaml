@@ -557,6 +557,7 @@
     <sys:String x:Key="Str_Loc_ExportDetail">Зберігає назву, нотатки, збережені сканування, імена пристроїв, схвалення, відомі пристрої, типи пристроїв, історію й тести швидкості цього місця в один файл, який можна імпортувати на іншому ПК.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Експорт</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Включити запам'ятовані імена користувачів SSH (паролі ніколи не зберігаються)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Параметри місця</sys:String>
     <sys:String x:Key="Str_Loc_Import">Імпортувати місце...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Місце {0} імпортовано.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Не вдалося імпортувати місце. Нічого не додано.&#10;&#10;{0}</sys:String>

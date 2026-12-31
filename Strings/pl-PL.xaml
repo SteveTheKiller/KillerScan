@@ -500,6 +500,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Zapisuje nazwę tego Miejsca, notatki, zapisane skany, nazwy urządzeń, zatwierdzenia, znane urządzenia, typy urządzeń, historię i testy prędkości w jednym pliku, który możesz zaimportować na innym komputerze.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Eksportuj</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Dołącz zapamiętane nazwy użytkowników SSH (hasła nigdy nie są przechowywane)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Opcje Miejsca</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importuj Miejsce...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Zaimportowano Miejsce {0}.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Nie udało się zaimportować Miejsca. Niczego nie dodano.&#10;&#10;{0}</sys:String>

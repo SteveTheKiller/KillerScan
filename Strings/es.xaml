@@ -515,6 +515,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Guarda el nombre, las notas, los escaneos guardados, los nombres de dispositivos, las aprobaciones, los dispositivos conocidos, los tipos de dispositivo, el historial y las pruebas de velocidad de este Lugar en un archivo que puede importar en otro PC.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Exportar</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Incluir los nombres de usuario SSH recordados (las contraseñas nunca se guardan)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Opciones de Lugar</sys:String>
     <sys:String x:Key="Str_Loc_Import">Importar Lugar...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">Lugar {0} importado.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">No se pudo importar el Lugar. No se añadió nada.&#10;&#10;{0}</sys:String>

@@ -515,6 +515,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Loc_ExportDetail">Bu Yerin adını, notlarını, kayıtlı taramalarını, cihaz adlarını, onaylarını, bilinen cihazlarını, cihaz türlerini, geçmişini ve hız testlerini başka bir bilgisayarda içe aktarabileceğiniz tek bir dosyaya kaydeder.</sys:String>
     <sys:String x:Key="Str_Loc_ExportButton">Dışa aktar</sys:String>
     <sys:String x:Key="Str_Loc_ExportUsernames">Hatırlanan SSH kullanıcı adlarını ekle (parolalar asla saklanmaz)</sys:String>
+    <sys:String x:Key="Str_Loc_Options">Yer seçenekleri</sys:String>
     <sys:String x:Key="Str_Loc_Import">Yeri içe aktar...</sys:String>
     <sys:String x:Key="Str_Loc_Imported">{0} Yeri içe aktarıldı.</sys:String>
     <sys:String x:Key="Str_Loc_ImportFailed" xml:space="preserve">Yer içe aktarılamadı. Hiçbir şey eklenmedi.&#10;&#10;{0}</sys:String>
