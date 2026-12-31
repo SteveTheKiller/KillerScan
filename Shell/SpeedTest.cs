@@ -47,12 +47,14 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// Saves a finished test to the History of the Place in use, and says where it went or why it isn't there. A scan asks to
-        /// try again when it can't be saved. A test only says so, because its figures are on screen above the line.
+        /// Saves a finished test to the History of the Place it was started in, and says where it went or why it isn't there. A
+        /// scan asks to try again when it can't be saved. A test only says so, because its figures are on screen above the line.
         /// </summary>
-        internal string KeepSpeedTest(SpeedTestResult result)
+        internal string KeepSpeedTest(SpeedTestResult result, LocationData? startedIn = null)
         {
-            var place = ShellLocation;
+            var place = startedIn ?? ShellLocation;
+            // Deleted meanwhile, here or by another KillerScan: writing there would bring back a folder that no list shows.
+            if (place.Info is { } info && !LocationService.StillExists(info.Id)) place = Controls.ScanWorkspace.FirstPlace();
             if (!place.KeepsSpeedTests) return Loc("Str_Speed_NotSaving").Replace("\u200B", string.Empty);
             var saved = place.SpeedTests.Add(new SavedSpeedTest
             {
@@ -110,13 +112,14 @@ namespace KillerScan.Shell
                 await consent.Task;
                 cancellation.Token.ThrowIfCancellationRequested();
                 Status("Str_Speed_Run");
+                var startedIn = ShellLocation;   // another Place can be opened during the test
                 var result = await new SpeedTestEngine().RunAsync(options, progress, cancellation.Token);
                 acceptingProgress = false;
                 if (!Current()) return;
                 terminal.WriteManaged(presentation.Result(result));
                 string key = result.Download.CompletedDuration && result.Upload.CompletedDuration ? "Str_Speed_Completed" : "Str_Speed_Limited";
                 Status(key);
-                Line(KeepSpeedTest(result) + "\r\n", 37);
+                Line(KeepSpeedTest(result, startedIn) + "\r\n", 37);
             }
             catch (OperationCanceledException)
             {

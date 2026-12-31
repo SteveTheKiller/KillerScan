@@ -10,7 +10,7 @@ When you start a speed test, the app connects to `https://speed.killerscan.net/`
 
 ## In History
 
-A test finished in the app is saved to History in the Place in use, beside its scans. While nothing is being saved, the line after the test says so. `killerscan speedtest` in a console saves nothing, as before.
+A test finished in the app is saved to History in the Place it was started in, beside its scans, or in the first Place if that one was deleted meanwhile. While nothing is being saved, the line after the test says so. `killerscan speedtest` in a console saves nothing, as before.
 
 - The figures are in `speedtests.json` in the Place's folder, apart from the scans in `history.json`. Versions before 2.1.0 don't know the file and leave it alone.
 - The Place's history setting counts scans and speed tests separately, so a run of tests never pushes a scan out.

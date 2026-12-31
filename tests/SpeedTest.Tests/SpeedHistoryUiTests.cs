@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using KillerScan;
 using KillerScan.Controls;
+using KillerScan.Engine;
 using KillerScan.Engine.SpeedTest;
 using KillerScan.Services;
 using KillerScan.Shell;
@@ -121,6 +122,64 @@ internal static class SpeedHistoryUiTests
             window.RereadHistory();
             Require(Rows()[0].DownText == 91.4.ToString("N1") && Rows()[0].UpText == "- Mbps", "A test saved from outside shows up by itself.");
             home.SpeedTests.Remove(Rows()[0].Speed!);
+
+            var wrong = new List<string>();
+            void Expect(bool ok, string what) { if (!ok) wrong.Add(what); }
+
+            // The switch from the keyboard: the button that was pressed can't keep the focus, so the list it filtered gets it.
+            AppDoors.Focus(Filter("Scans"));
+            AppDoors.Click(Filter("Scans"));
+            Expect(!Filter("Scans").IsEnabled && list.IsKeyboardFocusWithin, "After a choice from the keyboard the list has the focus, not " + System.Windows.Input.Keyboard.FocusedElement + ".");
+            SetFilter("All");
+            void SetFilter(string name) { Filter(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Pump(200); }
+
+            // A run's card is open while another program saves or deletes one. The card still means its own run.
+            void OpenRunCard(ScanHistoryEntry run)
+            {
+                list.SelectedItem = run;
+                Pump(200);
+                window.PrepareHistoryRunCard(run);
+                list.ContextMenu.PlacementTarget = list;
+                list.ContextMenu.IsOpen = true;
+                Pump(400);
+            }
+            var oldest = Rows().Last(row => !row.IsSpeedTest);
+            OpenRunCard(oldest);
+            var outside = other.Open(home.Info!);
+            outside.History.Record("198.51.100.0/24", [new NetworkDevice { IpAddress = "198.51.100.7", MacAddress = "00:00:5E:00:53:07" }]);
+            window.RereadHistory();
+            Require(Rows().Count(row => !row.IsSpeedTest) == 6, "The scan from outside is in the list.");
+            try { AppDoors.Dialog<FileDialog>(() => AppDoors.Click(AppDoors.CardTiles(list.ContextMenu).Single(tile => tile.Tile.Id == "Csv").Button), _ => { }); }
+            catch (InvalidOperationException ex) { wrong.Add("Export on an open card, after the list was read again: " + ex.Message); }
+            Expect(((ScanHistoryEntry)list.SelectedItem).IsSameRun(oldest), "The export is of the card's run.");
+
+            oldest = Rows().Last(row => !row.IsSpeedTest);
+            OpenRunCard(oldest);
+            Require(outside.History.Remove(oldest), "Another program deletes the card's run.");
+            window.RereadHistory();
+            AppDoors.Click(Descendants(list.ContextMenu).OfType<Button>().Single(button => System.Windows.Automation.AutomationProperties.GetName(button) == LocaleManager.Loc("Str_History_DeleteScan")));
+            Expect(home.History.Entries.Count == 5, $"Delete on that card deletes no other run: {home.History.Entries.Count} of 5 scans are left.");
+
+            // A test belongs to the Place it was started in, like a scan.
+            Require(LocationService.Create("Annex", out var annexInfo), "A Place is created.");
+            var annex = LocationService.Get(annexInfo!);
+            Call(scan, "EnterLocation", annex);
+            Pump(200);
+            int homeTests = home.SpeedTests.Tests.Count;
+            string moved = window.KeepSpeedTest(Result(50, 10), home);
+            Expect(moved == "Saved to History in My network." && home.SpeedTests.Tests.Count == homeTests + 1 && annex.SpeedTests.Tests.Count == 0, "A test goes to the Place it was started in: " + moved);
+
+            // Another KillerScan deleted that Place meanwhile. The test isn't written where no list shows it.
+            other.Load(PlaceNames.First);
+            Require(other.Delete(annexInfo!.Id, out _), "Another program deletes the Place.");
+            homeTests = home.SpeedTests.Tests.Count;
+            string gone = window.KeepSpeedTest(Result(60, 12), annex);
+            Expect(gone == "Saved to History in My network." && home.SpeedTests.Tests.Count == homeTests + 1, "With its Place gone a test goes to My network: " + gone);
+            Expect(!Directory.Exists(Path.Combine(root, "locations", annexInfo.Id)), "The deleted Place's folder stays gone.");
+            foreach (var extra in home.SpeedTests.Tests.Where(test => test.DownloadMbps is 50 or 60).ToList()) home.SpeedTests.Remove(extra);
+            Call(scan, "EnterLocation", home);
+            Pump(200);
+            Require(wrong.Count == 0, string.Join("\n", wrong));
 
             // While nothing is being saved, a test isn't either, and the line says so.
             Call(scan, "EnterLocation", LocationData.Temporary());

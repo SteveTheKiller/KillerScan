@@ -160,27 +160,28 @@ namespace KillerScan.Shell
 
         /// <summary>The saved-scan card: the run's name over its date and target, Delete in the header, then
         /// Rename and the run's CSV and HTML exports as tiles. The exports write what the History pane shows for
-        /// that run, the same files its own card and Ctrl+E write.</summary>
+        /// that run, the same files its own card and Ctrl+E write. All of them mean the card's own run: the list can be
+        /// read again while the card is open, and then another run can be the selected one.</summary>
         internal void PrepareHistoryRunCard(ScanHistoryEntry entry)
         {
             if (HistoryList.ContextMenu is not ContextMenu menu) return;
             var card = ScanCards.Prepare(menu);
             string when = entry.ScannedAt.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
             card.Items.Add(ScanCards.Header(card, entry.DisplayName, entry.DisplayName == entry.Target ? when : when + "  ·  " + entry.Target,
-                Loc(entry.IsSpeedTest ? "Str_History_DeleteTest" : "Str_History_DeleteScan"), "Delete", DeleteSelectedHistoryEntry));
+                Loc(entry.IsSpeedTest ? "Str_History_DeleteTest" : "Str_History_DeleteScan"), "Delete", () => DeleteHistoryEntry(entry)));
             if (entry.IsSpeedTest)
             {
                 // No devices, so nothing to export.
                 card.Items.Add(ScanCards.Grid(card, new[]
                 {
-                    new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_RenameTest"), "F2", RenameSelectedHistoryEntry) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
+                    new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_RenameTest"), "F2", () => RenameHistoryEntry(entry)) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
                 }));
                 return;
             }
             bool devices = entry.Devices.Count > 0;
             card.Items.Add(ScanCards.Grid(card, new[]
             {
-                new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_Rename"), "F2", RenameSelectedHistoryEntry) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
+                new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_Rename"), "F2", () => RenameHistoryEntry(entry)) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
                 new KillerFamily.Controls.CardTile("", Loc("Str_Export_Csv"), "Ctrl+E", () => ExportHistoryRun(entry, html: false), false, devices) { Id = "Csv" },
                 new KillerFamily.Controls.CardTile("", Loc("Str_Export_Html"), "Ctrl+Shift+E", () => ExportHistoryRun(entry, html: true), false, devices) { Id = "Html", Icon = "code" },
             }));
@@ -190,7 +191,7 @@ namespace KillerScan.Shell
         // at it first; the export then writes that run and not the one shown before the right-click.
         private void ExportHistoryRun(ScanHistoryEntry entry, bool html)
         {
-            if (!ReferenceEquals(HistoryList.SelectedItem, entry)) return;
+            if (HistoryList.SelectedItem is not ScanHistoryEntry now || !ReferenceEquals(now.Owner, entry.Owner) || !now.IsSameRun(entry)) return;
             ShowHistoryEntry();
             if (html) _historyWorkspace!.ExportHtml();
             else _historyWorkspace!.ExportCsv();
@@ -268,10 +269,14 @@ namespace KillerScan.Shell
         internal void SetHistoryFilter(string filter)
         {
             _historyFilter = filter;
+            var buttons = new[] { HistoryFilterAll, HistoryFilterScans, HistoryFilterTests };
+            bool fromKeyboard = buttons.Any(button => button.IsKeyboardFocused && !button.IsMouseOver);
             // The one in use can't be clicked, which is also what paints it in the accent.
-            foreach (var button in new[] { HistoryFilterAll, HistoryFilterScans, HistoryFilterTests }) button.IsEnabled = !Equals(button.Tag, filter);
+            foreach (var button in buttons) button.IsEnabled = !Equals(button.Tag, filter);
             RefreshHistoryList();
             if (_workspaceView == "history") ShowHistoryEntry();
+            // A button that can't be clicked loses the focus, and Tab would start over from the window.
+            if (fromKeyboard) HistoryList.Focus();
         }
 
         private readonly System.Windows.Threading.DispatcherTimer _historyWatch = new() { Interval = TimeSpan.FromSeconds(5) };

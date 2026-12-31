@@ -143,7 +143,7 @@ namespace KillerScan.Controls
         }
 
         /// <summary>Where a window goes when its Location is deleted: the first Place, "My network".</summary>
-        private static LocationData FirstPlace() =>
+        internal static LocationData FirstPlace() =>
             LocationService.Find(LocationCatalog.UnassignedId) is { } first ? LocationService.Get(first) : LocationData.Temporary();
 
         // What the status said when the tab left a deleted Location, for a scan that has more to say after it.
