@@ -29,7 +29,8 @@ a.kset-get, a.kset-get:hover, a.kset-get:active, a.kset-get:focus-visible { box-
 .kset-only { max-width: var(--cta-w, none); margin: 12px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 /*90*/@media(min-width:766px){.kset-only{margin:11px 0 0;font-size:12px;line-height:1.6667}}/*09*/
 .kset-only > span { display: block; }
-.kset-only a { color: var(--accent); white-space: nowrap; }
+/* A browser never breaks a line before a dot, so each link is a block of its own and a narrow phone can wrap them. */
+.kset-only a { display: inline-block; color: var(--accent); white-space: nowrap; }
 .kset-only a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 7px; color: var(--muted); }
 /*90*/@media(min-width:766px){.kset-only a:not(:last-child)::after{margin:0 6px}}/*09*/
 .lin .kset-lead { margin: 0 0 10px; }

@@ -76,7 +76,7 @@ html[data-theme] { --kt-font-page-title: var(--kt-font-killer); --kt-font-card-t
 /* A heading in the accent stands on a stroke, in every theme. */
 html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2,
   .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow) {
-  --marker: 1; width: fit-content; max-width: calc(100% - 8px); padding: 1px 6px; font-family: var(--kt-font-ui); font-weight: normal; text-shadow: none; }
+  --marker: 1; width: fit-content; max-width: calc(100% - 10px); padding: 1px 6px; font-family: var(--kt-font-ui); font-weight: normal; text-shadow: none; }
 /*90*/@media(min-width:766px){html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2, .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow){max-width:calc(100% - 7px);padding:1px 5px}}/*09*/
 html .acc-grid .acc-head { margin-bottom: 8px; flex-wrap: wrap; }
 /*90*/@media(min-width:766px){html .acc-grid .acc-head{margin-bottom:7px}}/*09*/
