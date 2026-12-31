@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Speed_Warmup">ウォームアップ中</sys:String>
     <sys:String x:Key="Str_Speed_Completed">テスト完了</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">現在は何も保存していないため、履歴に保存されませんでした。</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">保存済みの速度テストを読み込めなかったため、表示されず、新しいテストも保存されません。&#10;&#10;{0}&#10;&#10;ファイルは変更されていません: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">テストを履歴に保存できませんでした: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">テスト中止</sys:String>
     <sys:String x:Key="Str_Speed_Limited">データ上限に達したため、測定時間を短縮しました。</sys:String>

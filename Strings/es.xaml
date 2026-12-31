@@ -644,6 +644,7 @@ Su configuración no se eliminará.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Calentando</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Prueba completada</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">No se guardó en el historial, porque ahora no se está guardando nada.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">No se pudieron leer las pruebas de velocidad guardadas, así que no se muestran y las nuevas no se guardan.&#10;&#10;{0}&#10;&#10;El archivo no se modificó: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">No se pudo guardar la prueba en el historial: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Prueba cancelada</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Se alcanzó el límite de datos; se acortó la medición.</sys:String>

@@ -642,6 +642,7 @@ Vaše nastavení nebude odstraněno.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Zahřívání</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test dokončen</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Neuloženo do historie, protože se teď nic neukládá.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Uložené testy rychlosti nelze přečíst, proto se nezobrazují a nové testy se neukládají.&#10;&#10;{0}&#10;&#10;Soubor zůstal beze změny: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Test se nepodařilo uložit do historie: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test zrušen</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Byl dosažen datový limit; doba měření byla zkrácena.</sys:String>

@@ -660,6 +660,7 @@ Le tue impostazioni non verranno rimosse.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Riscaldamento</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test completato</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Non salvato nella cronologia, perché al momento non viene salvato nulla.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Impossibile leggere i test di velocità salvati, quindi non vengono mostrati e quelli nuovi non vengono salvati.&#10;&#10;{0}&#10;&#10;Il file non è stato modificato: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Impossibile salvare il test nella cronologia: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test annullato</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Limite dati raggiunto; la durata della misurazione è stata ridotta.</sys:String>

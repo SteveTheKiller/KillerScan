@@ -82,6 +82,11 @@ namespace KillerScan.Services
         /// <summary>Why the file could not be read or saved, or null.</summary>
         public string? Error => MemoryOnly ? null : _file.Error;
 
+        /// <summary>Why nothing could be read, or null. A failed save leaves the tests that were read, and is told where it happens.</summary>
+        internal string? LoadError => Tests.Count == 0 ? Error : null;
+
+        internal string FilePath => _path;
+
         /// <summary>Reads the file and, where scans older than a number of days are deleted, deletes the tests that old.</summary>
         public void Load(HistoryRetention policy)
         {

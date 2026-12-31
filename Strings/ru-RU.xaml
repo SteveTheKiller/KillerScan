@@ -670,6 +670,7 @@
     <sys:String x:Key="Str_Speed_Warmup">Прогрев</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Тест завершён</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Не сохранено в историю, потому что сейчас ничего не сохраняется.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Не удалось прочитать сохраненные тесты скорости, поэтому они не отображаются, а новые не сохраняются.&#10;&#10;{0}&#10;&#10;Файл не изменен: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Не удалось сохранить тест в историю: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Тест отменён</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Достигнут лимит данных; время измерения сокращено.</sys:String>

@@ -687,6 +687,7 @@
     <sys:String x:Key="Str_Speed_Warmup">تیاری ہو رہی ہے</sys:String>
     <sys:String x:Key="Str_Speed_Completed">ٹیسٹ مکمل</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">تاریخ میں محفوظ نہیں ہوا، کیونکہ ابھی کچھ بھی محفوظ نہیں ہو رہا۔</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">محفوظ شدہ اسپیڈ ٹیسٹ پڑھے نہیں جا سکے، اس لیے وہ دکھائے نہیں جا رہے اور نئے ٹیسٹ محفوظ نہیں ہوں گے۔&#10;&#10;{0}&#10;&#10;فائل کو جوں کا توں چھوڑ دیا گیا: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">ٹیسٹ تاریخ میں محفوظ نہیں ہو سکا: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">ٹیسٹ منسوخ کر دیا گیا</sys:String>
     <sys:String x:Key="Str_Speed_Limited">ڈیٹا کی حد پوری ہو گئی؛ پیمائش کا دورانیہ مختصر کر دیا گیا۔</sys:String>

@@ -117,6 +117,9 @@ namespace KillerScan.Shell
                 if (ShellLocation.History.LoadError != null)
                     Dispatcher.BeginInvoke(new Action(OfferHistoryRecovery),   // History.cs
                         System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                if (ShellLocation.SpeedTests.LoadError != null)
+                    Dispatcher.BeginInvoke(new Action(TellSpeedTestsUnreadable),   // History.cs
+                        System.Windows.Threading.DispatcherPriority.ApplicationIdle);
                 if (_startScanOnLoad && !DemoMode)
                     Dispatcher.BeginInvoke(new Action(() => ActiveScan?.Scan()),
                         System.Windows.Threading.DispatcherPriority.ApplicationIdle);

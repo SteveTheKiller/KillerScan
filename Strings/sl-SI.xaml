@@ -619,6 +619,7 @@ Tvoje nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Priprava</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Preizkus je končan</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Ni shranjeno v zgodovino, ker se trenutno nič ne shranjuje.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Shranjenih preizkusov hitrosti ni bilo mogoče prebrati, zato niso prikazani in novi se ne shranjujejo.&#10;&#10;{0}&#10;&#10;Datoteka ni bila spremenjena: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Preizkusa ni bilo mogoče shraniti v zgodovino: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Preizkus je preklican</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Dosežena je omejitev količine podatkov; meritev je bila skrajšana.</sys:String>

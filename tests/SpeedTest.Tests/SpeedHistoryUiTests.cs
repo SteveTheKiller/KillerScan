@@ -189,6 +189,25 @@ internal static class SpeedHistoryUiTests
             Call(scan, "EnterLocation", home);
             Pump(200);
 
+            // Speed tests that can't be read are said to be missing when the window opens. The file stays as it is.
+            Call(window, "TellSpeedTestsUnreadable");
+            Pump(200);
+            Require(!Application.Current.Windows.OfType<ConfirmDialog>().Any(), "Nothing is said while they can be read.");
+            string file = home.SpeedTests.FilePath;
+            string good = File.ReadAllText(file);
+            File.WriteAllText(file, "{broken");
+            home.SpeedTests.Load(home.History.Retention);
+            AppDoors.Dialog<ConfirmDialog>(() => Call(window, "TellSpeedTestsUnreadable"), notice =>
+            {
+                string said = ((TextBlock)notice.FindName("HeadingText")).Text + "\n" + ((TextBlock)notice.FindName("DetailText")).Text;
+                Require(said.StartsWith("The saved speed tests could not be read") && said.IndexOf(file) > 0 && said.IndexOf(file) == said.LastIndexOf(file), "It names what is missing, and the file once: " + said);
+                if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is { Length: > 0 } shots) { Directory.CreateDirectory(shots); Save(notice, null, Path.Combine(shots, "speed-unreadable.png")); }
+            });
+            Require(File.ReadAllText(file) == "{broken", "The file is left untouched.");
+            File.WriteAllText(file, good);
+            home.SpeedTests.Load(home.History.Retention);
+            Require(home.SpeedTests.Error == null && home.SpeedTests.Tests.Count == 2, "Put right, it is read again.");
+
             Shots(window, scan, list, demo, Select, Rows);
             Console.WriteLine("PASS: speed tests in the History window.");
         }

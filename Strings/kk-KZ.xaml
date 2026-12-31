@@ -686,6 +686,7 @@
     <sys:String x:Key="Str_Speed_Warmup">Қыздыру</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Сынақ аяқталды</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Тарихқа сақталмады, себебі қазір ештеңе сақталып жатқан жоқ.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Сақталған жылдамдық сынақтарын оқу мүмкін болмады, сондықтан олар көрсетілмейді және жаңа сынақтар сақталмайды.&#10;&#10;{0}&#10;&#10;Файл өзгертілмеді: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Сынақты тарихқа сақтау мүмкін болмады: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Сынақ тоқтатылды</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Дерек шегіне жетті; өлшеу ұзақтығы қысқартылды.</sys:String>

@@ -683,6 +683,7 @@
     <sys:String x:Key="Str_Speed_Warmup">Opwarmen</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test voltooid</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Niet in de geschiedenis opgeslagen, omdat er nu niets wordt opgeslagen.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">De opgeslagen snelheidstests kunnen niet worden gelezen. Daarom worden ze niet getoond en worden nieuwe tests niet opgeslagen.&#10;&#10;{0}&#10;&#10;Het bestand is niet aangepast: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Kan de test niet in de geschiedenis opslaan: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test geannuleerd</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Datalimiet bereikt; er is korter gemeten.</sys:String>

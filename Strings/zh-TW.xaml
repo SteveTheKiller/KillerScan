@@ -644,6 +644,7 @@
     <sys:String x:Key="Str_Speed_Warmup">暖機中</sys:String>
     <sys:String x:Key="Str_Speed_Completed">測試完成</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">目前不儲存任何內容，因此未儲存到歷史記錄。</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">無法讀取已儲存的速度測試，因此不會顯示，新的測試也不會儲存。&#10;&#10;{0}&#10;&#10;檔案未經變更：{1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">無法將測試儲存到歷史記錄：{0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">測試已取消</sys:String>
     <sys:String x:Key="Str_Speed_Limited">已達資料上限；測量時間已縮短。</sys:String>

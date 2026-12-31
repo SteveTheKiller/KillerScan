@@ -686,6 +686,7 @@ Dina inställningar tas inte bort.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Värmer upp</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Testet är klart</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Inte sparat i historiken, eftersom inget sparas just nu.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">De sparade hastighetstesten kunde inte läsas, så de visas inte och nya sparas inte.&#10;&#10;{0}&#10;&#10;Filen lämnades orörd: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Det gick inte att spara testet i historiken: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Testet avbröts</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Datagränsen nåddes; mättiden förkortades.</sys:String>

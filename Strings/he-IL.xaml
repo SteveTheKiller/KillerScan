@@ -687,6 +687,7 @@
     <sys:String x:Key="Str_Speed_Warmup">מתחמם</sys:String>
     <sys:String x:Key="Str_Speed_Completed">הבדיקה הסתיימה</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">לא נשמר בהיסטוריה, כי כרגע שום דבר לא נשמר.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">לא ניתן היה לקרוא את בדיקות המהירות השמורות, ולכן הן לא מוצגות ובדיקות חדשות לא נשמרות.&#10;&#10;{0}&#10;&#10;הקובץ לא שונה: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">לא ניתן היה לשמור את הבדיקה בהיסטוריה: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">הבדיקה בוטלה</sys:String>
     <sys:String x:Key="Str_Speed_Limited">מגבלת הנתונים הושגה; משך המדידה קוצר.</sys:String>

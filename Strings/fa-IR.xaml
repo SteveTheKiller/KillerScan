@@ -687,6 +687,7 @@
     <sys:String x:Key="Str_Speed_Warmup">در حال گرم شدن</sys:String>
     <sys:String x:Key="Str_Speed_Completed">آزمون کامل شد</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">در تاریخچه ذخیره نشد، چون اکنون چیزی ذخیره نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">آزمون‌های سرعت ذخیره‌شده خوانده نشدند، بنابراین نمایش داده نمی‌شوند و آزمون‌های جدید ذخیره نمی‌شوند.&#10;&#10;{0}&#10;&#10;فایل دست‌نخورده ماند: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">آزمون در تاریخچه ذخیره نشد: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">آزمون لغو شد</sys:String>
     <sys:String x:Key="Str_Speed_Limited">به سقف داده رسید؛ مدت اندازه‌گیری کوتاه شد.</sys:String>

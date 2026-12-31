@@ -644,6 +644,7 @@ Vos paramètres ne seront pas supprimés.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Préchauffage</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test terminé</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Non enregistré dans l'historique, car rien n'est enregistré pour le moment.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Les tests de vitesse enregistrés n’ont pas pu être lus : ils ne sont donc pas affichés et les nouveaux ne sont pas enregistrés.&#10;&#10;{0}&#10;&#10;Le fichier n’a pas été modifié : {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Impossible d'enregistrer le test dans l'historique : {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test annulé</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Limite de données atteinte ; durée de mesure raccourcie.</sys:String>

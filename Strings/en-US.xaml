@@ -690,6 +690,7 @@ Your settings will not be removed.</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test complete</sys:String>
     <!-- The line after a finished test that could not be kept. {0} is the reason. One that was kept has Str_Loc_FirstSaved. -->
     <sys:String x:Key="Str_Speed_NotSaving">Not saved to History, because nothing is being saved right now.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">The saved speed tests could not be read, so they are not shown and new ones are not saved.&#10;&#10;{0}&#10;&#10;The file was left untouched: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">The test could not be saved to History: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test canceled</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Data limit reached; measurement duration was shortened.</sys:String>

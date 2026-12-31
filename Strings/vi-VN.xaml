@@ -624,6 +624,7 @@ Cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Đang khởi động</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Kiểm tra hoàn tất</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Không được lưu vào lịch sử vì hiện không có gì đang được lưu.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Không đọc được các lần kiểm tra tốc độ đã lưu, nên chúng không được hiển thị và các lần kiểm tra mới không được lưu.&#10;&#10;{0}&#10;&#10;Tệp vẫn được giữ nguyên: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Không thể lưu lần kiểm tra vào lịch sử: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Đã hủy kiểm tra</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Đã đạt giới hạn dữ liệu; thời gian đo đã được rút ngắn.</sys:String>

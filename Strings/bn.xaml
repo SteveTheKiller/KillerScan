@@ -644,6 +644,7 @@
     <sys:String x:Key="Str_Speed_Warmup">প্রস্তুত হচ্ছে</sys:String>
     <sys:String x:Key="Str_Speed_Completed">পরীক্ষা সম্পন্ন</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">ইতিহাসে সংরক্ষণ করা হয়নি, কারণ এখন কিছুই সংরক্ষণ হচ্ছে না।</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">সংরক্ষিত গতি পরীক্ষাগুলো পড়া যায়নি, তাই সেগুলো দেখানো হচ্ছে না এবং নতুন পরীক্ষা সংরক্ষণ হবে না।&#10;&#10;{0}&#10;&#10;ফাইলটি অপরিবর্তিত রাখা হয়েছে: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">পরীক্ষাটি ইতিহাসে সংরক্ষণ করা যায়নি: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">পরীক্ষা বাতিল</sys:String>
     <sys:String x:Key="Str_Speed_Limited">ডেটার সীমায় পৌঁছেছে; মাপার সময় কমানো হয়েছে।</sys:String>

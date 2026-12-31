@@ -687,6 +687,7 @@
     <sys:String x:Key="Str_Speed_Warmup">वार्म-अप हो रहा है</sys:String>
     <sys:String x:Key="Str_Speed_Completed">टेस्ट पूरा हुआ</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">इतिहास में नहीं सहेजा गया, क्योंकि अभी कुछ भी सहेजा नहीं जा रहा।</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">सहेजे गए स्पीड टेस्ट पढ़े नहीं जा सके, इसलिए वे दिखाए नहीं जा रहे और नए टेस्ट सहेजे नहीं जा रहे।&#10;&#10;{0}&#10;&#10;फ़ाइल को जैसा था वैसा ही छोड़ दिया गया: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">टेस्ट को इतिहास में सहेजा नहीं जा सका: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">टेस्ट रद्द किया गया</sys:String>
     <sys:String x:Key="Str_Speed_Limited">डेटा सीमा पूरी हो गई; मापने की अवधि घटा दी गई।</sys:String>

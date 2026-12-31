@@ -629,6 +629,7 @@ Twoje ustawienia nie zostaną usunięte.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Rozgrzewanie</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test zakończony</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Nie zapisano w historii, ponieważ teraz nic nie jest zapisywane.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Nie można odczytać zapisanych testów szybkości, więc nie są wyświetlane, a nowe nie są zapisywane.&#10;&#10;{0}&#10;&#10;Plik nie został zmieniony: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Nie udało się zapisać testu w historii: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test anulowany</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Osiągnięto limit danych; skrócono czas pomiaru.</sys:String>

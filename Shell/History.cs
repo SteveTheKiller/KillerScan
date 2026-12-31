@@ -328,6 +328,14 @@ namespace KillerScan.Shell
             _historyWorkspace?.RefreshLocale();
         }
 
+        /// <summary>Said once after the first paint when the speed tests exist but can't be read. The scans don't depend on them.</summary>
+        private void TellSpeedTestsUnreadable()
+        {
+            if (ShellLocation.SpeedTests is { LoadError: { } error } tests)
+                // The reason starts with the file's path, which the notice names at its end.
+                ConfirmDialog.ShowNotice(string.Format(Loc("Str_Speed_LoadFailed"), error.Replace(tests.FilePath, "").Trim(), tests.FilePath), this);
+        }
+
         /// <summary>
         /// Offered once after the first paint when the Location catalog could not be read or the
         /// first-start move into the first Place failed. The original files stay in use meanwhile.

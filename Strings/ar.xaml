@@ -687,6 +687,7 @@
     <sys:String x:Key="Str_Speed_Warmup">جارٍ التسخين</sys:String>
     <sys:String x:Key="Str_Speed_Completed">اكتمل الاختبار</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">لم يُحفظ في السجل، لأنه لا يجري حفظ أي شيء الآن.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">تعذرت قراءة اختبارات السرعة المحفوظة، لذلك لا تُعرض ولا تُحفظ الاختبارات الجديدة.&#10;&#10;{0}&#10;&#10;تُرك الملف دون تغيير: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">تعذر حفظ الاختبار في السجل: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">أُلغي الاختبار</sys:String>
     <sys:String x:Key="Str_Speed_Limited">تم بلوغ حد البيانات؛ فتم تقصير مدة القياس.</sys:String>

@@ -660,6 +660,7 @@ A beállítások nem törlődnek.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Bemelegítés</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Teszt befejezve</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Nem került az előzményekbe, mert most semmi sincs mentve.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">A mentett sebességtesztek nem olvashatók, ezért nem jelennek meg, és az újak nem kerülnek mentésre.&#10;&#10;{0}&#10;&#10;A fájl változatlan maradt: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">A tesztet nem sikerült az előzményekbe menteni: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Teszt megszakítva</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Adatkorlát elérve; a mérés időtartama lerövidült.</sys:String>

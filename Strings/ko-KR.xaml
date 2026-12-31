@@ -686,6 +686,7 @@
     <sys:String x:Key="Str_Speed_Warmup">준비 중</sys:String>
     <sys:String x:Key="Str_Speed_Completed">테스트 완료</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">지금은 아무것도 저장하지 않으므로 기록에 저장되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">저장된 속도 테스트를 읽을 수 없어 표시하지 않으며, 새 테스트도 저장되지 않습니다.&#10;&#10;{0}&#10;&#10;파일은 그대로 두었습니다: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">테스트를 기록에 저장할 수 없습니다: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">테스트 취소됨</sys:String>
     <sys:String x:Key="Str_Speed_Limited">데이터 한도에 도달하여 측정 시간을 줄였습니다.</sys:String>

@@ -644,6 +644,7 @@ Ayarlarınız silinmeyecek.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Isınıyor</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Test tamamlandı</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Şu anda hiçbir şey kaydedilmediği için geçmişe kaydedilmedi.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Kaydedilen hız testleri okunamadı, bu yüzden gösterilmiyor ve yeni testler kaydedilmiyor.&#10;&#10;{0}&#10;&#10;Dosya değiştirilmedi: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Test geçmişe kaydedilemedi: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Test iptal edildi</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Veri sınırına ulaşıldı; ölçüm süresi kısaltıldı.</sys:String>

@@ -687,6 +687,7 @@ Pengaturan Anda tidak akan dihapus.</sys:String>
     <sys:String x:Key="Str_Speed_Warmup">Pemanasan</sys:String>
     <sys:String x:Key="Str_Speed_Completed">Tes selesai</sys:String>
     <sys:String x:Key="Str_Speed_NotSaving">Tidak disimpan ke riwayat karena saat ini tidak ada yang disimpan.</sys:String>
+    <sys:String x:Key="Str_Speed_LoadFailed" xml:space="preserve">Tes kecepatan yang tersimpan tidak dapat dibaca, jadi tidak ditampilkan dan tes baru tidak disimpan.&#10;&#10;{0}&#10;&#10;File dibiarkan apa adanya: {1}</sys:String>
     <sys:String x:Key="Str_Speed_SaveFailed">Tes tidak dapat disimpan ke riwayat: {0}</sys:String>
     <sys:String x:Key="Str_Speed_Canceled">Tes dibatalkan</sys:String>
     <sys:String x:Key="Str_Speed_Limited">Batas data tercapai; durasi pengukuran dipersingkat.</sys:String>
