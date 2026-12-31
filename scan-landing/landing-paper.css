@@ -129,11 +129,13 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 
 /* ---- Small pieces ---- */
 /* The theme, color and language buttons, and the colors and flags in their menus: killertools.net's five calm shapes, which
-   go around by position. The rim is a line inside the same shape. */
+   go around by position. Each is raised as a button is: light at the top and the left, dark at the bottom and the right. Split
+   from corner to corner, because a button's bands would show as hooks on a piece this small. */
 :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag) {
   --ax: 0%; --ay: 0%; --bx: 100%; --by: 5.6%; --cx: 96.4%; --cy: 100%; --dx: 3.6%; --dy: 96.3%;
-  --rim: color-mix(in srgb, #fff 45%, var(--bg)); --line: 1.5px /*=keep*/;
+  --rim: linear-gradient(to bottom right, rgb(255 255 255 / 38%) 50%, rgb(0 0 0 / 55%) 50%); --line: 1px;
 }
+html[data-theme="light"] :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .lang-flag) { --rim: linear-gradient(to bottom right, rgb(255 255 255 / 70%) 50%, rgb(0 0 0 / 40%) 50%); }
 :is(#paper, .swatch, .acc):nth-child(5n + 2), :is(#paper, .theme-toggle > .swatch), :is(#paper, .lang-item:nth-child(5n + 2)) .lang-flag {
   --ax: 3.6%; --ay: 7.4%; --bx: 96.4%; --by: 0%; --cx: 100%; --cy: 96.3%; --dx: 0%; --dy: 100%; }
 :is(#paper, .swatch, .acc):nth-child(5n + 3), :is(#paper, .lang-toggle), :is(#paper, .lang-item:nth-child(5n + 3)) .lang-flag {
@@ -173,17 +175,22 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 :is(#paper, .topbar) > .tgrp { width: 249px /*=241px*/; gap: 8px /*=7px*/; }
 /*90*/@media(min-width:766px){:is(#paper, .topbar) > .tgrp{width:241px;gap:7px}}/*09*/
 @media (min-width: 766px) { .lang-menu, .acc-pop { top: calc(100% + 8px) /*=keep*/; } } /* level with the theme menu */
-/* The picked one has the accent as its rim. A picked color has a gap inside its own. */
-:is(#paper, .swatch[aria-pressed="true"]) { --rim: var(--accent); --line: 2px; }
-html[data-theme="light"] :is(#paper, .swatch, .acc-toggle, .lang-toggle, .lang-flag, .acc) { --rim: color-mix(in srgb, #000 45%, var(--bg)); }
-html[data-theme="light"] :is(#paper, .swatch[aria-pressed="true"]) { --rim: #24231C; }
-:is(#paper, .acc[aria-pressed="true"])::before {
-  background: var(--modal); --line: 4px;
-  clip-path: polygon(evenodd, calc(var(--ax) + 2px) calc(var(--ay) + 2px), calc(var(--bx) - 2px) calc(var(--by) + 2px), calc(var(--cx) - 2px) calc(var(--cy) - 2px),
-    calc(var(--dx) + 2px) calc(var(--dy) - 2px), calc(var(--ax) + 2px) calc(var(--ay) + 2px), calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line)),
-    calc(var(--bx) - var(--line)) calc(var(--by) + var(--line)), calc(var(--cx) - var(--line)) calc(var(--cy) - var(--line)),
-    calc(var(--dx) + var(--line)) calc(var(--dy) - var(--line)), calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line))); }
-html[data-theme="light"] :is(#paper, .acc[aria-pressed="true"])::before { background: #24231C; } /* a pale gap hides beside yellow */
+/* The picked one has a frame of 2px around it, 2px away, so it shows on a piece of the accent's own color too. The frame is the
+   rim's shadow, which lies outside the box. The shape is the frame, the gap, and the piece (or its rim). The way from one to the
+   next goes back as it came, so it leaves no line. */
+:is(#paper, .swatch, .acc)[aria-pressed="true"] {
+  --ring: var(--accent);
+  --around: calc(var(--ax) - 4px) calc(var(--ay) - 4px), calc(var(--bx) + 4px) calc(var(--by) - 4px), calc(var(--cx) + 4px) calc(var(--cy) + 4px), calc(var(--dx) - 4px) calc(var(--dy) + 4px),
+    calc(var(--ax) - 4px) calc(var(--ay) - 4px), calc(var(--ax) - 2px) calc(var(--ay) - 2px), calc(var(--bx) + 2px) calc(var(--by) - 2px), calc(var(--cx) + 2px) calc(var(--cy) + 2px),
+    calc(var(--dx) - 2px) calc(var(--dy) + 2px), calc(var(--ax) - 2px) calc(var(--ay) - 2px);
+  clip-path: polygon(evenodd, var(--around), var(--ax) var(--ay), var(--bx) var(--by), var(--cx) var(--cy), var(--dx) var(--dy), var(--ax) var(--ay), calc(var(--ax) - 2px) calc(var(--ay) - 2px)); }
+:is(#paper, .swatch, .acc)[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 6px var(--ring) /*=keep*/;
+  clip-path: polygon(evenodd, var(--around), 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line)), calc(var(--bx) - var(--line)) calc(var(--by) + var(--line)),
+    calc(var(--cx) - var(--line)) calc(var(--cy) - var(--line)), calc(var(--dx) + var(--line)) calc(var(--dy) - var(--line)),
+    calc(var(--ax) + var(--line)) calc(var(--ay) + var(--line)), 0 0, calc(var(--ax) - 2px) calc(var(--ay) - 2px)); }
+html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --ring: #24231C; }
 .acc-pop { white-space: nowrap; }
 @media (max-width: 400px) { /* at the bar's edge, as the language menu, so it stays on the screen */
   :is(#paper, .acc-fly) { position: static; }
@@ -192,13 +199,12 @@ html[data-theme="light"] :is(#paper, .acc[aria-pressed="true"])::before { backgr
 }
 @media (max-width: 400px) { :is(#paper, .accent-bar) > .pill { gap: round(down, clamp(3px, (100vw - 276px) / 10, 11px), 1px); } :is(#paper, .accent-bar .acc) { flex: none; } }
 @media (hover: hover) {
-  :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):hover { transform: none; translate: 0 -1px; }
-  :is(#paper, .swatch:not([aria-pressed="true"]), .acc:not([aria-pressed="true"]), .acc-toggle, .lang-toggle, .theme-toggle > .swatch):hover { --rim: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+  :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):hover, :is(#paper, .theme-toggle):hover > .swatch, :is(#paper, .lang-item):hover .lang-flag { transform: none; translate: 0 -1px; }
 }
-/* The shape cuts an outline off, so the keyboard's place is a wide rim. */
-:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):focus-visible, :is(#paper, .theme-toggle:focus-visible) > .swatch { --rim: var(--text) !important; --line: 3px; }
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):active, :is(#paper, .theme-toggle):active > .swatch, :is(#paper, .lang-item):active .lang-flag { translate: 0 0; --rim: none !important; }
+/* The shape cuts an outline off, so the keyboard's place is a wide rim, and the picked one's frame goes with it. */
+:is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle):focus-visible, :is(#paper, .theme-toggle:focus-visible) > .swatch { --rim: var(--text) !important; --ring: var(--text) !important; --line: 3px; }
 :is(#paper, .theme-toggle):focus-visible { outline: 0; }
-:is(#paper, .acc[aria-pressed="true"]):focus-visible::before { background: var(--text); --line: 5px; }
 
 /* ---- The edges of a raised piece ---- */
 /* Light at the top and the left and dark at the bottom and the right, one pixel of the screen wide, as in the apps (CutShape in
