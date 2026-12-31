@@ -1,0 +1,95 @@
+/* The keyboard map and the shortcut list of the landing sites (family copy, keep every site's file identical). Load it
+   after landing-paper.css, with landing-keys.js.
+   A key with a shortcut is a piece of paper cut by hand, and what it does stands on a brush stroke in its group's color.
+   A key without one is faded. The list has the same keys, and each group's name stands on its stroke.
+   A page says which of its groups has which color: --kc-file: var(--key-teal). On a key and on a group of the list it sets
+   --kc to that. */
+
+html {
+  --key-green: #3FD84A; --key-red: #FF4F6D; --key-blue: #4FB4F2; --key-magenta: #D667F0; --key-teal: #2FD3CF; --key-orange: #FF9F3A;
+  --key-violet: #A99BFF; --key-yellow: #FFD63A;
+  /* What is written on a stroke. It reads at 4.5 to 1 or better on all eight. */
+  --key-ink: #1B1A15;
+  --key-paper: color-mix(in srgb, var(--text) 18%, var(--bg)); --key-faded: color-mix(in srgb, var(--text) 5%, transparent);
+}
+html[data-theme="light"] { --key-paper: #FFFFFF; --key-faded: rgb(255 255 255 / 38%); }
+html[data-theme="mourning"] { --key-dim: 84%; }
+
+/* ---- The cut ---- */
+.kb-key, .kb-cap { --cut: polygon(1px 2px, calc(100% - 2px) 0, 100% calc(100% - 1px), 2px 100%); }
+:is(.kb-key, .kb-cap):nth-child(5n + 2) { --cut: polygon(0 0, calc(100% - 1px) 2px, calc(100% - 2px) 100%, 1px calc(100% - 2px)); }
+:is(.kb-key, .kb-cap):nth-child(5n + 3) { --cut: polygon(2px 1px, 100% 0, calc(100% - 1px) calc(100% - 2px), 0 100%); }
+:is(.kb-key, .kb-cap):nth-child(5n + 4) { --cut: polygon(0 2px, calc(100% - 1px) 0, 100% 100%, 2px calc(100% - 1px)); }
+:is(.kb-key, .kb-cap):nth-child(5n) { --cut: polygon(2px 0, 100% 2px, calc(100% - 2px) calc(100% - 1px), 0 100%); }
+:is(.kb-key, .kb-cap)::before, :is(.kb-key.bound, .kb-key.mod-on, .kb-cap)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: var(--cut); }
+
+/* ---- The map ---- */
+.kb-scroll, .kbmap-scroll { overflow: visible; margin: 0; padding: 4px 3px 6px; direction: ltr; container-type: inline-size; }
+.kb-board, .kbmap-board { --u: calc(100cqw / var(--units, 18.6)); display: block; width: auto; user-select: none; }
+.kb-row, .kbmap-row { display: flex; margin-bottom: max(3px, calc(var(--u) * .1)); }
+.kb-row > *, .kbmap-row > * { flex: none; box-sizing: border-box; width: calc(var(--w, 1) * var(--u)) !important; }
+.kb-key {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; justify-content: center; height: var(--high, var(--u)); margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: none; color: color-mix(in srgb, var(--text) var(--key-dim, 66%), var(--bg)); font: 13px/1.2 var(--kt-font-ui); text-align: center; translate: 0 0; transition: translate 130ms ease-out; }
+/* The room between two keys belongs to the key, so its stroke can reach into it. */
+.kb-key::before, .kb-key::after { inset-inline: calc(var(--u) * .05) !important; }
+.kb-key::before { background: linear-gradient(var(--key-faded) 0 0), var(--grain-img) repeat, var(--bg); background-size: auto, 256px 256px, auto; }
+.kb-key.spacer { visibility: hidden; }
+.kb-key .act { display: none; }
+.kb-key.bound { justify-content: space-between; color: var(--text); }
+/* The edges are around the face of the key (landing-paper.css has their colors). */
+html .kb-key.bound, html .kb-cap.kb-cap.kb-cap { --fill: var(--key-paper) !important; }
+html .kb-key.mod-on { --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)) !important; }
+.kb-key:is(.bound, .mod-on)::before { background: var(--edges), var(--face, var(--fill)); }
+.kb-key:is(.bound, .mod-on)::after { margin: var(--hair); background: var(--face, var(--fill)); }
+.kb-key.bound .cap { padding-top: calc(var(--u) * .1); }
+.kb-key.bound .act {
+  position: relative; isolation: isolate; display: block; margin: 2px 0 calc(var(--u) * .08); padding: 3px 0; border: 0 solid transparent; border-inline-width: 6px; color: var(--key-ink);
+  font-size: var(--name, 10px); line-height: 1.12; text-align: center; white-space: normal; text-wrap: balance; overflow: visible; }
+.kb-key .act:is(:lang(ja), :lang(zh)) { word-break: keep-all; line-break: strict; }
+.kb-key.kb-loose .act:lang(ja) { word-break: normal; }
+.kb-key .act > span { display: inline; }
+/* No short word for it fits the key in this language: the stroke says the group, and the line below the map the rest. */
+.kb-key.bound.kb-bare .act { height: 9px; padding: 0; font-size: 0; }
+/* Ins to the arrows, below the board. */
+.kb-block { justify-content: flex-end; margin-top: calc(var(--u) * .3); }
+/* The keys that are held down for the layer in view. */
+.kb-key.mod-on { --face: var(--sel-fill); color: var(--sel-text); }
+@media (hover: hover) { .kb-key.bound:hover { transform: none; translate: 0 -2px; transition-duration: 90ms; } }
+
+/* On a phone the keys are too small to write on: the stroke shows the group, and a tap says what the key does. */
+.kb-small .kb-key { font-size: max(6.5px, calc(var(--u) * .4)); letter-spacing: -.04em; }
+.kb-small .kb-key.bound .cap { padding-top: 0; }
+.kb-small .kb-key.bound .act { flex: none; height: 26%; margin: 0 0 8%; padding: 0; border-width: 0; font-size: 0; }
+.kb-small .kb-key.bound .act::before { inset-inline: 0; }
+
+.kb-detail, .kbmap-detail { height: auto; min-height: 20px; margin: 10px 2px 0; font: 13px/1.5 var(--kt-font-ui); color: var(--text); }
+.kb-hint, .kbmap-hint { margin-inline-start: 6px; font-size: 11.5px; color: var(--muted); }
+
+/* ---- The strokes ---- */
+.kb-key.bound .act::before, .kb-legend i { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--kc); clip-path: var(--rag1); }
+.kb-key.bound .act::before { inset-inline: -6px; }
+.kb-fitting .kb-key.bound .act::before { display: none; } /* while landing-keys.js measures the words */
+.kb-key.bound:nth-child(3n + 2) .act::before, .kb-legend span:nth-child(3n + 2) i { clip-path: var(--rag2); }
+.kb-key.bound:nth-child(3n) .act::before, .kb-legend span:nth-child(3n) i { clip-path: var(--rag3); }
+.kb-legend { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 2px 18px; font: 13px/1.3 var(--kt-font-ui); color: var(--key-ink); }
+.kb-legend span { position: relative; isolation: isolate; padding: 3px 12px; }
+.kb-legend i { width: auto; height: auto; border-radius: 0; }
+
+/* ---- The list ---- */
+.kbd-cols { display: block; columns: 2; column-gap: 44px; }
+.kbd-col { display: contents; }
+.kbd-group { display: grid; grid-template-columns: fit-content(46%) minmax(0, 1fr); gap: 7px 16px; align-items: baseline; margin: 0 0 24px; break-inside: avoid; }
+html .kbd-group h4 { grid-column: 1 / -1; margin-block: 2px 4px; margin-inline: 12px 0; font-size: 14px; }
+html .kbd-group[style*="--kc"] h4 { --accent: var(--kc); --marker-name: var(--key-ink); }
+.kbd-row { display: contents; }
+.kbd-row .k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 3px; direction: ltr; font: 12px/1.3 var(--kt-font-ui); color: var(--muted); }
+html[dir="rtl"] .kbd-row .k { justify-content: flex-end; }
+.kbd-row .d { min-width: 0; overflow-wrap: break-word; font-size: 13.5px; line-height: 1.4; color: var(--text); }
+.kb-cap { position: relative; isolation: isolate; min-width: 22px; box-sizing: border-box; padding: 2px 7px 3px; font: inherit; color: var(--text); text-align: center; }
+.kb-cap::before { background: var(--edges), var(--fill); }
+kbd.kb-cap.kb-cap::after { margin: var(--hair); background: var(--fill); }
+/* A screen reader and a copied line keep the plus between two keys. */
+.kb-plus { position: absolute; font-size: 0; }
+.kb-or { padding: 0 2px; }
+@media (max-width: 765px) { .kbd-cols { columns: 1; } }

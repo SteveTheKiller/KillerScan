@@ -42,26 +42,20 @@ html[dir="rtl"] .acc-head .kbd { margin-left: 0; margin-right: auto; }
 .acc-body td + td code { white-space: nowrap; }
 .acc-body .spec-table { margin: 10px 0 12px; }
 .acc-body .cli-demo, .acc-body .codeblock { margin: 10px 0 12px; }
-.kbd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
-.kbd-col { min-width: 0; }
-.kbd-group { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; row-gap: 6px; align-items: baseline; margin-bottom: 22px; }
-.kbd-group h4 { grid-column: 1 / -1; font-family: var(--kt-font-section); font-size: 15px; letter-spacing: .5px; color: var(--accent); font-weight: normal; margin-bottom: 4px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
-html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
-.kbd-row { display: contents; }
-.kbd-row .k { font-family: Consolas, monospace; font-size: 12px; color: var(--text2); }
-.kbd-row .d { font-size: 13px; color: var(--text); }
-@media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { overflow-wrap: anywhere; } }
+.kbd-group h4 { font-family: var(--kt-font-section); letter-spacing: .5px; color: var(--accent); font-weight: normal; }
+html[data-theme="light"] .help-cat { text-shadow: none; }
 @media (min-width: 766px) { .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
 .outline a { display: block; padding: 8px 16px 8px 18px; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; }
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
-@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } .outline { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 4px; } .outline a { border-left: 0; border-radius: 5px; padding: 6px 10px; } .outline a.on { border-left: 0; } }
+@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .outline { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 4px; } .outline a { border-left: 0; border-radius: 5px; padding: 6px 10px; } .outline a.on { border-left: 0; } }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=13">
 <link rel="stylesheet" href="landing-tab-pick.css?v=2">
 <link rel="stylesheet" href="landing-paper.css?v=1">
+<link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
 <body class="compact-sidebar sidebar-first" data-tabs="help">
 
@@ -426,28 +420,13 @@ killerscan <span class="arg">/scan 192.168.50.0/24 10.0.0.10-20</span></div>
 <h2 class="help-cat" id="shortcuts" data-i18n="tk_182">Keyboard shortcuts</h2>
 <!-- Interactive map of application shortcuts; terminal bindings are listed separately. -->
 <style>
-.kbmap { --kc-scan:#ff2975; --kc-view:#f222ff; --kc-device:#00fff9; --kc-tools:#ffd319; --kc-edit:#ff901f; --kc-search:#00b3ff; --kc-file:#39ff14; margin: 0 0 30px; }
-html[data-theme="light"] .kbmap { --kc-scan:#d1105a; --kc-view:#a316b5; --kc-device:#009e99; --kc-tools:#a67c00; --kc-edit:#cc6a00; --kc-search:#0077b3; --kc-file:#128c07; }
+/* Which group of shortcuts has which color. The map, the list and their looks are in landing-keys.css. */
+html { --kc-scan: var(--key-red); --kc-view: var(--key-magenta); --kc-device: var(--key-teal); --kc-tools: var(--key-yellow); --kc-file: var(--key-green); --kc-terminal: var(--key-orange); }
+.kbmap { margin: 0 0 30px; }
+.kbd-cols { margin-top: 24px; }
 .kbmap-layers { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .kbmap-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .kbmap-layers button.on { color: var(--accent); border-color: var(--accent); }
-.kbmap-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-.kbmap-scroll { overflow: hidden; padding-top: 6px; direction: ltr; }
-.kbmap-board { display: inline-block; transform-origin: 0 0; }
-.kbmap-row { display: flex; margin-bottom: 4px; }
-.kb-key { flex: none; margin-right: 4px; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-family: Consolas, monospace; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px 3px; transition: transform .09s ease; }
-.kb-key .cap { font-size: 11.5px; line-height: 1; }
-.kb-key .act { font-size: 8.5px; line-height: 1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 2px; visibility: hidden; }
-.kb-key .act > span { display: inline; }
-.kb-key .act.scrolling { text-overflow: clip; }
-.kb-key .act.scrolling > span { display: inline-block; width: max-content; }
-.kb-key .bar { height: 3px; width: calc(100% - 6px); border-radius: 1.5px; visibility: hidden; }
-.kb-key.bound { border-color: var(--kc); }
-.kb-key.bound .act { visibility: visible; color: var(--kc); }
-.kb-key.bound .bar { visibility: visible; background: var(--kc); }
-.kb-key.bound:hover { transform: translateY(-3px); }
-.kb-key.mod-on { border-color: var(--accent); color: var(--accent); }
-.kbmap-detail { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); height: 20px; margin-top: 10px; }
 </style>
 <div class="kbmap">
 <div class="kbmap-layers">
@@ -462,7 +441,7 @@ html[data-theme="light"] .kbmap { --kc-scan:#d1105a; --kc-view:#a316b5; --kc-dev
 <div class="kbmap-scroll"><div class="kbmap-board" id="kbmapBoard"></div></div>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
 </div>
-<script src="shortcuts.generated.js?v=10"></script>
+<script src="shortcuts.generated.js?v=11"></script>
 <script>
 (function(){
 var KBL = {base:{},ctrl:{},ctrlshift:{},shift:{},ctrlalt:{},altshift:{}};
@@ -497,59 +476,52 @@ function shortcutLocale(){
 }
 function shortcutLabel(row){ return row.labels[shortcutLocale()]||row.labels['en-US']; }
 function kbAction(indices){ return indices.map(function(index){return shortcutLabel(KS_SHORTCUTS[index]);}).join(' / '); }
+/* The key itself has the few words the app has on it. The whole sentence is in the line below the map and in the list. */
+function keyName(indices){
+  return indices.map(function(index){ var row=KS_SHORTCUTS[index]; return row.short[shortcutLocale()]||row.short['en-US']; })
+    .filter(function(name,n,all){ return all.indexOf(name)===n; }).join(' / ');
+}
 function paintCatalog(){
-  var body=document.getElementById('shortcutCatalogBody');
-  if(!body) return;
-  body.replaceChildren();
+  var list=document.getElementById('shortcutCatalog'), groups={};
+  if(!list) return;
+  list.replaceChildren();
   KS_SHORTCUTS.forEach(function(row){
-    var tr=document.createElement('tr'), gesture=document.createElement('td'), action=document.createElement('td');
+    var id=categoryIds[row.category], group=groups[id], line=document.createElement('div'), gesture=document.createElement('span'), action=document.createElement('span');
+    if(!group){
+      group=groups[id]=document.createElement('div'); group.className='kbd-group'; group.style.setProperty('--kc','var(--kc-'+id+')');
+      group.appendChild(document.createElement('h4')).textContent=kbCategory(id);
+      list.appendChild(group);
+    }
+    line.className='kbd-row'; gesture.className='k'; action.className='d';
     gesture.textContent=row.gesture; action.textContent=shortcutLabel(row);
-    tr.appendChild(gesture); tr.appendChild(action); body.appendChild(tr);
+    line.appendChild(gesture); line.appendChild(action); group.appendChild(line);
   });
 }
 function kbCategory(c){ var v=CATNAME[c]; return kbText(v[0],v[1]); }
 var KBROWS = [
 [['Esc','Esc',1],['',0.8],['F1','F1',1],['F2','F2',1],['F3','F3',1],['F4','F4',1],['',0.6],['F5','F5',1],['F6','F6',1],['F7','F7',1],['F8','F8',1],['',0.6],['F9','F9',1],['F10','F10',1],['F11','F11',1],['F12','F12',1]],
 [['Grave','`',1],['D1','1',1],['D2','2',1],['D3','3',1],['D4','4',1],['D5','5',1],['D6','6',1],['D7','7',1],['D8','8',1],['D9','9',1],['D0','0',1],['Minus','-',1],['Equals','=',1],['Back','⌫',2],['',0.6],['Ins','Ins',1],['Home','Home',1],['PgUp','PgUp',1]],
-[['Tab','Tab',1.5],['Q','Q',1],['W','W',1],['E','E',1],['R','R',1],['T','T',1],['Y','Y',1],['U','U',1],['I','I',1],['O','O',1],['P','P',1],['LBr','[',1],['RBr',']',1],['Bslash','\\\\',1.5],['',0.6],['Delete','Del',1],['End','End',1],['PgDn','PgDn',1]],
+[['Tab','Tab',1.5],['Q','Q',1],['W','W',1],['E','E',1],['R','R',1],['T','T',1],['Y','Y',1],['U','U',1],['I','I',1],['O','O',1],['P','P',1],['LBr','[',1],['RBr',']',1],['Bslash','\\',1.5],['',0.6],['Delete','Del',1],['End','End',1],['PgDn','PgDn',1]],
 [['Caps','Caps',1.8],['A','A',1],['S','S',1],['D','D',1],['F','F',1],['G','G',1],['H','H',1],['J','J',1],['K','K',1],['L','L',1],['Semi',';',1],['Quote','\'',1],['Enter','Enter',2.2]],
 [['Shift','Shift',2.3],['Z','Z',1],['X','X',1],['C','C',1],['V','V',1],['B','B',1],['N','N',1],['M','M',1],['Comma',',',1],['Period','.',1],['Slash','/',1],['RShift','Shift',2.7],['',1.6],['Up','↑',1]],
 [['Ctrl','Ctrl',1.5],['Win','Win',1.2],['Alt','Alt',1.5],['Space','',6.8],['RAlt','Alt',1.5],['Menu','☰',1],['RCtrl','Ctrl',1.5],['',0.6],['Left','←',1],['Down','↓',1],['Right','→',1]]];
 var MODS = { base:[], ctrl:['Ctrl','RCtrl'], ctrlshift:['Ctrl','RCtrl','Shift','RShift'], shift:['Shift','RShift'], ctrlalt:['Ctrl','RCtrl','Alt','RAlt'], altshift:['Alt','RAlt','Shift','RShift'] };
 var U = 46, board = document.getElementById('kbmapBoard'), detail = document.getElementById('kbmapDetail');
 var layer = 'base', keys = {}, hover = null;
-function startMarquee(h){   // a cut-off caption scrolls, marquee-style
-  var b = KBL[layer][h.id];
-  if (!b || !h.m.animate) return;
-  h.act.classList.add('scrolling');
-  var d = h.m.offsetWidth - h.act.clientWidth + 4;
-  if (d > 2) {
-    h.k._anim = h.m.animate([{transform:'translateX(0)'},{transform:'translateX(' + (getComputedStyle(h.act).direction === 'rtl' ? d : -d) + 'px)'}],
-      {duration: Math.max(600, d * 40), direction: 'alternate', iterations: Infinity, easing: 'linear', delay: 350});
-  } else { h.act.classList.remove('scrolling'); }
-}
-function stopMarquee(h){
-  if (h.k._anim) { h.k._anim.cancel(); h.k._anim = null; }
-  h.act.classList.remove('scrolling');
+function say(){
+  var b = hover && KBL[layer][hover];
+  detail.textContent = b ? (kbCategory(b[0]) + ' :: ' + kbAction(b[1])) : ' ';
 }
 KBROWS.forEach(function(row){
   var r = document.createElement('div'); r.className = 'kbmap-row';
   row.forEach(function(c){
     if (!c[0]) { var g = document.createElement('div'); g.style.cssText = 'flex:none;width:' + (U * c[1]) + 'px'; r.appendChild(g); return; }
     var k = document.createElement('div'); k.className = 'kb-key'; k.style.width = (U * c[2] - 4) + 'px';
-    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span><span class="bar"></span>';
+    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span>';
     k.firstChild.textContent = c[1];
-    var id = c[0], act = k.querySelector('.act'), m = act.firstChild;
-    k._h = { k: k, act: act, m: m, id: id };
-    k.addEventListener('mouseenter', function(){
-      var b = KBL[layer][id];
-      hover = k._h;
-      startMarquee(k._h);
-      detail.textContent = b ? (kbCategory(b[0]) + ' :: ' + kbAction(b[1])) : ' '; });
-    k.addEventListener('mouseleave', function(){
-      stopMarquee(k._h);
-      hover = null;
-      detail.textContent = ' '; });
+    var id = c[0];
+    k.addEventListener('mouseenter', function(){ hover = id; say(); });
+    k.addEventListener('mouseleave', function(){ hover = null; say(); });
     keys[id] = k; r.appendChild(k);
   });
   board.appendChild(r);
@@ -558,16 +530,11 @@ function paint(){
   Object.keys(keys).forEach(function(id){
     var k = keys[id], b = KBL[layer][id];
     k.classList.toggle('bound', !!b);
-    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = kbAction(b[1]); }
+    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = keyName(b[1]); }
     k.classList.toggle('mod-on', MODS[layer].indexOf(id) >= 0);
   });
   document.querySelectorAll('.kbmap-layers button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kblayer') === layer); });
-  if (hover) {
-    stopMarquee(hover);
-    startMarquee(hover);
-    var hb = KBL[layer][hover.id];
-    detail.textContent = hb ? (kbCategory(hb[0]) + ' :: ' + kbAction(hb[1])) : ' ';
-  }
+  say();
 }
 document.querySelectorAll('.kbmap-layers button').forEach(function(b){
   b.addEventListener('click', function(){ layer = b.getAttribute('data-kblayer'); paint(); });
@@ -581,15 +548,6 @@ window.addEventListener('keyup', sync);
 document.addEventListener('kscan-languagechange', function(){paint();paintCatalog();});
 document.addEventListener('DOMContentLoaded',paintCatalog);
 paint();
-// Scale the board down to the column width instead of scrolling, like the app's Viewbox.
-function fit(){
-  var wrap = board.parentNode;
-  board.style.transform = ''; wrap.style.height = '';
-  var s = wrap.clientWidth / board.offsetWidth;
-  if (s < 1) { board.style.transform = 'scale(' + s + ')'; wrap.style.height = (board.offsetHeight * s + 6) + 'px'; }
-}
-fit();
-window.addEventListener('resize', fit);
 })();
 </script>
 
@@ -597,19 +555,18 @@ window.addEventListener('resize', fit);
 <p data-i18n="tk_kb_layers_p2">A key with nothing bound in the layer you are looking at is dimmed, so what is available reads at a glance rather than needing to be searched for.</p>
 <p data-i18n="tk_184">Press <b>F1</b> to open or close the shortcut overlay. Use its List and Keyboard map buttons to choose a view; the app remembers that choice.</p>
 <p data-i18n="tk_184_p2">Shortcuts depend on focus. In scan views, Ctrl+F focuses targets and Ctrl+Shift+F focuses the filter. Text boxes keep normal selection and copy behavior. A focused terminal receives most keys itself; click outside it before using the app's F-key shortcuts.</p>
-<table class="spec-table"><thead><tr><th data-i18n="tk_185">Shortcut</th><th data-i18n="tk_186">What it does</th></tr></thead><tbody id="shortcutCatalogBody"></tbody></table>
-<h3 data-i18n="help_terminal_keys">When the terminal has focus</h3>
-<table class="spec-table">
-<tr><td>Ctrl + Shift + C</td><td data-i18n="help_term_copy">Copy selected terminal text</td></tr>
-<tr><td>Ctrl + Shift + V / Ctrl + V / Shift + Insert</td><td data-i18n="help_term_paste">Paste into the terminal</td></tr>
-<tr><td>Ctrl + Shift + A</td><td data-i18n="help_term_select">Select all terminal text</td></tr>
-<tr><td>Ctrl + Shift + Y</td><td data-i18n="help_term_copyall">Copy all terminal text</td></tr>
-<tr><td>Ctrl + Shift + L</td><td data-i18n="help_term_clear">Clear the terminal</td></tr>
-<tr><td>Ctrl + Shift + Up / Down</td><td data-i18n="help_term_line">Scroll terminal output one line</td></tr>
-<tr><td>Ctrl + Shift + PageUp / PageDown</td><td data-i18n="help_term_page">Scroll terminal output one page</td></tr>
-<tr><td>Ctrl + Shift + Home / End</td><td data-i18n="help_term_ends">Jump to oldest output or the live bottom</td></tr>
-<tr><td>Ctrl + + / Ctrl + - / Ctrl + 0</td><td data-i18n="help_term_size">Increase, decrease or reset terminal font size</td></tr>
-</table>
+<div class="kbd-cols"><div class="kbd-col" id="shortcutCatalog"></div><div class="kbd-col">
+<div class="kbd-group" style="--kc:var(--kc-terminal)"><h4 data-i18n="help_terminal_keys">When the terminal has focus</h4>
+<div class="kbd-row"><span class="k">Ctrl + Shift + C</span><span class="d" data-i18n="help_term_copy">Copy selected terminal text</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + V / Ctrl + V / Shift + Insert</span><span class="d" data-i18n="help_term_paste">Paste into the terminal</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + A</span><span class="d" data-i18n="help_term_select">Select all terminal text</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + Y</span><span class="d" data-i18n="help_term_copyall">Copy all terminal text</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + L</span><span class="d" data-i18n="help_term_clear">Clear the terminal</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + Up / Down</span><span class="d" data-i18n="help_term_line">Scroll terminal output one line</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + PageUp / PageDown</span><span class="d" data-i18n="help_term_page">Scroll terminal output one page</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + Home / End</span><span class="d" data-i18n="help_term_ends">Jump to oldest output or the live bottom</span></div>
+<div class="kbd-row"><span class="k">Ctrl + + / Ctrl + - / Ctrl + 0</span><span class="d" data-i18n="help_term_size">Increase, decrease or reset terminal font size</span></div>
+</div></div></div>
 <p data-i18n="tk_197">Ctrl+Shift+plus, Ctrl+Shift+minus and Ctrl+Shift+0 change or reset the whole app's size. Without Shift, the terminal's font shortcuts affect only terminal text.</p>
 <p data-i18n="tk_197_p2">The size is remembered between runs. You can also do it with the mouse: hover over the KillerScan wordmark in the title bar and roll the wheel, which moves in finer steps of two percent. Either way the range is 70% to 250%.</p>
 
@@ -667,5 +624,6 @@ window.addEventListener('resize', fit);
 })();
 </script>
 <script src="landing-fade.js?v=1"></script>
+<script src="landing-keys.js?v=1"></script>
 </body>
 </html>
