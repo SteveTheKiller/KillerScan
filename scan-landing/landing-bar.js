@@ -54,3 +54,37 @@
   seen.observe(root, { attributes: true, attributeFilter: ['lang'] });
   if (store) seen.observe(store, { attributes: true, attributeFilter: ['title'] });
 }());
+/* The arrow keys walk the language menu the way it looks: up and down a column and on into the next one, left and right to
+   the same row beside it. Home and End go to the first and the last language. Arrow down on the button opens the menu at
+   the language in use, and Escape goes back to the button. Tab takes the same way as arrow down, because the languages
+   stand in that order in the page. */
+(function () {
+  var menu = document.getElementById('langMenu'), button = document.getElementById('langToggle');
+  if (!menu || !button) return;
+  function rows() { return [].slice.call(menu.querySelectorAll('.lang-item')); }
+  function plain(e) { return !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey; }
+  button.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' || !plain(e)) return;
+    e.preventDefault();
+    if (menu.hidden) button.click();
+    (menu.querySelector('[aria-pressed="true"]') || rows()[0]).focus();
+  });
+  menu.addEventListener('keydown', function (e) {
+    var all = rows(), at = all.indexOf(document.activeElement), to;
+    if (at < 0 || !plain(e)) return;
+    if (e.key === 'Escape') { button.click(); to = button; }
+    else if (e.key === 'ArrowDown') to = all[(at + 1) % all.length];
+    else if (e.key === 'ArrowUp') to = all[(at + all.length - 1) % all.length];
+    else if (e.key === 'Home') to = all[0];
+    else if (e.key === 'End') to = all[all.length - 1];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      var from = all[at].getBoundingClientRect(), way = e.key === 'ArrowLeft' ? -1 : 1, near = Infinity;
+      all.forEach(function (row) {
+        var box = row.getBoundingClientRect(), far = (box.left - from.left) * way;
+        if (Math.abs(box.top - from.top) < 3 && far > 3 && far < near) { near = far; to = row; }
+      });
+    } else return;
+    e.preventDefault();
+    if (to) to.focus();
+  });
+}());

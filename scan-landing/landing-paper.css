@@ -175,6 +175,30 @@ html[data-theme="light"] :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .
 :is(#paper, .topbar) > .tgrp { width: 249px /*=241px*/; gap: 8px /*=7px*/; }
 /*90*/@media(min-width:766px){:is(#paper, .topbar) > .tgrp{width:241px;gap:7px}}/*09*/
 @media (min-width: 766px) { .lang-menu, .acc-pop { top: calc(100% + 8px) /*=keep*/; } } /* level with the theme menu */
+/* The 30 languages stand in three columns of 10, read down each column. On a narrow page the menu opens from the bar's end
+   instead of its button and the columns move closer together, then the codes go, and where three columns still don't fit
+   there are two of 15 with a line between them. The widths are those of the longest names with the check mark behind them. */
+#langMenu:not([hidden]) { display: grid; grid-template-rows: repeat(10, auto); grid-auto-flow: column; grid-auto-columns: max-content; width: max-content; column-gap: 17px; padding: 7px; }
+/*90*/@media(min-width:766px){#langMenu:not([hidden]){column-gap:15px;padding:6px}}/*09*/
+#langMenu .lang-item { padding: 7px 8px; }
+/*90*/@media(min-width:766px){#langMenu .lang-item{padding:6px 7px}}/*09*/
+#langMenu .lang-name { flex: 1; padding-inline-end: 8px; }
+/*90*/@media(min-width:766px){#langMenu .lang-name{padding-inline-end:7px}}/*09*/
+#langMenu .lang-code { padding: 0; }
+@media (max-width: 620px) {
+  .lang-switch { position: static; }
+  #langMenu:not([hidden]) { inset-inline: auto 6px; top: calc(100% - 2px); max-width: calc(100vw - 12px); column-gap: 5px; padding: 5px; }
+}
+@media (max-width: 561px) {
+  #langMenu .lang-name { padding: 0; }
+  #langMenu .lang-code { display: none; }
+}
+@media (max-width: 408px) {
+  #langMenu:not([hidden]) { grid-template-rows: repeat(15, auto); }
+  #langMenu .lang-item:nth-child(-n + 15)::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: -3px; width: 1px; background: var(--border); pointer-events: none; }
+  #langMenu .lang-item:first-child::after { background: linear-gradient(to bottom, transparent, var(--border)); }
+  #langMenu .lang-item:nth-child(15)::after { background: linear-gradient(to bottom, var(--border), transparent); }
+}
 /* The picked one has a frame of 2px around it, 2px away, so it shows on a piece of the accent's own color too. The frame is the
    rim's shadow, which lies outside the box. The shape is the frame, the gap, and the piece (or its rim). The way from one to the
    next goes back as it came, so it leaves no line. */

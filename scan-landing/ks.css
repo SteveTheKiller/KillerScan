@@ -185,35 +185,15 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .lang-item:hover { background: var(--accent-dim); }
 .lang-item[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
 /* Language menu never runs past the bottom of the window; it scrolls on its own.
-   A window shorter than 1130px, or 1017px where everything is 90%, gets two columns with a faded
-   divider, 8px from the frame to every highlight, 8px each side of the divider, 8px inside each row. */
+   Its columns are in landing-paper.css. */
 #langMenu { max-width: calc(100vw - 16px); max-height: calc(100dvh - 80px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 /*90*/@media(min-width:766px){#langMenu{max-width:calc(100vw - 14px);max-height:calc(100dvh - 72px)}}/*09*/
-@media (max-height: 1017px), (max-height: 1130px) and (max-width: 765px) {
-  #langMenu:not([hidden]) { display: grid; grid-template-columns: repeat(2, max-content); width: max-content; column-gap: 17px; padding: 7px; }
-/*90*/@media(min-width:766px){#langMenu:not([hidden]){column-gap:15px;padding:6px}}/*09*/
-  #langMenu .lang-item { padding: 7px 8px; }
-/*90*/@media(min-width:766px){#langMenu .lang-item{padding:6px 7px}}/*09*/
-  #langMenu .lang-code { padding-left: 8px; }
-/*90*/@media(min-width:766px){#langMenu .lang-code{padding-left:7px}}/*09*/
-  #langMenu .lang-item:nth-child(odd)::after { content: ""; position: absolute; top: 0; bottom: 0; right: -9px; width: 1px; background: var(--border); pointer-events: none; }
-/*90*/@media(min-width:766px){#langMenu .lang-item:nth-child(odd)::after{right:-8px}}/*09*/
-  #langMenu .lang-item:first-child::after { background: linear-gradient(to bottom, transparent, var(--border)); }
-  #langMenu .lang-item:nth-last-child(-n + 2):nth-child(odd)::after { background: linear-gradient(to bottom, var(--border), transparent); }
-}
 /* Rows read exactly like killertools.net: 14px text, a check after the active
    name instead of an accent color, codes at 60%. */
 #langMenu .lang-item { font-size: 14px; }
 /*90*/@media(min-width:766px){#langMenu .lang-item{font-size:12.5px}}/*09*/
 #langMenu .lang-item[aria-pressed="true"] { color: var(--text); font-weight: inherit; }
 #langMenu .lang-item[aria-pressed="true"] .lang-name::after { content: " \2713"; }
-/* On a phone the menu anchors to the full-width top bar instead of the button,
-   so it sits at the right edge wherever each page puts the language button. */
-@media (max-height: 1130px) and (max-width: 420px) {
-  .lang-switch { position: static; }
-  #langMenu { right: 0; top: calc(100% - 2px); }
-  #langMenu .lang-code { display: none; }   /* no room for them beside two columns of names */
-}
 
 /* ---- App body: content + right-hand sidebar ---- */
 /* Chrome-toned shell: the gutter around the rounded content pane reads as grained chrome, like the app windows and killertools.net */
@@ -1144,15 +1124,6 @@ html[dir="rtl"] .lang-item { text-align: right; }
 html[dir="rtl"] .lang-code { padding-left: 0; padding-right: 12px; }
 /*90*/@media(min-width:766px){html[dir="rtl"] .lang-code{padding-right:11px}}/*09*/
 html[dir="rtl"] .acc-pop .acc-pop-label { margin-right: 0; margin-left: 1px; }
-@media (max-height: 1017px), (max-height: 1130px) and (max-width: 765px) {
-  html[dir="rtl"] #langMenu .lang-code { padding-left: 0; padding-right: 8px; }
-/*90*/@media(min-width:766px){html[dir="rtl"] #langMenu .lang-code{padding-right:7px}}/*09*/
-  html[dir="rtl"] #langMenu .lang-item:nth-child(odd)::after { right: auto; left: -9px; }
-/*90*/@media(min-width:766px){html[dir="rtl"] #langMenu .lang-item:nth-child(odd)::after{left:-8px}}/*09*/
-}
-@media (max-height: 1130px) and (max-width: 420px) {
-  html[dir="rtl"] #langMenu { right: auto; left: 0; }
-}
 
 /* A picture beside the text it shows, as on KillerPDF's Linux tab: every picture is the same width, and a text
    shorter than its picture sits at its middle. One row per picture. On a narrow page the picture comes first. */
