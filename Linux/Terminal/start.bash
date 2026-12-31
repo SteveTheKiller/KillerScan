@@ -9,7 +9,7 @@ case ${LC_ALL:-${LC_CTYPE:-$LANG}} in *[Uu][Tt][Ff]*) ;; *) unset LC_ALL; export
 
 # The short commands the Windows terminal has too, each one KillerScan's own command line: scan 10.0.0.0/24 --quick
 # They come before your .bashrc, so your own command of the same name wins. The word function keeps an alias out of it.
-for __ks_name in scan probe vendor locations trace diagnose netinfo:network scanhistory:history pinghost:ping; do
+for __ks_name in scan probe vendor places locations trace diagnose netinfo:network scanhistory:history pinghost:ping; do
     eval "function ${__ks_name%:*} { \"\$__ks_exe\" ${__ks_name#*:} \"\$@\"; }"
 done
 unset __ks_name
