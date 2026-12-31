@@ -461,6 +461,13 @@ namespace KillerScan.Controls
         /// <summary>A filled shape with straight edges.</summary>
         internal static Geometry Shape(params Point[] corners) => Lines(true, corners);
 
+        /// <summary>Whether this brush paints anything. On Linux Brushes.Transparent is one color too, but no SolidColorBrush.</summary>
+#if NET48 || WINDOWS
+        internal static bool Shows(Brush? brush) => brush is not null && brush is not SolidColorBrush { Color.A: 0 };
+#else
+        internal static bool Shows(Brush? brush) => brush is not null && brush is not Avalonia.Media.ISolidColorBrush { Color.A: 0 };
+#endif
+
         /// <summary>A line through these points, open at its ends.</summary>
         internal static Geometry Line(params Point[] points) => Lines(false, points);
 
@@ -510,7 +517,8 @@ namespace KillerScan.Controls
         // What the edges go by, besides the size.
         private static readonly DependencyProperty PaperProperty = DependencyProperty.RegisterAttached("Paper", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty FillProperty = DependencyProperty.RegisterAttached("Fill", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
-        private static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+        private static readonly DependencyProperty SidesProperty = DependencyProperty.RegisterAttached("Sides", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+        private static readonly DependencyProperty TurnProperty =DependencyProperty.RegisterAttached("Turn", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty FollowsProperty = DependencyProperty.RegisterAttached("Follows", typeof(bool), typeof(PaneEdge), new PropertyMetadata(false));
         // A hidden pane has no size, and none is reported when it comes back as large as it was.
         private static readonly DependencyProperty SizeProperty = DependencyProperty.RegisterAttached("Size", typeof(object), typeof(PaneEdge), new PropertyMetadata(null));
@@ -524,7 +532,8 @@ namespace KillerScan.Controls
                 pane.SetValue(FollowsProperty, true);
                 pane.SetResourceReference(PaperProperty, "CutPaper");
                 BindingOperations.SetBinding(pane, FillProperty, Own(Border.BackgroundProperty));
-                BindingOperations.SetBinding(pane, TurnProperty, Own(FrameworkElement.FlowDirectionProperty));
+                BindingOperations.SetBinding(pane, SidesProperty, Own(Border.BorderThicknessProperty));
+                BindingOperations.SetBinding(pane, TurnProperty,Own(FrameworkElement.FlowDirectionProperty));
                 pane.SizeChanged += (_, _) => Show(pane);
             }
             Show(pane);
@@ -539,18 +548,20 @@ namespace KillerScan.Controls
             if (wide > 0 && high > 0) pane.SetValue(SizeProperty, new Size(wide, high));
             else if (pane.GetValue(SizeProperty) is Size last) (wide, high) = (last.Width, last.Height);
             bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
-            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
+            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.GetValue(SidesProperty) is Thickness sides ? sides : new Thickness(1), pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
         }
 
-        // One color up to the line between the two inner corners where the light meets the shade, and the other from there on.
-        private static Brush Edges(double wide, double high, double thick, bool mirrored, (Color Light, Color Dark) colors)
+        // One color up to the line between the two inner corners where the light meets the shade, and the other from there on. A side without a
+        // line has its inner corners at its rim, so the sides next to it are of one color up to their ends.
+        private static Brush Edges(double wide, double high, double thick, Thickness sides, bool mirrored, (Color Light, Color Dark) colors)
         {
-            double across = high - 2 * thick, down = wide - 2 * thick, far = Math.Sqrt(across * across + down * down) * 20;
+            double left = sides.Left > 0 ? thick : 0, right = wide - (sides.Right > 0 ? thick : 0), top = sides.Top > 0 ? thick : 0, foot = high - (sides.Bottom > 0 ? thick : 0);
+            double across = foot - top, down = right - left, far = Math.Sqrt(across * across + down * down) * 20, x = (left + right) / 2, y = (top + foot) / 2;
             (across, down) = (mirrored ? -across / far : across / far, down / far);
             var brush = new LinearGradientBrush
             {
                 MappingMode = BrushMappingMode.Absolute,
-                StartPoint = GradientPoint.Px(wide / 2 - across, high / 2 - down), EndPoint = GradientPoint.Px(wide / 2 + across, high / 2 + down),
+                StartPoint = GradientPoint.Px(x - across, y - down), EndPoint = GradientPoint.Px(x + across, y + down),
             };
             brush.GradientStops.Add(new GradientStop(colors.Light, 0));
             brush.GradientStops.Add(new GradientStop(colors.Dark, 1));
@@ -558,15 +569,19 @@ namespace KillerScan.Controls
             return brush;
         }
 
+        /// <summary>The key of the color a pane's artwork is drawn on, or null for one without any. ThemeMotif sets it.</summary>
+        internal static Func<FrameworkElement, string?>? InkedOn { get; set; }
+
         /// <summary>Whether a pane or a tab whose outline has this brush is raised instead.</summary>
         internal static bool Raises(FrameworkElement on, Brush? line) => line is not null && on.TryFindResource("CutPaper") is true
             && on.TryFindResource("PaneBorderBrush") is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color);
 
-        /// <summary>The two colors of the edges on this fill, as strong as a button's. Artwork has no color of its own and counts as the pane under it.</summary>
+        /// <summary>The two colors of the edges on this fill, as strong as a button's. Artwork has no color of its own and counts as the face it is drawn on.</summary>
         internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill)
         {
-            bool bare = fill is null or SolidColorBrush { Color.A: 0 };
+            bool bare = !CutTab.Shows(fill);
             Color face = ColorContrast.Middle(fill);
+            if (!bare && face.A == 0 && InkedOn?.Invoke(on) is { } key) face = ColorContrast.Middle(on.TryFindResource(key));
             if (bare || face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
             var (light, dark) = CutShape.Strength(ColorContrast.Lightness(face));
             return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))

@@ -155,7 +155,7 @@ namespace KillerScan.Controls
             {
                 CornerRadius r = CornerRadius;
                 double w = RenderSize.Width, h = RenderSize.Height, most = Math.Min(h / 2, w / 4);
-                bool painted = Background != null && Background is not SolidColorBrush { Color.A: 0 };
+                bool painted = CutTab.Shows(Background);
                 if (_cut is { } cut && painted && w > 0 && h > 0) return new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), 0, 0, 0, 0, cut);
                 bool open = Flares(out _, out _) && painted;
                 return !open || !(w > 0) || !(h > 0) ? null : new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), r.TopLeft, r.TopRight,

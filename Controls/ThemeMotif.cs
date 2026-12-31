@@ -276,6 +276,7 @@ namespace KillerScan.Controls
         private static void OnPartChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is not FrameworkElement element) return;
+            PaneEdge.InkedOn ??= on => GetPart(on) == MotifPart.None ? null : GetMotifBrush(on) ?? GetBaseBrush(on);
             HookRelease();
             element.Loaded -= OnLoaded;
             element.SizeChanged -= Refresh;

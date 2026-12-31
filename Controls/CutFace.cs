@@ -370,7 +370,7 @@ namespace KillerScan.Controls
 
         // ---- drawing -------------------------------------------------------------------------------------------------
 
-        private static bool Shows(Brush? brush) => brush is not null && brush is not SolidColorBrush { Color.A: 0 };
+        private static bool Shows(Brush? brush) => CutTab.Shows(brush);
 
         protected override void OnRender(DrawingContext dc)
         {
@@ -604,7 +604,7 @@ namespace KillerScan.Controls
 
         private Point[] Shape(double w, double h) => CutShape.Pick(CutFace.CutOf(this), w, h).Select(p => new Point(p.X, p.Y)).ToArray();
 
-        private static bool Shows(Brush? brush) => brush is not null && brush is not SolidColorBrush { Color.A: 0 };
+        private static bool Shows(Brush? brush) => CutTab.Shows(brush);
 
         // By the color, because a style can hold the same one as a brush of another kind.
         private bool Rests => BorderBrush is not null && Idle is not null && (ReferenceEquals(BorderBrush, Idle) || ColorContrast.Middle(BorderBrush) == ColorContrast.Middle(Idle));

@@ -89,6 +89,7 @@ public sealed class ThemeMotif : AvaloniaObject
 
     static ThemeMotif()
     {
+        PaneEdge.InkedOn = e => GetPart(e) == MotifPart.None ? null : GetBaseBrush(e);
         PartProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((e, _) =>
         {
             if (!States.TryGetValue(e, out var state)) Watch(e, state = States.GetOrCreateValue(e));
