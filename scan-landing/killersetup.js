@@ -1,6 +1,6 @@
 /* The KillerSetup download on every Killer app site, in every language. Family copy, keep every site's file identical.
    The English text is in the pages. Load after the site's own i18n files and before its main script:
-   <script src="killersetup.js?v=2" data-app="KillerScan"></script> */
+   <script src="killersetup.js?v=3" data-app="KillerScan"></script> */
 (function () {
   /* The small line in the button, for every site. A new KillerSetup release changes the size only here. */
   var download = 'Windows 10/11 x64, 5.9 MB';

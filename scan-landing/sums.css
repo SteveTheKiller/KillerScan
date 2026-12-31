@@ -2,31 +2,47 @@
    It copies the app's own dialogs: a title bar with the icon, wordmark, title and close X, a heading
    above the box, 8 px sides and box insets, and the accent-outlined Close button. */
 .sums-open { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/*90*/@media(min-width:766px){.sums-open{text-underline-offset:2.7px}}/*09*/
 .sums-open:hover, .sums-open:focus-visible { color: var(--text); }
-.sums { width: fit-content; max-width: calc(100vw / var(--ui-scale, 1) - 24px); max-height: calc(100vh / var(--ui-scale, 1) - 24px); margin: auto; padding: 0; border: 1px solid var(--pane-border); border-radius: 6px; background: var(--modal); color: var(--text); font-family: var(--kt-font-ui); box-shadow: 0 10px 32px rgba(0,0,0,0.5); }
+.sums { width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); margin: auto; padding: 0; border: 1px solid var(--pane-border); border-radius: 6px; background: var(--modal); color: var(--text); font-family: var(--kt-font-ui); box-shadow: 0 10px 32px rgba(0,0,0,0.5); }
+/*90*/@media(min-width:766px){.sums{max-width:calc(100vw - 22px);max-height:calc(100vh - 22px);border-radius:5px;box-shadow:0 9px 29px rgba(0,0,0,0.5)}}/*09*/
 .sums::backdrop { background: rgba(0,0,0,0.55); }
 .sums::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: var(--grain-img) repeat; background-size: 256px 256px; }
 .sums > * { position: relative; }
 .sums-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 2px 0 6px; }
+/*90*/@media(min-width:766px){.sums-bar{gap:5px;height:29px;padding:0 2px 0 5px}}/*09*/
 .sums-icon { width: 22px; height: 22px; flex: none; }
+/*90*/@media(min-width:766px){.sums-icon{width:20px;height:20px}}/*09*/
 .sums-wm { height: 22px; flex: none; }
+/*90*/@media(min-width:766px){.sums-wm{height:20px}}/*09*/
 .sums-bar h2 { flex: 1; min-width: 0; margin: 0 0 0 2px; font: 15px var(--kt-font-ui); letter-spacing: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/*90*/@media(min-width:766px){.sums-bar h2{font:13.5px var(--kt-font-ui)}}/*09*/
 .sums-bar form { margin: 0; }
 .sums-x { display: grid; place-items: center; width: 28px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--text2); cursor: pointer; }
+/*90*/@media(min-width:766px){.sums-x{width:25px;height:23px}}/*09*/
 .sums-x:hover, .sums-x:focus-visible { background: #c42b1c; color: #fff; }
 .sums-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 4px 8px 8px; }
+/*90*/@media(min-width:766px){.sums-body{column-gap:11px;padding:4px 7px 7px}}/*09*/
 .sums-ver, .sums-well { grid-column: 1 / -1; }
 .sums-ver { margin: 4px 0; color: var(--muted); font-size: 13px; }
+/*90*/@media(min-width:766px){.sums-ver{font-size:11.5px}}/*09*/
 .sums-well { padding: 0 8px; }
+/*90*/@media(min-width:766px){.sums-well{padding:0 7px}}/*09*/
 .sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 8px 0; }
+/*90*/@media(min-width:766px){.sum{gap:2px 14px;padding:7px 0}}/*09*/
 .sum + .sum { border-top: 1px solid var(--border); }
 .sum-file { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 13px; color: var(--accent); overflow-wrap: anywhere; }
+/*90*/@media(min-width:766px){.sum-file{font-size:11.5px}}/*09*/
 .sum-meta { font-size: 12.5px; color: var(--muted); text-align: end; }
+/*90*/@media(min-width:766px){.sum-meta{font-size:11.5px}}/*09*/
 .sum .hash { grid-column: 1 / -1; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12px; color: var(--text); user-select: all; overflow-wrap: anywhere; }
+/*90*/@media(min-width:766px){.sum .hash{font-size:11px}}/*09*/
 .sum .hash br { display: none; }  /* release.ps1 writes the hash in two halves; it reads as one line here */
 .sums-note { margin: 8px 0; color: var(--muted); font-size: 12.5px; }
+/*90*/@media(min-width:766px){.sums-note{margin:7px 0;font-size:11.5px}}/*09*/
 .sums-foot { display: flex; justify-content: flex-end; margin: 0; }
 .sums-close { min-width: 80px; padding: 5px 16px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+/*90*/@media(min-width:766px){.sums-close{min-width:72px;padding:5px 14px;font-size:11.5px}}/*09*/
 .sums-close:hover { background: var(--accent); color: var(--accent-text); }
 .sums-close:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
 /* Yellow and Orange are too bright to read as text on the Light theme: the text turns dark and the link keeps the accent as its underline. */

@@ -5,7 +5,7 @@
   // The highlighter ink of the Light theme, the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=2', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
-  document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=1', document.currentScript.src).href;
+  document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
   var THEMES = ['dark','light','hc','blood','greed','cyanotic','ectoplasm','decay','malaise','sepulchre','delirium','mourning','trashpolka'];
   // Themes that take an accent. Trash Polka keeps its own accent, stored apart from the others.
   var NEUTRAL = ['dark','light','hc','trashpolka'];
@@ -190,8 +190,6 @@
   }
 
   swatches.forEach(function (s) { s.addEventListener('click', function () { setTheme(s.dataset.theme); if (NEUTRAL.indexOf(s.dataset.theme) >= 0) showAccentBar(); else hideAccentBar(); }); });
-  // How much smaller than full size the page draws (landing-scale.css).
-  function pageScale() { return parseFloat(getComputedStyle(root).getPropertyValue('--ui-scale')) || 1; }
   // Right-to-left languages mirror the page: the toolbar's buttons and the content scrollbar move to the left.
   function isRtl() { return root.getAttribute('dir') === 'rtl'; }
   // Build a drop-down accent bar under the toolbar (moves the swatches out of the small header popup).
@@ -218,13 +216,12 @@
     if (accPop) accPop.remove();
 
     // Drag the strip sideways by its grip, clamped so it stays inside the content pane (the frame).
-    // Distances here are page pixels, so window pixels (rects, the pointer) are divided by the page scale.
     var dragDx = 0, dragging = false, dragged = false, placedRtl = null, dragStartX = 0, dragStartDx = 0;
     function dragClamp(v) {
-      var k = pageScale(), vw = window.innerWidth / k, pw = pill.offsetWidth, pad = 6, left = 8, right = vw - 8;
+      var vw = window.innerWidth, pw = pill.offsetWidth, pad = 6, left = 8, right = vw - 8;
       var f = document.querySelector('.content');
       // Extra inset on the scrollbar's side so the pill clears the content scrollbar at its max position.
-      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left / k + pad + (isRtl() ? 12 : 0); right = fr.right / k - pad - (isRtl() ? 0 : 12); } }
+      if (f) { var fr = f.getBoundingClientRect(); if (fr.width > 0) { left = fr.left + pad + (isRtl() ? 12 : 0); right = fr.right - pad - (isRtl() ? 0 : 12); } }
       var centerLeft = vw / 2 - pw / 2, min = left - centerLeft, max = right - pw - centerLeft;
       if (min > max) return 0;
       return Math.max(min, Math.min(max, v));
@@ -236,7 +233,7 @@
     window.addEventListener('mousemove', function (e) {
       if (!dragging) return;
       dragged = true;
-      dragDx = dragClamp(dragStartDx + (e.clientX - dragStartX) / pageScale());
+      dragDx = dragClamp(dragStartDx + e.clientX - dragStartX);
       pill.style.transform = 'translateX(' + dragDx + 'px)';
     });
     window.addEventListener('mouseup', function () {
@@ -244,7 +241,7 @@
     });
     function dockAccentBar() {
       var contentPane = document.querySelector('.content');
-      if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px';
+      if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top) + 'px';
     }
     window.addEventListener('resize', function () { dockAccentBar(); dragDx = dragClamp(dragDx); pill.style.transform = 'translateX(' + dragDx + 'px)'; });
     // Default position: the top corner nearest the theme picker, right, or left in a right-to-left language
@@ -260,7 +257,7 @@
       new MutationObserver(placeAccentBar).observe(root, { attributes: true, attributeFilter: ['dir'] });
     });
   }
-  function showAccentBar() { if (accentBar && NEUTRAL.indexOf(root.getAttribute('data-theme')) >= 0) { var contentPane = document.querySelector('.content'); if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top / pageScale()) + 'px'; accentBar.inert = false; accentBar.setAttribute('aria-hidden', 'false'); accentBar.classList.add('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'true'); } }
+  function showAccentBar() { if (accentBar && NEUTRAL.indexOf(root.getAttribute('data-theme')) >= 0) { var contentPane = document.querySelector('.content'); if (contentPane) accentBar.style.top = Math.round(contentPane.getBoundingClientRect().top) + 'px'; accentBar.inert = false; accentBar.setAttribute('aria-hidden', 'false'); accentBar.classList.add('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'true'); } }
   function hideAccentBar() { if (accentBar) { if (accentBar.contains(document.activeElement) && accToggle) accToggle.focus(); accentBar.inert = true; accentBar.setAttribute('aria-hidden', 'true'); accentBar.classList.remove('show'); if (accToggle) accToggle.setAttribute('aria-expanded', 'false'); } }
   accDots.forEach(function (d) { d.addEventListener('click', function () { applyAccent(d.dataset.accent); }); });
   if (accToggle) {

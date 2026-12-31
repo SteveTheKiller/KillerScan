@@ -6,15 +6,19 @@
 .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link) {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; width: 35px; height: 35px; margin-inline-start: -6px;
   border-radius: 6px; color: var(--text); text-decoration: none; }
+/*90*/@media(min-width:766px){.topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link){width:32px;height:32px;margin-inline-start:-5px;border-radius:5px}}/*09*/
 /* The wordmark is level by eye with the icon and the Download button, not on the line of the button's text: that
    pushes its tall letters out at the top. Every wordmark file has its letters a little above the middle of its
    canvas, and 3px lower the weight of the letters is at the middle of the bar, on a phone too.
    The margins only keep the empty canvas from making the bar taller, so they must be even. */
 .topbar > .tb-home > img.tb-wm { margin-block: -6px; transform: translateY(3px); }
+/*90*/@media(min-width:766px){.topbar > .tb-home > img.tb-wm{margin-block:-5px}}/*09*/
 /* The space after the Download button is as wide as it looks between two icons. */
 .topbar > .tb-dl + a { margin-inline-start: 5px; }
 .topbar > :is(.tb-store, .tb-linux, .tb-android) svg { width: 25px; height: 25px; fill: currentColor; }
+/*90*/@media(min-width:766px){.topbar > :is(.tb-store, .tb-linux, .tb-android) svg{width:23px;height:23px}}/*09*/
 .topbar > .tb-mcp-link img { width: 29px; height: 29px; object-fit: contain; }
+/*90*/@media(min-width:766px){.topbar > .tb-mcp-link img{width:26px;height:26px}}/*09*/
 .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link) > span { display: none; }
 /* The hover of the plain links beside them. */
 .topbar > :is(.tb-store, .tb-linux, .tb-android, .tb-mcp-link):hover,
@@ -25,7 +29,10 @@
    everything stands closer together, and on the narrowest phones the name is a little smaller. The empty link
    list and Download's own margin take no room either. */
 .topbar.tb-tight { gap: 4px; padding-inline: 8px; }
+/*90*/@media(min-width:766px){.topbar.tb-tight{padding-inline:7px}}/*09*/
 .topbar.tb-tight > .tb-nav:not(:has(> a)) { display: none; }
 .topbar.tb-tight > .tb-dl { box-sizing: border-box; justify-content: center; width: 35px; margin-inline: 0; padding: 0; }
+/*90*/@media(min-width:766px){.topbar.tb-tight > .tb-dl{width:32px}}/*09*/
 .topbar.tb-tight > :is(.tb-store, .tb-android) { width: 33px; margin-inline-start: 0; }
+/*90*/@media(min-width:766px){.topbar.tb-tight > :is(.tb-store, .tb-android){width:30px}}/*09*/
 @media (max-width: 335px) { .topbar.tb-tight > .tb-home > img.tb-wm { --tb-wm-h: 19px; } }

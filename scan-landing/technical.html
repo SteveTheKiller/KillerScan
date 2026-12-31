@@ -13,35 +13,49 @@
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="4589e763-30f4-42b8-a31d-3af4cc9a2882"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="ks.css?v=20261230">
-<link rel="stylesheet" href="landing-scale.css?v=2">
+<link rel="stylesheet" href="landing-scale.css?v=3">
 <link rel="stylesheet" href="landing-bar.css?v=2">
 <link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .page-hero { text-align: center; padding: 44px 16px 8px; }
-.page-hero .wm-logo { height: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
+/*90*/@media(min-width:766px){.page-hero{padding:40px 14px 7px}}/*09*/
+.page-hero .wm-logo { height: clamp(55px, 9.5vw, 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
+/*90*/@media(min-width:766px){.page-hero .wm-logo{height:round(clamp(50px, 9.5vw, 82px), 1px);margin:0 auto 7px;filter:drop-shadow(0 4px 7px rgba(0,0,0,0.55))}}/*09*/
 .page-hero p { color: var(--muted); font-size: 15px; margin: 4px auto 0; max-width: 540px; }
+/*90*/@media(min-width:766px){.page-hero p{font-size:13.5px;max-width:486px}}/*09*/
 .content-inner { max-width: 1440px; margin: 0 auto; padding: 0 28px 56px; }
+/*90*/@media(min-width:766px){.content-inner{max-width:1296px;padding:0 25px 50px}}/*09*/
 .tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+/*90*/@media(min-width:766px){.tech-grid{gap:16px}}/*09*/
 .tech-column { display: grid; gap: 18px; min-width: 0; }
+/*90*/@media(min-width:766px){.tech-column{gap:16px}}/*09*/
 .tech-sec { min-width: 0; margin: 0; padding: 20px 22px; border: 1px solid var(--pane-border); border-top: 2px solid var(--sel, var(--accent)); border-radius: 10px; background: var(--modal) var(--grain-img) repeat; background-size: 256px 256px; }
+/*90*/@media(min-width:766px){.tech-sec{padding:18px 20px;border-radius:9px}}/*09*/
 .tech-sec, .tech-sec h3 { scroll-margin-top: 84px; }
+/*90*/@media(min-width:766px){.tech-sec, .tech-sec h3{scroll-margin-top:76px}}/*09*/
 .tech-sec > :first-child { margin-top: 0; }
 .tech-sec > :last-child { margin-bottom: 0; }
 .tech-sec table { width: 100%; }
 .tech-sec code { overflow-wrap: anywhere; }
-@media (max-width: 892px) { .tech-grid { grid-template-columns: 1fr; } }
+@media (max-width: 945px) { .tech-grid { grid-template-columns: 1fr; } }
 .tech-sec details { margin: 18px 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 6px; }
+/*90*/@media(min-width:766px){.tech-sec details{margin:16px 0;padding:14px 16px;border-radius:5px}}/*09*/
 .tech-sec summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .tech-sec summary:hover { color: var(--accent); }
 .tech-sec summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tech-sec details code { overflow-wrap: anywhere; }
-@media (min-width: 766px){ .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
+@media (min-width: 766px){ .shell { grid-template-columns: 268px 1fr; }
+/*90*/@media(min-width:766px){.shell{grid-template-columns:241px 1fr}}/*09*/ .content { margin: 8px 8px 0 2px; }
+/*90*/@media(min-width:766px){.content{margin:7px 7px 0 2px}}/*09*/ }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
+/*90*/@media(min-width:766px){.outline{padding:7px 0}}/*09*/
 .outline a { display: block; padding: 8px 16px 8px 18px; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; }
+/*90*/@media(min-width:766px){.outline a{padding:7px 14px 7px 16px;font-size:11.5px}}/*09*/
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
 .outline a.sub { padding-left: 32px; font-size: 12px; opacity: 0.82; }
+/*90*/@media(min-width:766px){.outline a.sub{padding-left:29px;font-size:11px}}/*09*/
 /* Collapsible outline. Subsections are hidden until their section is the one being read or is
    opened by hand; the chevron sits on the row rather than in the link, so clicking the title
    still navigates. */
@@ -49,6 +63,7 @@
 .ol-head > a { flex: 1 1 auto; min-width: 0; }
 .ol-chev { flex: 0 0 auto; width: 26px; padding: 0; margin: 0; border: 0; background: none;
   color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+/*90*/@media(min-width:766px){.ol-chev{width:23px}}/*09*/
 .ol-chev:hover { color: var(--accent); }
 .ol-chev svg { transition: transform .15s ease; }
 .ol-group.open .ol-chev svg { transform: rotate(90deg); }
@@ -508,7 +523,7 @@
 </footer>
 <div class="egg-toast" id="eggToast"></div>
 <div class="dlightbox" id="diagram-lightbox" hidden><div class="dlb-inner"></div></div>
-<script src="landing-tabs.js?v=8"></script><script src="landing-tab-pick.js?v=1"></script>
+<script src="landing-tabs.js?v=8"></script><script src="landing-tab-pick.js?v=2"></script>
 <script src="ks-i18n.js?v=20261224-grain"></script>
 <script src="ks-i18n-fill.js?v=2"></script>
 <script src="ks-i18n-ar.js?v=7"></script>
@@ -524,7 +539,7 @@
 <script src="ks-i18n-202-site.js?v=1"></script>
 <script src="ks-i18n-210.js?v=1"></script>
 <script src="ks-i18n-210-users.js?v=1"></script>
-<script src="trash-polka.js?v=2"></script>
+<script src="trash-polka.js?v=3"></script>
 <script src="ks.js?v=20261229-languages"></script>
 <script>
 // COLLAPSIBLE OUTLINE. The page has eleven sections and thirteen subsections, and listing

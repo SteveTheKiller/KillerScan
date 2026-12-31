@@ -14,7 +14,7 @@
     '.content.fades::after { content: ""; position: absolute; z-index: 20; bottom: 0; inset-inline: 0 var(--fade-bar, 0px); height: var(--fade, 0px); pointer-events: none;' +
     ' background: inherit; border: 0; border-radius: 0; box-shadow: none; animation: none;' +
     ' -webkit-mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, .74) 25%, rgba(0, 0, 0, .4) 52%, rgba(0, 0, 0, .13) 78%, transparent); mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, .74) 25%, rgba(0, 0, 0, .4) 52%, rgba(0, 0, 0, .13) 78%, transparent); }' +
-    '.content.fades .content-scroll { scroll-padding-bottom: 130px; }' +
+    '.content.fades .content-scroll { scroll-padding-bottom: 117px; }' +
     '@media (max-width: 765px) { html:has(.content.fades) { scroll-padding-bottom: 110px; }' +
     ' .content.fades::after { display: block; position: sticky; inset-inline: auto; margin-top: calc(-1 * var(--fade, 0px)); }' +
     ' @supports (-webkit-touch-callout: none) { html[data-theme="trashpolka"] .content.fades::after { display: none; } } }' +
@@ -24,7 +24,7 @@
   var phone = window.matchMedia('(max-width: 765px)'), tall = -1, bar = -1, asked = false;
   function measure() {
     asked = false;
-    var left, full = phone.matches ? 90 : 120;
+    var left, full = phone.matches ? 90 : 108;
     if (phone.matches) left = pane.getBoundingClientRect().bottom - window.innerHeight;
     else left = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
     /* Half a pixel can be left over at the very end. */

@@ -26,8 +26,7 @@
     /* Hidden tabs keep their widths, so they are measured the same way whichever of the two shows. */
     function fits() {
       var css = getComputedStyle(strip), row = strip.getBoundingClientRect().width;
-      /* The rects are window pixels and the padding is page pixels; landing-scale.css sets how they relate. */
-      var room = row - (parseFloat(css.paddingLeft) + parseFloat(css.paddingRight)) * row / (strip.offsetWidth || 1);
+      var room = row - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
       return tabs().reduce(function (sum, t) { return sum + t.getBoundingClientRect().width; }, 0) <= room + 0.5;
     }
     /* A name too long for the narrowest phones is set smaller, so it still reads whole. */

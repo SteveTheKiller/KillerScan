@@ -5,24 +5,35 @@
 /* Flat on the KillerMCP page too. */
 a.kset-get, a.kset-get:hover, a.kset-get:active, a.kset-get:focus-visible { box-shadow: none; transform: none; }
 .kset-get img { flex: none; width: 38px; height: 38px; }
+/*90*/@media(min-width:766px){.kset-get img{width:34px;height:34px}}/*09*/
 .kset-get b, .kset-get small { display: block; color: inherit !important; line-height: 1.25; text-align: start; }
 .kset-get b { font-size: 17px; font-weight: inherit; }
+/*90*/@media(min-width:766px){.kset-get b{font-size:15px;font-weight:inherit}}/*09*/
 /* killersetup.js writes this line. */
 .kset-get small { min-height: 1.25em; font-size: 13px; font-weight: 600; }
+/*90*/@media(min-width:766px){.kset-get small{min-height:round(1.25em, 1px);font-size:11.5px;font-weight:600}}/*09*/
 .hero2 .cta-row .kset-get { gap: 12px; min-height: 62px; }
+/*90*/@media(min-width:766px){.hero2 .cta-row .kset-get{gap:11px;min-height:56px}}/*09*/
 .kset-get + .mcp-store { margin-top: 12px; }
+/*90*/@media(min-width:766px){.kset-get + .mcp-store{margin-top:11px}}/*09*/
 /* The other buttons stand in pairs. With an odd number of them, the first one takes the full row. */
 .hero2 .cta-row > .kset-get + :nth-last-child(odd) { grid-column: 1 / -1; }
 /* Three groups under the tagline: get it, other ways to install, and this version. */
 .hero2 .cta-row + .package-commands, .hero2 .kset-sums + .b-facts { margin-top: 30px; }
+/*90*/@media(min-width:766px){.hero2 .cta-row + .package-commands, .hero2 .kset-sums + .b-facts{margin-top:27px}}/*09*/
 .hero2 .kset-sums { margin-top: 2px; }
 .hero2 .b-facts + .b-links { margin-top: 4px; }
 /* Beside the Android button it has half the row, and the name still fits on one line. */
 .hero2 .cta-row .kset-linux { gap: 6px; padding-inline: 6px; }
+/*90*/@media(min-width:766px){.hero2 .cta-row .kset-linux{gap:5px;padding-inline:5px}}/*09*/
 .kset-only { max-width: var(--cta-w, none); margin: 12px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+/*90*/@media(min-width:766px){.kset-only{margin:11px 0 0;font-size:12px;line-height:1.6667}}/*09*/
 .kset-only > span { display: block; }
 .kset-only a { color: var(--accent); white-space: nowrap; }
 .kset-only a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 7px; color: var(--muted); }
+/*90*/@media(min-width:766px){.kset-only a:not(:last-child)::after{margin:0 6px}}/*09*/
 .lin .kset-lead { margin: 0 0 10px; }
+/*90*/@media(min-width:766px){.lin .kset-lead{margin:0 0 9px}}/*09*/
 .lin .kset-lead + .lin-dl > :last-child { grid-column: 1 / -1; }
 .lin .kset-sub { margin: 18px 0 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+/*90*/@media(min-width:766px){.lin .kset-sub{margin:16px 0 7px;font-size:12.5px;font-weight:600}}/*09*/

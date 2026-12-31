@@ -1,6 +1,6 @@
 /* The MCP page text that reads the same on every Killer app site, in every language. Family copy, keep every site's file identical.
    The English text is in mcp.html. Load after the site's own i18n files and before its main script:
-   <script src="mcp-i18n.js?v=1" data-app="KillerShell"></script> */
+   <script src="mcp-i18n.js?v=3" data-app="KillerShell"></script> */
 (function () {
   var tag = document.currentScript, app = (tag && tag.getAttribute('data-app')) || 'KillerMCP';
   var fill = {

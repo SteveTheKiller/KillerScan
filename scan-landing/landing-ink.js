@@ -100,9 +100,14 @@
     return path;
   }
 
-  /* The lines of the words in page pixels, measured from the element's own box. */
-  function lines(el) {
-    var box = el.getBoundingClientRect(), scale = box.width / el.offsetWidth || 1, range = document.createRange(), found = [];
+  /* From 766px wide up everything is 90% of its size on a phone (landing-scale.css). A stroke is drawn in the sizes of a
+     phone and fitted onto its heading, so both have the same one. */
+  var desktop = matchMedia('(min-width: 766px)');
+  function share() { return desktop.matches ? .9 : 1; }
+
+  /* The lines of the words, measured from the element's own box. */
+  function lines(el, scale) {
+    var box = el.getBoundingClientRect(), range = document.createRange(), found = [];
     range.selectNodeContents(el);
     Array.prototype.forEach.call(range.getClientRects(), function (r) {
       if (!r.width) return;
@@ -116,17 +121,17 @@
   }
 
   function draw(m) {
-    var el = m.el, w = el.offsetWidth, h = el.offsetHeight;
+    var el = m.el, k = share(), w = el.offsetWidth / k, h = el.offsetHeight / k;
     if (!w || !h) return;
-    var size = parseFloat(getComputedStyle(el).fontSize), fray = Math.min(1, Math.max(0, (size - 13) / 7)), path = '';
-    var all = lines(el), one = all.length < 2, room = 0, back = el.matches('.tb-mcp-accent, .killermcp-accent, .mcp-wordmark *') ? size * .38 : 0;
+    var size = parseFloat(getComputedStyle(el).fontSize) / k, fray = Math.min(1, Math.max(0, (size - 13) / 7)), path = '';
+    var all = lines(el, k), one = all.length < 2, room = 0, back = el.matches('.tb-mcp-accent, .killermcp-accent, .mcp-wordmark *') ? size * .38 : 0;
     all.forEach(function (at, i) {
       var top = one ? 0 : Math.max(0, at.t - 1), high = one ? h : Math.min(h, at.b + 1) - top, r = reach(high, fray);
       if (back) r[0] = back;
       if (!room) room = r[1] + 8;
       path += stroke(at.r - at.l + r[0] + r[1], high, m.key + (i ? ' line ' + i : ''), fray, at.l - r[0] + room, top, back);
     });
-    el.style.setProperty('--marker-room', -room + 'px');
+    el.style.setProperty('--marker-room', -room * k + 'px');
     el.style.setProperty('--marker-stroke', 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
       (w + 2 * room) + ' ' + h + '" preserveAspectRatio="none"><path d="' + path + '"/></svg>') + '")');
     el.setAttribute('data-marker', '');
@@ -204,6 +209,7 @@
   /* Top left x, y and top right x, y: how far each corner is off square. A y of 0 is the top of the row, which only
      the tallest cut touches. */
   var CUTS = [[-3.5, 0, -2, 3], [2, 4, 3.5, 1], [-3, 1.5, -1, 4.2], [3, 1, 1.5, 3.4], [-1.5, 4, 3.8, 1]];
+  function corners(at) { return CUTS[at % CUTS.length].map(function (v) { return v * share(); }); }
   var rows = [];
 
   function svg(name, set, into) {
@@ -259,7 +265,7 @@
     /* Everything is measured in page pixels from the tab's own corner. */
     var s = strip.getBoundingClientRect(), k = s.width / strip.offsetWidth || 1, t = tab.getBoundingClientRect(), p = page.getBoundingClientRect();
     var w = t.width / k, h = (p.top - t.top) / k + 1, l = (p.left - t.left) / k, r = (p.right - t.left) / k, rtl = css.direction === 'rtl';
-    var c = CUTS[at % CUTS.length].slice();
+    var c = corners(at);
     if (rtl) c = [-c[2], c[3], -c[0], c[1]];
     var onLeft = l > -1.5, onRight = r < w + 1.5, x0 = onLeft ? l : 0, x1 = onRight ? r : w;
     if (onLeft) c[0] = -HANG;
@@ -331,7 +337,7 @@
     tabs.forEach(function (t) { if (t !== tab) plain(t); });
     set(tab, 'cut-on', true);
     var k = strip.getBoundingClientRect().width / strip.offsetWidth || 1, t = tab.getBoundingClientRect(), p = row.page.getBoundingClientRect();
-    var w = t.width / k, h = t.height / k, d = (rtl ? t.right - p.right : p.left - t.left) / k + 1, c = CUTS[at % CUTS.length].slice();
+    var w = t.width / k, h = t.height / k, d = (rtl ? t.right - p.right : p.left - t.left) / k + 1, c = corners(at);
     if (!at) c[0] = -HANG;
     var words = document.createRange(), old = tab.querySelectorAll('.cut');
     words.selectNodeContents(tab);
@@ -409,6 +415,7 @@
   var CUT = ':is(.cut-row,.cut-side)>.cut-on';
   style.textContent += '.cut-row:not(.tabs-picked){overflow:visible!important}' +
     'html body .cut-row>*{padding-top:11px!important;padding-bottom:12px!important}' +
+    '@media(min-width:766px){html body .cut-row>*{padding-top:10px!important;padding-bottom:11px!important}}' +
     'html body ' + CUT + '{background:none!important;border-color:transparent!important;color:var(--cut-name,#24231C)!important}' +
     'html body ' + CUT + '::before,html body ' + CUT + '::after{content:none!important}' +
     CUT + '{isolation:isolate}' +

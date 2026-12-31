@@ -4,7 +4,6 @@
    paper. Load it after the page's own scripts. */
 (function () {
   'use strict';
-  /* All of these are real pixels on the screen, as the pages are drawn a little smaller than their own pixels say. */
   var root = document.documentElement, LARGEST = 11.5, SMALLEST = 9, ROOMY_KEY = 66, SMALL_KEY = 46;
 
   /* Three strokes with ragged ends, as polygons that fit any height. */
@@ -57,9 +56,8 @@
   function fit(map) {
     var board = map.board, width = board.parentNode.clientWidth - 6;
     if (width <= 0) return;
-    var scale = board.getBoundingClientRect().width / board.offsetWidth || 1;
-    stack(map, width * scale / map.units < ROOMY_KEY);
-    var units = map.block ? map.narrow : map.units, unit = width / units, small = unit * scale < SMALL_KEY;
+    stack(map, width / map.units < ROOMY_KEY);
+    var units = map.block ? map.narrow : map.units, unit = width / units, small = unit < SMALL_KEY;
     board.style.setProperty('--units', units.toFixed(2));
     board.classList.toggle('kb-small', small);
     map.rows.concat(map.block || []).forEach(function (row) { row.style.removeProperty('--high'); });
@@ -77,7 +75,7 @@
     board.classList.add('kb-fitting');
     function shrink(names) {
       for (var size = LARGEST; names.length && size >= SMALLEST; size -= .5) {
-        names.forEach(function (act) { act.parentNode.style.setProperty('--name', (size / scale).toFixed(2) + 'px'); });
+        names.forEach(function (act) { act.parentNode.style.setProperty('--name', size + 'px'); });
         names = names.filter(function (act) { return wide(act) || needs(act) > unit; });
       }
       return names;

@@ -55,8 +55,9 @@ html[data-theme] { --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel
 /* ---- Trash Polka's ink ---- */
 /* trash-polka.js puts the finished pictures in the place of these tiny ones once they are here. A surface has up to three
    pictures under its grain, all of one size: as large as on a screen 2560 pixels wide, and larger on a larger one. */
-html[data-theme="trashpolka"] { --tp-piece: max(3012px, 100vw / var(--ui-scale, 1), 178vh / var(--ui-scale, 1)) auto; --tp-size: var(--tp-piece), var(--tp-piece), var(--tp-piece);
+html[data-theme="trashpolka"] { --tp-piece: max(3012px /*=2560px*/, 100vw, 178vh) auto; --tp-size: var(--tp-piece), var(--tp-piece), var(--tp-piece);
   --tp-popup: linear-gradient(rgb(18 18 18 / .3077) 0 0), var(--tp-chrome); }
+/*90*/@media(min-width:766px){html[data-theme="trashpolka"]{--tp-piece:max(2560px, 100vw, 178vh) auto}}/*09*/
 /* tiny ink, from generate-trash-polka.ps1 */
 html[data-theme="trashpolka"] { --tp-page: url("data:image/webp;base64,UklGRroEAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSA0CAAARHyAkIEOGyEREYEPS/v9p2+7pJz9RqIOC4zEzn3ZXxjwli1xm5tOYindmSrl2xszZS2C6UZlug5JLEf2PEiq3k7fgoIxYwZPj7ChdlUc4AadgVRmPzFzVS4lrwStpKUlH0yVvp+Qk4Oi21219d86MQd1H4ADCbGK77iaHv9zRCVsH/n0VltdHOLVorc6UZ/eI9BNk+bgir8nQI3q20PRKI3KlbUItNqekD/YcydCC3t3tCPicLsDaHxu5796TvJmT9vZxC1Dhu9r5zGXq8VOz97kZtGSmVcQyT6/fpsR1kG7SOzM4ZGErP82cXcl7kfbDNzPmF+nO8Zd3zSiRIlAx49unibz0iWGzA1UqRmdmfBG1zq7RmXXAIQHZMDKdGZr75fALCrnSSYyZ1uQ6S3jnlzoFgT1ixbifHRHmY5Ud4TvhMY78mXhZqXrMVk/LXgXPOyt3To/NqNSxnLf4ggGuU/2OXiUFelmysRLQCJ5FikopTmA80ojoMANJqmBSXGXljNlRu1IBIxWHKTi/46emaC6BERkIZKbXO4DlXJI5ZNi2M+sKK9bjp5sEQnCRDnk9hRc/FTAi0KFge48Kb6XrMHgwI6zTtbm3X9rfLhxACEhe1TqeX0cQJwJBDlKU1EWyvBhABkf+ATPizisMl+GwQka7RhGzA4CO54cBoGJCsWeD4wA8bAGgZhM4IwAAVlA4IIYCAACQDACdASpAACQAPyV4sFOuJySitUgBwCSJbBwADbEBH0x9rbR+g//h7oDnpfRLz1Xsk7zr/rKBq1pqvnoxUtcigACyxIUYiVUOwFn91CvrbHL95gz3ktGVXgghjSZfIOZnSNCaNNFm/hDtFDGAAP2bM5q/bZQuuJ5gKn9eSI0UQsynYPk6EIygDzrCuPygiAxCYdqbwKfmZxmDWMPWNAAgPNX9awjGuc0b+2wxTfQI0p8mG81PH5rT5KpYXWPHdZJQ8bdG5Pk9/WF4kY+92Ocy0SOltfqe3lJYPcLHU18gcghOoTV9SYnk2/jsJ69Xo0Q3JndSlujQg2EVC+e769Mw7zZme06UCS6ZNBN1b7UvM8bbVkDdOZdKBz5D1iS1LkkJE9uhiY65L9cS158BdngBhnNy+5+4onOOACWux7fN1/9OjnHkanMRww4GU6cYVpnV1BJeL6KqtPP7WD1OiQtn6ASyzeoHRxaCq0ByC6tZvzLPIDC/8AynuAJ9MxKjjjUe7cObki5Du9gJEGKEfC/ODoe5GT5GpMG1k5FerI4BBytp/XcaVHoj/gCczJRIYRvSDIfOGo7yJWP4MbW3gK2lPZB2BENZK5pVurFHnsN2BNjca4avg4SVdpNbiE0E4x2m6Mf0kuxHosNCsHczMw26h7q1Y1x5DXjrU8cU1aKUvlxgjiUda1j/uHZRj1TP39TevB/gucIRKLY3xHw9XuP0vfIoOWj9UtuV3IMzOtOFKCyeirtK/+rkX1UBB5CxhJFASsaiVHPRwKw3Wzrms8PzdL3r4jzUZb2B9Imixydj3f7BSIXfc8xr6Jbyw0U9dKzTw9Qh6O2M9+Z1GAwnCzJWWlFLgAAA"); --tp-chrome: url("data:image/webp;base64,UklGRsIEAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSB0CAAARH6CgbRsWF8PfIiLAPWRr+5+2zU95ImdlsjJmZt6xUm6PnMwO2OM5feoxM+PZnpDb8coMR+PN2yXwdgPMTCXdRkT/g1IAgDsXqOug6aqULiuQURJFqrd5g1NVMVzd4GN4nKFZwY4+aY1V5k9nzPdIgh3s3oAp2nJVJ7ENFs0t2fBex5TyWjIWZgfFGvXe7QibcdooXInqZgpuRm+nY8SjM/ooanVopEJWXnleZ78PRmflWrZ2xkPxyrDTHzfTpVOa9g9trR2lpERO+uu+YDTN/mi0OBt+v77LpJbmO7FLZ/s7Xs9Pdfy/Q6Uh3Xp0sKzvy5+Niv5a5IxCOznmeIZE/1ELtgi5iIZjqBSdWx3Gtb5OF4is8vfiY6eHj5QHRC/4qBlcGxoyvACcr3eCsTQrFvwigtdJ7EJn4pUxAptjb/rF7t8o7qmxcwn4LPzqEw+2oibHXwegSbcv/h8SBmuCUh/DK2FsiPX0OAwMyvXbsK47rtz7Oe0EJljf6I1oekNQlW4CKtdEQIp56zTbNWIOgNiLr3K6DHPUK0k+ByAmIoGxUKL+Ordc5gJvvWYGxsF+rk5k/054wO/qJdI8PKoJjFSeX6LgpRWl6Rug+HZrrL4doLr20rMEgKpJ/nq/zwjqtmsZwNTjhMSCJLiGPsKakvejgEodMGcCdaCvNhCO4g3g7BCwC1uIQo7hYTq4NBNyNdwA4YQXAMQLeRgAAFZQOCB+AgAAUAwAnQEqQAAkAD8ldq9TrickIrVIAcAkiWwnAtgBZGUE8Q42RHbh+ed51v8M9aA9ED9M+tPmSspgyjuAL8OEVtdOfurdpBL9a8cyLQCES3F7V5I4UJS1YbZG+OXRQHnE6l7oHE0Fr3cJUgAA/ocXm+6FuUj/q77t2rLpDNsT/Nhy66CmsVZ1ANMt4zKG4J7uaB7HFiDTB+JcFib3XaZ3q748BYTy+KnawFMGVUk6Gt2VYf2pe9BhqrS/Qw47rkRjLPP704zHEbKCroJSN36WzaLXblE23c6vt43F7lQ3WwzP3Zd6D95Sk8OhZWcj7sl2Ks6rtf3vzjdR2+Vqge92lYman3nvMq/eyjjiqPczAo5KF1zNPqEgOb6u7OSF4qTBMkpeKEjF6OiKX1m4RlZx+QQIXu20RIgBYOlYD+P6wm64gxJoXiyYotep+OxX588SASPby7JLMobro2sKAfhZuRE7R6AomBenklTyBBGSapQAKRMyynnC12Qo2LdRiPzs3dTiHvDW/tzotGhfLxYuI8fVgckVIrNYTH3mCsHDOteRQ3n5wyS42Z5yQ1CbsZYTsGCfONC5h+TpEA9P6vsU0AaqHDxIn9mP0A78cE0gPQJU+k2HWIqqg1xT66tRYn5rpOPA9zgMh13ulAtjw+Zwqfilyy2hLIlsP0BS0jkbDrElGsl0rgentj8X+bLW3GgY4nfmX7p+8gFTSSfKBeq+bpEJCcj+QXHR2/zyO0stvU+8oQVnTrbYEmAXtbNJBCclodkKMUBzMwqcqUeJaJD/sCblmi8VxiBkm2DwDVtAIHyZk/h6vifnavgMBQk2fRLupjox0fx+OlX5NMwAAAA="); --tp-card: url("data:image/webp;base64,UklGRs4EAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSB4CAAARH6AgbQMWTsZfRAT4QrK2bWvUvH/IH9ydunt7AJrQhi77D1f+aQd3h7obdgAZ6o5lLjJTd++yV3febnF3WFnQg4jofwqiCEKwEbGQy32hSyoAyP4y00N/rERGRBIB0CzoskFrE5GhH0KtgHNEzw3B2e81O3u8cU3Sy8B+EO2weuPLdBgU3xyDgQksSdQKe+IgOpr+M0AwynxXOv5FMeow78ghsmDMLMlIG8yrEzSz18ZlIncmG2kTtV+KmPHeOuL0Rc3M3STX+Bv/UKdnifPcWrR/UaWM9jBv6JOu6ysY+/tB9WcyTyIdM72d3j/irln+K4ps/HHnEWvmIy8UtA8Hgs0jXNfkyac7TCIqE56DhSBiZPnHIU8UGPpnHgKauEK1LE9ZrRvnhyycbKqQHIMznrQnkmh0/iPLSnPRPDPzY7seT3Vnkpn+laJ98mvH5pOg+5nPETOPXEuasKzoU9Bsmcyey5UiuO98SagFFXPfMwozl77zZ2gGU6e3MG5wN2mUgPZ9nFv2iNq4Qkks1xT2RIB+hNJrAKHlnG9u9mLvOKGNCRHQeuwUP7zkyHZBcXvMSFyzc+26N2AC/K9rJg6J4LZlUOwEKPe+vaM2noTIhbS6TxDYdYm3HFOJKD+N0orI8uaZJA090YTQO1TLJS7SHge0q37QzEh2BPG0mlA6qBRH1tZtQlIoANC/3yropWYSC4pFr8pr4tYyEgNRBFZQOCCKAgAAsAwAnQEqQAAkAD8lcqxTriakIrVIAcAkiWwAw8mG0Dvo42x/PSaYtvOv+moGrYIrod4tZEYot+HdISbTwRBN9v90X1noc+VOzHXSYV19ED9zj6IWMrdSeZczPAfeU5CkPYqX/c4zMmOMp6YCSkAA/khh71aGfUyGIVR6EMkXXQFicrVm49waORsRP4zwntmFca1Lx1rxwanzmt84PlKjt2ggUjMWhvUom2q09f+I6bk27YLSCMaPF9XaSnrwP1B1MkyVj0whHKgLImid56HEs2xt3kJ/i9pxGOso6eIdddIg12MoyzwIPzuuZ44QgKJgoqy+EQ0QAxSTUtG0YiyNWwTPAtXDhaOSZNka2PO8EIJD2vI3HX8T0alUiiuiR0PDHkKXrmh66GLz6OVAhlb5D/5/ppEgACGk+K95ia5I9sZelIvII+jFlkfQqbgzi00YZlrXUG5LkV7qTAcO8z48Qs/CKhXVWslpZKR9rF1T1TnSzQNcNK/X5rd49nlq7GD36ufzYGReogu9B2Fe0eVw0WZwVlDSyMVpDtBKqUnCK1tAX1icFe7LuwBb6HQrXa5UBYHxOrzZv2Kog3Dfb8CRgfJOvaROw82hc8mEaPmRooU2duxz7jRJPWGDvrXUHM7CVNytVybsulXUxHe+HKiKbgTtr770H3b3OhBPE0h89FM/x3bi5cEvwYfYatBiFPdrWovAoGwreAcR45auxFOvpRZOzmqGFCvvXrZPFJVLHQvJOeojX4lBrzB1096zwWTAA/IYuRuBfT2zy83AbLBTqytRJ6xRiRF/q4QD19WfacN1iVQb3Z1cl3mwsf7L4c5XUUbgFPhVniTFBN4lJYzD/RjkkncZ34AAAAA="); }
 html[data-theme="trashpolka"][style*="#EE7B22" i] { --tp-page: url("data:image/webp;base64,UklGRloFAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSA0CAAARHyAkIEOGyEREYEPS/v9p2+7pJz9RqIOC4zEzn3ZXxjwli1xm5tOYindmSrl2xszZS2C6UZlug5JLEf2PEiq3k7fgoIxYwZPj7ChdlUc4AadgVRmPzFzVS4lrwStpKUlH0yVvp+Qk4Oi21219d86MQd1H4ADCbGK77iaHv9zRCVsH/n0VltdHOLVorc6UZ/eI9BNk+bgir8nQI3q20PRKI3KlbUItNqekD/YcydCC3t3tCPicLsDaHxu5796TvJmT9vZxC1Dhu9r5zGXq8VOz97kZtGSmVcQyT6/fpsR1kG7SOzM4ZGErP82cXcl7kfbDNzPmF+nO8Zd3zSiRIlAx49unibz0iWGzA1UqRmdmfBG1zq7RmXXAIQHZMDKdGZr75fALCrnSSYyZ1uQ6S3jnlzoFgT1ixbifHRHmY5Ud4TvhMY78mXhZqXrMVk/LXgXPOyt3To/NqNSxnLf4ggGuU/2OXiUFelmysRLQCJ5FikopTmA80ojoMANJqmBSXGXljNlRu1IBIxWHKTi/46emaC6BERkIZKbXO4DlXJI5ZNi2M+sKK9bjp5sEQnCRDnk9hRc/FTAi0KFge48Kb6XrMHgwI6zTtbm3X9rfLhxACEhe1TqeX0cQJwJBDlKU1EWyvBhABkf+ATPizisMl+GwQka7RhGzA4CO54cBoGJCsWeD4wA8bAGgZhM4IwAAVlA4ICYDAAAwDwCdASpAACQAPyV2q1OuJyOitUoBwCSJbACdMoSzn0iINet5Za4bCH6Mv9xugOe087voM/ZV/VXquZdd7oMcbD82JX43YnbeiNgtBjm06l/O96fiCMAFHaAlh6y4nhQcUAil5LDwW0xXZNql+J6rVYj6pX9IeEwBwGW/YD2tmjeAAPU1Fyh8aBnDVC7Xq0ZOlD3e9hxOE45nrkdBLMN6pnsFuE+m5AoYLQTHKjvEIBTM2bHPxXnA14YxpmevcQkQj/yEP9gBFvMisiT/SjBrrPC5g4SXfP103lzvk7f0oy8zlxg95IQJhy1eh9KEo2YCyhxFpoxRodymY2sDpuT2PfBLpDvJTLDt2u5qVtSbyEH0IPVl4K0nJ2ngJM128gHA3NVnpnIxAGJBtOp2Y7qxZSfIMQ1GD+bWmPau3Uh1cpVfALX8C1wGqwvzRfuKs7Qm2nppk/TMGqKK/4hWOtmmOzLVUJ3nwN64ZAuCD0SvbwdFzEYN5kHs5L+Pe2X+bA8nX6D1tcNiEHeosq1hViQbHYq0JyDAov2vYzlat0p+f3nu93EI9HawUlOCxqUhnkw3S3wkGaPSlJPhuQ9mTFagt327FGBrWlRCVL5wiR2pZPxhm4fLTXGb8LjlU50azEK8+l0YbqQiFayOTOCsG5UE0g6zSqYNLNR4zdaSVhOVCZ2pdoCauD+mVBidS10uZ3nFP+yqn3bimTPEV6uFgUNLYkaZmu225aF+LEKCf/hDcNWDCg2sCrCjcGrl+KlBTqYxxJbT6G37+j18Lff2npwh/MIKIsadxuDCUEGKbaSmiZ70nMBmprBQoXJ4183jNfn/seB95gdXWj9lTpRI+veOpX+bII4ZoWBBKie04l2KdTd45h6Ih1VVQgXmyAa2mMrMAyjTC0Mrn5Lqgmr7LUcPv4QyB/Llt3JSH2LEOSb1xgX6Wm1K8bdbEfLxwjFpKG/WxgR0vOboMFzitZjGzysNajJThIw8FEqgFxqogvTKgpG4uMJCY3hV3V+U93KZLNfIvuM5e9k2yfgHobmXIYKvlUI1y8DWpvZh3COk9HuLuQUF4AAAAA=="); --tp-chrome: url("data:image/webp;base64,UklGRn4FAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSB0CAAARH6CgbRsWF8PfIiLAPWRr+5+2zU95ImdlsjJmZt6xUm6PnMwO2OM5feoxM+PZnpDb8coMR+PN2yXwdgPMTCXdRkT/g1IAgDsXqOug6aqULiuQURJFqrd5g1NVMVzd4GN4nKFZwY4+aY1V5k9nzPdIgh3s3oAp2nJVJ7ENFs0t2fBex5TyWjIWZgfFGvXe7QibcdooXInqZgpuRm+nY8SjM/ooanVopEJWXnleZ78PRmflWrZ2xkPxyrDTHzfTpVOa9g9trR2lpERO+uu+YDTN/mi0OBt+v77LpJbmO7FLZ/s7Xs9Pdfy/Q6Uh3Xp0sKzvy5+Niv5a5IxCOznmeIZE/1ELtgi5iIZjqBSdWx3Gtb5OF4is8vfiY6eHj5QHRC/4qBlcGxoyvACcr3eCsTQrFvwigtdJ7EJn4pUxAptjb/rF7t8o7qmxcwn4LPzqEw+2oibHXwegSbcv/h8SBmuCUh/DK2FsiPX0OAwMyvXbsK47rtz7Oe0EJljf6I1oekNQlW4CKtdEQIp56zTbNWIOgNiLr3K6DHPUK0k+ByAmIoGxUKL+Ordc5gJvvWYGxsF+rk5k/054wO/qJdI8PKoJjFSeX6LgpRWl6Rug+HZrrL4doLr20rMEgKpJ/nq/zwjqtmsZwNTjhMSCJLiGPsKakvejgEodMGcCdaCvNhCO4g3g7BCwC1uIQo7hYTq4NBNyNdwA4YQXAMQLeRgAAFZQOCA6AwAA0A0AnQEqQAAkAD8ldK1TriakIrVIAcAkiWwAnTKEjRSWLfIq1xT0c+Wrnyf+A/WbLM/O39XufNNW6l50U5BWAt1yC8KtHNxPZpYXPXpTP0hVxGXnOBEN5YDqbsVAdkxeKMHJneQ9iXlC9VdpomYvRsSG8hw7HCwA9l6Du0wqRkCE5UhheNzcp/4vIVevpK8iAQjaBLZprX+SK52hl3Mp0/XUfdLLDlE66fu+9plVS5Wl2neFVlA2dOTeuAfyBJD2fZ9yT0NJ4zRZA14CakiOrEuxgdp82A3EpRKGLyoy/1jmz0m/0YAQYlHtsDzfAi3o1a+65xpK0EwlEoVuDiwYD+Dhkg8ppoj/Gbcw19r69MTadQDG0B33mCDJNJKPAq/nHB47Nni+Tq6/wKfLtblvJvJfQcaKBEcH7W5isUO6+/c3vU5DHppr+dptRPeNNq9x6mIFe6lmX7JbAuJ3Fzm4Enp+Ddizd6SbUb9mhe1rXs92J3h+ihsgKgvq2P9GA+wWpM5c1xdzSrmPbpPuNV584EUrjTf8eU/MZGy9YtmKxPtQiG89Zug9iPgEwqwAYhre8kG18Ug7YKil4kmOavaKi3MPM6z1WG0SyfPH7WwGH9QvYopmO/JkVRqwBC/cfXdEsJkBGKg05119RtlO8ZjLiDf62UqHq6APue/Pn3Esa36vzYei1o37lOvejnIw4srCBDo0Uxl1Jis0vNacndp9zP6HxJ4bfapXJdu9JawebPufiMjZqq865suRVDtPo11W4Rx6NoD9bGHE58wRp0wsT9rxkrAhiqOHG6/I0NY8+2MpFOe9fhGf+AvhUHw7bUe1k4AzcyOoac+o3dT96bLXGaRYo2ybgrpE2jXRrHkWX8QGWUwIYSG1K/tm3ngKhOYTHL3hYXWapAlcYIuoM5LFeMqGegzYyjyA65NkeX81VHaFWA89nSePvO7HebAuSHftG3DyauSENU54ObPtpB0tidNfc5d7diDcB2kaIPYsIKB5W6oYeJgKJTUeWtt/rNGJTiCDwUrc9/NFd0GK+Js3VYPuwNJs9/hrSEv1yKeD0fd0lgy0XUDiSDCasDIHgoONbFxcka3OReAAAA=="); --tp-card: url("data:image/webp;base64,UklGRoAFAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSB4CAAARH6AgbQMWTsZfRAT4QrK2bWvUvH/IH9ydunt7AJrQhi77D1f+aQd3h7obdgAZ6o5lLjJTd++yV3febnF3WFnQg4jofwqiCEKwEbGQy32hSyoAyP4y00N/rERGRBIB0CzoskFrE5GhH0KtgHNEzw3B2e81O3u8cU3Sy8B+EO2weuPLdBgU3xyDgQksSdQKe+IgOpr+M0AwynxXOv5FMeow78ghsmDMLMlIG8yrEzSz18ZlIncmG2kTtV+KmPHeOuL0Rc3M3STX+Bv/UKdnifPcWrR/UaWM9jBv6JOu6ysY+/tB9WcyTyIdM72d3j/irln+K4ps/HHnEWvmIy8UtA8Hgs0jXNfkyac7TCIqE56DhSBiZPnHIU8UGPpnHgKauEK1LE9ZrRvnhyycbKqQHIMznrQnkmh0/iPLSnPRPDPzY7seT3Vnkpn+laJ98mvH5pOg+5nPETOPXEuasKzoU9Bsmcyey5UiuO98SagFFXPfMwozl77zZ2gGU6e3MG5wN2mUgPZ9nFv2iNq4Qkks1xT2RIB+hNJrAKHlnG9u9mLvOKGNCRHQeuwUP7zkyHZBcXvMSFyzc+26N2AC/K9rJg6J4LZlUOwEKPe+vaM2noTIhbS6TxDYdYm3HFOJKD+N0orI8uaZJA090YTQO1TLJS7SHge0q37QzEh2BPG0mlA6qBRH1tZtQlIoANC/3yropWYSC4pFr8pr4tYyEgNRBFZQOCA8AwAAsA8AnQEqQAAkAD8hcqlTrSajorVMAaAkCWwAsR72jDSMLBIuly/0oeX/0Meeg00fowfTjoDvPKFjVNORHI6uhu51ABlJQHWEDcJAdGjYv3oL8v7VJF4WANalpkOrd2CKw+anVFhWvBZzM5nKS2Wd+DerewoDh86FtRDqr45B61sPhDLYN6AAziE4b+KrPMg49VMBNd7qlDSFY55m+Ft2iVPoNBFcIKmDpZhoRsV1vpvlXtlpsZp1GdF0NGsyiYeSph52GWHI7NUEPHgMlFg2yaQEic8xUV5IWu+vh+TpRFadFX29t/xx8VeB6Z+uRWuFqn3cOHMEvnAaTIMPy0qpA6dfBoPlT86N/BfjRjM3mg8gFKLft7uwuTa9wNwilEpkmUQ1n/Fb3AWVHCCa6ozyBBm2V9MpWaABObIpxv/938vCZD2VUWDnmQ/Lp6H0sXTRGqhMz5NFaCM2+/xKNuhx7Ur5OMgtlWThrs0e6h8qRk1ABw8h62SEMR/A/uzIgpUF6vQG2iR80n05Zn81znr8CWgpg7UKT7Cj+nVS8QtxaM6jR9rEoGQG9vljUJLV0futGrUHIyNs4zivvK8oUdqH7LpgfFq229LORq114Qso175LDhkZ9ylGxPDadDUJ1uV0ayT/vMtKPqQ6ARHo5L8R15aQXVh914z0P5dQ+02osghKkGsJ54XxPXP/bskgEPikda/yO0fAw0jpiyMcETR1brQVn5bg/6i6upvYOfpH/he0VD6o2mTA5A7RhhXIkAVTW0Kk0MNrKraIMPZ/radFDi4GPX/d4jieJ6RSf+ucHh2ddAf8cm218HfClxbHBJKj+1UW8hxGgQCwBv/kn9JpvCjmahdx1plNSFGQkdIjhRkF8+1Ns14ZN3BmZPen8SCwORrQss7M5eXawXLeA6lNxCm10u6OABvnoRUsb7KPRH1E/rcUESIxAWiLaXp42fS4fqUzmCBDC0IAux2avKcdQpTfptDq5+b8RAelTXmB3qb4cG750fTCH5lPKdgu4JnVAZQSsdzx9bg41vtrscRMipJrKL763K+Mau79AjfLrh0NKfT2/T6GE/wVnzRSbXwgh6S4ZOjhRfzEWkAA"); }
@@ -76,7 +77,9 @@ html[data-theme] { --kt-font-page-title: var(--kt-font-killer); --kt-font-card-t
 html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2,
   .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow) {
   --marker: 1; width: fit-content; max-width: calc(100% - 8px); padding: 1px 6px; font-family: var(--kt-font-ui); font-weight: normal; text-shadow: none; }
+/*90*/@media(min-width:766px){html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2, .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow){max-width:calc(100% - 7px);padding:1px 5px}}/*09*/
 html .acc-grid .acc-head { margin-bottom: 8px; flex-wrap: wrap; }
+/*90*/@media(min-width:766px){html .acc-grid .acc-head{margin-bottom:7px}}/*09*/
 html .engine-doc-wrap > .engine-doc > h2 { border-top: 0; }
 html .about-card h3:has(.killermcp-wordmark) { color: var(--text); }
 html .tb-mcp-accent { --marker: 1; padding: 0 3px; }
@@ -88,8 +91,7 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 /* The two are centered as one block. Everything follows --wm, the height of the name's file (1860 units, with empty space
    under the drips). The icon's top is level with the top of the page's title and its foot with the drips: --icon is its size
    and --foot the space under it, both in heights of the name. The icons' files have different empty edges, so each has its
-   own line. --fit is the width of the widest name's file and the icon, in heights: both shrink together to fit side by side.
-   cqi stays inside the phone's query, because Safari applies the page's scale to it twice. */
+   own line. --fit is the width of the widest name's file and the icon, in heights: both shrink together to fit side by side. */
 .about-brand:has(> [src$="ks-icon.png"]) { --icon: 1.1164; --foot: .1743; --fit: 4.94; }
 .about-brand:has(> [src$="kn-icon.png"]) { --fit: 5.55; }
 .about-brand:has(> [src$="kd-icon.png"]) { --icon: 1.1153; --foot: .1732; --fit: 6.23; }
@@ -97,8 +99,10 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 .about-brand:has(> [src$="kst-icon.png"]) { --icon: 1.1027; --foot: .1833; --fit: 4.91; }
 .about-brand:has(> [src$="kp-icon.png"]) { --icon: 1.114; --foot: .156; --side: -.126; --fit: 4.4; }
 :is(#paper, .page-hero, .help-hero, .join):has(> .about-brand) { container: hero / inline-size; text-align: center; }
-:is(#paper, .page-hero, .help-hero, .join) > .about-brand { --wm: clamp(99.9px, min(17.256vw, (100vw - 110px) / var(--fit, 5.4)) / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
-:is(#paper, .join) > .about-brand { --wm: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); gap: 12px; margin: 8px auto 18px; }
+:is(#paper, .page-hero, .help-hero, .join) > .about-brand { --wm: clamp(99.9px, min(17.256vw, (100vw - 110px) / var(--fit, 5.4)), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; }
+/*90*/@media(min-width:766px){:is(#paper, .page-hero, .help-hero, .join) > .about-brand{--wm:clamp(90px, min(17.256vw, (100vw - 99px) / var(--fit, 5.4)), 149px);gap:18px;margin:0 auto 7px}}/*09*/
+:is(#paper, .join) > .about-brand { --wm: clamp(55px, 9.5vw, 91px); gap: 12px; margin: 8px auto 18px; }
+/*90*/@media(min-width:766px){:is(#paper, .join) > .about-brand{--wm:clamp(50px, 9.5vw, 82px);gap:11px;margin:7px auto 16px}}/*09*/
 :is(#paper, .about-brand) > .about-icon { flex: none; width: calc(var(--wm) * var(--icon, 1.078)); height: calc(var(--wm) * var(--icon, 1.078)); margin: 0 calc(var(--wm) * var(--side, 0)) calc(var(--wm) * var(--foot, .196)); object-fit: contain; }
 :is(#paper, .about-brand) > .wm-logo { flex: none; width: auto; height: var(--wm); max-width: none; margin: 0; }
 @media (max-width: 765px) {
@@ -108,8 +112,11 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 /* A guide without that head has the icon beside its title. */
 .engine-doc-wrap > .engine-doc:has(> h1) { position: relative; }
 .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 72px; }
-html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px; } /* the stroke's long end is on this side */
+/*90*/@media(min-width:766px){.engine-doc-wrap > .engine-doc > h1{margin-inline-start:65px}}/*09*/
+html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px; }
+/*90*/@media(min-width:766px){html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1{margin-inline-start:79px}}/*09*/ /* the stroke's long end is on this side */
 .engine-doc-wrap > .engine-doc:has(> h1)::before { content: ""; position: absolute; inset-inline-start: 34px; top: 20px; width: 52px; height: 52px; background: url("brand/kb-icon.png") center / contain no-repeat; }
+/*90*/@media(min-width:766px){.engine-doc-wrap > .engine-doc:has(> h1)::before{inset-inline-start:31px;top:18px;width:47px;height:47px}}/*09*/
 @media (max-width: 765px) { .engine-doc-wrap { overflow-x: clip; } } /* a title as wide as the phone: its stroke ends at the screen's edge */
 @media (max-width: 560px) { .engine-doc-wrap > .engine-doc:has(> h1)::before { inset-inline-start: 18px; top: 14px; } }
 
@@ -127,7 +134,7 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
    (landing-ink.js), so the two are one piece. */
 :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut) {
   --fill: color-mix(in srgb, var(--text) 30%, var(--bg)); --lit: rgb(255 255 255 / 45%); --dim: rgb(0 0 0 / 48%);
-  --hair: calc(1px / var(--ui-scale, 1)); --band: 4px; --from: left; --to: right;
+  --hair: 1px; --band: 4px; --from: left; --to: right;
   --edges:
     linear-gradient(var(--lit) 0 0) var(--from) 0 top 0 / calc(100% - var(--band)) var(--band) no-repeat,
     linear-gradient(var(--lit) 0 0) var(--from) 0 top var(--band) / var(--band) calc(100% - 2 * var(--band)) no-repeat,
@@ -157,7 +164,7 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
       --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on));
       --cut-hover: color-mix(in srgb, var(--text) 30%, var(--cut-on));
       --band: 5px;
-      --cut-lift: calc(1px / var(--ui-scale, 1));
+      --cut-lift: 1px;
       isolation: isolate; overflow: visible; background: none; border-color: transparent !important; border-radius: 0; box-shadow: none; filter: none; text-shadow: none; transform: none;
       translate: 0 0; transition: translate 130ms ease-out;
 
@@ -200,6 +207,7 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
       /* The keyboard's frame has the same cut. */
       &:focus-visible { outline: none; }
       &:focus-visible::after { z-index: -2; inset: -6px; background: var(--accent); clip-path: var(--cut-shape); opacity: 1; }
+/*90*/@media(min-width:766px){&:focus-visible::after{inset:-5px}}/*09*/
     }
 
     /* Each has a cut of its own. A list goes by the place in it, a button by its name, so none changes when a neighbor goes. */
@@ -254,12 +262,13 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
     html[data-theme="light"] :is(#paper, .sums-x, .accent-bar .pill .x) {
       &:not(:hover, :focus-visible, :active) { color: #a8201a !important; } }
     :is(#paper, .accent-bar .pill .x) { width: 22px; height: 22px; padding: 0; }
+/*90*/@media(min-width:766px){:is(#paper, .accent-bar .pill .x){width:20px;height:20px}}/*09*/
 
     /* A list down the side is text until one is picked or under the pointer. In rows, above the text, each is a button. */
     :is(#paper, .t-nav) button:not(.on) { --cut-face: transparent; --cut-lift: 0px; }
-    :is(#paper, .t-split.many) .t-nav button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); }
-    @media (max-width: 765px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); } }
-    @container page (max-width: 900px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: calc(1px / var(--ui-scale, 1)); } }
+    :is(#paper, .t-split.many) .t-nav button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: 1px; }
+    @media (max-width: 765px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: 1px; } }
+    @container page (max-width: 810px) { :is(#paper, .t-nav) button:not(.on) { --cut-face: color-mix(in srgb, var(--text) 14%, var(--cut-on)); --cut-lift: 1px; } }
 
     /* The one that is on. */
     :is(#paper, .t-nav button.on, .kb-layers button.on, .kbmap-layers button.on) {
@@ -291,8 +300,9 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
         translate: 0 0; transition: translate 130ms ease-out;
         &:hover {
           --loose: polygon(1px 2px, calc(100% - 3px) 0, 100% calc(100% - 2px), 2px 100%);
-          isolation: isolate; color: var(--text) !important; translate: 0 calc(-1px / var(--ui-scale, 1)); transition-duration: 90ms;
+          isolation: isolate; color: var(--text) !important; translate: 0 -1px; transition-duration: 90ms;
           --fill: color-mix(in srgb, var(--text) 22%, var(--bg)); --room: 3px 4px 6px 4px;
+/*90*/@media(min-width:766px){--room:3px 4px 5px 4px}/*09*/
           &::before, &::after { content: ""; position: absolute; inset: var(--room); z-index: -1; width: auto; height: auto; clip-path: var(--loose); background: var(--edges), var(--fill); }
           &::after { margin: var(--hair); background: var(--fill); }
         }
@@ -301,7 +311,9 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
         &:active { translate: 0 0; &::before { background: var(--fill); } }
       }
       .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { --room: 2px 6px 3px 2px; }
+/*90*/@media(min-width:766px){.cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover{--room:2px 5px 3px 2px}}/*09*/
       html[dir="rtl"] .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover { --room: 2px 2px 3px 6px; }
+/*90*/@media(min-width:766px){html[dir="rtl"] .cut-side > :is(#paper, .tab):not(.on, [aria-selected="true"]):hover{--room:2px 2px 3px 5px}}/*09*/
     }
 
     /* A dropdown or a field can hold no other parts, so it is cut itself, inside its box. */
