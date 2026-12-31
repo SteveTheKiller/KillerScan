@@ -23,7 +23,12 @@ namespace KillerScan.Controls
         {
             if (_installed) return;
             _installed = true;
-            EventManager.RegisterClassHandler(typeof(Window), Window.DpiChangedEvent, new DpiChangedEventHandler((window, _) => Redraw((Window)window)));
+            // A picture sends the same event up to its window while it is being added. Its panel must not be walked through then: it
+            // would sort its children without the new one and fail the next time it is asked for them.
+            EventManager.RegisterClassHandler(typeof(Window), Window.DpiChangedEvent, new DpiChangedEventHandler((window, change) =>
+            {
+                if (ReferenceEquals(change.OriginalSource, window)) Redraw((Window)window);
+            }));
         }
 
         private static void Redraw(DependencyObject part)
