@@ -206,19 +206,34 @@ namespace KillerFamily.Controls
             return KeepsRoom && (OneColor || GetValue(PaperProperty) is true) ? new Size(Math.Max(inside.Width, Edge), Math.Max(inside.Height, Edge)) : inside;
         }
 
-        protected override Size ArrangeOverride(Size finalSize) => _hides ? finalSize : base.ArrangeOverride(finalSize);
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            if (!_hides) return base.ArrangeOverride(finalSize);
+#if NET48 || WINDOWS
+            // WPF clips a child only while it arranges it. One that was on the screen, as in 98SE, would stay there.
+            if (_wasSeen) Child?.Arrange(new Rect(finalSize));
+            _wasSeen = false;
+#endif
+            return finalSize;
+        }
 
 #if NET48 || WINDOWS
         protected override Geometry? GetLayoutClip(Size layoutSlotSize) => _hides ? null : base.GetLayoutClip(layoutSlotSize);
 #endif
 
         private bool _hides;
+#if NET48 || WINDOWS
+        private bool _wasSeen;
+#endif
 
         // By its clip and not by its visibility, which belongs to whoever put it there.
         private void Hide(bool hide)
         {
             if (hide == _hides || Child is not UIElement child) return;
             _hides = hide;
+#if NET48 || WINDOWS
+            _wasSeen = hide && child.RenderSize != default;
+#endif
             if (hide) child.Clip = Nothing; else child.ClearValue(UIElement.ClipProperty);
         }
 

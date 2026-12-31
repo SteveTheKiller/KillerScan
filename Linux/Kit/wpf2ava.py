@@ -1,7 +1,7 @@
 """Translates an app's WPF XAML into Avalonia XAML at build time. The WPF file stays the source.
 Anything it cannot translate is either listed as dropped or supplied by HAND below, and both are counted.
 The app's own Linux/translate.py imports this, says what its lists hold and names the pages to translate."""
-import re, collections, glob, os, shutil
+import re, collections, glob, os, shutil, sys
 from xml.dom import minidom
 from xml.sax.saxutils import escape, quoteattr
 KIT=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.dirname(os.path.dirname(KIT)); OUT=os.path.join(SRC,'Linux','gen')
@@ -61,6 +61,21 @@ def watched(b,v):
     if not bound: raise SystemExit('wpf2ava: no rule for the data trigger on %s = %s'%(b,v))
     of=re.search(r'(?:ElementName=|AncestorType=)([\w:]+)',rest)   # the same path on two elements is two things
     return 'dt-'+re.sub(r'[^A-Za-z0-9]','',path.group(1)+(v or 'Empty')+(of.group(1) if of else '')),bound%(path.group(1),rest)
+# Triggers left out on purpose, or that the app writes by hand: what untranslated() says about each, without the first words.
+# These are the kit's own: the text boxes' rules are in HAND_STYLE, and the others are small differences on Linux, a pixel around a
+# dialog button's words in 98SE and the line beside a tree's last folder. An app adds its own to the set.
+SELF='RelativeSource={RelativeSource Self}}'
+KNOWN={'MultiDataTrigger in %s: no rule for {Binding Tag, ElementName=%s} and {Binding %s, %s'%(style,part,asks,SELF) for style,part,asks in(
+ ('PrimaryButton','root','Path=(TextOptions.TextFormattingMode)'),('PrimaryButton','root','Height'),('DarkTextBox','InputRoot','AcceptsReturn'),
+ ('DarkTextBox','InputRoot','IsEnabled'),('DarkPasswordBox','InputRoot','IsEnabled'))}|{'MultiDataTrigger in FolderTreeItem: no rule for (a binding written as an element) and {Binding HasItems, '+SELF}
+told=set()
+def untranslated(what,t):
+    """Says in the build that a rule is missing or means something else on Linux, once for each."""
+    e=t
+    while e.nodeType==e.ELEMENT_NODE and not e.getAttribute('x:Key') and e.parentNode.nodeType==e.ELEMENT_NODE: e=e.parentNode
+    says='%s in %s: %s'%(t.tagName,e.getAttribute('x:Key') or e.tagName,what)
+    if says in KNOWN or says in told: return
+    told.add(says); print('wpf2ava: not translated, '+says,file=sys.stderr)
 def conditions(t): return [t] if t.tagName in('Trigger','DataTrigger') else [c for g in kids(t) if g.tagName.endswith('.Conditions') for c in kids(g)]
 def needs_classes(s):
     """Whether a style's data triggers watch more than the one thing c:Wpf.On or c:Wpf.Switch can carry."""
@@ -151,7 +166,7 @@ def theme_switch(t,b):
 def trigger(t,root,nm,classes=None):
     """A WPF trigger -> nested Avalonia styles. root is '^' in a theme. With classes, each thing a data trigger compares
     gets a style class of its own, and the bindings that set them are added there for the element to carry."""
-    sel=''
+    sel=''; of={}   # of: what is asked of a part, by its name, and not of the control itself
     conds=conditions(t)
     if any('ShortcutHints' in c.getAttribute('Binding') or c.getAttribute('Property')=='AutomationProperties.AcceleratorKey' for c in conds): hand['shortcut line shown or not']+=1; return []
     for c in conds:
@@ -165,12 +180,14 @@ def trigger(t,root,nm,classes=None):
         if own and sel.startswith(('.glyph',ON_SWITCH)): sel+=PSEUDO[(own.group(1),c.getAttribute('Value'))]; continue
         if t.tagName=='DataTrigger' and 'Converter=' in b: raise SystemExit('wpf2ava: no rule for the trigger on '+b)
         if t.tagName=='DataTrigger': sel+='.t-on' if c.getAttribute('Value')=='True' else '.'+cls(c.getAttribute('Value')); continue
-        if t.tagName=='MultiDataTrigger': hand['MultiDataTrigger']+=1; return []
+        if t.tagName=='MultiDataTrigger': hand['MultiDataTrigger']+=1; untranslated('no rule for '+' and '.join(x.getAttribute('Binding') or '(a binding written as an element)' for x in conds),t); return []
         key=(c.getAttribute('Property'),c.getAttribute('Value'))
         if key[0].startswith('snap:'): dropped['Windows snap layout state']+=1; return []
         if key[0]=='kl:ComboDrop.OpensUp': sel+='.opens-up'; continue   # set with the property (Compat/Shell.cs, RegisterAttached)
         if key[0].endswith(':CutFace.TileOn'): sel+='.tile-on'; continue   # the same way, under the app's own name for the namespace
-        sel+=pseudo(*key) or f'[{key[0]}={key[1]}]'
+        one=pseudo(*key) or f'[{key[0]}={key[1]}]'
+        if c.getAttribute('SourceName'): of[c.getAttribute('SourceName')]=of.get(c.getAttribute('SourceName'),'')+one
+        else: sel+=one
     groups=collections.OrderedDict()
     for s in kids(t):
         if s.tagName!='Setter': continue
@@ -180,8 +197,10 @@ def trigger(t,root,nm,classes=None):
         if (tn:=s.getAttribute('TargetName')) in HAND_EL and f'Name="{tn}"' not in HAND_EL[tn]: hand['rules for '+tn]+=1; continue
         part=f' /template/ {nm[tn].replace(":","|")}#{tn}' if tn else ''
         # A trigger that watches the part it changes: a row of a tree holds its children, so its own hover is not theirs.
-        own=tn and t.getAttribute('SourceName')==tn
-        groups.setdefault(root+(part+sel if own else sel+part),[]).append(x)
+        # A selector can't look into another part, so there it counts for the whole control.
+        other=[n for n in of if n!=tn]
+        if other: untranslated('what it asks of %s counts for the whole control when it sets %s'%(' and '.join(other),tn or s.getAttribute('Property')),t)
+        groups.setdefault(root+sel+''.join(of[n] for n in other)+part+of.get(tn,''),[]).append(x)
     auto['triggers']+=1
     return [El('Style',{'Selector':k},v) for k,v in groups.items()]
 def data_triggers(trigs,root):

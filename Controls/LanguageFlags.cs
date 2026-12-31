@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Shapes;
 using KillerScan.Services;
 
 namespace KillerScan.Controls
@@ -16,7 +15,7 @@ namespace KillerScan.Controls
     {
         private static readonly Dictionary<Locale, DrawingImage> Cache = new();
 
-        /// <summary>A circular flag of the given diameter with a faint rim.</summary>
+        /// <summary>A circular flag of the given diameter with a raised piece's edges, and in 98SE and a contrast theme a faint rim.</summary>
         internal static FrameworkElement Badge(Locale locale, double size = 18)
         {
             var host = new Grid { Width = size, Height = size, VerticalAlignment = VerticalAlignment.Center };
@@ -28,9 +27,7 @@ namespace KillerScan.Controls
                 Stretch = Stretch.Fill,
                 Clip = new EllipseGeometry(new Point(size / 2, size / 2), size / 2, size / 2),
             });
-            var rim = new Ellipse { StrokeThickness = 1, Opacity = 0.25, IsHitTestVisible = false };
-            rim.SetResourceReference(Shape.StrokeProperty, "TextBrush");
-            host.Children.Add(rim);
+            host.Children.Add(RoundFace.Over("TextBrush", 0.25));
             return host;
         }
 

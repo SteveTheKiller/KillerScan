@@ -1952,10 +1952,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Ellipse x:Name="dot" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}"/>
+                    <kui:RoundFace x:Name="dot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Idle="#40FFFFFF"/>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="dot" Property="StrokeThickness" Value="2"/></Trigger>
-                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="dot" Property="StrokeThickness" Value="3"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="dot" Property="BorderThickness" Value="2"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="dot" Property="BorderThickness" Value="3"/></Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -2155,19 +2155,19 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
-                        <Ellipse x:Name="Dot" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1"/>
+                        <kui:RoundFace x:Name="Dot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Idle="{DynamicResource MenuBorderBrush}"/>
                         <Ellipse x:Name="Gap" Stroke="Transparent" StrokeThickness="2" Margin="2"/>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Dot" Property="StrokeThickness" Value="2"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Dot" Property="BorderThickness" Value="2"/></Trigger>
                         <Trigger Property="Tag" Value="on">
-                            <Setter TargetName="Dot" Property="Stroke" Value="{DynamicResource TextBrush}"/>
-                            <Setter TargetName="Dot" Property="StrokeThickness" Value="2"/>
+                            <Setter TargetName="Dot" Property="BorderBrush" Value="{DynamicResource TextBrush}"/>
+                            <Setter TargetName="Dot" Property="BorderThickness" Value="2"/>
                             <Setter TargetName="Gap" Property="Stroke" Value="{DynamicResource MenuBackgroundBrush}"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Dot" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
-                            <Setter TargetName="Dot" Property="StrokeThickness" Value="2"/>
+                            <Setter TargetName="Dot" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="Dot" Property="BorderThickness" Value="2"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

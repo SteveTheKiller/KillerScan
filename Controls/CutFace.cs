@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using KillerFamily.Theming;
+using KillerScan.Services;
 #if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
 #else
@@ -94,6 +95,12 @@ namespace KillerScan.Controls
         public static readonly DependencyProperty GrowsProperty = DependencyProperty.Register(
             nameof(Grows), typeof(bool), typeof(CutFace), new PropertyMetadata(false, Redraw));
         public bool Grows { get => GetValue(GrowsProperty) is true; set => SetValue(GrowsProperty, value); }
+
+        /// <summary>A piece whose color is what it offers, as in the theme picker: it has the raised edges at rest too, inside the ring of the
+        /// one that is picked.</summary>
+        public static readonly DependencyProperty StandsProperty = DependencyProperty.Register(
+            nameof(Stands), typeof(bool), typeof(CutFace), new PropertyMetadata(false, Redraw));
+        public bool Stands { get => GetValue(StandsProperty) is true; set => SetValue(StandsProperty, value); }
 
         /// <summary>The lift is one step, with no animation. For a button on a surface that is drawn as a whole each time.</summary>
         public static readonly DependencyProperty AtOnceProperty = DependencyProperty.Register(
@@ -388,7 +395,7 @@ namespace KillerScan.Controls
             Brush? seen = Seen;
             double standing = Standing;
             // Trash Polka's thin line, on this layer or on one over it, makes way for the raised edges.
-            if (BorderThickness.Top > 0 && Shows(BorderBrush) && (Artwork ? standing <= 0 && !Layers().Any(layer => layer.Standing > 0) : !NoLine))
+            if (BorderThickness.Top > 0 && Shows(BorderBrush) && (Artwork && !Stands ? standing <= 0 && !Layers().Any(layer => layer.Standing > 0) : !NoLine))
             {
                 double line = CutTab.Hairline(this) * BorderThickness.Top;
                 Point[] middle = Inside(corners, line / 2);
@@ -413,7 +420,7 @@ namespace KillerScan.Controls
             {
                 Brush? fill = Seen;
                 if (!Shows(fill) || !CanBeClicked || TemplatedParent is ButtonBase { IsPressed: true }) return 0;
-                return ReferenceEquals(fill, GetValue(SelectionProperty)) ? 1 : GetValue(UpProperty) is double part ? part : 0;
+                return Stands || ReferenceEquals(fill, GetValue(SelectionProperty)) ? 1 : GetValue(UpProperty) is double part ? part : 0;
             }
         }
 
@@ -536,5 +543,73 @@ namespace KillerScan.Controls
             _shift.Y = -up;
         }
         private UIElement? _moved;
+    }
+
+    /// <summary>
+    /// A round piece: a color to pick, or a flag. Its edges are a raised piece's, light at the top left and dark at the bottom right, while
+    /// its line is the one it has at rest (<see cref="Idle"/>). Any other line, such as the ring of the picked one or of the keyboard focus,
+    /// is drawn as it is. So is the line of one without a color, and every line in 98SE and in a Windows contrast theme (CutPaper).
+    /// </summary>
+    public class RoundFace : BorderBase
+    {
+        public RoundFace() => this.SetResourceReference(PaperProperty, "CutPaper");
+
+        /// <summary>The line it has at rest, which the raised edges take the place of.</summary>
+        public static readonly DependencyProperty IdleProperty = DependencyProperty.Register(
+            nameof(Idle), typeof(Brush), typeof(RoundFace), new PropertyMetadata(null, Redraw));
+        public Brush? Idle { get => GetValue(IdleProperty) as Brush; set => SetValue(IdleProperty, value); }
+
+        /// <summary>The rim of a round picture, to lie over it. Where it has no edges it is a line of this color and strength.</summary>
+        internal static FrameworkElement Over(string line, double strength)
+        {
+            var rim = new RoundFace { _overPicture = true, _strength = strength, BorderThickness = new Thickness(1), IsHitTestVisible = false };
+            rim.SetResourceReference(Border.BorderBrushProperty, line);
+            rim.SetResourceReference(IdleProperty, line);
+            rim.Fade();
+            return rim;
+        }
+        private bool _overPicture;
+        private double _strength = 1;
+        private void Fade() { if (_overPicture) Opacity = GetValue(PaperProperty) is true ? 1 : _strength; }
+
+        private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
+            "Paper", typeof(object), typeof(RoundFace), new PropertyMetadata(null, (d, e) => { Redraw(d, e); (d as RoundFace)?.Fade(); }));
+
+        private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as RoundFace)?.InvalidateVisual();
+
+        private static bool Shows(Brush? brush) => brush is not null && brush is not SolidColorBrush { Color.A: 0 };
+
+        // By the color, because a style can hold the same one as a brush of another kind.
+        private bool Rests => BorderBrush is not null && Idle is not null && (ReferenceEquals(BorderBrush, Idle) || ColorContrast.Middle(BorderBrush) == ColorContrast.Middle(Idle));
+
+        // As the Ellipse it replaced draws itself.
+        private static Geometry Circle(Point middle, double across, double down) => new EllipseGeometry(middle, across, down);
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            double w = RenderSize.Width, h = RenderSize.Height, line = BorderThickness.Top;
+            if (w <= line || h <= line) return;
+            var middle = new Point(w / 2, h / 2);
+            if (GetValue(PaperProperty) is not true || !Shows(BorderBrush) || !Rests || !_overPicture && !Shows(Background))
+            {
+                dc.DrawGeometry(Background, BorderBrush is null || line <= 0 ? null : new Pen(BorderBrush, line), Circle(middle, (w - line) / 2, (h - line) / 2));
+                return;
+            }
+            if (Shows(Background)) dc.DrawGeometry(Background, null, Circle(middle, w / 2, h / 2));
+            line *= CutTab.Hairline(this);
+            // A picture has light and dark parts, so it takes the stronger of each.
+            var (light, dark) = _overPicture ? (0.70, 0.55) : CutShape.Strength(ColorContrast.Lightness(ColorContrast.Middle(Background)));
+            // The light comes from the top left as it is seen, also on a page that is drawn from right to left.
+            double across = (FlowDirection == FlowDirection.RightToLeft ? -w : w) * 0.36, down = h * 0.36;
+            var edge = new LinearGradientBrush
+            {
+                MappingMode = BrushMappingMode.Absolute,
+                StartPoint = GradientPoint.Px(middle.X - across, middle.Y - down), EndPoint = GradientPoint.Px(middle.X + across, middle.Y + down),
+            };
+            Color bright = Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), shade = Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0);
+            foreach (var (color, at) in new[] { (bright, 0), (bright, 0.42), (shade, 0.58), (shade, 1) }) edge.GradientStops.Add(new GradientStop(color, at));
+            edge.Freeze();
+            dc.DrawGeometry(null, new Pen(edge, line), Circle(middle, (w - line) / 2, (h - line) / 2));
+        }
     }
 }

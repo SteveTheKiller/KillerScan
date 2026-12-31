@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Windows;
 
 // ============================================================
 // TABS IN THE TITLE BAR
@@ -48,8 +49,8 @@ using System.Collections.Generic;
 //     pixels themselves (RetroCaptionFace.cs). A theme change has to call it again.
 //
 // ---- Wiring it up -------------------------------------------------------------------------
-//   1. Copy this file unchanged. The namespace is shared on purpose, like TabTuck, and nothing in
-//      it belongs to WPF, so the Linux apps compile the same file.
+//   1. Copy this file unchanged. The namespace is shared on purpose, like TabTuck, and all it asks
+//      WPF for is the theme's resources, so the Linux apps compile the same file.
 //   2. Work out the stretch the strip may use, in the title bar's own units: from Grab past the
 //      title's last control to Gap before the caption buttons, inside the page's rounded corners.
 //   3. Pass it to Fit. False means the strip's own row. A strip drawn at the app size passes the
@@ -148,6 +149,9 @@ namespace KillerFamily.Windowing
             return true;
         }
 
+        // A Windows contrast theme has no cut paper either, but icons of one color.
+        private static bool Classic => Application.Current is { } app && app.TryFindResource("CutPaper") is false && app.TryFindResource("OneColorIcons") is not true;
+
         /// <summary>
         /// The same fit for an app whose names have to stay readable. When every tab shows, the room left in the stretch goes
         /// to the tabs whose names need more than they have, in proportion to what each lacks. What is lacking then comes from
@@ -156,6 +160,10 @@ namespace KillerFamily.Windowing
         /// </summary>
         /// <param name="names">The width each open tab needs to show its whole name.</param>
         /// <param name="widths">Each tab's own width, in the same order.</param>
+        public static bool Fit(double from, double to, IReadOnlyList<double> names, double before, double button, double overflow, out TitleTabStrip strip, out double[] widths) =>
+            Fit(from, to, names, before, button, overflow, Classic, out strip, out widths);
+
+        /// <summary>The same, for a strip that says itself whether it is 98SE's.</summary>
         /// <param name="classic">98SE, where no tab gives up any of its own width.</param>
         public static bool Fit(double from, double to, IReadOnlyList<double> names, double before, double button, double overflow, bool classic, out TitleTabStrip strip, out double[] widths)
         {
