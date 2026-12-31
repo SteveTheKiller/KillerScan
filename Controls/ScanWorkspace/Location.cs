@@ -100,6 +100,9 @@ namespace KillerScan.Controls
                 if (!discard) return false;
             }
             if (clear) ClearResults();
+            // Another Place is another customer, whose PCs get no login typed for this one. A scan that moves into a Place of
+            // its own is still on the same network.
+            if (!keepResults) ForgetLogin();
             EnterLocation(data);
             return true;
         }

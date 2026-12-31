@@ -178,6 +178,16 @@ internal static class LoggedInUiTests
         Check(Column().Visibility == Visibility.Collapsed, "a new scan hides the column");
         Check(grid.Columns.Any(c => c.Visibility == Visibility.Visible), "the table keeps a column when \"Logged in\" goes");
         typeof(ScanWorkspace).GetMethod("ResetColumns", Any)!.Invoke(scan, null);
+
+        // Another Place is another customer, whose PCs must not get this one's login.
+        for (int i = 0; i < 60 && scan.IsScanning; i++) RealAppHost.Pump(250);
+        var here = LocationService.Items.First(item => item.Id == ((LocationData)typeof(ScanWorkspace).GetField("_location", Any)!.GetValue(scan)!).Info!.Id);
+        held = Login("ACME\\admin");
+        HeldLogin.Hold(held);
+        scan.OpenLocation(here);
+        Check(HeldLogin.Current == held, "opening the Place in use keeps the login");
+        Check(scan.OpenLocation(LocationService.Items.First(item => item != here)), "another Place opens");
+        Check(HeldLogin.Current == null && held.IsForgotten, "another Place forgets the login");
         typeof(ScanWorkspace).GetField("_location", Any)!.SetValue(scan, LocationData.Temporary());
         var card = Card(scan);
         Check(AppDoors.CardTiles(card).All(t => t.Tile.Id != "LoggedInUsers"), "Scan without saving doesn't offer it");
