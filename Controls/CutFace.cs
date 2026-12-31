@@ -546,36 +546,63 @@ namespace KillerScan.Controls
     }
 
     /// <summary>
-    /// A round piece: a color to pick, or a flag. Its edges are a raised piece's, light at the top left and dark at the bottom right, while
-    /// its line is the one it has at rest (<see cref="Idle"/>). Any other line, such as the ring of the picked one or of the keyboard focus,
-    /// is drawn as it is. So is the line of one without a color, and every line in 98SE and in a Windows contrast theme (CutPaper).
+    /// A color to pick, or a flag: a small piece of paper inside its box, in the next of five shapes (CutShape.Pick). Its edges are a raised piece's,
+    /// light at the top and left and dark at the bottom and right, while its line is the one it has at rest (<see cref="Idle"/>). Any other line,
+    /// such as the ring of the picked one or of the keyboard focus, is drawn whole along the same shape. So is the line of one without a color.
+    /// In 98SE and in a Windows contrast theme (CutPaper) it is round and has its line.
     /// </summary>
-    public class RoundFace : BorderBase
+    public class PickFace : BorderBase
     {
-        public RoundFace() => this.SetResourceReference(PaperProperty, "CutPaper");
+        public PickFace() => this.SetResourceReference(PaperProperty, "CutPaper");
 
         /// <summary>The line it has at rest, which the raised edges take the place of.</summary>
         public static readonly DependencyProperty IdleProperty = DependencyProperty.Register(
-            nameof(Idle), typeof(Brush), typeof(RoundFace), new PropertyMetadata(null, Redraw));
+            nameof(Idle), typeof(Brush), typeof(PickFace), new PropertyMetadata(null, Redraw));
         public Brush? Idle { get => GetValue(IdleProperty) as Brush; set => SetValue(IdleProperty, value); }
 
-        /// <summary>The rim of a round picture, to lie over it. Where it has no edges it is a line of this color and strength.</summary>
-        internal static FrameworkElement Over(string line, double strength)
+        /// <summary>The gap between the ring of the picked one and its color, two units wide. Nothing while it isn't picked.</summary>
+        public static readonly DependencyProperty GapProperty = DependencyProperty.Register(
+            nameof(Gap), typeof(Brush), typeof(PickFace), new PropertyMetadata(null, Redraw));
+        public Brush? Gap { get => GetValue(GapProperty) as Brush; set => SetValue(GapProperty, value); }
+
+        /// <summary>Cuts a square picture to the shape with this place, and is its rim, to lie over it. Where it has no edges it is a line of this
+        /// color and strength.</summary>
+        internal static FrameworkElement Over(Image picture, int place, string line, double strength)
         {
-            var rim = new RoundFace { _overPicture = true, _strength = strength, BorderThickness = new Thickness(1), IsHitTestVisible = false };
+            // Neither turns around on a page from right to left.
+            picture.FlowDirection = FlowDirection.LeftToRight;
+            var rim = new PickFace { _picture = picture, _strength = strength, BorderThickness = new Thickness(1), IsHitTestVisible = false, FlowDirection = FlowDirection.LeftToRight };
+            CutTab.SetPlace(rim, place);
             rim.SetResourceReference(Border.BorderBrushProperty, line);
             rim.SetResourceReference(IdleProperty, line);
-            rim.Fade();
+            rim.Fit();
             return rim;
         }
-        private bool _overPicture;
+        private Image? _picture;
         private double _strength = 1;
-        private void Fade() { if (_overPicture) Opacity = GetValue(PaperProperty) is true ? 1 : _strength; }
+        private void Fit()
+        {
+            if (_picture is null) return;
+            bool cut = GetValue(PaperProperty) is true;
+            Opacity = cut ? 1 : _strength;
+            Size own = cut && _laid.Width > 0 ? _laid : new Size(_picture.Width, _picture.Height);
+            _picture.Clip = cut ? CutTab.Shape(Shape(own.Width, own.Height)) : Circle(new Point(own.Width / 2, own.Height / 2), own.Width / 2, own.Height / 2);
+        }
+
+        // On whole pixels it can be a little larger than it was asked to be.
+        private Size _laid;
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            if (_picture is not null && _laid != finalSize) { _laid = finalSize; Fit(); }
+            return base.ArrangeOverride(finalSize);
+        }
 
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
-            "Paper", typeof(object), typeof(RoundFace), new PropertyMetadata(null, (d, e) => { Redraw(d, e); (d as RoundFace)?.Fade(); }));
+            "Paper", typeof(object), typeof(PickFace), new PropertyMetadata(null, (d, e) => { Redraw(d, e); (d as PickFace)?.Fit(); }));
 
-        private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as RoundFace)?.InvalidateVisual();
+        private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as PickFace)?.InvalidateVisual();
+
+        private Point[] Shape(double w, double h) => CutShape.Pick(CutFace.CutOf(this), w, h).Select(p => new Point(p.X, p.Y)).ToArray();
 
         private static bool Shows(Brush? brush) => brush is not null && brush is not SolidColorBrush { Color.A: 0 };
 
@@ -589,27 +616,33 @@ namespace KillerScan.Controls
         {
             double w = RenderSize.Width, h = RenderSize.Height, line = BorderThickness.Top;
             if (w <= line || h <= line) return;
-            var middle = new Point(w / 2, h / 2);
-            if (GetValue(PaperProperty) is not true || !Shows(BorderBrush) || !Rests || !_overPicture && !Shows(Background))
+            const double gap = 2;
+            if (GetValue(PaperProperty) is not true)
             {
+                var middle = new Point(w / 2, h / 2);
                 dc.DrawGeometry(Background, BorderBrush is null || line <= 0 ? null : new Pen(BorderBrush, line), Circle(middle, (w - line) / 2, (h - line) / 2));
+                double from = gap;
+#if !(NET48 || WINDOWS)
+                // Avalonia lays a margin on whole pixels, and the gap was an ellipse with one.
+                double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+                if (scale > 0) from = Math.Round(gap * scale) / scale;
+#endif
+                if (Shows(Gap)) dc.DrawGeometry(null, new Pen(Gap!, gap), Circle(middle, w / 2 - from - gap / 2, h / 2 - from - gap / 2));
                 return;
             }
-            if (Shows(Background)) dc.DrawGeometry(Background, null, Circle(middle, w / 2, h / 2));
-            line *= CutTab.Hairline(this);
-            // A picture has light and dark parts, so it takes the stronger of each.
-            var (light, dark) = _overPicture ? (0.70, 0.55) : CutShape.Strength(ColorContrast.Lightness(ColorContrast.Middle(Background)));
-            // The light comes from the top left as it is seen, also on a page that is drawn from right to left.
-            double across = (FlowDirection == FlowDirection.RightToLeft ? -w : w) * 0.36, down = h * 0.36;
-            var edge = new LinearGradientBrush
-            {
-                MappingMode = BrushMappingMode.Absolute,
-                StartPoint = GradientPoint.Px(middle.X - across, middle.Y - down), EndPoint = GradientPoint.Px(middle.X + across, middle.Y + down),
-            };
-            Color bright = Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), shade = Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0);
-            foreach (var (color, at) in new[] { (bright, 0), (bright, 0.42), (shade, 0.58), (shade, 1) }) edge.GradientStops.Add(new GradientStop(color, at));
-            edge.Freeze();
-            dc.DrawGeometry(null, new Pen(edge, line), Circle(middle, (w - line) / 2, (h - line) / 2));
+            Point[] corners = Shape(w, h);
+            bool raised = Shows(BorderBrush) && Rests && (_picture is not null || Shows(Background)), lined = !raised && line > 0 && Shows(BorderBrush);
+            void Along(Brush brush, double thick, double inset) =>
+                dc.DrawGeometry(null, new Pen(brush, thick) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(CutTab.Inside(corners, inset + thick / 2)));
+            // Under a line the color ends in the middle of it, so none shows outside.
+            if (Background is not null) dc.DrawGeometry(Background, null, CutTab.Shape(lined ? CutTab.Inside(corners, line / 2) : corners));
+            if (lined) Along(BorderBrush!, line, 0);
+            if (Shows(Gap)) Along(Gap!, gap, gap);
+            if (!raised) return;
+            var (light, dark) = _picture is not null ? CutShape.OverPicture : CutShape.Strength(ColorContrast.Lightness(ColorContrast.Middle(Background)));
+            var bands = CutShape.Edges(corners.Select(p => (p.X, p.Y)).ToArray(), line * CutTab.Hairline(this), FlowDirection == FlowDirection.RightToLeft);
+            foreach (var (band, color, part) in new[] { (bands.Light, Colors.White, light), (bands.Dark, Colors.Black, dark) })
+                if (band.Length > 0) dc.DrawGeometry(new SolidColorBrush(Color.FromArgb((byte)Math.Round(255 * part), color.R, color.G, color.B)), null, CutTab.Shape(band.Select(p => new Point(p.X, p.Y)).ToArray()));
         }
     }
 }

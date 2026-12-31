@@ -225,6 +225,23 @@ internal static class CutShape
         return points.ToArray();
     }
 
+    // killertools.net's five calm shapes for its colors and flags, in percent of the box.
+    private static readonly double[][] Small =
+    {
+        new[] { 0, 0, 100, 5.6, 96.4, 100, 3.6, 96.3 }, new[] { 3.6, 7.4, 96.4, 0, 100, 96.3, 0, 100 }, new[] { 7.1, 0, 100, 3.7, 94.6, 100, 0, 94.4 },
+        new[] { 0, 3.7, 94.6, 0, 100, 100, 5.4, 95.4 }, new[] { 3.6, 3.7, 100, 0, 95.4, 94.4, 0, 100 },
+    };
+
+    /// <summary>The outline of a color or a flag to pick, clockwise from the top left. It stays inside its box, and the shapes go around by place.</summary>
+    internal static (double X, double Y)[] Pick(int place, double w, double h)
+    {
+        double[] part = Small[(place % Small.Length + Small.Length) % Small.Length];
+        return Enumerable.Range(0, 4).Select(i => (part[i * 2] * w / 100, part[i * 2 + 1] * h / 100)).ToArray();
+    }
+
+    /// <summary>How much white and how much black the edges have over a picture, which has light and dark parts: the stronger of each.</summary>
+    internal static readonly (double Light, double Dark) OverPicture = (0.70, 0.55);
+
     /// <summary>How much white and how much black the edges of a raised piece have on a fill of this lightness (0 to 100). A pale one takes
     /// more light and less shade, so they look alike on both.</summary>
     internal static (double Light, double Dark) Strength(double lightness) => lightness > 60 ? (0.70, 0.40) : (0.38, 0.55);
