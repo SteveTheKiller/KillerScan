@@ -601,6 +601,44 @@ internal static class TitleBarTabsTests
         Pump(300);
     }
 
+    /// <summary>
+    /// A large app in a narrow window has Keep Alive's Start and Stop past the window's edge. There is nothing to center on
+    /// there, and a picture of the window for it at every layout pass would slow the whole app down.
+    /// </summary>
+    internal static void LabelsOutside(MainWindow window)
+    {
+        window.WindowState = WindowState.Normal;
+        window.Width = 800; window.Height = 800;
+        AppDoors.Theme(window, Theme.Dark);
+        AppDoors.Tab(window, "watch");
+        var root = (FrameworkElement)window.Content;
+        var watch = (FrameworkElement)Field(window, "_watchWorkspace")!;
+        var buttons = new[] { "StartButton", "StopButton" }.Select(name => (FrameworkElement)watch.FindName(name)).ToArray();
+        double Left(FrameworkElement button) => button.TransformToVisual(root).Transform(new Point()).X;
+        AppDoors.AppSize(window, 2.5);
+        Pump(1200);
+        if (buttons.Any(button => Left(button) < root.ActualWidth)) throw new InvalidOperationException($"Start and Stop are in the window at 250%: {Left(buttons[0]):0} and {Left(buttons[1]):0} of {root.ActualWidth:0} (test setup).");
+        Steady("outside the window");
+        // Only a sliver of Start, without a letter in it.
+        window.Width += Left(buttons[0]) + 18 - root.ActualWidth;
+        Pump(1200);
+        Steady("with a sliver of Start in it");
+        window.Width = 2600;
+        Pump(1200);
+        Centered(window, "back in the window at 250%", buttons, firstLetter: true);
+        if (Failures.Count > 0) throw new InvalidOperationException(string.Join("\n", Failures));
+        Console.WriteLine("PASS: buttons past the window's edge cost nothing and are centered once they are back.");
+
+        void Steady(string when)
+        {
+            int before = MainWindow.LabelPictures;
+            for (int i = 0; i < 5; i++) { watch.InvalidateMeasure(); window.UpdateLayout(); }
+            int taken = MainWindow.LabelPictures - before;
+            Console.WriteLine($"{when}: {taken} pictures in 5 layout passes, Start at {Left(buttons[0]):0} of {root.ActualWidth:0}.");
+            if (taken > 0) Failures.Add($"{when}: {taken} pictures of the window in 5 layout passes, want none.");
+        }
+    }
+
     private static void Centered(MainWindow window, string when, IEnumerable<FrameworkElement> buttons, bool firstLetter = false)
     {
         var root = (FrameworkElement)window.Content;

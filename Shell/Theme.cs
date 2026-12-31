@@ -296,9 +296,11 @@ namespace KillerScan.Shell
             foreach (var button in _centeredLabels) CenterLabel(button);
         }
 
+        internal static int LabelPictures;   // how often MeasuredInk rendered the window, for the tests
+
         private void CenterLabel(Control button)
         {
-            if (Content is not Visual root || !button.IsVisible || !root.IsAncestorOf(button)) return;
+            if (Content is not FrameworkElement root || !button.IsVisible || !root.IsAncestorOf(button)) return;
             var label = FindLabel(button);
             if (label == null || string.IsNullOrEmpty(label.Text)) return;
             var presenter = FindPresenter(button);
@@ -312,6 +314,11 @@ namespace KillerScan.Shell
                 presenter.InvalidateArrange();
                 return;
             }
+
+            // Past the window's edge, as in a narrow window with a large app, there is nothing to see or to measure. It is
+            // measured on the first pass that has it back.
+            var shown = label.TransformToVisual(root).TransformBounds(new Rect(label.RenderSize));
+            if (shown.Right <= 0 || shown.Left >= root.ActualWidth) { _labelPlacedFor.Remove(button); return; }
 
             double device = PresentationSource.FromVisual(root)?.CompositionTarget?.TransformToDevice.M22 ?? 1;
             // Presenter units to device rows: the app size and the screen's own scale together.
@@ -420,6 +427,7 @@ namespace KillerScan.Shell
             if (width <= 0 || height <= 0 || bottom <= top) return null;
             var image = new System.Windows.Media.Imaging.RenderTargetBitmap(width, height, 96 * device, 96 * device, PixelFormats.Pbgra32);
             image.Render(root);
+            LabelPictures++;
             var pixels = new byte[width * height * 4];
             image.CopyPixels(pixels, width * 4, 0);
 
