@@ -386,8 +386,10 @@ namespace KillerFamily.Accessibility
     /// <summary>A button's face that is cut from paper (CutFace.cs), for the frame that marks the button with the keyboard.</summary>
     internal interface ICutPiece
     {
-        /// <summary>Its four corners, moved inward by this much, in the button's units. Null where the theme doesn't cut buttons.</summary>
+        /// <summary>Its corners, moved inward by this much, in the button's units. Null where the theme doesn't cut buttons.</summary>
         Point[]? Piece(double inset);
+        /// <summary>A large tile (CutFace.Grows), whose frame follows its shape whatever its template's parts are called.</summary>
+        bool IsTile { get; }
     }
 
     /// <summary>
@@ -508,35 +510,48 @@ namespace KillerFamily.Accessibility
         }
 
         private double _corner;
-        private Button? _button;
+        private ButtonBase? _button;
+        private ICutPiece? _tile;
         private bool _gray;
 
-        // The button this ring marks, when it's one of the three dialog buttons in Controls.xaml. They are filled up to a round
-        // edge, so a square ring inside them reads as a box in a box. The gray one has this ring in its own template as well,
-        // for the button that Enter presses.
+        // The button this ring marks, when it's one of the three dialog buttons in Controls.xaml or a large tile cut from paper. They
+        // are filled up to their edge, so a square ring inside them reads as a box in a box. The gray one has this ring in its own
+        // template as well, for the button that Enter presses.
         private void FindButton()
         {
-            _button = TemplatedParent as Button;
+            _button = TemplatedParent as ButtonBase;
 #if NET48 || WINDOWS
             for (DependencyObject? d = this; _button == null && d != null; d = VisualTreeHelper.GetParent(d))
-                if (d is Adorner adorner) { _button = adorner.AdornedElement as Button; break; }
-            bool Has(string part) => _button?.Template?.FindName(part, _button) != null;
+                if (d is Adorner adorner) { _button = adorner.AdornedElement as ButtonBase; break; }
+            bool Has(string part) => _button is Button && _button.Template?.FindName(part, _button) != null;
 #else
-            _button ??= Avalonia.Controls.Primitives.AdornerLayer.GetAdornedElement(this) as Button;
+            _button ??= Avalonia.Controls.Primitives.AdornerLayer.GetAdornedElement(this) as ButtonBase;
             bool Has(string part) => _button != null && Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(_button).Any(v => v is Avalonia.StyledElement named && named.Name == part);
 #endif
+            _tile = _button is null ? null : TileIn(_button);
             // An icon-sized one has its ring outside, as every small control does.
-            if (Inset < 0 || !Has("defaultRing")) _button = null;
-            _gray = Has("defaultFrame");
+            if (Inset < 0 || _tile is null && !Has("defaultRing")) _button = null;
+            _gray = _tile is null ? Has("defaultFrame") : (_button as ToggleButton)?.IsChecked != true;
         }
 
-        // The four corners of a button that is cut from paper (CutFace.cs), in this ring's units, or null.
+        private static ICutPiece? TileIn(DependencyObject under)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(under, i);
+                if (child is ICutPiece { IsTile: true } own && own.Piece(0) is not null) return own;
+                if (TileIn(child) is { } deeper) return deeper;
+            }
+            return null;
+        }
+
+        // The corners of a button that is cut from paper (CutFace.cs), in this ring's units, or null.
         private Point[]? CutPiece(double inset)
         {
 #if NET48 || WINDOWS
-            var face = _button?.Template?.FindName("border", _button) as ICutPiece;
+            var face = _tile ?? _button?.Template?.FindName("border", _button) as ICutPiece;
 #else
-            var face = _button is null ? null : Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(_button).OfType<ICutPiece>().FirstOrDefault(one => one is Avalonia.StyledElement { Name: "border" });
+            var face = _tile ?? (_button is null ? null : Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(_button).OfType<ICutPiece>().FirstOrDefault(one => one is Avalonia.StyledElement { Name: "border" }));
 #endif
             // From the button's own box and not from the face, which goes up and down inside it.
             return face?.Piece(inset)?.Select(corner => new Point(corner.X - Margin.Left, corner.Y - Margin.Top)).ToArray();

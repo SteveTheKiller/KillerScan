@@ -29,8 +29,9 @@ namespace KillerScan.Controls
         /// <summary>A key one unit wide with the gap beside it, the gap, and how high a key is.</summary>
         public const double Unit = 60, Gap = 4, High = 58;
 
-        /// <summary>The size of the words on a key's stroke, and the smallest they get so that they fit.</summary>
-        public const double Words = 10, Smallest = 8;
+        /// <summary>The size of the words on a key's stroke, and the smallest they get so that they fit. Words that are too long for
+        /// that are left out, and the stroke stays empty.</summary>
+        public const double Words = 10, Smallest = 9;
 
         // How far a stroke reaches past the key on either side, and the room beside the words on it.
         private const double Past = 3, Beside = 3;
@@ -40,7 +41,7 @@ namespace KillerScan.Controls
 
         private readonly string _spoken;
 
-        /// <summary>The size of the words on its stroke. Below <see cref="Smallest"/> they are too long for the key.</summary>
+        /// <summary>The size of the words on its stroke, or 0 when they are too long for the key and were left out.</summary>
         internal double WordSize { get; private set; }
 
         private PaperKey(string spoken) => _spoken = spoken;
@@ -84,7 +85,9 @@ namespace KillerScan.Controls
             words.TextWrapping = TextWrapping.Wrap;
             words.FlowDirection = at.FlowDirection;
             words.HorizontalAlignment = HorizontalAlignment.Center;
-            key.WordSize = Fit(at, words, wide - 2 * Beside, High - 27);
+            // At a screen scale such as 125% the margins go to whole pixels and can take almost one unit from the words.
+            key.WordSize = Fit(at, words, wide - 2 * Beside - 1, High - 27);
+            if (key.WordSize == 0) (words.Text, words.FontSize) = (" ", Smallest);
             Grid stroke = On(at, words, ink!, new Thickness(Past + Beside, 2, Past + Beside, 3));
             stroke.MinHeight = 20;
             stroke.VerticalAlignment = VerticalAlignment.Bottom;
@@ -183,6 +186,12 @@ namespace KillerScan.Controls
         {
             var text = new TextBlock { Text = words, FontSize = size };
             if (at.TryFindResource("UiFont") is FontFamily font) text.FontFamily = font;
+            // Words in whole pixels, as a window shows them, are wider, and these are measured before they are in the window.
+            TextOptions.SetTextFormattingMode(text, TextOptions.GetTextFormattingMode(at));
+#if NET48 || WINDOWS
+            // Whole pixels are another width at another scale, and a text outside a window has the main screen's.
+            VisualTreeHelper.SetRootDpi(text, VisualTreeHelper.GetDpi(at));
+#endif
             return text;
         }
 
@@ -198,17 +207,19 @@ namespace KillerScan.Controls
             return new Grid { Children = { stroke, words } };
         }
 
-        /// <summary>The words in the largest size that fits: every word on one line, and all the lines in the height there is.</summary>
+        /// <summary>The words in the largest size that fits: every word on one line, and all the lines in the height there is. 0 when none does.</summary>
         private static double Fit(FrameworkElement at, TextBlock words, double wide, double high)
         {
-            // Scripts that are written without spaces break between any two signs or by their own rules.
-            string[] parts = words.Text!.Split(' ', '-').Where(part => part.Length > 0 && part.All(sign => sign < 0x0E00)).ToArray();
-            for (double size = Words; ; size -= 0.5)
+            // Scripts that are written without spaces, from Thai to Khmer and those of East Asia, break between any two signs or by their
+            // own rules. Between the two are Vietnamese letters and the joiners inside Persian words.
+            string[] parts = words.Text!.Split(' ', '-').Where(part => part.Length > 0 && part.All(sign => (int)sign is < 0x0E00 or >= 0x1E00 and < 0x2E80)).ToArray();
+            for (double size = Words; size >= Smallest; size -= 0.5)
             {
                 words.FontSize = size;
                 words.Measure(new Size(wide, double.PositiveInfinity));
-                if (size <= 4 || words.DesiredSize.Height <= high && parts.All(part => Wide(at, part, size) <= wide)) return size;
+                if (words.DesiredSize.Height <= high && parts.All(part => Wide(at, part, size) <= wide)) return size;
             }
+            return 0;
         }
 
         private static double Wide(FrameworkElement at, string word, double size)

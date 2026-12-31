@@ -1381,6 +1381,7 @@ namespace KillerScan.Controls
             // E7B3 eye at rest, E890 while showing - KillerShell's build-proven pair
             // (ViewOptions.cs). Codepoints, never literal PUA glyphs (family rule).
             ShowHiddenBtn.Content = ((char)(_showHidden ? 0xE890 : 0xE7B3)).ToString();
+            KillerFamily.Controls.CutIcon.SetNamed(ShowHiddenBtn, _showHidden ? "eye" : "eye-off");
             ShowHiddenBtn.Tag     = _showHidden ? "on" : null;
         }
 

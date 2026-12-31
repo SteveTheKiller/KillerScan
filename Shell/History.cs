@@ -182,7 +182,7 @@ namespace KillerScan.Shell
             {
                 new KillerFamily.Controls.CardTile("\uE8AC", Loc("Str_History_Rename"), "F2", RenameSelectedHistoryEntry) { Id = "Rename", Shown = Loc("Str_Card_Rename") },
                 new KillerFamily.Controls.CardTile("", Loc("Str_Export_Csv"), "Ctrl+E", () => ExportHistoryRun(entry, html: false), false, devices) { Id = "Csv" },
-                new KillerFamily.Controls.CardTile("", Loc("Str_Export_Html"), "Ctrl+Shift+E", () => ExportHistoryRun(entry, html: true), false, devices) { Id = "Html" },
+                new KillerFamily.Controls.CardTile("", Loc("Str_Export_Html"), "Ctrl+Shift+E", () => ExportHistoryRun(entry, html: true), false, devices) { Id = "Html", Icon = "code" },
             }));
         }
 

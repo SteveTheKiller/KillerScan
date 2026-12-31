@@ -34,6 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The icons beside the device list are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper, corners are square, and the open tab, headings and scan dates stand on a highlighter stroke. In Trash Polka that makes them easy to read over the artwork.
+- In every theme but 98SE, the icons are Killer Tools' own: larger, and black with a white outline, so they stand out on any color. The one on a device's card keeps its type's color.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. PCs that only tell an administrator ask for a login, which is never saved and is forgotten when KillerScan closes.

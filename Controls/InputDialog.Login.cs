@@ -75,15 +75,18 @@ namespace KillerScan.Controls
             return words;
         }
 
-        private static TextBlock Sign()
+        // As high as the text line beside it, which the larger Killer icon reaches over.
+        private static FrameworkElement Sign()
         {
             var sign = Words("\uE7BA", "WarningAmber");
             sign.FontFamily = new FontFamily("Segoe MDL2 Assets");
             sign.Margin = new Thickness(0, 1, 0, 0);
-            return sign;
+            var icon = new KillerFamily.Controls.CutIcon { Size = 20, Child = sign, HorizontalAlignment = HorizontalAlignment.Left };
+            if (MenuGlyph.Outlined) icon.Margin = new Thickness(-2, -2, 0, -2);
+            return icon;
         }
 
-        private static Grid Line(TextBlock mark, double room, string text, double gap)
+        private static Grid Line(FrameworkElement mark, double room, string text, double gap)
         {
             var line = new Grid { Margin = new Thickness(0, 0, 0, gap) };
             line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(room) });

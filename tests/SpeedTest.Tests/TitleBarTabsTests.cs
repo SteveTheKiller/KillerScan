@@ -623,6 +623,15 @@ internal static class TitleBarTabsTests
             int Ink(int x, int y) { int i = (y * width + x) * 4; return Math.Abs(pixels[i] - pixels[at]) + Math.Abs(pixels[i + 1] - pixels[at + 1]) + Math.Abs(pixels[i + 2] - pixels[at + 2]); }
             int edge = (int)Math.Ceiling(2 * scale), first = -1, last = -1;
             int from = left + (int)Math.Round(6 * scale), to = right - (int)Math.Round(6 * scale);
+            // A Killer icon is taller than the words and centered by its own box, so the words are measured from behind it.
+            if (AppDoors.Descendants(button).OfType<KillerFamily.Controls.CutIcon>().FirstOrDefault(one => one.IsVisible && one.Drawn != null) is { } cut)
+            {
+                var box = cut.TransformToVisual(root).TransformBounds(new Rect(cut.RenderSize));
+                from = (int)Math.Ceiling(box.Right * scale);
+                double off = ((box.Top + box.Bottom) / 2 - (face.Top + face.Bottom) / 2) * scale;
+                Console.WriteLine($"{when}: {name}'s icon is {off:0.##}px off the middle.");
+                if (Math.Abs(off) > 0.75) Failures.Add($"{when}: {name}'s icon is {off:0.##}px off the middle.");
+            }
             // Ink stands out from the face by 150, or by half the button's own strongest contrast where that is lower: a
             // fixed 150 missed the top row of Light's white arrow on orange (146 of 248) and a disabled Stop's faded text.
             int strongest = 0;
@@ -847,7 +856,8 @@ internal static class TitleBarTabsTests
         Name(tab, "MutedTextBrush", "the pointer gone from Topology");
         Name(open, "TabMarkerTextBrush", "Devices open");
         if (!open.Mark.IsVisible || tab.Mark.IsVisible) Failures.Add($"{when}: the stroke isn't in the open tab alone.");
-        if (Glyph(open) is not KillerFamily.Accessibility.Glyph icon || !Equals(icon.Foreground, window.FindResource("TabMarkerTextBrush"))) Failures.Add($"{when}: the open tab's icon hasn't the color that reads on the stroke.");
+        // A Killer icon has the same colors everywhere, and the glyph in it still takes the stroke's for 98SE and the contrast themes.
+        if (AppDoors.Descendants(open).OfType<KillerFamily.Accessibility.Glyph>().FirstOrDefault() is not { } icon || !Equals(icon.Foreground, window.FindResource("TabMarkerTextBrush"))) Failures.Add($"{when}: the open tab's icon hasn't the color that reads on the stroke.");
         Pointer(open, System.Windows.Input.Mouse.MouseEnterEvent);
         Pump(200);
         Name(open, "TabMarkerTextBrush", "the pointer on the open tab");

@@ -61,8 +61,9 @@ namespace KillerScan.Controls
         private void ShowContent(bool show)
         {
             if (VisualTreeHelper.GetParent(this) is not Panel panel) return;
-            foreach (var child in panel.Children)
-                if (child is ContentPresenter content && content.Opacity != (show ? 1 : 0)) content.Opacity = show ? 1 : 0;
+            // The content lies in a CutIcon, or in the panel itself.
+            foreach (UIElement child in panel.Children)
+                if (child is ContentPresenter or Decorator { Child: ContentPresenter } && child.Opacity != (show ? 1 : 0)) child.Opacity = show ? 1 : 0;
         }
 
         /// <summary>Where the face starts on the screen, in pixels, how many of them one of its units is, and its mark.</summary>

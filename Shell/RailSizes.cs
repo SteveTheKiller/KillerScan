@@ -37,17 +37,26 @@ namespace KillerScan.Shell
         /// <summary>Another size was chosen, and the resources have it already.</summary>
         internal static event Action? Changed;
 
-        internal static double Button => Current switch { RailSize.Small => 20, RailSize.Large => 36, _ => 28 };
+        /// <summary>Small is 20 with the font's icons, which 98SE has, and 24 with the Killer icons, whose smallest size is 20.</summary>
+        internal static double Button => Current switch { RailSize.Small => OwnIcons ? 24 : 20, RailSize.Large => 36, _ => 28 };
+        private static bool OwnIcons => Application.Current is { } app && (app.TryFindResource("CutPaper") is true || app.TryFindResource("OneColorIcons") is true);
         /// <summary>The rail's width where the app doesn't take it from RailColumnWidth, in the app's own units.</summary>
         internal static double Width => Button + Around;
         private static double Glyph => Current switch { RailSize.Small => 16, RailSize.Large => 28, _ => 20 };
         private static double TextGlyph => Glyph + 2;
+        private static double Icon => Current switch { RailSize.Small => 20, RailSize.Large => 32, _ => 24 };
+        private static double _button = 28;
 
         /// <summary>Takes the saved size.</summary>
         internal static void Init()
         {
             Current = ThemeManager.GetSetting(SettingKey) switch { "Small" => RailSize.Small, "Large" => RailSize.Large, _ => RailSize.Medium };
-            if (!_follows) ThemeManager.ThemeChanged += Apply;   // the next theme can have another RailColumnWidth
+            if (!_follows) ThemeManager.ThemeChanged += () =>   // the next theme can have another RailColumnWidth, and another Small
+            {
+                double before = _button;
+                Apply();
+                if (_button != before) Changed?.Invoke();
+            };
             _follows = true;
             Apply();
         }
@@ -102,10 +111,12 @@ namespace KillerScan.Shell
         private static void Apply()
         {
             if (Application.Current is not { } app) return;
-            foreach (string key in new[] { "RailButtonSize", "RailGlyphSize", "RailTextGlyphSize", "RailColumnWidth" }) app.Resources.Remove(key);
+            foreach (string key in new[] { "RailButtonSize", "RailIconSize", "RailGlyphSize", "RailTextGlyphSize", "RailColumnWidth" }) app.Resources.Remove(key);
+            _button = Button;
             if (Current == RailSize.Medium) return;
             double medium = app.TryFindResource("RailColumnWidth") is GridLength theme ? theme.Value : 28 + Around;
             app.Resources["RailButtonSize"] = Button;
+            app.Resources["RailIconSize"] = Icon;
             app.Resources["RailGlyphSize"] = Glyph;
             app.Resources["RailTextGlyphSize"] = TextGlyph;
             app.Resources["RailColumnWidth"] = new GridLength(medium - 28 + Button);

@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:controls="clr-namespace:KillerScan.Controls"
+        xmlns:kfc="clr-namespace:KillerFamily.Controls"
         Background="Transparent">
     <UserControl.Resources>
         <!-- One Keep Alive target. Fixed width so the sparkline geometry stays honest and
@@ -36,9 +37,11 @@
                                 <!-- The Keep Alive tab's icon at the left, drawn as CardBuilder.HeaderGlyph draws every card's:
                                      the card is for the watched host that was right-clicked. -->
                                 <DockPanel Margin="4,2,4,6">
-                                    <TextBlock DockPanel.Dock="Left" Text="&#xE95E;" FontFamily="Segoe MDL2 Assets" FontSize="24" Width="32" Height="32"
-                                               TextAlignment="Center" LineHeight="32" LineStackingStrategy="BlockLineHeight" Margin="0,0,10,0"
-                                               VerticalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
+                                    <kfc:CutIcon DockPanel.Dock="Left" Size="24" MinWidth="32" MinHeight="32" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE95E;" FontFamily="Segoe MDL2 Assets" FontSize="24" Width="32" Height="32"
+                                                   TextAlignment="Center" LineHeight="32" LineStackingStrategy="BlockLineHeight"
+                                                   VerticalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
+                                    </kfc:CutIcon>
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Address}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                                                    Foreground="{DynamicResource TextBrush}"/>

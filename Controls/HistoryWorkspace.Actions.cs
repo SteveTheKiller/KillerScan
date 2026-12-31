@@ -64,7 +64,7 @@ namespace KillerScan.Controls
                 icon: device == null ? KillerFamily.Controls.CardBuilder.HeaderGlyph("", "PrimaryBrush") : ScanWorkspace.DeviceHeaderIcon(device.DeviceType)));
             // Each tile's Id is the action it runs, the same name HandleShortcut dispatches.
             KillerFamily.Controls.CardTile Tile(string action, string glyph, string key, string keys, string _, bool enabled) =>
-                new(glyph, Loc(key), keys, () => ExecuteAction(action), false, enabled) { Id = action };
+                new(glyph, Loc(key), keys, () => ExecuteAction(action), false, enabled) { Id = action, Icon = action == "export-html" ? "code" : null };
             var groups = new List<List<KillerFamily.Controls.CardTile>>();
             if (grid != null)
                 groups.Add(
@@ -170,7 +170,7 @@ namespace KillerScan.Controls
                 new KillerFamily.Controls.CardTile("\uE9F9", Loc("Str_Export_Csv"), "Ctrl+E", ExportCsv, false,
                     _entry != null && VisibleGrid.Items.Count > 0) { Id = "Csv" },
                 new KillerFamily.Controls.CardTile("\uE943", Loc("Str_Export_Html"), "Ctrl+Shift+E", ExportHtml, false,
-                    _entry != null && VisibleGrid.Items.Count > 0) { Id = "Html" },
+                    _entry != null && VisibleGrid.Items.Count > 0) { Id = "Html", Icon = "code" },
             }));
             return card;
         }

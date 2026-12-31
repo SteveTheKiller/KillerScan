@@ -4,7 +4,10 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Media;
+using KillerFamily.Theming;
+using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
@@ -79,7 +82,14 @@ namespace KillerScan.Controls
             _heard.Add(one);
             one.MouseEnter += (_, _) => { _on.Add(one); _changed(); };
             one.MouseLeave += (_, _) => { _on.Remove(one); if (!Over) Down = false; _changed(); };
-            one.PreviewMouseLeftButtonDown += (_, e) => { Down = !OnButton(e.OriginalSource as DependencyObject); _changed(); };
+            void Press(object? on) { Down = !OnButton(on as DependencyObject); _changed(); }
+            // An app that drags its tabs handles the press, and the tab still goes down.
+#if NET48 || WINDOWS
+            one.AddHandler(UIElement.PreviewMouseLeftButtonDownEvent, new System.Windows.Input.MouseButtonEventHandler((_, e) => Press(e.OriginalSource)), true);
+#else
+            one.AddHandler(Avalonia.Input.InputElement.PointerPressedEvent, (_, e) => { if (e.GetCurrentPoint(one).Properties.IsLeftButtonPressed) Press(e.Source); },
+                Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+#endif
             one.PreviewMouseLeftButtonUp += (_, _) => { Down = false; _changed(); };
             one.LostMouseCapture += (_, _) => { Down = false; _changed(); };
         }
@@ -310,26 +320,46 @@ namespace KillerScan.Controls
         /// <summary>How far the piece is up now, in units: one whole pixel at the most, or as many as fit in one unit.</summary>
         internal static double Raised(FrameworkElement tab)
         {
-            if (tab.GetValue(UpProperty) is not double part || part <= 0) return 0;
-            double scale = VisualTreeHelper.GetDpi(tab).DpiScaleY;
-            return part * (scale > 0 ? Math.Max(1, Math.Floor(scale)) / scale : 1);
+            return tab.GetValue(UpProperty) is double part && part > 0 ? part * Highest(tab) : 0;
         }
 
-        /// <summary>The loose piece, up by <paramref name="up"/>, with the paper's edge where it was. Below its page a tab is drawn
-        /// upside down (<paramref name="flipped"/>), and the piece goes up on the screen all the same.</summary>
-        internal static void DrawLoose(DrawingContext dc, Point[] corners, double up, bool flipped, Brush? fill, Brush? rim)
+        private static double Highest(Visual on)
         {
+            double scale = VisualTreeHelper.GetDpi(on).DpiScaleY;
+            return scale > 0 ? Math.Max(1, Math.Floor(scale)) / scale : 1;
+        }
+
+        /// <summary>The loose piece, up by <paramref name="up"/>, with its raised edges. Below its page a tab is drawn
+        /// upside down (<paramref name="flipped"/>), and the piece goes up on the screen all the same.</summary>
+        internal static void DrawLoose(DrawingContext dc, FrameworkElement on, Point[] corners, double up, bool flipped, Brush? fill)
+        {
+            if (fill is null || corners.Length == 0) return;
             double away = flipped ? up : -up;
             Point[] piece = corners.Select(p => new Point(p.X, p.Y + away)).ToArray();
-            if (up > 0)
+            dc.DrawGeometry(fill, null, Shape(piece));
+            DrawEdges(dc, on, piece, fill, up / Highest(on), flipped);
+        }
+
+        /// <summary>Draws the edges of a raised piece with this fill: light at the top and the left, dark at the bottom and the right
+        /// (CutShape.Edges in MarkerStroke.cs).</summary>
+        internal static void DrawEdges(DrawingContext dc, FrameworkElement on, Point[] corners, Brush? fill, double strength = 1, bool flipped = false, bool openLeft = false, bool openRight = false)
+        {
+            if (strength <= 0) return;
+            var (light, dark) = CutShape.Strength(ColorContrast.Lightness(ColorContrast.Middle(fill)));
+            Color Part(Color color, double part) => Color.FromArgb((byte)Math.Round(255 * part * Math.Min(1, strength)), color.R, color.G, color.B);
+            DrawEdges(dc, on, corners, (Part(Colors.White, light), Part(Colors.Black, dark)), flipped, openLeft, openRight);
+        }
+
+        /// <summary>The same edges in these two colors.</summary>
+        internal static void DrawEdges(DrawingContext dc, FrameworkElement on, Point[] corners, (Color Light, Color Dark) colors, bool flipped = false, bool openLeft = false, bool openRight = false)
+        {
+            var bands = CutShape.Edges(corners.Select(p => (p.X, p.Y)).ToArray(), Hairline(on), on.FlowDirection == FlowDirection.RightToLeft, flipped, openLeft, openRight);
+            void Band((double X, double Y)[] band, Color color)
             {
-                (int one, int other) = flipped ? (0, 1) : (3, 2);
-                double under = flipped ? 0.5 : -0.5;   // a little of the edge lies under the piece, so nothing shows between the two
-                Geometry edge = Shape(new Point(piece[one].X, piece[one].Y + under), new Point(piece[other].X, piece[other].Y + under), corners[other], corners[one]);
-                if (fill is not null) dc.DrawGeometry(fill, null, edge);
-                if (rim is not null) dc.DrawGeometry(rim, null, edge);
+                if (band.Length > 0) dc.DrawGeometry(new SolidColorBrush(color), null, Shape(band.Select(p => new Point(p.X, p.Y)).ToArray()));
             }
-            if (fill is not null) dc.DrawGeometry(fill, null, Shape(piece));
+            Band(bands.Light, colors.Light);
+            Band(bands.Dark, colors.Dark);
         }
 
         /// <summary>Has what stands on the piece go with it, unless its app moves it in a way of its own.</summary>
@@ -451,6 +481,92 @@ namespace KillerScan.Controls
         {
             double scale = VisualTreeHelper.GetDpi(on).DpiScaleX;
             return scale > 0 ? Math.Max(1, Math.Round(scale)) / scale : 1;
+        }
+    }
+
+    /// <summary>
+    /// A pane is a raised piece, as a button is, and its open tab is part of it: light at the top and the left, dark at the bottom and
+    /// the right. Set Line on the pane's border in place of BorderBrush, to the key that BorderBrush had, and swap Line where the app
+    /// swapped BorderBrush. While it is the theme's PaneBorderBrush the border has the two edges, and any other brush, such as the ring
+    /// of the pane with the focus, is drawn as it is. 98SE and a Windows contrast theme (CutPaper) keep the line.
+    /// <para>The border is 1 thick. One without a Background lies over the pane, and what is under it shows through its edges.</para>
+    /// </summary>
+    public sealed class PaneEdge
+    {
+        private PaneEdge() { }
+
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty LineProperty = DependencyProperty.RegisterAttached(
+            "Line", typeof(Brush), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+#else
+        // XAML sets it, and there that takes a property that says its type.
+        public static readonly Avalonia.AttachedProperty<Avalonia.Media.IBrush?> LineProperty =
+            Avalonia.AvaloniaProperty.RegisterAttached<PaneEdge, Avalonia.StyledElement, Avalonia.Media.IBrush?>("Line");
+        static PaneEdge() => LineProperty.Changed.AddClassHandler<Avalonia.StyledElement>((on, _) => { if (on is FrameworkElement pane) Follow(pane); });
+#endif
+        public static Brush? GetLine(DependencyObject pane) => pane.GetValue(LineProperty) as Brush;
+        public static void SetLine(DependencyObject pane, Brush? value) => pane.SetValue(LineProperty, value);
+
+        // What the edges go by, besides the size.
+        private static readonly DependencyProperty PaperProperty = DependencyProperty.RegisterAttached("Paper", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+        private static readonly DependencyProperty FillProperty = DependencyProperty.RegisterAttached("Fill", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+        private static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
+        private static readonly DependencyProperty FollowsProperty = DependencyProperty.RegisterAttached("Follows", typeof(bool), typeof(PaneEdge), new PropertyMetadata(false));
+
+        private static void OnChanged(DependencyObject on, DependencyPropertyChangedEventArgs e) { if (on is FrameworkElement pane) Follow(pane); }
+
+        private static void Follow(FrameworkElement pane)
+        {
+            if (pane.GetValue(FollowsProperty) is not true)
+            {
+                pane.SetValue(FollowsProperty, true);
+                pane.SetResourceReference(PaperProperty, "CutPaper");
+                BindingOperations.SetBinding(pane, FillProperty, Own(Border.BackgroundProperty));
+                BindingOperations.SetBinding(pane, TurnProperty, Own(FrameworkElement.FlowDirectionProperty));
+                pane.SizeChanged += (_, _) => Show(pane);
+            }
+            Show(pane);
+        }
+
+        private static Binding Own(DependencyProperty property) => new() { Path = new PropertyPath(property), RelativeSource = RelativeSource.Self };
+
+        private static void Show(FrameworkElement pane)
+        {
+            Brush? line = GetLine(pane);
+            double wide = pane.ActualWidth, high = pane.ActualHeight, thick = CutTab.Hairline(pane);
+            bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
+            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
+        }
+
+        // One color up to the line between the two inner corners where the light meets the shade, and the other from there on.
+        private static Brush Edges(double wide, double high, double thick, bool mirrored, (Color Light, Color Dark) colors)
+        {
+            double across = high - 2 * thick, down = wide - 2 * thick, far = Math.Sqrt(across * across + down * down) * 20;
+            (across, down) = (mirrored ? -across / far : across / far, down / far);
+            var brush = new LinearGradientBrush
+            {
+                MappingMode = BrushMappingMode.Absolute,
+                StartPoint = GradientPoint.Px(wide / 2 - across, high / 2 - down), EndPoint = GradientPoint.Px(wide / 2 + across, high / 2 + down),
+            };
+            brush.GradientStops.Add(new GradientStop(colors.Light, 0));
+            brush.GradientStops.Add(new GradientStop(colors.Dark, 1));
+            brush.Freeze();
+            return brush;
+        }
+
+        /// <summary>Whether a pane or a tab whose outline has this brush is raised instead.</summary>
+        internal static bool Raises(FrameworkElement on, Brush? line) => line is not null && on.TryFindResource("CutPaper") is true
+            && on.TryFindResource("PaneBorderBrush") is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color);
+
+        /// <summary>The two colors of the edges on this fill, as strong as a button's. Artwork has no color of its own and counts as the pane under it.</summary>
+        internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill)
+        {
+            bool bare = fill is null or SolidColorBrush { Color.A: 0 };
+            Color face = ColorContrast.Middle(fill);
+            if (face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
+            var (light, dark) = CutShape.Strength(ColorContrast.Lightness(face));
+            return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))
+                : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark));
         }
     }
 }

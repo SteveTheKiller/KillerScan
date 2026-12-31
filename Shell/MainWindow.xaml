@@ -352,8 +352,10 @@
                      language needs it; short titles still size to their text and stay centered. -->
                 <StackPanel Grid.Row="0">
                     <DockPanel x:Name="HistorySidebarHeader" HorizontalAlignment="Center" Margin="8,0,8,6">
-                        <a11y:Glyph x:Name="SidebarSectionIcon" DockPanel.Dock="Left" Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="{DynamicResource ScanHeadingIconMargin}"
-                                   Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <kfc:CutIcon DockPanel.Dock="Left" Size="20" Margin="{DynamicResource ScanHeadingIconMargin}" VerticalAlignment="Center">
+                            <a11y:Glyph x:Name="SidebarSectionIcon" Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                       Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        </kfc:CutIcon>
                         <!-- Its text is set in Sidebar.cs alone. On Linux a text given here comes back with every language switch. -->
                         <TextBlock x:Name="SidebarHeading" theme:Marker.Enabled="True" TextAlignment="Center"
                                    Foreground="{DynamicResource PrimaryBrush}" FontFamily="{DynamicResource HeadingFont}"
@@ -371,7 +373,9 @@
                                 HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Loc_NewTitle}"/><Run Text=" (Ctrl+Alt+S)"/></TextBlock></Button.ToolTip>
                             <StackPanel Orientation="Horizontal">
-                                <a11y:Glyph Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center">
+                                    <a11y:Glyph Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center"/>
+                                </kfc:CutIcon>
                                 <TextBlock x:Name="NewLocationLabel" Text="{DynamicResource Str_Loc_NewTitle}" Margin="7,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
@@ -434,8 +438,9 @@
                         <DataTemplate>
                             <DockPanel>
                             <!-- What the row is: a scan, or a speed test with the rail's own icon. -->
-                            <a11y:Glyph DockPanel.Dock="Left" Text="{Binding RowGlyph}" FontFamily="Segoe MDL2 Assets" FontSize="13"
-                                        Width="13" Margin="0,3,8,0" VerticalAlignment="Top">
+                            <kfc:CutIcon DockPanel.Dock="Left" Size="20" Margin="0,0,8,0" VerticalAlignment="Top">
+                            <a11y:Glyph Text="{Binding RowGlyph}" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                        Width="13" Margin="0,3,0,0" VerticalAlignment="Top">
                                 <a11y:Glyph.Style>
                                     <Style TargetType="a11y:Glyph">
                                         <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
@@ -447,6 +452,7 @@
                                     </Style>
                                 </a11y:Glyph.Style>
                             </a11y:Glyph>
+                            </kfc:CutIcon>
                             <StackPanel>
                                 <!-- The saved date identifies the entry; the target is supporting detail. The date is
                                      drawn in Ideal mode at every app size, as it already was at any size but 100%:
@@ -590,8 +596,9 @@
                                         </Style>
                                     </a11y:Glyph.Style>
                                 </a11y:Glyph>
-                                <a11y:Glyph Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="14"
-                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <a11y:Glyph Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                </kfc:CutIcon>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Text="{Binding Detail}" FontSize="11" Opacity="0.7" TextTrimming="CharacterEllipsis">
@@ -676,7 +683,7 @@
                 </Button.ToolTip>
             </Button>
             <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
-                    Content="?" FontFamily="Consolas" FontSize="{DynamicResource RailTextGlyphSize}"
+                    Content="?" FontFamily="Consolas" FontSize="{DynamicResource RailTextGlyphSize}" kfc:CutIcon.Named="help"
                     Click="ShortcutHelp_Click" Margin="0,0,0,10"
                     ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
             <Button x:Name="LangButton" Style="{StaticResource RailButton}"
@@ -711,7 +718,7 @@
         <controls:PickerBorder x:Name="DevicesPane" Grid.Row="1" SnapsToDevicePixels="True" UseLayoutRounding="True"
                 Background="{DynamicResource ScanContentPaneBrush}"
                 controls:ThemeMotif.Part="Window" controls:ThemeMotif.BaseBrush="ScanContentPaneBrush"
-                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                controls:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                 CornerRadius="{DynamicResource PanelCornerRadius}">
             <Grid x:Name="TerminalLayout" WindowChrome.IsHitTestVisibleInChrome="True">
             </Grid>
@@ -788,8 +795,10 @@
                             MouseLeftButtonUp="NetworkFooter_Click"
                             ToolTip="{DynamicResource Str_TT_FooterNetwork}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <a11y:Glyph x:Name="NetworkFooterIcon" FontSize="13" FontFamily="Segoe MDL2 Assets"
-                                       Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                            <kfc:CutIcon Size="20" Margin="0,-2,5,-2" VerticalAlignment="Center">
+                                <a11y:Glyph x:Name="NetworkFooterIcon" FontSize="13" FontFamily="Segoe MDL2 Assets"
+                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,2" VerticalAlignment="Center"/>
+                            </kfc:CutIcon>
                             <TextBlock x:Name="NetworkFooter" FontSize="16" FontFamily="{DynamicResource FooterFont}" TextOptions.TextFormattingMode="Ideal"
                                        Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"/>
                             <!-- Adapter and link speed, each whole or not at all. No trimming: an

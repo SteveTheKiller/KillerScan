@@ -17,6 +17,8 @@ namespace KillerScan.Controls
             string filter = (FilterInput.Text ?? string.Empty).Trim().ToLowerInvariant();
             FilterToggleButton.SetResourceReference(Control.ForegroundProperty,
                 filter.Length > 0 ? "PrimaryBrush" : "TextBrush");
+            if (filter.Length > 0) FilterGlyph.SetResourceReference(KillerFamily.Controls.CutIcon.BodyProperty, "PrimaryBrush");
+            else FilterGlyph.ClearValue(KillerFamily.Controls.CutIcon.BodyProperty);
             FilterToggleButton.FontWeight = filter.Length > 0
                 ? System.Windows.FontWeights.Bold : System.Windows.FontWeights.Normal;
             if (filter.Length > 0) FilterBox.Visibility = System.Windows.Visibility.Visible;

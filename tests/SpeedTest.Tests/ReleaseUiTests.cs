@@ -127,8 +127,8 @@ internal static class ReleaseUiTests
     }
 
     // Every theme at the accent the theme menu lands on, then each accent on the themes that offer them. Scan is the
-    // window's primary button, so its fill is the primary style's gradient everywhere but 98SE
-    // and Light, which are flat, and Trash Polka, where it is an outline.
+    // window's primary button, so its fill is the primary style's gradient everywhere but 98SE,
+    // which is flat, and Trash Polka, where it is an outline.
     private static void Themes()
     {
         int states = 0, expected = 0;
@@ -137,8 +137,6 @@ internal static class ReleaseUiTests
         {
             states++;
             if (theme == Theme.SE98) CheckClassicCaption();
-            else if (theme == Theme.Light)
-                Require(scan.Background is SolidColorBrush fill && fill.Color == ((SolidColorBrush)_window.FindResource("MarkerBrush")).Color, state + ": Scan is filled with the flat ink.");
             else if (theme == Theme.TrashPolka)
                 Require(scan.Background is SolidColorBrush { Color.A: 0 } && scan.FindResource("PrimaryButtonEdgeBrush") is SolidColorBrush edge
                     && edge.Color == ((SolidColorBrush)_window.FindResource("PrimaryBrush")).Color, state + ": Scan is an outline in the accent over the ink.");
@@ -186,7 +184,8 @@ internal static class ReleaseUiTests
         {
             DependencyObject at = (DependencyObject)_window.FindName(name);
             while (at is not System.Windows.Controls.ContentPresenter) at = System.Windows.Media.VisualTreeHelper.GetParent(at);
-            var glyph = (UIElement)at;
+            // The content lies in the button's CutIcon, and that is what is hidden.
+            var glyph = System.Windows.Media.VisualTreeHelper.GetParent(at) as KillerFamily.Controls.CutIcon ?? (UIElement)at;
             while (at is not System.Windows.Controls.Button) at = System.Windows.Media.VisualTreeHelper.GetParent(at);
             Require((glyph.Opacity == 0 || !glyph.IsVisible) &&AppDoors.Descendants(at).OfType<KillerScan.Controls.RetroCaptionFace>().Any(face => face.IsVisible),
                 "98SE draws Windows 98's mark in place of the modern " + name + ".");
@@ -448,9 +447,11 @@ internal static class ReleaseUiTests
             Require(CopyGestures(tiles["Copy"]).SequenceEqual(new[] { "Ctrl+C", "Ctrl+Shift+C", "Ctrl+Alt+C" }),
                 "The Copy tile offers the IP address, MAC address and hostname with their shortcuts.");
             var trust = AppDoors.CardTiles(card).First(t => t.Tile.Id == "Trust").Tile;
-            string Light() => ((System.Windows.Media.SolidColorBrush)trust.GlyphColor!).Color.ToString();
+            // 98SE colors the font's dot, and every other theme has a dot of each color.
             bool approved = trust.Checked == true;
-            Require(Light() == (approved ? "#FF3FA95F" : "#FFFFD600"), "The Approved tile's dot is yellow until approval and green after: " + Light() + ".");
+            Require(trust.Icon == (approved ? "dot-green" : "dot-yellow"), "The Approved tile's dot is yellow until approval and green after: " + trust.Icon + ".");
+            string? light = (trust.GlyphColor as System.Windows.Media.SolidColorBrush)?.Color.ToString();
+            Require(light == (Application.Current.TryFindResource("CutPaper") is true ? null : approved ? "#FF3FA95F" : "#FFFFD600"), "98SE's dot has that color too: " + light + ".");
             AppDoors.Close(card);
             foreach (var (scale, suffix) in new[] { (1.0, ""), (1.25, "-125"), (1.1, "-110") })
             {
@@ -548,7 +549,11 @@ internal static class ReleaseUiTests
         var node = canvas.Children.OfType<TopologyNode>().First(n => n.Tag is NetworkDevice);
         AppDoors.Focus(node);
         Require(AppDoors.Key(_window, Key.Space) && node.Selected, "Space selects the focused topology card.");
-        Require(ReferenceEquals(node.StripBrush, Application.Current.FindResource("PrimaryBrush")), "A selected topology card's bottom strip is the accent.");
+        // On cut paper the fill shows the choice, and the strip keeps the type's color.
+        Require(Application.Current.TryFindResource("CutPaper") is true
+                ? ReferenceEquals(node.Fill, Application.Current.FindResource("SelectionBg"))
+                : ReferenceEquals(node.StripBrush, Application.Current.FindResource("PrimaryBrush")),
+            "A selected topology card has the selection's fill, or the accent for its bottom strip in 98SE.");
         Save(RealAppHost.Capture(_window), "TopologySelected");
         AppDoors.Tab(_window, "scan");
     }

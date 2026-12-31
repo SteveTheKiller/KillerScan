@@ -369,9 +369,10 @@ internal static partial class HistoryUiTests
         Require(metadata.Text.Length == 0 && grid.Items.Count == 0 && !CardMenuTestHelpers.Actions(menu)["export"].IsEnabled, "Empty history clears stale context and export availability.");
         CheckCatalog(window, app);
         ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Visible;
-        Call(window, "ApplyShortcutView", false, false, false);
+        object first = Activator.CreateInstance(typeof(MainWindow).GetNestedType("KbLayer", BindingFlags.NonPublic)!)!;
+        Call(window, "ApplyShortcutView", false, false, false, first);
         Save(Render(root, 1200, 780), Path.Combine(output, "Shortcut-list.png"));
-        Call(window, "ApplyShortcutView", true, false, false);
+        Call(window, "ApplyShortcutView", true, false, false, first);
         Save(Render(root, 1200, 780), Path.Combine(output, "Shortcut-map.png"));
         ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Collapsed;
         CheckServices(assembly);
@@ -393,7 +394,7 @@ internal static partial class HistoryUiTests
         var headingGroup = (Panel)window.FindName("HistorySidebarHeader");
         Require(Math.Abs(headingGroup.TranslatePoint(new Point(), sidebarParent).X + headingGroup.ActualWidth / 2 - sidebarParent.ActualWidth / 2) < 1,
             "The glyph and heading are centered together across the sidebar.");
-        Require(headingGroup.Children[0] is TextBlock glyph && glyph.Text == (string)((Button)window.FindName("HistoryButton")).Content,
+        Require(headingGroup.Children[0] is KillerFamily.Controls.CutIcon { Child: TextBlock glyph } && glyph.Text == (string)((Button)window.FindName("HistoryButton")).Content,
             "The centered heading has the existing history glyph immediately to its left.");
         foreach (string locale in Enum.GetNames(localeType))
         {
@@ -779,7 +780,8 @@ internal static partial class HistoryUiTests
                 mouse ? "Keyboard map leaves the mouse gesture off the keys: " + gesture : "Keyboard map recognizes " + gesture);
             Require(app.FindResource(key) is string text && text.Length > 0, "Shortcut description resolves: " + key);
         }
-        Call(window, "BuildShortcutRows"); Call(window, "BuildKeyboardMap");
+        Call(window, "BuildShortcutRows");
+        Call(window, "BuildKeyboardMap", Activator.CreateInstance(typeof(MainWindow).GetNestedType("KbLayer", BindingFlags.NonPublic)!)!);
         // A floor against an accidentally truncated catalog. The Profiles and toolbar-style rows left
         // with those features on 2026-10-26, so it sits below the count from before then.
         Require(rows.Length >= 60, "The list and map include the added contextual shortcuts: " + rows.Length + ".");

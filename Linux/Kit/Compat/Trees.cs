@@ -26,16 +26,19 @@ public sealed class Cursor : Avalonia.Input.Cursor
 
 public sealed record TemplateBindingExtension(AvaloniaProperty Property);
 /// <summary>A template built in code from a small tree of elements.</summary>
-public sealed class FrameworkElementFactory(Type type)
+public sealed class FrameworkElementFactory
 {
+    private const System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes Made = System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicParameterlessConstructor;
+    // A native build keeps the constructor of a type that is named here, so a template can hold the kit's own controls too.
+    [System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(Made)] private readonly Type _type;
+    public FrameworkElementFactory([System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(Made)] Type type) => _type = type;
     private readonly List<(AvaloniaProperty Property, object? Value)> _values = [];
     private readonly List<FrameworkElementFactory> _children = [];
     public void SetValue(AvaloniaProperty property, object? value) => _values.Add((property, value));
     public void AppendChild(FrameworkElementFactory child) => _children.Add(child);
     internal Avalonia.Controls.Control Build()
     {
-        Avalonia.Controls.Control made = type == typeof(Border) ? new Border() : type == typeof(Grid) ? new Grid() : type == typeof(TextBlock) ? new TextBlock()
-            : type == typeof(ContentPresenter) ? new ContentPresenter() : throw new NotSupportedException(type.Name);
+        var made = (Avalonia.Controls.Control)Activator.CreateInstance(_type)!;
         // WPF's presenter finds its templated parent's content by itself.
         if (made is ContentPresenter presenter)
         {

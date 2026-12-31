@@ -50,6 +50,8 @@ namespace KillerFamily.Controls
     {
         /// <summary>An icon the kit draws in the glyph's place, as on a tile (CardTile.Drawing).</summary>
         public IconDrawing Drawing { get; init; }
+        /// <summary>The Killer icon's name, as on a tile (CardTile.Icon).</summary>
+        public string? Icon { get; init; }
     }
 
     /// <summary>The icons that Segoe MDL2 Assets doesn't have and the kit draws itself (DrawnIcon).</summary>
@@ -175,6 +177,8 @@ namespace KillerFamily.Controls
         public bool KeepsOpen { get; init; }
         public Brush? GlyphColor { get; init; }
         public IconDrawing Drawing { get; init; }
+        /// <summary>The Killer icon's name (CutIcon.cs), where the glyph's code means something else. 98SE shows the glyph.</summary>
+        public string? Icon { get; init; }
         /// <summary>The tile's stable name for a customized card (CardEdit). Defaults to the glyph, plus "~" when
         /// mirrored, which is unique on a card because two tiles never share a glyph unless one is mirrored.</summary>
         public string? Id { get; init; }
@@ -187,8 +191,10 @@ namespace KillerFamily.Controls
     /// card tile set CardTile.Drawing. In XAML use DrawnIconHolder. As a menu row's icon, put one in MenuItem.Icon: it has the color of the text around it
     /// until BorderBrush says another.
     /// </summary>
-    public sealed class DrawnIcon : BorderBase
+    public sealed class DrawnIcon : BorderBase, INamedIcon
     {
+        string? INamedIcon.IconName => _drawing == IconDrawing.None ? null : _drawing.ToString();
+
         private readonly IconDrawing _drawing;
         private (double X, double Y, double Unit) _drawn;
 
@@ -793,8 +799,10 @@ namespace KillerFamily.Controls
     /// A DrawnIcon that can be written in XAML: &lt;kit:DrawnIconHolder Drawing="EyeOff" Size="14"/&gt;. It has the color of the
     /// text around it, and no margin or alignment of its own, so a style can give it the place of the glyphs beside it.
     /// </summary>
-    public sealed class DrawnIconHolder : Decorator
+    public sealed class DrawnIconHolder : Decorator, INamedIcon
     {
+        string? INamedIcon.IconName => Drawing == IconDrawing.None ? null : Drawing.ToString();
+
         public static readonly DependencyProperty DrawingProperty = DependencyProperty.Register(
             nameof(Drawing), typeof(IconDrawing), typeof(DrawnIconHolder), new PropertyMetadata(IconDrawing.None, (on, _) => ((DrawnIconHolder)on).Fill()));
 
@@ -958,8 +966,9 @@ namespace KillerFamily.Controls
             return clip;
         }
 
-        /// <summary>A header icon: an MDL2 glyph in a 32px box, in the color behind <paramref name="brushKey"/>.</summary>
-        public static FrameworkElement HeaderGlyph(string glyph, string brushKey)
+        /// <summary>A header icon in a 32px box: the Killer icon of that code or name, or the glyph in the color behind
+        /// <paramref name="brushKey"/>.</summary>
+        public static FrameworkElement HeaderGlyph(string glyph, string brushKey, string? icon = null)
         {
             var mark = new TextBlock
             {
@@ -968,7 +977,7 @@ namespace KillerFamily.Controls
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
             };
             mark.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
-            return mark;
+            return new CutIcon { Size = 24, Icon = icon, Child = mark, MinWidth = 32, MinHeight = 32 };
         }
 
         /// <summary>
@@ -1023,6 +1032,7 @@ namespace KillerFamily.Controls
                 var run = a.Run;
                 b.Click += (_, _) => { Close(b); run(); };
                 if (a.Drawing != IconDrawing.None) ShowDrawing(b, a.Drawing);
+                if (a.Icon is not null) CutIcon.SetNamed(b, a.Icon);
                 grid.Children.Add(b);
             }
             // No inset: with the card's 7px padding and border, a tile's hover sits 8px from the edge (family rule).
@@ -1269,6 +1279,7 @@ namespace KillerFamily.Controls
             var gridHost = new Border();
             root.Children.Add(gridHost);
             var pencil = SmallButton("", edit.EditTip);
+            CutIcon.SetNamed(pencil, "customize");   // a tile's own pencil is for editing what the card is about
             // Top right, on the side the drawer slides out from.
             pencil.HorizontalAlignment = HorizontalAlignment.Right;
             pencil.VerticalAlignment = VerticalAlignment.Top;
@@ -2050,7 +2061,12 @@ namespace KillerFamily.Controls
             var content = new FrameworkElementFactory(typeof(ContentPresenter));
             content.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
             content.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
-            bd.AppendChild(content);
+            var icon = new FrameworkElementFactory(typeof(CutIcon));
+            icon.SetValue(CutIcon.SizeProperty, 20.0);
+            icon.SetValue(CutIcon.SourceProperty, new TemplateBindingExtension(ContentControl.ContentProperty));
+            icon.SetValue(CutIcon.IconProperty, new TemplateBindingExtension(CutIcon.NamedProperty));
+            icon.AppendChild(content);
+            bd.AppendChild(icon);
             var b = new Button
             {
                 Content = glyph, ToolTip = tip, Width = 22, Height = 22, Padding = new Thickness(0), FontSize = 11,
@@ -2293,9 +2309,11 @@ namespace KillerFamily.Controls
                     {
                         // A tile that is on has the selection's color, and its glyph the words' color.
                         if (on && button.TryFindResource("CutPaper") is true) return;
+                        CutIcon.SetTone(button, glyphColor);
                         if (button.Template?.FindName("Glyph", button) is TextBlock g) g.Foreground = glyphColor;
                     };
                 if (tile.Drawing != IconDrawing.None) ShowDrawing(button, tile.Drawing);
+                if (tile.Icon is not null) CutIcon.SetNamed(button, tile.Icon);
                 if (tile.Flyout is not null || tile.FlyoutTiles is not null)
                 {
                     ContextMenu? flyout = null;
@@ -2348,7 +2366,13 @@ namespace KillerFamily.Controls
 
         // The drawing stands in the glyph's place in the tile, and takes whatever color the glyph has at the time: the theme's,
         // the one under the pointer, a checked tile's or the tile's own.
-        private static void ShowDrawing(Button button, IconDrawing drawing) => button.Loaded += (_, _) =>
+        private static void ShowDrawing(Button button, IconDrawing drawing)
+        {
+            CutIcon.SetNamed(button, drawing.ToString());
+            button.Loaded += (_, _) => PutDrawing(button, drawing);
+        }
+
+        private static void PutDrawing(Button button, IconDrawing drawing)
         {
             if (button.Template?.FindName("Glyph", button) is not TextBlock glyph || VisualTreeHelper.GetParent(glyph) is not Panel place
                 || place.Children.OfType<DrawnIcon>().Any()) return;
@@ -2356,7 +2380,7 @@ namespace KillerFamily.Controls
             icon.SetBinding(Border.BorderBrushProperty, new Binding(nameof(TextBlock.Foreground)) { Source = glyph });
             place.Children.Insert(place.Children.IndexOf(glyph), icon);
             glyph.Visibility = Visibility.Collapsed;
-        };
+        }
 
         // An on/off tile is filled with the selected-row color while it is on (the template paints its Background).
         // Most themes make that color a faint wash, so the glyph and caption keep their colors. A theme that makes

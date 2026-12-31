@@ -71,7 +71,7 @@ namespace KillerScan.Controls
             if (key != null && shown > 1)
                 tiles.Add(new CardTile("", Loc("Str_ColCard_Hide"), null, () => SetColumnShown(column!, false)) { Id = "HideColumn", Drawing = IconDrawing.EyeOff });
             if (key != null && WidthChanged(key))
-                tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth" });
+                tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth", Icon = "size-reset" });
             if (LayoutChanged())
                 tiles.Add(new CardTile("\uE777", Loc("Str_ColCard_ResetAll"), null, ResetColumns) { Id = "ResetColumns" });
             var rows = map.Values.OrderBy(c => c.DisplayIndex).Select(c =>

@@ -88,8 +88,9 @@ namespace KillerScan.Shell
             UpdateWorkspaceNavigation();
         }
 
-        // The icon at a tab's start and the gap after it. The name stays clear of both.
-        private const double TabIconRoom = 20;
+        // The icon at a tab's start and the gap after it. The name stays clear of both. A Killer icon has some of the gap
+        // in its own 20, so all five German names still fit a title bar of 1920.
+        private static double TabIconRoom => Controls.MenuGlyph.Outlined ? 22 : 20;
 
         /// <summary>How wide a tab must be to show the longest of the names in the current language. All tabs are one width.</summary>
         private double WidestTabName()
@@ -162,12 +163,20 @@ namespace KillerScan.Shell
             name.Children.Add(label);
             // Icon at the tab's left edge, title centred in the whole tab.
             var content = new Grid { VerticalAlignment = VerticalAlignment.Center };
-            content.Children.Add(new Glyph
+            // The Killer icon is higher than the title and reaches into the tab's padding, so a tab stays as high as before.
+            content.Children.Add(new KillerFamily.Controls.CutIcon
             {
-                Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
-                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
+                Size = 20, Margin = new Thickness(0, -3, 0, -3),
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
+                Child = new Glyph
+                {
+                    Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Margin = new Thickness(0, 3, 0, 3),
+                    VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
+                }
             });
             content.Children.Add(name);
+            // The next theme's icon can leave the name less room.
+            Services.ThemeManager.ThemeChanged += () => PlaceTabName(content, name, title);
             content.SizeChanged += (_, _) => PlaceTabName(content, name, title);
             // Another language or theme gives the name another length, and every tab is as wide as the longest needs.
             title.SizeChanged += (_, _) => { PlaceTabName(content, name, title); FitTabBand(); QueueTitleTabs(); };

@@ -140,8 +140,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
                             <Setter TargetName="border" Property="Tint" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
-                            <Setter TargetName="border" Property="Lifted" Value="True"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>                            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
                         </Trigger>
                         <!-- 98SE: the letters are measured as the window's are and the padding is around them as on the gray
                              button beside it, so both words stand on the same line (tests/ButtonText). A window measures them
@@ -331,7 +330,7 @@
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             kui:ThemeMotif.Part="Chrome" kui:ThemeMotif.BaseBrush="ChipFaceBrush"/>
                     <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </Border>
                     <!-- Bar-button edge: a chip on a Win98 bar is FLAT at rest, raises a 1px
                          white/#808080 edge on hover and sinks it on press, like Explorer's toolbar.
@@ -492,7 +491,7 @@
                     <kui:CutFace x:Name="tint" IsHitTestVisible="False" Visibility="Collapsed" CutFill="Transparent"
                             CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource ToggleOnHoverTintBrush}"/>
                     <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </Border>
                     <Border x:Name="rbLight" IsHitTestVisible="False"
                             BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
@@ -965,7 +964,7 @@
                 <ControlTemplate TargetType="CalendarButton">
                     <Grid>
                     <kui:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/></Trigger>
@@ -997,7 +996,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource ControlCornerRadius}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/><Setter TargetName="Bd" Property="Lifted" Value="True"/><Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/></Trigger>
@@ -1133,8 +1132,10 @@
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="Transparent">
-                                            <TextBlock x:Name="glyph" Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="12"
-                                                       Foreground="{DynamicResource DimTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <input:CutIcon Size="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock x:Name="glyph" Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                                           Foreground="{DynamicResource DimTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </input:CutIcon>
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="glyph" Property="Foreground" Value="{DynamicResource PrimaryBrush}"/></Trigger>
@@ -1210,7 +1211,7 @@
                                         <Border BorderBrush="{DynamicResource FrameOuterDarkBrush}" BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
                                         <Border Margin="1" BorderBrush="{DynamicResource FrameOuterLightBrush}" BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
                                         <Border Margin="1" BorderBrush="{DynamicResource FrameInnerDarkBrush}" BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                                     </Grid>
                                 </ControlTemplate>
                             </RepeatButton.Template>
@@ -1232,7 +1233,7 @@
                                         <Border BorderBrush="{DynamicResource FrameOuterDarkBrush}" BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
                                         <Border Margin="1" BorderBrush="{DynamicResource FrameOuterLightBrush}" BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
                                         <Border Margin="1" BorderBrush="{DynamicResource FrameInnerDarkBrush}" BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                                     </Grid>
                                 </ControlTemplate>
                             </RepeatButton.Template>
@@ -1509,7 +1510,7 @@
                         <Grid>
                         <Grid Margin="{TemplateBinding Padding}">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="{DynamicResource MenuIconColumn}"/>
                                 <!-- Header and Gesture are Auto + SharedSizeGroup, not Header="*", so the
                                      shortcut text starts at the SAME x-offset in every sibling row (a real
                                      column) instead of hugging the right edge of whichever row is widest. -->
@@ -1529,15 +1530,22 @@
                                  The icon font is set HERE so a bare glyph string (Icon="&#xE74D;")
                                  draws too: without it the string took the menu's text font, which has
                                  no such glyph, and the gutter stayed empty (KillerNotes 1.7.0 lab
-                                 check). An icon element with its own font keeps that font. -->
-                            <ContentPresenter x:Name="IconPresenter" Grid.Column="0" ContentSource="Icon"
-                                              TextElement.FontFamily="Segoe MDL2 Assets" TextElement.FontSize="12"
-                                              VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                 check). An icon element with its own font keeps that font.
+                                 The Killer icon of that code takes its place at 20 (CutIcon.cs), and gives a row
+                                 without one the same height. A picture the app puts here stays as it is. -->
+                            <input:CutIcon Grid.Column="0" Size="20" KeepsRoom="True" Source="{TemplateBinding Icon}"
+                                           Icon="{TemplateBinding input:CutIcon.Named}"
+                                           Body="{TemplateBinding input:CutIcon.Tone}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Left">
+                                <ContentPresenter x:Name="IconPresenter" ContentSource="Icon"
+                                                  TextElement.FontFamily="Segoe MDL2 Assets" TextElement.FontSize="12"
+                                                  VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                            </input:CutIcon>
                             <!-- check glyph for checkable items (e.g. OCR language multi-select) -->
                             <TextBlock x:Name="Check" Grid.Column="0" Text="&#xE73E;"
                                        FontFamily="Segoe MDL2 Assets" FontSize="11"
                                        Foreground="{DynamicResource PrimaryBrush}"
-                                       VerticalAlignment="Center" HorizontalAlignment="Left"
+                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="{DynamicResource MenuCheckMargin}"
                                        Visibility="Collapsed"/>
                             <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center"/>
                             <TextBlock x:Name="Gesture" Grid.Column="3" Text="{TemplateBinding InputGestureText}"
@@ -2060,8 +2068,14 @@
                         <StackPanel HorizontalAlignment="Center" Margin="{TemplateBinding Padding}">
                             <!-- The glyph in the accent: the strip is the card's one splash of color,
                                  and the caption under it stays the plain text color. -->
-                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Content}" FontFamily="Segoe MDL2 Assets" FontSize="16"
-                                       HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
+                            <input:CutIcon Size="20" KeepsRoom="True" HorizontalAlignment="Center"
+                                           Icon="{TemplateBinding input:CutIcon.Named}"
+                                           Body="{TemplateBinding input:CutIcon.Tone}">
+                                <Grid VerticalAlignment="Center">
+                                    <TextBlock x:Name="Glyph" Text="{TemplateBinding Content}" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                                               HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
+                                </Grid>
+                            </input:CutIcon>
                             <TextBlock x:Name="Caption" Text="{TemplateBinding Tag}" FontSize="11" Margin="0,5,0,0"
                                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource CardCaptionWidth}"/>
@@ -2203,7 +2217,7 @@
                 <ControlTemplate TargetType="RadioButton">
                     <kui:CutFace x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
                             CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -2263,7 +2277,7 @@
                     <kui:CutFace x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1"
                             CutFill="{DynamicResource QuietFaceBrush}" NoLine="True"
                             CornerRadius="{DynamicResource SmallCornerRadius}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -2460,7 +2474,7 @@
                              content over it. -->
                         <kui:RetroCaptionFace x:Name="face" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
                                               Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{DynamicResource CaptionHoverBrush}"/><Setter Property="Foreground" Value="{DynamicResource CaptionHoverTextBrush}"/></Trigger>
@@ -2546,7 +2560,7 @@
                             <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}" CutFill="{DynamicResource QuietFaceBrush}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
                             <kui:RetroCaptionFace x:Name="face" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
                                                   Visibility="{DynamicResource CaptionDrawnGlyphVisibility}"/>
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -2584,7 +2598,7 @@
                         <!-- What can be clicked is the whole box, right into the window's corner. -->
                         <kui:CutFace x:Name="Bd" InCorner="True" Background="{DynamicResource CaptionButtonBrush}" Visibility="{DynamicResource CaptionFontGlyphVisibility}"/>
                         <Grid Visibility="{DynamicResource CaptionFontGlyphVisibility}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                         </Grid>
                         <!-- 98SE's button with its pixel X. -->
                         <kui:RetroCaptionFace x:Name="face" IsClose="True" Background="{Binding Background, ElementName=Bd}" BorderBrush="{TemplateBinding Foreground}"
@@ -2763,8 +2777,9 @@
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
-        <Setter Property="Width" Value="20"/>
-        <Setter Property="Height" Value="20"/>
+        <!-- 20 in 98SE. Elsewhere the icon alone has 20, and the cut piece behind it needs to show. -->
+        <Setter Property="Width" Value="{DynamicResource SmallGlyphButtonSize}"/>
+        <Setter Property="Height" Value="{DynamicResource SmallGlyphButtonSize}"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
         <Setter Property="FontSize" Value="16"/>
@@ -2778,7 +2793,15 @@
                             <kui:CutFace x:Name="glyphFace" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
                             <!-- Light/Yellow: the active or hovered glyph shows the yellow accent with the wordmark's
                                  dark halo behind it, so it reads on white. WordmarkAccentShadowOpacity is 0 on every
-                                 other theme, which leaves both extra layers invisible. -->
+                                 other theme, which leaves both extra layers invisible. The Killer icon (CutIcon.cs)
+                                 stands in for both, and has the whole button: centered itself, it would move 98SE's glyph by
+                                 a pixel. -->
+                            <input:CutIcon Source="{TemplateBinding Content}"
+                                           Size="{TemplateBinding input:CutIcon.Edge}"
+                                           Icon="{TemplateBinding input:CutIcon.Named}"
+                                           Body="{TemplateBinding input:CutIcon.Tone}"
+                                           Arrows="{TemplateBinding input:CutIcon.Chevron}">
+                            <Grid>
                             <TextBlock kl:GlyphInk.Center="True" Text="{TemplateBinding Content}"
                                        FontFamily="{TemplateBinding FontFamily}"
                                        FontSize="{TemplateBinding FontSize}"
@@ -2799,6 +2822,8 @@
                                 </TextBlock.Style>
                             </TextBlock>
                             <TextBlock kl:GlyphInk.Center="True" Text="{TemplateBinding Content}" FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource AccentLogo}" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" Value="on"><Setter Property="Visibility" Value="Visible"/></DataTrigger><DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+                            </Grid>
+                            </input:CutIcon>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -2840,23 +2865,27 @@
         </Setter>
     </Style>
 
-    <!-- The sidebar icon rail's button: a 20px glyph in a 28px button, on a rail of 32. These are Medium's sizes, and
-         Shell/RailSizes.cs puts Small's and Large's over them. For a text glyph override FontFamily, and FontSize with
-         RailTextGlyphSize: the "?" is 22 in Consolas. -->
+    <!-- The sidebar icon rail's button: a 24px icon in a 28px button, on a rail of 32. These are Medium's sizes, and
+         Shell/RailSizes.cs puts Small's and Large's over them. RailGlyphSize is the size of the font's icons, which 98SE has.
+         For a text glyph override FontFamily, and FontSize with RailTextGlyphSize: the "?" is 22 in Consolas. It names its icon
+         with CutIcon.Named="help". -->
     <sys:Double x:Key="RailButtonSize">28</sys:Double>
+    <sys:Double x:Key="RailIconSize">24</sys:Double>
     <sys:Double x:Key="RailGlyphSize">20</sys:Double>
     <sys:Double x:Key="RailTextGlyphSize">22</sys:Double>
     <Style x:Key="RailButton" TargetType="Button" BasedOn="{StaticResource SmallGlyphButton}">
         <Setter Property="Width" Value="{DynamicResource RailButtonSize}"/>
         <Setter Property="Height" Value="{DynamicResource RailButtonSize}"/>
         <Setter Property="FontSize" Value="{DynamicResource RailGlyphSize}"/>
+        <Setter Property="input:CutIcon.Edge" Value="{DynamicResource RailIconSize}"/>
+        <Setter Property="input:CutIcon.Chevron" Value="True"/>
     </Style>
 
     <!-- View-mode toggles (results pane list / icons / details). Tag="on" marks the active one,
          the same convention the folder picker's own strip uses. -->
     <Style x:Key="ViewToggleBtn" TargetType="Button">
         <Setter Property="Width" Value="26"/>
-        <Setter Property="Height" Value="24"/>
+        <Setter Property="Height" Value="{DynamicResource ViewButtonHeight}"/>
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
@@ -2867,7 +2896,7 @@
                     <Grid>
                         <kui:CutFace x:Name="bg" Background="{DynamicResource SortButtonBrush}"
                                 CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                         <!-- Toolbar button edge: a Win98 toolbar button is FLAT at rest, raises a
                              1px white/#808080 edge on hover and sinks it on press. The rest and
                              hover thicknesses are theme tokens that are 0 on every ordinary theme,
@@ -3622,7 +3651,7 @@
     <Style x:Key="PickerViewBtn" TargetType="Button">
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <Setter Property="Width" Value="26"/>
-        <Setter Property="Height" Value="22"/>
+        <Setter Property="Height" Value="{DynamicResource PickerButtonHeight}"/>
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
@@ -3633,7 +3662,7 @@
                     <Grid>
                         <kui:CutFace x:Name="bg" Background="{DynamicResource SortButtonBrush}"
                                 CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                         <!-- Toolbar button edge: a Win98 toolbar button is FLAT at rest, raises a
                              1px white/#808080 edge on hover and sinks it on press. The rest and
                              hover thicknesses are theme tokens that are 0 on every ordinary theme,
@@ -3956,7 +3985,7 @@
                             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
                             CutFill="{DynamicResource QuietFaceBrush}" NoLine="True"
                             Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </kui:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -4022,7 +4051,7 @@
                         <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}"/>
                         <Border x:Name="bTopLeft" IsHitTestVisible="False" BorderThickness="0"/>
                         <Border x:Name="bBotRight" IsHitTestVisible="False" BorderThickness="0"/>
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <input:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></input:CutIcon>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -4185,7 +4214,10 @@
                     <Grid>
                     <kui:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                             CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                    <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                    <input:CutIcon Size="20" Source="{TemplateBinding Content}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"
+                                   Icon="{TemplateBinding input:CutIcon.Named}" Body="{TemplateBinding input:CutIcon.Tone}">
+                        <ContentPresenter/>
+                    </input:CutIcon>
                     <!-- 98SE raises a toolbar button's edge under the pointer and sinks it on press. 0 on every
                          other theme. -->
                     <Border x:Name="tbLight" IsHitTestVisible="False"

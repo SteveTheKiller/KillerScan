@@ -41,6 +41,7 @@ internal static class InkTheme
         SecondaryButton.Finish(theme);
         DangerButton.Finish(theme);
         CutButtons.Finish(theme, classic);
+        CutButtons.IconRoom(theme, classic);
         // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
         theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;
     }
@@ -198,6 +199,16 @@ internal static class CutButtons
     private static readonly string[] Surfaces =
         { "BackgroundBrush", "TitleBarBrush", "FooterBackgroundBrush", "SurfaceBrush", "PaneBrush", "ContentPaneBrush", "MenuBackgroundBrush" };
 
+    /// <summary>The room the Killer icons (CutIcon.cs) need in the kit's own places. 98SE keeps the sizes for its smaller ones.</summary>
+    internal static void IconRoom(ResourceDictionary theme, bool classic)
+    {
+        theme["MenuIconColumn"] = new GridLength(classic ? 16 : 28);   // 20, and the gap up to the words
+        theme["MenuCheckMargin"] = new Thickness(classic ? 0 : 4.5, 0, 0, 0);   // in the middle under the icons
+        theme["SmallGlyphButtonSize"] = classic ? 20.0 : 26.0;
+        theme["ViewButtonHeight"] = classic ? 24.0 : 26.0;
+        theme["PickerButtonHeight"] = classic ? 22.0 : 26.0;
+    }
+
     /// <summary>Run on a theme once all of its buttons are in place.</summary>
     internal static void Finish(ResourceDictionary theme, bool classic)
     {
@@ -226,9 +237,6 @@ internal static class CutButtons
         Same("TitleHoverTextBrush", "OutlineHoverTextBrush");
         Same("TitlePressedTextBrush", "SelectionFg");
         if (classic || theme["TextBrush"] is not SolidColorBrush { Color: var text }) return;
-
-        // The paper's edge under a button that is up: darker than the button on Light, lighter in the dark themes.
-        theme["CutEdgeBrush"] = Frozen(theme["MarkerBrush"] is SolidColorBrush ? Color.FromArgb(0x78, 0, 0, 0) : Color.FromArgb(0x66, 255, 255, 255));
 
         Color[] under = Surfaces.SelectMany(key => Opaque(theme.Contains(key) ? theme[key] : null)).ToArray();
         if (under.Length == 0) return;

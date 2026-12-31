@@ -56,10 +56,14 @@ namespace KillerFamily.Controls
 
             var picker = new Button
             {
-                Content = new TextBlock
+                Content = new KillerFamily.Controls.CutIcon
                 {
-                    Text = ((char)0xE790).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 13,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                    Size = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                    Child = new TextBlock
+                    {
+                        Text = ((char)0xE790).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 13,
+                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                    },
                 },
                 Width = 24, Height = 24, Padding = new Thickness(0), Margin = new Thickness(1, 0, 0, 0),
                 HorizontalContentAlignment = HorizontalAlignment.Center, ToolTip = PickerName,

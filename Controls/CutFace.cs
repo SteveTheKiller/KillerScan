@@ -7,6 +7,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using KillerFamily.Theming;
 #if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
 #else
@@ -29,18 +30,21 @@ namespace KillerScan.Controls
     /// <para>Buttons that belong together, such as the two halves of a split button, stand in one panel and carry the same
     /// <see cref="SplitProperty"/> name. They are cut as one piece with a slanted slit of even width between them. When one of them is
     /// hidden, what is left is a whole piece again.</para>
-    /// <para><see cref="Lifted"/> raises the whole button by one pixel, words and icon included, and shows the paper's edge below
-    /// it. A template sets it on its main face only: true under the pointer and while the button is on, false while it is pressed
-    /// and when it is off, in that order. No button has a shadow.</para>
+    /// <para><see cref="Lifted"/> raises the whole button by one pixel, words and icon included. A template sets it on its main face
+    /// only: true under the pointer and while the button is on, false while it is pressed and when it is off, in that order. No button
+    /// has a shadow.</para>
+    /// <para>A piece that is up has a thin light edge at the top and the left and a dark one at the bottom and the right (CutTab.DrawEdges),
+    /// and so has one filled with SelectionBg while it is down. Neither has them while it is pressed or can't be clicked.</para>
     /// </summary>
     public class CutFace : BorderBase, KillerFamily.Accessibility.ICutPiece
     {
         Point[]? KillerFamily.Accessibility.ICutPiece.Piece(double inset) => IsCut ? Inside(Corners(), inset) : null;
+        bool KillerFamily.Accessibility.ICutPiece.IsTile => Grows;
 
         public CutFace()
         {
             this.SetResourceReference(PaperProperty, "CutPaper");
-            this.SetResourceReference(RimProperty, "CutEdgeBrush");
+            this.SetResourceReference(SelectionProperty, "SelectionBg");
             this.SetResourceReference(ArtworkProperty, "ThemeMotif");
             this.SetResourceReference(TileProperty, "GrainTileBrush");
             this.SetResourceReference(GrainProperty, "GrainOpacity");
@@ -135,8 +139,8 @@ namespace KillerScan.Controls
 
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
             "Paper", typeof(object), typeof(CutFace), new PropertyMetadata(null, (d, e) => { Redraw(d, e); (d as CutFace)?.PaperChanged(); }));
-        private static readonly DependencyProperty RimProperty = DependencyProperty.Register(
-            "Rim", typeof(Brush), typeof(CutFace), new PropertyMetadata(null, Redraw));
+        private static readonly DependencyProperty SelectionProperty = DependencyProperty.Register(
+            "Selection", typeof(object), typeof(CutFace), new PropertyMetadata(null, Redraw));
         private static readonly DependencyProperty ArtworkProperty = DependencyProperty.Register(
             "Artwork", typeof(object), typeof(CutFace), new PropertyMetadata(null, Redraw));
         // The film grain and its strength, which is 0 while it is turned off.
@@ -202,63 +206,10 @@ namespace KillerScan.Controls
 
         // ---- large cards ---------------------------------------------------------------------------------------------
 
-        // An edge longer than Long can have a turn. A list row is lower than Low and has none. The outline stays between Near and
-        // Deep inside the card's box, so two cards that stand side by side keep a gap of three.
-        private const double Long = 150, Low = 48, Near = 1.5, Deep = 7.5;
+        internal static bool IsLarge(double w, double h) => CutShape.IsLarge(w, h);
 
-        internal static bool IsLarge(double w, double h) => Math.Min(w, h) >= Low && Math.Max(w, h) > Long;
-
-        /// <summary>The outline of a large card, clockwise from the top left. Its edges lean each in a way of its own, and about half of the
-        /// long ones have one turn of 3 to 6 in or out: at least one of them, and never all four. The same <paramref name="cut"/> gives the
-        /// same card at every size. <paramref name="foot"/> says where the lower right and the lower left corner are among the points.</summary>
-        internal static Point[] Card(int cut, double w, double h, out (int Right, int Left) foot)
-        {
-            uint state = unchecked((uint)cut * 2654435761u + 0x9E3779B9u);
-            double Next() { unchecked { state += 0x6D2B79F5; uint t = (state ^ state >> 15) * (1 | state); t = t + (t ^ t >> 7) * (61 | t) ^ t; return (t ^ t >> 14) / 4294967296.0; } }
-
-            // Top, right, bottom, left, each from its first corner to its last, going round.
-            double[] length = { w, h, w, h };
-            int[] able = Enumerable.Range(0, 4).Where(i => length[i] > Long).OrderBy(_ => Next()).ToArray();
-            int turns = able.Length == 4 ? 1 + (int)(Next() * 3) : 1;
-            double[] from = new double[4], to = new double[4], turn = new double[4], at = new double[4];
-            for (int i = 0; i < 4; i++)
-            {
-                double room = Deep - Near, a = Next(), b = Next();
-                at[i] = 0.3 + 0.4 * Next();
-                if (Array.IndexOf(able, i, 0, turns) >= 0)
-                {
-                    double deep = 3 + 3 * Next();
-                    bool inward = Next() < 0.5;
-                    double start = inward ? Near : Near + deep;
-                    (from[i], to[i], turn[i]) = (start + a * (room - deep), start + b * (room - deep), inward ? deep : -deep);
-                }
-                else
-                {
-                    // One end at the box and the other some way inside it.
-                    double lean = Near + 1.5 + 3.5 * b;
-                    (from[i], to[i]) = a < 0.5 ? (Near, lean) : (lean, Near);
-                }
-            }
-            // How far inside its side of the box a point of an edge is, and that point in the card.
-            Point On(int edge, double part, double inside) => edge switch
-            {
-                0 => new Point(part * w, inside), 1 => new Point(w - inside, part * h), 2 => new Point(w - part * w, h - inside), _ => new Point(inside, h - part * h),
-            };
-            var points = new System.Collections.Generic.List<Point>();
-            foot = default;
-            for (int i = 0; i < 4; i++)
-            {
-                int before = (i + 3) % 4;
-                Point own = On(i, 0, from[i]), other = On(before, 1, to[before]);
-                if (i == 2) foot.Right = points.Count;
-                if (i == 3) foot.Left = points.Count;
-                points.Add(i % 2 == 0 ? new Point(other.X, own.Y) : new Point(own.X, other.Y));
-                if (turn[i] != 0) points.Add(On(i, at[i], from[i] + (to[i] - from[i]) * at[i] + turn[i]));
-            }
-            return points.ToArray();
-        }
-
-        private (int Right, int Left) _foot = (2, 3);
+        /// <summary>The outline of a large card, clockwise from the top left (CutShape.Card in MarkerStroke.cs, which the phones use too).</summary>
+        internal static Point[] Card(int cut, double w, double h) => CutShape.Card(cut, w, h).Select(p => new Point(p.X, p.Y)).ToArray();
 
         // ---- split buttons -------------------------------------------------------------------------------------------
 
@@ -327,6 +278,7 @@ namespace KillerScan.Controls
         }
 
         private Point[]? _part;   // the corners it was last drawn with as a part of a split button
+        private (bool Left, bool Right) _open;   // the sides that lie at one of its slits
 
         private void OnLayoutUpdated(object? sender, EventArgs e)
         {
@@ -339,11 +291,15 @@ namespace KillerScan.Controls
         /// <summary>Its corners now, in its own units, and with them the turns of a large card.</summary>
         internal virtual Point[] Corners()
         {
-            _foot = (2, 3);
-            if (Grows && SplitName() is null && IsLarge(RenderSize.Width, RenderSize.Height)) return Card(CutOf(this), RenderSize.Width, RenderSize.Height, out _foot);
+            _open = default;
+            if (Grows && SplitName() is null && IsLarge(RenderSize.Width, RenderSize.Height)) return Card(CutOf(this), RenderSize.Width, RenderSize.Height);
             if (InCorner) return InTheCorner(RenderSize.Width, RenderSize.Height);
-            _part = Parts() is { } parts ? Part(parts.Cut, parts.Boxes, parts.Which) : null;
-            if (_part is not null) return _part;
+            _part = null;
+            if (Parts() is { } parts)
+            {
+                _open = (parts.Which > 0, parts.Which < parts.Boxes.Length - 1);
+                return _part = Part(parts.Cut, parts.Boxes, parts.Which);
+            }
             Point[] own = Corners(CutOf(this), RenderSize.Width, RenderSize.Height, Grows);
             if (InRows)
             {
@@ -419,7 +375,6 @@ namespace KillerScan.Controls
             Point[] corners = Corners();
             Geometry piece = CutTab.Shape(corners);
             Brush? fill = CutFill ?? Background;
-            if (up > 0) Edge(dc, corners, up, fill);
             if (Shows(fill)) dc.DrawGeometry(fill, null, piece);
             if (Shows(Tint)) dc.DrawGeometry(Tint, null, piece);
             if (Shows(fill)) Grained(dc, piece, fill);
@@ -430,34 +385,64 @@ namespace KillerScan.Controls
                 dc.DrawLine(pen, new Point(x - arm, y - arm), new Point(x + arm, y + arm));
                 dc.DrawLine(pen, new Point(x + arm, y - arm), new Point(x - arm, y + arm));
             }
-            if (BorderThickness.Top <= 0 || !Shows(BorderBrush) || NoLine && GetValue(ArtworkProperty) is not true) return;
-            double line = CutTab.Hairline(this) * BorderThickness.Top;
-            Point[] middle = Inside(corners, line / 2);
-            dc.DrawGeometry(null, new Pen(BorderBrush!, line) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(middle));
-            if (Joined is CutFace { IsCut: true } field && Shows(field.BorderBrush))
-                dc.DrawLine(new Pen(field.BorderBrush!, line), middle[Above ? 3 : 0], middle[Above ? 2 : 1]);
+            Brush? seen = Seen;
+            double standing = Standing;
+            // Trash Polka's thin line, on this layer or on one over it, makes way for the raised edges.
+            if (BorderThickness.Top > 0 && Shows(BorderBrush) && (Artwork ? standing <= 0 && !Layers().Any(layer => layer.Standing > 0) : !NoLine))
+            {
+                double line = CutTab.Hairline(this) * BorderThickness.Top;
+                Point[] middle = Inside(corners, line / 2);
+                dc.DrawGeometry(null, new Pen(BorderBrush!, line) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(middle));
+                if (Joined is CutFace { IsCut: true } field && Shows(field.BorderBrush))
+                    dc.DrawLine(new Pen(field.BorderBrush!, line), middle[Above ? 3 : 0], middle[Above ? 2 : 1]);
+                // A line in a color of its own stays whole, and the raised edges lie inside it.
+                if (!ReferenceEquals(BorderBrush, fill)) corners = Inside(corners, line);
+            }
+            CutTab.DrawEdges(dc, this, corners, seen, standing, openLeft: _open.Left, openRight: _open.Right);
         }
+
+        private bool Artwork => GetValue(ArtworkProperty) is true;
+
+        // What the piece is filled with. Trash Polka's main button is filled by its tint alone.
+        private Brush? Seen => (CutFill ?? Background) is { } fill && Shows(fill) ? fill : Tint;
+
+        // How strong its raised edges are, from 0 to 1. They come with the lift, and what has the selection's color stands out at rest too.
+        private double Standing
+        {
+            get
+            {
+                Brush? fill = Seen;
+                if (!Shows(fill) || !CanBeClicked || TemplatedParent is ButtonBase { IsPressed: true }) return 0;
+                return ReferenceEquals(fill, GetValue(SelectionProperty)) ? 1 : GetValue(UpProperty) is double part ? part : 0;
+            }
+        }
+
+        // The other cut layers of the template it is in.
+        private System.Collections.Generic.IEnumerable<CutFace> Layers()
+        {
+            return TemplatedParent is DependencyObject owner ? In(owner) : Array.Empty<CutFace>();
+            System.Collections.Generic.IEnumerable<CutFace> In(DependencyObject under)
+            {
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+                {
+                    DependencyObject child = VisualTreeHelper.GetChild(under, i);
+                    if (child is FrameworkElement part && !ReferenceEquals(part.TemplatedParent, TemplatedParent)) continue;   // what the button holds
+                    if (child is CutFace layer && !ReferenceEquals(layer, this)) yield return layer;
+                    foreach (CutFace deeper in In(child)) yield return deeper;
+                }
+            }
+        }
+
+        // What only lies under the parts that are clicked is paper like a card.
+        private protected virtual bool AlwaysGrained => false;
 
         // The film grain over a piece that can't be clicked. A layer that is the grain, as on a dropdown's list, doesn't get it twice.
         private protected void Grained(DrawingContext dc, Geometry piece, Brush? fill)
         {
-            if (CanBeClicked || GetValue(TileProperty) is not Brush tile || ReferenceEquals(tile, fill) || GetValue(GrainProperty) is not (double strength and > 0)) return;
+            if (CanBeClicked && !AlwaysGrained || GetValue(TileProperty) is not Brush tile || ReferenceEquals(tile, fill) || GetValue(GrainProperty) is not (double strength and > 0)) return;
             dc.PushOpacity(strength);
             dc.DrawGeometry(tile, null, piece);
             dc.Pop();
-        }
-
-        // The paper's own edge, seen below a piece that is up: the strip between where its foot is and where it was.
-        private void Edge(DrawingContext dc, Point[] corners, double up, Brush? fill)
-        {
-            const double under = 0.5;   // a little of it lies under the piece, so nothing shows between the two
-            var along = corners.Skip(_foot.Right).Take(_foot.Left - _foot.Right + 1);   // from right to left, with the turn if it has one
-            Geometry strip = CutTab.Shape(along.Select(p => new Point(p.X, p.Y - under)).Concat(along.Reverse().Select(p => new Point(p.X, p.Y + up))).ToArray());
-            Brush? foot = fill is GradientBrush gradient && gradient.GradientStops.Count > 0
-                ? new SolidColorBrush(gradient.GradientStops.OrderBy(stop => stop.Offset).Last().Color) : fill;
-            if (foot is SolidColorBrush && Shows(foot)) dc.DrawGeometry(foot, null, strip);
-            if (Shows(Tint)) dc.DrawGeometry(Tint, null, strip);
-            if (GetValue(RimProperty) is Brush rim) dc.DrawGeometry(rim, null, strip);
         }
 
         /// <summary>Past the box there is only paper, so a click there is for whatever lies beside the button.</summary>
@@ -532,6 +517,7 @@ namespace KillerScan.Controls
         private void Place()
         {
             InvalidateVisual();
+            if (Artwork) foreach (CutFace layer in Layers()) layer.InvalidateVisual();
             UIElement whole = this;
             if (TemplatedParent is Control control && VisualTreeHelper.GetChildrenCount(control) > 0 && VisualTreeHelper.GetChild(control, 0) is UIElement root)
             {

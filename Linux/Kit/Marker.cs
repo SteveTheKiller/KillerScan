@@ -309,7 +309,8 @@ public sealed class MarkerBack : Avalonia.Controls.Control
     public MarkerBack()
     {
         IsHitTestVisible = false;
-        Bind(InkProperty, this.GetResourceObservable("TabMarkerBrush"));
+        // Below a color it is given, such as a group's on the keyboard map.
+        Bind(InkProperty, this.GetResourceObservable("TabMarkerBrush"), Avalonia.Data.BindingPriority.Style);
         // The tab around it can get another cut or size without this one being drawn again.
         Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; };
         Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;

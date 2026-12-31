@@ -1,4 +1,4 @@
-<UserControl x:Class="KillerScan.Controls.ScanWorkspace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:a11y="clr-namespace:KillerFamily.Accessibility" xmlns:cm="clr-namespace:System.ComponentModel;assembly=System" xmlns:controls="clr-namespace:KillerScan.Controls" Background="{DynamicResource BackgroundBrush}" UseLayoutRounding="True">
+<UserControl x:Class="KillerScan.Controls.ScanWorkspace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:a11y="clr-namespace:KillerFamily.Accessibility" xmlns:cm="clr-namespace:System.ComponentModel;assembly=System" xmlns:controls="clr-namespace:KillerScan.Controls" xmlns:kfc="clr-namespace:KillerFamily.Controls" Background="{DynamicResource BackgroundBrush}" UseLayoutRounding="True">
 <Grid>
 <Grid.Resources>
     <!-- The type cell, shared by the Devices grid and the Services grid so one list of
@@ -142,7 +142,9 @@
         Click="LocationButton_Click" ContextMenuOpening="LocationButton_ContextMenuOpening"
         FontSize="12" Height="23" Padding="8,0,8,1" Margin="0,0,6,0" VerticalAlignment="Center" VerticalContentAlignment="Center">
     <StackPanel Orientation="Horizontal">
-        <a11y:Glyph x:Name="LocationGlyph" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" VerticalAlignment="Center"/>
+        <kfc:CutIcon Size="20" Margin="0,0,3,0" VerticalAlignment="Center">
+            <a11y:Glyph x:Name="LocationGlyph" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,2,0" VerticalAlignment="Center"/>
+        </kfc:CutIcon>
         <TextBlock x:Name="LocationLabel" MaxWidth="140" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
         <a11y:Glyph x:Name="LocationArrow" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="7,1,0,0" VerticalAlignment="Center"/>
     </StackPanel>
@@ -160,7 +162,10 @@
 <TextBlock x:Name="DnsLabel" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="Consolas" FontSize="11"/>
 </StackPanel>
 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,2,12,2">
-<TextBlock x:Name="InterfaceIcon" Foreground="{DynamicResource PrimaryBrush}" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0"/>
+<!-- It reaches over the row's own height, so the bar stays as high as its words make it. -->
+<kfc:CutIcon Size="20" Margin="0,-3,5,-3" VerticalAlignment="Center">
+    <TextBlock x:Name="InterfaceIcon" Foreground="{DynamicResource PrimaryBrush}" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,3"/>
+</kfc:CutIcon>
 <TextBlock x:Name="InterfaceLabel" Foreground="{DynamicResource TextBrush}" FontSize="11"/>
 </StackPanel>
 <!-- Never shown here. The footer binds to these, so the network line is composed once beside the
@@ -169,7 +174,8 @@
 <TextBlock x:Name="FooterNetLabel" Visibility="Collapsed"/>
 <TextBlock x:Name="FooterNetAdapter" Visibility="Collapsed"/>
 <TextBlock x:Name="FooterNetSpeed" Visibility="Collapsed"/>
-<Button x:Name="FilterToggleButton" Style="{StaticResource BareButton}" FontFamily="Segoe MDL2 Assets" Content="&#xE71C;" Width="26" Height="26" Padding="0" Margin="0,2,6,2" Click="FilterToggle_Click">
+<Button x:Name="FilterToggleButton" Style="{StaticResource BareButton}" Width="26" Height="26" Padding="0" Margin="0,2,6,2" Click="FilterToggle_Click">
+<kfc:CutIcon x:Name="FilterGlyph" Size="20"><a11y:Glyph Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center"/></kfc:CutIcon>
 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_FilterPlaceholder}"/><Run Text=" (Ctrl+Shift+F)"/></TextBlock></Button.ToolTip>
 </Button>
                     <controls:CutFace x:Name="FilterBox" Margin="0,2,6,2" Width="150" MaxWidth="150" Visibility="Collapsed" Height="26" VerticalAlignment="Center" HorizontalAlignment="Stretch"
@@ -193,8 +199,10 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <a11y:Glyph Grid.Column="0" Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" FontSize="11"
-                                       Foreground="{DynamicResource DimTextBrush}" Margin="8,0,5,0" VerticalAlignment="Center"/>
+                            <kfc:CutIcon Grid.Column="0" Size="20" Margin="4,0,1,0" VerticalAlignment="Center">
+                                <a11y:Glyph Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                           Foreground="{DynamicResource DimTextBrush}" Margin="4,0" VerticalAlignment="Center"/>
+                            </kfc:CutIcon>
                             <Grid Grid.Column="1">
                                 <!-- Shown from code (ScanWorkspace/Filtering.cs). The shell moves this box to the title bar, where a
                                      binding by name no longer finds FilterInput. -->
@@ -236,9 +244,11 @@
                                     <Border x:Name="raisedDark" IsHitTestVisible="False"
                                             BorderBrush="{DynamicResource FrameOuterDarkBrush}"
                                             BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-                                    <TextBlock x:Name="ico" Text="&#xEDE1;" FontFamily="Segoe MDL2 Assets"
-                                               FontSize="15" Foreground="{DynamicResource TextBrush}"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <kfc:CutIcon Size="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock x:Name="ico" Text="&#xEDE1;" FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="15" Foreground="{DynamicResource TextBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </kfc:CutIcon>
                                 </Grid>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
@@ -283,8 +293,9 @@
                 Style="{StaticResource SurfaceButton}" FontSize="12" Padding="10,3" Margin="6,0,0,0" Click="LocationSuggestionDismiss_Click" KeyboardNavigation.TabIndex="1"/>
         <Button x:Name="LocationSuggestionSwitch" DockPanel.Dock="Right"
                 Style="{StaticResource PrimaryButton}" FontSize="12" Padding="10,3" Margin="16,0,0,0" Click="LocationSuggestionSwitch_Click" KeyboardNavigation.TabIndex="0"/>
-        <a11y:Glyph DockPanel.Dock="Left" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="13" Margin="0,0,8,0"
-                    Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+        <kfc:CutIcon DockPanel.Dock="Left" Size="20" Margin="0,0,8,0" VerticalAlignment="Center">
+            <a11y:Glyph Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+        </kfc:CutIcon>
         <TextBlock x:Name="LocationSuggestionText" Foreground="{DynamicResource TextBrush}" FontSize="12" AutomationProperties.LiveSetting="Polite"
                    TextWrapping="Wrap" VerticalAlignment="Center"/>
     </DockPanel>
@@ -599,9 +610,10 @@
                     <!-- The topology's own settings, in the pane's bottom-right corner rather than in
                          the title bar beside Scan settings, where two gears read as one. -->
                     <Button x:Name="TopologyOrderButton" Visibility="Collapsed" Style="{StaticResource BareButton}"
-                            FontFamily="Segoe MDL2 Assets" Content="&#xE713;" Width="26" Height="26" Padding="0"
+                            Width="26" Height="26" Padding="0"
                             Margin="0,0,10,10" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                             Panel.ZIndex="5" Click="TopologyOrderButton_Click">
+                        <kfc:CutIcon Size="20"><a11y:Glyph Text="&#xE713;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center"/></kfc:CutIcon>
                         <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Topology_Settings}"/><Run Text=" (Shift+F10)"/></TextBlock></Button.ToolTip>
                         <Button.ContextMenu>
                             <!-- The topology card, built in code (TopologySettings.cs): its Order

@@ -78,7 +78,7 @@ internal static class AppSettingsLayoutTests
         string shell = Read("Shell", "MainWindow.xaml.cs");
         Require(shell.Contains("_tray = KillerFamily.Shell.CloseToTray.Attach(this, \"KillerScan\", Loc,"), "MainWindow does not attach CloseToTray.");
         int closing = shell.IndexOf("protected override void OnClosing(CancelEventArgs e)", StringComparison.Ordinal);
-        int hide = shell.IndexOf("if (_tray?.HideInstead(e) == true) return;", StringComparison.Ordinal);
+        int hide = shell.IndexOf("if (_tray?.HideInstead(e) == true)", StringComparison.Ordinal);
         int fade = shell.IndexOf("Anim.FadeOutAndClose(this, ref _closeFaded)", StringComparison.Ordinal);
         Require(closing >= 0 && hide > closing && fade > hide, "OnClosing does not ask the tray before the close fade.");
         // Linux asks its own half of the tray at the same point, and offers the box wherever the desktop has a tray.

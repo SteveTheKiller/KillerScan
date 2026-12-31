@@ -49,7 +49,7 @@ namespace KillerScan.Controls
             if (_location.IsTemporary) return;
             bool asking = _askCts != null;
             tiles.Insert(1, new CardTile(char.ConvertFromUtf32(asking ? 0xE71A : 0xE77B), Loc(asking ? "Str_Btn_Stop" : "Str_Login_Users"), null,
-                () => _ = AskWhoIsLoggedIn(), false, asking || !IsScanning && WindowsPcs().Count > 0) { Id = "LoggedInUsers" });
+                () => _ = AskWhoIsLoggedIn(), false, asking || !IsScanning && WindowsPcs().Count > 0) { Id = "LoggedInUsers", Icon = asking ? null : "people" });
         }
 
         private List<NetworkDevice> WindowsPcs() =>

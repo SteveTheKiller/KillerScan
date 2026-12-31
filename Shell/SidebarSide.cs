@@ -79,6 +79,15 @@ namespace KillerScan.Shell
 
         internal static bool FlipsTileGlyph(this SidebarSide side) => side == SidebarSide.Top;
 
+        /// <summary>The Killer icon's name for the side, on a tile (CardTile.Icon). It has one for the top too.</summary>
+        internal static string TileIcon(this SidebarSide side) => side switch
+        {
+            SidebarSide.Left => "pane-left",
+            SidebarSide.Right => "pane-right",
+            SidebarSide.Top => "pane-top",
+            _ => "pane-bottom",
+        };
+
 #if NET48 || WINDOWS
         /// <summary>The side menu's icon for this side (PaneSideIcon).</summary>
         internal static FrameworkElement MenuIcon(this SidebarSide side)
@@ -108,7 +117,8 @@ namespace KillerScan.Shell
             var icon = new Grid { Width = 12, Height = 10, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left };
             icon.Children.Add(frame);
             icon.Children.Add(bar);
-            return icon;
+            return new KillerFamily.Controls.CutIcon { Size = 20, Child = icon, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
+                Icon = side switch { Dock.Left => "pane-left", Dock.Right => "pane-right", Dock.Top => "pane-top", _ => "pane-bottom" } };
         }
 
         private static System.Windows.Data.Binding InheritedForeground() => new System.Windows.Data.Binding

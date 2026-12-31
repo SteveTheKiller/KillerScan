@@ -37,6 +37,9 @@ namespace KillerScan.Controls
             ("Other", "Str_Dev_Other", ""),
         ];
 
+        /// <summary>The Killer icon of a type whose glyph stands for something else there, or has none.</summary>
+        private static string? TypeIcon(string type) => type switch { "Server" => "server", "Smart TV" => "tv", "Media Streamer" => "cast", _ => null };
+
         private void ResultsGrid_ContextMenuOpening(object sender, ContextMenuEventArgs e)
         {
             // The header row has its own card, about the columns, not the devices under them.
@@ -99,7 +102,8 @@ namespace KillerScan.Controls
             {
                 Tile("Trust", "", Loc("Str_Trust_Device"), "Ctrl+Shift+B", () => Run(TrustDevice_Click), one)
                     // A status light: a filled dot, yellow until the device is approved and green once it is.
-                    with { Glyph = "", Checked = trusted, GlyphColor = trusted ? ApprovedLight : UnapprovedLight },
+                    with { Glyph = "", Icon = trusted ? "dot-green" : "dot-yellow", Checked = trusted,
+                        GlyphColor = MenuGlyph.Outlined ? null : trusted ? ApprovedLight : UnapprovedLight },
                 ScanCards.Flyout("", Loc("Str_Ctx_SetType"), null, [], one)
                     with { Id = "SetType", Mirror = true, Enabled = one, Flyout = null, FlyoutTiles = [TypeTiles(device)] },
                 Tile("ClearOverride", "", Loc("Str_Ctx_ClearOverride"), "Ctrl+Alt+T", () => Run(ClearOverride_Click), overridden) with { Glyph = "\uE75C", Mirror = true },
@@ -137,10 +141,13 @@ namespace KillerScan.Controls
 
         internal static FrameworkElement DeviceHeaderIcon(string type)
         {
-            string glyph = DeviceTypes.FirstOrDefault(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase)).Glyph
-                ?? DeviceTypes.First(t => t.Type == "Other").Glyph;
+            var known = DeviceTypes.FirstOrDefault(t => string.Equals(t.Type, type, StringComparison.OrdinalIgnoreCase));
+            if (known.Glyph == null) known = DeviceTypes.First(t => t.Type == "Other");
             string brush = DeviceBrush(type);
-            return CardBuilder.HeaderGlyph(glyph, brush == "MutedTextBrush" ? "DimTextBrush" : brush);
+            if (brush == "MutedTextBrush") brush = "DimTextBrush";
+            var icon = CardBuilder.HeaderGlyph(known.Glyph, brush, TypeIcon(known.Type));
+            icon.SetResourceReference(KillerFamily.Controls.CutIcon.BodyProperty, brush);
+            return icon;
         }
 
         // The Approved tile's light: the device row gutter's green, and a true yellow for not approved yet.
@@ -158,7 +165,7 @@ namespace KillerScan.Controls
         private List<CardTile> TypeTiles(NetworkDevice? device) => DeviceTypes.Select(t =>
             new CardTile(t.Glyph, Loc(t.Key), null, () => SetType_Click(new MenuItem { Tag = t.Type }, new RoutedEventArgs()))
             {
-                Id = "Type" + t.Type,
+                Id = "Type" + t.Type, Icon = TypeIcon(t.Type),
                 Checked = device != null && string.Equals(device.DeviceType, t.Type, StringComparison.OrdinalIgnoreCase),
             }).ToList();
 

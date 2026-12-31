@@ -21,6 +21,8 @@ namespace KillerScan.Controls
         }
 
         public int Icon { get; }
+        /// <summary>The Killer icon's name (CutIcon.cs), where that code means something else.</summary>
+        public string? IconName { get; set; }
         public string Name { get; }
         public UIElement Content { get; }
     }
@@ -59,7 +61,7 @@ namespace KillerScan.Controls
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
             _page.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
-            _page.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            _page.SetResourceReference(PaneEdge.LineProperty, "PaneBorderBrush");
             ThemeMotif.SetBaseBrush(_page, "ContentPaneBrush");
             ThemeMotif.SetPart(_page, MotifPart.Window);
             _grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
@@ -160,10 +162,11 @@ namespace KillerScan.Controls
             var icon = new TextBlock
             {
                 Text = ((char)page.Icon).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
-                Margin = new Thickness(0, 2, 8, 0), VerticalAlignment = VerticalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
             };
+            var picture = new KillerFamily.Controls.CutIcon { Size = 20, Icon = page.IconName, Child = icon, Margin = new Thickness(0, 2, 8, 0), VerticalAlignment = VerticalAlignment.Center };
             var title = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(12, 0, 16, 2), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
-            title.Children.Add(icon);
+            title.Children.Add(picture);
             title.Children.Add(new TextBlock { Text = page.Name, VerticalAlignment = VerticalAlignment.Center });
             // The open tab is filled with a marker stroke, and the icon and the name stand on it. 98SE has none.
             var whole = new Grid();

@@ -82,6 +82,7 @@ internal static partial class HistoryUiTests
         // FileDialog.xaml maps its glyph namespace without an assembly; the parser needs it named.
         string sortXaml = sort.OuterXml
             .Replace("clr-namespace:KillerFamily.Accessibility\"", "clr-namespace:KillerFamily.Accessibility;assembly=KillerScan\"")
+            .Replace("clr-namespace:KillerFamily.Controls\"", "clr-namespace:KillerFamily.Controls;assembly=KillerScan\"")
             .Replace("clr-namespace:KillerScan.Controls\"", "clr-namespace:KillerScan.Controls;assembly=KillerScan\"");
         menus.Add("Sort", (ContextMenu)XamlReader.Parse(PreserveMenuGlyphReferences(sortXaml), parser));
 
@@ -153,9 +154,14 @@ internal static partial class HistoryUiTests
                 // Every menu, the file picker's sort menu included since the KillerUI sync, uses the
                 // family MenuItem, whose icon presenter is IconPresenter (KillerScan's old one was "ico").
                 var presenter = (ContentPresenter)(item.Template.FindName("IconPresenter", item) ?? item.Template.FindName("ico", item));
-                Require(presenter.Visibility == Visibility.Visible && icon.ActualWidth > 0 && icon.ActualHeight > 0, label + " renders its icon.");
-                var grid = (Grid)presenter.Parent;
-                Require(grid.ColumnDefinitions[0].ActualWidth == 16, label + " keeps a fixed icon gutter.");
+                // The Killer icon lies around it, and then the font's isn't laid out.
+                var cut = (KillerFamily.Controls.CutIcon)presenter.Parent;
+                var shown = cut.Drawn != null ? cut : icon;
+                Require(presenter.Visibility == Visibility.Visible && shown.ActualWidth > 0 && shown.ActualHeight > 0, label + " renders its icon.");
+                Require(icon is not TextBlock || cut.Drawn != null == app.TryFindResource("CutPaper") is true, label + " has a Killer icon, and the font's in 98SE.");
+                var grid = (Grid)cut.Parent;
+                double gutter = app.TryFindResource("CutPaper") is true ? 28 : 16;
+                Require(grid.ColumnDefinitions[0].ActualWidth == gutter, label + " keeps a fixed icon gutter: " + grid.ColumnDefinitions[0].ActualWidth + ".");
                 if (item.HasItems)
                 {
                     var arrow = (TextBlock)(item.Template.FindName("SubArrow", item) ?? item.Template.FindName("arrow", item));
@@ -170,7 +176,7 @@ internal static partial class HistoryUiTests
                     var check = (TextBlock)(item.Template.FindName("Check", item) ?? item.Template.FindName("CheckGlyph", item));
                     Require(check.Text == "\uE73E" && check.Visibility == Visibility.Visible && presenter.Visibility == Visibility.Collapsed,
                         label + " replaces the icon with a checkmark.");
-                    Require(item.ActualHeight == rowHeight && grid.ColumnDefinitions[0].ActualWidth == 16,
+                    Require(item.ActualHeight == rowHeight && grid.ColumnDefinitions[0].ActualWidth == gutter,
                         label + " preserves spacing when checked.");
                     item.SetCurrentValue(MenuItem.IsCheckedProperty, false);
                 }
@@ -178,7 +184,8 @@ internal static partial class HistoryUiTests
                 typeof(MenuItem).GetProperty("IsHighlighted")!.SetValue(item, true);
                 surface.UpdateLayout();
                 var expected = (Brush)app.FindResource("MenuHoverTextBrush");
-                if (icon is TextBlock highlighted)
+                // A Killer icon reads on any color, and the glyph under it isn't laid out.
+                if (icon is TextBlock highlighted && cut.Drawn is null)
                     Require(highlighted.Foreground.ToString() == expected.ToString(), label + " follows the highlighted foreground.");
                 typeof(MenuItem).GetProperty("IsHighlighted")!.SetValue(item, false);
                 item.SetCurrentValue(UIElement.IsEnabledProperty, false); surface.UpdateLayout();

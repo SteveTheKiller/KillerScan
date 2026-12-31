@@ -65,8 +65,8 @@ namespace KillerScan.Shell
             double words = new FormattedText(Loc("Str_Loc_NewTitle"), CultureInfo.CurrentCulture, FlowDirection, face, NewLocationButton.FontSize,
                 Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip).WidthIncludingTrailingWhitespace;
 #endif
-            // The plus sign (12), both halves, the row's margins, and 3 for the panel's edge and rounding.
-            return Math.Max(SidebarMinPx, Math.Ceiling(words + 12 + NewLocationLabel.Margin.Left + NewLocationButton.Padding.Left + NewLocationButton.Padding.Right
+            // The plus sign, both halves, the row's margins, and 3 for the panel's edge and rounding.
+            return Math.Max(SidebarMinPx, Math.Ceiling(words + Controls.MenuGlyph.Width(12) + NewLocationLabel.Margin.Left + NewLocationButton.Padding.Left + NewLocationButton.Padding.Right
                 + NewLocationMenuButton.Width + NewLocationMenuButton.Margin.Left + LocationsFooter.Margin.Left + LocationsFooter.Margin.Right + 3));
         }
 
@@ -118,11 +118,11 @@ namespace KillerScan.Shell
             // Where dates are short, a speed test's line is the longer one: both speeds at 11 and its two arrows at 9.
             var plain = new Typeface(face.FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
             double text = Math.Max(Wide(widest, face, size), Wide(" " + 888.8.ToString("N1", CultureInfo.CurrentCulture) + "    " + 888.8.ToString("N1", CultureInfo.CurrentCulture) + " Mbps", plain, 11) + 2 * 9);
-            // The icon (13) and its gap (8) with 2 for the edge 98SE draws, row padding (9 each side), the list's own margins and border, and the scrollbar when
+            // The icon and its gap (8) with 2 for the edge 98SE draws, row padding (9 each side), the list's own margins and border, and the scrollbar when
             // a long history shows one.
             // A list that isn't showing still has the bar of the last time it was.
             double scrollbar = HistoryList.Visibility == Visibility.Visible && FirstScrollBar(HistoryList) is { IsVisible: true } bar ? bar.ActualWidth : 0;
-            return Math.Ceiling(text + 23 + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
+            return Math.Ceiling(text + Controls.MenuGlyph.Width(13) + 10 + 18 + HistoryList.Margin.Left + HistoryList.Margin.Right + 4 + scrollbar);
         }
 
         private static TextBlock? FirstTextBlock(DependencyObject parent)

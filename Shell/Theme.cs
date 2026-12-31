@@ -323,7 +323,9 @@ namespace KillerScan.Shell
             var faceNow = button.TransformToVisual(root).TransformBounds(new Rect(button.RenderSize));
             var at = toRoot.Transform(new Point());
             string key = $"{faceNow.Top:0.###},{faceNow.Bottom:0.###},{k:0.####},{at.Y - shift.Y * k / device:0.###},"
-                + $"{label.Text},{label.FontFamily},{label.FontSize},{label.FontWeight},{TextOptions.GetTextFormattingMode(label)}";
+                + $"{label.Text},{label.FontFamily},{label.FontSize},{label.FontWeight},{TextOptions.GetTextFormattingMode(label)},"
+                + $"{label.TransformToVisual(presenter).Transform(new Point()).Y:0.###},"
+                + string.Join(",", Descendants<KillerFamily.Controls.CutIcon>(presenter).Select(icon => icon.Drawn));
             if (_labelPlacedFor.TryGetValue(button, out var placed) && placed == key) return;
             _labelPlacedFor[button] = key;
 
@@ -350,7 +352,8 @@ namespace KillerScan.Shell
             double inkBottom = capsBand ? baseline : Math.Min(Row(label, label.Padding.Top + letters.Bottom), baseline);
             foreach (var icon in Descendants<KillerFamily.Accessibility.Glyph>(presenter))
             {
-                if (!icon.IsVisible || string.IsNullOrEmpty(icon.Text)) continue;
+                // Under a Killer icon the glyph isn't seen, and the icon is centered by itself below.
+                if (!icon.IsVisible || string.IsNullOrEmpty(icon.Text) || icon.Parent is KillerFamily.Controls.CutIcon { Drawn: not null }) continue;
                 var bounds = Line(icon, icon.Text).BuildGeometry(new Point()).Bounds;
                 if (bounds.IsEmpty) continue;
                 inkTop = Math.Min(inkTop, Row(icon, icon.Padding.Top + bounds.Top));
@@ -381,10 +384,22 @@ namespace KillerScan.Shell
             // The outlines are unhinted, and at a fractional app size the drawn capitals can land a row off them, which left
             // Scan 2px high at 120% and Location 1px low at 110%. So the label's real ink is read from a render of the bar
             // and moved by whole device rows, which leaves its pixels exactly as drawn, only higher or lower.
-            if (MeasuredInk(root, button, label, presenter, labelLine, Line, device, top, bottom) is not (int first, int last)) return;
-            int spaceOver = first - (int)top, spaceUnder = (int)bottom - 1 - last;
-            int move = (spaceOver + spaceUnder) / 2 - spaceOver;
-            if (move != 0) shift.Y += move / k;
+            if (MeasuredInk(root, button, label, presenter, labelLine, Line, device, top, bottom) is (int first, int last))
+            {
+                int spaceOver = first - (int)top, spaceUnder = (int)bottom - 1 - last;
+                int move = (spaceOver + spaceUnder) / 2 - spaceOver;
+                if (move != 0) shift.Y += move / k;
+            }
+            else if (words) _labelPlacedFor.Remove(button);   // nothing is drawn yet, so the next pass measures the words
+
+            // A Killer icon is taller than the words, so it is centered by itself instead of moving them.
+            foreach (var icon in Descendants<KillerFamily.Controls.CutIcon>(presenter))
+            {
+                if (icon.Drawn is null) { icon.ClearValue(RenderTransformProperty); continue; }
+                double middle = icon.TransformToVisual(root).Transform(new Point(0, icon.RenderSize.Height / 2)).Y * device;
+                double own = (icon.RenderTransform as TranslateTransform)?.Y ?? 0;
+                icon.RenderTransform = new TranslateTransform(0, own + ((top + bottom) / 2 - middle) / k);
+            }
         }
 
         /// <summary>
@@ -434,9 +449,15 @@ namespace KillerScan.Shell
             }
             foreach (var icon in Descendants<KillerFamily.Accessibility.Glyph>(presenter))
             {
-                if (!icon.IsVisible) continue;
+                if (!icon.IsVisible || icon.Parent is KillerFamily.Controls.CutIcon { Drawn: not null }) continue;
                 var span = icon.TransformToVisual(root).TransformBounds(new Rect(icon.RenderSize));
                 for (int x = Math.Max(from, (int)Math.Floor(span.Left * device)); x < Math.Min(to, (int)Math.Ceiling(span.Right * device)); x++) skip[x] = false;
+            }
+            foreach (var icon in Descendants<KillerFamily.Controls.CutIcon>(presenter))
+            {
+                if (icon.Drawn is null) continue;
+                var span = icon.TransformToVisual(root).TransformBounds(new Rect(icon.RenderSize));
+                for (int x = Math.Max(from, (int)Math.Floor(span.Left * device)); x < Math.Min(to, (int)Math.Ceiling(span.Right * device)); x++) skip[x] = true;
             }
 
             int at = ((int)((top + bottom) / 2) * width + left + (int)Math.Round(4 * scale)) * 4;

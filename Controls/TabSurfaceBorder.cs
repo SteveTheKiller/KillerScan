@@ -20,7 +20,6 @@ namespace KillerScan.Controls
             _pointer = new TabPointer(this, PointAt);
             this.IsEnabledChanged += (_, _) => PointAt();
             this.SetResourceReference(LooseFillProperty, "RowHoverBrush");
-            this.SetResourceReference(LooseRimProperty, "CutEdgeBrush");
             // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
             // foot is measured after every layout pass while the tab is shown.
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; FindCut(); MeasureFoot(); PlaceRetroTop(); };
@@ -55,7 +54,6 @@ namespace KillerScan.Controls
         // ---- a closed tab under the pointer
 
         private static readonly DependencyProperty LooseFillProperty = DependencyProperty.Register("LooseFill", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
-        private static readonly DependencyProperty LooseRimProperty = DependencyProperty.Register("LooseRim", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
 
         private readonly TabPointer _pointer;
         private bool _loose;
@@ -115,13 +113,22 @@ namespace KillerScan.Controls
             // The outline ends on the page's line, not in the row that the tab tucks under it.
             double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, _footLine);
             // Both sides go on a little below it and are cut off level, because the end of a slanted line is slanted too.
-            Point start = new(half, foot), end = new(w - half, foot), startFar = new(cut.StartAlong + half, cut.StartDown + half), endFar = new(w + cut.EndAlong - half, cut.EndDown + half);
-            double beyond = foot > 1 ? line / foot : 0;
+            bool raised = PaneEdge.Raises(this, edge);
+            double inside = raised ? 0 : half, beyond = foot > 1 ? (raised ? 4 : 1) * line / foot : 0;
+            Point start = new(inside, foot), end = new(w - inside, foot), startFar = new(cut.StartAlong + inside, cut.StartDown + inside), endFar = new(w + cut.EndAlong - inside, cut.EndDown + inside);
+            start += (start - startFar) * beyond;
+            end += (end - endFar) * beyond;
             dc.PushClip(new RectangleGeometry(new Rect(-3 * CutTab.Hang, -line, w + 6 * CutTab.Hang, foot + line)));
-            dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter },
-                CutTab.Line(start + (start - startFar) * beyond, startFar, endFar, end + (end - endFar) * beyond));
+            _turned = Turned();
+            // As its pane, which it is one piece with. The edge along its foot lies below the clip.
+            if (raised) CutTab.DrawEdges(dc, this, new[] { startFar, endFar, end, start }, PaneEdge.On(this, Background), _turned.Flipped);
+            else dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter }, CutTab.Line(start, startFar, endFar, end));
             dc.Pop();
         }
+
+        // The light comes from the top left whichever way the tab is turned, and nothing draws it again when that changes.
+        private (bool Flipped, FlowDirection Flow) _turned;
+        private (bool Flipped, FlowDirection Flow) Turned() => (Flipped(), FlowDirection);
 
         private double _pageEdge = double.NaN;
 
@@ -163,7 +170,7 @@ namespace KillerScan.Controls
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
-            if (_loose) CutTab.DrawLoose(drawingContext, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush, GetValue(LooseRimProperty) as Brush);
+            if (_loose) CutTab.DrawLoose(drawingContext, this, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush);
         }
 
         /// <summary>
@@ -333,7 +340,8 @@ namespace KillerScan.Controls
 
         public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
             nameof(FootEdge), typeof(FrameworkElement),typeof(TabSurfaceBorder),
-            new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
+            // It can be set after the last layout pass, and then nothing else would tell a 98SE tab that it stands on a page.
+            new FrameworkPropertyMetadata(null, (d, _) => { ((TabSurfaceBorder)d).MeasureFoot(); ((TabSurfaceBorder)d).PlaceRetroTop(); }));
         /// <summary>
         /// The pane whose edge line the foot's curves land on (FilePane.TabFootEdge). Where that line runs is measured, not
         /// worked out: off 100% the pane tucks a stroke further under the strip (DualPane.SetPaneMargin) and the app size is
@@ -370,7 +378,13 @@ namespace KillerScan.Controls
         private (double Foot, double Row) Landing(double h)
             => double.IsNaN(_footLine) ? (h, 1) : (_footLine, _footRow);
 
-        private void OnLayoutUpdated(object? sender, EventArgs e) { FindCut(); MeasureFoot(); PlaceRetroTop(); }
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            FindCut();
+            MeasureFoot();
+            PlaceRetroTop();
+            if (_cut is not null && Turned() != _turned) InvalidateVisual();
+        }
 
         /// <summary>Finds the pane's line in the tab's units, and re-lays the tab when it moved.</summary>
         private void MeasureFoot()

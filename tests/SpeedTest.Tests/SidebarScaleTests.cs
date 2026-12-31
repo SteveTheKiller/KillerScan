@@ -145,7 +145,9 @@ internal static class SidebarScaleTests
             AppDoors.AppSize(window, size);
             RealAppHost.Pump(700);
             double medium = column.ActualWidth;
-            foreach (var (key, wide) in new[] { (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemMinus, 28), (System.Windows.Input.Key.OemMinus, 20), (System.Windows.Input.Key.D0, 28) })
+            // The smallest Killer icon is 20, and the piece behind it is a little larger. 98SE's button is as small as its icon.
+            int small = window.TryFindResource("CutPaper") is true ? 24 : 20;
+            foreach (var (key, wide) in new[] { (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemPlus, 36), (System.Windows.Input.Key.OemMinus, 28), (System.Windows.Input.Key.OemMinus, small),(System.Windows.Input.Key.D0, 28) })
             {
                 AppDoors.Key(window, key, altShift);
                 RealAppHost.Pump(500);

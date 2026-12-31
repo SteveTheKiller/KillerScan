@@ -42,7 +42,7 @@ internal static class TabNameTests
                         {
                             var name = AppDoors.Descendants(tab).OfType<TextBlock>().Single(t => t.Parent is StackPanel { Parent: Border { ClipToBounds: true } });
                             var clip = (Border)((StackPanel)name.Parent).Parent;
-                            var icon = AppDoors.Descendants(tab).OfType<TextBlock>().First(t => t.FontFamily.Source.Contains("MDL2"));
+                            var icon = AppDoors.Descendants(tab).OfType<KillerFamily.Controls.CutIcon>().First();
                             seen++;
                             string where = $"{locale} {theme} {size:P0} {width:0} {(title ? "title bar" : "own row")}: {tab.Tag}, a tab {tab.ActualWidth:0} wide";
                             if (name.ActualWidth <= 0) cut.Add(where + " has no name.");

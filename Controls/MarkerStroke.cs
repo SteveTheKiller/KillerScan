@@ -167,3 +167,106 @@ internal static class MarkerStroke
         return shapes;
     }
 }
+
+/// <summary>The outline of a large card cut from paper, and the light and dark edges of a raised piece, in numbers alone like the stroke:
+/// Controls/CutFace.cs and CutTab.cs draw them on the desktop and Screens/Kit/Cut.cs on the phones.</summary>
+internal static class CutShape
+{
+    // An edge longer than Long can have a turn. A list row is lower than Low and has none. The outline stays between Near and
+    // Deep inside the card's box, so two cards that stand side by side keep a gap of three.
+    private const double Long = 150, Low = 48, Near = 1.5, Deep = 7.5;
+
+    internal static bool IsLarge(double w, double h) => Math.Min(w, h) >= Low && Math.Max(w, h) > Long;
+
+    /// <summary>The outline of a large card, clockwise from the top left. Its edges lean each in a way of its own, and about half of the
+    /// long ones have one turn of 3 to 6 in or out: at least one of them, and never all four. The same <paramref name="cut"/> gives the
+    /// same card at every size.</summary>
+    internal static (double X, double Y)[] Card(int cut, double w, double h)
+    {
+        uint state = unchecked((uint)cut * 2654435761u + 0x9E3779B9u);
+        double Next() { unchecked { state += 0x6D2B79F5; uint t = (state ^ state >> 15) * (1 | state); t = t + (t ^ t >> 7) * (61 | t) ^ t; return (t ^ t >> 14) / 4294967296.0; } }
+
+        // Top, right, bottom, left, each from its first corner to its last, going round.
+        double[] length = { w, h, w, h };
+        int[] able = Enumerable.Range(0, 4).Where(i => length[i] > Long).OrderBy(_ => Next()).ToArray();
+        int turns = able.Length == 4 ? 1 + (int)(Next() * 3) : 1;
+        double[] from = new double[4], to = new double[4], turn = new double[4], at = new double[4];
+        for (int i = 0; i < 4; i++)
+        {
+            double room = Deep - Near, a = Next(), b = Next();
+            at[i] = 0.3 + 0.4 * Next();
+            if (Array.IndexOf(able, i, 0, turns) >= 0)
+            {
+                double deep = 3 + 3 * Next();
+                bool inward = Next() < 0.5;
+                double start = inward ? Near : Near + deep;
+                (from[i], to[i], turn[i]) = (start + a * (room - deep), start + b * (room - deep), inward ? deep : -deep);
+            }
+            else
+            {
+                // One end at the box and the other some way inside it.
+                double lean = Near + 1.5 + 3.5 * b;
+                (from[i], to[i]) = a < 0.5 ? (Near, lean) : (lean, Near);
+            }
+        }
+        // How far inside its side of the box a point of an edge is, and that point in the card.
+        (double X, double Y) On(int edge, double part, double inside) => edge switch
+        {
+            0 => (part * w, inside), 1 => (w - inside, part * h), 2 => (w - part * w, h - inside), _ => (inside, h - part * h),
+        };
+        var points = new List<(double X, double Y)>();
+        for (int i = 0; i < 4; i++)
+        {
+            int before = (i + 3) % 4;
+            (double X, double Y) own = On(i, 0, from[i]), other = On(before, 1, to[before]);
+            points.Add(i % 2 == 0 ? (other.X, own.Y) : (own.X, other.Y));
+            if (turn[i] != 0) points.Add(On(i, at[i], from[i] + (to[i] - from[i]) * at[i] + turn[i]));
+        }
+        return points.ToArray();
+    }
+
+    /// <summary>How much white and how much black the edges of a raised piece have on a fill of this lightness (0 to 100). A pale one takes
+    /// more light and less shade, so they look alike on both.</summary>
+    internal static (double Light, double Dark) Strength(double lightness) => lightness > 60 ? (0.70, 0.40) : (0.38, 0.55);
+
+    /// <summary>The two sides of a raised piece the light falls on, and the two that lie in the shade, as bands of one thickness inside its
+    /// outline, whose points go clockwise. The light comes from the top left as it is seen: a piece drawn from right to left is
+    /// <paramref name="mirrored"/>, and one drawn upside down is <paramref name="flipped"/>. An open side, such as the slit of a split
+    /// button, has no band.</summary>
+    internal static ((double X, double Y)[] Light, (double X, double Y)[] Dark) Edges((double X, double Y)[] corners, double deep,
+        bool mirrored = false, bool flipped = false, bool openLeft = false, bool openRight = false)
+    {
+        int all = corners.Length;
+        (double X, double Y) Along(int i)
+        {
+            (double X, double Y) a = corners[i % all], b = corners[(i + 1) % all];
+            double x = b.X - a.X, y = b.Y - a.Y, far = Math.Sqrt(x * x + y * y);
+            return (x / far, y / far);
+        }
+        // 1 is light, -1 is dark and 0 is open.
+        int[] sides = Enumerable.Range(0, all).Select(i =>
+        {
+            var way = Along(i);
+            bool level = Math.Abs(way.X) > Math.Abs(way.Y);
+            if (!level && (way.Y < 0 ? openLeft : openRight)) return 0;
+            return (level ? way.X > 0 != flipped : way.Y < 0 != mirrored) ? 1 : -1;
+        }).ToArray();
+        // Where the two edges that meet at a corner cross once each has moved inward by its own band.
+        (double X, double Y) Within(int i)
+        {
+            var (before, after, at) = (Along(i + all - 1), Along(i), corners[i % all]);
+            (double X, double Y) one = (-before.Y, before.X), other = (-after.Y, after.X);
+            double a = sides[(i + all - 1) % all] == 0 ? 0 : deep, b = sides[i % all] == 0 ? 0 : deep, turn = one.X * other.Y - one.Y * other.X;
+            return Math.Abs(turn) < 0.001 ? (at.X + other.X * b, at.Y + other.Y * b)
+                : (at.X + (a * other.Y - b * one.Y) / turn, at.Y + (one.X * b - other.X * a) / turn);
+        }
+        (double X, double Y)[] Band(int side)
+        {
+            int first = Array.FindIndex(Enumerable.Range(0, all).ToArray(), i => sides[i] == side && sides[(i + all - 1) % all] != side), count = sides.Count(one => one == side);
+            if (first < 0) return Array.Empty<(double X, double Y)>();
+            int[] along = Enumerable.Range(first, count + 1).ToArray();
+            return along.Select(i => corners[i % all]).Concat(Enumerable.Reverse(along).Select(Within)).ToArray();
+        }
+        return (Band(1), Band(-1));
+    }
+}

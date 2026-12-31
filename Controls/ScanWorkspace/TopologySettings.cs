@@ -94,9 +94,10 @@ namespace KillerScan.Controls
                 {
                     var tiles = TopologyChoices[name].Select(value => new KillerFamily.Controls.CardTile(
                         value switch { "Straight" => "", "Curved" => "", _ => TopologyChoiceGlyph(value) }, Loc("Str_Topology_" + value), null, () => SetTopologyOption(name, value))
-                        { Id = name + value, Checked = _topologyOptions[name] == value }).ToList();
+                        { Id = name + value, Icon = value switch { "Straight" => "line", "Curved" => "arc-line", "Lanes" => "columns", _ => null },
+                          Checked = _topologyOptions[name] == value }).ToList();
                     layout.Add(new KillerFamily.Controls.CardTile(name == "Pattern" ? "" : "", Loc("Str_Topology_" + name), null, null)
-                        { Id = name, FlyoutTiles = [tiles] });
+                        { Id = name, Icon = name == "Pattern" ? "graph" : null, FlyoutTiles = [tiles] });
                     if (name == "LinkStyle") layout[^1] = layout[^1] with { Glyph = "\uEDA8" };
                     continue;
                 }
@@ -106,13 +107,15 @@ namespace KillerScan.Controls
                 {
                     var item = new MenuItem { Tag = name + "=" + value, IsCheckable = true, Icon = MenuGlyph.Create(glyph),
                         IsChecked = _topologyOptions.TryGetValue(name, out string? current) && current == value };
+                    if (name == "NodeScale") KillerFamily.Controls.CutIcon.SetNamed(item, "resize");
                     if (value == "Default")
                         item.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Str_Topology_" + value);
                     else item.Header = name == "NodeScale" ? value + "%" : value;
                     item.Click += TopologySetting_Click;
                     rows.Add(item);
                 }
-                layout.Add(ScanCards.Flyout(char.ConvertFromUtf32(glyph), Loc("Str_Topology_" + name), null, rows) with { Id = name, Mirror = true });
+                layout.Add(ScanCards.Flyout(char.ConvertFromUtf32(glyph), Loc("Str_Topology_" + name), null, rows)
+                    with { Id = name, Icon = name == "NodeScale" ? "resize" : null, Mirror = true });
             }
             layout.Add(ScanCards.Flyout("", _topologyZoom.ToString("P0"), "Ctrl+Wheel", TopologyZoomRows()) with { Id = "Zoom", Mirror = true });
             layout.Add(new KillerFamily.Controls.CardTile("", Loc("Str_Topology_Links"), null,
@@ -127,7 +130,7 @@ namespace KillerScan.Controls
             {
                 new("", Loc("Str_Export_SnapPngAlpha"), "Ctrl+Shift+G", () => ExportSnapshotPngAlpha_Click(this, new RoutedEventArgs())) { Id = "Png" },
                 new("", Loc("Str_Export_SnapJpeg"), "Ctrl+Shift+J", () => ExportSnapshotJpeg_Click(this, new RoutedEventArgs())) { Id = "Jpeg" },
-                new("", Loc("Str_Export_SnapSvg"), "Ctrl+Alt+H", () => ExportSnapshotSvg_Click(this, new RoutedEventArgs())) { Id = "Svg" },
+                new("", Loc("Str_Export_SnapSvg"), "Ctrl+Alt+H", () => ExportSnapshotSvg_Click(this, new RoutedEventArgs())) { Id = "Svg", Icon = "code" },
             };
             card.Items.Add(ScanCards.Editable(card, "Topology", [],
                 ["OrderRole", "OrderType", "OrderIp", "OrderVendor", "Font", "FontSize", "Zoom", "Png", "Jpeg", "Svg"], order, layout, export));

@@ -329,7 +329,15 @@ namespace KillerFamily.Windowing
             // Current values, so that whoever else keeps a menu's place, such as ContextMenuFlip, still finds the menu's own.
             double around = halo.Top + halo.Bottom;
             if (!double.IsInfinity(menu.MaxHeight)) menu.SetCurrentValue(FrameworkElement.MaxHeightProperty, Math.Max(0, menu.MaxHeight - around) / scale + around);
-            if (menu.Placement == System.Windows.Controls.Primitives.PlacementMode.Custom) return;
+            if (menu.Placement == System.Windows.Controls.Primitives.PlacementMode.Custom)
+            {
+                // Its own rule goes by its size, and WPF doesn't always ask again after the size has changed. A new offset makes it ask.
+                double offset = menu.HorizontalOffset;
+                menu.UpdateLayout();
+                menu.SetCurrentValue(ContextMenu.HorizontalOffsetProperty, offset + 1);
+                menu.SetCurrentValue(ContextMenu.HorizontalOffsetProperty, offset);
+                return;
+            }
             // Right to left WPF turns the distance from a control around, but not the one from the pointer or from the screen's corner.
             bool turned = menu.Placement is not (System.Windows.Controls.Primitives.PlacementMode.Mouse or System.Windows.Controls.Primitives.PlacementMode.MousePoint
                 or System.Windows.Controls.Primitives.PlacementMode.Absolute or System.Windows.Controls.Primitives.PlacementMode.AbsolutePoint);

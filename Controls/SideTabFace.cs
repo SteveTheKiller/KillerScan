@@ -131,11 +131,8 @@ namespace KillerScan.Controls
                 layer.Margin = new Thickness(-1, -CutTab.Hang - 2, -2, -CutTab.Hang - 2);
                 _cutPaper.Children.Add(layer);
             }
-            _cutLine.SetResourceReference(Shape.StrokeProperty, "PaneBorderBrush");
             _cutTab.Children.Add(_cutPaper);
-            // In a canvas, because a path asks for room of its own size. In a list whose rows may be as wide as they like, the row
-            // would grow by the line's end, the line with the row, and so on without end.
-            _cutTab.Children.Add(new Canvas { Children = { _cutLine } });
+            _cutTab.Children.Add(_cutEdges = new EdgeFace(this));
             Children.Add(_cutTab);
             // Behind the icon and name of a closed tab while the pointer is on it.
             _loose = new LooseFace(this) { Visibility = Visibility.Collapsed };
@@ -177,7 +174,7 @@ namespace KillerScan.Controls
             "Paper", typeof(object), typeof(SideTabFace), new PropertyMetadata(null, OnChanged));
 
         private readonly Grid _cutTab = new(), _cutPaper = new();
-        private readonly System.Windows.Shapes.Path _cutLine = new();
+        private readonly EdgeFace? _cutEdges;
         private TabCut? _cut;
         private (double, double, double, TabCut?) _shaped;
 
@@ -202,7 +199,6 @@ namespace KillerScan.Controls
         private sealed class LooseFace : BorderBase
         {
             private static readonly DependencyProperty FillProperty = DependencyProperty.Register("Fill", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
-            private static readonly DependencyProperty RimProperty = DependencyProperty.Register("Rim", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
             private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as LooseFace)?.InvalidateVisual();
             private readonly SideTabFace _tab;
 
@@ -210,16 +206,44 @@ namespace KillerScan.Controls
             {
                 _tab = tab;
                 this.SetResourceReference(FillProperty, "RowHoverBrush");
-                this.SetResourceReference(RimProperty, "CutEdgeBrush");
             }
 
             protected override void OnRender(DrawingContext drawingContext) =>
-                CutTab.DrawLoose(drawingContext, CutTab.Loose(_tab, level: false, PaneShade.OpenBeside(_tab)), CutTab.Raised(_tab), false, GetValue(FillProperty) as Brush, GetValue(RimProperty) as Brush);
+                CutTab.DrawLoose(drawingContext, this, CutTab.Loose(_tab, level: false, PaneShade.OpenBeside(_tab)), CutTab.Raised(_tab), false, GetValue(FillProperty) as Brush);
+        }
+
+        // The raised edges of the open tab, which is one piece with its page: light on the top and the left, dark along the bottom and on
+        // the right, and none where the page is.
+        private sealed class EdgeFace : BorderBase
+        {
+            private static readonly DependencyProperty FillProperty = DependencyProperty.Register("Fill", typeof(Brush), typeof(EdgeFace), new PropertyMetadata(null, Redraw));
+            private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as EdgeFace)?.InvalidateVisual();
+            private readonly SideTabFace _tab;
+            private FlowDirection _flow;
+
+            public EdgeFace(SideTabFace tab)
+            {
+                _tab = tab;
+                this.SetResourceReference(FillProperty, "ContentPaneBrush");
+            }
+
+            // Nothing draws it again when the window turns around.
+            internal void Turn() { if (FlowDirection != _flow) InvalidateVisual(); }
+
+            protected override void OnRender(DrawingContext drawingContext)
+            {
+                _flow = FlowDirection;
+                double w = _tab.ActualWidth, h = _tab.ActualHeight;
+                if (_tab._cut is not { } cut || !(w > 0) || !(h > 0)) return;
+                CutTab.DrawEdges(drawingContext, this, new[] { new Point(cut.StartDown, cut.StartAlong), new Point(w, 0), new Point(w, h), new Point(cut.EndDown, h + cut.EndAlong) },
+                    PaneEdge.On(this, GetValue(FillProperty) as Brush), openRight: true);
+            }
         }
 
         private void OnLayoutUpdated(object? sender, System.EventArgs e)
         {
             if (!System.Nullable.Equals(CutNow(), _cut)) Refresh();
+            if (_cut is not null) _cutEdges?.Turn();
         }
 
         private void ShapeCut()
@@ -230,8 +254,7 @@ namespace KillerScan.Controls
             Point upper = new(cut.StartDown + half, cut.StartAlong + half), lower = new(cut.EndDown + half, h + cut.EndAlong - half);
             // At sizes such as 125% the tab can end a pixel short of the page's left line, so its face reaches one unit into the page.
             _cutPaper.Clip = CutTab.Shape(new Point(w + 1, line), new Point(w, line), upper, lower, new Point(w, h - line), new Point(w + 1, h - line));
-            _cutLine.StrokeThickness = line;
-            _cutLine.Data = CutTab.Line(new Point(w, half), upper, lower, new Point(w, h - half));
+            _cutEdges?.InvalidateVisual();
         }
 
         /// <summary>The open tab and its page are one piece, and the page's shadow (PaneShade) runs around both.</summary>

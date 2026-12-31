@@ -126,7 +126,8 @@ namespace KillerScan.Controls
             var card = ScanCards.Prepare(ExportCard);
             card.Items.Add(ScanCards.Header(card, Loc("Str_Card_Export"), ""));
             CardTile Tile(string id, string glyph, string key, string keys, RoutedEventHandler handler) =>
-                new(glyph, Loc(key), keys, () => handler(this, new RoutedEventArgs()), false, true) { Id = id };
+                new(glyph, Loc(key), keys, () => handler(this, new RoutedEventArgs()), false, true)
+                { Id = id, Icon = id switch { "Html" or "WatchHtml" or "TopologySvg" => "code", "WatchTxt" or "TerminalText" => "document", _ => null } };
             List<CardTile> tiles = context switch
             {
                 "devices" => [Tile("Csv", "", "Str_Export_Csv", "Ctrl+E", ExportCsv_Click),
