@@ -861,10 +861,10 @@ internal static class TitleBarTabsTests
     }
 
     /// <summary>
-    /// The device table scrolled down with the tabs on top: the active Devices tab joins the column header, which the
-    /// list's top scroll cue never reaches, so the tab keeps the header's own colour instead of taking the cue's shade
-    /// (it read as a near-black tab on a gray header). Its face, beside the name's stroke, and
-    /// the header's first rows under the join average within 4 levels of luma.
+    /// The device table scrolled down with the tabs on top: the active Devices tab joins the pane over the headings,
+    /// which the list's top scroll cue never reaches, so the tab keeps that color instead of taking the cue's shade
+    /// (it read as a near-black tab). Its face, beside the name's stroke, and the first rows under the join, over the
+    /// pieces, average within 4 levels of luma.
     /// </summary>
     // The pointer on a tab that isn't open brightens its name, and leaving the tab dims it again. The open tab's name has
     // the color that reads on its stroke, with the pointer on it or not. The pointer arrives as the tab's own MouseEnter,
@@ -955,10 +955,11 @@ internal static class TitleBarTabsTests
         }
         double face = Mean((int)Math.Ceiling(t.Top) + 6, (int)Math.Ceiling(t.Top) + 12);
         int join = (int)Math.Ceiling(Math.Max(p.Top, t.Bottom));
-        double header = Mean(join + 1, join + 4);
-        Console.WriteLine($"{when}: Devices scrolled {viewer.VerticalOffset:0}, its tab's face {face:0.#} on a header of {header:0.#}.");
-        if (Math.Abs(face - header) > 4)
-            Failures.Add($"{when}: with the device table scrolled the Devices tab is {face:0.#} on a column header of {header:0.#}; it takes the list's scroll shade.");
+        // The headings' pieces start 3 down.
+        double over = Mean(join, join + 2);
+        Console.WriteLine($"{when}: Devices scrolled {viewer.VerticalOffset:0}, its tab's face {face:0.#} on a pane of {over:0.#}.");
+        if (Math.Abs(face - over) > 4)
+            Failures.Add($"{when}: with the device table scrolled the Devices tab is {face:0.#} on a pane of {over:0.#}; it takes the list's scroll shade.");
         Save(window, shots, "title-tabs-devices-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
         while (viewer.VerticalOffset > 0.5 && down-- > -20) AppDoors.Wheel(viewer, 1);
         Pump(300);

@@ -689,13 +689,13 @@
                                 <ColumnDefinition Width="80"/>
                                 <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" Click="SortName_Click">
+                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" kui:HeadFace.Room="-4,3,16,4" Click="SortName_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{DynamicResource Str_Col_Name}"/>
                                     <TextBlock x:Name="NameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" Click="SortSize_Click">
+                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{DynamicResource Str_Col_Size}"/>
                                     <TextBlock x:Name="SizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>

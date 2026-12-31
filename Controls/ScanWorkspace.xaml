@@ -1,6 +1,10 @@
 <UserControl x:Class="KillerScan.Controls.ScanWorkspace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:a11y="clr-namespace:KillerFamily.Accessibility" xmlns:cm="clr-namespace:System.ComponentModel;assembly=System" xmlns:controls="clr-namespace:KillerScan.Controls" xmlns:kfc="clr-namespace:KillerFamily.Controls" Background="{DynamicResource BackgroundBrush}" UseLayoutRounding="True">
 <Grid>
 <Grid.Resources>
+    <!-- Heading words over the text of their column. Most cells' text starts 2 inside the cell's padding, the
+         address's after its trust mark, and the text of Type and of the devices' Open Ports right at the padding. -->
+    <DataTemplate x:Key="AddressHead"><TextBlock Text="{Binding}" Margin="{DynamicResource AddressHeadMargin}"/></DataTemplate>
+    <DataTemplate x:Key="PlainHead"><TextBlock Text="{Binding}" Margin="{DynamicResource PlainHeadMargin}"/></DataTemplate>
     <!-- The type cell, shared by the Devices grid and the Services grid so one list of
          colors serves both. The triggers match the raw English type, which is why
          ServiceRow carries the raw value and localizes separately for its CSV. -->
@@ -377,12 +381,14 @@
                     </DataGrid.ContextMenu>
 
                     <DataGrid.ColumnHeaderStyle>
+                        <!-- A piece of paper for each heading, as in App.xaml's ThemedDataGridColumnHeader. -->
                         <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="MinHeight" Value="{DynamicResource TableHeadMinHeight}"/>
                             <Setter Property="Background" Value="{DynamicResource TableHeaderBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TableHeadTextBrush}"/>
                             <Setter Property="FontSize" Value="11"/>
                             <Setter Property="FontWeight" Value="Normal"/>
-                            <Setter Property="Padding" Value="15,0,8,0"/>
+                            <Setter Property="Padding" Value="{DynamicResource DeviceHeadPadding}"/>
                             <Setter Property="BorderBrush" Value="{DynamicResource HeaderLineBrush}"/>
                             <Setter Property="BorderThickness" Value="0,0,0,1"/>
                             <Setter Property="Cursor" Value="Hand"/>
@@ -401,7 +407,7 @@
                                         <Border IsHitTestVisible="False" Panel.ZIndex="2"
                                                 BorderBrush="{DynamicResource BevelDarkBrush}"
                                                 BorderThickness="{DynamicResource BevelDarkThickness}"/>
-                                        <Border x:Name="hdrBg"
+                                        <controls:HeadFace x:Name="hdrBg"
                                                 Background="{TemplateBinding Background}"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
@@ -454,10 +460,14 @@
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                                <Setter TargetName="hdrBg" Property="Lifted" Value="True"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
+                                                <Setter TargetName="hdrBg" Property="Tint" Value="{DynamicResource SelectionBg}"/>
+                                                <Setter TargetName="hdrBg" Property="Lifted" Value="False"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TableHeadPressedTextBrush}"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -471,7 +481,7 @@
                              left edge. In the cell rather than a column of its own: a separate
                              column would sit at index 0 and fight the saved column order, and the
                              marker belongs to the row rather than being something to sort by. -->
-                        <DataGridTemplateColumn x:Name="ColIp" Header="{DynamicResource Str_Col_Ip}" Width="Auto" MinWidth="92" SortMemberPath="IpSortKey"
+                        <DataGridTemplateColumn x:Name="ColIp" Header="{DynamicResource Str_Col_Ip}" HeaderTemplate="{StaticResource AddressHead}" Width="Auto" MinWidth="92" SortMemberPath="IpSortKey"
                                                 CellStyle="{StaticResource IpCellStyle}">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -536,9 +546,9 @@
                                 </Style>
                             </DataGridTextColumn.ElementStyle>
                         </DataGridTextColumn>
-                        <DataGridTemplateColumn x:Name="ColType" Header="{DynamicResource Str_Col_Type}" Width="Auto" MinWidth="95" SortMemberPath="DeviceTypeDisplay"
+                        <DataGridTemplateColumn x:Name="ColType" Header="{DynamicResource Str_Col_Type}" HeaderTemplate="{StaticResource PlainHead}" Width="Auto" MinWidth="95" SortMemberPath="DeviceTypeDisplay"
                                                 CellTemplate="{StaticResource DeviceTypeCell}" CellStyle="{StaticResource DeviceTypeCellStyle}"/>
-                        <DataGridTextColumn x:Name="ColPorts" Header="{DynamicResource Str_Col_Ports}" Binding="{Binding OpenPortsDisplay}" Width="*" MinWidth="130">
+                        <DataGridTextColumn x:Name="ColPorts" Header="{DynamicResource Str_Col_Ports}" HeaderTemplate="{StaticResource PlainHead}" Binding="{Binding OpenPortsDisplay}" Width="*" MinWidth="130">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="FlowDirection" Value="LeftToRight"/>
@@ -588,7 +598,7 @@
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Ports}" Binding="{Binding Port}" Width="80"/>
                         <DataGridTextColumn Header="{DynamicResource Str_Col_DeviceName}" Binding="{Binding DeviceName}" Width="*"/>
                         <DataGridTextColumn Header="{DynamicResource Str_Col_Ip}" Binding="{Binding IpAddress}" Width="130"/>
-                        <DataGridTemplateColumn Header="{DynamicResource Str_Col_Type}" Width="150" SortMemberPath="DeviceTypeDisplay" CellTemplate="{StaticResource DeviceTypeCell}" CellStyle="{StaticResource DeviceTypeCellStyle}"/>
+                        <DataGridTemplateColumn Header="{DynamicResource Str_Col_Type}" HeaderTemplate="{StaticResource PlainHead}" Width="150" SortMemberPath="DeviceTypeDisplay" CellTemplate="{StaticResource DeviceTypeCell}" CellStyle="{StaticResource DeviceTypeCellStyle}"/>
                     </DataGrid.Columns>
                 </DataGrid>
 

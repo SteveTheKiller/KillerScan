@@ -46,6 +46,7 @@ internal static class WindowParts
         SecondClickClosesTheMenu();
         TerminalLoadsOnlyItsFonts();
         EveryAppsKeysWork();
+        HeadingsStandOverTheirColumns();
         RailHidesAndComesBack();
         SidebarGrowsWithTheApp();
         NewPlaceIsASplitButton();
@@ -738,6 +739,44 @@ internal static class WindowParts
             window.MouseUp(at, button);
             Program.Wait(400);
         }
+    }
+
+    // Each heading of a table is a piece of paper 32 high with its words over the text below. 98SE has its header of 28.
+    private static void HeadingsStandOverTheirColumns()
+    {
+        var before = ThemeManager.Current;
+        var window = Open(1200, 640);
+        foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
+        {
+            ThemeManager.Apply(theme);
+            foreach (string view in new[] { "devices", "services" })
+            {
+                Page(window).SetView(view);
+                Program.Wait(600);
+                var table = Page(window).FindControl<DataGrid>(view == "devices" ? "ResultsGrid" : "ServicesGrid")!;
+                var heads = table.GetVisualDescendants().OfType<DataGridColumnHeader>().Where(head => head.IsEffectivelyVisible && head.Content is string { Length: > 0 }).ToList();
+                var row = table.GetVisualDescendants().OfType<DataGridRow>().Where(one => one.IsEffectivelyVisible).OrderBy(one => one.Bounds.Y).First();
+                var wrong = new List<string>();
+                bool cut = theme != Theme.SE98;
+                foreach (var head in heads)
+                {
+                    var face = head.GetVisualDescendants().OfType<CutFace>().FirstOrDefault();
+                    if (face?.IsCut != cut || head.Bounds.Height != (cut ? 32 : 28)) wrong.Add($"{head.Content}: cut {face?.IsCut}, {head.Bounds.Height} high");
+                    if (!cut) continue;
+                    double left = Left(head, table);
+                    double words = Left(head.GetVisualDescendants().OfType<TextBlock>().First(text => text.Text == (string)head.Content!), table);
+                    var cell = row.GetVisualDescendants().OfType<DataGridCell>().First(one => Math.Abs(Left(one, table) - left) < 1);
+                    double text = Left(cell.GetVisualDescendants().OfType<TextBlock>().First(), table);
+                    if (Math.Abs(words - text) > 0.6) wrong.Add($"{head.Content}: its words start at {words}, the text at {text}");
+                }
+                Program.Check($"the headings stand over their columns ({theme}, {view})", heads.Count > 3 && wrong.Count == 0, $"{heads.Count} headings; {string.Join("; ", wrong)}");
+            }
+        }
+        Page(window).SetView("devices");
+        ThemeManager.Apply(before);
+        Close(window);
+
+        static double Left(Control part, DataGrid table) => part.TranslatePoint(new Point(0, 0), table)!.Value.X;
     }
 
     // Alt+Shift+K the themes, Alt+Shift+J the languages, Shift+F12 the release notes, Ctrl+Q the end. A terminal keeps Ctrl+Q.

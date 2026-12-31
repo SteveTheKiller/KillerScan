@@ -382,9 +382,10 @@ namespace KillerScan.Shell
             // 98SE: Win98's own tab control, drawn by RetroTabs (Shell/RetroTabs.cs).
             bool retro = Services.ThemeManager.Current == Services.Theme.SE98;
             grain.Opacity = 0;
-            // On top of a table (Devices, Services) the tab joins the column header, not the page, so it takes the
-            // header's colour and the two read as one band.
-            bool onHeader = TabOnHeader(tab.View);
+            // On top of a table (Devices, Services) in 98SE or a contrast theme the tab joins the column header, not the
+            // page, so it takes the header's color and the two read as one band. Everywhere else the headings are cut
+            // pieces with the pane around them, and the tab joins that.
+            bool onHeader = TabOnHeader(tab.View) && TryFindResource("CutPaper") is not true;
             string face = onHeader ? "TableHeaderBrush" : "ScanContentPaneBrush";
             // 98SE: the selected Terminal tab opens into the terminal's screen, so it wears the screen and its text,
             // with the tabs above the page or below it.

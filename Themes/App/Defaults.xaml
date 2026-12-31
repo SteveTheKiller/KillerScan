@@ -43,6 +43,11 @@
     <!-- Takes the list out to the card's edge, over ShortcutsContentMargin (Services/ThemeManager.cs), and no further. -->
     <Thickness x:Key="ShortcutsScrollBleed">0,0,-24,-10</Thickness>
     <Thickness x:Key="ShortcutsScrollInset">0,0,24,4</Thickness>
+    <!-- Where the words of a table's headings start: over the text of their column (ScanWorkspace.xaml). -->
+    <Thickness x:Key="DeviceHeadPadding">10,0,8,0</Thickness>
+    <Thickness x:Key="ServiceHeadPadding">10,0,8,0</Thickness>
+    <Thickness x:Key="AddressHeadMargin">4,0,0,0</Thickness>
+    <Thickness x:Key="PlainHeadMargin">-2,0,0,0</Thickness>
     <SolidColorBrush x:Key="KsCatViews"    Color="#00fff9" po:Freeze="True"/>
     <SolidColorBrush x:Key="KsCatScan"     Color="#39ff14" po:Freeze="True"/>
     <SolidColorBrush x:Key="KsCatDevice"   Color="#ffd319" po:Freeze="True"/>

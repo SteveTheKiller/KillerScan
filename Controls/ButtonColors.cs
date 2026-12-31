@@ -42,6 +42,7 @@ internal static class InkTheme
         DangerButton.Finish(theme);
         CutButtons.Finish(theme, classic);
         CutButtons.IconRoom(theme, classic);
+        CutButtons.TableHeads(theme, classic);
         // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
         theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;
     }
@@ -207,6 +208,20 @@ internal static class CutButtons
         theme["SmallGlyphButtonSize"] = classic ? 20.0 : 26.0;
         theme["ViewButtonHeight"] = classic ? 24.0 : 26.0;
         theme["PickerButtonHeight"] = classic ? 22.0 : 26.0;
+    }
+
+    /// <summary>The headings of tables (HeadFace in CutFace.cs): paper a step lighter than the pane, close to white in a light theme, with the
+    /// text's full color, and room for the piece and its shadow. 98SE and a contrast theme keep their header.</summary>
+    internal static void TableHeads(ResourceDictionary theme, bool classic)
+    {
+        theme["TableHeadMinHeight"] = classic ? 0.0 : 32.0;
+        theme["TableHeadTextBrush"] = theme[classic ? "MutedTextBrush" : "TextBrush"];
+        theme["TableHeadPressedTextBrush"] = theme[classic ? "TextBrush" : "SelectionFg"];
+        theme["PickerHeadTextBrush"] = theme[classic ? "DimTextBrush" : "TextBrush"];
+        theme["PickerSizeHeadMargin"] = new Thickness(0, 0, classic ? 0 : 10, 0);   // over its numbers, clear of the next piece
+        theme["TableHeadBrush"] = theme["TableHeaderBrush"];
+        if (!classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane)
+            theme["TableHeadBrush"] = Frozen(ColorContrast.Mix(pane[0], Colors.White, ColorContrast.Lightness(pane[0]) > 50 ? 0.87 : 0.16));
     }
 
     /// <summary>Run on a theme once all of its buttons are in place.</summary>

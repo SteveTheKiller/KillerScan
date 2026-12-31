@@ -515,6 +515,9 @@ public class SharedDataGrid : Avalonia.Controls.DataGrid
     protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
+        // Avalonia's own line under the headings goes where those are cut pieces on the pane (HeadFace in CutFace.cs).
+        if (e.NameScope.Find<Avalonia.Controls.Shapes.Rectangle>("PART_ColumnHeadersAndRowsSeparator") is { } line)
+            line.Bind(OpacityProperty, Avalonia.Controls.ResourceNodeExtensions.GetResourceObservable(this, "CutPaper", cut => cut is true ? 0.0 : 1.0));
         if (ColumnHeaderTheme == null || e.NameScope.Find<DataGridColumnHeader>("PART_TopRightCornerHeader") is not { } corner) return;
         corner.Theme = ColumnHeaderTheme;
         corner.Padding = default;

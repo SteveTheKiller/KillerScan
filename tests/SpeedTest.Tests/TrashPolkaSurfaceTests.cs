@@ -295,13 +295,11 @@ internal static class TrashPolkaSurfaceTests
     private static readonly Dictionary<string, double> InkMeans = [];
     private static List<Rect> Cards = [];
 
-    // A tab above a table joins its column header, which has no ink, so a tab without ink there is right; any tab that carries
-    // ink has to run it into the page under it.
+    // A tab above a page is a part of it, so it carries the page's ink, also over the headings of a table.
     private static void CheckTopJoin(BitmapSource on, BitmapSource off, FrameworkElement tab, Rect tabBounds, string name)
     {
         var (tabMean, _) = Difference(on, off, Inset(tabBounds, 6));
         Console.WriteLine($"{name}: tab mean diff {tabMean:F2}.");
-        if (tabMean < 0.3 && (string)tab.Tag is "scan" or "services") { Console.WriteLine($"{name}: tab without ink on the column header."); return; }
         if (tabMean < 0.3) Failures.Add($"{name}: the active tab renders flat against an inked page.");
     }
 
@@ -331,6 +329,7 @@ internal static class TrashPolkaSurfaceTests
         {
             string name = pair.Key;
             string other = name.Contains("-bottom") ? name.Replace("-bottom", "-top") : name.Replace("-top", "-bottom");
+            // With the tabs below, a table's headings lie where its tab stands with the tabs on top.
             if (pair.Value.OnHeader || !Frames.TryGetValue(other, out var page)) continue;
             var tab = pair.Value;
             var area = Inset(tab.Tab, 6);

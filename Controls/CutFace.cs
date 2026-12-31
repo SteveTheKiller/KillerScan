@@ -157,10 +157,12 @@ namespace KillerScan.Controls
             "Grain", typeof(object), typeof(CutFace), new PropertyMetadata(null, Redraw));
 
 #if NET48 || WINDOWS
-        private protected bool CanBeClicked => IsEnabled;
+        private protected virtual bool CanBeClicked => IsEnabled;
 #else
-        private protected bool CanBeClicked => IsEffectivelyEnabled;
+        private protected virtual bool CanBeClicked => IsEffectivelyEnabled;
 #endif
+        // It is up at rest too, also where nothing can be clicked.
+        private protected virtual bool AlwaysStands => false;
 
         // The theme cuts its pieces now, or it no longer does.
         private protected virtual void PaperChanged() => Move();
@@ -419,7 +421,7 @@ namespace KillerScan.Controls
             get
             {
                 Brush? fill = Seen;
-                if (!Shows(fill) || !CanBeClicked || TemplatedParent is ButtonBase { IsPressed: true }) return 0;
+                if (!Shows(fill) || !(CanBeClicked || AlwaysStands) || TemplatedParent is ButtonBase { IsPressed: true }) return 0;
                 return Stands || ReferenceEquals(fill, GetValue(SelectionProperty)) ? 1 : GetValue(UpProperty) is double part ? part : 0;
             }
         }
@@ -504,7 +506,7 @@ namespace KillerScan.Controls
 
         private void Move()
         {
-            double to = Lifted && IsCut ? 1 : 0;
+            double to = Lifted && IsCut && (CanBeClicked || !AlwaysStands) ? 1 : 0;
             if (_to == to) return;
             _to = to;
             // A press goes down as fast as the button came up. It is slower when the pointer leaves.
@@ -543,6 +545,80 @@ namespace KillerScan.Controls
             _shift.Y = -up;
         }
         private UIElement? _moved;
+    }
+
+    /// <summary>
+    /// The paper behind the heading of one column of a table: a piece a step lighter than the pane it lies on, with the raised edges and a small
+    /// shadow. It fills the heading in its template, or its cell of a table that is built by hand, and lies inside that with a gap all round
+    /// (<see cref="RoomProperty"/>), so the words stay where they were.
+    /// <para>One that sorts is clean and rises under the pointer, by <see cref="CutFace.Lifted"/>. One that can't be clicked has the film grain and
+    /// stays: a column that doesn't sort, or a piece with IsEnabled false. The strip past the last column has no piece.</para>
+    /// In 98SE and in a Windows contrast theme it is a Border with the Background and the line its style gives it.
+    /// </summary>
+    public class HeadFace : CutFace
+    {
+        public HeadFace()
+        {
+            Stands = true;
+            this.SetResourceReference(CutFillProperty, "TableHeadBrush");
+        }
+
+        /// <summary>The gap between the piece and its box. Set it on the heading's button where the columns stand closer or further apart than usual.</summary>
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty RoomProperty = DependencyProperty.RegisterAttached(
+            "Room", typeof(Thickness), typeof(HeadFace), new PropertyMetadata(new Thickness(2, 3, 2, 4)));
+#else
+        // A style sets it, and there that takes a property that says its type.
+        public static readonly Avalonia.AttachedProperty<Thickness> RoomProperty =
+            Avalonia.AvaloniaProperty.RegisterAttached<HeadFace, Avalonia.StyledElement, Thickness>("Room", new Thickness(2, 3, 2, 4));
+#endif
+        public static Thickness GetRoom(DependencyObject head) => (Thickness)head.GetValue(RoomProperty)!;
+        public static void SetRoom(DependencyObject head, Thickness value) => head.SetValue(RoomProperty, value);
+
+        private protected override bool AlwaysStands => true;
+
+#if NO_TABLES
+        private protected override bool CanBeClicked => base.CanBeClicked;
+        private static bool IsFiller => false;
+#else
+        private protected override bool CanBeClicked => base.CanBeClicked && (TemplatedParent is not DataGridColumnHeader head || Sorts(head));
+
+        // What a table shows past its last column, and over its scroll bar.
+        private bool IsFiller => TemplatedParent is DataGridColumnHeader { Column: null };
+
+#if NET48 || WINDOWS
+        private static bool Sorts(DataGridColumnHeader head) => head.CanUserSort;
+#else
+        private static bool Sorts(DataGridColumnHeader head) => head.Column is { CanUserSort: true };
+#endif
+#endif
+
+        internal override Point[] Corners()
+        {
+            Thickness room = GetRoom(TemplatedParent as DependencyObject ?? this);
+            double w = Math.Max(1, RenderSize.Width - room.Left - room.Right), h = Math.Max(1, RenderSize.Height - room.Top - room.Bottom);
+            Point[] own = Corners(CutOf(this), w, h);
+            double left = Math.Min(own[0].X, own[3].X), right = Math.Max(own[1].X, own[2].X) - w, top = Math.Min(own[0].Y, own[1].Y), foot = Math.Max(own[2].Y, own[3].Y) - h;
+            for (int i = 0; i < 4; i++) own[i] = new Point(own[i].X + room.Left - (i is 0 or 3 ? left : right), own[i].Y + room.Top - (i < 2 ? top : foot));
+            return own;
+        }
+
+        // How dark the shadow is under a dark piece and under a light one, and how far it lies below.
+        private const double Dark = 0.32, Light = 0.16, Below = 1;
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            if (IsCut && IsFiller) return;
+            if (IsCut && RenderSize.Width > 0 && RenderSize.Height > 0)
+            {
+                // Three copies on each other, the largest one unit wider, are as soft as a blur of one. It stays where it is when the piece goes up.
+                double strength = ColorContrast.Lightness(ColorContrast.Middle(CutFill)) > 50 ? Light : Dark;
+                var shade = new SolidColorBrush(Color.FromArgb((byte)Math.Round(255 * (1 - Math.Pow(1 - strength, 1 / 3.0))), 0, 0, 0));
+                Point[] corners = Corners().Select(p => new Point(p.X, p.Y + Below + Raised)).ToArray();
+                foreach (double wider in new[] { 1, 0.5, 0 }) dc.DrawGeometry(shade, null, CutTab.Shape(Inside(corners, -wider)));
+            }
+            base.OnRender(dc);
+        }
     }
 
     /// <summary>

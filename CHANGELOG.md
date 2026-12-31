@@ -25,7 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - HTML reports take about half the space.
 - In every theme but 98SE, each key on the F1 keyboard says in a word or two what it does.
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
-- In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
+- In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)

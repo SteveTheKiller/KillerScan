@@ -100,12 +100,15 @@
                 </Border>
             </ControlTemplate>
 
+            <!-- Each heading is a piece of paper on the pane (HeadFace in Controls/CutFace.cs). 98SE and a contrast theme
+                 keep the strip and its line. -->
             <Style x:Key="ThemedDataGridColumnHeader" TargetType="DataGridColumnHeader">
+                <Setter Property="MinHeight" Value="{DynamicResource TableHeadMinHeight}"/>
                 <Setter Property="Background" Value="{DynamicResource TableHeaderBrush}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TableHeadTextBrush}"/>
                 <Setter Property="FontSize" Value="11"/>
                 <Setter Property="FontWeight" Value="Normal"/>
-                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="Padding" Value="{DynamicResource ServiceHeadPadding}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource HeaderLineBrush}"/>
                 <Setter Property="BorderThickness" Value="0,0,0,1"/>
                 <Setter Property="Cursor" Value="Hand"/>
@@ -120,7 +123,7 @@
                             <Border IsHitTestVisible="False" Panel.ZIndex="2"
                                     BorderBrush="{DynamicResource BevelDarkBrush}"
                                     BorderThickness="{DynamicResource BevelDarkThickness}"/>
-                            <Border x:Name="hdrBg"
+                            <controls:HeadFace x:Name="hdrBg"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
@@ -170,11 +173,14 @@
                                 </Trigger>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                    <Setter TargetName="hdrBg" Property="Lifted" Value="True"/>
                                     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                                    <Setter TargetName="hdrBg" Property="Tint" Value="{DynamicResource SelectionBg}"/>
+                                    <Setter TargetName="hdrBg" Property="Lifted" Value="False"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource TableHeadPressedTextBrush}"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

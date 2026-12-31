@@ -69,6 +69,11 @@
     <SolidColorBrush x:Key="TopologyNodeHoverTextBrush" Color="#FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="TableHoverTextBrush" Color="#1c5527" />
     <Thickness x:Key="PaneEdgeThickness">0</Thickness>
+    <!-- The gray header keeps its words where they were. -->
+    <Thickness x:Key="DeviceHeadPadding">15,0,8,0</Thickness>
+    <Thickness x:Key="ServiceHeadPadding">8,0</Thickness>
+    <Thickness x:Key="AddressHeadMargin">0</Thickness>
+    <Thickness x:Key="PlainHeadMargin">0</Thickness>
     <SolidColorBrush x:Key="WatchUpBrush" Color="#007000" />
     <SolidColorBrush x:Key="WatchDownBrush" Color="#AA0000" />
     <SolidColorBrush x:Key="WatchIdleBrush" Color="#808080" />

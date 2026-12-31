@@ -187,6 +187,7 @@ namespace KillerFamily.Accessibility
             d["CutPaper"] = false;
             d["OneColorIcons"] = true;   // the Killer icons, in the color of the text (CutIcon.cs)
             KillerFamily.Theming.CutButtons.IconRoom(d, classic: false);
+            KillerFamily.Theming.CutButtons.TableHeads(d, classic: true);
             d["UncutVisibility"] = Visibility.Visible;
             d["OffOpacity"] = 1.0;
             Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush");
