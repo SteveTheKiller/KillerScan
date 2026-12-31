@@ -139,8 +139,8 @@ namespace KillerScan.Controls
             var row = new WrapPanel();
             string[] ways = keys.Split(new[] { " / " }, StringSplitOptions.None);
             for (int i = 0; i < ways.Length; i++) row.Children.Add(Way(at, ways[i], ref place, i < ways.Length - 1));
-            // The keys read from the left everywhere, like the keyboard.
-            return new PaperKey(keys) { Child = row, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Top };
+            // The keys read from the left everywhere, like the keyboard, and stand where the row begins, on the right in Arabic.
+            return new PaperKey(keys) { Child = row, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         }
 
         /// <summary>The width that holds each of these shortcuts on a line, and <paramref name="least"/> when all of them need less.</summary>

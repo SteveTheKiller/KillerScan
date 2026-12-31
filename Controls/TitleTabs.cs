@@ -15,8 +15,8 @@ using System.Collections.Generic;
 //   - KillerBench's tabs are named after tools, and several can be too long for that. It passes Fit
 //     the width each open name needs. Room that is left once every tab shows then goes to the names
 //     that need it, up to 240px a tab and most of it to the longest. Where that isn't enough, the tabs
-//     with short names give them what they don't need themselves, down to 120px. A tab never leaves
-//     the bar for that: as many show as with short names.
+//     with short names give them what they don't need themselves, down to 120px, but not in 98SE. A
+//     tab never leaves the bar for that: as many show as with short names.
 //   - A search box or the like beside the tabs gives up its room between those two steps: first the
 //     tabs go to 120px, then the box gets narrower, then the tabs go to 100px. Room tells the app
 //     how much the tabs ask for. The box is the app's own, and so is how far it shrinks or folds.
@@ -156,7 +156,8 @@ namespace KillerFamily.Windowing
         /// </summary>
         /// <param name="names">The width each open tab needs to show its whole name.</param>
         /// <param name="widths">Each tab's own width, in the same order.</param>
-        public static bool Fit(double from, double to, IReadOnlyList<double> names, double before, double button, double overflow, out TitleTabStrip strip, out double[] widths)
+        /// <param name="classic">98SE, where no tab gives up any of its own width.</param>
+        public static bool Fit(double from, double to, IReadOnlyList<double> names, double before, double button, double overflow, bool classic, out TitleTabStrip strip, out double[] widths)
         {
             widths = new double[names.Count];
             if (!Fit(from, to, names.Count, before, button, overflow, out strip)) return false;
@@ -168,7 +169,7 @@ namespace KillerFamily.Windowing
             strip.Left -= left;
             double spare = 0;
             for (int tab = 0; tab < widths.Length; tab++) spare += Spare(names[tab], strip.TabWidth);
-            double given = strip.Shown < names.Count ? 0 : Math.Min(lacking - left, spare);
+            double given = classic || strip.Shown < names.Count ? 0 : Math.Min(lacking - left, spare);
             if (given > 0)
                 for (int tab = 0; tab < widths.Length; tab++)
                     widths[tab] += given * (Lacks(names[tab], strip.TabWidth) / lacking - Spare(names[tab], strip.TabWidth) / spare);
