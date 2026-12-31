@@ -6,42 +6,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 saves your scans from the first one on, keeps speed tests in History, and adds Dutch and Thai.
+2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, and has a new look.
 
 ### Fixed
-- On Windows, when the graphics driver hangs as KillerScan starts, KillerScan starts again without the graphics card instead of staying invisible and keeping the processor busy.
-- On Windows, the card behind the Place button opens under it in a maximized window too. It opened above the screen's edge there.
-- In an enlarged app in a small window, the device filter no longer covers the Place button. The app's name makes room for it.
-- The sidebar and the icons beside it grow with the app size, like the rest of the window.
+- On Windows, KillerScan starts again without the graphics card when the graphics driver hangs at the start. It stayed invisible and kept the processor busy.
+- The sidebar, its icons, right-click cards and menus grow with the app size, like the rest of the window. In an enlarged app in a small window, the device filter no longer covers the button beside the target box.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
-- On Linux, the heading over the list of Places no longer turns into "History" when you switch languages.
-- `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
-- Device names in a topology map saved as a web page are no longer in Times.
-- The scroll bar of the F1 shortcut list stays inside its card. In 98SE its lower arrow hung out under it.
-- The KillerSpeed results table has a straight right edge in Chinese, Japanese, Korean and Hindi too.
+- `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
+- On Windows, the card behind the Place button opens under it in a maximized window too, instead of above the screen's edge.
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
-- A file name typed with a dot at its end is saved with one dot before its type instead of two.
+- A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
-- Locations are called Places. Everybody starts in "My network", which saves every scan. "Scan without saving" is in the same list.
-- The Place button opens a card with all your Places, the scans saved in this one, and a pencil to edit it.
-- The sidebar has one large New Place button. The arrow beside it opens Import Place.
-- On a network KillerScan hasn't seen before, a bar offers a new Place for it.
-- On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
+- Locations are called Places. Everybody starts in "My network", which saves every scan, and "Scan without saving" is in the same list. On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
+- The Place button opens a card with all your Places and the scans saved in this one. On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - HTML reports take about half the space.
-- In every theme but 98SE, the F1 list and keyboard show their keys as pieces of paper. Each key on the keyboard says in a word or two what it does, on a stroke in its group's color.
-- The icons beside the device list are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
-- Right-click cards and menus grow with the app size.
-- In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper with raised edges, corners are square, and the open tab, headings and scan dates stand on a highlighter stroke. In Trash Polka that makes them easy to read over the artwork.
-- In every theme but 98SE, the icons are Killer Tools' own: larger, and black with a white outline, so they stand out on any color. The one on a device's card keeps its type's color.
+- In every theme but 98SE, each key on the F1 keyboard says in a word or two what it does.
+- The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
+- In every theme but 98SE, tabs, buttons and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 
 ### Added
-- On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. PCs that only tell an administrator ask for a login, which is never saved and is forgotten when KillerScan closes.
-- Speed tests are saved to History, with their speeds in the list and all figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
+- On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)
+- Speed tests are saved to History, with all their figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
+- Dutch and Thai, bringing KillerScan to 30 languages.
 - The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
-- Dutch and Thai, bringing KillerScan to 30 languages.
 
 ## [2.0.2] - 2026-12-28
 

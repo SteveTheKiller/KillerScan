@@ -21,10 +21,11 @@ KillerScan is a free, open-source network scanner for Windows and Linux. It's bu
 - Tell routers, printers, cameras, NAS boxes, phones, and more apart
 - Spot Chromecasts, Sonos, and AirPlay devices by what they announce
 - Look up the maker of every device from the full IEEE lists, offline
+- See who is logged in on each Windows PC
 - Read web page titles, SSH banners, certificates, NetBIOS, and SNMP
 - Dig further into one device or all of them with Deep Scan
 - Choose which checks a scan runs
-- Keep scans, speed tests, device names, approvals, and history for each customer site
+- Save every scan from the first one on, and give each customer site its own Place for scans, speed tests, device names, and approvals
 - Compare a scan with earlier ones and flag devices that are new
 - See every open port on the network in one list
 - Map the network and save it as a PNG, JPG, or HTML page
@@ -38,7 +39,7 @@ KillerScan is a free, open-source network scanner for Windows and Linux. It's bu
 - Let an AI agent scan for you through KillerMCP
 - Run it portable, or install it for yourself or everyone on the PC
 - Put the tabs on top, at the bottom, or in the title bar
-- Hide the sidebar's icons until the mouse comes near
+- Pick one of three sizes for the sidebar's icons, or hide them until the mouse comes near
 - Hear its messages through a screen reader, on Windows and Linux
 - Press F1 for a map of every keyboard shortcut
 - 14 themes, 30 languages, and app sizes from 70% to 250%
