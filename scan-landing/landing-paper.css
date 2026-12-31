@@ -107,8 +107,9 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
 /* ---- The edges of a raised piece ---- */
 /* Light at the top and the left and dark at the bottom and the right, one pixel of the screen wide, as in the apps (CutShape in
    KillerUI's Controls/MarkerStroke.cs). A pale fill takes more light and less shade. --edges paints the four sides in bands
-   of --band, and the piece shows only the outer pixel of them. */
-:is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x) {
+   of --band, and the piece shows only the outer pixel of them. A pane has them as its border, and its open tab as its line
+   (landing-ink.js), so the two are one piece. */
+:is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut) {
   --fill: color-mix(in srgb, var(--text) 30%, var(--bg)); --lit: rgb(255 255 255 / 45%); --dim: rgb(0 0 0 / 48%);
   --hair: calc(1px / var(--ui-scale, 1)); --band: 4px; --from: left; --to: right;
   --edges:
@@ -118,10 +119,12 @@ html[dir="rtl"] .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 88px;
     linear-gradient(var(--dim) 0 0) left 0 bottom 0 / 100% var(--band) no-repeat;
 }
 @supports (color: lab(from red 100 0 0 / calc(l * 1))) {
-  :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x) {
+  :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut) {
     --lit: lab(from var(--fill) 100 0 0 / calc(.38 + .32 * clamp(0, (l - 60) * 1000, 1))); --dim: lab(from var(--fill) 0 0 0 / calc(.55 - .15 * clamp(0, (l - 60) * 1000, 1))); }
 }
-
+:is(#paper, .content) { --fill: var(--bg); }
+:is(#paper, .feature-stage, .lin-term, .cut) { --fill: var(--modal); }
+:is(#paper, .content, .feature-stage, .lin-term) { border-color: var(--lit) var(--dim) var(--dim) var(--lit); }
 /* ---- Buttons, rows and dropdowns ---- */
 /* A browser too old for nested rules keeps the plain buttons. In a contrast theme they have the system's look. */
 @supports selector(&) {

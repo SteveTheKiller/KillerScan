@@ -288,11 +288,13 @@
     paper.className = 'cut-paper';
     paper.style.width = w + 24 + 'px';
     paper.style.height = h + 24 + 'px';
-    paper.style.clipPath = 'polygon(' + [[x0 + 1, foot], [x0 + 1, h - 1], edge[1], edge[2], [x1 - 1, h - 1], [x1 - 1, foot]].map(function (q) {
+    paper.style.clipPath = 'polygon(' + [[x0 + 1, foot], [x0 + 1, h - 1], [x0, h - 1], [left - .5, c[1]], [right + .5, c[3]], [x1, h - 1], [x1 - 1, h - 1], [x1 - 1, foot]].map(function (q) {
       return (q[0] + 12).toFixed(2) + 'px ' + (q[1] + 12).toFixed(2) + 'px';
     }).join(',') + ')';
     var art = svg('svg', { width: 1, height: 1 }, made);
-    svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
+    /* The light is at the top left. The lines end on the page's own top line. */
+    svg('polyline', { points: points([[edge[0][0], h - 1], edge[1], edge[2]], 0, 0), 'class': 'cut-line cut-lit' }, art);
+    svg('polyline', { points: points([edge[2], [edge[3][0], h - 1]], 0, 0), 'class': 'cut-line cut-dim' }, art);
     /* The stroke fills the tab, whatever the length of its name, with a little paper left around it. */
     var high = Math.min(edge[1][1], edge[2][1]) + KEEP, low = h - KEEP;
     function side(foot, head, y) { return head[0] + (foot[0] - head[0]) * (y - head[1]) / (foot[1] - head[1]); }
@@ -358,11 +360,14 @@
     paper.className = 'cut-paper';
     paper.style.width = w + 24 + 'px';
     paper.style.height = h + 24 + 'px';
-    paper.style.clipPath = 'polygon(' + [[d + .6, 1], [d - 1, 1], edge[1], edge[2], [d - 1, h - 1], [d + .6, h - 1]].map(function (q) {
+    paper.style.clipPath = 'polygon(' + [[d + .6, 1], [d - 1, 1], [d - 1, 0], [c[1], c[0]], [c[3], h + c[2]], [d - 1, h], [d - 1, h - 1], [d + .6, h - 1]].map(function (q) {
       return (X(q[0]) + 12).toFixed(2) + 'px ' + (q[1] + 12).toFixed(2) + 'px';
     }).join(',') + ')';
     var art = svg('svg', { width: 1, height: 1 }, made);
-    svg('polyline', { points: points(edge, 0, 0), 'class': 'cut-line' }, art);
+    /* The light is at the top left in both reading directions, so the outer end is dark where the tabs are on the right. */
+    var line = [[d - 1, .5], edge[1], edge[2], [d - 1, h - .5]], turn = rtl ? 2 : 3;
+    svg('polyline', { points: points(line.slice(0, turn), 0, 0), 'class': 'cut-line cut-lit' }, art);
+    svg('polyline', { points: points(line.slice(turn - 1), 0, 0), 'class': 'cut-line cut-dim' }, art);
 
     /* One stroke fills the tab, also behind a name on two lines. */
     var high = .5 + KEEP, low = h - .5 - KEEP, near = Math.max(edge[1][0], edge[2][0]) + KEEP, far = d - KEEP;
@@ -407,7 +412,7 @@
     '.cut{position:absolute;left:-1px;top:-1px;width:0;height:0;z-index:-1;pointer-events:none}' +
     '.cut-paper{position:absolute;left:-12px;top:-12px;background:var(--modal) var(--grain-img) repeat fixed;background-size:256px 256px}' +
     '.cut svg{position:absolute;left:0;top:0;overflow:visible}' +
-    '.cut-line{fill:none;stroke:var(--tab-line);stroke-width:1}.cut-ink{fill:var(--accent)}' +
+    '.cut-line{fill:none;stroke-width:1}.cut-lit{stroke:var(--lit)}.cut-dim{stroke:var(--dim)}.cut-ink{fill:var(--accent)}' +
     '.cut-page.cut-l{border-top-left-radius:0!important}.cut-page.cut-r{border-top-right-radius:0!important}' +
     '.cut-host{isolation:isolate}.cut-shade{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.cut-shade[hidden]{display:none}' +
     '.cut-shade svg{display:block}.cut-cast{position:absolute;overflow:hidden}';
