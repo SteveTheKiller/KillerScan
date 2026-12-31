@@ -428,28 +428,49 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
   @media not (forced-colors: active) {
     /* Each heading is a raised piece in the selection's color. Nothing happens on a click there, so it has the grain. */
     :is(#paper, .spec-table, .engine-doc table) th {
-      --t1: 0px; --t2: 1px; --s1: 3px /*=keep*/; --s2: 0px; --f1: 1px; --f2: 0px; --e1: 0px; --e2: 3px /*=keep*/; --gap: 5px /*=keep*/;
+      --t1: 0px; --t2: 1px; --f1: 1px; --f2: 0px; --gap: 5px /*=keep*/; --near: 3px /*=keep*/; --far: -3px /*=keep*/;
+      --n: calc(var(--near) * var(--flip-near, 1) * var(--turn-near, 1)); --f: calc(var(--far) * var(--flip-far, 1) * var(--turn-far, 1)); --l: var(--n); --r: var(--f);
       --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)); --shade: rgb(0 0 0 / 42%);
       position: relative; isolation: isolate; padding-block: 6px 9px /*=keep*/; color: var(--sel-text); filter: drop-shadow(0 1px 1px var(--shade));
-      &::before, &::after { content: ""; position: absolute; inset-block: 3px 4px /*=keep*/; inset-inline: 0 var(--gap); z-index: -1; pointer-events: none; --shape: var(--s1) var(--t1), calc(100% - var(--e1)) var(--t2), calc(100% - var(--e2)) calc(100% - var(--f2)), var(--s2) calc(100% - var(--f1)); clip-path: polygon(var(--shape)); }
+      &::before, &::after { content: ""; position: absolute; inset-block: 3px 4px /*=keep*/; inset-inline: 0 var(--gap); z-index: -1; pointer-events: none; 
+        clip-path: polygon(max(0px, var(--l)) var(--t1), calc(100% - max(0px, var(--r))) var(--t2), calc(100% - max(0px, -1 * var(--r))) calc(100% - var(--f2)), max(0px, -1 * var(--l)) calc(100% - var(--f1))); }
       &::before { background: var(--edges), var(--sel-fill); }
       &::after { margin: 1px; background: var(--grain-img) 0 0 / 256px 256px /*=keep*/, var(--sel-fill); }
       &:last-child { --gap: 0px; }
-      &:nth-child(3n + 2) { --t1: 1px; --t2: 0px; --s1: 0px; --s2: 2px /*=keep*/; --f1: 0px; --f2: 1px; --e1: 0px; --e2: 2px /*=keep*/; }
-      &:nth-child(3n) { --t1: 1px; --t2: 0px; --s1: 2px /*=keep*/; --s2: 0px; --f1: 1px; --f2: 0px; --e1: 2px /*=keep*/; --e2: 0px; }
+      &:nth-child(even) { --t1: 1px; --t2: 0px; --near: -2px /*=keep*/; }
+      &:nth-child(3n + 2) { --f1: 0px; --f2: 1px; --far: 4px /*=keep*/; }
+      &:nth-child(3n) { --near: 4px /*=keep*/; --far: -2px /*=keep*/; }
       html[data-theme="light"] & { --shade: rgb(0 0 0 / 24%); }
-      html[dir="rtl"] &::before, html[dir="rtl"] &::after { --shape: var(--e1) var(--t2), calc(100% - var(--s1)) var(--t1), calc(100% - var(--s2)) calc(100% - var(--f1)), var(--e2) calc(100% - var(--f2)); }
+      html[dir="rtl"] & { --l: var(--f); --r: var(--n); }
     }
-    /* Every second row has a faint stripe with a slanted end on each side, no two alike, cut from the row itself. --a and --b are
-       how far the top and the foot of its near end are in from the edge, --c and --d those of its far end. The words keep out of it. */
-    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(even of :has(> td)) {
-      --a: 9px /*=keep*/; --b: 0px; --c: 0px; --d: 13px /*=keep*/; background: rgb(255 255 255 / 7%);
-      clip-path: polygon(calc(var(--a) * var(--cut, 1)) 0, calc(100% - var(--c) * var(--cut, 1)) 1px, calc(100% - var(--d) * var(--cut, 1)) 100%, calc(var(--b) * var(--cut, 1)) calc(100% - 1px));
-      html[data-theme="light"] & { background: rgb(0 0 0 / 10%); }
-      html[dir="rtl"] & { clip-path: polygon(calc(var(--c) * var(--cut, 1)) 1px, calc(100% - var(--a) * var(--cut, 1)) 0, calc(100% - var(--b) * var(--cut, 1)) calc(100% - 1px), calc(var(--d) * var(--cut, 1)) 100%); }
+    /* Every second row has a faint stripe with a slanted end on each side, cut from the row itself. The words keep out of it.
+       An end has a size, --near or --far, and a side it leans to, --near-to or --far-to. The four go around at their own pace,
+       every 5, 3, 7 and 11 stripes, so no shape comes back in any table. The numbers were picked so that neighbors always lean
+       differently and the two ends are never parallel. */
+    :is(#paper, .spec-table, .engine-doc table) tr {
+      &:nth-child(even of :has(> td)) {
+        --near: 6px /*=keep*/; --near-to: 1; --far: 10px /*=keep*/; --far-to: 1; background: rgb(255 255 255 / 7%);
+        --n: calc(max(4px, var(--near) * var(--cut, 1)) * var(--near-to) * var(--flip-near, 1) * var(--turn-near, 1));
+        --f: calc(max(4px, var(--far) * var(--cut, 1)) * var(--far-to) * var(--flip-far, 1) * var(--turn-far, 1));
+        --l: var(--n); --r: var(--f);
+        clip-path: polygon(max(0px, var(--l)) 0, calc(100% - max(0px, var(--r))) 1px, calc(100% - max(0px, -1 * var(--r))) 100%, max(0px, -1 * var(--l)) calc(100% - 1px));
+        html[data-theme="light"] & { background: rgb(0 0 0 / 10%); }
+        html[dir="rtl"] & { --l: var(--f); --r: var(--n); }
+      }
+      &:nth-child(10n + 4 of :has(> td)) { --near: 12px /*=keep*/; }
+      &:nth-child(10n + 6 of :has(> td)) { --near: 8px /*=keep*/; }
+      &:nth-child(10n + 8 of :has(> td)) { --near: 13px /*=keep*/; }
+      &:nth-child(10n of :has(> td)) { --near: 9px /*=keep*/; }
+      &:nth-child(14n + 4 of :has(> td)), &:nth-child(14n + 8 of :has(> td)), &:nth-child(14n + 12 of :has(> td)) { --near-to: -1; }
+      &:nth-child(6n + 4 of :has(> td)) { --far: 14px /*=keep*/; }
+      &:nth-child(6n of :has(> td)) { --far: 4px /*=keep*/; }
+      &:nth-child(22n + 2 of :has(> td)), &:nth-child(22n + 6 of :has(> td)), &:nth-child(22n + 10 of :has(> td)),
+      &:nth-child(22n + 18 of :has(> td)), &:nth-child(22n of :has(> td)) { --far-to: -1; }
     }
-    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n + 4 of :has(> td)) { --a: 0px; --b: 12px /*=keep*/; --c: 8px /*=keep*/; --d: 0px; }
-    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n + 6 of :has(> td)) { --a: 13px /*=keep*/; --b: 2px /*=keep*/; --c: 1px; --d: 9px /*=keep*/; }
-    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n of :has(> td)) { --a: 1px; --b: 9px /*=keep*/; --c: 14px /*=keep*/; --d: 2px /*=keep*/; }
+    /* Four sections in a row, and up to four tables in one of them, begin with ends that are turned another way. */
+    :is(.tech-sec, .acc-item):nth-child(even of .tech-sec, .acc-item) { --turn-near: -1; }
+    :is(.tech-sec, .acc-item):nth-child(4n + 3 of .tech-sec, .acc-item), :is(.tech-sec, .acc-item):nth-child(4n of .tech-sec, .acc-item) { --turn-far: -1; }
+    :is(#paper, .spec-table, .engine-doc table):nth-child(even of table) { --flip-near: -1; }
+    :is(#paper, .spec-table, .engine-doc table):nth-child(4n + 3 of table), :is(#paper, .spec-table, .engine-doc table):nth-child(4n of table) { --flip-far: -1; }
   }
 }
