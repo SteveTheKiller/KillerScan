@@ -104,6 +104,7 @@ namespace KillerFamily.Theming
             if (!(element is TextBlock text)) return;
             text.Loaded -= Changed;
             text.SizeChanged -= Changed;
+            text.IsVisibleChanged -= Shown;
             Live.RemoveAll(w => !w.TryGetTarget(out var t) || ReferenceEquals(t, text));
             if (args.NewValue is true)
             {
@@ -111,6 +112,7 @@ namespace KillerFamily.Theming
                 Live.Add(new WeakReference<TextBlock>(text));
                 text.Loaded += Changed;
                 text.SizeChanged += Changed;
+                text.IsVisibleChanged += Shown;
                 text.SetBinding(WordsProperty, new Binding(nameof(TextBlock.Text)) { RelativeSource = RelativeSource.Self });
                 text.SetBinding(ReadsProperty, new Binding(nameof(TextBlock.FlowDirection)) { RelativeSource = RelativeSource.Self });
                 Update(text);
@@ -124,6 +126,15 @@ namespace KillerFamily.Theming
         }
 
         private static void Changed(object sender, RoutedEventArgs args) => Update((TextBlock)sender);
+
+        // Hidden words have no places, so a theme or a direction that changed meanwhile is drawn once they are laid out again, before they are seen.
+        private static void Shown(object sender, DependencyPropertyChangedEventArgs args)
+        {
+            if (!(args.NewValue is true)) return;
+            var text = (TextBlock)sender;
+            void Laid(object? s, EventArgs e) { text.LayoutUpdated -= Laid; Update(text); }
+            text.LayoutUpdated += Laid;
+        }
 
         private static void Clear(TextBlock text)
         {

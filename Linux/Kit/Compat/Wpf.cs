@@ -103,7 +103,7 @@ public static class WpfExtensions
     private sealed class Follower(AvaloniaObject element, AvaloniaProperty property) : IObserver<object?>
     {
         private bool _set, _stopped;
-        private object? _put;
+        private object? _put = element.GetValue(property);
         private IDisposable? _under;
         internal IDisposable? Link { get; set { field = value; if (_stopped) value?.Dispose(); } }
         internal void Stop() { _stopped = true; Link?.Dispose(); _under?.Dispose(); }
@@ -116,8 +116,10 @@ public static class WpfExtensions
             // which looks like no change at all, and the next theme would then write over it.
             bool below = property.PropertyType.IsValueType && !property.IsDirect;
             // What only lies over it for a while, as an animation or a heading's letters on their stroke, isn't set instead.
-            bool covered = !below && Avalonia.Diagnostics.AvaloniaObjectExtensions.GetDiagnostic(element, property).Priority == Avalonia.Data.BindingPriority.Animation;
-            if (!below && !covered && _set && !Equals(element.GetValue(property), _put)) { Stop(); return; }
+            var from = Avalonia.Diagnostics.AvaloniaObjectExtensions.GetDiagnostic(element, property).Priority;
+            bool covered = !below && from == Avalonia.Data.BindingPriority.Animation;
+            // The theme's value can come only once the element is in a window. What the code set until then stays too.
+            if (!below && !covered && (_set || from == Avalonia.Data.BindingPriority.LocalValue) && !Equals(element.GetValue(property), _put)) { Stop(); return; }
             // The theme has WPF's three states where Avalonia shows or hides.
             if (value is Visibility shown && property == Visual.IsVisibleProperty) value = shown == Visibility.Visible;
             if (value is NullResource) value = null;

@@ -567,7 +567,7 @@ namespace KillerScan.Controls
         {
             bool bare = fill is null or SolidColorBrush { Color.A: 0 };
             Color face = ColorContrast.Middle(fill);
-            if (face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
+            if (bare || face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
             var (light, dark) = CutShape.Strength(ColorContrast.Lightness(face));
             return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))
                 : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark));

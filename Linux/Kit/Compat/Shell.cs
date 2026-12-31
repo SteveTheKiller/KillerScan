@@ -406,7 +406,13 @@ public class Grid : Avalonia.Controls.Grid
     /// <summary>The RenderTransform the XAML gave this grid, in screen pixels, kept beside the layout scale.</summary>
     internal TranslateTransform Shift => _shift ??= RenderTransform as TranslateTransform ?? new();
     internal double Scale => _scale is ScaleTransform { ScaleX: > 0 } s ? s.ScaleX : 1;
-    protected override Size MeasureOverride(Size available) => base.MeasureOverride(available / Scale) * Scale;
+    protected override Size MeasureOverride(Size available)
+    {
+        // As WPF does after every measure. Avalonia leaves the columns as they were when a page measures the grid with another room and
+        // then puts it where it was, and a heading that has grown is cut.
+        InvalidateArrange();
+        return base.MeasureOverride(available / Scale) * Scale;
+    }
     protected override Size ArrangeOverride(Size final) { base.ArrangeOverride(final / Scale); return final; }
 }
 
