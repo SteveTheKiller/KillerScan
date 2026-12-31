@@ -47,3 +47,24 @@
   measure();
   pane.classList.add('fades');
 }());
+/* A table too wide for a phone fades out at the side where there is more of it. */
+(function () {
+  var tables = document.querySelectorAll('.spec-table, .engine-doc table');
+  if (!tables.length) return;
+  var css = document.createElement('style'), mask = 'linear-gradient(to right, transparent, #000 var(--more-left, 0px), #000 calc(100% - var(--more-right, 0px)), transparent)';
+  css.textContent = '@media not print { .fade-side { -webkit-mask-image: ' + mask + '; mask-image: ' + mask + '; } }';
+  document.head.appendChild(css);
+  [].forEach.call(tables, function (table) {
+    function measure() {
+      var rest = table.scrollWidth - table.clientWidth, at = Math.abs(table.scrollLeft), rtl = getComputedStyle(table).direction === 'rtl';
+      var back = Math.min(16, Math.round(at)), on = rest - at < 1.5 ? 0 : Math.min(16, Math.round(rest - at));
+      table.classList.toggle('fade-side', rest > 1);
+      table.style.setProperty(rtl ? '--more-right' : '--more-left', back + 'px');
+      table.style.setProperty(rtl ? '--more-left' : '--more-right', on + 'px');
+    }
+    table.addEventListener('scroll', measure, { passive: true });
+    var sized = new ResizeObserver(measure);
+    sized.observe(table);
+    [].forEach.call(table.children, function (part) { sized.observe(part); });
+  });
+}());

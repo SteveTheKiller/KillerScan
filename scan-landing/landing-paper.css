@@ -77,7 +77,7 @@ html[data-theme] { --kt-font-page-title: var(--kt-font-killer); --kt-font-card-t
 html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2,
   .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow) {
   --marker: 1; width: fit-content; max-width: calc(100% - 10px); padding: 1px 6px; font-family: var(--kt-font-ui); font-weight: normal; text-shadow: none; }
-/*90*/@media(min-width:766px){html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2, .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow){max-width:calc(100% - 7px);padding:1px 5px}}/*09*/
+/*90*/@media(min-width:766px){html :is(#paper, .sec-h, :is(.fx, .lin, .blurb, .feature-card, .tech-sec, .engine-doc, .engine-intro, .corpus-sec, .results-sec, .result, .t-card) h3, .engine-doc .t-card > h2, .corpus-sec > h2, .engine-doc-wrap > .engine-doc > :is(h1, h2, h3), .tech-sec h4, .about-card h3:not(:has(.killermcp-wordmark)), .acc-grid .acc-head, .mcp-install-side > .about-card > h2, .help-cat, .kbd-group h4, .engine-kicker, .eyebrow){max-width:calc(100% - 9px);padding:1px 5px}}/*09*/
 html .acc-grid .acc-head { margin-bottom: 8px; flex-wrap: wrap; }
 /*90*/@media(min-width:766px){html .acc-grid .acc-head{margin-bottom:7px}}/*09*/
 html .engine-doc-wrap > .engine-doc > h2 { border-top: 0; }
@@ -211,7 +211,7 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
    KillerUI's Controls/MarkerStroke.cs). A pale fill takes more light and less shade. --edges paints the four sides in bands
    of --band, and the piece shows only the outer pixel of them. A pane has them as its border, and its open tab as its line
    (landing-ink.js), so the two are one piece. */
-:is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut) {
+:is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut, th) {
   --fill: color-mix(in srgb, var(--text) 30%, var(--bg)); --lit: rgb(255 255 255 / 45%); --dim: rgb(0 0 0 / 48%);
   --hair: 1px; --band: 4px; --from: left; --to: right;
   --edges:
@@ -221,7 +221,7 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
     linear-gradient(var(--dim) 0 0) left 0 bottom 0 / 100% var(--band) no-repeat;
 }
 @supports (color: lab(from red 100 0 0 / calc(l * 1))) {
-  :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut) {
+  :is(#paper, a, button, kbd, .tab, .lin-os > *, .kb-key, .sums-x, .accent-bar .pill .x, .content, .feature-stage, .lin-term, .cut, th) {
     --lit: lab(from var(--fill) 100 0 0 / calc(.38 + .32 * clamp(0, (l - 60) * 1000, 1))); --dim: lab(from var(--fill) 0 0 0 / calc(.55 - .15 * clamp(0, (l - 60) * 1000, 1))); }
 }
 :is(#paper, .content) { --fill: var(--bg); }
@@ -404,3 +404,52 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
   }
 }
 @media (max-width: 520px) { .lin-term .lin-copy { position: relative; inset: auto; } }
+
+/* ---- Tables ---- */
+/* Room and letters. :where() counts for nothing, so a page can give a table of its own other widths. The headings and rows lie
+   on the page's own paper, with no lines and no box. */
+:where(.spec-table, .engine-doc table) { width: 100%; margin: 6px 0 14px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+/*90*/@media(min-width:766px){:where(.spec-table, .engine-doc table){margin:5px 0 13px;font-size:11.5px}}/*09*/
+:where(.engine-doc table) { margin: 14px 0 22px; }
+/*90*/@media(min-width:766px){:where(.engine-doc table){margin:13px 0 20px}}/*09*/
+:where(.spec-table, .engine-doc table) :where(th, td) { padding: 7px 12px; text-align: start; }
+/*90*/@media(min-width:766px){:where(.spec-table, .engine-doc table) :where(th, td){padding:6px 11px}}/*09*/
+:where(.spec-table) :where(td) { color: color-mix(in srgb, var(--text) 25%, var(--muted)); overflow-wrap: anywhere; }
+:where(.spec-table) :where(td:first-child) { color: var(--text); font-weight: 600; width: 42%; }
+:where(.engine-doc table) :where(th, td) { padding: 9px 11px; vertical-align: top; }
+/*90*/@media(min-width:766px){:where(.engine-doc table) :where(th, td){padding:8px 10px}}/*09*/
+:is(#paper, .spec-table, .engine-doc table) { --side: 24px /*=keep*/; }
+@media (max-width: 765px) { :is(#paper, .spec-table, .engine-doc table) { --side: 14px; --cut: .6; } }
+:is(#paper, .spec-table, .engine-doc table) :is(th, td):first-child { padding-inline-start: var(--side); }
+:is(#paper, .spec-table, .engine-doc table) :is(th, td):last-child { padding-inline-end: var(--side); }
+@media (max-width: 560px) { .kp-tabbed .tech-sec table:not(:has(tr > :nth-child(3))) td { padding-inline: var(--side); } } /* one above the other there */
+@media (forced-colors: active) { :is(.spec-table, .engine-doc table) :is(th, td) { border-bottom: 1px solid; } }
+@supports selector(&) {
+  @media not (forced-colors: active) {
+    /* Each heading is a raised piece in the selection's color. Nothing happens on a click there, so it has the grain. */
+    :is(#paper, .spec-table, .engine-doc table) th {
+      --t1: 0px; --t2: 1px; --s1: 3px /*=keep*/; --s2: 0px; --f1: 1px; --f2: 0px; --e1: 0px; --e2: 3px /*=keep*/; --gap: 5px /*=keep*/;
+      --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)); --shade: rgb(0 0 0 / 42%);
+      position: relative; isolation: isolate; padding-block: 6px 9px /*=keep*/; color: var(--sel-text); filter: drop-shadow(0 1px 1px var(--shade));
+      &::before, &::after { content: ""; position: absolute; inset-block: 3px 4px /*=keep*/; inset-inline: 0 var(--gap); z-index: -1; pointer-events: none; --shape: var(--s1) var(--t1), calc(100% - var(--e1)) var(--t2), calc(100% - var(--e2)) calc(100% - var(--f2)), var(--s2) calc(100% - var(--f1)); clip-path: polygon(var(--shape)); }
+      &::before { background: var(--edges), var(--sel-fill); }
+      &::after { margin: 1px; background: var(--grain-img) 0 0 / 256px 256px /*=keep*/, var(--sel-fill); }
+      &:last-child { --gap: 0px; }
+      &:nth-child(3n + 2) { --t1: 1px; --t2: 0px; --s1: 0px; --s2: 2px /*=keep*/; --f1: 0px; --f2: 1px; --e1: 0px; --e2: 2px /*=keep*/; }
+      &:nth-child(3n) { --t1: 1px; --t2: 0px; --s1: 2px /*=keep*/; --s2: 0px; --f1: 1px; --f2: 0px; --e1: 2px /*=keep*/; --e2: 0px; }
+      html[data-theme="light"] & { --shade: rgb(0 0 0 / 24%); }
+      html[dir="rtl"] &::before, html[dir="rtl"] &::after { --shape: var(--e1) var(--t2), calc(100% - var(--s1)) var(--t1), calc(100% - var(--s2)) calc(100% - var(--f1)), var(--e2) calc(100% - var(--f2)); }
+    }
+    /* Every second row has a faint stripe with a slanted end on each side, no two alike, cut from the row itself. --a and --b are
+       how far the top and the foot of its near end are in from the edge, --c and --d those of its far end. The words keep out of it. */
+    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(even of :has(> td)) {
+      --a: 9px /*=keep*/; --b: 0px; --c: 0px; --d: 13px /*=keep*/; background: rgb(255 255 255 / 7%);
+      clip-path: polygon(calc(var(--a) * var(--cut, 1)) 0, calc(100% - var(--c) * var(--cut, 1)) 1px, calc(100% - var(--d) * var(--cut, 1)) 100%, calc(var(--b) * var(--cut, 1)) calc(100% - 1px));
+      html[data-theme="light"] & { background: rgb(0 0 0 / 10%); }
+      html[dir="rtl"] & { clip-path: polygon(calc(var(--c) * var(--cut, 1)) 1px, calc(100% - var(--a) * var(--cut, 1)) 0, calc(100% - var(--b) * var(--cut, 1)) calc(100% - 1px), calc(var(--d) * var(--cut, 1)) 100%); }
+    }
+    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n + 4 of :has(> td)) { --a: 0px; --b: 12px /*=keep*/; --c: 8px /*=keep*/; --d: 0px; }
+    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n + 6 of :has(> td)) { --a: 13px /*=keep*/; --b: 2px /*=keep*/; --c: 1px; --d: 9px /*=keep*/; }
+    :is(#paper, .spec-table, .engine-doc table) tr:nth-child(8n of :has(> td)) { --a: 1px; --b: 9px /*=keep*/; --c: 14px /*=keep*/; --d: 2px /*=keep*/; }
+  }
+}
