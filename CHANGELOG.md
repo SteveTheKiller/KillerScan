@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - On Windows, KillerScan starts again without the graphics card when the graphics driver hangs at the start. It stayed invisible and kept the processor busy.
+- The "Saved scans" Location from an older version no longer deletes itself, with its history and device names, when its last saved scan is moved or deleted.
 - The sidebar, its icons, right-click cards and menus grow with the app size, like the rest of the window. In an enlarged app in a small window, the device filter no longer covers the button beside the target box.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
