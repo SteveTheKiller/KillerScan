@@ -47,6 +47,8 @@ public sealed class Marker : Avalonia.AvaloniaObject
         InkProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
         Avalonia.Controls.TextBlock.TextProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
         Avalonia.Visual.BoundsProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
+        // Another reading direction puts the room for the stroke on the other side, and the text's own box says nothing of it.
+        Avalonia.Visual.FlowDirectionProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
         Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
     }
 

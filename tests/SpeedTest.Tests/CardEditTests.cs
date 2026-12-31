@@ -11,6 +11,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 using KillerFamily.Controls;
 
@@ -309,12 +310,19 @@ internal static class CardEditTests
         int y0 = Math.Max(0, (int)r.Top + 6), y1 = Math.Min(bitmap.PixelHeight - 1, (int)r.Bottom - 6);
         int hits = 0;
         var px = new byte[4];
+        Vector3D At(int x, int y)
+        {
+            bitmap.CopyPixels(new Int32Rect(x, y, 1, 1), px, 4, 0);
+            return new Vector3D(px[2], px[1], px[0]);
+        }
+        // The side of a cut tile leans, so its line is spread over two pixels. A row counts when they add up to most of a line.
         for (int y = y0; y <= y1; y++)
-            for (int x = x0; x <= x1; x++)
-            {
-                bitmap.CopyPixels(new Int32Rect(x, y, 1, 1), px, 4, 0);
-                if (Near(Color.FromArgb(px[3], px[2], px[1], px[0]), color)) { hits++; break; }
-            }
+        {
+            Vector3D face = At(x1 + 4, y), line = new Vector3D(color.R, color.G, color.B) - face;
+            double drawn = 0;
+            for (int x = x0; x <= x1; x++) drawn += Math.Max(0, Vector3D.DotProduct(At(x, y) - face, line) / line.LengthSquared);
+            if (drawn >= 0.7) hits++;
+        }
         return (hits, $"x {x0}-{x1}, y {y0}-{y1} of {r}");
     }
 

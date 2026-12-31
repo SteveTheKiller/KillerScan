@@ -512,6 +512,8 @@ namespace KillerScan.Controls
         private static readonly DependencyProperty FillProperty = DependencyProperty.RegisterAttached("Fill", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty FollowsProperty = DependencyProperty.RegisterAttached("Follows", typeof(bool), typeof(PaneEdge), new PropertyMetadata(false));
+        // A hidden pane has no size, and none is reported when it comes back as large as it was.
+        private static readonly DependencyProperty SizeProperty = DependencyProperty.RegisterAttached("Size", typeof(object), typeof(PaneEdge), new PropertyMetadata(null));
 
         private static void OnChanged(DependencyObject on, DependencyPropertyChangedEventArgs e) { if (on is FrameworkElement pane) Follow(pane); }
 
@@ -534,6 +536,8 @@ namespace KillerScan.Controls
         {
             Brush? line = GetLine(pane);
             double wide = pane.ActualWidth, high = pane.ActualHeight, thick = CutTab.Hairline(pane);
+            if (wide > 0 && high > 0) pane.SetValue(SizeProperty, new Size(wide, high));
+            else if (pane.GetValue(SizeProperty) is Size last) (wide, high) = (last.Width, last.Height);
             bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
             pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
         }

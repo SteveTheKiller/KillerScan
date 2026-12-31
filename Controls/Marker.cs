@@ -45,6 +45,10 @@ namespace KillerFamily.Theming
             }));
         private static readonly DependencyProperty WordsProperty = DependencyProperty.RegisterAttached(
             "Words", typeof(string), typeof(Marker), new PropertyMetadata(null, (d, _) => Update((TextBlock)d)));
+        // Another reading direction moves the words and leaves the size, and they have moved only once the layout is done.
+        private static readonly DependencyProperty ReadsProperty = DependencyProperty.RegisterAttached(
+            "Reads", typeof(FlowDirection), typeof(Marker), new PropertyMetadata(FlowDirection.LeftToRight, (d, _) =>
+                d.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() => Update((TextBlock)d)))));
         private static readonly DependencyProperty StateProperty = DependencyProperty.RegisterAttached(
             "State", typeof(Stroke), typeof(Marker), new PropertyMetadata(null));
 
@@ -108,6 +112,7 @@ namespace KillerFamily.Theming
                 text.Loaded += Changed;
                 text.SizeChanged += Changed;
                 text.SetBinding(WordsProperty, new Binding(nameof(TextBlock.Text)) { RelativeSource = RelativeSource.Self });
+                text.SetBinding(ReadsProperty, new Binding(nameof(TextBlock.FlowDirection)) { RelativeSource = RelativeSource.Self });
                 Update(text);
                 return;
             }
@@ -115,6 +120,7 @@ namespace KillerFamily.Theming
             text.ClearValue(StateProperty);
             text.ClearValue(InkProperty);
             BindingOperations.ClearBinding(text, WordsProperty);
+            BindingOperations.ClearBinding(text, ReadsProperty);
         }
 
         private static void Changed(object sender, RoutedEventArgs args) => Update((TextBlock)sender);
