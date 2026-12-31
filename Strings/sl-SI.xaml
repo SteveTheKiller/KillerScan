@@ -233,6 +233,7 @@
     <sys:String x:Key="Str_KS_Device">NAPRAVE</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIJA</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ORODNA VRSTICA</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Opombe ob izdaji</sys:String>
     <sys:String x:Key="Str_KS_App">PROGRAM</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Začni ali ustavi pregled</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Prekliči pregled ali zapri ta prikaz</sys:String>

@@ -200,7 +200,7 @@ internal static class ExitQuestionTests
         }
     }
 
-    private static void One(List<string> asked, string what, params string[] names)
+    internal static void One(List<string> asked,string what, params string[] names)
     {
         Require(asked.Count == 1, $"{what} asks once, not {asked.Count} times.");
         foreach (string name in names) Require(asked[0].Contains(name), $"{what} names \"{name}\": {asked[0]}");
@@ -216,7 +216,7 @@ internal static class ExitQuestionTests
 
     private static ConfirmDialog Question() => Application.Current.Windows.OfType<ConfirmDialog>().Last(d => d.IsVisible);
 
-    private static List<string> Asked(Action door, bool yes, Action? whileOpen = null) => Asked(door, _ => yes, whileOpen);
+    internal static List<string> Asked(Action door, bool yes,Action? whileOpen = null) => Asked(door, _ => yes, whileOpen);
 
     /// <summary>Runs a door and answers every question it leads to (null leaves it open). Returns what each one said.</summary>
     private static List<string> Asked(Action door, Func<string, bool?> yes, Action? whileOpen = null)

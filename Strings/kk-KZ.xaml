@@ -268,6 +268,8 @@
     <sys:String x:Key="Str_KS_Device">ҚҰРЫЛҒЫЛАР</sys:String>
     <sys:String x:Key="Str_KS_Topology">ТОПОЛОГИЯ</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ҚҰРАЛДАР ТАҚТАСЫ</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Шығарылым ескертпелері</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes_Key">Не жаңалық</sys:String>
     <sys:String x:Key="Str_KS_App">ҚОСЫМША</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Сканерлеуді бастау немесе тоқтату</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Сканерлеуді болдырмау немесе осыны жабу</sys:String>

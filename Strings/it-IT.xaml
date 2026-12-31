@@ -268,6 +268,7 @@
     <sys:String x:Key="Str_KS_Device">DISPOSITIVI</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIA</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">BARRA STRUMENTI</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Note di rilascio</sys:String>
     <sys:String x:Key="Str_KS_App">APPLICAZIONE</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Avvia o interrompi una scansione</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Annulla la scansione, o chiudi questa finestra</sys:String>

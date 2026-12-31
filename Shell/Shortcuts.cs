@@ -92,6 +92,8 @@ namespace KillerScan.Shell
             ("Ctrl + Shift + +", "Str_Sc_AppBigger",        "App"),
             ("Ctrl + Shift + -", "Str_Sc_AppSmaller",       "App"),
             ("Ctrl + Shift + 0", "Str_Sc_AppReset",         "App"),
+            ("Alt + Shift + K", "Str_TT_Theme",             "App"),
+            ("Alt + Shift + J", "Str_TT_Language",          "App"),
             ("Alt + Shift + G", "Str_Theme_FilmGrain",      "App"),
             // Mouse gestures (Controls/AltDrag.cs). They have no keycap, so TryParseGesture
             // rejects them and the keyboard map skips them; the list still shows them.
@@ -99,7 +101,9 @@ namespace KillerScan.Shell
             ("Alt + right-drag", "Str_Sc_ResizeWindow",     "App"),
             ("F1",              "Str_Sc_Help",              "App"),
             ("F12",             "Str_Sc_About",             "App"),
+            ("Shift + F12",     "Str_KS_ReleaseNotes",      "App"),
             ("Ctrl + ,",        "Str_Settings_Title",       "App"),
+            ("Ctrl + Q",        "Str_Tray_Exit",            "App"),
         ];
 
         /// <summary>
@@ -153,6 +157,9 @@ namespace KillerScan.Shell
             Deactivated += (_, _) => _zeroKeyDown = _ctrlShiftHeld = false;
         }
 #endif
+
+        // A test puts its own here, because the release notes open in the browser.
+        private Action? _openReleaseNotes = null;
 
         private ModifierKeys? _missedPressModifiers = null;
 
@@ -254,6 +261,27 @@ namespace KillerScan.Shell
             if (alt && shift && !ctrl && key == Key.G)
             {
                 if (!e.IsRepeat) ToggleFilmGrain();
+                e.Handled = true; return;
+            }
+            if (alt && shift && !ctrl && key is Key.K or Key.J)
+            {
+                if (!e.IsRepeat)
+                {
+                    if (key == Key.K) ThemeButton_Click(ThemeButton, new RoutedEventArgs());
+                    else LangButton_Click(LangButton, new RoutedEventArgs());
+                }
+                e.Handled = true; return;
+            }
+            if (key == Key.Q && modifiers == ModifierKeys.Control && !inTerminal)
+            {
+                // Handled first: the tray takes the next key for the end of an exit the user turned down.
+                e.Handled = true;
+                if (!e.IsRepeat) _tray?.Exit();
+                return;
+            }
+            if (key == Key.F12 && modifiers == ModifierKeys.Shift && !inTerminal)
+            {
+                if (!e.IsRepeat) (_openReleaseNotes ?? _about.OpenReleaseNotes)();
                 e.Handled = true; return;
             }
             if (key == Key.Escape)

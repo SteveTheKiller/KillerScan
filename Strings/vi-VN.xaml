@@ -237,6 +237,7 @@
     <sys:String x:Key="Str_KS_Device">THIẾT BỊ</sys:String>
     <sys:String x:Key="Str_KS_Topology">SƠ ĐỒ</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">THANH CÔNG CỤ</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Ghi chú phát hành</sys:String>
     <sys:String x:Key="Str_KS_App">ỨNG DỤNG</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Bắt đầu hoặc dừng quét</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Hủy quét hoặc đóng cửa sổ này</sys:String>

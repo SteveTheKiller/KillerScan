@@ -45,6 +45,7 @@ internal static class WindowParts
         ArrowKeysSizeAndMoveTheWindow();
         SecondClickClosesTheMenu();
         TerminalLoadsOnlyItsFonts();
+        EveryAppsKeysWork();
         RailHidesAndComesBack();
         SidebarGrowsWithTheApp();
         NewPlaceIsASplitButton();
@@ -735,6 +736,54 @@ internal static class WindowParts
             window.MouseMove(at);
             window.MouseDown(at, button);
             window.MouseUp(at, button);
+            Program.Wait(400);
+        }
+    }
+
+    // Alt+Shift+K the themes, Alt+Shift+J the languages, Shift+F12 the release notes, Ctrl+Q the end. A terminal keeps Ctrl+Q.
+    private static void EveryAppsKeysWork()
+    {
+        const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var window = Open(1000, 700);
+        bool closed = false;
+        window.Closed += (_, _) => closed = true;
+        int notes = 0;
+        typeof(MainWindow).GetField("_openReleaseNotes", any)!.SetValue(window, new Action(() => notes++));
+        ContextMenu? Theme() => (ContextMenu?)typeof(MainWindow).GetField("_themeContextMenu", any)!.GetValue(window);
+        ContextMenu? Language() => window.FindControl<Button>("LangButton")!.ContextMenu;
+        foreach (var (key, physical, menu, other, what) in new[] { (Key.K, PhysicalKey.K, (Func<ContextMenu?>)Theme, (Func<ContextMenu?>)Language, "theme"), (Key.J, PhysicalKey.J, Language, Theme, "language") })
+        {
+            Table(window).Focus();
+            Press(key, physical, RawInputModifiers.Alt | RawInputModifiers.Shift);
+            Program.Check($"Alt+Shift+{key} opens the {what} menu", menu()?.IsOpen == true && other()?.IsOpen != true, $"open {menu()?.IsOpen}, the other one {other()?.IsOpen}");
+            menu()?.Close();
+            Program.Wait(300);
+        }
+        Table(window).Focus();
+        Press(Key.F12, PhysicalKey.F12, RawInputModifiers.Shift);
+        Program.Check("Shift+F12 opens the release notes", notes == 1, $"{notes} times");
+
+        Press(Key.F10, PhysicalKey.F10, RawInputModifiers.None);
+        KillerScan.Terminal.TerminalControl? terminal = null;
+        Until(() => (terminal = window.GetVisualDescendants().OfType<KillerScan.Terminal.TerminalControl>().FirstOrDefault(shown => shown.IsEffectivelyVisible)) != null);
+        terminal?.Focus();
+        Until(() => terminal?.IsFocused == true);
+        bool focused = terminal?.IsFocused == true;
+        Press(Key.Q, PhysicalKey.Q, RawInputModifiers.Control);
+        Program.Wait(1000);
+        Program.Check("Ctrl+Q stays the terminal's", focused && !closed && window.IsVisible, $"the terminal had the keyboard {focused}, closed {closed}");
+        if (closed) return;
+
+        window.FindControl<Button>("ThemeButton")!.Focus();
+        Press(Key.Q, PhysicalKey.Q, RawInputModifiers.Control);
+        Until(() => closed);
+        Program.Check("Ctrl+Q ends KillerScan", closed, "the window is still open");
+        if (!closed) Close(window);
+
+        void Press(Key key, PhysicalKey physical, RawInputModifiers held)
+        {
+            window.KeyPress(key, held, physical, null);
+            window.KeyRelease(key, held, physical, null);
             Program.Wait(400);
         }
     }

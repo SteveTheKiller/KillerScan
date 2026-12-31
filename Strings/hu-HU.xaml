@@ -268,6 +268,8 @@
     <sys:String x:Key="Str_KS_Device">ESZKÖZÖK</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLÓGIA</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ESZKÖZTÁR</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Kiadási megjegyzések</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes_Key">Újdonságok</sys:String>
     <sys:String x:Key="Str_KS_App">ALKALMAZÁS</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Indítsa el vagy állítsa le a keresést</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Szakítsa meg a beolvasást, vagy zárja be</sys:String>

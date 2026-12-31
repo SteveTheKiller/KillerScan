@@ -267,6 +267,7 @@
     <sys:String x:Key="Str_KS_Device">DISPOSITIVOS</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIA</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">BARRA DE FERRAMENTAS</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notas da versão</sys:String>
     <sys:String x:Key="Str_KS_App">APLICATIVO</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Iniciar ou parar uma verificação</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Cancelar a verificação ou fechar isto</sys:String>

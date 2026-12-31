@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">ڈیوائسز</sys:String>
     <sys:String x:Key="Str_KS_Topology">ٹاپولوجی</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ٹول بار</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">ریلیز نوٹس</sys:String>
     <sys:String x:Key="Str_KS_App">ایپ</sys:String>
     <sys:String x:Key="Str_Sc_Scan">اسکین شروع یا بند کریں</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">اسکین منسوخ کریں، یا اسے بند کریں</sys:String>

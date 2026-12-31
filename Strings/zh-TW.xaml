@@ -250,6 +250,7 @@
     <sys:String x:Key="Str_KS_Device">裝置</sys:String>
     <sys:String x:Key="Str_KS_Topology">拓撲</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">工具列</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">版本資訊</sys:String>
     <sys:String x:Key="Str_KS_App">應用程式</sys:String>
     <sys:String x:Key="Str_Sc_Scan">開始或停止掃描</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">取消掃描，或關閉此視窗</sys:String>

@@ -265,6 +265,8 @@
     <sys:String x:Key="Str_KS_Device">APPARATEN</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIE</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">WERKBALK</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Releaseopmerkingen</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes_Key">Wat is nieuw</sys:String>
     <sys:String x:Key="Str_KS_App">APP</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Een scan starten of stoppen</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">De scan annuleren of dit sluiten</sys:String>

@@ -235,6 +235,7 @@
     <sys:String x:Key="Str_KS_Device">URZĄDZENIA</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIA</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">PASEK NARZĘDZI</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Informacje o wydaniu</sys:String>
     <sys:String x:Key="Str_KS_App">APLIKACJA</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Rozpocznij lub zatrzymaj skanowanie</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Anuluj skanowanie lub zamknij to okno</sys:String>

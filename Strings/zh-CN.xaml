@@ -250,6 +250,7 @@
     <sys:String x:Key="Str_KS_Device">设备</sys:String>
     <sys:String x:Key="Str_KS_Topology">拓扑</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">工具栏</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">发行说明</sys:String>
     <sys:String x:Key="Str_KS_App">应用</sys:String>
     <sys:String x:Key="Str_Sc_Scan">开始或停止扫描</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">取消扫描，或关闭此窗口</sys:String>

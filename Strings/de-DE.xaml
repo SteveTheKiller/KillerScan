@@ -250,6 +250,8 @@
     <sys:String x:Key="Str_KS_Device">GERÄTE</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIE</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">SYMBOLLEISTE</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionshinweise</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes_Key">Was ist neu</sys:String>
     <sys:String x:Key="Str_KS_App">ANWENDUNG</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Scan starten oder stoppen</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Scan abbrechen oder dies schließen</sys:String>

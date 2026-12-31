@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">الأجهزة</sys:String>
     <sys:String x:Key="Str_KS_Topology">المخطط</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">شريط الأدوات</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">ملاحظات الإصدار</sys:String>
     <sys:String x:Key="Str_KS_App">التطبيق</sys:String>
     <sys:String x:Key="Str_Sc_Scan">بدء الفحص أو إيقافه</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">إلغاء الفحص أو إغلاق هذه النافذة</sys:String>

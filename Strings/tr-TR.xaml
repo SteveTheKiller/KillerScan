@@ -250,6 +250,7 @@
     <sys:String x:Key="Str_KS_Device">CİHAZLAR</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOJİ</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ARAÇ ÇUBUĞU</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Sürüm notları</sys:String>
     <sys:String x:Key="Str_KS_App">UYGULAMA</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Taramayı başlat veya durdur</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Taramayı iptal et veya bunu kapat</sys:String>

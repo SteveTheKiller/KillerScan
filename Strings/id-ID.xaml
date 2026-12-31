@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">PERANGKAT</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGI</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">BILAH ALAT</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Catatan rilis</sys:String>
     <sys:String x:Key="Str_KS_App">APLIKASI</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Mulai atau hentikan pemindaian</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Batalkan pemindaian, atau tutup ini</sys:String>

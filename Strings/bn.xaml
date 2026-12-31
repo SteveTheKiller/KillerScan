@@ -250,6 +250,7 @@
     <sys:String x:Key="Str_KS_Device">ডিভাইস</sys:String>
     <sys:String x:Key="Str_KS_Topology">টপোলজি</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">টুলবার</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">রিলিজ নোট</sys:String>
     <sys:String x:Key="Str_KS_App">অ্যাপ</sys:String>
     <sys:String x:Key="Str_Sc_Scan">স্ক্যান শুরু বা বন্ধ করুন</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">স্ক্যান বাতিল করুন, বা এটি বন্ধ করুন</sys:String>

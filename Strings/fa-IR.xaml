@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">دستگاه‌ها</sys:String>
     <sys:String x:Key="Str_KS_Topology">توپولوژی</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">نوار ابزار</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">یادداشت‌های انتشار</sys:String>
     <sys:String x:Key="Str_KS_App">برنامه</sys:String>
     <sys:String x:Key="Str_Sc_Scan">شروع یا توقف اسکن</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">لغو اسکن یا بستن این پنجره</sys:String>

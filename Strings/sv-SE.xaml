@@ -265,6 +265,8 @@
     <sys:String x:Key="Str_KS_Device">ENHETER</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGI</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">VERKTYGSFÄLT</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionsinformation</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes_Key">Nyheter</sys:String>
     <sys:String x:Key="Str_KS_App">APP</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Starta eller stoppa en skanning</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Avbryt skanningen eller stäng det här</sys:String>

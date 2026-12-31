@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">מכשירים</sys:String>
     <sys:String x:Key="Str_KS_Topology">טופולוגיה</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">סרגל כלים</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">הערות מהדורה</sys:String>
     <sys:String x:Key="Str_KS_App">יישום</sys:String>
     <sys:String x:Key="Str_Sc_Scan">התחלה או עצירה של סריקה</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">ביטול הסריקה, או סגירת החלון הזה</sys:String>

@@ -248,6 +248,7 @@
     <sys:String x:Key="Str_KS_Device">ZAŘÍZENÍ</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIE</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">PANEL NÁSTROJŮ</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Poznámky k vydání</sys:String>
     <sys:String x:Key="Str_KS_App">APLIKACE</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Spustit nebo zastavit skenování</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Zrušit skenování nebo zavřít toto okno</sys:String>

@@ -32,6 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Speed tests are saved to History, with all their figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
 - Dutch and Thai, bringing KillerScan to 30 languages.
 - The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
+- Four shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages and Shift+F12 the release notes, and Ctrl+Q quits. In the terminal, Ctrl+Q stays the shell's.
 - `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
 
 ## [2.0.2] - 2026-12-28

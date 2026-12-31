@@ -689,14 +689,18 @@
             <Button x:Name="LangButton" Style="{StaticResource RailButton}"
                     Content="&#xF2B7;"
                     Click="LangButton_Click" Margin="0,0,0,10"
-                    ToolTip="{DynamicResource Str_TT_Language}">
+                    AutomationProperties.Name="{DynamicResource Str_TT_Language}">
+                <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_Language}"/><Run Text=" (Alt+Shift+J)"/></TextBlock></Button.ToolTip>
                 <Button.ContextMenu>
                     <ContextMenu x:Name="LangMenu" PreviewMouseWheel="Menu_ForwardWheelToGrid"/>
                 </Button.ContextMenu>
             </Button>
             <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
                     Content="&#xE790;" Margin="0,0,0,10"
-                    Click="ThemeButton_Click" ToolTip="{DynamicResource Str_TT_Theme}"/>
+                    Click="ThemeButton_Click"
+                    AutomationProperties.Name="{DynamicResource Str_TT_Theme}">
+                <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_Theme}"/><Run Text=" (Alt+Shift+K)"/></TextBlock></Button.ToolTip>
+            </Button>
             <!-- E713, the standard gear: App Settings (Shell/AppSettings.cs). Last on the rail,
                  directly below Theme, and held at the edge by the rail order (RailLayout.cs). -->
             <Button x:Name="SettingsButton" Style="{StaticResource RailButton}"
@@ -1121,7 +1125,9 @@
                                                 <TextBlock x:Name="AboutVersionBlock" Foreground="{DynamicResource PrimaryBrush}"
                                                            FontFamily="{DynamicResource UiFont}" FontSize="13" Cursor="Hand"
                                                            HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                                                           MouseLeftButtonUp="AboutVersion_Click"/>
+                                                           MouseLeftButtonUp="AboutVersion_Click">
+                                                    <TextBlock.ToolTip><TextBlock><Run Text="{DynamicResource Str_KS_ReleaseNotes}"/><Run Text=" (Shift+F12)"/></TextBlock></TextBlock.ToolTip>
+                                                </TextBlock>
                                                 <TextBlock x:Name="AboutReleaseDateBlock" Foreground="{DynamicResource MutedTextBrush}"
                                                            FontFamily="{DynamicResource UiFont}" FontSize="11" FontStyle="Italic" FontWeight="Bold"
                                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"/>

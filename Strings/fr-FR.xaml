@@ -250,6 +250,7 @@
     <sys:String x:Key="Str_KS_Device">APPAREILS</sys:String>
     <sys:String x:Key="Str_KS_Topology">TOPOLOGIE</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">BARRE D'OUTILS</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notes de version</sys:String>
     <sys:String x:Key="Str_KS_App">APPLICATION</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Démarrer ou arrêter une analyse</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Annuler l'analyse, ou fermer ceci</sys:String>

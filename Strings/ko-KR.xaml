@@ -265,6 +265,7 @@
     <sys:String x:Key="Str_KS_Device">장치</sys:String>
     <sys:String x:Key="Str_KS_Topology">토폴로지</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">도구 모음</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">릴리스 정보</sys:String>
     <sys:String x:Key="Str_KS_App">앱</sys:String>
     <sys:String x:Key="Str_Sc_Scan">스캔 시작 또는 중지</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">스캔 취소 또는 이 창 닫기</sys:String>

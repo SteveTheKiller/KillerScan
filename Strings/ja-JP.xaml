@@ -261,6 +261,7 @@
     <sys:String x:Key="Str_KS_Device">デバイス</sys:String>
     <sys:String x:Key="Str_KS_Topology">トポロジ</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ツールバー</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">リリースノート</sys:String>
     <sys:String x:Key="Str_KS_App">アプリ</sys:String>
     <sys:String x:Key="Str_Sc_Scan">スキャンの開始または停止</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">スキャンの取り消し、またはこれを閉じる</sys:String>

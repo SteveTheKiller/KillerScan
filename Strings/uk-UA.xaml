@@ -267,6 +267,7 @@
     <sys:String x:Key="Str_KS_Device">ПРИСТРОЇ</sys:String>
     <sys:String x:Key="Str_KS_Topology">ТОПОЛОГІЯ</sys:String>
     <sys:String x:Key="Str_KS_Toolbar">ПАНЕЛЬ ІНСТРУМЕНТІВ</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Примітки до випуску</sys:String>
     <sys:String x:Key="Str_KS_App">ЗАСТОСУНОК</sys:String>
     <sys:String x:Key="Str_Sc_Scan">Почати або зупинити сканування</sys:String>
     <sys:String x:Key="Str_Sc_Cancel">Скасувати сканування або закрити це вікно</sys:String>
