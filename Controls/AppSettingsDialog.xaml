@@ -6,7 +6,7 @@
         xmlns:icons="clr-namespace:KillerScan.Controls"
         xmlns:kui="clr-namespace:KillerScan.Controls"
         Title="KillerScan - App Settings"
-        Width="520" SizeToContent="Height"
+        Width="548" SizeToContent="Height"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="ClearType"
@@ -115,14 +115,14 @@
                     </Grid>
                 </Border>
 
-                <!-- Two columns 4px apart, as KillerPDF's App Settings: Behavior and
-                     Startup on the left, the vendor database on the right with Close docked at the foot
-                     of its column, so the button sits beside the settings instead of under all of them.
-                     Tab runs down the left column, then the right. -->
+                <!-- Two columns of about the same length, 32px apart, as KillerPDF's App Settings: Behavior and
+                     Switch discovery on the left, Startup and the vendor database on the right with Close
+                     docked at the foot of its column, so the button sits beside the settings instead of
+                     under all of them. Tab runs down the left column, then the right. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="4"/>
+                        <ColumnDefinition Width="32"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                 <StackPanel x:Name="SettingsLeft" Grid.Column="0">
@@ -144,16 +144,6 @@
                         <TextBlock Text="{DynamicResource Str_Settings_Animations}" TextWrapping="Wrap"/>
                     </CheckBox>
 
-                    <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                    <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                              AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
-                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                    </CheckBox>
-                    <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                              AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
-                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                    </CheckBox>
-
                     <!-- The read-only SNMP community a full scan reads switch port tables with, for the topology map
                          (Engine SwitchMap). Shell/AppSettings.cs saves each change. -->
                     <TextBlock Text="{DynamicResource Str_Settings_Switches}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
@@ -164,19 +154,32 @@
                              AutomationProperties.HelpText="{DynamicResource Str_Settings_SnmpCommunityHint}"/>
                 </StackPanel>
 
-                <!-- The vendor database: its size and origin, the line that reports what a refresh did,
+                <!-- Startup, then the vendor database: its size and origin, the line that reports what a refresh did,
                      and the refresh itself as a button, the plain secondary button
                      beside Close's accent outline, as in History settings. AboutController fills the text
                      and turns the button off while a refresh runs (Shell/About.Extras.cs). The rows start
                      where the heading starts. -->
                 <DockPanel x:Name="SettingsRight" Grid.Column="2" LastChildFill="False">
-                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}"/>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                    <CheckBox x:Name="StartupUpdateCheckBox" DockPanel.Dock="Top" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_About_StartupUpdateCheck}">
+                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <CheckBox x:Name="WhatsNewBox" DockPanel.Dock="Top" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                              AutomationProperties.Name="{DynamicResource Str_WhatsNew_ShowAfterUpdates}">
+                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                    </CheckBox>
+
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Str_Settings_VendorDb}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
                     <StackPanel x:Name="VendorDbRows" DockPanel.Dock="Top">
                         <TextBlock x:Name="DbInfoBlock" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
                         <TextBlock x:Name="DbStatusBlock" Foreground="{DynamicResource DimTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
                         <Button x:Name="DbUpdateButton" Margin="0,6,0,0" HorizontalAlignment="Left" MinWidth="80"
-                                Style="{StaticResource SurfaceButton}" Content="{DynamicResource Str_About_DbUpdate}"
-                                AutomationProperties.Name="{DynamicResource Str_About_DbUpdate}"/>
+                                Style="{StaticResource SurfaceButton}"
+                                AutomationProperties.Name="{DynamicResource Str_About_DbUpdate}">
+                            <!-- Wraps where a language's words are wider than the column. -->
+                            <TextBlock Text="{DynamicResource Str_About_DbUpdate}" TextWrapping="Wrap" TextAlignment="Center"/>
+                        </Button>
                     </StackPanel>
 
                     <!-- One Close at the right, the default button: Enter and Escape both close. Docked to

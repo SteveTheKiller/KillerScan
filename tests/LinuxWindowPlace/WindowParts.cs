@@ -47,6 +47,7 @@ internal static class WindowParts
         TerminalLoadsOnlyItsFonts();
         EveryAppsKeysWork();
         HeadingsStandOverTheirColumns();
+        SettingsColumnsAreEven();
         RailHidesAndComesBack();
         SidebarGrowsWithTheApp();
         NewPlaceIsASplitButton();
@@ -777,6 +778,51 @@ internal static class WindowParts
         Close(window);
 
         static double Left(Control part, DataGrid table) => part.TranslatePoint(new Point(0, 0), table)!.Value.X;
+    }
+
+    // App Settings' columns stand 32 apart and end together, and the Update button's words stay in their column, on two lines where they
+    // need them. From right to left the first column is the right one.
+    private static void SettingsColumnsAreEven()
+    {
+        var before = ThemeManager.Current;
+        var window = Open(1000, 700);
+        string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        foreach (var (theme, language) in new[] { (Theme.Dark, Locale.EnUS), (Theme.Dark, Locale.De), (Theme.Dark, Locale.Ar), (Theme.SE98, Locale.EnUS) })
+        {
+            ThemeManager.Apply(theme);
+            LocaleManager.Apply(language);
+            Program.Wait(1000);
+            string wrong = "it never opened";
+            var dialog = new AppSettingsDialog { Owner = window };
+            DispatcherTimer.RunOnce(() =>
+            {
+                T Part<T>(string name) where T : Control => dialog.FindControl<T>(name)!;
+                Rect At(Control part)
+                {
+                    Point one = part.TranslatePoint(new Point(0, 0), dialog)!.Value, two = part.TranslatePoint(new Point(part.Bounds.Width, part.Bounds.Height), dialog)!.Value;
+                    return new Rect(new Point(Math.Min(one.X, two.X), Math.Min(one.Y, two.Y)), new Point(Math.Max(one.X, two.X), Math.Max(one.Y, two.Y)));
+                }
+                var (first, second) = (At(Part<Control>("SettingsLeft")), At(Part<Control>("SettingsRight")));
+                if (language == Locale.Ar) (first, second) = (second, first);
+                var update = Part<Button>("DbUpdateButton");
+                var words = update.GetVisualDescendants().OfType<TextBlock>().First(text => text.Text?.Length > 1);
+                double ends = At(Part<Control>("SnmpCommunityBox")).Bottom - At(Part<Control>("CloseButton")).Bottom, free = At(Part<Control>("CloseButton")).Top - At(update).Bottom;
+                var wrongs = new List<string>();
+                if (Math.Abs(second.Left - first.Right - 32) > 0.6) wrongs.Add($"{second.Left - first.Right} apart");
+                if (language == Locale.EnUS && (Math.Abs(ends) > 30 || free > 30)) wrongs.Add($"they end {ends} apart with {free} free above Close");
+                if (At(words).Left < At(update).Left || At(words).Right > At(update).Right || words.TextLayout.Width > words.Bounds.Width + 0.6 || words.TextLayout.Height > words.Bounds.Height + 0.6)
+                    wrongs.Add($"\"{words.Text}\" needs {words.TextLayout.Width} by {words.TextLayout.Height} and has {words.Bounds.Size}");
+                wrong = string.Join("; ", wrongs);
+                if (shots is { Length: > 0 }) using (var shot = dialog.CaptureRenderedFrame()!) shot.Save(System.IO.Path.Combine(shots, $"settings-linux-{theme}-{language}.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                dialog.Close();
+            }, TimeSpan.FromMilliseconds(900));
+            dialog.ShowDialog();
+            Program.Wait(300);
+            Program.Check($"App Settings' columns are even and 32 apart ({theme}, {language})", wrong.Length == 0, wrong);
+        }
+        LocaleManager.Apply(Locale.EnUS);
+        ThemeManager.Apply(before);
+        Close(window);
     }
 
     // Alt+Shift+K the themes, Alt+Shift+J the languages, Shift+F12 the release notes, Ctrl+Q the end. A terminal keeps Ctrl+Q.

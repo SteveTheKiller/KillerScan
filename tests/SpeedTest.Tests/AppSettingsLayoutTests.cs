@@ -91,8 +91,8 @@ internal static class AppSettingsLayoutTests
             "App Settings does not follow whether the Linux desktop has a tray.");
 
         // The window: its title uses a hyphen, it is a plain window with no boxes around the settings,
-        // the content sits 8px in from the sides in two columns 4px apart, as KillerPDF's: Behavior and
-        // Startup on the left, the vendor database on the right. Every box is a SettingsCheck row that
+        // the content sits 8px in from the sides in two columns 32px apart, as KillerPDF's: Behavior and
+        // Switch discovery on the left, Startup and the vendor database on the right. Every box is a SettingsCheck row that
         // lights up under the pointer, labels wrap, and the only button is Close, at the right, docked
         // to the foot of the vendor database's column.
         var dialog = XDocument.Load(Path.Combine(root, "Controls", "AppSettingsDialog.xaml"));
@@ -102,18 +102,17 @@ internal static class AppSettingsLayoutTests
         var body = Named(dialog, "SettingsBody");
         Require(body.Name.LocalName == "Grid" && (string?)body.Attribute("Margin") == "8,6,8,8", "The settings are not 8px from the window's sides and bottom and 6px under the title.");
         var widths = body.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").Select(e => (string?)e.Attribute("Width")).ToList();
-        Require(widths.SequenceEqual(new[] { "*", "4", "*" }), "The settings are not two equal columns 4px apart.");
+        Require(widths.SequenceEqual(new[] { "*", "32", "*" }), "The settings are not two equal columns 32px apart.");
         Require(Named(dialog, "CloseButton").Attribute("IsDefault")?.Value == "True", "Close is not the default button.");
         string?[] HeadingsIn(XElement column) => column.Elements().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsHeading}")
             .Select(e => (string?)e.Attribute("Text")).ToArray();
         var left = Named(dialog, "SettingsLeft");
         var right = Named(dialog, "SettingsRight");
         Require((string?)left.Attribute("Grid.Column") == "0" && (string?)right.Attribute("Grid.Column") == "2", "The columns are not in place.");
-        Require(HeadingsIn(left).SequenceEqual(new[] { "{DynamicResource Str_Settings_Behavior}", "{DynamicResource Str_Settings_Startup}",
-                "{DynamicResource Str_Settings_Switches}" }),
-            "The left column is not Behavior, then Startup, then Switch discovery.");
-        Require(HeadingsIn(right).SequenceEqual(new[] { "{DynamicResource Str_Settings_VendorDb}" }),
-            "The right column is not the vendor database.");
+        Require(HeadingsIn(left).SequenceEqual(new[] { "{DynamicResource Str_Settings_Behavior}", "{DynamicResource Str_Settings_Switches}" }),
+            "The left column is not Behavior, then Switch discovery.");
+        Require(HeadingsIn(right).SequenceEqual(new[] { "{DynamicResource Str_Settings_Startup}", "{DynamicResource Str_Settings_VendorDb}" }),
+            "The right column is not Startup, then the vendor database.");
         var rows = Named(dialog, "VendorDbRows").Elements().Select(e => (string?)e.Attribute(X + "Name")).ToArray();
         Require(rows.SequenceEqual(new[] { "DbInfoBlock", "DbStatusBlock", "DbUpdateButton" }),
             "The vendor database rows are not the info line, the status line, then the update button.");
