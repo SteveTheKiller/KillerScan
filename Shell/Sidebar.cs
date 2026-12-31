@@ -170,15 +170,34 @@ namespace KillerScan.Shell
             // Always starts closed; a rail button opens it. Restoring the last open state brought
             // History back on every launch whatever was open before.
             _sidebarCollapsed = true;
-            if (double.TryParse(App.GetSetting("HistorySidebarWidth"), NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out double width))
+            if (SavedPanelWidth() is { } width)
             {
-                _sidebarBaseWidth = Math.Min(SidebarMaxPx, Math.Max(SidebarMinPx, width));
+                _sidebarBaseWidth = width;
                 _sidebarWidthSaved = true;
             }
             ApplySidebarState();
             InitRailAutohide();   // SidebarAutohide.cs
             RailGround.SizeChanged += (_, _) => { if (Math.Abs(FittingRailScale() - _railScale) > 0.001) RefreshSidebarWidth(); };
+        }
+
+        private const string PanelWidthSetting = "SidebarWidthAt100";
+
+        /// <summary>
+        /// The width the user dragged the panel to, at 100% app size. Up to 2.0.2 it was saved under another name as the
+        /// width in the window times the app size, beside text that didn't grow with the app. Divided by the app size it
+        /// shows the same part of each row. The old setting stays, for somebody who goes back.
+        /// </summary>
+        private double? SavedPanelWidth()
+        {
+            static double? Number(string name) =>
+                double.TryParse(App.GetSetting(name), NumberStyles.Float, CultureInfo.InvariantCulture, out double value) && value > 0 ? value : null;
+            EnsureAppScaleConfigured();
+            // A wide panel below 100% has a larger number than it is wide.
+            if (Number(PanelWidthSetting) is { } now) return Math.Min(SidebarMaxPx / AppScaleMin, now);
+            if (Number("HistorySidebarWidth") is not { } old) return null;
+            // The app size itself is restored after the sidebar.
+            double size = Math.Max(AppScaleMin, Math.Min(AppScaleMax, Number("AppScale") ?? 1));
+            return Math.Min(SidebarMaxPx, Math.Max(SidebarMinPx, old)) / size;
         }
 
         private void SelectSidebarSide(bool right, bool save = true)
@@ -449,6 +468,6 @@ namespace KillerScan.Shell
         }
 
         private void SidebarResizeGrip_DragCompleted(object? sender, DragCompletedEventArgs e) =>
-            App.SetSetting("HistorySidebarWidth", _sidebarBaseWidth.ToString("0.##", CultureInfo.InvariantCulture));
+            App.SetSetting(PanelWidthSetting, _sidebarBaseWidth.ToString("0.##", CultureInfo.InvariantCulture));
     }
 }

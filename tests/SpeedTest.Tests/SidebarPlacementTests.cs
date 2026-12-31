@@ -113,7 +113,49 @@ internal static class SidebarPlacementTests
         Layout(restored);
         Require(Math.Abs(((ColumnDefinition)restored.FindName("SidebarCol")).ActualWidth - (savedWidth - 4)) < 1,
             "A new window restores the saved panel width with the classic theme's thinner rail.");
+        SavedWidths();
         Console.WriteLine("PASS: sidebar placement, resizing, persistence, classic geometry and independent tabs (1 selected).");
+    }
+
+    // 2.0.2 saved the panel's width in the window times the app size, and its text didn't grow with the app. Now the width is
+    // saved as it is at 100%. An old one keeps the same part of each row readable, which is the old number on screen.
+    private static void SavedWidths()
+    {
+        const string old = "HistorySidebarWidth", now = "SidebarWidthAt100";
+        foreach (var (size, before, kept, expected) in new (string, string?, string?, double)[]
+            { ("1", "300", null, 300), ("1.25", "400", null, 400), ("0.7", "300", null, 300), ("1", "300", "250", 250), ("1.5", null, "250", 375) })
+        {
+            if (before == null) App.RemoveSetting(old); else App.SetSetting(old, before);
+            if (kept == null) App.RemoveSetting(now); else App.SetSetting(now, kept);
+            double panel = Panel(Open(size));
+            Require(Math.Abs(panel - expected) <= 1, $"A width of {before ?? "nothing"} from 2.0.2 and {kept ?? "nothing"} from now is {expected} wide at {size}, not {panel}.");
+            Require(before == null || App.GetSetting(old) == before, "2.0.2 still finds its own width.");
+        }
+
+        // As wide as a drag allows, below 100%, and the same after a restart.
+        App.RemoveSetting(old); App.RemoveSetting(now);
+        var window = Open("0.7");
+        var grip = (Thumb)window.FindName("SidebarResizeGrip");
+        double way = App.GetSetting("SidebarSide") == "Right" ? -1000 : 1000;
+        grip.RaiseEvent(new DragDeltaEventArgs(way, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+        grip.RaiseEvent(new DragCompletedEventArgs(way, 0, false) { RoutedEvent = Thumb.DragCompletedEvent });
+        Layout(window);
+        double widest = Panel(window), again = Panel(Open("0.7"));
+        Require(widest > 470 && Math.Abs(again - widest) <= 1, $"The widest panel at 70% is as wide after a restart: {again}, not {widest}.");
+        App.RemoveSetting(now); App.SetSetting("AppScale", "1");
+
+        MainWindow Open(string size)
+        {
+            App.SetSetting("AppScale", size);
+            var opened = new MainWindow();
+            Layout(opened);
+            typeof(MainWindow).GetMethod("ShowSidebarSection", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(opened, ["history"]);
+            opened.RefreshSidebarWidth();   // at once, without the slide
+            Layout(opened);
+            return opened;
+        }
+        double Panel(MainWindow opened) => ((ColumnDefinition)opened.FindName("SidebarCol")).ActualWidth
+            - (double)typeof(MainWindow).GetProperty("RailW", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(opened)!;
     }
 
     /// <summary>The choice tiles on a card, in order: Left and Right, or Top and Bottom (tile Ids from ScanCards).</summary>
