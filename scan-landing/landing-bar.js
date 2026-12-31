@@ -35,6 +35,7 @@
     ur: ['Android کے لیے ڈاؤن لوڈ کریں', '{app} کو Microsoft Store سے حاصل کریں']
   };
   var phone = document.querySelector('.tb-android'), store = document.querySelector('.tb-store'), mcp = document.querySelector('.tb-mcp-link');
+  var ours = null;   // the Store's name that was set here, so that another language can replace it
   function name() {
     var lang = (root.getAttribute('lang') || 'en').toLowerCase();
     lang = lang.indexOf('zh') === 0 ? (/hant|tw|hk/.test(lang) ? 'zh-hant' : 'zh-hans') : lang.split('-')[0];
@@ -45,7 +46,7 @@
     /* Setting the title calls this again, even to the text it has, so only a new text is set. A language without
        a row here would otherwise never end. */
     var got = words[1].replace('{app}', app);
-    if (lang !== 'en' && store.title !== got && /^Get .+ from the Microsoft Store$/.test(store.title)) store.title = got;
+    if (store.title !== got && (store.title === ours || (lang !== 'en' && /^Get .+ from the Microsoft Store$/.test(store.title)))) store.title = ours = got;
     store.setAttribute('aria-label', store.title);
   }
   name();
