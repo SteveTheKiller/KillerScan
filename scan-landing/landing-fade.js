@@ -49,12 +49,12 @@
 }());
 /* A table too wide for a phone fades out at the side where there is more of it. */
 (function () {
-  var tables = document.querySelectorAll('.spec-table, .engine-doc table');
-  if (!tables.length) return;
+  var tables = document.querySelectorAll('.spec-table'), guide = document.querySelector('.engine-doc');
+  if (!tables.length && !guide) return;
   var css = document.createElement('style'), mask = 'linear-gradient(to right, transparent, #000 var(--more-left, 0px), #000 calc(100% - var(--more-right, 0px)), transparent)';
   css.textContent = '@media not print { .fade-side { -webkit-mask-image: ' + mask + '; mask-image: ' + mask + '; } }';
   document.head.appendChild(css);
-  [].forEach.call(tables, function (table) {
+  function side(table) {
     function measure() {
       var rest = table.scrollWidth - table.clientWidth, at = Math.abs(table.scrollLeft), rtl = getComputedStyle(table).direction === 'rtl';
       var back = Math.min(16, Math.round(at)), on = rest - at < 1.5 ? 0 : Math.min(16, Math.round(rest - at));
@@ -66,13 +66,19 @@
     var sized = new ResizeObserver(measure);
     sized.observe(table);
     [].forEach.call(table.children, function (part) { sized.observe(part); });
-  });
+  }
+  [].forEach.call(tables, side);
+  if (!guide) return;
+  /* The engine guide draws its pages anew, tables included. */
+  function sides() { [].forEach.call(guide.querySelectorAll('table'), side); }
+  sides();
+  new MutationObserver(sides).observe(guide, { childList: true });
 }());
 /* In Arabic, Hebrew, Persian and Urdu a table's "75 MB", ".deb" and "/silent" keep their order. A browser would turn them
    around, because they begin with a number or a sign and not with a letter. */
 (function () {
-  var tables = document.querySelectorAll('table'), root = document.documentElement;
-  if (!tables.length) return;
+  var places = document.querySelectorAll('.engine-doc, table'), root = document.documentElement;
+  if (!places.length) return;
   var script = '\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc', theirs = new RegExp('[' + script + ']'), others = new RegExp('[^' + script + ']+', 'g');
   /* Up to the next comma, bracket or end of a sentence. */
   var unit = /[.%\/\\~$#@+<>=-]*[A-Za-z0-9](?:(?![.;:,!?]\s|\s?[()\[\]])[^])*/g;
@@ -90,9 +96,9 @@
     }
     return found;
   }
-  function order(table) {
+  function order(place) {
     if (root.dir !== 'rtl') return;
-    [].forEach.call(table.querySelectorAll('td, th, caption'), function (cell) {
+    [].forEach.call(place.querySelectorAll('td, th, caption'), function (cell) {
       var own = !theirs.test(cell.textContent);
       cell.classList.toggle('reads-ltr', own);
       if (own) return;
@@ -113,9 +119,9 @@
   css.textContent = 'html[dir="rtl"] .reads-ltr { unicode-bidi: plaintext; } html[dir="rtl"] :is(td, th).reads-ltr { text-align: right; }';
   document.head.appendChild(css);
   /* The texts of a language come after the page, and again with every change of the language. */
-  [].forEach.call(tables, function (table) {
-    order(table);
-    new MutationObserver(function () { order(table); }).observe(table, { childList: true, characterData: true, subtree: true });
+  [].forEach.call(places, function (place) {
+    order(place);
+    new MutationObserver(function () { order(place); }).observe(place, { childList: true, characterData: true, subtree: true });
   });
-  new MutationObserver(function () { [].forEach.call(tables, order); }).observe(root, { attributes: true, attributeFilter: ['dir'] });
+  new MutationObserver(function () { [].forEach.call(places, order); }).observe(root, { attributes: true, attributeFilter: ['dir'] });
 }());
