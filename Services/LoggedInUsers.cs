@@ -40,6 +40,18 @@ namespace KillerScan.Services
         internal string Name { get; } = name;
         internal SecureString Password => IsForgotten ? throw new ObjectDisposedException(nameof(AdminLogin)) : password;
         internal bool IsForgotten { get; private set; }
+
+        private readonly HashSet<string> _takenBy = [];
+
+        /// <summary>Notes a PC that took the login. False for any other answer: silence proves nothing.</summary>
+        internal bool Took(string address, LoggedInAnswer answer)
+        {
+            if (answer.Kind is not (LoggedInKind.Named or LoggedInKind.Nobody)) return false;
+            lock (_takenBy) _takenBy.Add(address);
+            return true;
+        }
+        internal bool WasTakenBy(string address) { lock (_takenBy) return _takenBy.Contains(address); }
+
         public void Dispose() { IsForgotten = true; password.Dispose(); }
     }
 
@@ -72,7 +84,7 @@ namespace KillerScan.Services
     /// <summary>
     /// Asks a list of PCs who is logged in. KillerScan's own account goes first. Where a PC refuses it, a login is asked for
     /// and sent to those PCs alone, one after the other until one of them takes it. The first refusal before that stops, so
-    /// a typing mistake can't lock the account.
+    /// a typing mistake can't lock the account. The held login goes the same way every time.
     /// </summary>
     internal sealed class LoggedInUsers(ILoggedInSource source, TimeSpan? longest = null)
     {
@@ -90,18 +102,15 @@ namespace KillerScan.Services
             Action<string, LoggedInAnswer> report, CancellationToken token)
         {
             var refusing = await AskAll(addresses, null, report, token);
-            if (refusing.Count > 0 && HeldLogin.Current is { } held)
-            {
-                int before = refusing.Count;
-                refusing = await AskAll(refusing, held, report, token);
-                // It works on some of them, so the others stay No access. Only when it works on none is another one asked for.
-                if (refusing.Count < before || held.IsForgotten) return;
-            }
+            // A held login can be wrong by now: the password was changed, or this is another network. So it goes to one PC first,
+            // like a typed one, and to a PC that took it before if there is one, because others can refuse it every time.
+            var held = HeldLogin.Current;
+            if (held != null) refusing = [.. refusing.OrderBy(address => held.WasTakenBy(address) ? 0 : 1)];
 
             string? refusedBy = null;
             while (refusing.Count > 0 && !token.IsCancellationRequested)
             {
-                if (askLogin(refusing.Count, refusedBy) is not { } login) return;
+                if ((held ?? askLogin(refusing.Count, refusedBy)) is not { } login) return;
                 refusedBy = null;
                 bool works = false;
                 try
@@ -110,16 +119,26 @@ namespace KillerScan.Services
                     {
                         string address = refusing[0];
                         var answer = await AskOne(address, login, token);
-                        if (token.IsCancellationRequested) return;
+                        if (token.IsCancellationRequested || login.IsForgotten) return;
                         report(address, answer);
                         refusing.RemoveAt(0);
                         if (answer.Kind == LoggedInKind.Refused) { refusing.Add(address); refusedBy = address; }
-                        else works = answer.Kind != LoggedInKind.NoAnswer;
+                        else works = login.Took(address, answer);
                     }
                     if (works) HeldLogin.Hold(login);
                 }
-                finally { if (!works) login.Dispose(); }
-                if (!works) continue;
+                finally { if (!works && login != held) login.Dispose(); }
+                if (!works)
+                {
+                    if (held == null) continue;
+                    // No PC answered it, so nothing speaks against it.
+                    if (refusedBy == null) return;
+                    // Nobody typed it just now, so the box asks without a word about a refusal.
+                    HeldLogin.Forget();
+                    held = null;
+                    refusedBy = null;
+                    continue;
+                }
                 await AskAll(refusing, login, report, token);
                 return;
             }
@@ -139,6 +158,7 @@ namespace KillerScan.Services
                     var answer = await AskOne(address, login, token);
                     if (token.IsCancellationRequested || login?.IsForgotten == true) return;
                     if (answer.Kind == LoggedInKind.Refused) lock (refused) refused.Add(address);
+                    login?.Took(address, answer);
                     report(address, answer);
                 }
                 finally { gate.Release(); }

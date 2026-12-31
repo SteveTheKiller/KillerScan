@@ -34,6 +34,7 @@ internal static class LoggedInTests
         StopsAtFirstRefusal();
         AcceptedLoginGoesOn();
         SilentPcProvesNothing();
+        HeldLoginGoesToOneFirst();
         CancelLeavesNothing();
         Forgotten();
         ForgottenWhileAsking();
@@ -107,6 +108,44 @@ internal static class LoggedInTests
         pcs = new Pcs((_, login) => login == null ? Refused : NoAnswer);
         Ask(pcs, ["10.0.0.1", "10.0.0.2"], "admin");
         Check(HeldLogin.Current == null, "a login no PC answered is not held");
+    }
+
+    // The password can have changed since the login was held, or the network can be another one. Then it is a wrong login like
+    // any other, and it goes to one PC before it goes to all.
+    private static void HeldLoginGoesToOneFirst()
+    {
+        string[] many = [.. Enumerable.Range(1, 40).Select(i => "10.0.2." + i)];
+        var login = Login("ACME\\admin");
+        HeldLogin.Hold(login);
+        var pcs = new Pcs((_, _) => Refused);
+        var (_, boxes) = Ask(pcs, many);
+        Check(pcs.With("ACME\\admin").Length == 1, $"a held login that is wrong by now goes to one PC, not to {pcs.With("ACME\\admin").Length}");
+        Check(boxes.SequenceEqual([(40, (string?)null)]), "then the login is asked for");
+        Check(HeldLogin.Current == null && login.IsForgotten, "a held login that is refused is forgotten");
+
+        // A PC that never takes it is no reason to forget it while another one did.
+        pcs = new Pcs((address, typed) => typed == null || address == "10.0.0.1" ? Refused : Named("mike"));
+        Ask(pcs, ["10.0.0.1", "10.0.0.2"], "typo", "ACME\\admin");
+        Check(HeldLogin.Current?.Name == "ACME\\admin", "the login that worked is held");
+        pcs.Asked.Clear();
+        (var answers, boxes) = Ask(pcs, ["10.0.0.1", "10.0.0.2"]);
+        Check(boxes.Count == 0 && HeldLogin.Current != null, "the PC that took it before is asked first");
+        Check(answers["10.0.0.1"] == Refused && answers["10.0.0.2"] == Named("mike"), "and the other one stays without access");
+        HeldLogin.Forget();
+
+        // Silence isn't a yes here either.
+        HeldLogin.Hold(Login("old"));
+        pcs = new Pcs((address, typed) => typed == null ? Refused : typed == "new" ? Nobody : address == "10.0.0.1" ? NoAnswer : Refused);
+        (_, boxes) = Ask(pcs, ["10.0.0.1", "10.0.0.2", "10.0.0.3"], "new");
+        Check(boxes.Count == 1 && pcs.With("old").SequenceEqual(["10.0.0.1", "10.0.0.2"]), "a silent PC is no proof that the held login still works");
+        Check(HeldLogin.Current?.Name == "new", "the new login takes its place");
+        HeldLogin.Forget();
+
+        // Closing to the tray in the middle of it opens no box.
+        HeldLogin.Hold(Login("ACME\\admin"));
+        pcs = new Pcs((_, typed) => { if (typed != null) HeldLogin.Forget(); return Refused; });
+        (_, boxes) = Ask(pcs, ["10.0.0.1", "10.0.0.2"]);
+        Check(boxes.Count == 0 && pcs.With("ACME\\admin").Length == 1, "a login forgotten meanwhile ends the round");
     }
 
     private static void CancelLeavesNothing()

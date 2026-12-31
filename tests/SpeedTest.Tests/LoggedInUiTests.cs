@@ -77,6 +77,7 @@ internal static class LoggedInUiTests
             : address == pcs[1].IpAddress ? Nobody : address == pcs[2].IpAddress ? NoAnswer : Refused);
         scan.LoggedInSource = source;
         int refusing = pcs.Count - 3, boxes = 0;
+        PasswordBox? left = null;
         var drive = OnBox(box =>
         {
             boxes++;
@@ -100,6 +101,8 @@ internal static class LoggedInUiTests
             Check(texts.Contains(string.Format(Loc("Str_Login_Refused"), host) + "\n" + Loc("Str_Login_Stopped")), "the second box names the PC that refused");
             Check(((TextBox)box.FindName("ValueBox")).Text == "ACME\\admin" && Password(box).SecurePassword.Length == 0, "the name is kept and the password isn't");
             Save(box, "login-refused");
+            Fill(box, "ACME\\admin", "test only");
+            left = Password(box);
             AppDoors.Click((Button)box.FindName("CancelButton"));
         });
         Tile(scan);
@@ -108,6 +111,7 @@ internal static class LoggedInUiTests
         Check(boxes == 2, $"two boxes, not {boxes}");
         Check(source.Asked.Count(a => a.Login != null) == 1, "the refused login went to one PC");
         Check(HeldLogin.Current == null, "Cancel leaves no login");
+        Check(left is { SecurePassword.Length: 0 }, "Cancel leaves no password in the closed box");
         Says(pcs[0], "sarah", "ACME\\sarah"); Says(pcs[1], Loc("Str_Login_Nobody"), Loc("Str_Login_NobodyWhy"));
         Says(pcs[2], Loc("Str_Login_NoAnswer"), Loc("Str_Login_NoAnswerWhy")); Says(pcs[3], Loc("Str_Login_NoAccess"), Loc("Str_Login_NoAccessWhy"));
         void Says(NetworkDevice pc, string text, string why)
@@ -167,8 +171,13 @@ internal static class LoggedInUiTests
         }
 
         // A new scan starts without names, and "Scan without saving" has no such tile.
+        // Somebody hid every other column by then: one of those has to stay, or there is no header left to right-click.
+        foreach (var column in grid.Columns.Where(c => c != Column()).ToList()) typeof(ScanWorkspace).GetMethod("SetColumnShown", Any)!.Invoke(scan, [column, false]);
+        Check(Column().Visibility == Visibility.Visible, "the column is on show before the new scan");
         scan.Scan(); RealAppHost.Pump(600);
         Check(Column().Visibility == Visibility.Collapsed, "a new scan hides the column");
+        Check(grid.Columns.Any(c => c.Visibility == Visibility.Visible), "the table keeps a column when \"Logged in\" goes");
+        typeof(ScanWorkspace).GetMethod("ResetColumns", Any)!.Invoke(scan, null);
         typeof(ScanWorkspace).GetField("_location", Any)!.SetValue(scan, LocationData.Temporary());
         var card = Card(scan);
         Check(AppDoors.CardTiles(card).All(t => t.Tile.Id != "LoggedInUsers"), "Scan without saving doesn't offer it");

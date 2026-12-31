@@ -79,7 +79,7 @@ namespace KillerScan.Controls
                     if (_disposed) return null;
                     var box = new InputDialog(count, refusedBy == null ? null : names[refusedBy], typed) { Owner = Window.GetWindow(this) };
                     box.ShowDialog();
-                    if (!box.Confirmed || cts.IsCancellationRequested) return null;
+                    if (!box.Confirmed || cts.IsCancellationRequested) { box.ClearPassword(); return null; }
                     typed = box.Value;
                     return box.TakeLogin();
                 }, (address, answer) =>

@@ -58,7 +58,6 @@ namespace KillerScan.Controls
         {
             var map = OfferedColumns();
             string? key = column == null ? null : map.FirstOrDefault(kv => ReferenceEquals(kv.Value, column)).Key;
-            int shown = map.Values.Count(c => c.Visibility == Visibility.Visible);
             var card = ScanCards.Menu();
             card.PlacementTarget = ResultsGrid;
             card.Placement = PlacementMode.MousePoint;
@@ -68,7 +67,7 @@ namespace KillerScan.Controls
             // A tile that would do nothing is left off, not dimmed: Hide column while another
             // column is on show, Reset width once this one was resized, Reset columns once anything moved.
             var tiles = new List<CardTile>();
-            if (key != null && shown > 1)
+            if (key != null && CanHide(column!))
                 tiles.Add(new CardTile("", Loc("Str_ColCard_Hide"), null, () => SetColumnShown(column!, false)) { Id = "HideColumn", Drawing = IconDrawing.EyeOff });
             if (key != null && WidthChanged(key))
                 tiles.Add(new CardTile("", Loc("Str_ColCard_ResetWidth"), null, () => ResetColumnWidth(key)) { Id = "ResetWidth", Icon = "size-reset" });
@@ -77,7 +76,7 @@ namespace KillerScan.Controls
             var rows = map.Values.OrderBy(c => c.DisplayIndex).Select(c =>
             {
                 bool on = c.Visibility == Visibility.Visible;
-                var row = new MenuItem { Header = c.Header?.ToString(), IsCheckable = true, IsChecked = on, IsEnabled = !on || shown > 1 };
+                var row = new MenuItem { Header = c.Header?.ToString(), IsCheckable = true, IsChecked = on, IsEnabled = !on || CanHide(c) };
                 var target = c;
                 row.Click += (_, _) => SetColumnShown(target, row.IsChecked);
                 return (object)row;
@@ -91,11 +90,15 @@ namespace KillerScan.Controls
 
         private void SetColumnShown(DataGridColumn column, bool shown)
         {
-            // The last column on show stays: a grid with no columns has nothing left to right-click.
-            if (!shown && ColumnMap().Values.Count(c => c.Visibility == Visibility.Visible) <= 1) return;
+            if (!shown && !CanHide(column)) return;
             column.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
             SaveColumnLayout();
         }
+
+        // The last column on show stays: a grid with no columns has nothing left to right-click. "Logged in" doesn't count,
+        // because it goes by itself with the next scan.
+        private bool CanHide(DataGridColumn column) =>
+            ColumnMap().Any(kv => kv.Value != column && !ComesAndGoes(kv.Key) && kv.Value.Visibility == Visibility.Visible);
 
         private void ResetColumnWidth(string key)
         {

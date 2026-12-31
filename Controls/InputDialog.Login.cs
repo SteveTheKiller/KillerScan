@@ -58,6 +58,9 @@ namespace KillerScan.Controls
             return login;
         }
 
+        /// <summary>After Cancel, so what was typed doesn't stay in memory with the closed box.</summary>
+        internal void ClearPassword() => _password?.Clear();
+
         // With a field empty there is nothing to send, so the cursor goes there instead.
         private bool LoginIsMissing()
         {
