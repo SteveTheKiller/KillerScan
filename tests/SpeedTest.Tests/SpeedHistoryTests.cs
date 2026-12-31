@@ -250,6 +250,24 @@ internal static class SpeedHistoryTests
                 Require(refused.Code == 2 && refused.Err.Contains("speed test") && refused.Out.Length == 0, "A speed test has no devices to compare or export: " + string.Join(" ", words) + " " + refused.Err);
             }
             Require(!File.Exists(Path.Combine(root, "x.csv")), "Nothing was exported.");
+
+            // Scripts from before speed tests were saved take run 1 as the latest scan. It still is, with a newer test there.
+            catalog.Open(office).SpeedTests.Add(Test(DateTimeOffset.Now.AddMinutes(1), 77), catalog.Open(office).History.Retention, out _);
+            var latest = Call(CliRunner.RunHistory, "1", "/location", "Office", "/csv");
+            Require(latest.Code == 0 && latest.Out.Contains("192.0.2.5"), "Run 1 is the latest scan: " + latest.Code + latest.Out + latest.Err);
+            using (var json = JsonDocument.Parse(Call(CliRunner.RunHistory, "/location", "Office", "/json").Out))
+            {
+                var rows = json.RootElement.EnumerateArray().ToList();
+                Require(rows[0].GetProperty("kind").GetString() == "scan" && rows.Skip(1).All(row => row.GetProperty("kind").GetString() == "speedtest")
+                    && rows[1].GetProperty("speed").GetProperty("downloadMbps").GetDouble() == 77, "The speed tests come after the scans, newest first.");
+            }
+
+            // Speed tests that can't be read are said to be missing. The scans are all there.
+            File.WriteAllText(Path.Combine(root, "locations", lab.Id, SpeedTestStore.FileName), "{broken");
+            var partly = Call(CliRunner.RunHistory, "/json");
+            using (var json = JsonDocument.Parse(partly.Code == 0 ? partly.Out : "[]"))
+                Require(partly.Code == 0 && partly.Err.Contains("Lab") && json.RootElement.EnumerateArray().Any(row => row.GetProperty("kind").GetString() == "scan"),
+                    "A damaged speed test file takes no scan away: " + partly.Code + partly.Err);
         }
         finally { CliRunner.CurrentGateway = gateway; }
     }

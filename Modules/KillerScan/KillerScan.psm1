@@ -333,7 +333,7 @@ function locations {
 
 <#
 .SYNOPSIS
-    Saved scans and speed tests from History, newest first. Reads the history files and changes nothing.
+    Saved scans from History and then the speed tests, each newest first. Reads the history files and changes nothing.
 .DESCRIPTION
     With no -Run, lists the saved runs. Kind is scan or speedtest, and a speed test has its
     figures in Speed. With -Run, returns that scan's devices or that speed test's figures, or with
@@ -351,7 +351,7 @@ function locations {
 function scanhistory {
     [CmdletBinding()]
     param(
-        # A number from the listing (1 is the newest) or a run's ScannedAt.
+        # A number from the listing (1 is the newest scan) or a run's ScannedAt.
         [Parameter(Position = 0)]
         [object]$Run,
 

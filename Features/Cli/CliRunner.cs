@@ -457,7 +457,7 @@ namespace KillerScan.Features.Cli
         private sealed record HistoryRun(ScanHistoryEntry Entry, string Location, HistoryStore Store);
 
         /// <summary>
-        /// Lists the saved runs, newest first, or shows one by its number in that list or its scannedAt, in any
+        /// Lists the saved scans and then the speed tests, each newest first, or shows one by its number in that list or its scannedAt, in any
         /// scan output format or as a comparison with its baseline. Every Location is read unless /place names
         /// one. Nothing is written: retention the app would apply on load is applied here in memory only.
         /// </summary>
@@ -497,11 +497,13 @@ namespace KillerScan.Features.Cli
                 runs.AddRange(store.Entries.Select(entry => new HistoryRun(entry, name, store)));
                 var tests = new SpeedTestStore(Path.Combine(Path.GetDirectoryName(path)!, SpeedTestStore.FileName));
                 tests.LoadReadOnly(store.Retention);
+                // They are a file of their own, so the scans are listed without them.
                 if (tests.Error is { } testError)
-                    return Usage(err, "the speed tests " + (name.Length > 0 ? "of \"" + name + "\" " : "") + "could not be read - " + Flatten(testError), 1);
-                runs.AddRange(tests.Tests.Select(test => new HistoryRun(ScanHistoryEntry.ForSpeedTest(test, tests), name, store)));
+                    err.WriteLine(PaintErr("Warning: the speed tests " + (name.Length > 0 ? "of \"" + name + "\" " : "") + "are missing here, because they could not be read - " + Flatten(testError), AnsiBad));
+                else runs.AddRange(tests.Tests.Select(test => new HistoryRun(ScanHistoryEntry.ForSpeedTest(test, tests), name, store)));
             }
-            runs = [.. runs.OrderByDescending(run => run.Entry.ScannedAt)];
+            // The scans keep the numbers they had before speed tests were saved: 1 is the latest scan, as scripts expect.
+            runs = [.. runs.OrderBy(run => run.Entry.IsSpeedTest).ThenByDescending(run => run.Entry.ScannedAt)];
             static string When(DateTimeOffset at) => at.ToString("o", CultureInfo.InvariantCulture);
             static string Kind(ScanHistoryEntry run) => run.Speed == null ? "scan" : "speedtest";
             static SavedSpeedReport? Figures(ScanHistoryEntry run) => run.Speed is not { } test ? null
