@@ -46,6 +46,8 @@ namespace KillerFamily.Controls
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(OneColorProperty, "OneColorIcons");
             this.IsEnabledChanged += (_, _) => InvalidateVisual();
+            Loaded += (_, _) => { if (_drawn.Unit > 0 && !_listens) { _listens = true; LayoutUpdated += OnLayoutUpdated; } OnLayoutUpdated(null, EventArgs.Empty); };
+            Unloaded += (_, _) => { _listens = false; LayoutUpdated -= OnLayoutUpdated; };
         }
 
         /// <param name="code">Microsoft's code, which 98SE shows.</param>
@@ -263,14 +265,18 @@ namespace KillerFamily.Controls
             // Avalonia draws a control that isn't shown too, without measuring it, and allows no new binding while it draws.
             if (!_looked || !ReferenceEquals(_child, Child) || OneColor && !_inked) return;
             if (Drawn is not { } name) return;
-            double edge = Edge, left = (RenderSize.Width - edge) / 2, top = (RenderSize.Height - edge) / 2;
+            _drawn = At();
+            if (!_listens) { _listens = true; LayoutUpdated += OnLayoutUpdated; }
+            // A whole number of pixels wide, and every straight edge in it is on one (KillerIconFit.cs).
+            double unit = _drawn.Unit, edge = Math.Max(1, Math.Round(Edge * unit)) / unit;
+            double left = (RenderSize.Width - edge) / 2, top = (RenderSize.Height - edge) / 2;
 #if NET48 || WINDOWS
-            // Its sides stand on whole pixels wherever it comes to lie.
-            dc.PushGuidelineSet(new GuidelineSet(new[] { left, left + edge }, new[] { top, top + edge }));
+            // Its corner stands on a whole pixel wherever it comes to lie, and so does all that is a whole number of pixels from there.
+            dc.PushGuidelineSet(new GuidelineSet(new[] { left }, new[] { top }));
 #else
-            // Avalonia has no guidelines, but it puts the control itself on whole pixels.
-            double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
-            (left, top) = (Math.Round(left * scale) / scale, Math.Round(top * scale) / scale);
+            // Avalonia has no guidelines.
+            left = (Math.Round(_drawn.X + left * unit) - _drawn.X) / unit;
+            top = (Math.Round(_drawn.Y + top * unit) - _drawn.Y) / unit;
 #endif
             bool fades = !OneColor && IsOff && !(Body is not null && GetToneStays(this)) && !FadedAlready();
             if (fades) dc.PushOpacity(TryFindResource("OffOpacity") is double off && off < 1 ? off : 0.4);
@@ -280,12 +286,52 @@ namespace KillerFamily.Controls
             // The page can be mirrored, and the picture isn't. What an app turned around in code stays turned.
             bool page = FlowDirection == FlowDirection.RightToLeft, mirrored = Words()?.RenderTransform is ScaleTransform { ScaleX: < 0 };
             if (page) dc.PushTransform(new MatrixTransform(new Matrix(-1, 0, 0, 1, RenderSize.Width, 0)));
-            Draw(dc, name, new Rect(left, top, edge, edge), Body, OneColor ? InkNow() : null, mirrored);
+            Draw(dc, name, new Rect(left, top, edge, edge), Body, OneColor ? InkNow() : null, mirrored, unit);
             if (page) dc.Pop();
             if (held < 1) dc.Pop();
             if (fades) dc.Pop();
 #if NET48 || WINDOWS
             dc.Pop();
+#endif
+        }
+
+        // Where it was drawn last, and whether it looks out for another place. Nothing tells an icon that the app around it got
+        // another size, or that it stands between two pixels now.
+        private (double X, double Y, double Unit) _drawn;
+        private bool _listens;
+
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            if (_drawn.Unit > 0 && RenderSize.Width > 0 && !At().Equals(_drawn)) InvalidateVisual();
+        }
+
+        /// <summary>How many of the screen's pixels one of its units is, with the screen's scaling and the app's own size. On Linux also
+        /// how far past a whole pixel it stands.</summary>
+        private (double X, double Y, double Unit) At()
+        {
+            Visual root = this;
+            double slidX = 0, slidY = 0;
+            while (true)
+            {
+#if !(NET48 || WINDOWS)
+                // One that slides to its place is drawn for where it comes to rest.
+                if (root is FrameworkElement { RenderTransform: TranslateTransform slide }) { slidX += slide.X; slidY += slide.Y; }
+#endif
+                if (VisualTreeHelper.GetParent(root) is not Visual up) break;
+                root = up;
+            }
+            double dpi = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            GeneralTransform toRoot = TransformToVisual(root);
+            Point corner = toRoot.Transform(new Point(0, 0)), across = toRoot.Transform(new Point(1, 0));
+            double wide = across.X - corner.X, high = across.Y - corner.Y;
+            double unit = Math.Round(Math.Sqrt(wide * wide + high * high) * dpi, 4);
+            if (!(unit > 0)) unit = dpi;
+#if NET48 || WINDOWS
+            return (slidX, slidY, unit);
+#else
+            // A mirrored page counts from its right side.
+            double x = (wide < 0 ? corner.X * dpi - RenderSize.Width * unit : corner.X * dpi) - slidX * unit, y = corner.Y * dpi - slidY * unit;
+            return (Math.Round(x - Math.Floor(x), 2), Math.Round(y - Math.Floor(y), 2), unit);
 #endif
         }
 
@@ -323,14 +369,17 @@ namespace KillerFamily.Controls
         /// <param name="name">The icon's name, or Microsoft's code.</param>
         /// <param name="body">The shape's color, or null for the usual one.</param>
         /// <param name="one">In a contrast theme the one color it has.</param>
-        internal static bool Draw(DrawingContext dc, string name, Rect at, Brush? body = null, Brush? one = null, bool mirrored = false)
+        /// <param name="unit">How many pixels one unit of the drawing is. It is sharp when its place begins on a whole pixel.</param>
+        internal static bool Draw(DrawingContext dc, string name, Rect at, Brush? body = null, Brush? one = null, bool mirrored = false, double unit = 1)
         {
-            if (Look(Find(name, name, arrows: true), mirrored) is not { } look) return false;
-            double unit = at.Width / KillerIconShapes.Box;
-            dc.PushTransform(new MatrixTransform(new Matrix(unit, 0, 0, unit, at.X, at.Y)));
+            int pixels = Math.Max(1, (int)Math.Round(at.Width * unit));
+            if (Look(Find(name, name, arrows: true), mirrored, pixels) is not { } look) return false;
+            double pixel = at.Width / pixels;
+            dc.PushTransform(new MatrixTransform(new Matrix(pixel, 0, 0, pixel, at.X, at.Y)));
             if (one is not null) dc.DrawGeometry(one, null, look.Flat);
             else
             {
+                Pen Edges = look.Edges;
                 dc.DrawGeometry(null, Edges, look.Body);
                 dc.DrawGeometry(body ?? Dark, null, look.Body);
                 if (look.Light is not null) dc.DrawGeometry(Pale, null, look.Light);
@@ -370,18 +419,20 @@ namespace KillerFamily.Controls
             internal Geometry Body = null!, Flat = null!;
             internal Geometry? Light, Over, OverLight, Mark;
             internal Brush? MarkColor;
+            internal Pen Edges = null!;
         }
 
-        // Each icon is read once and then the same for every place that shows it.
-        private static readonly Dictionary<(string, bool), Shapes> Ready = new();
+        // Each icon is fitted and read once for each size in pixels, and then the same for every place that shows it.
+        private static readonly Dictionary<(string, bool, int), Shapes> Ready = new();
+        private static readonly Dictionary<int, Pen> Pens = new();
         private static readonly Brush Dark = Solid(KillerIconShapes.BodyColor), Pale = Solid(KillerIconShapes.LightColor);
-        private static readonly Pen Edges = Outline(2 * KillerIconShapes.Outline);
 
-        private static Shapes? Look(string? name, bool mirrored)
+        private static Shapes? Look(string? name, bool mirrored, int pixels)
         {
             if (name is null) return null;
-            if (Ready.TryGetValue((name, mirrored), out var ready)) return ready;
-            var shape = KillerIconShapes.ByName[name];
+            if (Ready.TryGetValue((name, mirrored, pixels), out var ready)) return ready;
+            var fitted = KillerIconFit.For(name, pixels);
+            var shape = fitted.Shape;
             Geometry? Read(string path)
             {
                 if (path.Length == 0) return null;
@@ -391,21 +442,24 @@ namespace KillerFamily.Controls
 #if NET48 || WINDOWS
                     if (read.IsFrozen) read = read.Clone();
 #endif
-                    read.Transform = new MatrixTransform(new Matrix(-1, 0, 0, 1, KillerIconShapes.Box, 0));
+                    read.Transform = new MatrixTransform(new Matrix(-1, 0, 0, 1, pixels, 0));
                 }
                 read.Freeze();
                 return read;
             }
             var look = new Shapes { Body = Read(shape.Body)!, Light = Read(shape.Light), Over = Read(shape.Over), OverLight = Read(shape.OverLight), Mark = Read(shape.Mark) };
             if (look.Mark is not null) look.MarkColor = Solid(shape.MarkColor);
-            look.Flat = Flat(look, name);
-            return Ready[(name, mirrored)] = look;
+            if (!Pens.TryGetValue(pixels, out Pen? pen)) Pens[pixels] = pen = Outline(fitted);
+            look.Edges = pen;
+            look.Flat = Flat(look, name, Math.Max(1, Math.Round(pixels / KillerIconShapes.Box)));
+            return Ready[(name, mirrored, pixels)] = look;
         }
 
         // One color: the light parts are holes, and a gap of one unit is around a shape that lies over another.
         // So is a sign's mark. The dot of a recording keeps its ring, and a dot that is all there is stays whole.
-        private static Geometry Flat(Shapes look, string name)
+        private static Geometry Flat(Shapes look, string name, double gap)
         {
+            Geometry Widened(Geometry shape) => CutIcon.Widened(shape, gap);
             Geometry flat = look.Body;
             if (look.Light is not null) flat = Combined(GeometryCombineMode.Exclude, flat, look.Light);
             if (look.Over is not null)
@@ -425,10 +479,10 @@ namespace KillerFamily.Controls
 
 #if NET48 || WINDOWS
         private static Geometry Combined(GeometryCombineMode mode, Geometry a, Geometry b) => Geometry.Combine(a, b, mode, null, 0.01, ToleranceType.Absolute);
-        private static Geometry Widened(Geometry shape) => shape.GetWidenedPathGeometry(new Pen(Brushes.Black, 2) { LineJoin = PenLineJoin.Round }, 0.01, ToleranceType.Absolute);
+        private static Geometry Widened(Geometry shape, double by) => shape.GetWidenedPathGeometry(new Pen(Brushes.Black, 2 * by) { LineJoin = PenLineJoin.Round }, 0.01, ToleranceType.Absolute);
 #else
         private static Geometry Combined(GeometryCombineMode mode, Geometry a, Geometry b) => new Avalonia.Media.CombinedGeometry(mode, a, b);
-        private static Geometry Widened(Geometry shape) => shape.GetWidenedGeometry(new Avalonia.Media.Pen(Avalonia.Media.Brushes.Black, 2) { LineJoin = PenLineJoin.Round });
+        private static Geometry Widened(Geometry shape, double by) => shape.GetWidenedGeometry(new Avalonia.Media.Pen(Avalonia.Media.Brushes.Black, 2 * by) { LineJoin = PenLineJoin.Round });
 #endif
 
         private static Brush Solid(string color)
@@ -438,18 +492,18 @@ namespace KillerFamily.Controls
             return brush;
         }
 
-        private static Pen Outline(double wide)
+        private static Pen Outline(KillerIconFit.Fitted icon)
         {
             Color from = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineFrom), to = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineTo);
 #if NET48 || WINDOWS
-            var brush = new LinearGradientBrush(from, to, new Point(0, KillerIconShapes.GradientFrom), new Point(0, KillerIconShapes.GradientTo)) { MappingMode = BrushMappingMode.Absolute };   // straight down
+            var brush = new LinearGradientBrush(from, to, new Point(0, icon.GradientFrom), new Point(0, icon.GradientTo)) { MappingMode = BrushMappingMode.Absolute };   // straight down
 #else
             Avalonia.RelativePoint At(double down) => new(0, down, Avalonia.RelativeUnit.Absolute);
-            var brush = new Avalonia.Media.LinearGradientBrush { StartPoint = At(KillerIconShapes.GradientFrom), EndPoint = At(KillerIconShapes.GradientTo),
+            var brush = new Avalonia.Media.LinearGradientBrush { StartPoint = At(icon.GradientFrom), EndPoint = At(icon.GradientTo),
                 GradientStops = { new Avalonia.Media.GradientStop(from, 0), new Avalonia.Media.GradientStop(to, 1) } };
 #endif
             brush.Freeze();
-            var pen = new Pen(brush, wide) { LineJoin = PenLineJoin.Round };
+            var pen = new Pen(brush, 2 * icon.Outline) { LineJoin = PenLineJoin.Round };
             pen.Freeze();
             return pen;
         }

@@ -9,8 +9,9 @@ using System.Windows;
 // clear of and how it is drawn stay in each app.
 //
 // Rules:
-//   - A tab is 2px shorter than the title bar, so it stands clear of the bar's top: 27px in the
-//     family's 29px bar. Its foot still tucks into the page below (TabTuck).
+//   - A tab is 2px shorter than the title bar, so it stands clear of the bar's top: 32px in the
+//     family's 34px bar (TitleBarSize). Its foot still tucks into the page below (TabTuck).
+//     What is in it stands on the line of the app's name: 3px more under it than over it.
 //   - A tab is 165px at most. It shrinks to 120px as the title bar fills up, and to 100px once it
 //     is crowded. A longer name fades out and scrolls under the pointer (TabTitleScroll).
 //   - KillerBench's tabs are named after tools, and several can be too long for that. It passes Fit
