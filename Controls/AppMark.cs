@@ -37,8 +37,8 @@ namespace KillerFamily.Controls
     /// <summary>A border and where it lies: the box it fills, and the start and the end of its fade.</summary>
     internal sealed class KillerWordmarkBorder
     {
-        internal KillerWordmarkBorder(double x, double y, double width, double height, double startX, double startY, double endX, double endY, string path) =>
-            (X, Y, Width, Height, StartX, StartY, EndX, EndY, Path) = (x, y, width, height, startX, startY, endX, endY, path);
+        internal KillerWordmarkBorder(double x, double y, double width, double height, double startX, double startY, double endX, double endY, string path, byte first = 0xF0, byte last = 0xA0) =>
+            (X, Y, Width, Height, StartX, StartY, EndX, EndY, Path, First, Last) = (x, y, width, height, startX, startY, endX, endY, path, first, last);
         internal double X { get; }
         internal double Y { get; }
         internal double Width { get; }
@@ -48,6 +48,9 @@ namespace KillerFamily.Controls
         internal double EndX { get; }
         internal double EndY { get; }
         internal string Path { get; }
+        /// <summary>The gray the border has at the top, and the one it fades to at the foot.</summary>
+        internal byte First { get; }
+        internal byte Last { get; }
     }
 
     /// <summary>An app's icon and name in one piece, as Branding draws it (Resources/WordmarkArt.cs in each app). The unit is a title bar
@@ -83,7 +86,6 @@ namespace KillerScan.Controls
     public sealed class AppMark : Panel
     {
         // The looks of the piece. Everything that is likely to be tuned is here.
-        private static readonly Color First = Color.FromRgb(0xF0, 0xF0, 0xF0), Last = Color.FromRgb(0xA0, 0xA0, 0xA0);
         /// <summary>How far down the border and the icon's white stay even before they fade: to the middle.</summary>
         private const double EvenTo = 0.5;
         private static readonly Color Black = Color.FromRgb(0x08, 0x08, 0x08), Gray = Color.FromRgb(0x30, 0x30, 0x30), Red = Color.FromRgb(0xD7, 0x1C, 0x1C);
@@ -319,7 +321,7 @@ namespace KillerScan.Controls
             return to;
         }
 
-        private static Brush Fade(double top, double foot)
+        private static Brush Fade(double top, double foot, byte first = 0xF0, byte last = 0xA0)
         {
             var fade = new LinearGradientBrush
             {
@@ -330,8 +332,8 @@ namespace KillerScan.Controls
                 StartPoint = new Avalonia.RelativePoint(0, top, Avalonia.RelativeUnit.Absolute), EndPoint = new Avalonia.RelativePoint(0, foot, Avalonia.RelativeUnit.Absolute),
 #endif
             };
-            fade.GradientStops.Add(new GradientStop(First, EvenTo));
-            fade.GradientStops.Add(new GradientStop(Last, 1));
+            fade.GradientStops.Add(new GradientStop(Color.FromRgb(first, first, first), EvenTo));
+            fade.GradientStops.Add(new GradientStop(Color.FromRgb(last, last, last), 1));
             return fade;
         }
 
@@ -359,7 +361,7 @@ namespace KillerScan.Controls
                 bool light = _mark.GetValue(InkProperty) is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
                 dc.DrawImage(ShadowFor(art, _mark.Shows, light ? ShadowOnLight : ShadowOnDark),
 new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
-                dc.DrawGeometry(Fade(border.StartY, border.EndY), null, Shape(border.Path));
+                dc.DrawGeometry(Fade(border.StartY, border.EndY, border.First, border.Last), null, Shape(border.Path));
                 foreach (var part in art.Parts)
                 {
                     if (_mark.Shows == AppMarkPart.Icon && !part.Icon || _mark.Shows == AppMarkPart.Words && part.Icon) continue;
