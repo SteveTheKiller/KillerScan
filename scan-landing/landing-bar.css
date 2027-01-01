@@ -13,6 +13,22 @@
    The margins only keep the empty canvas from making the bar taller, so they must be even. */
 .topbar > .tb-home > img.tb-wm { margin-block: -6px; transform: translateY(3px); }
 /*90*/@media(min-width:766px){.topbar > .tb-home > img.tb-wm{margin-block:-5px}}/*09*/
+/* The icon and the name in one picture, <app>-whole-*.svg, and the name alone in the same art (class wm-words,
+   <app>-logo-*.svg) for phones, which have no icon in the bar. A bar has both, and the screen's width picks one.
+   --tb-wm-h is the height the older files of the name had. 1.295 times that is the same "Killer" in these files, and
+   the margins take out the room they have for their border and shadow (WORDMARK-SPEC.md in Killer Branding).
+   The shadow is in the picture. 8.74% of its height puts the middle of the whole piece on the middle of the bar. */
+.topbar > .tb-home > img.tb-wm:is([src*="-whole-"], .wm-words) { --tb-wm-h: 47.2266px; height: calc(var(--tb-wm-h) * 1.295); width: auto; margin: calc(-6px - var(--tb-wm-h) * .1463) 0 calc(-6px - var(--tb-wm-h) * .1489); filter: none; }
+/*90*/@media(min-width:766px){.topbar > .tb-home > img.tb-wm:is([src*="-whole-"], .wm-words){--tb-wm-h:43px;margin:calc(-5px - var(--tb-wm-h) * .1463) 0 calc(-5px - var(--tb-wm-h) * .1489)}}/*09*/
+.topbar > .tb-home > img.tb-wm[src*="-whole-"] { transform: translateY(8.74%); }
+.topbar > .tb-home > img.tb-wm.wm-words { display: none; }
+/* The separate icon was 36px high there and gave the bar its height. */
+@media (min-width: 561px) and (max-width: 765px) { .topbar > .tb-home:has(> [src*="-whole-"]) { min-height: 36px; } }
+@media (max-width: 600px) { .topbar > .tb-home > img.tb-wm:is([src*="-whole-"], .wm-words) { --tb-wm-h: 38.1445px; } }
+@media (max-width: 560px) {
+  .topbar > .tb-home:has(> .wm-words) > img.tb-wm[src*="-whole-"] { display: none; }
+  .topbar > .tb-home > img.tb-wm.wm-words { --tb-wm-h: min(28px, 6.5vw); display: block; margin-left: calc(var(--tb-wm-h) * -.106); }
+}
 /* The space after the Download button is as wide as it looks between two icons. */
 .topbar > .tb-dl + a { margin-inline-start: 5px; }
 .topbar > :is(.tb-store, .tb-linux, .tb-android) svg { width: 25px; height: 25px; fill: currentColor; }

@@ -109,6 +109,15 @@ html [data-marker][data-marker] .kbd { color: inherit; }
   :is(#paper, .page-hero, .help-hero) > .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / var(--fit, 5.4)); gap: 10px; }
   :is(#paper, .join) > .about-brand { --wm: min(clamp(55px, 9.5vw, 91px), (100cqi - 10px) / var(--fit, 5.4)); gap: 10px; }
 }
+/* The icon and the name in one picture, <app>-whole-*.svg. --wm stays the height of the older name's file and --fit what it
+   was, so "Killer" keeps its size and its place. The margins take out the picture's room for its border and shadow. */
+.about-brand:has(> [src*="killerscan-whole-"]) { --fit: 4.94; }
+.about-brand:has(> [src*="killernotes-whole-"]) { --fit: 5.55; }
+.about-brand:has(> [src*="killendar-whole-"]) { --fit: 6.23; }
+.about-brand:has(> [src*="killerbench-whole-"]) { --fit: 5.59; }
+.about-brand:has(> [src*="killershot-whole-"]) { --fit: 4.91; }
+.about-brand:has(> [src*="killerpdf-whole-"]) { --fit: 4.4; }
+:is(#paper, .about-brand) > .wm-logo[src*="-whole-"] { height: calc(var(--wm) * 1.295); margin: calc(var(--wm) * -.1463) 0 calc(var(--wm) * -.1489); filter: none; }
 /* A guide without that head has the icon beside its title. */
 .engine-doc-wrap > .engine-doc:has(> h1) { position: relative; }
 .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 72px; }

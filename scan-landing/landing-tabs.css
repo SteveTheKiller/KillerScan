@@ -70,6 +70,12 @@ body.kp-tabbed[data-tabs="home"] .content-inner { max-width: 1180px; }
 /* A wide wordmark shrinks to its column instead of running into the screenshots. */
 .hero2 .wm-logo { height: clamp(76px, 7.8vw, 108px); width: auto; max-width: 100%; object-fit: contain; object-position: left center; margin: 0; filter: drop-shadow(0 4px 7px rgba(0,0,0,0.5)); }
 /*90*/@media(min-width:766px){.hero2 .wm-logo{height:round(clamp(68px, 7.8vw, 97px), 1px);filter:drop-shadow(0 4px 6px rgba(0,0,0,0.5))}}/*09*/
+/* The icon and the name in one picture, <app>-whole-*.svg. "Killer" keeps the size and the place it had in the older files
+   of the name: 1.295 times their height, less the room for border and shadow. The row stays as high as the icon was. */
+.hero2 .hero-lockup:has([src*="-whole-"]) { box-sizing: content-box; min-height: var(--hero-icon-h); padding-bottom: 7px; }
+/*90*/@media(min-width:766px){.hero2 .hero-lockup:has([src*="-whole-"]){padding-bottom:6px}}/*09*/
+.hero2 .hero-lockup img.wm-logo[src*="-whole-"] { --hero-wm-h: clamp(76px, 7.8vw, 108px); display: block; width: auto; height: calc(var(--hero-wm-h) * 1.295); max-width: none; margin: calc(var(--hero-wm-h) * -.1463) 0 calc(var(--hero-wm-h) * -.1489); filter: none; }
+/*90*/@media(min-width:766px){.hero2 .hero-lockup img.wm-logo[src*="-whole-"]{--hero-wm-h:clamp(68px, 7.8vw, 97px)}}/*09*/
 .hero2 .tagline { justify-self: center; margin: 6px 0 16px; max-width: 760px; font-size: 16.5px; color: var(--text2); text-align: center; text-wrap: balance; }
 /*90*/@media(min-width:766px){.hero2 .tagline{margin:5px 0 14px;max-width:684px;font-size:15px}}/*09*/
 /* The pitch column below the tagline is one width: buttons, package commands, links and facts all
@@ -331,6 +337,14 @@ html[data-theme] body.kp-tabbed .content .mcp-install-side > .about-card:first-c
      resolved to zero in Firefox and the wordmark vanished. */
   .hero2 .hero-icon { height: min(76px, 18vw); }
   .hero2 .wm-logo { width: min(240px, 58vw); height: auto; max-width: none; }
+  /* That width gave every app's name another height. --old is how wide its older file was, in heights. */
+  .hero2 .hero-lockup:has([src*="-whole-"]) { min-height: min(76px, 18vw); }
+  .hero2 .hero-lockup img.wm-logo[src*="-whole-"] { --hero-wm-h: calc(min(240px, 58vw) / var(--old, 4.243)); }
+  .hero2 [src*="killernotes-whole-"] { --old: 4.467; }
+  .hero2 [src*="killerscan-whole-"] { --old: 3.816; }
+  .hero2 [src*="killendar-whole-"] { --old: 5.112; }
+  .hero2 [src*="killerbench-whole-"] { --old: 4.366; }
+  .hero2 [src*="killershot-whole-"] { --old: 3.804; }
   .hero2 .tagline { font-size: 15px; }
   .b-facts { grid-template-columns: minmax(0, 1fr); }
   .hero2 .package-commands { grid-template-columns: 56px minmax(0, 1fr); }

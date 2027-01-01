@@ -15,6 +15,9 @@
 /*90*/@media(min-width:766px){.sums-icon{width:20px;height:20px}}/*09*/
 .sums-wm { height: 22px; flex: none; }
 /*90*/@media(min-width:766px){.sums-wm{height:20px}}/*09*/
+/* The icon and the name in one picture, <app>-whole-*.svg: "Killer" is as large as in the older file of the name. */
+.sums-bar > .sums-wm[src*="-whole-"] { --sums-wm-h: 22px; width: auto; height: calc(var(--sums-wm-h) * 1.295); margin-block: calc(var(--sums-wm-h) * -.1463) calc(var(--sums-wm-h) * -.1489); filter: none; }
+/*90*/@media(min-width:766px){.sums-bar > .sums-wm[src*="-whole-"]{--sums-wm-h:20px}}/*09*/
 .sums-bar h2 { flex: 1; min-width: 0; margin: 0 0 0 2px; font: 15px var(--kt-font-ui); letter-spacing: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /*90*/@media(min-width:766px){.sums-bar h2{font:13.5px var(--kt-font-ui)}}/*09*/
 .sums-bar form { margin: 0; }

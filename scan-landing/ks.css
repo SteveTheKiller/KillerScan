@@ -699,31 +699,12 @@ body img.help-wm {
   object-fit: contain;
 }
 /*90*/@media(min-width:766px){body .page-hero > img.wm-logo, body img.help-wm{height:round(clamp(90px, 17.2559vw, 149px), 1px)}}/*09*/
-/* The icon and the name are one picture, and only phones have the name alone in the top bar. Every file's box is 3950 units
-   high with room for its border and shadow, so the margins (11.3% of the height above, 11.5% below) take that room out of
-   the layout. The shadow is in the file. */
-.topbar img.tb-wm { filter: none; }
-.topbar img.tb-wm.wm-words { display: none; }
-html .topbar > .tb-home > img.tb-wm { height: 61.2px; margin-block: -12.9px -13px; }
-/*90*/@media(min-width:766px){html .topbar > .tb-home > img.tb-wm{height:55.7px;margin-block:-11.3px -11.4px}}/*09*/
-body .hero2 .wm-logo { --mark-h: clamp(98.4px, 10.1vw, 139.9px); height: var(--mark-h); margin: calc(var(--mark-h) * -.113) 0 calc(var(--mark-h) * -.115); filter: none; }
-/*90*/@media(min-width:766px){body .hero2 .wm-logo{--mark-h:round(clamp(88px, 10.1vw, 125.6px), 1px)}}/*09*/
-.about-brand { --fit: 4.94; }
-:is(#paper, .about-brand) > img.wm-logo { height: calc(var(--wm) * 1.295); margin: calc(var(--wm) * -.146) 0 calc(var(--wm) * -.149); }
-.sums-bar > img.sums-wm { height: 28.5px; margin-block: -3.2px -3.3px; }
-/*90*/@media(min-width:766px){.sums-bar > img.sums-wm{height:25.9px;margin-block:-2.9px -3px}}/*09*/
 body .engine-lockup img.wm-logo { height: 81.7383px; }
 /*90*/@media(min-width:766px){body .engine-lockup img.wm-logo{height:74px}}/*09*/
 @media (max-width: 600px) {
-  html .topbar > .tb-home > img.tb-wm { height: 49.4px; margin-block: -11.6px -11.7px; }
   body .engine-lockup img.wm-logo { height: 65.3906px; }
 }
 @media (max-width: 560px) {
-  /* Phones keep the wordmark and drop the icon; it shrinks with the screen so the bar still fits. */
-  .topbar img.tb-wm:not(.wm-words) { display: none; }
-  .topbar img.tb-wm.wm-words { --tb-wm-h: min(28px, 6.5vw); display: block; }
-  html .topbar > .tb-home > img.tb-wm.wm-words { height: calc(var(--tb-wm-h) * 1.295); margin: calc(-6px - var(--tb-wm-h) * .146) 0 calc(-6px - var(--tb-wm-h) * .149) calc(var(--tb-wm-h) * -.106); }
-  body .hero2 .wm-logo { --mark-h: min(81.5px, 19.68vw); width: auto; }
   body .hero-info .hash { white-space: normal; overflow-wrap: anywhere; }
 }
 
