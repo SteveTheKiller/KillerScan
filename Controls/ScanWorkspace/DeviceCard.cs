@@ -90,7 +90,8 @@ namespace KillerScan.Controls
                 ScanCards.Flyout("", Loc("Str_Ctx_Copy"), null, CopyRows(), one) with { Id = "Copy", FlyoutTiles = [CopyTiles()] },
             };
             if (_externalDeviceActions)
-                reach.Add(ScanCards.Flyout("", Loc("Str_Workspace_OpenExternal"), null, ExternalRows(), one) with { Id = "External", Mirror = true });
+                reach.Add(ScanCards.Flyout("", Loc("Str_Workspace_OpenExternal"), null, [], one)
+                    with { Id = "External", Mirror = true, Enabled = one, Flyout = null, FlyoutTiles = [ExternalTiles()] });
             var name = new List<CardTile>
             {
                 Tile("Rescan", "", Loc(count > 1 ? "Str_Ctx_RescanMany" : "Str_Ctx_RescanOne"), "Ctrl+R",
@@ -185,15 +186,11 @@ namespace KillerScan.Controls
             ];
         }
 
-        private List<object> ExternalRows() => new[]
+        /// <summary>The separate window's tiles, with the icons their commands have on the device card.</summary>
+        private List<CardTile> ExternalTiles() => new[]
         {
-            ("PingExternal", "Str_Ctx_Ping", 0xE704), ("SshExternal", "Str_Ctx_Ssh", 0xE756), ("SshAsExternal", "Str_Ctx_SshAs", 0xE756),
-        }.Select(action =>
-        {
-            var row = new MenuItem { Header = Loc(action.Item2), Icon = MenuGlyph.Create(action.Item3) };
-            row.Click += (_, _) => RaiseDeviceAction(action.Item1, false);
-            return (object)row;
-        }).ToList();
+            ("PingExternal", "Str_Ctx_Ping", "\uE704"), ("SshExternal", "Str_Ctx_Ssh", "\uE756"), ("SshAsExternal", "Str_Ctx_SshAs", "\uE77B"),
+        }.Select(action => new CardTile(action.Item3, Loc(action.Item2), null, () => RaiseDeviceAction(action.Item1)) { Id = action.Item1 }).ToList();
 
         /// <summary>
         /// The Copy flyout's list, above its tiles: each service address the scan found, ready to copy.
