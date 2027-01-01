@@ -297,7 +297,7 @@ namespace KillerScan.Services
                 // are fixed to the viewport like the page's, so they line up with the ink around the table, and the
                 // table's clip keeps them inside it. The header stays a solid band over them.
                 string screen = KillerScan.Controls.TrashPolkaInk.ScreenOpacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
-                sb.AppendLine("html.theme-trashpolka .tablewrap{position:relative;isolation:isolate;clip-path:inset(0 round 8px)}");
+                sb.AppendLine("html.theme-trashpolka .tablewrap{position:relative;isolation:isolate;clip-path:inset(0)}");
                 sb.Append("html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:")
                   .Append(screen).AppendLine("}");
                 // The app's table colors: an accent line under the grained header, #555555 row lines (PaneBorderBrush) and
