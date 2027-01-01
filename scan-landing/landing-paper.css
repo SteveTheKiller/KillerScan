@@ -44,9 +44,7 @@ html[data-theme="trashpolka"][style*="#E4588E" i] { --sel-top: #E4588E; --sel-fo
 html[data-theme="blood"] { --sel-top: #F8C99E; --sel-foot: #D0A884; --sel-text: #2C1012; --sel-tint: 30%; }
 html[data-theme="greed"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #002E1C; --sel-tint: 30%; }
 html[data-theme="cyanotic"] { --sel-top: #E0D49A; --sel-foot: #BCB281; --sel-text: #00263A; --sel-tint: 30%; }
-html[data-theme="ectoplasm"] { --sel-top: #FFF58A; --sel-foot: #CEB600; --sel-text: #1E1F22; --sel-tint: 30%; }
 html[data-theme="decay"] { --sel-top: #6C6F60; --sel-foot: #5A5E4B; --sel-text: #F2F4F3; --sel-tint: 6%; }
-html[data-theme="malaise"] { --sel-top: #FFB199; --sel-foot: #D6957F; --sel-text: #17171B; --sel-tint: 30%; }
 html[data-theme="sepulchre"] { --sel-top: #487074; --sel-foot: #204A4D; --sel-text: #FFFFFF; --sel-tint: 14%; }
 html[data-theme="delirium"] { --sel-top: #EA991E; --sel-foot: #C67300; --sel-text: #1E1F22; --sel-tint: 30%; }
 html[data-theme="mourning"] { --sel-top: #FFB199; --sel-foot: #DB9884; --sel-text: #211C2B; --sel-tint: 30%; }
@@ -154,6 +152,41 @@ html[data-theme="mourning"]:is([data-mourning="red"], [data-mourning="orange"], 
 html[data-theme="mourning"]:is([data-mourning="red"], [data-mourning="orange"], [data-mourning="yellow"], [data-mourning="green"], [data-mourning="teal"], [data-mourning="blue"], [data-mourning="magenta"]) :is(#paper, .swatch, .acc)[aria-pressed="true"] { --ring: #2a181b; }
 @supports selector(&) { html[data-theme="mourning"]:is([data-mourning="red"], [data-mourning="orange"], [data-mourning="yellow"], [data-mourning="green"], [data-mourning="teal"], [data-mourning="blue"], [data-mourning="magenta"]) :is(#paper, .sums-x, .accent-bar .pill .x):not(:hover, :focus-visible, :active) { color: var(--danger) !important; } }
 /* ---- End of Mourning ---- */
+/* ---- Delirium ---- */
+/* Eight colors, in data-delirium on html. Red is the theme as each site's own stylesheet has it, teal was Malaise, purple was
+   Ectoplasm, and five are new. A button that picks one shows the window's two colors, because the accent is another color.
+   The window's gradient is --sidebar on some sites and --chrome-bg on others, so both are here. */
+html[data-theme="delirium"] .acc[data-accent="red" i], html[data-theme="delirium"] #accentToggle { background: linear-gradient(#641d25, #2f2853) !important; color: #641d25 !important; }
+html[data-theme="delirium"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #24212b; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="orange"] { --bg: #2b3546; --canvas: #2b3546; --panel: #2b3546; --surface: #343e50; --chrome: #343e50; --sidebar: linear-gradient(90deg,#6e3a0c 0%,#182c52 100%); --chrome-bg: linear-gradient(90deg,#6e3a0c 0%,#182c52 100%); --modal: #1b222e; --border: #844917; --pane-border: #4a5b78; --dragline: #4a5b78; --tab-edge: #aa6632; --text: #f4f4f0; --text2: #d7d7cf; --muted: #c0c2bd; --footer-text: #c0c2bd; --danger: #ff8581; --accent: #35d3c6; --accent-text: #0e1012; --btn: #35d3c6; --btn-text: #0e1012; --sel-top: #35d3c6; --sel-foot: #00aea2; --sel-text: #0e1012; --sel-tint: 30%; }
+html[data-delirium="orange"] .sw-delirium { background: #6e3a0c; --sw-accent: #35d3c6; }
+html[data-theme="delirium"] .acc[data-accent="orange" i], html[data-theme="delirium"][data-delirium="orange"] #accentToggle { background: linear-gradient(#6e3a0c, #182c52) !important; color: #6e3a0c !important; }
+html[data-theme="delirium"][data-delirium="orange"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #1b222e; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="yellow"] { --bg: #3b3241; --canvas: #3b3241; --panel: #3b3241; --surface: #443b4a; --chrome: #443b4a; --sidebar: linear-gradient(90deg,#73510a 0%,#47234f 100%); --chrome-bg: linear-gradient(90deg,#73510a 0%,#47234f 100%); --modal: #26202b; --border: #886114; --pane-border: #715777; --dragline: #715777; --tab-edge: #ac8131; --text: #f4f4f0; --text2: #d7d7cf; --muted: #cbcdc8; --footer-text: #cbcdc8; --danger: #ff918c; --accent: #8ccdff; --accent-text: #0e1012; --btn: #8ccdff; --btn-text: #0e1012; --sel-top: #8ccdff; --sel-foot: #6aaada; --sel-text: #0e1012; --sel-tint: 30%; }
+html[data-delirium="yellow"] .sw-delirium { background: #73510a; --sw-accent: #8ccdff; }
+html[data-theme="delirium"] .acc[data-accent="yellow" i], html[data-theme="delirium"][data-delirium="yellow"] #accentToggle { background: linear-gradient(#73510a, #47234f) !important; color: #73510a !important; }
+html[data-theme="delirium"][data-delirium="yellow"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #26202b; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="green"] { --bg: #2c3a34; --canvas: #2c3a34; --panel: #2c3a34; --surface: #35433d; --chrome: #35433d; --sidebar: linear-gradient(90deg,#0e4b31 0%,#522d16 100%); --chrome-bg: linear-gradient(90deg,#0e4b31 0%,#522d16 100%); --modal: #1b2521; --border: #1a5d3f; --pane-border: #7c5f4e; --dragline: #7c5f4e; --tab-edge: #377e5c; --text: #f4f4f0; --text2: #d7d7cf; --muted: #c7c9c4; --footer-text: #c7c9c4; --danger: #ff8b86; --accent: #ff8269; --accent-text: #0e1012; --btn: #ff8269; --btn-text: #0e1012; --sel-top: #ff8269; --sel-foot: #d85f48; --sel-text: #0e1012; --sel-tint: 30%; }
+html[data-delirium="green"] .sw-delirium { background: #0e4b31; --sw-accent: #ff8269; }
+html[data-theme="delirium"] .acc[data-accent="green" i], html[data-theme="delirium"][data-delirium="green"] #accentToggle { background: linear-gradient(#0e4b31, #522d16) !important; color: #0e4b31 !important; }
+html[data-theme="delirium"][data-delirium="green"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #1b2521; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="teal"] { --bg: #303638; --canvas: #303638; --panel: #303638; --surface: #3f4947; --chrome: #3f4947; --sidebar: linear-gradient(90deg,#563343 0%,#365b58 100%); --chrome-bg: linear-gradient(90deg,#563343 0%,#365b58 100%); --modal: #262b2d; --border: #4a5154; --pane-border: #394742; --dragline: #394742; --tab-edge: #a0ffe6; --text: #f2f4f3; --text2: #d8cfb5; --muted: #cec8bd; --footer-text: #cec8bd; --danger: #ff5b67; --accent: #ffb199; --accent-text: #292c31; --btn: #ffb199; --btn-text: #292c31; --sel-top: #ffb199; --sel-foot: #d6957f; --sel-text: #17171b; --sel-tint: 30%; --grain: 0.3; --fade: rgba(0,0,0,0.58); }
+html[data-delirium="teal"] .sw-delirium { background: #563343; --sw-accent: #ffb199; }
+html[data-theme="delirium"] .acc[data-accent="teal" i], html[data-theme="delirium"][data-delirium="teal"] #accentToggle { background: linear-gradient(#563343, #365b58) !important; color: #563343 !important; }
+html[data-theme="delirium"][data-delirium="teal"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #171c1d; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="blue"] { --bg: #382f45; --canvas: #382f45; --panel: #382f45; --surface: #41384f; --chrome: #41384f; --sidebar: linear-gradient(90deg,#17326f 0%,#561430 100%); --chrome-bg: linear-gradient(90deg,#17326f 0%,#561430 100%); --modal: #241e2d; --border: #224287; --pane-border: #7f4d5e; --dragline: #7f4d5e; --tab-edge: #3c61b0; --text: #f4f4f0; --text2: #d7d7cf; --muted: #babcb7; --footer-text: #babcb7; --danger: #ff827e; --accent: #ff93c4; --accent-text: #0e1012; --btn: #ff93c4; --btn-text: #0e1012; --sel-top: #ff93c4; --sel-foot: #d971a1; --sel-text: #0e1012; --sel-tint: 30%; }
+html[data-delirium="blue"] .sw-delirium { background: #17326f; --sw-accent: #ff93c4; }
+html[data-theme="delirium"] .acc[data-accent="blue" i], html[data-theme="delirium"][data-delirium="blue"] #accentToggle { background: linear-gradient(#17326f, #561430) !important; color: #17326f !important; }
+html[data-theme="delirium"][data-delirium="blue"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #241e2d; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="purple"] { --bg: #293c3f; --canvas: #293c3f; --panel: #293c3f; --surface: #314548; --chrome: #314548; --sidebar: linear-gradient(90deg,#5e1764 0%,#004a4c 100%); --chrome-bg: linear-gradient(90deg,#5e1764 0%,#004a4c 100%); --modal: #383838; --border: #109fa3; --pane-border: #096366; --dragline: #096366; --tab-edge: rgba(234,217,0,.42); --text: #f4f4f0; --text2: #d7d7cf; --muted: #d4d6d1; --footer-text: #d4d6d1; --danger: #ff5a67; --accent: #ead900; --accent-text: #1e1f22; --btn: #ead900; --btn-text: #1e1f22; --sel-top: #fff58a; --sel-foot: #ceb600; --sel-text: #1e1f22; --sel-tint: 30%; --grain: 0.28; --fade: rgba(0,0,0,0.58); }
+html[data-delirium="purple"] .sw-delirium { background: #5e1764; --sw-accent: #ead900; }
+html[data-theme="delirium"] .acc[data-accent="purple" i], html[data-theme="delirium"][data-delirium="purple"] #accentToggle { background: linear-gradient(#5e1764, #004a4c) !important; color: #5e1764 !important; }
+html[data-theme="delirium"][data-delirium="purple"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #1c292b; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+html[data-theme="delirium"][data-delirium="magenta"] { --bg: #373a2c; --canvas: #373a2c; --panel: #373a2c; --surface: #404335; --chrome: #404335; --sidebar: linear-gradient(90deg,#6e144c 0%,#40430f 100%); --chrome-bg: linear-gradient(90deg,#6e144c 0%,#40430f 100%); --modal: #22241a; --border: #85215e; --pane-border: #6e7250; --dragline: #6e7250; --tab-edge: #ae3d7f; --text: #f4f4f0; --text2: #d7d7cf; --muted: #cdcfca; --footer-text: #cdcfca; --danger: #ff8e89; --accent: #c6f135; --accent-text: #0e1012; --btn: #c6f135; --btn-text: #0e1012; --sel-top: #c6f135; --sel-foot: #a5cb00; --sel-text: #0e1012; --sel-tint: 30%; }
+html[data-delirium="magenta"] .sw-delirium { background: #6e144c; --sw-accent: #c6f135; }
+html[data-theme="delirium"] .acc[data-accent="magenta" i], html[data-theme="delirium"][data-delirium="magenta"] #accentToggle { background: linear-gradient(#6e144c, #40430f) !important; color: #6e144c !important; }
+html[data-theme="delirium"][data-delirium="magenta"] :is(#paper, .spec-table, .engine-doc table) th { --sel-top: #a1a1a1; --sel-foot: #8c8c8c; --sel-text: #22241a; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }
+/* ---- End of Delirium ---- */
 html[data-theme] { --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); --sel-hover: linear-gradient(rgb(255 255 255 / var(--sel-tint)) 0 0), var(--sel-fill); }
 
 /* ---- Trash Polka's ink ---- */
@@ -479,21 +512,6 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
     :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
       --cut-face: var(--sel-fill); --cut-hover: var(--sel-hover); --fill: color-mix(in srgb, var(--sel-top), var(--sel-foot)); color: var(--sel-text);
       &:not(:active)::after { opacity: 1; } }
-    /* In Trash Polka each is an outline that fills under the pointer. */
-    html[data-theme="trashpolka"] :is(#paper, .topbar > .tb-dl, .download-btn, .mcp-download, .lin-pkg.main, .corpus-dl:not(.secondary)) {
-      --cut-face: var(--sel-top); --cut-hover: var(--sel-fill);
-      &:not(:hover, :active) { color: var(--text); }
-      &:not(:hover, :active, :focus-visible)::after { opacity: 0; }
-      &:not(:hover, :active)::before { clip-path: polygon(evenodd,
-        calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
-        calc(100% - 3px + var(--c2x) * var(--cut-size) * .5px) calc(3px - var(--c2y) * var(--cut-size) * .5px),
-        var(--right) var(--right-foot), var(--left) var(--left-foot),
-        calc(3px - var(--c1x) * var(--cut-size) * .5px) calc(3px - var(--c1y) * var(--cut-size) * .5px),
-        calc(4.5px - var(--c1x) * var(--cut-size) * .5px) calc(4.5px - var(--c1y) * var(--cut-size) * .5px),
-        calc(100% - 4.5px + var(--c2x) * var(--cut-size) * .5px) calc(4.5px - var(--c2y) * var(--cut-size) * .5px),
-        calc(var(--right) - 1.5px) calc(var(--right-foot) - 1.5px), calc(var(--left) + 1.5px) calc(var(--left-foot) - 1.5px),
-        calc(4.5px - var(--c1x) * var(--cut-size) * .5px) calc(4.5px - var(--c1y) * var(--cut-size) * .5px)); }
-    }
 
     /* A small window's X is thin and red. Under the pointer it is white on a red piece. */
     :is(#paper, .lightbox-close, .dlb-close, .sums-x, .accent-bar .pill .x) {

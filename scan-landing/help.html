@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');d.setAttribute('data-sepulchre',localStorage.getItem('kscan-se-accent')||'teal');d.setAttribute('data-mourning',localStorage.getItem('kscan-mo-accent')||'purple');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';var e={malaise:'teal',ectoplasm:'purple'}[t];if(e)t='delirium';d.setAttribute('data-delirium',e||localStorage.getItem('kscan-de-accent')||'red');d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');d.setAttribute('data-sepulchre',localStorage.getItem('kscan-se-accent')||'teal');d.setAttribute('data-mourning',localStorage.getItem('kscan-mo-accent')||'purple');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -105,11 +105,9 @@ html[data-theme="light"] .help-cat { text-shadow: none; }
 <button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 <button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
 <button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
-<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
-<button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
-<button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
-<button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
+<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
+<button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>

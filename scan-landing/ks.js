@@ -6,19 +6,19 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','sepulchre','ectoplasm','decay','malaise','delirium'];
+  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','delirium','sepulchre','decay'];
   // Themes that take an accent. OWN has the ones that each keep their own, stored apart from the others.
   var NEUTRAL = ['dark','light','hc','trashpolka','exposure'];
-  // These take one too, but as a whole palette in landing-paper.css, picked by data-bruised, data-mourning and data-sepulchre.
-  var PALETTES = ['bruised','mourning','sepulchre'];
+  // These take one too, but as a whole palette in landing-paper.css, picked by data-bruised, data-mourning, data-delirium and data-sepulchre.
+  var PALETTES = ['bruised','mourning','delirium','sepulchre'];
   var PICKED = NEUTRAL.concat(PALETTES);
-  var OWN = { trashpolka: { key: 'kscan-tp-accent', first: 'red' }, exposure: { key: 'kscan-ex-accent', first: 'orange' }, bruised: { key: 'kscan-br-accent', first: 'red' }, mourning: { key: 'kscan-mo-accent', first: 'purple' }, sepulchre: { key: 'kscan-se-accent', first: 'teal' } };
-  // Three of Bruised's colors were themes of their own. A visitor who saved one sees that color, and the saved name stays
-  // until they pick something.
-  var OLD_THEMES = { blood: 'red', greed: 'green', cyanotic: 'blue' };
+  var OWN = { trashpolka: { key: 'kscan-tp-accent', first: 'red' }, exposure: { key: 'kscan-ex-accent', first: 'orange' }, bruised: { key: 'kscan-br-accent', first: 'red' }, mourning: { key: 'kscan-mo-accent', first: 'purple' }, delirium: { key: 'kscan-de-accent', first: 'red' }, sepulchre: { key: 'kscan-se-accent', first: 'teal' } };
+  // Three of Bruised's colors and Delirium's teal and purple were themes of their own. A visitor who saved one sees that color,
+  // and the saved name stays until they pick something.
+  var OLD_THEMES = { blood: ['bruised','red'], greed: ['bruised','green'], cyanotic: ['bruised','blue'], malaise: ['delirium','teal'], ectoplasm: ['delirium','purple'] };
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kscan-accent'; }
   function saveTheme() { try { localStorage.setItem('kscan-theme', root.getAttribute('data-theme')); } catch (e) {} }
-  var THEMED = ['ectoplasm','decay','malaise','delirium'];  // fixed-color wordmark art
+  var THEMED = ['decay'];  // fixed-color wordmark art
   // Per-family palette copied from the app: [ Accent (bright: text/links/logo/outlines), SelectionBg (darker fill: solid buttons, selected tab edges) ].
   var ACCENTS = {
     dark:  { red:['#FF7C77','#5E1C1C'], orange:['#E8962C','#F29A28'], yellow:['#EAD900','#F2E500'], green:['#22BB56','#1C5E38'], teal:['#1FB8A8','#1C5E5C'], blue:['#50AEE8','#1C3B5E'], purple:['#C08FE6','#411C5E'], magenta:['#FF6CD1','#F664CB'] },
@@ -569,8 +569,8 @@
   } catch (e) {}
   savedTheme = savedTheme || 'hc';
   if (Object.prototype.hasOwnProperty.call(OLD_THEMES, savedTheme)) {
-    savedAccent = OLD_THEMES[savedTheme];
-    savedTheme = 'bruised';
+    savedAccent = OLD_THEMES[savedTheme][1];
+    savedTheme = OLD_THEMES[savedTheme][0];
   } else if (OWN[savedTheme] &&!localPreviewSetting('accent')) {
     try { savedAccent = localStorage.getItem(accentKey(savedTheme)); } catch (e) { savedAccent = null; }
     savedAccent = savedAccent || OWN[savedTheme].first;
