@@ -149,9 +149,72 @@
       "<b>{u}</b> ถามพีซี Windows ผ่าน Windows Management Instrumentation (WMI) และ Windows เข้ารหัสการรับส่งนี้ KillerScan อ่านค่าเพียงค่าเดียวและไม่เปลี่ยนแปลงอะไรในเครื่องนั้น ข้อมูลเข้าสู่ระบบอยู่ในหน่วยความจำเท่านั้น และส่งไปยังพีซีที่ปฏิเสธบัญชีของคุณเองเท่านั้น",
       "ไอคอนมีสามขนาด คลิกขวาที่ไอคอนเพื่อเลือก หรือกด Alt+Shift พร้อมกับ +, - หรือ 0"]
   };
+  // The guide's words on Places and on speed tests in History. The bold words are the app's own.
+  var guide = {
+    "ru": ["Вы начинаете в Месте <b>Моя сеть</b>, где сохраняются все сканирования и тесты скорости. Выберите в том же списке <b>Сканировать без сохранения</b>, если ничего сохранять не нужно. В сети, которую KillerScan ещё не видел, панель предлагает создать для неё новое Место.",
+      "Тесты скорости находятся в том же списке. Переключатель над ним показывает всё, только сканирования или только тесты скорости."],
+    "it": ["Inizi in <b>La mia rete</b>, che salva ogni scansione e ogni test di velocità. Scegli <b>Scansiona senza salvare</b> nello stesso elenco quando non vuoi conservare nulla. Su una rete che KillerScan non ha mai visto, una barra propone un nuovo Luogo.",
+      "I test di velocità sono nello stesso elenco. Il selettore sopra l'elenco mostra tutto, solo le scansioni o solo i test di velocità."],
+    "hu": ["A <b>Saját hálózat</b> helyen kezdesz, amely minden vizsgálatot és sebességtesztet ment. Válaszd ugyanebben a listában a <b>Vizsgálat mentés nélkül</b> lehetőséget, ha semmit sem kell megőrizni. Ha a KillerScan még nem látta a hálózatot, egy sáv új Helyet ajánl fel hozzá.",
+      "A sebességtesztek ugyanebben a listában vannak. A fölötte lévő kapcsoló mindent, csak a vizsgálatokat vagy csak a sebességteszteket mutatja."],
+    "pl": ["Zaczynasz w Miejscu <b>Moja sieć</b>, które zapisuje każde skanowanie i każdy test prędkości. Wybierz <b>Skanuj bez zapisywania</b> na tej samej liście, gdy nic nie ma zostać zachowane. W sieci, której KillerScan jeszcze nie widział, pasek proponuje dla niej nowe Miejsce.",
+      "Testy prędkości są na tej samej liście. Przełącznik nad nią pokazuje wszystko, tylko skanowania albo tylko testy prędkości."],
+    "cs": ["Začínáte v Místě <b>Moje síť</b>, které ukládá každý sken a test rychlosti. Když se nemá nic uchovat, vyberte ve stejném seznamu <b>Skenovat bez ukládání</b>. V síti, kterou KillerScan ještě neviděl, lišta nabídne nové Místo.",
+      "Testy rychlosti jsou ve stejném seznamu. Přepínač nad ním ukáže vše, jen skeny, nebo jen testy rychlosti."],
+    "es": ["Empiezas en <b>Mi red</b>, que guarda todos los escaneos y pruebas de velocidad. Elige <b>Escanear sin guardar</b> en la misma lista cuando no haya que conservar nada. En una red que KillerScan no ha visto antes, una barra ofrece crear un Lugar nuevo para ella.",
+      "Las pruebas de velocidad están en la misma lista. El selector de arriba muestra todo, solo los escaneos o solo las pruebas de velocidad."],
+    "de": ["Du beginnst in <b>Mein Netzwerk</b>, das jeden Scan und jeden Geschwindigkeitstest speichert. Wähle in derselben Liste <b>Ohne Speichern scannen</b>, wenn nichts aufgehoben werden soll. In einem Netzwerk, das KillerScan noch nicht kennt, bietet eine Leiste einen neuen Ort dafür an.",
+      "Geschwindigkeitstests stehen in derselben Liste. Der Schalter darüber zeigt alles, nur Scans oder nur Geschwindigkeitstests."],
+    "fr": ["Vous commencez dans <b>Mon réseau</b>, qui enregistre chaque analyse et chaque test de vitesse. Choisissez <b>Analyser sans enregistrer</b> dans la même liste si rien ne doit être conservé. Sur un réseau que KillerScan n'a jamais vu, une barre propose de lui créer un nouveau Lieu.",
+      "Les tests de vitesse sont dans la même liste. Le sélecteur au-dessus affiche tout, seulement les analyses ou seulement les tests de vitesse."],
+    "tr": ["Her taramayı ve hız testini kaydeden <b>Ağım</b> ile başlarsınız. Hiçbir şey saklanmayacaksa aynı listeden <b>Kaydetmeden tara</b> seçeneğini seçin. KillerScan'in daha önce görmediği bir ağda, bir çubuk o ağ için yeni bir Yer önerir.",
+      "Hız testleri aynı listededir. Listenin üstündeki anahtar hepsini, yalnızca taramaları veya yalnızca hız testlerini gösterir."],
+    "zh": ["一開始您在<b>我的網路</b>，它會儲存每次掃描和速度測試。若不需保留任何內容，請在同一清單中選擇<b>掃描但不儲存</b>。遇到 KillerScan 從未見過的網路時，會有一列提示為它新增地點。",
+      "速度測試也在同一清單中。清單上方的切換開關可顯示全部、僅掃描或僅速度測試。"],
+    "zh-cn": ["一开始您在<b>我的网络</b>，它会保存每次扫描和速度测试。如果不需要保留任何内容，请在同一列表中选择<b>扫描但不保存</b>。遇到 KillerScan 从未见过的网络时，会有一栏提示为它新建地点。",
+      "速度测试也在同一列表中。列表上方的切换开关可显示全部、仅扫描或仅速度测试。"],
+    "bn": ["আপনি শুরু করেন <b>আমার নেটওয়ার্ক</b>-এ, যেখানে প্রতিটি স্ক্যান ও গতি পরীক্ষা সংরক্ষিত হয়। কিছু রাখতে না চাইলে একই তালিকায় <b>সংরক্ষণ ছাড়াই স্ক্যান</b> বেছে নিন। KillerScan আগে দেখেনি এমন নেটওয়ার্কে একটি বার তার জন্য নতুন স্থান তৈরির প্রস্তাব দেয়।",
+      "গতি পরীক্ষাগুলো একই তালিকায় থাকে। তালিকার উপরের সুইচ সব, শুধু স্ক্যান বা শুধু গতি পরীক্ষা দেখায়।"],
+    "ja": ["最初は<b>マイネットワーク</b>で始まり、すべてのスキャンと速度テストが保存されます。何も残したくないときは、同じ一覧で<b>保存せずにスキャン</b>を選びます。KillerScan が初めて見るネットワークでは、新しい場所を作るかどうかを尋ねるバーが表示されます。",
+      "速度テストも同じ一覧にあります。一覧の上の切り替えで、すべて、スキャンのみ、速度テストのみを表示できます。"],
+    "kk": ["Сіз әр сканерлеу мен жылдамдық сынағын сақтайтын <b>Менің желім</b> орнынан бастайсыз. Ештеңе сақталмауы керек болса, сол тізімнен <b>Сақтамай сканерлеу</b> дегенді таңдаңыз. KillerScan бұрын көрмеген желіде жолақ оған жаңа Орын ұсынады.",
+      "Жылдамдық сынақтары сол тізімде тұрады. Оның үстіндегі ауыстырғыш барлығын, тек сканерлеулерді немесе тек жылдамдық сынақтарын көрсетеді."],
+    "vi": ["Bạn bắt đầu trong <b>Mạng của tôi</b>, nơi lưu mọi lần quét và kiểm tra tốc độ. Chọn <b>Quét mà không lưu</b> trong cùng danh sách khi không cần giữ lại gì. Trên một mạng KillerScan chưa từng thấy, một thanh sẽ đề nghị tạo Địa điểm mới cho mạng đó.",
+      "Các lần kiểm tra tốc độ nằm trong cùng danh sách. Nút chuyển phía trên hiển thị tất cả, chỉ các lần quét hoặc chỉ các lần kiểm tra tốc độ."],
+    "uk": ["Ви починаєте в Місці <b>Моя мережа</b>, де зберігаються всі сканування й тести швидкості. Виберіть у тому ж списку <b>Сканувати без збереження</b>, якщо нічого зберігати не треба. У мережі, якої KillerScan ще не бачив, панель пропонує створити для неї нове Місце.",
+      "Тести швидкості є в тому ж списку. Перемикач над ним показує все, лише сканування або лише тести швидкості."],
+    "nb": ["Du starter i <b>Mitt nettverk</b>, som lagrer hver skanning og fartstest. Velg <b>Skann uten å lagre</b> i den samme listen når ingenting skal beholdes. På et nettverk KillerScan ikke har sett før, tilbyr en linje et nytt Sted for det.",
+      "Fartstester står i den samme listen. Bryteren over den viser alt, bare skanninger eller bare fartstester."],
+    "pt": ["Você começa em <b>Minha rede</b>, que salva cada varredura e teste de velocidade. Escolha <b>Verificar sem salvar</b> na mesma lista quando nada precisar ser guardado. Em uma rede que o KillerScan nunca viu, uma barra oferece um novo Lugar para ela.",
+      "Os testes de velocidade ficam na mesma lista. O seletor acima dela mostra tudo, só as varreduras ou só os testes de velocidade."],
+    "sl": ["Začneš v Kraju <b>Moje omrežje</b>, ki shrani vsak pregled in preizkus hitrosti. Kadar ni treba ohraniti ničesar, na istem seznamu izberi <b>Preglej brez shranjevanja</b>. V omrežju, ki ga KillerScan še ni videl, vrstica ponudi nov Kraj zanj.",
+      "Preizkusi hitrosti so na istem seznamu. Stikalo nad njim pokaže vse, samo preglede ali samo preizkuse hitrosti."],
+    "sv": ["Du börjar i <b>Mitt nätverk</b>, som sparar varje skanning och hastighetstest. Välj <b>Skanna utan att spara</b> i samma lista när inget ska behållas. På ett nätverk som KillerScan inte har sett förut erbjuder ett fält en ny plats för det.",
+      "Hastighetstester finns i samma lista. Reglaget ovanför visar allt, bara skanningar eller bara hastighetstester."],
+    "ko": ["처음에는 모든 스캔과 속도 테스트를 저장하는 <b>내 네트워크</b>에서 시작합니다. 아무것도 남기지 않으려면 같은 목록에서 <b>저장하지 않고 스캔</b>을 선택하세요. KillerScan이 처음 보는 네트워크에서는 새 장소를 만들지 묻는 막대가 나타납니다.",
+      "속도 테스트도 같은 목록에 있습니다. 목록 위의 스위치로 전체, 스캔만 또는 속도 테스트만 볼 수 있습니다."],
+    "ar": ["تبدأ في <b>شبكتي</b>، حيث يُحفظ كل فحص وكل اختبار سرعة. اختر <b>الفحص دون حفظ</b> من القائمة نفسها عندما لا تريد الاحتفاظ بأي شيء. وعلى شبكة لم يرها KillerScan من قبل، يعرض شريط إنشاء مكان جديد لها.",
+      "اختبارات السرعة موجودة في القائمة نفسها. ويعرض المبدّل أعلاها الكل أو الفحوص فقط أو اختبارات السرعة فقط."],
+    "he": ["מתחילים ב<b>הרשת שלי</b>, ששומרת כל סריקה וכל בדיקת מהירות. בחרו ב<b>סריקה ללא שמירה</b> באותה רשימה כשאין צורך לשמור דבר. ברשת ש-KillerScan עוד לא ראה, סרגל מציע ליצור עבורה מקום חדש.",
+      "בדיקות המהירות נמצאות באותה רשימה. המתג שמעליה מציג הכול, רק סריקות או רק בדיקות מהירות."],
+    "fa": ["کار را در <b>شبکه من</b> شروع می‌کنید که هر اسکن و آزمون سرعت را ذخیره می‌کند. وقتی نباید چیزی نگه داشته شود، در همان فهرست <b>اسکن بدون ذخیره</b> را انتخاب کنید. در شبکه‌ای که KillerScan پیش‌تر ندیده است، نواری پیشنهاد می‌کند مکان جدیدی برای آن بسازید.",
+      "آزمون‌های سرعت در همان فهرست هستند. کلید بالای آن همه، فقط اسکن‌ها یا فقط آزمون‌های سرعت را نشان می‌دهد."],
+    "ur": ["آپ <b>میرا نیٹ ورک</b> سے شروع کرتے ہیں، جو ہر اسکین اور اسپیڈ ٹیسٹ محفوظ کرتا ہے۔ جب کچھ بھی رکھنا نہ ہو تو اسی فہرست میں <b>محفوظ کیے بغیر اسکین کریں</b> چنیں۔ جو نیٹ ورک KillerScan نے پہلے نہ دیکھا ہو، اس پر ایک پٹی اس کے لیے نئی جگہ کی پیشکش کرتی ہے۔",
+      "اسپیڈ ٹیسٹ اسی فہرست میں ہیں۔ اس کے اوپر کا سوئچ سب، صرف اسکین یا صرف اسپیڈ ٹیسٹ دکھاتا ہے۔"],
+    "hi": ["आप <b>मेरा नेटवर्क</b> से शुरू करते हैं, जो हर स्कैन और स्पीड टेस्ट सहेजता है। जब कुछ भी न रखना हो, तो उसी सूची में <b>बिना सहेजे स्कैन करें</b> चुनें। जिस नेटवर्क को KillerScan ने पहले नहीं देखा, उस पर एक पट्टी उसके लिए नई जगह बनाने का विकल्प देती है।",
+      "स्पीड टेस्ट उसी सूची में हैं। उसके ऊपर का स्विच सब, केवल स्कैन या केवल स्पीड टेस्ट दिखाता है।"],
+    "id": ["Anda mulai di <b>Jaringan saya</b>, yang menyimpan setiap pemindaian dan tes kecepatan. Pilih <b>Pindai tanpa menyimpan</b> di daftar yang sama jika tidak ada yang perlu disimpan. Di jaringan yang belum pernah dilihat KillerScan, sebuah bilah menawarkan Tempat baru untuknya.",
+      "Tes kecepatan ada di daftar yang sama. Sakelar di atasnya menampilkan semua, hanya pemindaian, atau hanya tes kecepatan."],
+    "nl": ["Je begint in <b>Mijn netwerk</b>, dat elke scan en snelheidstest opslaat. Kies <b>Scannen zonder opslaan</b> in dezelfde lijst als er niets bewaard hoeft te worden. Op een netwerk dat KillerScan nog niet kent, biedt een balk er een nieuwe plek voor aan.",
+      "Snelheidstests staan in dezelfde lijst. De schakelaar erboven toont alles, alleen scans of alleen snelheidstests."],
+    "th": ["คุณเริ่มต้นใน <b>เครือข่ายของฉัน</b> ซึ่งบันทึกการสแกนและการทดสอบความเร็วทุกครั้ง เลือก <b>สแกนโดยไม่บันทึก</b> ในรายการเดียวกันเมื่อไม่ต้องการเก็บอะไรไว้ ในเครือข่ายที่ KillerScan ไม่เคยเห็นมาก่อน จะมีแถบเสนอให้สร้างสถานที่ใหม่สำหรับเครือข่ายนั้น",
+      "การทดสอบความเร็วอยู่ในรายการเดียวกัน สวิตช์ด้านบนแสดงทั้งหมด เฉพาะการสแกน หรือเฉพาะการทดสอบความเร็ว"]
+  };
   Object.keys(texts).forEach(function (locale) {
     var words = I18N[locale];
     if (!words) return;
     keys.forEach(function (key, i) { words[key] = texts[locale][i].split("{u}").join(texts[locale][0]); });
+    words.help_places = guide[locale][0];
+    words.help_hist_tests = guide[locale][1];
   });
 }());
