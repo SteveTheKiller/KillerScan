@@ -285,6 +285,7 @@ namespace KillerScan.Services
             sb.AppendLine(".type{font-weight:600;color:var(--accent)}");
             foreach (var slug in TypeSlugs)
                 sb.AppendLine($".type.t-{slug}{{color:var(--t-{slug})}}");
+            sb.AppendLine("tbody tr:hover .type{color:var(--row,var(--text))}");   // as in the app, where the row under the mouse has words of one color
             sb.AppendLine(".footer{color:var(--muted);font-size:11px;margin-top:18px;opacity:.85}");
             sb.AppendLine(".footer a{color:var(--accent);text-decoration:none}.footer a:hover{text-decoration:underline}");
             sb.AppendLine("@media(max-width:640px){body{padding:12px}.wordmark{font-size:22px}th,td{padding:8px 10px;font-size:12px}}");
@@ -316,7 +317,7 @@ namespace KillerScan.Services
             }
             sb.AppendLine("html.theme-exposure .logo{--lg2:#f6ead6;--lg3:150}");
             // Mourning's page is light with dark words and its table dark with white ones. Lavender's page is dark and its headings light.
-            sb.AppendLine("html[class*=theme-mourning] td{color:#fff;--accent:#fff}html.theme-mourning-purple th,html.theme-mourning-purple th:hover{color:#211c2b}");
+            sb.AppendLine("html[class*=theme-mourning] td{color:#fff;--accent:#fff;--row:#fff}html.theme-mourning-purple th,html.theme-mourning-purple th:hover{color:#211c2b}");
             // Exposure's film behind the page with the app's light on it, and fainter in the table, as on the app's screens.
             if (ReportWallpaper.GetFilm() is { } film)
             {
@@ -525,36 +526,49 @@ namespace KillerScan.Services
         private static readonly string[] TypeSlugs =
         ["router","windows","printer","switch","hypervisor","nas","iot","server","linux","dns","ha","mobile","camera","smarttv","media"];
 
-        // Bright set (for the dark-paned themes), the darkened set (for 98SE's white pane) and Light's, darker still for its
-        // gray one (Themes/App/Light.xaml).
-        private static readonly string[] TypeBright =
-        ["#F0A030","#60A0F0","#D080A0","#C0C0C0","#E06060","#40C080","#B060D0","#E08050","#D0C050","#50B0D0","#50D0A0","#A0A0F0","#F0C060","#E0A0E0","#70C0E0"];
-        private static readonly string[] TypeDarkened =
-        ["#B06000","#1D5FB0","#9C3F66","#5A5A5A","#B02A2A","#157A45","#6A2A9C","#B0481A","#7A6A10","#1A6A8C","#157A4F","#4040A8","#9A6800","#864A86","#256A9C"];
-        private static readonly string[] TypeOnLight =
-        ["#794200","#185094","#833556","#505050","#982424","#105C34","#6A2A9C","#873714","#5C500C","#155672","#105C3B","#4040A8","#6C4900","#703E70","#1D547C"];
-        // Delirium's five newer colors (Themes/Accents/Delirium). Red, teal and purple have the bright set.
-        private static readonly string[] TypeOnDelirium =
-        ["#F5A537","#82B9FF","#F09DBE","#C0C0C0","#FF999A","#4FCC8B","#D99EFF","#FF9E6E","#D0C050","#63C2E2","#63E1B0","#AEAEFF","#F0C060","#F2A9E2","#83D3F4"];
-        // Mourning's dark panes, and lavender's own (Themes/Panes/Mourning and Themes/Mourning.xaml).
-        private static readonly string[] TypeOnMourning =
-        ["#FEC42A","#9CD6FE","#FEC0D7","#CFCDC9","#FEC0B4","#92DDC2","#DEC9FE","#FEC491","#C3D843","#A8F4FE","#84FD9E","#BED0FE","#FFF3B8","#FEB3FE","#23E3FD"];
-        private static readonly string[] TypeOnLavender =
-        ["#FED988","#BEDFFE","#FECBD7","#F2F2ED","#FED3C8","#85F18C","#FECBF6","#FED1AA","#EDFBB0","#58EBFE","#27FDD9","#D3D8FE","#F4D833","#EECCFE","#9BE4FE"];
+        // The colors of the device types in every theme, in the order of TypeSlugs and as the app's own theme files have them. Sepulchre's
+        // eight colors have one table, so they have one set.
+        private static readonly Dictionary<string, string> TypeColors = new()
+        {
+            ["dark"] = "#ffb201 #88beff #ffa8c9 #e3e3e3 #ffa295 #6ae3a1 #ef9cff #ffa566 #f5e66f #70dcff #81f5c6 #bbb8fe #ffd98f #fbd6ff #a7e7ff",
+            ["light"] = "#7b3f00 #003e80 #671d41 #4e4e4e #750014 #005d23 #54006e #702400 #5a5100 #00576e #005e37 #382e89 #6c4b00 #6d386e #00475f",
+            ["black"] = "#ffa101 #50adff #ff91bc #d8d8d8 #ff7170 #01e98b #ef6fff #ff8d50 #f1d900 #04ceff #01f7b4 #a9a4ff #ffc433 #feb7ff #73dbff",
+            ["se98"] = "#894a01 #1d5fb0 #9c3f66 #5a5a5a #b02a2a #1a703f #6a2a9c #af3b00 #6b641b #1a6a8c #1e7049 #4040a8 #825a03 #864a86 #0167a0",
+            ["bruised-green"] = "#febb37 #79c0ff #fea2c5 #e7e4d8 #fea296 #2ef893 #e2a0ff #fea566 #efea5f #61d9f5 #4aceb0 #b5beff #ffdc82 #ffd6fe #95e8ff",
+            ["bruised-red"] = "#fea607 #81abfe #f58fb3 #ddd3c7 #ff8a80 #6ed48d #e985fe #fe8f4d #f4d04f #74c6e8 #81e5b1 #bfb2fe #ffc776 #ffbef3 #94d8fc",
+            ["bruised-blue"] = "#ffb749 #71b8ff #e89ebf #ddddd4 #fe968f #47e0a2 #ea92ff #fe9b63 #e8e071 #38d3fe #5ff2c6 #afb4fe #fed988 #f8ceff #86dbff",
+            ["bruised-purple"] = "#fea60d #7cb3fe #ea98bc #e4d8cd #ff938d #38c97c #e98cff #fe985e #edd978 #50cfff #8ff5da #b5aefe #ffcf8a #fecbfe #99dfff",
+            ["bruised-orange"] = "#ffb301 #8cbbfe #fe99b9 #e9ddd6 #ff9a8b #4ad171 #f192fe #ff9f5a #ffe34a #7ed1eb #93ffe2 #c4bcfe #fed27a #ffcaf3 #a3e2fb",
+            ["bruised-teal"] = "#ffb120 #73bdff #f1a1c1 #dae3df #ff9d92 #12d26f #ef95ff #ffbe90 #ebe470 #4edbfe #65feda #afb8ff #fed77a #fcd2fe #92e5ff",
+            ["bruised-yellow"] = "#fdb003 #87bffe #fe9ebd #ebe2d9 #ffa292 #4ee179 #eb9dfe #fec291 #f7e76d #73d6ed #85ffdf #c0c1ff #ffcf0a #ffd1f6 #99e8ff",
+            ["bruised-magenta"] = "#fda737 #82b0fd #d3a0b8 #e2d6ca #ff8e90 #6ec089 #f086ff #ff9566 #f2d563 #6dd1fe #3affd6 #bcb0ff #fec97e #ffc8fe #a7e0ff",
+            ["decay"] = "#fcb650 #8bc2f9 #dda6b7 #dee0d8 #fe9a89 #8fd3a3 #dc9df2 #facbac #e4dfa0 #8bccd8 #a8e6c5 #bec2f2 #ffd97d #ffd6fd #a4e1f1",
+            ["mourning-green"] = "#feca24 #9ed9ff #ffc1d3 #f2f5f0 #ffd3c5 #baeccb #dbcbf6 #fec78c #fbfa50 #b5f8fe #0cffad #cedeff #fbf1ba #ffb9ff #45e7fa",
+            ["mourning-red"] = "#ffc822 #9ed6ff #ffbfd2 #f8f8f2 #ffd2c5 #b9e7c8 #e1cefb #fec58c #fdf740 #c1f6fd #27ffb5 #c1d0f2 #fdefb5 #ffb8fe #69e3f3",
+            ["mourning-blue"] = "#ffc81d #9dd7fd #ffbfd1 #fbf9f3 #f4c9bb #b4e7c5 #dac9f7 #fec58b #fcf94a #c1f6fc #0effad #cedeff #f9eeb6 #ffb9fe #55e5f6",
+            ["mourning-purple"] = "#fdd782 #bee0ff #ffcfd8 #fafdf5 #ffe0d6 #69feaa #fecafe #fed3ac #f6ffbb #6fedff #c2ffe8 #dfe3ff #ffda18 #edd1ff #b5eefd",
+            ["mourning-orange"] = "#fec81e #a0d7fe #ffbed1 #fdfdf6 #ffd2c4 #b9eaca #e3d0fd #fdc48a #faf741 #c1f7fe #47ffa4 #c2d0f1 #fcefb4 #ffb8fe #71e2ef",
+            ["mourning-teal"] = "#fec81e #a0d6fe #ffbfd3 #fcfaf2 #f2c6ba #bbebcc #dac9f4 #fec48b #fdf93b #c0f6fe #10feb4 #ceddfe #feefb4 #ffb9fe #69e8f9",
+            ["mourning-yellow"] = "#ffc906 #a0dafe #fec0d4 #fcfef6 #ffd2c4 #b0debf #dacaf6 #fec68b #faf83f #b3f8fd #57ffa8 #cedeff #fdf0b5 #ffbaff #49e5f5",
+            ["mourning-magenta"] = "#fec82b #9ed6ff #febed2 #fefcf4 #ffd2c6 #b9e5c8 #d9c8f6 #fec38c #fcf739 #c1f6ff #35feb7 #cedeff #fdeeb2 #feb7fe #70e3f1",
+            ["sepulchre"] = "#feb14d #90c3fa #e2aab9 #e5e1db #ff9b89 #96d7a7 #e29bf2 #ffceaf #ebe19e #92d3e1 #b0e9c9 #b7b8e9 #fed376 #fed6fe #abe7f9",
+            ["delirium-green"] = "#ffaa05 #87b8ff #ff98bc #e3ded6 #ff9a90 #5ae18e #ef93ff #ff9e61 #fadd4f #69cff4 #75f4ba #bbb2ff #ffc967 #ffb9f4 #96deff",
+            ["delirium-red"] = "#ffaf03 #7eb6ff #fc96b7 #e1dad3 #ff9687 #54df88 #f68aff #ff9954 #f5d92e #63ccec #67f0b0 #bab5ff #ffd06f #ffc5f5 #8adffe",
+            ["delirium-blue"] = "#ffa93d #7eb2ff #fa93bd #ddd9d1 #ff9092 #54dc92 #e88dff #ff9565 #f3d754 #61c9f4 #6df0bc #b6adff #ffc96e #ffb5fa #8ed9ff",
+            ["delirium-purple"] = "#ffb802 #7dbdff #fe9eba #e8dfd7 #ff9f8c #50e78d #fb91ff #ffa35a #f8e326 #5ed4f1 #66f9b6 #b8b9ff #ffd773 #ffcdf8 #8de5ff",
+            ["delirium-orange"] = "#ffb442 #6fb7ff #f19bbf #dadbd4 #ff948f #28e193 #e194ff #ff9b63 #e8dd56 #4ad0f6 #45f5be #aab2ff #ffd268 #fabcff #84dfff",
+            ["delirium-teal"] = "#ffa70c #7ab2ff #f891b9 #dad7d2 #ff9088 #4fdc8c #e78cff #ff9457 #f0d648 #62cbef #62ecb2 #b6b1ff #ffcb6a #ffc5f7 #8cdcfe",
+            ["delirium-yellow"] = "#ffb44e #77b8ff #f29fc3 #deddd7 #ff9695 #33e299 #e893ff #ff9b6a #ecde5f #49d0fd #58f5c3 #abaeff #ffd375 #fbbeff #88dcff",
+            ["delirium-magenta"] = "#ffb112 #78bdff #fba0ba #e5dfd4 #ff9d8f #3fe68a #e99aff #ffa160 #f2e338 #5bd6f1 #60f9b7 #b5baff #ffd365 #ffbff9 #8ce7ff",
+            ["trashpolka"] = "#ffb800 #7dc2ff #ffa0c1 #eaeaea #ffa496 #01f596 #f39cff #ffa864 #ffee05 #02d8ff #36ffbf #b5b5ff #ffd964 #ffd4fb #77e4ff",
+            ["exposure"] = "#fe9c14 #83a5e9 #dd8a9f #d1c4bb #ff6863 #81bf89 #d27cd8 #ea976f #dfc062 #78b5c7 #95cea8 #b2a9d8 #fec070 #f9b5e6 #8fc6dd",
+        };
 
-        /// <summary>Per-theme type color map, mirroring the in-app theme overrides.</summary>
+        /// <summary>Per-theme type color map, the same as in the app.</summary>
         private static Dictionary<string, string> TypeMapFor(string themeKey)
         {
-            string[] basePal = themeKey == "light" ? TypeOnLight : themeKey == "se98" ? TypeDarkened : themeKey == "mourning-purple" ? TypeOnLavender
-                : themeKey.StartsWith("mourning-", StringComparison.Ordinal) ? TypeOnMourning
-                : themeKey is "delirium-orange" or "delirium-yellow" or "delirium-green" or "delirium-blue" or "delirium-magenta" ? TypeOnDelirium : TypeBright;
-            var map = new Dictionary<string, string>();
-            for (int i = 0; i < TypeSlugs.Length; i++) map[TypeSlugs[i]] = basePal[i];
-            // Same-hue-as-pane tweaks the app applies in the RGB themes:
-            if (themeKey == "bruised-blue") { map["windows"] = "#8FC4FF"; map["iot"] = "#A24FD8"; }
-            else if (themeKey == "bruised-red") { map["hypervisor"] = "#F08A5A"; }
-            else if (themeKey.StartsWith("bruised-", StringComparison.Ordinal)) { map["nas"] = "#7BE06A"; map["ha"] = "#38D6CC"; }
-            return map;
+            string[] colors = TypeColors[themeKey.StartsWith("sepulchre-", StringComparison.Ordinal) ? "sepulchre" : themeKey].Split(' ');
+            return TypeSlugs.Select((slug, at) => (slug, color: colors[at])).ToDictionary(one => one.slug, one => one.color);
         }
 
         /// <summary>Maps a device type to its color-slug (matches the in-app Type* keys).</summary>

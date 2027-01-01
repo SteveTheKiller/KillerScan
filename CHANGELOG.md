@@ -19,7 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
-- A device's type can be read in the row under the mouse in every theme, and the log in Keep Alive changes its red and green with the theme.
+- Device types have colors of their own in every theme, so they can be read there, in reports too. The log in Keep Alive changes its red and green with the theme.
 - A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
