@@ -18,8 +18,11 @@ function open(page, saved) {
     document: { documentElement: { setAttribute(name, value) { html[name] = value; }, style: { setProperty() {} } } },
     localStorage: { getItem: key => data[key] ?? null, setItem(key, value) { data[key] = value; } },
   });
-  return { theme: html['data-theme'], color: html['data-bruised'], data };
+  return { theme: html['data-theme'], color: html['data-bruised'], sepulchre: html['data-sepulchre'], data };
 }
+
+// Dark, light and black, then the themes with a choice of colors, then the others. The same order as the app's menu.
+const MENU = ['dark', 'light', 'hc', 'trashpolka', 'exposure', 'bruised', 'mourning', 'sepulchre', 'ectoplasm', 'decay', 'malaise', 'delirium'];
 
 for (const page of pages) {
   test(`${page}: the saved theme is there before the first paint`, () => {
@@ -36,10 +39,15 @@ for (const page of pages) {
     assert.equal(open(page, {}).theme, 'hc');
   });
 
-  test(`${page}: the theme menu has one Bruised`, () => {
+  test(`${page}: Sepulchre is teal until a color is picked, and keeps its color apart from Bruised's`, () => {
+    assert.equal(open(page, { 'kscan-theme': 'sepulchre', 'kscan-br-accent': 'purple' }).sepulchre, 'teal');
+    const picked = open(page, { 'kscan-theme': 'sepulchre', 'kscan-se-accent': 'yellow', 'kscan-br-accent': 'purple' });
+    assert.deepEqual([picked.theme, picked.sepulchre, picked.color], ['sepulchre', 'yellow', 'purple']);
+  });
+
+  test(`${page}: the theme menu has the app's themes in the app's order`, () => {
     const swatches = [...read(page + '.html').matchAll(/class="swatch[^>]*data-theme="([^"]+)"/g)].map(m => m[1]);
-    assert.equal(swatches.filter(name => name === 'bruised').length, 1);
-    assert.deepEqual(swatches.filter(name => name in OLD), []);
+    assert.deepEqual(swatches, MENU);
   });
 }
 
@@ -51,7 +59,12 @@ function texts(page) {
   return vm.runInContext('I18N', context);
 }
 
-test('every language has Bruised, thirteen themes and 62 looks', () => {
+test('every color of Bruised and Sepulchre has its logos', () => {
+  for (const theme of ['bruised', 'sepulchre']) for (const color of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'])
+    for (const kind of ['logo', 'whole']) assert.match(read(`brand/killerscan-${kind}-${theme}-${color}.svg`), /<svg/);
+});
+
+test('every language has Bruised and Sepulchre, thirteen themes and 69 looks', () => {
   for (const page of pages) for (const [language, words] of Object.entries(texts(page))) assert.ok(words.ui_theme_bruised, `${page} ${language}`);
 
   const home = texts('index'), help = texts('help');
@@ -59,10 +72,11 @@ test('every language has Bruised, thirteen themes and 62 looks', () => {
   for (const language of Object.keys(home)) {
     const name = home[language].ui_theme_bruised;
     for (const text of [home[language].f_themes_d, help[language].help_themes]) {
-      assert.match(text, /62|৬২/, language);
-      assert.doesNotMatch(text, /57|৫৭/, language);
+      assert.match(text, /69|৬৯/, language);
+      assert.doesNotMatch(text, /57|৫৭|62|৬২/, language);
       // Some languages decline the name.
-      assert.ok(text.includes(name) || text.includes(name.slice(0, -1)), `${language} names ${name}: ${text}`);
+      for (const theme of [name, home[language].ui_theme_sepulchre.replace(/^ال/, '')])
+        assert.ok(text.includes(theme) || text.includes(theme.slice(0, -1)), `${language} names ${theme}: ${text}`);
     }
     for (const caption of [home[language].shot_3, home[language].shot_8]) {
       assert.ok(caption.includes(name), `${language}: ${caption}`);
