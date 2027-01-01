@@ -20,4 +20,5 @@
     <SolidColorBrush x:Key="RadioAccent" Color="#cbb5f5" po:Freeze="True"/>
     <SolidColorBrush x:Key="SelectionAccent" Color="#cbb5f5" po:Freeze="True"/>
     <LinearGradientBrush x:Key="FooterBackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#25282b" Offset="0"/><GradientStop Color="#53436e" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="SecondaryGrayBrush" Color="#9a91ac" po:Freeze="True"/>
 </ResourceDictionary>

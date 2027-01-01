@@ -108,6 +108,8 @@
 
     <SolidColorBrush x:Key="SelectionFg" Color="#ffffff" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 
+    <!-- The fields' edge is too close to the window for a slider's line, in every color. This is the stone of its name, darker. -->
+    <SolidColorBrush x:Key="SliderTrack" Color="#806f59" po:Freeze="True"/>
     <SolidColorBrush x:Key="InputBorderBrush" Color="#4d3d2b" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 
     <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#242729" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
@@ -152,4 +154,6 @@
     <LinearGradientBrush x:Key="FooterBackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" MappingMode="RelativeToBoundingBox" SpreadMethod="Pad" ColorInterpolationMode="SRgbLinearInterpolation" po:Freeze="True"><GradientStop Color="#FF25282B" Offset="0"/><GradientStop Color="#FF2C5458" Offset="1"/></LinearGradientBrush>
     <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#FF835A30" po:Freeze="True"/>
     <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#FF3A352F" po:Freeze="True"/>
+    <!-- The gray buttons and the headings of tables are light paper in the theme's color, a little under half the accent's strength. -->
+    <SolidColorBrush x:Key="SecondaryGrayBrush" Color="#829a99" po:Freeze="True"/>
 </ResourceDictionary>
