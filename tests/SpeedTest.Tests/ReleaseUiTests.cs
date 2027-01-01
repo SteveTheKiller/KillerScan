@@ -279,9 +279,10 @@ internal static class ReleaseUiTests
     {
         var menu = AppDoors.LanguageMenu(_window);
         var radios = AppDoors.Descendants(menu).OfType<RadioButton>().ToList();
-        var columns = radios.GroupBy(radio => radio.Parent ?? VisualTreeHelper.GetParent(radio)).ToList();
-        Require(columns.Count == 2 && columns.All(column => column.Count() == 15),
-            "The language menu has two balanced columns of 15: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
+        // Where they really stand: a column is the languages with the same left edge.
+        var columns = radios.GroupBy(radio => Math.Round(radio.TranslatePoint(new Point(0, 0), menu).X)).ToList();
+        Require(columns.Count == 3 && columns.All(column => column.Count() == 10),
+            "The language menu has three balanced columns of 10: " + string.Join(", ", columns.Select(c => c.Count())) + ".");
         foreach (string locale in new[] { "UkUA", "NbNO", "PtBR", "SlSI", "SvSE", "KoKR", "Ar", "HeIL", "FaIR", "UrPK", "HiIN", "IdID", "NlNL", "ThTH" })
             Require(radios.Any(radio => Equals(radio.Tag, locale)), locale + ": the language is selectable in the menu.");
         Require(radios.Count(radio => radio.IsChecked == true) == 1 && Equals(radios.Single(r => r.IsChecked == true).Tag, LocaleManager.Current.ToString()),

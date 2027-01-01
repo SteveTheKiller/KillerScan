@@ -11,8 +11,8 @@ using KillerFamily.Theming;
 
 /// <summary>
 /// Light writes its accents in highlighter ink: accent text is dark without an outline, and a heading stands on
-/// a marker stroke. A heading laid out while another theme was showing has to pick the stroke up when the user
-/// switches to Light, not only one created after the switch, and lose it on the way back.
+/// a marker stroke, in every theme but 98SE. A heading laid out under 98SE has to pick the stroke up when the user
+/// switches to another theme, not only one created after the switch, and lose it on the way back.
 /// </summary>
 internal static class AccentOutlineThemeTests
 {
@@ -67,23 +67,27 @@ internal static class AccentOutlineThemeTests
     {
         foreach (var accent in new[] { KillerScan.Services.Accent.Yellow, KillerScan.Services.Accent.Orange })
         {
-            KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
+            KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.SE98, accent);
             var early = Lay(new TextBlock { Text = "Keep the latest" });
             var earlyHeading = Lay(Heading("Scan History"));
-            Require(early.Effect == null && earlyHeading.Background == null, $"Dark/{accent}: accent text has no outline and no stroke.");
+            Require(early.Effect == null && earlyHeading.Background == null, $"98SE/{accent}: accent text has no outline and no stroke.");
+
+            KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
+            Pump();
+            Require(early.Effect == null && earlyHeading.Background != null, $"Dark/{accent}: a heading picks up its stroke after the switch, and other accent text has no outline.");
 
             KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Light, accent);
             Pump();
             Require(early.Effect == null, $"Light/{accent}: accent text has no outline.");
             Require(early.Foreground is System.Windows.Media.SolidColorBrush { Color: { R: 0x24, G: 0x23, B: 0x1C } }, $"Light/{accent}: accent text is dark.");
-            Require(earlyHeading.Background != null, $"Light/{accent}: a heading laid out under Dark picks up its stroke after the switch.");
+            Require(earlyHeading.Background != null, $"Light/{accent}: a heading laid out under 98SE has its stroke.");
             var lateHeading = Lay(Heading("Locations"));
             Require(lateHeading.Background != null, $"Light/{accent}: a heading laid out under Light has its stroke.");
             Save($"accent-stroke-light-{accent}");
 
-            KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.Dark, accent);
+            KillerScan.Services.ThemeManager.LoadDict(KillerScan.Services.Theme.SE98, accent);
             Pump();
-            Require(earlyHeading.Background == null && lateHeading.Background == null, $"Dark/{accent}: switching back drops the stroke.");
+            Require(earlyHeading.Background == null && lateHeading.Background == null, $"98SE/{accent}: switching back drops the stroke.");
         }
     }
 

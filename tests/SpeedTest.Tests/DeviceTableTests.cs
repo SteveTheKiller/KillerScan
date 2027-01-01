@@ -108,7 +108,7 @@ internal static class DeviceTableTests
                 }
         }
         finally { Application.Current.Resources.MergedDictionaries[0] = palette; }
-        Require(checkedPairs == 112 && unreadable.Count == 0,
+        Require(checkedPairs == 120&& unreadable.Count == 0,
             $"A selected row's Type text is readable: {unreadable.Count} of {checkedPairs} theme and accent pairs are not: {string.Join(", ", unreadable)}.");
         Console.WriteLine("PASS: a selected row's Type text reads in every theme and accent.");
     }

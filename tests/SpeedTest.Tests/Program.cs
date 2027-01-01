@@ -661,9 +661,11 @@ internal static class Program
                 Require(fontSelector.SelectedIndex == Math.Min(fontSelector.Items.Count - 1, priorFont + 1),
                     "Hover wheel changes font without keyboard focus");
                 var clippedSurface = (FrameworkElement)((Border)fontRoot).Child;
-                Require(clippedSurface.Clip is Geometry rounded &&
-                    rounded.FillContains(new Point(clippedSurface.ActualWidth / 2, clippedSurface.ActualHeight / 2)) &&
-                    !rounded.FillContains(new Point(0, 0)), "Dialog contents are clipped at the rounded corners");
+                // Corners are square since 2.1.0, so the contents reach into them and no further.
+                Require(clippedSurface.Clip is Geometry square &&
+                    square.FillContains(new Point(clippedSurface.ActualWidth / 2, clippedSurface.ActualHeight / 2)) &&
+                    square.FillContains(new Point(0.5, 0.5)) && !square.FillContains(new Point(-2, -2)),
+                    "Dialog contents are clipped at the square corners");
                 var fontBitmap = new RenderTargetBitmap(420, 420, 96, 96, PixelFormats.Pbgra32);
                 fontBitmap.Render(fontRoot);
                 var fontEncoder = new PngBitmapEncoder();

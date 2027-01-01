@@ -970,10 +970,11 @@ internal static class TitleBarTabsTests
             Pump(400);
             var rows = name == "theme"
                 ? ((Panel)window.FindName("ThemeRadios")).Children.OfType<RadioButton>().ToArray()
-                : AppDoors.Descendants(menu).OfType<StackPanel>().First(p => p.Children.OfType<RadioButton>().Any()).Children.OfType<RadioButton>().ToArray();
+                : AppDoors.Descendants(menu).OfType<KillerScan.Controls.LanguageColumns>().Single().Children.OfType<RadioButton>().ToArray();
             for (int i = 0; i + 1 < rows.Length; i++)
             {
                 var row = Bounds(rows[i], menu);
+                if (Bounds(rows[i + 1], menu).Top < row.Top) continue;   // the next column starts
                 double gap = Bounds(rows[i + 1], menu).Top - row.Bottom;
                 if (Math.Abs(gap - 4) > 0.5) Failures.Add($"98SE {name} menu: row {i} has a {gap:0.#} px gap to the next, not 4.");
             }
