@@ -80,12 +80,13 @@ internal static class Program
             .With(new FontManagerOptions { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI" })
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
 
-        if (tabsOnly) { TabsSettle.Run(); return Result(); }
+        if (tabsOnly) { TabsSettle.Run(maximize: true); TabsSettle.Run(maximize: false); return Result(); }
         CodeFontIsInstalled();
         AddressesShowWhole();
         WindowParts.Run();
         if (partsOnly) return Result();
-        TabsSettle.Run();
+        TabsSettle.Run(maximize: true);
+        TabsSettle.Run(maximize: false);
 
         Opens("saved on its screen", "200,100,1000,700,0", 200, 100);
         Opens("saved half off the side", "1400,100,1000,700,0", 1400, 100);

@@ -12,7 +12,8 @@ internal static class TabsSettle
 {
     private const int Around = 20;
 
-    internal static void Run()
+    /// <param name="maximize">Maximizes the window on a screen of each width and restores it, in place of sizing it.</param>
+    internal static void Run(bool maximize)
     {
         KillerScan.App.SetSetting("WindowPlacement", "0,0,1700,560,0");
         var window = new MainWindow();
@@ -42,6 +43,7 @@ internal static class TabsSettle
                 Program.Wait(500);
                 foreach (string view in new[] { "Devices", "Keep Alive" })
                 {
+                    if (maximize && view != "Devices") continue;
                     if (view == "Devices") Call("ShowScanView", "devices"); else Call("Watch_Click", window, new RoutedEventArgs());
                     Program.Wait(500);
                     string what = $"the tabs move once each way ({theme}, {view}, {display * 100:0}% display, {size * 100:0}% app size)";
@@ -53,6 +55,16 @@ internal static class TabsSettle
                     bool narrow = Up();
                     To(edge + Around);
                     if (!wide || narrow || !Up()) { Program.Check(what, false, $"in the title bar: {wide} at the start, {narrow} at {edge} pixels, {Up()} at {edge + Around}"); continue; }
+                    if (maximize)
+                    {
+                        // From a window too narrow for the tabs and from one wide enough.
+                        var faults = new List<string>();
+                        int small = Maximize(edge, edge - 150, false, faults), large = Maximize(edge, edge + 150, true, faults);
+                        if (small != large) faults.Add($"up from {small} or from {large}, by the window it came from");
+                        Program.Check("maximized and restored, " + what, faults.Count == 0, string.Join("; ", faults));
+                        Console.WriteLine($"     maximized, up from {small}");
+                        continue;
+                    }
                     var (down, downAt) = Sweep(edge + Around, edge - Around);
                     bool left = !Up();
                     var (up, upAt) = Sweep(edge - Around, edge + Around);
@@ -62,8 +74,7 @@ internal static class TabsSettle
             }
         }
         // A Keep Alive that still runs makes the window ask before it closes.
-        object watch = Field("_watchWorkspace").GetValue(window)!;
-        watch.GetType().GetMethod("Stop_Click", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(watch, [watch, new RoutedEventArgs()]);
+        if (Field("_watchWorkspace").GetValue(window) is { } watch) watch.GetType().GetMethod("Stop_Click", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(watch, [watch, new RoutedEventArgs()]);
         window.SetRenderScaling(1);
         window.ApplyAppScale(1);
         ThemeManager.Apply(before);
@@ -87,6 +98,32 @@ internal static class TabsSettle
                 break;
             }
             return (moves, where.Count == 0 ? "no width" : string.Join(", ", where));
+        }
+        // The narrowest screen that has the tabs in the title bar of a maximized window. The desktop gives a window its state and
+        // its size, one after the other, and there is no desktop here, so the test does.
+        int Maximize(int edge, int normal, bool upWhenNormal, List<string> faults)
+        {
+            To(normal);
+            var states = new List<(int Width, bool Up)>();
+            for (int width = edge - 2 * Around; width <= edge + 3 * Around; width++)
+            {
+                states.Add((width, Change(WindowState.Maximized, width)));
+                if (Change(WindowState.Normal, normal) != upWhenNormal) faults.Add($"restored from {width}, the tabs are {(upWhenNormal ? "down" : "up")}");
+            }
+            int first = states.FindIndex(state => state.Up);
+            if (first <= 0 || states.Skip(first).Any(state => !state.Up)) faults.Add($"from {normal} they don't change places once over the widths: {string.Concat(states.Select(state => state.Up ? "1" : "0"))}");
+            return first < 0 ? 0 : states[first].Width;
+
+            bool Change(WindowState to, int width)
+            {
+                moves = 0;
+                window.WindowState = to;
+                To(width);
+                if (window.WindowState != to) throw new InvalidOperationException($"The window is {window.WindowState}, want {to}.");
+                if (moves > 1) faults.Add($"{to} at {width}, they moved {moves} times");
+                Field("_tabsInTitleSetting").SetValue(window, true);
+                return Up();
+            }
         }
         void To(int pixels)
         {
