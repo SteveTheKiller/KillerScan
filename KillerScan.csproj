@@ -17,11 +17,11 @@
     <FileVersion>2.1.0.0</FileVersion>
     <AssemblyVersion>2.1.0.0</AssemblyVersion>
     <Authors>Steve the Killer</Authors>
-    <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
+    <Copyright>Copyright (c) 2027 Steve the Killer</Copyright>
     <!-- Shown in the About card beside the version so a user can tell how old their build
          is. Keep the prior release date while development is Unreleased. Set the new date
          immediately before release so it matches the dated CHANGELOG section. -->
-    <ReleaseDate>2026-12-28</ReleaseDate>
+    <ReleaseDate>2027-01-01</ReleaseDate>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 

@@ -853,7 +853,7 @@
                     <kfc:FooterDivider x:Name="PortableDivider" Visibility="Collapsed"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->
                     <!-- The English copyright line keeps its own reading order, so its sign stays in front. -->
-                    <TextBlock x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                    <TextBlock x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2027 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource FooterFont}" Margin="0,0,25,0"/>
                 </StackPanel>

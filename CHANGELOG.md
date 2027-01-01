@@ -4,7 +4,7 @@ All notable changes to KillerScan are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2027-01-01
 
 2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, has a new look, and speaks Dutch and Thai.
 
@@ -20,7 +20,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
-- Refreshed the bundled MAC vendor database to 59,279 assignments.
 - Locations are called Places. Everybody starts in "My network", which saves every scan, and "Scan without saving" is in the same list. On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - The Place button opens a card with all your Places and the scans saved in this one. On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - HTML reports are over a third smaller.
@@ -29,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 - The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
+- Refreshed the bundled MAC vendor database to 59,279 assignments.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)

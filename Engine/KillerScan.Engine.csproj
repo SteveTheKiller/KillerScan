@@ -32,7 +32,7 @@
     <PackageId>KillerScan.Engine</PackageId>
     <Title>KillerScan.Engine</Title>
     <Authors>Steve the Killer</Authors>
-    <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
+    <Copyright>Copyright (c) 2027 Steve the Killer</Copyright>
     <Description>The network scanning engine behind KillerScan: local network detection, ARP and ping discovery, port scanning, service fingerprinting, mDNS and SSDP discovery, device classification, offline MAC vendor lookup, and a speed test client, for .NET Framework 4.8 and .NET 10.</Description>
     <PackageTags>network;network-scanner;lan;arp;port-scan;device-discovery;fingerprinting;mac-vendor;oui;mdns;ssdp;speed-test;csharp</PackageTags>
     <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
