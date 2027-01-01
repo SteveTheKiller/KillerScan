@@ -8,8 +8,6 @@
          has rust, the first one shown. The whole window takes the accent's color, so Accents/Exposure has the surfaces too. What is
          filled has the dark color (PrimaryFillBaseBrush, SelectionBg), and what is thin the bright one (PrimaryBrush). -->
     <sys:Boolean x:Key="FilmMotif">True</sys:Boolean>
-    <!-- Headings and the open tab's name have a ring of red grease pencil instead of a marker stroke. -->
-    <SolidColorBrush x:Key="PencilBrush"         Color="#E5261F" po:Freeze="True"/>
 
     <sys:Double x:Key="GrainOpacity">0.13</sys:Double>
     <sys:Double x:Key="IconShadowOpacity">0.9</sys:Double>

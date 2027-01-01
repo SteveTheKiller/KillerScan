@@ -18,6 +18,9 @@ namespace KillerFamily.Controls
     /// </summary>
     internal static class KillerIconFit
     {
+        /// <summary>In a dark theme, where white would glare: the outline from its top to its foot, and the light pieces inside a shape.</summary>
+        internal const string SilverFrom = "#c0c0c0", SilverTo = "#808080", SilverColor = "#b8b8b8";
+
         /// <summary>An icon in pixels: its paths, how far its outline reaches, and the height its outline fades over.</summary>
         internal sealed record Fitted(KillerIconShape Shape, double Pixels, double Outline)
         {

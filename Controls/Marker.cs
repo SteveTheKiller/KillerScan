@@ -80,9 +80,6 @@ namespace KillerFamily.Theming
         internal static bool ThemeHasInk() =>
             !SystemParameters.HighContrast && Application.Current?.TryFindResource("MarkerBrush") is SolidColorBrush;
 
-        /// <summary>True while the theme rings its headings with a grease pencil instead of a stroke behind them (Exposure).</summary>
-        internal static bool ThemeHasPencil(FrameworkElement at) => at.TryFindResource("PencilBrush") is SolidColorBrush;
-
         /// <summary>True for text whose letters stay flat: all of it on an ink theme, and a heading that has a stroke.</summary>
         internal static bool Flat(DependencyObject element) => ThemeHasInk()
             || GetEnabled(element) && !SystemParameters.HighContrast && Application.Current?.TryFindResource(Ink(element as TextBlock)) is SolidColorBrush;
@@ -208,8 +205,7 @@ namespace KillerFamily.Theming
             double size = word?.FontSize ?? text.FontSize;
             double fray = MarkerStroke.Fray(size);
             bool heading = !Named(text);
-            bool ring = heading && ThemeHasPencil(text);
-            var reach = ring ? MarkerStroke.RingReach(size) : heading ? MarkerStroke.HeadingReach(size) : MarkerStroke.Reach(word == null ? size * 1.25 : size * 0.95, fray);
+            var reach = heading ? MarkerStroke.HeadingReach(size) : MarkerStroke.Reach(word == null ? size * 1.25 : size * 0.95, fray);
             // A wordmark reads from the left everywhere, and a right-to-left box counts from its right edge.
             bool turned = word != null && text.FlowDirection == FlowDirection.RightToLeft;
             double past = Math.Ceiling(MarkerStroke.WordPast(size));
@@ -232,8 +228,6 @@ namespace KillerFamily.Theming
             string drawn = words + "|" + ink + "|" + text.RenderSize + "|" + string.Join("|", lines);
             if (lines.Count == 0 || drawn == stroke.Drawn) return;
             stroke.Drawn = drawn;
-            // One ring goes around all lines of a heading.
-            if (ring) lines = new List<Rect> { lines.Aggregate(Rect.Union) };
             var pieces = new StreamGeometry { FillRule = FillRule.Nonzero };
             using (var pen = pieces.Open())
                 for (int i = 0; i < lines.Count; i++)
@@ -247,7 +241,7 @@ namespace KillerFamily.Theming
                     Rect line = lines[i];
                     double x = turned ? line.Right : line.X - room.Left, way = turned ? -1 : 1, y = line.Y - room.Top;
                     double high = line.Height + room.Top + room.Bottom;
-                    foreach (double[] p in ring ? MarkerStroke.Ring(line.Width + room.Left + room.Right, high, key) : heading ? MarkerStroke.Behind(line.Width + room.Left + room.Right, high, key)
+                    foreach (double[] p in heading ? MarkerStroke.Behind(line.Width + room.Left + room.Right, high, key)
                         : word == null ? MarkerStroke.Shapes(line.Width + room.Left + room.Right, high, key, fray)
                         : MarkerStroke.Wordmark(line.Width, high, size, key))
                     {
@@ -402,7 +396,7 @@ namespace KillerFamily.Theming
                 Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
                 double wide = ((corners[1] - corners[0]).Length + (corners[2] - corners[3]).Length) / 2, high = ((corners[3] - corners[0]).Length + (corners[2] - corners[1]).Length) / 2;
                 if (wide < 28 || high < 6) return;
-                Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, Words, tab: true) : MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+                Draw(context, ink, MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
                 return;
             }
             if (ActualWidth < 24) return;
@@ -410,7 +404,7 @@ namespace KillerFamily.Theming
             var room = new Rect(0, 0, _wide, _high);
             if (_tab != null) room = KillerScan.Controls.CutTab.Fit(_tab, room, KillerScan.Controls.CutTab.Clear);
             if (room.Width < 20 || room.Height < 6) return;
-            Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(room.Width, room.Height, Words) : MarkerStroke.Behind(room.Width, room.Height, Words), (x, y) => new Point(room.X + x, room.Y + y));
+            Draw(context, ink, MarkerStroke.Behind(room.Width, room.Height, Words), (x, y) => new Point(room.X + x, room.Y + y));
         }
 
         private static void Draw(DrawingContext context, Brush ink, System.Collections.Generic.List<double[]> shapes, Func<double, double, Point> at)

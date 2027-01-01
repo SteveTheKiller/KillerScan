@@ -23,7 +23,7 @@ namespace KillerFamily.Controls
     }
 
     /// <summary>
-    /// One of the Killer icons (KillerIconShapes.cs): a dark shape with a white outline, in the same colors in every theme.
+    /// One of the Killer icons (KillerIconShapes.cs): a dark shape with a light outline, white in Light and silver in the dark themes.
     /// <para>It goes around what showed the icon until now, and takes Microsoft's code from there:
     /// <code>&lt;kc:CutIcon Size="20"&gt;&lt;a11y:Glyph Text="&amp;#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14"/&gt;&lt;/kc:CutIcon&gt;</code>
     /// While it draws, what is inside takes no room and isn't seen. In 98SE, and for a code or a name without a drawing, it draws
@@ -45,6 +45,7 @@ namespace KillerFamily.Controls
         {
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(OneColorProperty, "OneColorIcons");
+            this.SetResourceReference(ThemeTextProperty, "TextBrush");
             this.IsEnabledChanged += (_, _) => InvalidateVisual();
             Loaded += (_, _) => { if (_drawn.Unit > 0 && !_listens) { _listens = true; LayoutUpdated += OnLayoutUpdated; } OnLayoutUpdated(null, EventArgs.Empty); };
             Unloaded += (_, _) => { _listens = false; LayoutUpdated -= OnLayoutUpdated; };
@@ -142,6 +143,10 @@ namespace KillerFamily.Controls
             "Paper", typeof(object), typeof(CutIcon), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty OneColorProperty = DependencyProperty.Register(
             "OneColor", typeof(object), typeof(CutIcon), new PropertyMetadata(null, Again));
+        // Whether the theme is dark shows in the color of its words.
+        private static readonly DependencyProperty ThemeTextProperty = DependencyProperty.Register(
+            "ThemeText", typeof(object), typeof(CutIcon), new PropertyMetadata(null, (d, e) => { if (IsLight(e.OldValue) != IsLight(e.NewValue)) (d as CutIcon)?.InvalidateVisual(); }));
+        private static bool IsLight(object? words) => words is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
         // The code and the color of the text inside, or of the icon element it stands for.
         private static readonly DependencyProperty CodeProperty = DependencyProperty.Register(
             "Code", typeof(object), typeof(CutIcon), new PropertyMetadata(null, Again));
@@ -286,7 +291,7 @@ namespace KillerFamily.Controls
             // The page can be mirrored, and the picture isn't. What an app turned around in code stays turned.
             bool page = FlowDirection == FlowDirection.RightToLeft, mirrored = Words()?.RenderTransform is ScaleTransform { ScaleX: < 0 };
             if (page) dc.PushTransform(new MatrixTransform(new Matrix(-1, 0, 0, 1, RenderSize.Width, 0)));
-            Draw(dc, name, new Rect(left, top, edge, edge), Body, OneColor ? InkNow() : null, mirrored, unit);
+            Draw(dc, name, new Rect(left, top, edge, edge), Body, OneColor ? InkNow() : null, mirrored, unit, !IsLight(GetValue(ThemeTextProperty)));
             if (page) dc.Pop();
             if (held < 1) dc.Pop();
             if (fades) dc.Pop();
@@ -302,7 +307,10 @@ namespace KillerFamily.Controls
 
         private void OnLayoutUpdated(object? sender, EventArgs e)
         {
-            if (_drawn.Unit > 0 && RenderSize.Width > 0 && !At().Equals(_drawn)) InvalidateVisual();
+            if (!(_drawn.Unit > 0) || !(RenderSize.Width > 0) || At() is var now && now.Equals(_drawn)) return;
+            // Asked for once for each place. In 98SE it draws nothing, and asking until it was drawn would never end.
+            _drawn = now;
+            InvalidateVisual();
         }
 
         /// <summary>How many of the screen's pixels one of its units is, with the screen's scaling and the app's own size. On Linux also
@@ -370,8 +378,10 @@ namespace KillerFamily.Controls
         /// <param name="body">The shape's color, or null for the usual one.</param>
         /// <param name="one">In a contrast theme the one color it has.</param>
         /// <param name="unit">How many pixels one unit of the drawing is. It is sharp when its place begins on a whole pixel.</param>
-        internal static bool Draw(DrawingContext dc, string name, Rect at, Brush? body = null, Brush? one = null, bool mirrored = false, double unit = 1)
+        /// <param name="silver">The outline of the dark themes. Unset, it goes by the theme.</param>
+        internal static bool Draw(DrawingContext dc, string name, Rect at, Brush? body = null, Brush? one = null, bool mirrored = false, double unit = 1, bool? silver = null)
         {
+            bool dark = silver ?? !IsLight(Application.Current?.TryFindResource("TextBrush"));
             int pixels = Math.Max(1, (int)Math.Round(at.Width * unit));
             if (Look(Find(name, name, arrows: true), mirrored, pixels) is not { } look) return false;
             double pixel = at.Width / pixels;
@@ -379,7 +389,8 @@ namespace KillerFamily.Controls
             if (one is not null) dc.DrawGeometry(one, null, look.Flat);
             else
             {
-                Pen Edges = look.Edges;
+                Pen Edges = dark ? look.Silver : look.Edges;
+                Brush Pale = dark ? Silver : White;
                 dc.DrawGeometry(null, Edges, look.Body);
                 dc.DrawGeometry(body ?? Dark, null, look.Body);
                 if (look.Light is not null) dc.DrawGeometry(Pale, null, look.Light);
@@ -419,13 +430,13 @@ namespace KillerFamily.Controls
             internal Geometry Body = null!, Flat = null!;
             internal Geometry? Light, Over, OverLight, Mark;
             internal Brush? MarkColor;
-            internal Pen Edges = null!;
+            internal Pen Edges = null!, Silver = null!;
         }
 
         // Each icon is fitted and read once for each size in pixels, and then the same for every place that shows it.
         private static readonly Dictionary<(string, bool, int), Shapes> Ready = new();
-        private static readonly Dictionary<int, Pen> Pens = new();
-        private static readonly Brush Dark = Solid(KillerIconShapes.BodyColor), Pale = Solid(KillerIconShapes.LightColor);
+        private static readonly Dictionary<int, (Pen White, Pen Silver)> Pens = new();
+        private static readonly Brush Dark = Solid(KillerIconShapes.BodyColor), White = Solid(KillerIconShapes.LightColor), Silver = Solid(KillerIconFit.SilverColor);
 
         private static Shapes? Look(string? name, bool mirrored, int pixels)
         {
@@ -449,8 +460,8 @@ namespace KillerFamily.Controls
             }
             var look = new Shapes { Body = Read(shape.Body)!, Light = Read(shape.Light), Over = Read(shape.Over), OverLight = Read(shape.OverLight), Mark = Read(shape.Mark) };
             if (look.Mark is not null) look.MarkColor = Solid(shape.MarkColor);
-            if (!Pens.TryGetValue(pixels, out Pen? pen)) Pens[pixels] = pen = Outline(fitted);
-            look.Edges = pen;
+            if (!Pens.TryGetValue(pixels, out var pens)) Pens[pixels] = pens = (Outline(fitted, KillerIconShapes.OutlineFrom, KillerIconShapes.OutlineTo), Outline(fitted, KillerIconFit.SilverFrom, KillerIconFit.SilverTo));
+            (look.Edges, look.Silver) = pens;
             look.Flat = Flat(look, name, Math.Max(1, Math.Round(pixels / KillerIconShapes.Box)));
             return Ready[(name, mirrored, pixels)] = look;
         }
@@ -492,9 +503,9 @@ namespace KillerFamily.Controls
             return brush;
         }
 
-        private static Pen Outline(KillerIconFit.Fitted icon)
+        private static Pen Outline(KillerIconFit.Fitted icon, string top, string foot)
         {
-            Color from = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineFrom), to = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineTo);
+            Color from = (Color)ColorConverter.ConvertFromString(top), to = (Color)ColorConverter.ConvertFromString(foot);
 #if NET48 || WINDOWS
             var brush = new LinearGradientBrush(from, to, new Point(0, icon.GradientFrom), new Point(0, icon.GradientTo)) { MappingMode = BrushMappingMode.Absolute };   // straight down
 #else

@@ -69,8 +69,6 @@ internal static class InkTheme
     // own dark color, the others in black or white, whichever reads better. 98SE has no stroke.
     private static void TabStroke(ResourceDictionary theme, bool classic)
     {
-        // A ring around the words leaves them their own color.
-        if (!classic && theme["PencilBrush"] is SolidColorBrush pencil) { theme["TabMarkerBrush"] = pencil; return; }
         if (classic || (theme["MarkerBrush"] ?? theme["HeadingMarkerBrush"] ?? theme["PrimaryBrush"]) is not SolidColorBrush stroke) return;
         theme["TabMarkerBrush"] = stroke;
     }
@@ -81,8 +79,9 @@ internal static class InkTheme
     {
         bool classic = theme["UseDialogCaption"] is true, high = SystemParameters.HighContrast;
         theme["PlainCaptions"] = classic && !high;
-        theme["TabMarkerTextBrush"] = classic || high || theme["PencilBrush"] is SolidColorBrush || theme["MarkerBrush"] is SolidColorBrush || theme["TabMarkerBrush"] is not SolidColorBrush stroke
+        theme["TabMarkerTextBrush"] = classic || high || theme["MarkerBrush"] is SolidColorBrush || theme["TabMarkerBrush"] is not SolidColorBrush stroke
             ? theme["TextBrush"]
+            : theme["WordmarkNameBrush"] is SolidColorBrush name ? name   // Exposure's strokes are dark, and everything on one has the letters of the app's name
             : ColorContrast.Contrast(Colors.Black, stroke.Color) >= ColorContrast.Contrast(Colors.White, stroke.Color) ? Brushes.Black : Brushes.White;
     }
 
