@@ -14,6 +14,6 @@
     <ProjectReference Include="..\..\Linux\KillerScan.Linux.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;WindowParts.cs" />
+    <Compile Include="Program.cs;WindowParts.cs;TabsSettle.cs" />
   </ItemGroup>
 </Project>

@@ -18,7 +18,7 @@ using MainWindow = KillerScan.Shell.MainWindow;
 // reading directions, and the window's parts that once differed from Windows (WindowParts.cs). No window shows on a desktop.
 // Run Linux/translate.py first. The test runs on Linux only, with a home folder of its own:
 //   dotnet run --project tests/LinuxWindowPlace/LinuxWindowPlace.csproj --artifacts-path <scratch>
-// With -- --parts it checks the parts alone.
+// With -- --parts it checks the parts alone, and with -- --tabs only that the tabs settle at every width (TabsSettle.cs).
 internal static class Program
 {
     private static int _failed;
@@ -33,7 +33,7 @@ internal static class Program
         if (Environment.GetEnvironmentVariable("KS_WINDOW_PLACE") is { } ready)
         {
             WindowParts.ManyFontsFolder = Path.Combine(ready, "fonts");
-            return Run(args.Contains("--parts"));
+            return Run(args.Contains("--parts"), args.Contains("--tabs"));
         }
         string home = Directory.CreateTempSubdirectory("ks-window-place").FullName;
         Environment.SetEnvironmentVariable("KS_WINDOW_PLACE", home);
@@ -67,7 +67,7 @@ internal static class Program
             Check($"{name} is drawn in the installed fixed-width font", faces[name].Name == "DejaVu Sans Mono", faces[name].Name);
     }
 
-    private static int Run(bool partsOnly)
+    private static int Run(bool partsOnly, bool tabsOnly)
     {
         // What Linux/Program.cs does before it opens the window. Demo mode reads no saved scans and looks for no update.
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
@@ -80,10 +80,12 @@ internal static class Program
             .With(new FontManagerOptions { DefaultFamilyName = "avares://KillerScan/Fonts/#Killer Sans UI" })
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
 
+        if (tabsOnly) { TabsSettle.Run(); return Result(); }
         CodeFontIsInstalled();
         AddressesShowWhole();
         WindowParts.Run();
         if (partsOnly) return Result();
+        TabsSettle.Run();
 
         Opens("saved on its screen", "200,100,1000,700,0", 200, 100);
         Opens("saved half off the side", "1400,100,1000,700,0", 1400, 100);
