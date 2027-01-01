@@ -162,6 +162,7 @@ namespace KillerScan.Controls
             {
                 bool isOpen = open != null && ReferenceEquals(tabs[i], open);
                 SetIsOpen(tabs[i], isOpen);
+                KillerFamily.Theming.PaneColors.Follow(tabs[i], isOpen);
                 SetAtTop(tabs[i], atTop && i == 0);
                 SetHasDivider(tabs[i], i > 0 && !ReferenceEquals(tabs[i - 1], open));
             }

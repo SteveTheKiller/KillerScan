@@ -127,6 +127,7 @@ namespace KillerFamily.Accessibility
                 return;
             }
             var d = new ResourceDictionary();
+            d["PaneResources"] = d["WindowResources"] = new ResourceDictionary();   // one set of colors for windows and panes
             void Brushes(Brush brush, params string[] keys)
             {
                 foreach (string key in keys) d[key] = brush;

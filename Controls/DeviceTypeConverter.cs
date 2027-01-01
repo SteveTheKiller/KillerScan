@@ -107,7 +107,7 @@ namespace KillerScan.Controls
         {
             TrustMark.Approved => Trusted,
             TrustMark.New => Unknown,
-            _ => Application.Current?.TryFindResource("MutedTextBrush") as Brush ?? Brushes.Gray
+            _ => KillerFamily.Theming.PaneColors.Find("MutedTextBrush") as Brush ?? Brushes.Gray
         };
 
         private static Brush Frozen(string hex)

@@ -186,19 +186,9 @@ namespace KillerScan.Controls
             FitHeading();
             FitCheckLabels();
             bool confirmation = CancelButton.Visibility == Visibility.Visible;
-            Brush brush;
-            if (confirmation)
-            {
-                var card = TryFindResource("BackgroundBrush") as SolidColorBrush;
-                bool light = card != null && card.Color.R * 0.299 + card.Color.G * 0.587 + card.Color.B * 0.114 > 140;
-                brush = new SolidColorBrush(light
-                    ? Color.FromRgb(176, 112, 0)
-                    : Color.FromRgb(255, 190, 80));
-            }
-            else
-            {
-                brush = TryFindResource("PrimaryBrush") as Brush ?? Brushes.Gray;
-            }
+            Brush brush = confirmation
+                ? KillerFamily.Theming.DangerButton.Notice(TryFindResource("BackgroundBrush"), TryFindResource("WarnBrush"), TryFindResource("UseDialogCaption") is true)
+                : TryFindResource("PrimaryBrush") as Brush ?? Brushes.Gray;
             NoticeGlyph.Text = confirmation ? "!" : "i";
             NoticeGlyph.Foreground = brush;
             NoticeRing.BorderBrush = brush;

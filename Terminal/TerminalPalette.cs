@@ -180,7 +180,7 @@ namespace KillerScan.Terminal
 
         private static Color Res(string key, Color fallback)
         {
-            if (Application.Current?.TryFindResource(key) is SolidColorBrush b) return b.Color;
+            if (KillerFamily.Theming.PaneColors.Find(key) is SolidColorBrush b) return b.Color;   // a terminal is a pane
             return fallback;
         }
 

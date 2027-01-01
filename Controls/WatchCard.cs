@@ -183,7 +183,7 @@ namespace KillerScan.Controls
         /// </summary>
         private static Brush StateColor(string key, Color fallback)
         {
-            if (Application.Current?.TryFindResource(key) is SolidColorBrush b)
+            if (KillerFamily.Theming.PaneColors.Find(key) is SolidColorBrush b)
                 return b;
             return Frozen(fallback);
         }

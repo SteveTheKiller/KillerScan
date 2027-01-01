@@ -9,6 +9,7 @@
                     xmlns:input="clr-namespace:KillerFamily.Controls"
                     xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theming="clr-namespace:KillerFamily.Theming"
                     xmlns:kui="clr-namespace:KillerScan.Controls"
                     xmlns:svc="clr-namespace:KillerScan.Services"
                     xmlns:snap="clr-namespace:KillerFamily.Windowing"
@@ -35,6 +36,7 @@
 
     <kl:TooltipTextConverter x:Key="TooltipTextConverter"/>
     <Style TargetType="ToolTip">
+        <Setter Property="theming:PaneColors.On" Value="Window"/>
         <Setter Property="kl:TooltipTextConverter.WrapContent" Value="True"/>
         <Setter Property="kl:CursorTooltipPlacement.Enabled" Value="True"/>
         <Setter Property="Background" Value="{DynamicResource MenuBackgroundBrush}"/>
@@ -1362,6 +1364,7 @@
     </Style>
 
     <Style TargetType="ContextMenu">
+        <Setter Property="theming:PaneColors.On" Value="Window"/>
         <!-- Display + Grayscale on the menu itself, as KillerPDF sets on every menu it builds. The window's ClearType is inherited into a menu otherwise, and a menu lives in a transparent popup where ClearType cannot render, so the labels are left to a fallback instead of asking for antialiasing. -->
         <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
         <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>

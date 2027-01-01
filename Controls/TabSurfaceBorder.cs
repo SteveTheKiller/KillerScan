@@ -42,6 +42,8 @@ namespace KillerScan.Controls
             CornerRadius r = CornerRadius;
             bool open = GetValue(PaperProperty) is true && !RetroBottomEdges && !RetroTopEdges && (r.TopLeft > 0 || r.TopRight > 0)
                         && r.BottomLeft <= 0 && r.BottomRight <= 0 && BorderThickness.Top > 0;
+            // It is a piece of what it joins. Its name belongs to the button it is the template of, so the button has the pane's colors.
+            KillerFamily.Theming.PaneColors.Follow(TemplatedParent ?? this, open && KillerFamily.Theming.PaneColors.IsPane(InkBrushKey));
             TabCut? cut = open ? CutTab.For(this, !FlareLeft, !FlareRight, level: true) : null;
             if (Nullable.Equals(cut, _cut)) return;
             _cut = cut;
@@ -996,7 +998,7 @@ namespace KillerScan.Controls
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
-            if (e.Property == CornerRadiusProperty || e.Property == BorderThicknessProperty || e.Property == FlareLeftProperty
+            if (e.Property == CornerRadiusProperty || e.Property == InkBrushKeyProperty || e.Property == BorderThicknessProperty || e.Property == FlareLeftProperty
                 || e.Property == FlareRightProperty || e.Property == RetroBottomEdgesProperty || e.Property == RetroTopEdgesProperty)
             {
                 UpdateFaceBleed();

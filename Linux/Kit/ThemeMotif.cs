@@ -132,8 +132,13 @@ public sealed class ThemeMotif : AvaloniaObject
     static ThemeMotif()
     {
         PaneEdge.InkedOn = e => GetPart(e) == MotifPart.None ? null : GetBaseBrush(e);
+        // A surface on a pane's brush has the pane's colors. Without a part it is no surface, and its brush says nothing.
+        static void KnowPane(Avalonia.Controls.Control e) =>
+            KillerFamily.Theming.PaneColors.Follow(e, GetPart(e) != MotifPart.None && KillerFamily.Theming.PaneColors.IsPane(GetBaseBrush(e)));
+        BaseBrushProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((e, _) => KnowPane(e));
         PartProperty.Changed.AddClassHandler<Avalonia.Controls.Control>((e, _) =>
         {
+            KnowPane(e);
             if (!States.TryGetValue(e, out var state)) Watch(e, state = States.GetOrCreateValue(e));
             Repaint(e, state);
         });

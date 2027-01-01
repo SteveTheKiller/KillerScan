@@ -3,6 +3,8 @@
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
+    <!-- Mourning in lavender with peach. The other colors are in Accents/Mourning. Each has a light window and a second color of
+         its own, and the values of its dark panes are in Panes/Mourning. -->
     <sys:Double x:Key="GrainOpacity">0.24</sys:Double>
     <sys:Double x:Key="IconShadowOpacity">0.9</sys:Double>
 
@@ -11,42 +13,41 @@
     <DropShadowEffect x:Key="TextStrokeSoft" Color="Black" BlurRadius="2" ShadowDepth="0.6" Direction="270" Opacity="0.45"/>
 
     <!-- Chrome the shared layer leaves to the app -->
-    <SolidColorBrush x:Key="TextFooter"          Color="#a9c6c3" po:Freeze="True"/>
-    <SolidColorBrush x:Key="MenuTextBrush"       Color="#d7d7cf" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TreeLineBrush"       Color="#756b79" po:Freeze="True"/>
-    <!-- A faint wash, NOT the base layer's SelectionBg - see the note in Sepulchre.xaml.
-         #44ffffff is what Blood, Greed and Cyanotic already use. -->
+    <SolidColorBrush x:Key="TextFooter" Color="#ede9f6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuTextBrush" Color="#f6f4fa" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TreeLineBrush" Color="#99ffb199" po:Freeze="True"/>
+    <!-- A faint wash, NOT the base layer's SelectionBg - see the note in Sepulchre.xaml. -->
     <SolidColorBrush x:Key="RowSelectedBrush"    Color="#44ffffff" po:Freeze="True"/>
     <SolidColorBrush x:Key="OutlinePressedBrush" Color="#44ffffff" po:Freeze="True"/>
-    <SolidColorBrush x:Key="RowAltBrush" Color="#18ffffff" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="RowAltBrush" Color="#16000000" po:Freeze="True"/>
 
     <!-- Resting accent edge: the accent at 40%, for a lip that reads as accent-colored
          without claiming to be the live thing. The active tab of the UNFOCUSED pane. -->
-    <SolidColorBrush x:Key="TabEdgeBrush"          Color="#66ffa9bd" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ScrollThumbBrush"      Color="#55ffa9bd" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#ffa9bd" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TabEdgeBrush" Color="#66ffddd2" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#ffb199" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#ffddd2" po:Freeze="True"/>
 
     <!-- Traffic light. Three FIXED colors on purpose: the status dot sits in the footer
          permanently, and using the accent made "all fine" mean whatever accent was picked. -->
-    <SolidColorBrush x:Key="OkBrush"   Color="#3fb950" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WarnBrush" Color="#d9a218" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#86fc90" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#ffdfa2" po:Freeze="True"/>
 
     <!-- Device-type label colors (bright, for dark panes) -->
-    <SolidColorBrush x:Key="TypeRouter"     Color="#F0A030" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeWindows"    Color="#60A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypePrinter"    Color="#D080A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSwitch"     Color="#C0C0C0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHypervisor" Color="#E06060" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeNas"        Color="#40C080" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeIot"        Color="#B060D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeServer"     Color="#E08050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeLinux"      Color="#D0C050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeDns"        Color="#50B0D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHa"         Color="#50D0A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMobile"     Color="#A0A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeCamera"     Color="#F0C060" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSmarttv"    Color="#E0A0E0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMedia"      Color="#70C0E0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#fed988" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#bedffe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#fecbd7" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#f2f2ed" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#fed3c8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#85f18c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#fecbf6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#fed1aa" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#edfbb0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#58ebfe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#27fdd9" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#d3d8fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#f4d833" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#eeccfe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#9be4fe" po:Freeze="True"/>
 
     <!-- Shortcut categories. One color per group, shared by the list headings and the
          keyboard map's keycap borders (KeyboardMapOverlay.cs). -->
@@ -59,62 +60,61 @@
     <SolidColorBrush x:Key="KsCatHelp"      Color="#39ff14" po:Freeze="True"/>
 
     <!-- The danger red - see Dark.xaml. -->
-    <SolidColorBrush x:Key="DangerRed"      Color="#ff8a8a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerRed" Color="#ffa4a3" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="#ffa9bd" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#ffddd2" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#ff86a2" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#ffddd2" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#e85e80" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#db9884" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="HeaderLineBrush" Color="#a0ffe6" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="HeaderLineBrush" Color="#ffb199" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#2b2730" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#211c2b" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="OutlineBtnBrush" Color="#ffb199" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="OutlineBtnBrush" Color="#ffddd2" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="InputHoverBrush" Color="#f9f871" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="InputHoverBrush" Color="#ffb199" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="BackgroundBrush" Color="#3b3642" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#69607c" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#34373e" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#46444c" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="PaneBrush" Color="#554c5d" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="PaneBrush" Color="#5f5c66" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="TableHeaderBrush" Color="#5c5364" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="TableHeaderBrush" Color="#524f58" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="CardBorderBrush" Color="#756b79" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#7e7494" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="PaneBorderBrush" Color="#756b79" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="PaneBorderBrush" Color="#9085a9" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="AppBorderBrush" Color="#756b79" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#9085a9" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="TextBrush" Color="#f4f4f0" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="TextBrush" Color="#ffffff" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="MutedTextBrush" Color="#d7d7cf" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#f3f0f8" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="ChromeTextBrush" Color="#fafaf6" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="ChromeTextBrush" Color="#ffffff" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="DimTextBrush" Color="#b4b6b1" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="DimTextBrush" Color="#eeebf4" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="RowHoverBrush" Color="#a75167" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#4d4954" po:Freeze="True"/>
 
-    <!-- Mourning's original peach, the first swatch of its palette, with dark text. -->
-    <LinearGradientBrush x:Key="SelectionBg" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#ffb199" Offset="0"/><GradientStop Color="#db9884" Offset="1"/></LinearGradientBrush>
+    <!-- The second color, with dark words. -->
+    <LinearGradientBrush x:Key="SelectionBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True"><GradientStop Color="#ffb199" Offset="0"/><GradientStop Color="#db9884" Offset="1"/></LinearGradientBrush>
 
-    <SolidColorBrush x:Key="SelectionFg" Color="#1E1F22" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="SelectionFg" Color="#211c2b" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="InputBorderBrush" Color="#756b79" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="SliderTrack" Color="#9086a4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#847a9a" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#2b2730" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#574e69" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="MenuBorderBrush" Color="#756b79" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="MenuBorderBrush" Color="#9389aa" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="MenuHoverBrush" Color="#b2556c" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="MenuHoverBrush" Color="#776991" po:Freeze="True"/>
 
-    <!-- Mourning's hover fill is already pink, so the shared accent-colored menu text
-         becomes pink-on-pink. Keep the pink highlight and use the theme's bright text
-         for the label, icon, gesture, and submenu arrow. -->
+    <!-- On the menu's hover fill the words, the icon and the arrow are white, and not the second color. -->
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#FFFFFF" po:Freeze="True"/>
 
     <CornerRadius x:Key="WindowCornerRadius" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">7</CornerRadius>
@@ -129,28 +129,34 @@
 
     <CornerRadius x:Key="AccentSwatchCornerRadius" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">9</CornerRadius>
 
-    <!-- Theme picker rows while hovered: the accent pink sits on a hover fill of nearly the same
-         pink, so the ring, dot and checked label were faint. White, as on Sepulchre. -->
+    <!-- The theme menu's rows under the pointer are white too, as in Sepulchre. -->
     <SolidColorBrush x:Key="RadioHoverFgBrush" Color="#ffffff" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 
-    <SolidColorBrush x:Key="TitleBarBrush" Color="#3b3642" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="TitleBarBrush" Color="#69607c" po:Freeze="True"/>
     <!-- Close X: DangerRed's red, which keeps 3:1 on this bar. -->
-    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#FF8A8A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#ffa4a3" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#ffffff" po:Freeze="True"/>
-    <SolidColorBrush x:Key="AccentLogo" Color="#ff6f91" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
+    <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#211c2b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentLogo" Color="#ffb199" po:Freeze="True"/>
     <sys:Double x:Key="WordmarkShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.45</sys:Double>
     <sys:Double x:Key="FlyoutShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.55</sys:Double>
     <SolidColorBrush x:Key="DialogTitleBarBrush" Color="Transparent" po:Freeze="True"/>
-    <SolidColorBrush x:Key="RadioAccent" Color="#FFFFA9BD" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioAccent" Color="#ffddd2" po:Freeze="True"/>
     <sys:Double x:Key="TitleWordmarkSize" xmlns:sys="clr-namespace:System;assembly=mscorlib">15</sys:Double>
     <sys:Double x:Key="BarShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.38</sys:Double>
     <sys:Double x:Key="TitleWordmarkBoldSize" xmlns:sys="clr-namespace:System;assembly=mscorlib">22.52</sys:Double>
     <sys:Double x:Key="TitleBarHeight" xmlns:sys="clr-namespace:System;assembly=mscorlib">29</sys:Double>
-    <SolidColorBrush x:Key="SelectionAccent" Color="#FFFFA9BD" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SelectionAccent" Color="#ffddd2" po:Freeze="True"/>
     <sys:Double x:Key="PaneShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.6</sys:Double>
-    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#FFA75167" po:Freeze="True"/>
-    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#FF3B3642" po:Freeze="True"/>
-    <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#FF756B79" po:Freeze="True"/>
-    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#FF554C5D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#4d4954" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#69607c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#66ffb199" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#5f5c66" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerBrush" Color="#ffb199" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerTextBrush" Color="#1c1922" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextFieldBrush" Color="#46444c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DropDownFieldBrush" Color="#46444c" po:Freeze="True"/>
+    <!-- The gray buttons and the headings of tables are light paper in the window's color. -->
+    <SolidColorBrush x:Key="SecondaryGrayBrush" Color="#aea3c3" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TableHeadPaperBrush" Color="#aea3c3" po:Freeze="True"/>
 </ResourceDictionary>

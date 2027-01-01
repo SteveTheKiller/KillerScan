@@ -141,6 +141,8 @@ public static class WpfExtensions
                 _set = true;
                 return;
             }
+            // Noted first, because a value that brings resources with it makes this ask again before it is done.
+            (_set, _put) = (true, value);
             element.SetValue(property, value);
             (_set, _put) = (true, covered ? value : element.GetValue(property));
         }

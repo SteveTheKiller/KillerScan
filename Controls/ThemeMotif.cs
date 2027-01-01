@@ -31,7 +31,17 @@ namespace KillerScan.Controls
             "Part", typeof(MotifPart), typeof(ThemeMotif), new PropertyMetadata(MotifPart.None, OnPartChanged));
 
         public static readonly DependencyProperty BaseBrushProperty = DependencyProperty.RegisterAttached(
-            "BaseBrush", typeof(string), typeof(ThemeMotif), new PropertyMetadata("BackgroundBrush", OnBaseBrushChanged));
+            "BaseBrush", typeof(string), typeof(ThemeMotif), new PropertyMetadata("BackgroundBrush", OnBaseBrushSet));
+
+        private static void OnBaseBrushSet(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            KnowPane(d);
+            OnBaseBrushChanged(d, e);
+        }
+
+        // A surface on a pane's brush has the pane's colors. Without a part it is no surface, and its brush says nothing.
+        private static void KnowPane(DependencyObject d) =>
+            KillerFamily.Theming.PaneColors.Follow(d, GetPart(d) != MotifPart.None && KillerFamily.Theming.PaneColors.IsPane(GetBaseBrush(d)));
 
         // A template trigger can flip BaseBrush with Part (the active document tab); repaint on the new base.
         private static void OnBaseBrushChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -289,6 +299,7 @@ namespace KillerScan.Controls
         // and menu ever built alive.
         private static void OnPartChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
+            KnowPane(d);
             if (d is not FrameworkElement element) return;
             PaneEdge.InkedOn ??= on => GetPart(on) == MotifPart.None ? null : GetMotifBrush(on) ?? GetBaseBrush(on);
             HookRelease();

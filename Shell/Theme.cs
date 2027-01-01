@@ -642,6 +642,10 @@ namespace KillerScan.Shell
             [(Accent.Red, "#8F5654"), (Accent.Orange, "#9D5113"), (Accent.Yellow, "#EDD14D"), (Accent.Green, "#507153"),
              (Accent.Teal, "#487074"), (Accent.Blue, "#4E6A8F"), (Accent.Purple, "#6E5F8C"), (Accent.Magenta, "#865772")];
 
+        private static readonly (Accent Accent, string Hex)[] MourningStripColors =
+            [(Accent.Red, "#D197A1"), (Accent.Orange, "#DBA682"), (Accent.Yellow, "#DBCD88"), (Accent.Green, "#9CB999"),
+             (Accent.Teal, "#99CEC2"), (Accent.Blue, "#9EC5E1"), (Accent.Purple, "#AEA3C3"), (Accent.Magenta, "#C89EC3")];
+
         private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Services.Theme.Light => LightStripColors,
@@ -650,6 +654,7 @@ namespace KillerScan.Shell
             Services.Theme.TrashPolka => TrashPolkaStripColors,
             Services.Theme.Exposure => ExposureStripColors,
             Services.Theme.Bruised => BruisedStripColors,
+            Services.Theme.Mourning => MourningStripColors,
             Services.Theme.Sepulchre => SepulchreStripColors,
             _ => DarkStripColors,
         };
@@ -680,9 +685,9 @@ namespace KillerScan.Shell
                 {
                     Source = new Uri($"/KillerScan;component/{path}", UriKind.Relative)
                 };
-                // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
-                // shaded as a selection is.
-                if (family == Services.Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush { Color: var own })
+                // Bruised selects in a cream that is the same in most of its colors, and Mourning in a second color. So there a pill
+                // shows the color itself, shaded as a selection is.
+                if ((family == Services.Theme.Bruised ? palette["SelectionAccent"] : family == Services.Theme.Mourning ? palette["TableHeadPaperBrush"] : null) is SolidColorBrush { Color: var own })
                 {
                     var shaded = new LinearGradientBrush { StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1) };
                     shaded.GradientStops.Add(new GradientStop(own, 0));

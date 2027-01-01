@@ -113,7 +113,7 @@ namespace KillerScan.Shell
             var drawing = new DrawingVisual();
             using (DrawingContext dc = drawing.RenderOpen())
             {
-                var background = TryFindResource("ScanContentPaneBrush") as Brush ?? Brushes.Black;
+                var background = KillerFamily.Theming.PaneColors.Find("ScanContentPaneBrush") as Brush ?? Brushes.Black;
                 dc.DrawRectangle(background, null, new Rect(0, 0, w, h));
                 dc.DrawRectangle(new VisualBrush(element)
                 {
