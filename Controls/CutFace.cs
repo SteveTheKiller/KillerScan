@@ -838,36 +838,175 @@ namespace KillerScan.Controls
             if (w <= 0 || h <= 0) return;
             if (Whole is not false) dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, w, h));
             if (Whole is true || !CutTab.Shows(Background)) return;
+            // Selected rows that touch are one piece, and this row draws its slice of it. Any other row is a piece of its own.
+            var (at, first, count) = Place();
             // Every other row has the tint, so each half of the list is picked on its own and no stripe has the ends of the one before it.
-            int at = Place(), half = at % 2;
-            var (start, end) = (Lefts[Pick(at / 2, Lefts.Length, half)], Rights[Pick(at / 2, Rights.Length, 2 + half)]);
+            int half = first % 2;
+            var (start, end) = (Lefts[Pick(first / 2, Lefts.Length, half)], Rights[Pick(first / 2, Rights.Length, 2 + half)]);
             double left = Inset.Left, right = Math.Max(left + 1, w + _past - Inset.Right), most = Math.Min(1, (right - left) / 40);
-            Geometry strip = CutTab.Shape(new Point(left + start.Top * most, 0), new Point(right - end.Top * most, 0), new Point(right - end.Foot * most, h), new Point(left + start.Foot * most, h));
+            double from = (at - first) / (double)count, to = (at - first + 1) / (double)count;
+            double In((double Top, double Foot) side, double down) => (side.Top + (side.Foot - side.Top) * down) * most;
+            Geometry strip = CutTab.Shape(new Point(left + In(start, from), 0), new Point(right - In(end, from), 0), new Point(right - In(end, to), h), new Point(left + In(start, to), h));
+            Brush? fill = Slice(Background, at - first, count);
 #if NET48 || WINDOWS
             // On whole pixels, or two rows on each other would show a seam. Linux puts its rows on whole pixels itself.
             dc.PushGuidelineSet(new GuidelineSet([], [0, h]));
-            dc.DrawGeometry(Background, null, strip);
+            dc.DrawGeometry(fill, null, strip);
             dc.Pop();
 #else
-            dc.DrawGeometry(Background, null, strip);
+            dc.DrawGeometry(fill, null, strip);
 #endif
         }
 
-        private int Place()
+        // The gradient of a whole piece, as it is on one of its rows.
+        private static Brush? Slice(Brush? fill, int row, int count)
         {
-            if (_row is { } told) return Math.Max(0, told);
+            if (count < 2 || fill is not LinearGradientBrush over) return fill;
+#if NET48 || WINDOWS
+            if (over.MappingMode != BrushMappingMode.RelativeToBoundingBox) return fill;
+            Point start = over.StartPoint, end = over.EndPoint;
+#else
+            if (over.StartPoint.Unit != Avalonia.RelativeUnit.Relative || over.EndPoint.Unit != Avalonia.RelativeUnit.Relative) return fill;
+            Point start = over.StartPoint.Point, end = over.EndPoint.Point;
+#endif
+            var part = new LinearGradientBrush { StartPoint = GradientPoint.At(start.X, start.Y * count - row), EndPoint = GradientPoint.At(end.X, end.Y * count - row), Opacity = over.Opacity };
+            foreach (GradientStop stop in over.GradientStops) part.GradientStops.Add(new GradientStop(stop.Color, stop.Offset));
+            return part;
+        }
+
+        // The row's place, and the place of the first of the selected rows it is one piece with and how many they are.
+        private (int At, int First, int Count) Place()
+        {
+            if (_row is { } told) return (Math.Max(0, told), Math.Max(0, told), 1);
             for (DependencyObject? at = TemplatedParent as DependencyObject ?? this; at is not null; at = VisualTreeHelper.GetParent(at))
             {
 #if !NO_TABLES
+                if (at is DataGridRow row)
+                {
 #if NET48 || WINDOWS
-                if (at is DataGridRow row) return Math.Max(0, row.GetIndex());
+                    int place = Math.Max(0, row.GetIndex());
 #else
-                if (at is DataGridRow row) return Math.Max(0, row.Index);
+                    int place = Math.Max(0, row.Index);
 #endif
+                    DependencyObject? up = VisualTreeHelper.GetParent(row);
+                    while (up is not null and not DataGrid) up = VisualTreeHelper.GetParent(up);
+                    return up is DataGrid table ? Joined(table, table.Items, table.SelectedItems, place, row.IsSelected) : (place, place, 1);
+                }
 #endif
-                if (at is FrameworkElement one && ItemsControl.ItemsControlFromItemContainer(one) is { } list) return Math.Max(0, list.ItemContainerGenerator.IndexFromContainer(one));
+                if (at is FrameworkElement one && ItemsControl.ItemsControlFromItemContainer(one) is { } list)
+                {
+                    int place = Math.Max(0, list.ItemContainerGenerator.IndexFromContainer(one));
+                    return list is ListBox box && one is ListBoxItem item ? Joined(box, box.Items, box.SelectedItems, place, item.IsSelected) : (place, place, 1);
+                }
             }
-            return 0;
+            return (0, 0, 1);
+        }
+
+        private SelectedRuns? _runs;
+        private (int At, int First, int Count) Joined(Control list, System.Collections.IEnumerable items, System.Collections.IList? selected, int at, bool on)
+        {
+            if (_runs is null)
+            {
+                _runs = SelectedRuns.Of(list);
+                _runs.Changed += InvalidateVisual;
+                Unloaded += Leave;
+            }
+            var (first, count) = on ? _runs.Around(items, selected, at) : (at, 1);
+            return (at, first, count);
+        }
+        private void Leave(object? sender, RoutedEventArgs e)
+        {
+            Unloaded -= Leave;
+            if (_runs is not null) _runs.Changed -= InvalidateVisual;
+            _runs = null;
+            Loaded += Back;
+        }
+        private void Back(object? sender, RoutedEventArgs e) { Loaded -= Back; InvalidateVisual(); }
+
+        /// <summary>Which rows of one list are selected next to each other, the ones out of view too. It is counted once after the selection or
+        /// the rows change, when a row asks, and every row on show is drawn again.</summary>
+        private sealed class SelectedRuns
+        {
+            private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, SelectedRuns> Lists = new();
+            private readonly System.Collections.Generic.List<(int First, int Count)> _runs = [];
+            private object? _items;
+            private bool _counted;
+            internal event Action? Changed;
+
+            internal static SelectedRuns Of(Control list)
+            {
+                if (Lists.TryGetValue(list, out var known)) return known;
+                var made = new SelectedRuns();
+                if (list is ListBox box) box.SelectionChanged += (_, _) => made.Recount();
+#if !NO_TABLES
+                if (list is DataGrid table) table.SelectionChanged += (_, _) => made.Recount();
+#endif
+                Lists.Add(list, made);
+                return made;
+            }
+
+            private void Recount() { _counted = false; Changed?.Invoke(); }
+            private void Moved(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => Recount();
+
+            internal (int First, int Count) Around(System.Collections.IEnumerable items, System.Collections.IList? selected, int at)
+            {
+                if (selected is not { Count: > 1 }) return (at, 1);
+                if (!ReferenceEquals(items, _items))
+                {
+                    if (_items is System.Collections.Specialized.INotifyCollectionChanged was) was.CollectionChanged -= Moved;
+                    if (items is System.Collections.Specialized.INotifyCollectionChanged now) now.CollectionChanged += Moved;
+                    (_items, _counted) = (items, false);
+                }
+                if (!_counted) Count(items, selected);
+                int low = 0, high = _runs.Count - 1;
+                while (low <= high)
+                {
+                    int middle = (low + high) / 2;
+                    var run = _runs[middle];
+                    if (at < run.First) high = middle - 1;
+                    else if (at >= run.First + run.Count) low = middle + 1;
+                    else return run;
+                }
+                return (at, 1);
+            }
+
+            private void Count(System.Collections.IEnumerable items, System.Collections.IList selected)
+            {
+                _runs.Clear();
+                _counted = true;
+                var on = new System.Collections.Generic.HashSet<object>(new Itself());
+                foreach (object? one in selected) if (one is not null) on.Add(one);
+                var heads = new System.Collections.Generic.HashSet<int>();   // the rows with a group's heading over them
+#if NET48 || WINDOWS
+                int next = 0;
+                void Under(System.Collections.IEnumerable groups)
+                {
+                    foreach (object one in groups)
+                        if (one is System.Windows.Data.CollectionViewGroup group)
+                        {
+                            heads.Add(next);
+                            if (group.IsBottomLevel) next += group.ItemCount; else Under(group.Items);
+                        }
+                }
+                if (items is ItemCollection { Groups: { } all }) Under(all);
+#endif
+                int at = 0, first = -1;
+                foreach (object? one in items)
+                {
+                    bool picked = one is not null && on.Contains(one);
+                    if (first >= 0 && (!picked || heads.Contains(at))) { _runs.Add((first, at - first)); first = -1; }
+                    if (picked && first < 0) first = at;
+                    at++;
+                }
+                if (first >= 0) _runs.Add((first, at - first));
+            }
+
+            // Two rows can say the same and still be two rows. Only text and numbers have nothing else to be told by.
+            private sealed class Itself : System.Collections.Generic.IEqualityComparer<object>
+            {
+                bool System.Collections.Generic.IEqualityComparer<object>.Equals(object? a, object? b) => ReferenceEquals(a, b) || (a is string or ValueType && a.Equals(b));
+                int System.Collections.Generic.IEqualityComparer<object>.GetHashCode(object of) => of is string or ValueType ? of.GetHashCode() : System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(of);
+            }
         }
 
         /// <summary>Keeps the headings over a list on its columns, whether its scroll bar is there or not. <paramref name="less"/> is what a row
