@@ -34,6 +34,8 @@
     <SolidColorBrush x:Key="SurfaceBrush"        Color="#333333" po:Freeze="True"/>
     <SolidColorBrush x:Key="PaneBrush"           Color="#3a3a3a" po:Freeze="True"/>
     <SolidColorBrush x:Key="TableHeaderBrush"    Color="#333333" po:Freeze="True"/>
+    <!-- The headings of tables alone: darker than the pane behind them, which has the gray buttons' color. -->
+    <SolidColorBrush x:Key="TableHeadPaperBrush" Color="#1a1a1a" po:Freeze="True"/>
     <SolidColorBrush x:Key="CardBorderBrush"     Color="#4a4a4a" po:Freeze="True"/>
     <SolidColorBrush x:Key="TreeLineBrush"       Color="#3d3d3d" po:Freeze="True"/>
     <SolidColorBrush x:Key="WarnBrush"           Color="#d9a218" po:Freeze="True"/>
