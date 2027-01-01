@@ -126,6 +126,8 @@ namespace KillerScan.Controls
             rows[to].Focus();
 #else
             rows[to].Focus(Avalonia.Input.NavigationMethod.Directional);
+            // The first time, the menu's own row around the list takes the keyboard for itself as soon as something in it has it.
+            if (!rows[to].IsFocused) rows[to].Focus(Avalonia.Input.NavigationMethod.Directional);
 #endif
             rows[to].BringIntoView();
         }

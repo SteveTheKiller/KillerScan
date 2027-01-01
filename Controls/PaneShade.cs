@@ -44,6 +44,12 @@ namespace KillerScan.Controls
             nameof(Corners), typeof(CornerRadius), typeof(PaneShade), new PropertyMetadata(new CornerRadius(0), OnChanged));
         public CornerRadius Corners { get => GetValue(CornersProperty) is CornerRadius corners ? corners : default; set => SetValue(CornersProperty, value); }
 
+        /// <summary>The strip with this page's tabs, for a strip that reaches past the page's side, such as one in the title bar over a side
+        /// panel. Its open tab belongs to this page also where it stands all beside it. Without it such a tab is a neighbor's.</summary>
+        public static readonly DependencyProperty TabsProperty = DependencyProperty.Register(
+            nameof(Tabs), typeof(UIElement), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
+        public UIElement? Tabs { get => GetValue(TabsProperty) as UIElement; set => SetValue(TabsProperty, value); }
+
         private static readonly DependencyProperty ShadowProperty = DependencyProperty.Register(
             "Shadow", typeof(object), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
 
@@ -208,7 +214,7 @@ namespace KillerScan.Controls
             double foot = level ? start.Y : start.X, away = level ? far.Y : far.X, length = level ? height : width, across = level ? width : height;
             double low = level ? Math.Min(start.X, end.X) : Math.Min(start.Y, end.Y), high = level ? Math.Max(start.X, end.X) : Math.Max(start.Y, end.Y);
             // A tab can stick out past the page's side, as long as it stands on the page too. One that is all beside it is a neighbor's.
-            if (high <= near || low >= across - near) return null;
+            if ((high <= near || low >= across - near) && !IsMine(tab)) return null;
             double edge = Math.Abs(foot) <= near && away < 0 ? 0 : Math.Abs(foot - length) <= near && away > length ? length : double.NaN;
             if (double.IsNaN(edge)) return null;
             // A strip that scrolls shows only a part of the tab, or nothing. The far side of a tab that shows whole keeps its shadow.
@@ -224,6 +230,13 @@ namespace KillerScan.Controls
             double? under = past || low < -0.5 || high > across + 0.5 ? Math.Max(0, edge == 0 ? foot : length - foot) : null;
             return new Stand(under,from, to, level ? new Point(start.X, edge) : new Point(edge, start.Y), level ? new Point(end.X, edge) : new Point(edge, end.Y),
                 Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve, face.Cut);
+        }
+
+        private bool IsMine(FrameworkElement tab)
+        {
+            if (Tabs is not { } strip) return false;
+            for (DependencyObject? part = tab; part is not null; part = VisualTreeHelper.GetParent(part)) if (ReferenceEquals(part, strip)) return true;
+            return false;
         }
 
         /// <summary>The stretch along the page's edge that everything the tab is in lets it show in.</summary>

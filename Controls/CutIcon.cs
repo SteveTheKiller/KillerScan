@@ -284,10 +284,18 @@ namespace KillerFamily.Controls
             top = (Math.Round(_drawn.Y + top * unit) - _drawn.Y) / unit;
 #endif
             bool fades = !OneColor && IsOff && !(Body is not null && GetToneStays(this)) && !FadedAlready();
-            if (fades) dc.PushOpacity(TryFindResource("OffOpacity") is double off && off < 1 ? off : 0.4);
+            if (fades) Fade(TryFindResource("OffOpacity") is double off && off < 1 ? off : 0.4);
             // An app can hold a glyph back, such as the sign for sync that is turned off.
             double held = Words()?.Opacity ?? 1;
-            if (held < 1) dc.PushOpacity(held);
+            if (held < 1) Fade(held);
+            void Fade(double share)
+            {
+#if NET48 || WINDOWS
+                dc.PushOpacity(share);
+#else
+                dc.PushOpacity(share, new Rect(left - 2, top - 2, edge + 4, edge + 4));   // a stroke can go a little past the icon
+#endif
+            }
             // The page can be mirrored, and the picture isn't. What an app turned around in code stays turned.
             bool page = FlowDirection == FlowDirection.RightToLeft, mirrored = Words()?.RenderTransform is ScaleTransform { ScaleX: < 0 };
             if (page) dc.PushTransform(new MatrixTransform(new Matrix(-1, 0, 0, 1, RenderSize.Width, 0)));

@@ -41,12 +41,15 @@ internal static class Animator
         // One without a length (animations switched off) is at its end before the next frame, as in WPF. Finish still comes later.
         if (line.Span <= TimeSpan.Zero && line.Delay <= TimeSpan.Zero && !line.AutoReverse && !line.RepeatBehavior.IsForever) slide.Show(line.End);
         else if (line.Start != null || replaced) slide.Show(from);
-        bool started = false;
+        bool started = false, begun = false;
         var delay = line.Delay;
         double runs = line.AutoReverse ? 2 : 1;
         var clock = System.Diagnostics.Stopwatch.StartNew();
         slide.Timer = new DispatcherTimer(TimeSpan.FromMilliseconds(16), DispatcherPriority.Normal, (_, _) =>
         {
+            // It starts with the first frame, as in WPF. The layout of what has just appeared comes before that and can take longer than a slide.
+            if (!begun && line.Span > TimeSpan.Zero) clock.Restart();
+            begun = true;
             double t = (clock.Elapsed - delay) / line.Span;
             if (t < 0) return;
             if (!started) { started = true; line.Started(); }

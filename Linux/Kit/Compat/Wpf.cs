@@ -616,6 +616,9 @@ public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposab
     /// <summary>WPF fades everything drawn under this as one picture. Avalonia's PushOpacity fades each stroke on its
     /// own, so overlaps build up; a mask makes it one layer.</summary>
     public void PushOpacity(double opacity) => _pushed.Push(PushLayer(dc, opacity));
+    /// <summary>The same for what is drawn inside of this area. Without a graphics card a layer without one costs as much as the whole window.</summary>
+    public void PushOpacity(double opacity, Rect around) =>
+        _pushed.Push(dc.PushOpacityMask(new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Avalonia.Media.Colors.Black, opacity), around));
     internal static Avalonia.Media.DrawingContext.PushedState PushLayer(Avalonia.Media.DrawingContext dc, double opacity) =>
         dc.PushOpacityMask(new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Avalonia.Media.Colors.Black, opacity), new Rect(-20000, -20000, 60000, 60000));
     public void DrawGlyphRun(IBrush brush, GlyphRun run) => dc.DrawGlyphRun(brush, run.Run);
