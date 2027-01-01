@@ -431,12 +431,13 @@ namespace KillerScan.Controls
         }
 
         /// <summary>The tab's four corners in its own units: the foot's start, the far corner over it, the far corner over the foot's
-        /// end, and the foot's end. Null for a tab that is not cut.</summary>
+        /// end, and the foot's end. Null for a tab that is not cut, and for one without a width, as when it is scrolled over a side panel.</summary>
         internal static Point[]? Corners(TabFace? face)
         {
             if (face?.Cut is not { } cut) return null;
             Vector along = face.End - face.Start, up = face.Far - face.Start;
             double tall = up.Length;
+            if (!(along.Length > 0) || !(tall > 0)) return null;
             along /= along.Length;
             up /= tall;
             return new[]

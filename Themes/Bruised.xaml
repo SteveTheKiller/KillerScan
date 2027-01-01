@@ -54,21 +54,21 @@
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#fce6d2" po:Freeze="True"/>
 
     <!-- Device-type label colors (bright, for dark panes) -->
-    <SolidColorBrush x:Key="TypeRouter"     Color="#F0A030" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeWindows"    Color="#60A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypePrinter"    Color="#D080A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSwitch"     Color="#C0C0C0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHypervisor" Color="#E83C50" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeNas"        Color="#40C080" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeIot"        Color="#B060D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeServer"     Color="#E08050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeLinux"      Color="#D0C050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeDns"        Color="#50B0D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHa"         Color="#50D0A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMobile"     Color="#A0A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeCamera"     Color="#F0C060" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSmarttv"    Color="#E0A0E0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMedia"      Color="#70C0E0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#fea607" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#81abfe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#f58fb3" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#ddd3c7" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#ff8a80" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#6ed48d" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#e985fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#fe8f4d" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#f4d04f" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#74c6e8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#81e5b1" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#bfb2fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#ffc776" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#ffbef3" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#94d8fc" po:Freeze="True"/>
 
     <!-- Shortcut categories - see Dark.xaml. -->
     <SolidColorBrush x:Key="KsCatFile"      Color="#00fff9" po:Freeze="True"/>

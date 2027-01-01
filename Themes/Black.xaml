@@ -59,21 +59,21 @@
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#00ff66" po:Freeze="True"/>
 
     <!-- Device-type label colors (bright, for dark panes) -->
-    <SolidColorBrush x:Key="TypeRouter"     Color="#F0A030" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeWindows"    Color="#60A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypePrinter"    Color="#D080A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSwitch"     Color="#C0C0C0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHypervisor" Color="#E06060" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeNas"        Color="#40C080" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeIot"        Color="#B060D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeServer"     Color="#E08050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeLinux"      Color="#D0C050" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeDns"        Color="#50B0D0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHa"         Color="#50D0A0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMobile"     Color="#A0A0F0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeCamera"     Color="#F0C060" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSmarttv"    Color="#E0A0E0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMedia"      Color="#70C0E0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#ffa101" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#50adff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#ff91bc" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#d8d8d8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#ff7170" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#01e98b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#ef6fff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#ff8d50" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#f1d900" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#04ceff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#01f7b4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#a9a4ff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#ffc433" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#feb7ff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#73dbff" po:Freeze="True"/>
 
     <!-- Shortcut categories - see Dark.xaml. Nav is lifted a shade here: pure #8c1eff on a
          true-black panel is too dark to read as a keycap border. -->

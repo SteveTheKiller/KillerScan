@@ -78,21 +78,21 @@
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#24231C" po:Freeze="True"/>
 
     <!-- Device-type label colors (darkened, for the light pane) -->
-    <SolidColorBrush x:Key="TypeRouter"     Color="#B06000" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeWindows"    Color="#1D5FB0" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypePrinter"    Color="#9C3F66" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSwitch"     Color="#5A5A5A" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHypervisor" Color="#B02A2A" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeNas"        Color="#157A45" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeIot"        Color="#6A2A9C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeServer"     Color="#B0481A" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeLinux"      Color="#7A6A10" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeDns"        Color="#1A6A8C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHa"         Color="#157A4F" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMobile"     Color="#4040A8" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeCamera"     Color="#9A6800" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSmarttv"    Color="#864A86" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMedia"      Color="#256A9C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#7b3f00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#003e80" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#671d41" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#4e4e4e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#750014" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#005d23" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#54006e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#702400" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#5a5100" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#00576e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#005e37" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#382e89" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#6c4b00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#6d386e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#00475f" po:Freeze="True"/>
 
     <!-- Shortcut categories - see Dark.xaml. Darkened for a light background: the neon set the
          dark themes use is unreadable as text on white. -->

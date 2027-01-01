@@ -11,21 +11,21 @@
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="OkBrush" Color="#6fe57b" po:Freeze="True"/>
     <SolidColorBrush x:Key="WarnBrush" Color="#fcc44a" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeRouter" Color="#fec42a" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeWindows" Color="#9cd6fe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypePrinter" Color="#fec0d7" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSwitch" Color="#cfcdc9" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHypervisor" Color="#fec0b4" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeNas" Color="#92ddc2" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeIot" Color="#dec9fe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeServer" Color="#fec491" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeLinux" Color="#c3d843" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeDns" Color="#a8f4fe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeHa" Color="#84fd9e" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMobile" Color="#bed0fe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeCamera" Color="#fff3b8" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeSmarttv" Color="#feb3fe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TypeMedia" Color="#23e3fd" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#fec81e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#a0d7fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#ffbed1" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#fdfdf6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#ffd2c4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#b9eaca" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#e3d0fd" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#fdc48a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#faf741" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#c1f7fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#47ffa4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#c2d0f1" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#fcefb4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#ffb8fe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#71e2ef" po:Freeze="True"/>
     <SolidColorBrush x:Key="DangerRed" Color="#ffa4a3" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryBrush" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#b2dffe" po:Freeze="True"/>

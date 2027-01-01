@@ -38,5 +38,20 @@
     <SolidColorBrush x:Key="HeadingMarkerBrush" Color="#0F4C23" po:Freeze="True"/>
     <SolidColorBrush x:Key="RadioAccent" Color="#46B855" po:Freeze="True"/>
     <SolidColorBrush x:Key="SelectionAccent" Color="#46B855" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#efb443" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#68b0ee" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#cd959f" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSwitch" Color="#cecbbc" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#f4806f" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#57c783" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#bd8ed9" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#d59b71" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeLinux" Color="#cbd06d" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#64bdcf" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#6ddaa6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#a8b4e3" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeCamera" Color="#f4d77b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#e9bddf" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#86cee1" po:Freeze="True"/>
     <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0C3A1B" Offset="0"/><GradientStop Color="#0B3519" Offset="1"/></LinearGradientBrush>
 </ResourceDictionary>
