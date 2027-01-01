@@ -345,6 +345,9 @@ namespace KillerScan.Services
                 var pane = CreateDictionary(theme, accent, pane: true, out _);
                 foreach (object key in pane.Keys)
                     if (pane[key] is Brush brush && window[key] is Brush same && !Alike(brush, same)) { inPane[key] = brush; back[key] = same; }
+                // White words on a pane's dark box need a fainter selection than dark words on the window's light one.
+                const string strength = "TextSelectionOpacity";
+                if (pane[strength] is double inBox && window[strength] is double around && inBox != around) { inPane[strength] = inBox; back[strength] = around; }
             }
             window["PaneResources"] = inPane;
             window["WindowResources"] = back;
