@@ -188,12 +188,9 @@ html[data-theme="light"] .page-title { text-shadow: none; }
    Its columns are in landing-paper.css. */
 #langMenu { max-width: calc(100vw - 16px); max-height: calc(100dvh - 80px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 /*90*/@media(min-width:766px){#langMenu{max-width:calc(100vw - 14px);max-height:calc(100dvh - 72px)}}/*09*/
-/* Rows read exactly like killertools.net: 14px text, a check after the active
-   name instead of an accent color, codes at 60%. */
+/* Rows read exactly like killertools.net: 14px text, codes at 60%. The language in use is a selected piece (landing-paper.css). */
 #langMenu .lang-item { font-size: 14px; }
 /*90*/@media(min-width:766px){#langMenu .lang-item{font-size:12.5px}}/*09*/
-#langMenu .lang-item[aria-pressed="true"] { color: var(--text); font-weight: inherit; }
-#langMenu .lang-item[aria-pressed="true"] .lang-name::after { content: " \2713"; }
 
 /* ---- App body: content + right-hand sidebar ---- */
 /* Chrome-toned shell: the gutter around the rounded content pane reads as grained chrome, like the app windows and killertools.net */

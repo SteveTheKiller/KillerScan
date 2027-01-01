@@ -177,14 +177,19 @@ html[data-theme="light"] :is(#paper, .swatch, .acc, .acc-toggle, .lang-toggle, .
 @media (min-width: 766px) { .lang-menu, .acc-pop { top: calc(100% + 8px) /*=keep*/; } } /* level with the theme menu */
 /* The 30 languages stand in three columns of 10, read down each column. On a narrow page the menu opens from the bar's end
    instead of its button and the columns move closer together, then the codes go, and where three columns still don't fit
-   there are two of 15 with a line between them. The widths are those of the longest names with the check mark behind them. */
+   there are two of 15 with a line between them. The widths are those of the longest names. The language in use is a selected
+   piece, whose color lies with the other rows' pieces below. */
 #langMenu:not([hidden]) { display: grid; grid-template-rows: repeat(10, auto); grid-auto-flow: column; grid-auto-columns: max-content; width: max-content; column-gap: 17px; padding: 7px; }
 /*90*/@media(min-width:766px){#langMenu:not([hidden]){column-gap:15px;padding:6px}}/*09*/
-#langMenu .lang-item { padding: 7px 8px; }
+/* One face on every page, or the names would move where a page in Hindi or Thai has another. */
+#langMenu .lang-item { padding: 7px 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Nirmala UI', 'Leelawadee UI', sans-serif; }
 /*90*/@media(min-width:766px){#langMenu .lang-item{padding:6px 7px}}/*09*/
 #langMenu .lang-name { flex: 1; padding-inline-end: 8px; }
 /*90*/@media(min-width:766px){#langMenu .lang-name{padding-inline-end:7px}}/*09*/
 #langMenu .lang-code { padding: 0; }
+#langMenu .lang-item[aria-pressed="true"] { color: var(--sel-text); font-weight: inherit; text-shadow: none; }
+#langMenu .lang-item[aria-pressed="true"] .lang-code { opacity: .85; }
+@media (forced-colors: active) { #langMenu .lang-item[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 @media (max-width: 620px) {
   .lang-switch { position: static; }
   #langMenu:not([hidden]) { inset-inline: auto 6px; top: calc(100% - 2px); max-width: calc(100vw - 12px); column-gap: 5px; padding: 5px; }
@@ -389,12 +394,15 @@ html[data-theme="light"] :is(#paper, .swatch, .acc)[aria-pressed="true"] { --rin
     :is(#paper, .lang-item, .tb-more-menu > a, .tb-nav a, .outline a, .docs-nav a) {
       position: relative; isolation: isolate; border-radius: 0;
       &:is(:hover, :focus-visible) { background: none; }
-      &:is(:hover, :focus-visible)::before {
+      &:is(:hover, :focus-visible, [aria-pressed="true"])::before {
         content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--text) 18%, transparent);
         clip-path: polygon(0 2px, calc(100% - 2px) 0, 100% calc(100% - 2px), 2px 100%); }
-      &:nth-child(3n + 2):is(:hover, :focus-visible)::before { clip-path: polygon(2px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 1px)); }
-      &:nth-child(3n):is(:hover, :focus-visible)::before { clip-path: polygon(0 0, calc(100% - 1px) 2px, 100% 100%, 2px calc(100% - 2px)); }
+      &:nth-child(3n + 2):is(:hover, :focus-visible, [aria-pressed="true"])::before { clip-path: polygon(2px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 1px)); }
+      &:nth-child(3n):is(:hover, :focus-visible, [aria-pressed="true"])::before { clip-path: polygon(0 0, calc(100% - 1px) 2px, 100% 100%, 2px calc(100% - 2px)); }
     }
+    /* The language in use. */
+    #langMenu .lang-item[aria-pressed="true"]::before { background: var(--sel-fill); }
+    #langMenu .lang-item[aria-pressed="true"]:is(:hover, :focus-visible)::before { background: var(--sel-hover); }
 
     /* A closed tab under the pointer is a loose piece that rises, as in the apps (Controls/CutTab.cs in KillerUI). It touches
        neither the page nor the open tab beside it. The open tab is drawn by landing-ink.js. */

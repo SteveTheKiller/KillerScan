@@ -62,6 +62,8 @@
   var menu = document.getElementById('langMenu'), button = document.getElementById('langToggle');
   if (!menu || !button) return;
   function rows() { return [].slice.call(menu.querySelectorAll('.lang-item')); }
+  /* Each name is in its own language, for a screen reader and so that the page's language doesn't change how wide it is. */
+  rows().forEach(function (row) { var own = row.dataset.lang; row.lang = own === 'zh' ? 'zh-Hant' : own === 'zh-cn' ? 'zh-Hans' : own; });
   function plain(e) { return !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey; }
   button.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowDown' || !plain(e)) return;
