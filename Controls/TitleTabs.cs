@@ -270,14 +270,67 @@ namespace KillerFamily.Windowing
             for (int i = 0; i < turned.Length; i++) turned[i] = names[turned.Length - 1 - i];
             LeaningTab[] row = Row(-to, -from, -right, names.Count - 1 - open, turned, out fits);
             Array.Reverse(row);
-            foreach (LeaningTab tab in row)
+            foreach (LeaningTab tab in row) Turn(tab);
+            return row;
+        }
+
+        private static void Turn(LeaningTab tab)
+        {
+            (tab.Start, tab.End) = (Mirror(tab.End), Mirror(tab.Start));
+            (tab.NameFrom, tab.NameTo) = (-tab.NameTo, -tab.NameFrom);
+            tab.Left = -tab.Left - tab.Width;
+            tab.Middle = -tab.Middle;
+        }
+
+        /// <summary>
+        /// The same for a row that scrolls and whose tabs keep their widths: each one leans by where it is at the moment. Ask again on every step
+        /// of the scrolling. A tab that isn't over the panel comes back as null and is upright, in its own place. One that is all the way
+        /// before the page has a width of 0, and the app hides it. NameFrom and NameTo never cross, but can be too close for anything.
+        /// </summary>
+        /// <param name="start">Where the first tab begins now, scrolled as it is. That can be far before the row.</param>
+        /// <param name="widths">Each tab's own width.</param>
+        /// <param name="pageFrom">Where the page begins, or negative infinity without a panel there.</param>
+        /// <param name="pageTo">Where the page ends, or infinity without a panel there. What a scrolled row has past its end doesn't lean.</param>
+        public static LeaningTab?[] LeanInPlace(double start, IReadOnlyList<double> widths, double pageFrom, double pageTo, int open)
+        {
+            int count = widths.Count;
+            var row = new LeaningTab?[count];
+            if (!(pageTo > pageFrom)) return row;
+            double end = start;
+            for (int i = 0; i < count; i++) end += widths[i];
+            bool turned = !(start < pageFrom);
+            if (turned && !(end > pageTo)) return row;
+            double at = turned ? -end : start, page = turned ? -pageTo : pageFrom;
+            for (int place = 0; place < count && at < page; place++)
             {
-                (tab.Start, tab.End) = (Mirror(tab.End), Mirror(tab.Start));
-                (tab.NameFrom, tab.NameTo) = (-tab.NameTo, -tab.NameFrom);
-                tab.Left = -tab.Left - tab.Width;
-                tab.Middle = -tab.Middle;
+                int i = turned ? count - 1 - place : place;
+                double next = at + widths[i];
+                LeaningTab tab = row[i] = OverPanel(at, next, page, place, i == open);
+                if (turned) Turn(tab);
+                at = next;
             }
             return row;
+        }
+
+        // Its foot is at the page's edge and its top where the lean has it. The side it shares with the next tab is upright, as that one is, until
+        // it gets to the page's edge itself. The last of a tab is so narrow that its slant goes with it, or the next one would begin with a jump.
+        private static LeaningTab OverPanel(double at, double next, double page, int place, bool open)
+        {
+            double foot = Math.Min(page, next), room = Math.Max(0, next - page), slant = Math.Min(Math.Min((1 - LeanTops) * (page - at), LeanMost), room / 2);
+            double amount = Math.Min(1, slant / LeanWhole);
+            if (!(room > 0)) { foot = next = page; }
+            var cut = Cuts[place % Cuts.Length];
+            double wider = open ? slant + cut.Slant * amount : slant, part = open ? Part(slant, LeanTrimFrom) : 0;
+            double trim = Mix(1, LeanTrim + cut.Trim, part) / LeanTall, x = foot - wider * (1 - trim);
+            var begin = open ? new[] { (foot, 1.0), (x, trim), (Mix(foot - wider, x + LeanTrimAlong + cut.TrimAlong, part), 0.0) } : new[] { (foot, 1.0), (foot - wider, 0.0) };
+            var end = open ? new[] { (next, 1.0), (next, 0.5), (next, 0.0) } : new[] { (next, 1.0), (next, 0.0) };
+            double clear = open ? LeanStroke : LeanClear, from = Farthest(begin, 1) + clear, to = next - clear;
+            if (to < from || !(room > 0)) from = to = room > 0 ? (from + to) / 2 : page;
+            return new LeaningTab
+            {
+                Left = foot - slant / 2, Width = next - foot + slant / 2, Start = begin, End = end, Open = open, Amount = amount,
+                NameFrom = from, NameTo = to, Middle = (Farthest(begin, 1, NamesMiddle) + next) / 2,
+            };
         }
 
         private static (double X, double Y)[] Mirror(IReadOnlyList<(double X, double Y)> edge)

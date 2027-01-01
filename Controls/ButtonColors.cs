@@ -21,7 +21,7 @@ internal static class InkTheme
         Give("OutlineFillBrush", theme[theme["MarkerBrush"] is SolidColorBrush ? "MarkerBrush" : "OutlineBtnBrush"]);   // a fill in the outline's own color
         Give("AccentPressTintBrush", new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
         bool ink = theme["MarkerBrush"] is SolidColorBrush;
-        // Trash Polka's buttons show its artwork inside a thin line. Exposure has artwork too, and solid buttons.
+        // Trash Polka's gray buttons show its artwork inside a thin line. Exposure has artwork too, and solid buttons.
         theme["OutlinedButtons"] = theme["ThemeMotif"] is true && theme["FilmMotif"] is not true;
         // The strokes behind headings. A theme can have those without writing its accents in ink, as Trash Polka does.
         if (ink) Give("HeadingMarkerBrush", theme["MarkerBrush"]);
@@ -103,26 +103,15 @@ internal static class InkTheme
         theme["HeadingMarkerTextBrush"] = new SolidColorBrush(ColorContrast.Contrast(bone, stroke.Color) >= 3 ? bone : charcoal);
     }
 
-    // The main button has the selection's color and its gradient, with no edge. Trash Polka's buttons show their artwork, so there
-    // it is OutlineButton: see through with an outline in the accent, and it fills with that color under the pointer.
+    // The main button has the selection's color and its gradient, with no edge and no artwork.
     private static void MainButton(ResourceDictionary theme, bool classic)
     {
-        bool artwork = theme["OutlinedButtons"] is true;
         // The outline button fills with that color under the pointer too. Minimize and maximize keep the accent.
         theme["CaptionHoverTextBrush"] = theme["OutlineHoverTextBrush"];
         if (!classic)
         {
             theme["OutlineHoverBrush"] = theme["SelectionBg"];
             theme["OutlineHoverTextBrush"] = theme["SelectionFg"];
-        }
-        if (artwork)
-        {
-            theme["PrimaryButtonFaceBrush"] = Brushes.Transparent;
-            theme["PrimaryButtonTextBrush"] = theme["OutlineTextBrush"];
-            theme["PrimaryButtonHoverTintBrush"] = theme["SelectionBg"];
-        }
-        else if (!classic)
-        {
             theme["PrimaryButtonFaceBrush"] = theme["SelectionBg"];
             theme["PrimaryButtonTextBrush"] = theme["SelectionFg"];
         }
@@ -132,9 +121,9 @@ internal static class InkTheme
             theme["ToggleOnTextBrush"] = theme["SelectionFg"];
             theme["ToggleOnHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryFillBrush", "ToggleOnTextBrush");
         }
-        theme["PrimaryButtonEdgeBrush"] = artwork ? theme["OutlineRestBrush"] : Brushes.Transparent;
-        theme["PrimaryButtonPressTintBrush"] = theme[artwork ? "OutlinePressedFillBrush" : "AccentPressTintBrush"];
-        theme["PrimaryButtonHoverTextBrush"] = theme[artwork ? "SelectionFg" : "PrimaryButtonTextBrush"];
+        theme["PrimaryButtonEdgeBrush"] = Brushes.Transparent;
+        theme["PrimaryButtonPressTintBrush"] = theme["AccentPressTintBrush"];
+        theme["PrimaryButtonHoverTextBrush"] = theme["PrimaryButtonTextBrush"];
     }
 
     private static void Ink(ResourceDictionary theme)
@@ -431,15 +420,12 @@ internal static class CutButtons
         // A button an app draws itself keeps the theme's words under the pointer, so its fill stops where they can still be read.
         Color plain = ColorContrast.Clear(gray, up, text, new[] { (gray, HardlyTold) });
 
-        // The outline button's fill, pressed: a darker shade of it that is told and whose words can be read. Trash Polka's main
-        // button is one of those.
+        // The outline button's fill, pressed: a darker shade of it that is told and whose words can be read.
         if (theme["SelectionFg"] is SolidColorBrush { Color: var picked })
         {
             // One without a face at rest stands right on the window or a pane.
             var around = main.Append(ColorContrast.Middle(theme["SecondaryFaceBrush"])).Append(on).Select(c => (c, Told)).ToArray();
-            theme["OutlinePressedFillBrush"] = Frozen(ColorContrast.Clear(on, ColorContrast.Lightness(on) * 0.72, picked, around));
-            if (artwork) Same("PrimaryButtonPressTintBrush", "OutlinePressedFillBrush");
-        }
+            theme["OutlinePressedFillBrush"] = Frozen(ColorContrast.Clear(on, ColorContrast.Lightness(on) * 0.72, picked, around));        }
         Same("TitleNameTextBrush", "TextBrush");
         Same("TitleHoverTextBrush", "QuietHoverTextBrush");
         Same("TitlePressedTextBrush", "ChipPressedTextBrush");
@@ -447,8 +433,17 @@ internal static class CutButtons
         // What is on: lighter under the pointer, darker pressed.
         theme["OnHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "SelectionBg", "SelectionFg", Told);
         theme["OnPressTintBrush"] = ColorContrast.PressTint(theme, "SelectionBg", "SelectionFg", theme["OnHoverTintBrush"], Told);
-        // Trash Polka's buttons show their artwork inside their thin line, and fill under the pointer.
-        if (artwork) { theme["SecondaryPressedFaceBrush"] = theme["IconButtonPressedFaceBrush"] = theme["QuietPressedFaceBrush"]; return; }
+        theme["PrimaryButtonHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", Glance, true);
+        theme["PrimaryButtonPressTintBrush"] = ColorContrast.PressTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", theme["PrimaryButtonHoverTintBrush"], Told);
+        // Trash Polka's gray buttons show their artwork inside their thin line, and fill under the pointer. At rest the outline button
+        // is one of them, see-through over the same artwork.
+        if (artwork)
+        {
+            theme["SecondaryPressedFaceBrush"] = theme["IconButtonPressedFaceBrush"] = theme["QuietPressedFaceBrush"];
+            Same("OutlineRestBrush", "SecondaryEdgeBrush");
+            Same("OutlineTextBrush", "SecondaryTextBrush");
+            return;
+        }
         theme["ChipHoverBrush"] = theme["ChipHoverFaceBrush"] = theme["ButtonHoverFaceBrush"] = Frozen(plain);
         theme["IconButtonFaceBrush"] = theme["IconButtonEdgeBrush"] = theme["IconButtonHoverEdgeBrush"] = Brushes.Transparent;
         Same("IconButtonHoverFaceBrush", "ToolHoverFaceBrush");
@@ -457,8 +452,6 @@ internal static class CutButtons
         Same("OutlineFaceBrush", "SecondaryFaceBrush");
         Same("OutlineTextBrush", "SecondaryTextBrush");
         theme["OutlineRestBrush"] = Brushes.Transparent;
-        theme["PrimaryButtonHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", Glance, true);
-        theme["PrimaryButtonPressTintBrush"] = ColorContrast.PressTint(theme, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", theme["PrimaryButtonHoverTintBrush"], Told);
 
         Color Wash(string key) => theme[key] is SolidColorBrush { Color.A: 255 } wash ? wash.Color : theme["SurfaceHoverBrush"] is SolidColorBrush own ? own.Color : under[0];
     }
@@ -495,7 +488,7 @@ internal static class DangerButton
     private static readonly string[] Painted =
     {
         "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush", "PrimaryButtonHoverTextBrush", "PrimaryButtonHoverTintBrush",
-        "PrimaryButtonPressTintBrush", "PrimaryButtonEdgeBrush", "OutlineTextBrush", "OutlineHoverTextBrush",
+        "PrimaryButtonPressTintBrush", "OutlineTextBrush", "OutlineHoverTextBrush",
     };
 
     /// <summary>Run on a theme once its accent button is in place.</summary>
@@ -563,9 +556,7 @@ internal static class DangerButton
             Take("PrimaryButtonTextBrush", button.TryFindResource("DangerFillTextBrush"));
             Take("PrimaryButtonHoverTextBrush", button.TryFindResource("DangerFillTextBrush"));
             Take("PrimaryButtonHoverTintBrush", button.TryFindResource("DangerHoverTintBrush"));
-            Take("PrimaryButtonPressTintBrush", button.TryFindResource("DangerPressTintBrush"));
-            Take("PrimaryButtonEdgeBrush", Brushes.Transparent);   // Trash Polka's main button is an outline in the accent
-            return;
+            Take("PrimaryButtonPressTintBrush", button.TryFindResource("DangerPressTintBrush"));            return;
         }
         Take("OutlineTextBrush", button.TryFindResource("DangerRed"));
         Take("OutlineHoverTextBrush", button.TryFindResource("DangerRed"));

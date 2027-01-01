@@ -94,21 +94,14 @@
                          PrimaryHoverBrush swap was invisible whenever a palette left hover ==
                          primary (which most did) - no per-palette hover brushes to sync now. -->
                     <Grid x:Name="root" Tag="{DynamicResource UseDialogCaption}">
-                    <!-- Trash Polka: the window's darker polka under a see-through face, as on OutlineButton. ThemeMotif
-                         leaves it unpainted (empty) on every other theme. -->
                     <!-- CutFace (CutFace.cs) is a Border that the theme draws as a piece of paper cut by hand, in every state the
                          same piece. Lifted raises the whole button by a pixel. 98SE and a contrast theme draw a plain Border. -->
-                    <kui:CutFace x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
-                            kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="BackgroundBrush"/>
                     <kui:CutFace x:Name="border" Background="{TemplateBinding Background}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             BorderBrush="{DynamicResource ButtonEdgeBrush}" BorderThickness="0">
                         <Grid>
                             <!-- A cut button has the tint on the piece itself (Tint), so the paper's edge below has it too. -->
                             <kui:CutFace x:Name="tint" IsHitTestVisible="False" CutFill="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Background="Transparent"/>
-                            <!-- Nothing but on Trash Polka, whose main button is an outline in the accent. -->
-                            <kui:CutFace x:Name="edge" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                    BorderBrush="{DynamicResource PrimaryButtonEdgeBrush}" BorderThickness="1"/>
                             <Border x:Name="room">
                             <ContentPresenter x:Name="label" Margin="{TemplateBinding Padding}"
                                               HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -201,7 +194,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
         <!-- At rest it has the gray button's quiet fill and words and no outline, and it fills with the accent under the
-             pointer. Trash Polka's is see-through with its thin line, and 98SE's a raised gray one. All three keys come
+             pointer. Trash Polka's has its gray button's artwork and thin line, and 98SE's is a raised gray one. All three keys come
              from the theme (MarkerStroke.cs, CutButtons), so an app's own copy of this look follows. -->
         <Setter Property="Background" Value="{DynamicResource OutlineFaceBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource OutlineTextBrush}"/>
@@ -215,12 +208,12 @@
                 <ControlTemplate TargetType="Button">
                     <Grid>
                     <kui:CutFace x:Name="borderRing" IsHitTestVisible="False" NoLine="True" CornerRadius="{Binding CornerRadius, ElementName=border}" BorderThickness="{Binding BorderThickness, ElementName=border}" BorderBrush="{Binding Background, ElementName=border}" Margin="{Binding Margin, ElementName=border}" Visibility="{Binding Visibility, ElementName=border}" Opacity="{Binding Opacity, ElementName=border}"/>
-                    <!-- Trash Polka: the default button's face is the window's own darker polka on the black
-                         base, under the see-through face, so the accent outline frames the ink and hover fills
-                         over it. ThemeMotif leaves it unpainted (empty) on every other theme. BareButton hides it. -->
+                    <!-- Trash Polka: the gray button's lighter polka, under the see-through face, so the gray outline
+                         frames the ink and hover fills over it. ThemeMotif leaves it unpainted (empty) on every other
+                         theme. BareButton hides it. -->
                     <kui:CutFace x:Name="ink" IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                             Visibility="{DynamicResource OutlineInkVisibility}"
-                            kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="BackgroundBrush"/>
+                            kui:ThemeMotif.Part="Chrome" kui:ThemeMotif.BaseBrush="ChipFaceBrush"/>
                     <kui:CutFace x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource ControlCornerRadius}" Padding="{TemplateBinding Padding}">
@@ -3194,8 +3187,8 @@
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                         </Trigger>
                         <!-- SelectionBg + SelectionFg, the SAME pair the places/bookmarks rows
-                             use - the tree used RowSelectedBrush, which on Delirium, Sepulchre,
-                             Malaise, Decay and Ectoplasm is a gray wash while the bookmarks
+                             use - the tree used RowSelectedBrush, which on Delirium, Sepulchre
+                             and Decay is a gray wash while the bookmarks
                              below glow the accent, and the mismatch read as a bug - the tree
                              should light the accent too. One selection treatment
                              everywhere; the trees' item templates must NOT pin their own
