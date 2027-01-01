@@ -118,6 +118,28 @@ html [data-marker][data-marker] .kbd { color: inherit; }
 .about-brand:has(> [src*="killershot-whole-"]) { --fit: 4.91; }
 .about-brand:has(> [src*="killerpdf-whole-"]) { --fit: 4.4; }
 :is(#paper, .about-brand) > .wm-logo[src*="-whole-"] { height: calc(var(--wm) * 1.295); margin: calc(var(--wm) * -.1463) 0 calc(var(--wm) * -.1489); filter: none; }
+/* ---- Three drips from the top of the home page's pane ---- */
+/* The drips of the icons (line 45, ball 92, bend 17.7), flat and behind everything, in the free strip left of the content.
+   They are backgrounds, so there is nothing to click or to read out, and they scroll away with the page. */
+html { --drips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 444 1400'%3E%3Cg fill='none' stroke='%23DC1E1E' stroke-width='45' stroke-linejoin='round'%3E%3Cpath d='M66 -60V740C66 755 60 758 54 772L48.3 800M222 -60V1330M396 -60V410C396 425 390 428 384 442L378.3 470'/%3E%3C/g%3E%3Cg fill='%23DC1E1E'%3E%3Ccircle cx='48.3' cy='800' r='46'/%3E%3Ccircle cx='222' cy='1330' r='46'/%3E%3Ccircle cx='378.3' cy='470' r='46'/%3E%3C/g%3E%3C/svg%3E"); }
+/* From 1260px the strip holds them at 100px, in its middle: the content is 1062px wide and has 25px of its own space at the
+   sides. Narrower windows have the small ones at the edge. */
+@media (min-width: 561px) {
+  body[data-tabs="home"] .content-scroll { position: relative; }
+  body[data-tabs="home"] .content-scroll::before { content: ""; position: absolute; z-index: -1; top: 0; left: 7px /*=keep*/; width: 40px /*=keep*/; aspect-ratio: 444 / 1400; background: var(--drips) no-repeat 0 0 / 100% auto; pointer-events: none; }
+}
+@media (min-width: 1260px) { body[data-tabs="home"] .content-scroll::before { left: calc((100% - 1062px) / 4 + 12.5px - 50px) /*=keep*/; width: 100px /*=keep*/; } }
+/* On a phone they stand left of the logo. The row gives the space on both sides of the logo to two empty boxes, and the left
+   one holds the drips as large as they fit: it reaches from the top of the pane, 26px above the row, to just over the
+   tagline, and at most 126px, which makes them 40px wide. The boxes take no height of their own. */
+@media (min-width: 360px) and (max-width: 560px) {
+  body[data-tabs="home"] .hero2 .hero-lockup { gap: 0; direction: ltr; }
+  body[data-tabs="home"] .hero2 .hero-lockup::before,
+  body[data-tabs="home"] .hero2 .hero-lockup::after { content: ""; flex: 1 1 0; align-self: stretch; min-width: 0; max-height: 126px; margin: -26px -9px -24px; pointer-events: none; }
+  body[data-tabs="home"] .hero2 .hero-lockup::before { position: relative; z-index: -1; margin-right: 0; background: var(--drips) no-repeat 0 0 / contain; }
+  body[data-tabs="home"] .hero2 .hero-lockup::after { margin-left: 0; }
+}
+@media (forced-colors: active) { html { --drips: none; } }
 /* A guide without that head has the icon beside its title. */
 .engine-doc-wrap > .engine-doc:has(> h1) { position: relative; }
 .engine-doc-wrap > .engine-doc > h1 { margin-inline-start: 72px; }
