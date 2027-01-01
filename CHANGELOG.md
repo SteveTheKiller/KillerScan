@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - Unreleased
 
-2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, and has a new look.
+2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, has a new look, and speaks Dutch and Thai.
 
 ### Fixed
 - On Windows, KillerScan starts again without the graphics card when the graphics driver hangs at the start. It stayed invisible and kept the processor busy.
@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - Locations are called Places. Everybody starts in "My network", which saves every scan, and "Scan without saving" is in the same list. On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - The Place button opens a card with all your Places and the scans saved in this one. On a network KillerScan hasn't seen before, a bar offers a new Place for it.
-- HTML reports take about half the space.
+- HTML reports are over a third smaller.
 - In every theme but 98SE, each key on the F1 keyboard says in a word or two what it does.
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
