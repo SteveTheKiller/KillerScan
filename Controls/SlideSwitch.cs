@@ -80,8 +80,8 @@ namespace KillerScan.Controls
             if (_dressed != cut)
             {
                 _dressed = cut;
-                this.SetResourceReference(BackgroundProperty, cut ? "PaneBrush" : "MenuHoverBrush");
-                this.SetResourceReference(BorderBrushProperty, "InputBorderBrush");
+                this.SetResourceReference(BackgroundProperty, cut ? "SlideTrackBrush" : "MenuHoverBrush");
+                this.SetResourceReference(BorderBrushProperty, cut ? "SlideEdgeBrush" : "InputBorderBrush");
                 this.SetResourceReference(CornerRadiusProperty, "ControlCornerRadius");
                 BorderThickness = new Thickness(cut ? 1 : 0);
                 _known.Clear();

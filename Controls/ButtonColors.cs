@@ -335,7 +335,12 @@ internal static class CutButtons
         Same("DayPickedTextBrush", classic ? "OnPrimaryBrush" : "SelectionFg");
         // The words on a switch that the piece isn't on: quieter than the text, and still easy to read on the track.
         Same("SlideTextBrush", "MutedTextBrush");
-        if (!classic && theme["MutedTextBrush"] is SolidColorBrush { Color: var muted } && Opaque(theme["TextFieldBrush"]) is { Length: > 0 } track)
+        // The track has a pane's color. On light paper that is lighter than the window, and its edge was the darkest line around, so there it
+        // is a little darker than the window and has the soft edge of a card.
+        bool paper = !classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane && ColorContrast.Lightness(pane[0]) > 50;
+        Same("SlideTrackBrush", paper ? "CardBorderBrush" : "PaneBrush");
+        Same("SlideEdgeBrush", paper ? "AppBorderBrush" : "InputBorderBrush");
+        if (!classic && theme["MutedTextBrush"] is SolidColorBrush { Color: var muted } && Opaque(theme[paper ? "SlideTrackBrush" : "TextFieldBrush"]) is { Length: > 0 } track)
             theme["SlideTextBrush"] = Frozen(ColorContrast.ReadableOn(muted, track[0], 4.6));
         Same("SwitchOnTextBrush", classic ? "ToggleOnTextBrush" : "SelectionFg");
         Same("ChipPressedTextBrush", classic ? "SelectionFg" : "TextBrush");
