@@ -156,9 +156,7 @@
     <sys:String x:Key="Str_Theme_Black">Negro</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">Amoratado</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Descomposición</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Malestar</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Sepulcro</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirio</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Luto</sys:String>

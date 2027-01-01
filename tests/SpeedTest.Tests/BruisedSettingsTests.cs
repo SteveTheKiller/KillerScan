@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using KillerScan.Services;
 
 /// <summary>Blood, Greed and Cyanotic are the red, the green and the blue of Bruised since 2.1.0. Whoever has one saved keeps
-/// that color, and the saved name stays as it is until they pick something else. The same file runs on Linux.</summary>
+/// that color, and the saved name stays as it is until they pick something else. So it is with Malaise and Ectoplasm, Delirium's
+/// teal and purple. The same file runs on Linux.</summary>
 internal static class BruisedSettingsTests
 {
     internal static void Run()
@@ -13,34 +14,41 @@ internal static class BruisedSettingsTests
         try
         {
             var bruised = (Theme)Enum.Parse(typeof(Theme), "Bruised");
-            foreach (var (old, color) in new[] { ("Blood", Accent.Red), ("Greed", Accent.Green), ("Cyanotic", Accent.Blue) })
+            foreach (var (old, now, color) in new[]
+            {
+                ("Blood", bruised, Accent.Red), ("Greed", bruised, Accent.Green), ("Cyanotic", bruised, Accent.Blue),
+                ("Malaise", Theme.Delirium, Accent.Teal), ("Ectoplasm", Theme.Delirium, Accent.Purple),
+            })
             {
                 var saved = Start(("Theme", old), ("DarkAccent", "Teal"));
-                Shows(bruised, color, $"a saved {old}");
+                Shows(now, color, $"a saved {old}");
                 Require(saved.Count == 2 && saved["Theme"] == old, $"Opening the app writes nothing over a saved {old}.");
 
-                Start(("Theme", old), ("BruisedAccent", "Yellow"));
-                Shows(bruised, color, $"a saved {old} beside another saved color");
+                Start(("Theme", old), (now + "Accent", "Yellow"));
+                Shows(now, color, $"a saved {old} beside another saved color");
 
                 saved = Start(("Theme", old));
-                ThemeManager.ApplyAccent(bruised, Accent.Purple);
+                ThemeManager.ApplyAccent(now, Accent.Orange);
                 Again(saved);
-                Shows(bruised, Accent.Purple, $"another color picked over a saved {old}, after a restart");
+                Shows(now, Accent.Orange, $"another color picked over a saved {old}, after a restart");
 
                 saved = Start(("Theme", old), ("DarkAccent", "Teal"));
                 ThemeManager.Apply(Theme.Dark);
                 Again(saved);
                 Shows(Theme.Dark, Accent.Teal, $"Dark picked over a saved {old}, after a restart");
-                ThemeManager.Apply(bruised);
-                Shows(bruised, color, $"Bruised picked again by someone who had {old}");
+                ThemeManager.Apply(now);
+                Shows(now, color, $"{now} picked again by someone who had {old}");
                 Again(saved);
-                Shows(bruised, color, $"Bruised picked again by someone who had {old}, after a restart");
+                Shows(now, color, $"{now} picked again by someone who had {old}, after a restart");
 
-                ThemeManager.ApplyAccent(bruised, Accent.Magenta);
-                Require(saved["DarkAccent"] == "Teal", "A color of Bruised leaves Dark's alone.");
+                ThemeManager.ApplyAccent(now, Accent.Magenta);
+                Require(saved["DarkAccent"] == "Teal", $"A color of {now} leaves Dark's alone.");
             }
-            Start(("Theme", "Bruised"));
-            Shows(bruised, Accent.Red, "Bruised without a saved color");
+            foreach (Theme now in new[] { bruised, Theme.Delirium })
+            {
+                Start(("Theme", now.ToString()));
+                Shows(now, Accent.Red, $"{now} without a saved color");
+            }
 
             // Sepulchre has colors since 2.1.0, and was teal before.
             var old98 = Start(("Theme", "Sepulchre"), ("DarkAccent", "Magenta"));
@@ -66,7 +74,7 @@ internal static class BruisedSettingsTests
             ThemeManager.GetSetting = read;
             ThemeManager.SetSetting = write;
         }
-        Console.WriteLine("PASS: a saved Blood, Greed or Cyanotic opens as Bruised in its own color, and Sepulchre stays teal and Mourning purple until a color is picked.");
+        Console.WriteLine("PASS: a saved Blood, Greed or Cyanotic opens as Bruised in its own color, a saved Malaise or Ectoplasm as Delirium in its own, and Sepulchre stays teal and Mourning purple until a color is picked.");
 
         static Dictionary<string, string> Start(params (string Name, string Value)[] settings)
         {

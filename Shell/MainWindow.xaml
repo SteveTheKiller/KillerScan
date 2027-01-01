@@ -278,11 +278,9 @@
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Exposure"  Content="{DynamicResource Str_Theme_Exposure}"  Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Bruised"   Content="{DynamicResource Str_Theme_Bruised}"   Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Mourning"  Content="{DynamicResource Str_Theme_Mourning}"  Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Sepulchre" Content="{DynamicResource Str_Theme_Sepulchre}" Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Ectoplasm" Content="{DynamicResource Str_Theme_Ectoplasm}" Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Decay"     Content="{DynamicResource Str_Theme_Decay}"     Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Malaise"   Content="{DynamicResource Str_Theme_Malaise}"   Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Delirium"  Content="{DynamicResource Str_Theme_Delirium}"  Checked="ThemeRadio_Checked"/>
+                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Sepulchre" Content="{DynamicResource Str_Theme_Sepulchre}" Checked="ThemeRadio_Checked"/>
+                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Decay"     Content="{DynamicResource Str_Theme_Decay}"     Checked="ThemeRadio_Checked"/>
                         </StackPanel>
                         <Grid x:Name="AccentStripHost" Grid.Column="1" Width="0" ClipToBounds="True">
                             <Border Width="1" HorizontalAlignment="Left" Margin="0,6"

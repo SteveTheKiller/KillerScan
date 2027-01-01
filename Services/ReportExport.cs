@@ -172,6 +172,9 @@ namespace KillerScan.Services
         [
             ("bruised", "red", "red:'#cc1a2b',orange:'#e3701d',yellow:'#edd22e',green:'#138a42',teal:'#1a8888',blue:'#1a7db0',purple:'#991fe8',magenta:'#c63288'"),
             ("mourning", "purple", "red:'#d197a1',orange:'#dba682',yellow:'#dbcd88',green:'#9cb999',teal:'#99cec2',blue:'#9ec5e1',purple:'#aea3c3',magenta:'#c89ec3'"),
+            // Delirium's windows go from one color to another, and a dot shows both, from top to bottom.
+            ("delirium", "red", "red:'linear-gradient(#641d25,#2f2853)',orange:'linear-gradient(#6e3a0c,#182c52)',yellow:'linear-gradient(#73510a,#47234f)',green:'linear-gradient(#0e4b31,#522d16)',"
+                + "teal:'linear-gradient(#563343,#365b58)',blue:'linear-gradient(#17326f,#561430)',purple:'linear-gradient(#5e1764,#004a4c)',magenta:'linear-gradient(#6e144c,#40430f)'"),
             ("sepulchre", "teal", "red:'#8f5654',orange:'#9d5113',yellow:'#edd14d',green:'#507153',teal:'#487074',blue:'#4e6a8f',purple:'#6e5f8c',magenta:'#865772'"),
         ];
 
@@ -185,11 +188,15 @@ namespace KillerScan.Services
             }
         }
 
-        /// <summary>The palette a theme's name stands for, or null for a name the report doesn't know. Blood, Greed and Cyanotic
-        /// were themes of their own before 2.1.0, and /theme still takes them.</summary>
+        /// <summary>The palette a theme's name stands for, or null for a name the report doesn't know. Blood, Greed, Cyanotic,
+        /// Malaise and Ectoplasm were themes of their own before 2.1.0, and /theme still takes them.</summary>
         internal static string? PaletteOf(string? themeKey)
         {
-            string key = (themeKey ?? "").ToLowerInvariant() switch { "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", var name => name };
+            string key = (themeKey ?? "").ToLowerInvariant() switch
+            {
+                "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue",
+                "malaise" => "delirium-teal", "ectoplasm" => "delirium-purple", var name => name,
+            };
             foreach (var own in OwnColors) if (key == own.Theme) key += "-" + own.Opens;
             return ReportThemes.Any(t => t.Key == key) ? key : null;
         }
@@ -403,18 +410,16 @@ namespace KillerScan.Services
                 $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f26727']",
                 $"['bruised','{Ljs("Str_Theme_Bruised", "Bruised")}','#4a1f20']",
                 $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#aea3c3']",
-                $"['sepulchre','{Ljs("Str_Theme_Sepulchre", "Sepulchre")}','#454039']",
-                $"['ectoplasm','{Ljs("Str_Theme_Ectoplasm", "Ectoplasm")}','#314548']",
-                $"['decay','{Ljs("Str_Theme_Decay", "Decay")}','#514e48']",
-                $"['malaise','{Ljs("Str_Theme_Malaise", "Malaise")}','#3f4947']",
                 $"['delirium','{Ljs("Str_Theme_Delirium", "Delirium")}','#3e3c50']",
+                $"['sepulchre','{Ljs("Str_Theme_Sepulchre", "Sepulchre")}','#454039']",
+                $"['decay','{Ljs("Str_Theme_Decay", "Decay")}','#514e48']",
             ]) + "];");
             sb.AppendLine("var sw=document.getElementById('themesw');");
             sb.AppendLine("var CUSTOM_ACCENT={dark:1,light:1,black:1};");
             // The themes that change the whole report with their color keep it under a key each, such as ksBruised. A browser can
-            // still have one of the three older themes saved, and that one stays saved until something else is picked.
+            // still have one of the five older themes saved, and that one stays saved until something else is picked.
             sb.AppendLine("var OWN={" + string.Join(",", OwnColors.Select(own => $"{own.Theme}:{{now:'{own.Opens}',key:'ks{char.ToUpperInvariant(own.Theme[0])}{own.Theme.Substring(1)}',dots:{{{own.Dots}}}}}"))
-                + "},OLD={blood:'bruised-red',greed:'bruised-green',cyanotic:'bruised-blue'},shownTheme='';");
+                + "},OLD={blood:'bruised-red',greed:'bruised-green',cyanotic:'bruised-blue',malaise:'delirium-teal',ectoplasm:'delirium-purple'},shownTheme='';");
             sb.AppendLine("function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}");
             sb.AppendLine("function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}");
             sb.AppendLine("for(var o in OWN)if(OWN[o].dots[stored(OWN[o].key)])OWN[o].now=stored(OWN[o].key);");
@@ -481,9 +486,15 @@ namespace KillerScan.Services
             new("bruised-blue",    "#001a28", "#00263a", "#003a5a", "#3aa0d8", "#fffde8", "#e0d49a", "#2c5a86", "#0a5478"),
             new("bruised-purple",  "#200f31", "#2d1744", "#452566", "#b267f5", "#fffde8", "#e0d49a", "#66408f", "#5c3584"),
             new("bruised-magenta", "#2d091f", "#3e0f2c", "#5e1844", "#ed58a9", "#fffde8", "#f8c99e", "#863265", "#7b275b"),
-            new("ectoplasm","linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#293c3f", "#ead900", "#f4f4f0", "#d7d7cf", "#096366", "#25232c"),
             new("decay",    "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#403f3b", "#8fa88d", "#f2f4f3", "#d8cfb5", "#5c554c", "#5f6258"),
-            new("malaise",  "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#343b3d", "#ffb199", "#f2f4f3", "#d8cfb5", "#394742", "#4b5b57"),
+            new("delirium-red",     "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#343344", "#dd8500", "#f4f4f0", "#d7d7cf", "#5c527d", "#312958"),
+            new("delirium-orange",  "linear-gradient(90deg,#6e3a0c 0%,#182c52 100%)", "#343e50", "#2b3546", "#35d3c6", "#f4f4f0", "#d7d7cf", "#4a5b78", "#182c52"),
+            new("delirium-yellow",  "linear-gradient(90deg,#73510a 0%,#47234f 100%)", "#443b4a", "#3b3241", "#8ccdff", "#f4f4f0", "#d7d7cf", "#715777", "#47234f"),
+            new("delirium-green",   "linear-gradient(90deg,#0e4b31 0%,#522d16 100%)", "#35433d", "#2c3a34", "#ff8269", "#f4f4f0", "#d7d7cf", "#7c5f4e", "#522d16"),
+            new("delirium-teal",    "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#343b3d", "#ffb199", "#f2f4f3", "#d8cfb5", "#394742", "#4b5b57"),
+            new("delirium-blue",    "linear-gradient(90deg,#17326f 0%,#561430 100%)", "#41384f", "#382f45", "#ff93c4", "#f4f4f0", "#d7d7cf", "#7f4d5e", "#561430"),
+            new("delirium-purple",  "linear-gradient(90deg,#5e1764 0%,#004a4c 100%)", "#314548", "#293c3f", "#ead900", "#f4f4f0", "#d7d7cf", "#096366", "#25232c"),
+            new("delirium-magenta", "linear-gradient(90deg,#6e144c 0%,#40430f 100%)", "#404335", "#373a2c", "#c6f135", "#f4f4f0", "#d7d7cf", "#6e7250", "#40430f"),
             Sepulchre("red",     "#713a39", "#ec7c7a", "#763f3e"),
             Sepulchre("orange",  "#783900", "#f57b00", "#7d3e05"),
             Sepulchre("yellow",  "#5f4900", "#e2c200", "#644e05"),
@@ -492,7 +503,6 @@ namespace KillerScan.Services
             Sepulchre("blue",    "#334e71", "#6b9fe4", "#385376"),
             Sepulchre("purple",  "#53436e", "#ac8de2", "#584873"),
             Sepulchre("magenta", "#683c56", "#de7db7", "#6d415b"),
-            new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#343344", "#dd8500", "#f4f4f0", "#d7d7cf", "#5c527d", "#312958"),
             // The table's headings have the page's color, except in lavender.
             new("mourning-red",     "#d197a1", "var(--bg)", "#5e5455", "#003e3e", "#2a181b", "#372427", "#936870", "#4e4244"),
             new("mourning-orange",  "#dba682", "var(--bg)", "#5d544f", "#004365", "#291a10", "#36261c", "#9d755a", "#4d433d"),
@@ -523,6 +533,9 @@ namespace KillerScan.Services
         ["#B06000","#1D5FB0","#9C3F66","#5A5A5A","#B02A2A","#157A45","#6A2A9C","#B0481A","#7A6A10","#1A6A8C","#157A4F","#4040A8","#9A6800","#864A86","#256A9C"];
         private static readonly string[] TypeOnLight =
         ["#794200","#185094","#833556","#505050","#982424","#105C34","#6A2A9C","#873714","#5C500C","#155672","#105C3B","#4040A8","#6C4900","#703E70","#1D547C"];
+        // Delirium's five newer colors (Themes/Accents/Delirium). Red, teal and purple have the bright set.
+        private static readonly string[] TypeOnDelirium =
+        ["#F5A537","#82B9FF","#F09DBE","#C0C0C0","#FF999A","#4FCC8B","#D99EFF","#FF9E6E","#D0C050","#63C2E2","#63E1B0","#AEAEFF","#F0C060","#F2A9E2","#83D3F4"];
         // Mourning's dark panes, and lavender's own (Themes/Panes/Mourning and Themes/Mourning.xaml).
         private static readonly string[] TypeOnMourning =
         ["#FEC42A","#9CD6FE","#FEC0D7","#CFCDC9","#FEC0B4","#92DDC2","#DEC9FE","#FEC491","#C3D843","#A8F4FE","#84FD9E","#BED0FE","#FFF3B8","#FEB3FE","#23E3FD"];
@@ -533,7 +546,8 @@ namespace KillerScan.Services
         private static Dictionary<string, string> TypeMapFor(string themeKey)
         {
             string[] basePal = themeKey == "light" ? TypeOnLight : themeKey == "se98" ? TypeDarkened : themeKey == "mourning-purple" ? TypeOnLavender
-                : themeKey.StartsWith("mourning-", StringComparison.Ordinal) ? TypeOnMourning : TypeBright;
+                : themeKey.StartsWith("mourning-", StringComparison.Ordinal) ? TypeOnMourning
+                : themeKey is "delirium-orange" or "delirium-yellow" or "delirium-green" or "delirium-blue" or "delirium-magenta" ? TypeOnDelirium : TypeBright;
             var map = new Dictionary<string, string>();
             for (int i = 0; i < TypeSlugs.Length; i++) map[TypeSlugs[i]] = basePal[i];
             // Same-hue-as-pane tweaks the app applies in the RGB themes:

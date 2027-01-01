@@ -646,6 +646,10 @@ namespace KillerScan.Shell
             [(Accent.Red, "#D197A1"), (Accent.Orange, "#DBA682"), (Accent.Yellow, "#DBCD88"), (Accent.Green, "#9CB999"),
              (Accent.Teal, "#99CEC2"), (Accent.Blue, "#9EC5E1"), (Accent.Purple, "#AEA3C3"), (Accent.Magenta, "#C89EC3")];
 
+        private static readonly (Accent Accent, string Hex)[] DeliriumStripColors =
+            [(Accent.Red, "#641D25"), (Accent.Orange, "#6E3A0C"), (Accent.Yellow, "#73510A"), (Accent.Green, "#0E4B31"),
+             (Accent.Teal, "#365B58"), (Accent.Blue, "#17326F"), (Accent.Purple, "#5E1764"), (Accent.Magenta, "#6E144C")];
+
         private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Services.Theme.Light => LightStripColors,
@@ -655,6 +659,7 @@ namespace KillerScan.Shell
             Services.Theme.Exposure => ExposureStripColors,
             Services.Theme.Bruised => BruisedStripColors,
             Services.Theme.Mourning => MourningStripColors,
+            Services.Theme.Delirium => DeliriumStripColors,
             Services.Theme.Sepulchre => SepulchreStripColors,
             _ => DarkStripColors,
         };
@@ -693,6 +698,13 @@ namespace KillerScan.Shell
                     shaded.GradientStops.Add(new GradientStop(own, 0));
                     shaded.GradientStops.Add(new GradientStop(Color.FromRgb((byte)(own.R * 0.84), (byte)(own.G * 0.84), (byte)(own.B * 0.84)), 1));
                     gradient = shaded;
+                }
+                // Delirium selects in a second color too, and its windows go from one color to another. A pill shows both, from top to bottom.
+                else if (family == Services.Theme.Delirium && palette["BackgroundBrush"] is LinearGradientBrush ground)
+                {
+                    var both = new LinearGradientBrush { StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1) };
+                    foreach (var stop in ground.GradientStops) both.GradientStops.Add(new GradientStop(stop.Color, stop.Offset));
+                    gradient = both;
                 }
                 else gradient = (palette["SelectionBg"] as Brush)?.CloneCurrentValue();
             }

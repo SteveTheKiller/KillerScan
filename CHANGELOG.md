@@ -31,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 - The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name. Beside an open sidebar on the right they lean with the page.
-- Bruised, Mourning and Sepulchre are each one theme in eight colors. Bruised takes the place of Blood, Greed and Cyanotic, and the one you use keeps its color. Mourning opens in lavender, and its other colors have a light window around dark pages.
+- Bruised, Mourning, Delirium and Sepulchre are each one theme in eight colors. Bruised takes the place of Blood, Greed and Cyanotic, and Delirium that of Malaise and Ectoplasm. The one you use keeps its color. Mourning opens in lavender, and its other colors have a light window around dark pages.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
 
 ### Added

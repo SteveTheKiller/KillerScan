@@ -58,7 +58,7 @@ internal static class ReportLogoTests
         {
             string key = theme.ToString().ToLowerInvariant();
             string themed = ReportExport.BuildHtml([new NetworkDevice { IpAddress = "192.0.2.10" }], "192.0.2.0/24", key);
-            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : theme == Theme.Mourning ? "-purple" : theme == Theme.Sepulchre ? "-teal" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
+            if (!themed.Contains("html.theme-" + key + (theme is Theme.Bruised or Theme.Delirium ? "-red" : theme == Theme.Mourning ? "-purple" : theme == Theme.Sepulchre ? "-teal" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
                 throw new InvalidOperationException("The report has a palette and a swatch for the " + theme + " theme.");
         }
         // Trash Polka carries the app's window ink: the ink and the accent mask as embedded PNGs, scoped to the theme and
@@ -114,8 +114,8 @@ internal static class ReportLogoTests
         if (!unknown.Contains("class='theme-dark'") || !unknown.Contains("setTheme(saved||'dark')"))
             throw new InvalidOperationException("A report in an unknown theme falls back to Dark.");
 
-        // Malaise's accent and its name are peach, as in the app.
-        foreach (var (key, accent) in new[] { ("malaise", "#ffb199") })
+        // The accent and the name of Delirium's teal are peach, as in the app.
+        foreach (var (key, accent) in new[] { ("delirium-teal", "#ffb199") })
             if (!Line("html.theme-" + key + "{").Contains("--accent:" + accent + ";") || ReportLogoColors.Variants[key][0] != accent)
                 throw new InvalidOperationException("The report's accent and logo in " + key + " are " + accent + ".");
         return Task.CompletedTask;

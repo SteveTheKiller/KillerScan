@@ -156,9 +156,7 @@
     <sys:String x:Key="Str_Theme_Black">黑色</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">瘀青</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">靈質</sys:String>
     <sys:String x:Key="Str_Theme_Decay">腐朽</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">倦怠</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">陵墓</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">譫妄</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">哀悼</sys:String>

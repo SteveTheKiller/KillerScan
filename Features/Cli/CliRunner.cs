@@ -288,13 +288,13 @@ namespace KillerScan.Features.Cli
         private static readonly string[] HtmlThemes =
         [
             "dark", "light", "black", "98se", "trashpolka", "exposure", "bruised",
-            "mourning", "sepulchre", "ectoplasm", "decay", "malaise", "delirium"
+            "mourning", "delirium", "sepulchre", "decay"
         ];
 
-        // Three colors of Bruised were themes of their own before 2.1.0, and scripts still name them.
-        private static readonly string[] OldHtmlThemes = ["blood", "greed", "cyanotic"];
+        // Three colors of Bruised and two of Delirium were themes of their own before 2.1.0, and scripts still name them.
+        private static readonly string[] OldHtmlThemes = ["blood", "greed", "cyanotic", "malaise", "ectoplasm"];
 
-        // Bruised, Mourning and Sepulchre also take a color, as the report names it: bruised-green.
+        // Bruised, Mourning, Delirium and Sepulchre also take a color, as the report names it: bruised-green.
         private static bool IsHtmlTheme(string theme) =>
             HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase) || (theme.Contains('-') && ReportExport.PaletteOf(theme) != null);
 

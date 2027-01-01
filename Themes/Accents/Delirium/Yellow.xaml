@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+    <!-- Delirium in yellow: dark ochre to plum, with sky blue. What isn't here is as in red (Delirium.xaml). -->
+    <SolidColorBrush x:Key="TextFooter" Color="#cbcdc8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TreeLineBrush" Color="#715777" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TabEdgeBrush" Color="#668ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#558ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#6fe67b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#fdc54b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeRouter" Color="#f5a537" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeWindows" Color="#82b9ff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypePrinter" Color="#f09dbe" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHypervisor" Color="#ff999a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeNas" Color="#4fcc8b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeIot" Color="#d99eff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeServer" Color="#ff9e6e" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeDns" Color="#63c2e2" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeHa" Color="#63e1b0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMobile" Color="#aeaeff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeSmarttv" Color="#f2a9e2" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TypeMedia" Color="#83d3f4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="KsCatNav" Color="#debfff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerRed" Color="#ff918c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#7cbdee" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#5797c6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeaderLineBrush" Color="#ac8131" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#26202b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OutlineBtnBrush" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputHoverBrush" Color="#8ccdff" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="BackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#73510a" Offset="0"/><GradientStop Color="#47234f" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#443b4a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBrush" Color="#3b3241" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TableHeaderBrush" Color="#4b4251" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#886114" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBorderBrush" Color="#715777" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#9b7a44" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DimTextBrush" Color="#cbcdc8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#47234f" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True"><GradientStop Color="#8ccdff" Offset="0"/><GradientStop Color="#6aaada" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="SelectionFg" Color="#0e1012" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#715777" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#26202b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBorderBrush" Color="#715777" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuHoverBrush" Color="#336387" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="TitleBarBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#73510a" Offset="0"/><GradientStop Color="#47234f" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentLogo" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioAccent" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SelectionAccent" Color="#8ccdff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#47234f" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="FooterBackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#73510a" Offset="0"/><GradientStop Color="#47234f" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#3b3241" po:Freeze="True"/>
+</ResourceDictionary>

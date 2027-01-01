@@ -50,17 +50,27 @@ internal static class ReportBruisedTests
         Check("a reader's saved Mourning opens in purple", "dark", "ksTheme=mourning ksSepulchre=blue", "", "theme-mourning-purple+accents", "ksSepulchre=blue ksTheme=mourning");
         Check("Mourning keeps its own color", "mourning-green", "", "accent('Yellow');open();theme('sepulchre');open();theme('mourning');open()", "theme-mourning-yellow+accents", "ksMourning=yellow ksSepulchre=teal ksTheme=mourning");
 
+        // Malaise and Ectoplasm are Delirium's teal and purple, and a reader who saved one still has it.
+        Check("/theme delirium opens in red", "delirium", "", "", "theme-delirium-red+accents", "");
+        Check("a reader's saved Delirium stays red", "dark", "ksTheme=delirium ksBruised=blue", "", "theme-delirium-red+accents", "ksBruised=blue ksTheme=delirium");
+        foreach (var (old, color) in new[] { ("malaise", "teal"), ("ectoplasm", "purple") })
+        {
+            Check($"/theme {old} opens in {color}", old, "", "", $"theme-delirium-{color}+accents", "");
+            Check($"a reader's saved {old} shows {color} and stays saved", "dark", $"ksTheme={old}", "", $"theme-delirium-{color}+accents", $"ksTheme={old}");
+            Check($"a reader with {old} who goes to Mourning and back has {color} again", "dark", $"ksTheme={old}", "theme('mourning');open();theme('delirium');open()", $"theme-delirium-{color}+accents", $"ksDelirium={color} ksMourning=purple ksTheme=delirium");
+        }
+
         // The command line names a color as the report does.
-        foreach (var (name, opens) in new[] { ("mourning", "mourning-purple"), ("mourning-teal", "mourning-teal"), ("bruised", "bruised-red"), ("Bruised-Green", "bruised-green"), ("cyanotic", "bruised-blue"), ("sepulchre", "sepulchre-teal"), ("sepulchre-yellow", "sepulchre-yellow") })
+        foreach (var (name, opens) in new[] { ("delirium", "delirium-red"), ("delirium-blue", "delirium-blue"), ("malaise", "delirium-teal"), ("Ectoplasm", "delirium-purple"),("mourning", "mourning-purple"), ("mourning-teal", "mourning-teal"), ("bruised", "bruised-red"), ("Bruised-Green", "bruised-green"), ("cyanotic", "bruised-blue"), ("sepulchre", "sepulchre-teal"), ("sepulchre-yellow", "sepulchre-yellow") })
             if (Cli(name) is var (code, page) && (code != 0 || !page.Contains($" class='theme-{opens}'"))) throw new InvalidOperationException($"/theme {name} opens in {opens} (exit code {code}).");
         foreach (string name in new[] { "dark-blue", "bruised-pink", "bruised-", "exposure-red", "-red" })
             if (Cli(name).Code != 2) throw new InvalidOperationException($"/theme {name} is refused.");
 
         string html = Html("dark");
-        foreach (string old in new[] { "blood", "greed", "cyanotic" })
+        foreach (string old in new[] { "blood", "greed", "cyanotic", "malaise", "ectoplasm" })
             if (html.Contains($"html.theme-{old}{{") || html.Contains($"['{old}',")) throw new InvalidOperationException($"{old} is no theme of its own in the report.");
         // The whole report changes with the color, so each has a palette of its own.
-        foreach (string theme in new[] { "bruised", "mourning", "sepulchre" })
+        foreach (string theme in new[] { "bruised", "mourning", "delirium", "sepulchre" })
         {
             var palettes = new List<string>();
             foreach (Accent accent in Enum.GetValues(typeof(Accent)))

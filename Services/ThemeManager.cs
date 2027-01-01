@@ -9,13 +9,13 @@ using System.Windows.Media.Effects;
 // Promoted from KillerShell, the family reference for theme colors, grain and geometry.
 namespace KillerScan.Services
 {
-    // Thirteen palettes. SE98 cannot be written "98SE" because an enum member
+    // Eleven palettes. SE98 cannot be written "98SE" because an enum member
     // may not start with a digit; ThemeFileName below maps it back to the real file and accent
     // folder name. Order matches KillerNotes, which is the reference for the theme set.
     public enum Theme
     {
-        Dark, Light, Black, SE98, Bruised, Ectoplasm, Decay,
-        Mourning, Sepulchre, Delirium, Malaise, TrashPolka, Exposure
+        // 5 was Ectoplasm and 10 was Malaise, which are Delirium's purple and teal now.
+        Dark, Light, Black, SE98, Bruised, Decay = 6, Mourning, Sepulchre, Delirium, TrashPolka = 11, Exposure
     }
     public enum Accent { Green, Red, Blue, Purple, Orange, Teal, Yellow, Magenta }
 
@@ -244,8 +244,8 @@ namespace KillerScan.Services
         public static bool Elevated { get; set; }
 
         private static string ThemeKey => Elevated ? "ThemeAdmin" : "Theme";
-        private static string BruisedKey => OwnKey("Bruised");
-        private static string OwnKey(string family) => ThemeAccentRules.SettingKey(family) + (family == "Bruised" && Elevated ? "Admin" : "");
+        // Delirium has a key of its own there as well, or an administrator's old Malaise would make an ordinary window's Delirium teal.
+        private static string OwnKey(string family) => ThemeAccentRules.SettingKey(family) + (family is "Bruised" or "Delirium" && Elevated ? "Admin" : "");
 
         /// <summary>The theme that a setting or a command line names, and its color if the name says that too, as the ones of
         /// older versions do (<see cref="ThemeAccentRules.OldColor"/>). Null for what is no theme.</summary>
@@ -276,7 +276,7 @@ namespace KillerScan.Services
             foreach (string family in ThemeAccentRules.OpenInBaked)
                 if (Enum.TryParse<Theme>(family, out var own) && Enum.TryParse<Accent>(GetSetting(OwnKey(family)), out var oa) && Enum.IsDefined(typeof(Accent), oa)) _ownAccents[own] = oa;
             // The name of an older version says its color itself.
-            if (saved?.Color is { } named) _ownAccents[Theme.Bruised] = named;
+            if (saved is { Color: { } named } old) _ownAccents[old.Theme] = named;
             LoadDict(Current);
         }
 
@@ -284,8 +284,9 @@ namespace KillerScan.Services
         {
             _current = theme;
             _standIn = null;   // a theme picked by hand shows, contrast or not
-            // The name of an older version goes now, so its color is kept for Bruised first.
-            if (ThemeAccentRules.OldColor(GetSetting(ThemeKey)) is { } old) SetSetting(BruisedKey, old);
+            // The name of an older version goes now, so its color is kept for its theme first.
+            string? before = GetSetting(ThemeKey);
+            if (ThemeAccentRules.OldColor(before) is { } old) SetSetting(OwnKey(ThemeAccentRules.NameOf(before)!), old);
             // Persist the FILE name, not the enum name, so the stored value reads "98SE" the
             // same way every other app in the family writes it.
             SetSetting(ThemeKey, ThemeFileName(theme));
@@ -302,10 +303,11 @@ namespace KillerScan.Services
             {
                 _ownAccents[family] = accent;
                 SetSetting(OwnKey(ThemeFileName(family)), accent.ToString());
-                // The name of an older version stands for a color of Bruised, which would go before the new one.
-                if (family == Theme.Bruised && ThemeAccentRules.OldColor(GetSetting(ThemeKey)) != null) SetSetting(ThemeKey, ThemeFileName(Theme.Bruised));
+                // The name of an older version stands for a color of this theme, which would go before the new one.
+                string? before = GetSetting(ThemeKey);
+                if (ThemeAccentRules.OldColor(before) != null && ThemeAccentRules.NameOf(before) == ThemeFileName(family)) SetSetting(ThemeKey, ThemeFileName(family));
             }
-            else                            { _darkAccent  = accent; SetSetting("DarkAccent",  accent.ToString()); }
+            else                            { _darkAccent = accent; SetSetting("DarkAccent",  accent.ToString()); }
 
             if (Current == family) Reload();
         }
@@ -419,7 +421,7 @@ namespace KillerScan.Services
             //
             // 98SE is the only FLAT theme: a hard 2px frame, raised bevels, a short Win98
             // caption. It carries 126 keys no other palette declares, and controls that bind
-            // them have to resolve on all thirteen themes - so every one gets a neutral default
+            // them have to resolve on all twelve themes - so every one gets a neutral default
             // here and 98SE's own value simply wins, with no branch on the theme name anywhere.
             //
             // SetIfAbsent, never a plain assignment: the palette is read FIRST and must not be
@@ -759,8 +761,8 @@ namespace KillerScan.Services
             // pane color, the family's content surface, while the tab and the pane's bars above
             // it take the darker menu tier. The menu tier it used to take sat within a few steps
             // of the window on most themes (Dark #1e1e1e on #1c1c1c) and made every tab look like
-            // bare background. 98SE states #ffffff, a Win98 sunken WHITE well; Malaise states its
-            // #303638.
+            // bare background. 98SE states #ffffff, a Win98 sunken WHITE well; Delirium's teal
+            // states its #303638.
             Mirror("ListPaneBrush", "PaneBrush");
 
             // Two KillerShell-only surfaces a RETRO theme wants BLACK even when the rest of its

@@ -180,9 +180,7 @@
     <sys:String x:Key="Str_Theme_Black">ดำ</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">ฟกช้ำ</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">ไอวิญญาณ</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ผุพัง</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">หม่นหมอง</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">สุสาน</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">เพ้อคลั่ง</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">ไว้ทุกข์</sys:String>

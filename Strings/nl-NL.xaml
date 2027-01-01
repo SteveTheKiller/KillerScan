@@ -180,9 +180,7 @@
     <sys:String x:Key="Str_Theme_Black">Zwart</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">Gekneusd</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Verval</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Graftombe</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Rouw</sys:String>

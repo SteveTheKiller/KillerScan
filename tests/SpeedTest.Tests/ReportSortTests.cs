@@ -39,7 +39,7 @@ internal static class ReportSortTests
             // Every app theme, so a new one cannot be left out of /theme (Trash Polka was).
             var themes = Enum.GetValues(typeof(KillerScan.Services.Theme)).Cast<KillerScan.Services.Theme>()
                 .Select(t => t == KillerScan.Services.Theme.SE98 ? "98se" : t.ToString().ToLowerInvariant())
-                .Concat(new[] { "98SE", "blood", "greed", "cyanotic" });   // the last three are in people's scripts
+                .Concat(new[] { "98SE", "blood", "greed", "cyanotic", "malaise", "ectoplasm" });   // the last five are in people's scripts
             foreach (string theme in themes)
             {
                 string path = Path.Combine(root, "report.html");
@@ -55,7 +55,8 @@ internal static class ReportSortTests
                 string html = File.ReadAllText(path);
                 var initial = Regex.Match(html, "<html[^>]*class='theme-([^']+)'", RegexOptions.CultureInvariant);
                 string expected = theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98"
-                    : theme switch { "bruised" or "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", "sepulchre" => "sepulchre-teal", _ => theme };
+                    : theme switch { "bruised" or "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", "sepulchre" => "sepulchre-teal", "mourning" => "mourning-purple",
+                        "delirium" => "delirium-red", "malaise" => "delirium-teal", "ectoplasm" => "delirium-purple", _ => theme };
                 if (!initial.Success || initial.Groups[1].Value != expected || !html.Contains("html.theme-" + expected + "{")
                     || !html.Contains("setTheme(saved||'" + expected + "')"))
                     throw new InvalidOperationException("CLI theme " + theme + " must initialize a matching emitted palette.");

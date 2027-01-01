@@ -180,9 +180,7 @@
     <sys:String x:Key="Str_Theme_Black">블랙</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Bruised">멍</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">엑토플라즘</sys:String>
     <sys:String x:Key="Str_Theme_Decay">부패</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">무덤</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">섬망</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">애도</sys:String>
