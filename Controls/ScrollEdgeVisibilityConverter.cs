@@ -5,9 +5,9 @@ using System.Windows.Data;
 
 namespace KillerScan.Controls
 {
-    // Shows a scroll edge shadow only while more content lies past that edge. Values are the
-    // scroll offset and the scrollable extent on one axis; the parameter picks the edge, "Start"
-    // (top or left) or "End" (bottom or right). Used by ShadowScrollViewer in Controls.xaml.
+    // Whether more content lies past an edge. Values are the scroll offset and the scrollable
+    // extent on one axis; the parameter picks the edge, "Start" (top or left) or "End" (bottom or
+    // right). For an app's own scroll cues: the kit's viewers fade instead (ScrollFade.cs).
     public sealed class ScrollEdgeVisibilityConverter : IMultiValueConverter
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)

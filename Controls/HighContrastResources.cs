@@ -151,7 +151,7 @@ namespace KillerFamily.Accessibility
                 "ComparisonBarBrush", "ComparisonBarHoverBrush", "AnnotationBarBrush", "KeyboardKeyBrush", "TabActiveBrush",
                 "BgCanvas", "BgRecentPanel", "BgDragHandle",
                 "FooterZoomSurfaceBrush", "FooterZoomClosedBrush", "SortButtonBrush", "MonitorCellBrush", "MonitorHoverBrush");
-            Brushes(windowTextBrush, "TextBrush", "MutedTextBrush", "DimTextBrush", "ChromeTextBrush",
+            Brushes(windowTextBrush, "TextBrush", "MutedTextBrush", "DimTextBrush", "OutsideDayTextBrush", "ChromeTextBrush",
                 "MenuTextBrush", "TextFooter", "FilenameBrush", "CaptionTextBrush", "DialogCaptionTextBrush",
                 "OverlayCloseBrush", "CaptionGlyphBrush", "ComboTextBrush", "OutlineRestBrush", "OutlineBtnBrush", "RadioAccent",
                 "RadioHoverFgBrush", "ScrollThumbBrush", "ScrollThumbHoverBrush", "AccentLogo", "HeaderLineBrush",
@@ -188,15 +188,21 @@ namespace KillerFamily.Accessibility
             d["OneColorIcons"] = true;   // the Killer icons, in the color of the text (CutIcon.cs)
             KillerFamily.Theming.CutButtons.IconRoom(d, classic: false);
             KillerFamily.Theming.CutButtons.TableHeads(d, classic: true);
+            KillerFamily.Theming.CutButtons.Boxes(d, classic: true);
+            KillerFamily.Theming.CutButtons.OnePane(d, classic: false);
+            d["ScrollFadeOpacity"] = 0.0;
             d["UncutVisibility"] = Visibility.Visible;
+            d["CutVisibility"] = Visibility.Collapsed;
+            d["UncutOpacity"] = 1.0;
             d["OffOpacity"] = 1.0;
-            Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush");
+            Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush", "HeadingMarkerBrush");
+            Brushes(windowTextBrush, "HeadingMarkerTextBrush");
             Brushes(highlightTextBrush, "TitleHoverTextBrush", "TitlePressedTextBrush");
             Brushes(windowTextBrush, "TitleNameTextBrush", "CloseMarkBrush", "TabMarkerTextBrush","BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush",
                 "MenuRowHoverTextBrush", "MenuRowPressedTextBrush");
             Brushes(windowBrush, "BareFaceBrush");
             d["ComboRowMargin"] = new Thickness(0);
-            Brushes(highlightBrush, "ToolHoverTextBrush", "QuietHoverTextBrush", "OnTextBrush", "IconButtonHoverEdgeBrush", "ComboPickedTextBrush");
+            Brushes(highlightBrush, "ToolHoverTextBrush", "PickerHeadHoverTextBrush", "QuietHoverTextBrush", "OnTextBrush", "IconButtonHoverEdgeBrush", "ComboPickedTextBrush");
             Brushes(highlightTextBrush, "ComboHoverTextBrush", "ComboPickedHoverTextBrush", "TilePressedTextBrush", "SwitchOnTextBrush", "ChipOnTextBrush", "ChipPressedTextBrush");
             // The main button under the pointer and pressed: a little of its words' color over the Highlight.
             var over = highlightTextBrush.Clone(); over.Opacity = 0.22; over.Freeze();

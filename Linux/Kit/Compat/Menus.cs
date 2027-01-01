@@ -41,10 +41,17 @@ public class ContextMenu : Avalonia.Controls.ContextMenu, Avalonia.Rendering.ICu
         base.Opened += (s, e) => { OpenNow.Remove(this); OpenNow.Add(this); };
         base.Closed += (_, _) => OpenNow.Remove(this);
         Opening += (_, _) => BeforeOpening();   // a right-click opens it from Avalonia's side
-        // An open menu is outside the window's tree, so a theme picked from it has to be passed on.
-        void Pass(object? sender, ResourcesChangedEventArgs e) => (TopLevel.GetTopLevel(this) as Avalonia.LogicalTree.ILogical)?.NotifyResourcesChanged(e);
+        // An open menu is outside the window's tree, so a theme picked from it has to be passed on: to the menu's own window, and to the
+        // menu itself, since one that is drawn in the app's window has only that one, which knows already.
+        void Pass(object? sender, ResourcesChangedEventArgs e)
+        {
+            (TopLevel.GetTopLevel(this) as Avalonia.LogicalTree.ILogical)?.NotifyResourcesChanged(e);
+            ((Avalonia.LogicalTree.ILogical)this).NotifyResourcesChanged(e);
+        }
         base.Opened += (_, _) => ((IResourceHost)Avalonia.Application.Current!).ResourcesChanged += Pass;
-        base.Closed += (_, _) => ((IResourceHost)Avalonia.Application.Current!).ResourcesChanged -= Pass;
+        base.Closed += (_, _) => { ((IResourceHost)Avalonia.Application.Current!).ResourcesChanged -= Pass; _told = _changes; };
+        if (!_listens && Avalonia.Application.Current is IResourceHost app) { _listens = true; app.ResourcesChanged += (_, _) => _changes++; }
+        _told = _changes;
         base.Opened += (s, e) => Opened?.Invoke(s!, e);
         base.Closed += (s, e) => Closed?.Invoke(s!, e);
         Closing += (_, e) => e.Cancel = StaysOpen && !_closing && (!Held || GetValue(KillerFamily.Controls.CardBuilder.IsEditingProperty) is true);
@@ -155,7 +162,20 @@ public class ContextMenu : Avalonia.Controls.ContextMenu, Avalonia.Rendering.ICu
             else if (PlacementTarget is { } target) Open(target);
         }
     }
-    private void BeforeOpening() { CoerceValue(HorizontalOffsetProperty); Classes.Set("still", !Fades); }
+    private void BeforeOpening()
+    {
+        CoerceValue(HorizontalOffsetProperty);
+        Classes.Set("still", !Fades);
+        // A menu that belongs to a control stays attached while it is closed, and nothing tells it then that the theme or the language
+        // changed. One without an owner looks everything up as it opens.
+        if (_told == _changes || base.IsOpen) return;
+        _told = _changes;
+        if (((Avalonia.LogicalTree.ILogical)this).IsAttachedToLogicalTree) ((Avalonia.LogicalTree.ILogical)this).NotifyResourcesChanged(ResourcesChangedEventArgs.Create());
+    }
+    // How often the app's colors and words have changed, and how often that was when this menu last heard of it.
+    private static int _changes;
+    private static bool _listens;
+    private int _told;
     public new CustomPopupPlacementCallback? CustomPopupPlacementCallback { get; set { field = value; base.CustomPopupPlacementCallback = CustomPlacement.Wrap(value, () => PlacementTarget); } }
     /// <summary>An open menu whose offset changes works out its place again, as WPF's does. Avalonia hands the place to the popup
     /// the menu is in once, on the way up.</summary>

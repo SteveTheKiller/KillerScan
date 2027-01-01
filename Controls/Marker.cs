@@ -65,6 +65,17 @@ namespace KillerFamily.Theming
         // Every heading with a stroke, so one can see which looks its neighbors have.
         private static readonly List<WeakReference<TextBlock>> Live = new List<WeakReference<TextBlock>>();
 
+        /// <summary>A Windows contrast theme came or went. It has no strokes.</summary>
+        internal static event Action? ContrastChanged;
+
+        static Marker() => SystemParameters.StaticPropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(SystemParameters.HighContrast)) return;
+            foreach (var weak in Live.ToArray())
+                if (weak.TryGetTarget(out var text)) Update(text);
+            ContrastChanged?.Invoke();
+        };
+
         /// <summary>True while the theme writes its accents in ink.</summary>
         internal static bool ThemeHasInk() =>
             !SystemParameters.HighContrast && Application.Current?.TryFindResource("MarkerBrush") is SolidColorBrush;
@@ -350,8 +361,8 @@ namespace KillerFamily.Theming
             IsHitTestVisible = false;
             SetResourceReference(InkProperty, "TabMarkerBrush");
             // The tab around it can get another cut or size without this one being drawn again.
-            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; };
-            Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; Marker.ContrastChanged -= InvalidateVisual; Marker.ContrastChanged += InvalidateVisual; };
+            Unloaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; Marker.ContrastChanged -= InvalidateVisual; };
         }
 
         private Point[]? _tab;

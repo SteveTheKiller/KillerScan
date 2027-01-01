@@ -497,6 +497,7 @@ namespace KillerScan.Controls
             PlacesList.ItemsSource = Places;
             FileList.ItemsSource   = Entries;
             InitTree();
+            RowStrip.KeepOver(DetailsHeader, FileList, 10);
             ApplyView();
 
             // A seeded FileName can be a bare name ("export.ics"), a full path, or empty.
@@ -972,22 +973,6 @@ namespace KillerScan.Controls
             _treeStarted = true;
             FolderTreeCtl.ItemsSource = TreeRoots;
             FillTreeRoots();
-
-            // Edge fades follow the scroll position (KillerShell TreePanel.cs). ScrollChanged is
-            // handled at the TreeView rather than dug out of its template: it bubbles, so the
-            // inner ScrollViewer is reached without needing to have found it first. Loaded and
-            // SizeChanged cover the passes where nothing scrolled but the extent moved.
-            FolderTreeCtl.AddHandler(ScrollViewer.ScrollChangedEvent,
-                new ScrollChangedEventHandler((_, _) => { SyncTreeEdgeFades(); SyncTreeFade(); }));
-            FolderTreeCtl.SizeChanged += (_, _) => { SyncTreeEdgeFades(); SyncTreeFade(); };
-            FolderTreeCtl.Loaded      += (_, _) => { SyncTreeEdgeFades(); SyncTreeFade(); };
-
-            // The places list gets the same treatment (2026-07-30). No scrollbar lift:
-            // horizontal scrolling is disabled on it.
-            PlacesList.AddHandler(ScrollViewer.ScrollChangedEvent,
-                new ScrollChangedEventHandler((_, _) => SyncPlacesEdgeFades()));
-            PlacesList.SizeChanged += (_, _) => SyncPlacesEdgeFades();
-            PlacesList.Loaded      += (_, _) => SyncPlacesEdgeFades();
         }
 
         private bool _treeStarted;
@@ -1020,67 +1005,6 @@ namespace KillerScan.Controls
             if (_currentDir.Length > 0) _ = RevealInTree(_currentDir, _navigationVersion);
         }
 
-        /// <summary>Places-list twin of SyncTreeEdgeFades: same ramp, same rules.</summary>
-        private void SyncPlacesEdgeFades()
-        {
-            var sv = FindDescendant<ScrollViewer>(PlacesList);
-            if (sv == null) return;
-
-            PlacesFadeTop.Opacity    = Ramp(sv.VerticalOffset, PlacesFadeTop.Height, 24);
-            PlacesFadeBottom.Opacity = Ramp(sv.ExtentHeight - sv.ViewportHeight - sv.VerticalOffset,
-                                            PlacesFadeBottom.Height, 28);
-        }
-
-        /// <summary>
-        /// Fade each edge only while there is something PAST it, ramped over the fade's own
-        /// height: none at the very top, none at the very bottom, full in between. A proportional
-        /// ramp rather than a flip - at one pixel of scroll it is one pixel's worth of fade, so
-        /// neither edge ever pops. (KillerShell TreePanel.SyncTreeEdgeFades, verbatim.)
-        /// </summary>
-        private void SyncTreeEdgeFades()
-        {
-            var sv = FindDescendant<ScrollViewer>(FolderTreeCtl);
-            if (sv == null) return;
-
-            TreeFadeTop.Opacity    = Ramp(sv.VerticalOffset, TreeFadeTop.Height, 18);
-            TreeFadeBottom.Opacity = Ramp(sv.ExtentHeight - sv.ViewportHeight - sv.VerticalOffset,
-                                          TreeFadeBottom.Height, 22);
-        }
-
-        // Height is NaN until the border has been laid out, hence the fallback. Scaled by the theme's
-        // EdgeFadeOpacity, as every other edge fade in the kit is: 98SE states 0. Its pane is white
-        // and its scrollbar wider than the fades' right inset, so a fade there was a solid white
-        // block painted over the bottom of the places scrollbar.
-        private double Ramp(double distance, double height, double fallback)
-        {
-            double h = double.IsNaN(height) || height <= 0 ? fallback : height;
-            double strength = TryFindResource("EdgeFadeOpacity") is double fade ? fade : 1;
-            return Math.Min(1, Math.Max(0, distance) / h) * strength;
-        }
-
-        /// <summary>
-        /// Keep the bottom edge fade sitting on the tree's last visible ROW rather than on the
-        /// horizontal scrollbar underneath it. The bar's real height is measured, not taken from
-        /// SystemParameters - the themed template is not the system metric. Base 4 is the tree's
-        /// own bottom margin. (KillerShell TreePanel.SyncTreeFade, adapted.)
-        /// </summary>
-        private void SyncTreeFade()
-        {
-            var sv = FindDescendant<ScrollViewer>(FolderTreeCtl);
-            double lift = 0;
-
-            if (sv != null && sv.ComputedHorizontalScrollBarVisibility == Visibility.Visible)
-            {
-                var bar = FindHorizontalBar(sv);
-                lift = bar?.ActualHeight ?? SystemParameters.HorizontalScrollBarHeight;
-            }
-
-            var m = TreeFadeBottom.Margin;
-            double want = 4 + lift;
-            if (Math.Abs(m.Bottom - want) < 0.5) return;     // no churn on every layout pass
-            TreeFadeBottom.Margin = new Thickness(m.Left, m.Top, m.Right, want);
-        }
-
         private void FolderTree_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
             var sv = FindDescendant<ScrollViewer>(FolderTreeCtl);
@@ -1108,22 +1032,6 @@ namespace KillerScan.Controls
                 var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
                 if (c is T hit) return hit;
                 var deeper = FindDescendant<T>(c);
-                if (deeper != null) return deeper;
-            }
-            return null;
-        }
-
-        // FindDescendant takes the FIRST match of a type, and a ScrollViewer has two scrollbars,
-        // so the orientation has to be checked rather than assumed.
-        private static ScrollBar? FindHorizontalBar(DependencyObject root)
-        {
-            int n = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
-            for (int i = 0; i < n; i++)
-            {
-                var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-                if (c is ScrollBar sb &&
-                    sb.Orientation == Orientation.Horizontal) return sb;
-                var deeper = FindHorizontalBar(c);
                 if (deeper != null) return deeper;
             }
             return null;
@@ -1612,6 +1520,8 @@ namespace KillerScan.Controls
                     break;
             }
 
+            // Only the view with columns has lines to keep track of.
+            FileList.Tag = _viewMode == 2 ? "columns" : null;
             DetailsHeader.Visibility = _viewMode == 2 ? Visibility.Visible : Visibility.Collapsed;
             ViewListBtn.Tag    = _viewMode == 0 ? "on" : null;
             ViewIconsBtn.Tag   = _viewMode == 1 ? "on" : null;

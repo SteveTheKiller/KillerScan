@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 
@@ -88,30 +87,6 @@ namespace KillerScan.Services
             // A dialog's close sits inside its caption band and is centered there: on 98SE only the band's 2px right inset,
             // elsewhere a 6,6 corner slot (the 26px X centered in a 32px band with a 6px top).
             d["DialogCloseMargin"] = flat ? new Thickness(0, 0, 2, 0) : new Thickness(0, 6, 6, 0);
-            // The Devices table's Type cell on a selected row, unless the theme states its own (Trash Polka): SelectionFg
-            // where it reads on the row's fill, else the color of the row's other cells. SelectionFg is picked for the
-            // bright SelectionBg, so a dark one can vanish on RowSelectedBrush.
-            if (!d.Contains("GridSelectedTypeTextBrush")) d["GridSelectedTypeTextBrush"] = SelectedRowText(d);
-        }
-
-        private static Brush SelectedRowText(ResourceDictionary theme)
-        {
-            var under = (theme["SurfaceBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
-            // A see-through fill is judged as it lands on the surface, and a gradient at each of its stops.
-            Color[] fills = theme["RowSelectedBrush"] switch
-            {
-                SolidColorBrush solid => [Over(solid.Color, under)],
-                GradientBrush gradient => [.. gradient.GradientStops.Select(stop => Over(stop.Color, under))],
-                _ => [under]
-            };
-            return theme["SelectionFg"] is SolidColorBrush preferred && fills.All(fill => ColorContrast.Contrast(preferred.Color, fill) >= 4.5) ? preferred
-                : theme["GridSelectedTextBrush"] as Brush ?? Brushes.White;
-        }
-
-        private static Color Over(Color top, Color under)
-        {
-            byte Blend(byte a, byte b) => (byte)Math.Round((a * top.A + b * (255 - top.A)) / 255.0);
-            return Color.FromRgb(Blend(top.R, under.R), Blend(top.G, under.G), Blend(top.B, under.B));
         }
 
         private static void Merge(ResourceDictionary d, string path, bool overwrite)

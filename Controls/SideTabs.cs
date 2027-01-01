@@ -44,7 +44,15 @@ namespace KillerScan.Controls
         private static readonly DependencyProperty PageCornerProperty = DependencyProperty.Register(
             "PageCorner", typeof(CornerRadius), typeof(SideTabs), new PropertyMetadata(new CornerRadius(0), OnTheme));
 
-        private readonly StackPanel _column = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
+        // In a window too low for all the tabs they scroll, and fade out where there are more. The tabs' slanted edges reach a little past
+        // their boxes, so the viewer is that much larger than the column.
+        private const double Room = 6;
+        private readonly StackPanel _column = new StackPanel { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Room) };
+        private readonly ScrollViewer _viewer = new ScrollViewer
+        {
+            VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false,
+            VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(-Room),
+        };
         private readonly PaneShade _shade = new PaneShade();
         private readonly Border _page = new Border(), _grain = new Border { IsHitTestVisible = false };
         private readonly Grid _contents = new Grid();
@@ -78,8 +86,10 @@ namespace KillerScan.Controls
             Children.Add(_shade);
             Children.Add(_page);
             // Over the page, whose left line the open tab covers. The keyboard gets to it first all the same.
-            Panel.SetZIndex(_column, 1);
-            Children.Insert(0, _column);
+            _viewer.Content = _column;
+            ScrollFade.SetEdges(_viewer, FadeEdges.Top | FadeEdges.Bottom);
+            Panel.SetZIndex(_viewer, 1);
+            Children.Insert(0, _viewer);
 
             SetResourceReference(RetroProperty, "RetroTabJoinVisibility");
             SetResourceReference(PageCornerProperty, "PanelCornerRadius");
@@ -105,7 +115,7 @@ namespace KillerScan.Controls
         {
             var all = new Size(double.PositiveInfinity, double.PositiveInfinity);
             _column.Measure(all);
-            double page = Math.Max(0, width - _column.DesiredSize.Width - _page.Margin.Left - _page.BorderThickness.Left - _page.BorderThickness.Right);
+            double page = Math.Max(0, width - (_column.DesiredSize.Width - 2 * Room) - _page.Margin.Left - _page.BorderThickness.Left - _page.BorderThickness.Right);
             double tallest = 0;
             for (int i = 0; i < _contents.Children.Count; i++)
             {
@@ -118,7 +128,7 @@ namespace KillerScan.Controls
             }
             // At 125% the rounding of each row can add up to a few units more.
             const double rounding = 4;
-            return Math.Max(_column.DesiredSize.Height, Math.Ceiling(tallest) + _page.BorderThickness.Top + _page.BorderThickness.Bottom + rounding);
+            return Math.Max(_column.DesiredSize.Height - 2 * Room, Math.Ceiling(tallest) + _page.BorderThickness.Top + _page.BorderThickness.Bottom + rounding);
         }
 
         // What changed inside a page tells the page itself only in the next layout. Until then it would answer with its old height.
@@ -173,11 +183,12 @@ namespace KillerScan.Controls
             whole.Children.Add(new KillerFamily.Theming.MarkerBack { Words = page.Name, Fills = true });
             whole.Children.Add(title);
 
-            // The top tab's height and its 12 px title, as in KillerShell's Settings.
-            var tab = new RadioButton { GroupName = _group, Content = whole, Height = 26, FontSize = 12, Cursor = Cursors.Hand, Template = Template() };
+            // The top tabs' 12 px title, with more room above and below it (SideTabHeight).
+            var tab = new RadioButton { GroupName = _group, Content = whole, FontSize = 12, Cursor = Cursors.Hand, Template = Template() };
 #if NET48 || WINDOWS
             tab.FocusVisualStyle = null;   // the name takes the accent color instead
 #endif
+            tab.SetResourceReference(FrameworkElement.HeightProperty, "SideTabHeight");
             tab.SetResourceReference(Control.FontFamilyProperty, "MonoFont");
             AutomationProperties.SetName(tab, page.Name);
             tab.GotKeyboardFocus += (_, _) => Ink(tab, true);

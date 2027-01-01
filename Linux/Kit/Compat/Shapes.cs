@@ -101,13 +101,6 @@ namespace KillerFamily.Compat
         private protected abstract System.Windows.Automation.Peers.FrameworkElementAutomationPeer? WpfPeer();
         protected sealed override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => WpfPeer() is { } peer ? PeerBridge.For(this, peer) : base.OnCreateAutomationPeer();
     }
-    /// <summary>Whether a scroll viewer has more past one of its edges.</summary>
-    public sealed class ScrollEdge : Avalonia.Data.Converters.IMultiValueConverter
-    {
-        public static ScrollEdge Instance { get; } = new();
-        public object Convert(IList<object?> values, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
-            values is [Vector at, Vector end, ..] && (parameter as string) switch { "Top" => at.Y > 0.5, "Bottom" => end.Y - at.Y > 0.5, "Left" => at.X > 0.5, _ => end.X - at.X > 0.5 };
-    }
     public static class KeyboardNavigation
     {
         private sealed class Owner : AvaloniaObject;

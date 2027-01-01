@@ -50,7 +50,16 @@ public sealed class Marker : Avalonia.AvaloniaObject
         // Another reading direction puts the room for the stroke on the other side, and the text's own box says nothing of it.
         Avalonia.Visual.FlowDirectionProperty.Changed.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
         Avalonia.Controls.Control.LoadedEvent.AddClassHandler<Avalonia.Controls.TextBlock>((text, _) => Queue(text));
+        System.Windows.SystemParameters.StaticPropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName != nameof(System.Windows.SystemParameters.HighContrast)) return;
+            foreach (var (text, _) in Strokes) Queue(text);
+            ContrastChanged?.Invoke();
+        };
     }
+
+    /// <summary>The desktop's contrast setting came or went. It has no strokes.</summary>
+    internal static event Action? ContrastChanged;
 
     /// <summary>True while the theme writes its accents in ink.</summary>
     internal static bool ThemeHasInk() =>
@@ -314,8 +323,8 @@ public sealed class MarkerBack : Avalonia.Controls.Control
         // Below a color it is given, such as a group's on the keyboard map.
         Bind(InkProperty, this.GetResourceObservable("TabMarkerBrush"), Avalonia.Data.BindingPriority.Style);
         // The tab around it can get another cut or size without this one being drawn again.
-        Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; };
-        Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
+        Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; Marker.ContrastChanged -= InvalidateVisual; Marker.ContrastChanged += InvalidateVisual; };
+        Unloaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; Marker.ContrastChanged -= InvalidateVisual; };
     }
 
     private Avalonia.Point[]? _tab;

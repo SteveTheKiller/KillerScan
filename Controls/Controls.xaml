@@ -49,7 +49,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
                     <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
+                            kui:PaneEdge.Line="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             Padding="{TemplateBinding Padding}">
@@ -936,7 +936,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsToday" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
-                        <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/></Trigger>
+                        <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource OutsideDayTextBrush}"/></Trigger>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource MenuHoverBrush}"/></Trigger>
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
                         <Trigger Property="IsSelected" Value="True">
@@ -971,7 +971,7 @@
                         <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
                         <!-- Inactive before selected, so a selected month outside the range keeps its
                              on-accent text instead of dim text on the accent fill. -->
-                        <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/></Trigger>
+                        <Trigger Property="IsInactive" Value="True"><Setter Property="Foreground" Value="{DynamicResource OutsideDayTextBrush}"/></Trigger>
                         <Trigger Property="HasSelectedDays" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource PrimaryFillBrush}"/>
                             <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
@@ -1018,7 +1018,7 @@
                                        HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,4"/>
                         </DataTemplate>
                     </ControlTemplate.Resources>
-                    <Border x:Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    <Border x:Name="PART_Root" Background="{TemplateBinding Background}" kui:PaneEdge.Line="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource MenuCornerRadius}" Margin="6" Padding="8,6">
                         <Border.Effect><DropShadowEffect Color="Black" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
                         <Grid>
@@ -1414,7 +1414,7 @@
                             </Border.Effect>
                         </Border>
                         <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
+                                kui:PaneEdge.Line="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{DynamicResource MenuCornerRadius}">
                             <Grid>
@@ -1579,7 +1579,7 @@
                                         </Border.Effect>
                                     </Border>
                                     <Border Background="{DynamicResource MenuBackgroundBrush}"
-                                            BorderBrush="{DynamicResource MenuBorderBrush}"
+                                            kui:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                                             BorderThickness="1" CornerRadius="{DynamicResource FlyoutCornerRadius}">
                                         <Grid>
                                             <!-- Grain under the rows, never over them. -->
@@ -1715,7 +1715,8 @@
     <!-- The card: fill, frame, radius, shadow-room margin and the shadow itself. -->
     <Style x:Key="FlyoutCard" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource MenuBackgroundBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
+        <!-- Its raised edges, a pane's own. A card with a line in another color sets Line, not BorderBrush. -->
+        <Setter Property="kui:PaneEdge.Line" Value="{DynamicResource MenuBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="{DynamicResource PanelCornerRadius}"/>
         <!-- Margin is the room the drop shadow renders into: a Popup clips to its own bounds, so
@@ -1818,9 +1819,12 @@
                             <!-- Centered on the label's capitals for whatever font the theme uses (Controls/CapCenterMargin.cs). A fixed nudge only fits one face. -->
                             <Grid Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" DockPanel.Dock="Left">
                                 <Ellipse Width="14" Height="14" Fill="{DynamicResource RadioWellBrush}"/>
-                                <Ellipse x:Name="ring" Width="14" Height="14"
+                                <Ellipse x:Name="ring" Width="14" Height="14" Visibility="{DynamicResource UncutVisibility}"
                                          Stroke="{DynamicResource DimTextBrush}" StrokeThickness="1.5"
                                          Fill="Transparent"/>
+                                <!-- Beside cut paper it has a text field's edge, one pixel wide. -->
+                                <Border x:Name="edge" Width="14" Height="14" CornerRadius="7" Visibility="{DynamicResource CutVisibility}"
+                                        BorderBrush="{DynamicResource EmptyBoxEdgeBrush}" BorderThickness="1"/>
                                 <Ellipse x:Name="dot" Width="6" Height="6"
                                          Fill="{DynamicResource PrimaryBrush}" Visibility="Collapsed"/>
                             </Grid>
@@ -1832,6 +1836,7 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                         </Trigger>
                         <!-- Hovered: the ring takes RadioHoverFgBrush, which ThemeManager aliases
@@ -1839,6 +1844,7 @@
                              its hover fill, so it sets the key to white or the ring vanishes. -->
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource RadioHoverFgBrush}"/>
+                            <Setter TargetName="edge" Property="BorderBrush" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                             <Setter TargetName="bd" Property="Lifted" Value="True"/>
                         </Trigger>
@@ -1855,6 +1861,65 @@
                             <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter TargetName="dot" Property="Fill" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource RadioHoverFgBrush}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="{DynamicResource OffOpacity}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- A row of a language menu: ThemeRadio without its circle, so the flag stands at the edge. The picked row is a cut
+         piece in the selection's color. A screen reader still hears which one that is, and FlyoutPlacement scrolls to it,
+         because it is the RadioButton that is checked. 98SE and a contrast theme keep the circle. -->
+    <Style x:Key="LanguageRow" TargetType="RadioButton" BasedOn="{StaticResource ThemeRadio}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                    <kui:CutFace x:Name="bd" Background="Transparent"
+                            CornerRadius="{DynamicResource SmallCornerRadius}"
+                            Margin="-8,0,2,0"/>
+                    <Border Margin="-8,0,2,0" Padding="{DynamicResource ThemeRadioPadding}">
+                        <DockPanel LastChildFill="True" Background="Transparent">
+                            <Grid Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" DockPanel.Dock="Left" Visibility="{DynamicResource LanguageCircleVisibility}">
+                                <Ellipse Width="14" Height="14" Fill="{DynamicResource RadioWellBrush}"/>
+                                <Ellipse x:Name="ring" Width="14" Height="14"
+                                         Stroke="{DynamicResource DimTextBrush}" StrokeThickness="1.5"
+                                         Fill="Transparent"/>
+                                <Ellipse x:Name="dot" Width="6" Height="6"
+                                         Fill="{DynamicResource PrimaryBrush}" Visibility="Collapsed"/>
+                            </Grid>
+                            <ContentPresenter VerticalAlignment="Center"><ContentPresenter.Margin><MultiBinding Converter="{x:Static kl:CapCenterMargin.Lift}" ConverterParameter="0"><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontFamily"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="FontSize"/><Binding RelativeSource="{RelativeSource TemplatedParent}" Path="(TextOptions.TextFormattingMode)"/></MultiBinding></ContentPresenter.Margin></ContentPresenter>
+                        </DockPanel>
+                    </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
+                            <Setter TargetName="bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource LanguagePickedTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource RadioHoverFgBrush}"/>
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="bd" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Lifted" Value="False"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="ring" Property="Stroke" Value="{DynamicResource RadioHoverFgBrush}"/>
+                            <Setter TargetName="dot" Property="Fill" Value="{DynamicResource RadioHoverFgBrush}"/>
+                            <Setter TargetName="bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource LanguagePickedHoverTextBrush}"/>
                         </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -1902,7 +1967,7 @@
                             <Grid Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" DockPanel.Dock="Left">
                                 <Border CornerRadius="{DynamicResource ControlCornerRadius}" Width="14" Height="14" Background="{DynamicResource RadioWellBrush}"/>
                                 <Border CornerRadius="{DynamicResource ControlCornerRadius}" x:Name="ring" Width="14" Height="14"
-                                         BorderBrush="{DynamicResource DimTextBrush}" BorderThickness="1"
+                                         BorderBrush="{DynamicResource EmptyBoxEdgeBrush}" BorderThickness="1"
                                          Background="Transparent"/>
                                 <Grid Width="14" Height="14" IsHitTestVisible="False"><Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/><Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/><Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/><Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/></Grid>
 <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="10" x:Name="dot"
@@ -1935,6 +2000,9 @@
                             <Setter TargetName="dot" Property="Foreground" Value="{DynamicResource RadioHoverFgBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource RadioHoverFgBrush}"/>
                         </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="{DynamicResource OffOpacity}"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -2960,7 +3028,7 @@
     <Style x:Key="ColHeaderBtn" TargetType="Button">
         <Setter Property="Height" Value="22"/>
         <Setter Property="MinHeight" Value="{DynamicResource TableHeadMinHeight}"/>
-        <Setter Property="kui:HeadFace.Room" Value="0,3,4,4"/>
+        <Setter Property="kui:HeadFace.Room" Value="0,3,4,1"/>
         <Setter Property="Padding" Value="6,0"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Foreground" Value="{DynamicResource TableHeadTextBrush}"/>
@@ -2977,7 +3045,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                             <Setter TargetName="bg" Property="Lifted" Value="True"/>
-                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TableHeadHoverTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
@@ -3002,18 +3070,20 @@
     <Style x:Key="TreeExpander" TargetType="ToggleButton">
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Width" Value="16"/>
-        <Setter Property="Height" Value="16"/>
+        <Setter Property="MinHeight" Value="16"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border Background="Transparent" Width="16" Height="16">
+                    <!-- All of the gutter in the row takes the click. The arrow is 98SE's and a contrast theme's;
+                         elsewhere the item's TreeMark (CutFace.cs) draws a cut triangle there. -->
+                    <Border Background="Transparent" Width="16" MinHeight="16">
                         <!-- Canvas so the geometry coordinates below are absolute within the
                              16px gutter and line up with the connecting line, which sits at
                              x=7.5-8.5. A bare Path would be positioned by layout instead, and
                              the alignment this whole style exists for would drift.
                              The connector has its own gap, so the arrow needs no painted mask
                              and the actual theme surface remains visible behind it. -->
-                        <Canvas Width="16" Height="16">
+                        <Canvas Width="16" Height="16" VerticalAlignment="Center" Visibility="{DynamicResource UncutVisibility}">
                             <Path x:Name="arrow" Data="M 8.5,3.5 L 13,7.5 L 8.5,11.5"
                                   StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                   Stroke="{DynamicResource DimTextBrush}" SnapsToDevicePixels="False"/>
@@ -3064,8 +3134,10 @@
                         <!-- Connecting lines. The vertical runs the full height of the node and
                              its children; the horizontal is the stub out to this node's icon.
                              For the last child the vertical is cut to an elbow (see trigger)
-                             so it stops at the join instead of trailing into empty space. -->
-                        <Grid Grid.Row="0" Width="1" HorizontalAlignment="Center">
+                             so it stops at the join instead of trailing into empty space.
+                             These are 98SE's and a contrast theme's. TreeMark draws the others. -->
+                        <kui:TreeMark x:Name="mark" Grid.RowSpan="2" Width="16" IsHot="{Binding IsMouseOver, ElementName=Expander}"/>
+                        <Grid Grid.Row="0" Width="1" HorizontalAlignment="Center" Visibility="{DynamicResource UncutVisibility}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
@@ -3075,7 +3147,7 @@
                             <Rectangle x:Name="VerLineBottom" Grid.Row="1" Margin="0,4,0,0"
                                        Fill="{DynamicResource TreeLineBrush}" SnapsToDevicePixels="True"/>
                         </Grid>
-                        <Rectangle x:Name="VerLineTail" Grid.Row="1" Width="1" HorizontalAlignment="Center"
+                        <Rectangle x:Name="VerLineTail" Grid.Row="1" Width="1" HorizontalAlignment="Center" Opacity="{DynamicResource UncutOpacity}"
                                    Fill="{DynamicResource TreeLineBrush}" SnapsToDevicePixels="True"/>
                         <!-- Only drawn for a node with no expander. Where there IS one the
                              chevron is the connector - its tips meet the vertical line at x=8
@@ -3083,11 +3155,11 @@
                              would just be the line showing through the arms again. -->
                         <Rectangle x:Name="HorLine" Height="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center" HorizontalAlignment="Stretch"
-                                   Visibility="Collapsed"
+                                   Visibility="Collapsed" Opacity="{DynamicResource UncutOpacity}"
                                    Fill="{DynamicResource TreeLineBrush}" SnapsToDevicePixels="True"/>
 
                         <ToggleButton x:Name="Expander" Style="{StaticResource TreeExpander}"
-                                      ClickMode="Press" VerticalAlignment="Center"
+                                      ClickMode="Press"
                                       IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"/>
 
                         <kui:CutFace x:Name="Bd" InRows="True" Grid.Column="1" CornerRadius="{DynamicResource SmallCornerRadius}" Margin="2,0,0,0"
@@ -3103,6 +3175,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsExpanded" Value="False">
                             <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="mark" Property="IsOpen" Value="False"/>
                         </Trigger>
                         <!-- No children means no chevron, so the elbow stub takes over as the
                              connector. The vertical stays either way: a leaf still belongs to
@@ -3110,6 +3183,7 @@
                         <Trigger Property="HasItems" Value="False">
                             <Setter TargetName="Expander" Property="Visibility" Value="Hidden"/>
                             <Setter TargetName="HorLine" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="mark" Property="HasBranch" Value="False"/>
                             <Setter TargetName="VerLineTop" Property="Margin" Value="0"/>
                             <Setter TargetName="VerLineBottom" Property="Margin" Value="0"/>
                         </Trigger>
@@ -3142,6 +3216,7 @@
                             </DataTrigger.Binding>
                             <Setter TargetName="VerLineTail" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="VerLineBottom" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="mark" Property="IsLast" Value="True"/>
                         </DataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
@@ -3221,102 +3296,30 @@
         </Setter>
     </Style>
 
-    <!-- SCROLL EDGE SHADOWS for the file browser and Performance. KillerScan 1.8.0 is the
-         reference: a dark gradient at an edge only while more content lies past it. The cues
-         span the scrollbar column and row and the bars draw above them, so the shadow runs
-         underneath the scrollbars out to the pane edges. List spacing belongs in the
-         ScrollViewer's Padding, inside the scrolling content, so the shadow is not inset by it.
-         EdgeShadowOpacity is the shadow's strength: full by default, less on Light, whose pale
-         page the same black turned mid-gray, and 0 on 98SE, which has no shadows. -->
+    <!-- The scroll shadows are gone (ScrollFade.cs has their place). A template of an app's own that
+         still names one finds it here, and it draws nothing. -->
     <kui:ScrollEdgeVisibilityConverter x:Key="ScrollEdgeVisibility"/>
     <Style x:Key="ScrollCueBase" TargetType="Border">
         <Setter Property="IsHitTestVisible" Value="False"/>
-        <Setter Property="Opacity" Value="{DynamicResource EdgeShadowOpacity}"/>
-        <Setter Property="Panel.ZIndex" Value="99"/>
     </Style>
-    <!-- The top cue draws no rule of its own: under a content border, a 1px rule along the
-         clipped edge doubled that border while scrolled. A host with no border above it (the
-         Shortcuts card) asks for one through the viewer's BorderThickness.
-         Where a page meets its open tab the two are one surface, so the top and the bottom cue
-         leave the tab's width out. The app answers ScrollTopCueMask or ScrollBottomCueMask in the
-         viewer's own resources with a brush that is clear across the tab and moves it with the tab.
-         Without an answer there is no mask. -->
-    <Style x:Key="ScrollTopCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
-        <Setter Property="OpacityMask" Value="{DynamicResource ScrollTopCueMask}"/>
-        <Setter Property="CornerRadius" Value="{DynamicResource ScrollCueCorners}"/>
-        <Setter Property="Height" Value="24"/>
-        <Setter Property="VerticalAlignment" Value="Top"/>
-        <Setter Property="Background">
-            <Setter.Value>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="#80000000" Offset="0"/>
-                    <GradientStop Color="#38000000" Offset="0.35"/>
-                    <GradientStop Color="#00000000" Offset="1"/>
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
-    </Style>
-    <LinearGradientBrush x:Key="ScrollBottomCueBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#00000000" Offset="0"/>
-        <GradientStop Color="#38000000" Offset="0.65"/>
-        <GradientStop Color="#80000000" Offset="1"/>
-    </LinearGradientBrush>
-    <Style x:Key="ScrollBottomCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
-        <Setter Property="OpacityMask" Value="{DynamicResource ScrollBottomCueMask}"/>
-        <Setter Property="CornerRadius" Value="{DynamicResource ScrollCueCorners}"/>
-        <Setter Property="Height" Value="28"/>
-        <Setter Property="VerticalAlignment" Value="Bottom"/>
-        <Setter Property="Background" Value="{DynamicResource ScrollBottomCueBrush}"/>
-    </Style>
-    <LinearGradientBrush x:Key="ScrollLeftCueBrush" StartPoint="1,0" EndPoint="0,0">
-        <GradientStop Color="#00000000" Offset="0"/>
-        <GradientStop Color="#38000000" Offset="0.65"/>
-        <GradientStop Color="#80000000" Offset="1"/>
-    </LinearGradientBrush>
-    <!-- A viewer whose left edge is a fixed gutter (a text editor's line numbers) hides this cue
-         by answering ScrollLeftCueBrush with Transparent in its own resources: the columns scroll
-         beside the gutter, never out from under it. -->
-    <Style x:Key="ScrollLeftCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
-        <Setter Property="Width" Value="28"/>
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="Background" Value="{DynamicResource ScrollLeftCueBrush}"/>
-    </Style>
-    <Style x:Key="ScrollRightCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
-        <Setter Property="Width" Value="28"/>
-        <Setter Property="HorizontalAlignment" Value="Right"/>
-        <Setter Property="Background">
-            <Setter.Value>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#00000000" Offset="0"/>
-                    <GradientStop Color="#38000000" Offset="0.65"/>
-                    <GradientStop Color="#80000000" Offset="1"/>
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
-    </Style>
+    <Style x:Key="ScrollTopCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}"/>
+    <Style x:Key="ScrollBottomCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}"/>
+    <Style x:Key="ScrollLeftCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}"/>
+    <Style x:Key="ScrollRightCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}"/>
 
-    <!-- BareScrollViewer's layout (no corner block, the vertical bar runs through the corner)
-         with the four edge cues under the bars.
-         The template finds its top and bottom cue by name from the viewer outward, so a style that
-         brings its own ScrollTopCue and ScrollBottomCue (OverlayScrollViewer) needs no template of
-         its own. Give the viewer room on every side out to its surface's edge and put the page's
-         breathing room on the content: a viewer inside a padded pane leaves its shadow short of the
-         edge. -->
+    <!-- BareScrollViewer's layout (no corner block, the vertical bar runs through the corner), and what
+         scrolls fades out at an edge with more behind it (ScrollFade.cs). A viewer beside a fixed
+         gutter, such as a text editor's line numbers, leaves that edge out of kui:ScrollFade.Edges.
+         Give the viewer room on every side out to its surface's edge and put the page's breathing
+         room on the content: a viewer inside a padded pane fades short of the edge. -->
     <Style x:Key="ShadowScrollViewer" TargetType="ScrollViewer">
         <Style.Resources>
             <!-- What the vertical scrollbar keeps clear of. A viewer that fills a card whose Close
                  button floats over the corner answers it in its own resources, as 0,32,0,0. It is
                  stated here so a list inside such a card keeps its whole scrollbar. -->
             <Thickness x:Key="ScrollBarClearance">0</Thickness>
-            <!-- A viewer that reaches a card's round corners answers them the same way, as 0,0,5,5
-                 for the two at the foot of a card with a 6px corner and a 1px border. -->
-            <CornerRadius x:Key="ScrollCueCorners">0</CornerRadius>
         </Style.Resources>
-        <!-- The viewer draws no border of its own; BorderBrush and BorderThickness are the top
-             cue's rule, none by default, so a host with no border above it can ask for one and
-             give it a gradient on a gradient surface (the Shortcuts card). -->
-        <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="kui:ScrollFade.Edges" Value="All"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollViewer">
@@ -3332,47 +3335,13 @@
                         <!-- ScrollViewportRowSpan is 2 on every ordinary theme, so the content runs
                              on under the horizontal bar and the bar floats over it like the
                              vertical one does: no empty strip along the foot. 98SE states 1 and
-                             keeps a real reserved Win98 bar. The host is a separate element so an
-                             app can fade the content sideways on it and up and down on the
-                             presenter; one linear mask cannot do both axes. -->
+                             keeps a real reserved Win98 bar. The content fades up and down on the
+                             presenter and sideways on the host; one linear mask cannot do both. -->
                         <Border x:Name="ViewportFadeHost" Grid.Row="0" Grid.Column="0"
                                 Grid.RowSpan="{DynamicResource ScrollViewportRowSpan}">
                             <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
                                                     Margin="{TemplateBinding Padding}"
                                                     CanContentScroll="{TemplateBinding CanContentScroll}"/>
-                        </Border>
-                        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Style="{DynamicResource ScrollTopCue}"
-                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                            <Border.Visibility>
-                                <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
-                                    <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                </MultiBinding>
-                            </Border.Visibility>
-                        </Border>
-                        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{DynamicResource ScrollBottomCue}">
-                            <Border.Visibility>
-                                <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
-                                    <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                </MultiBinding>
-                            </Border.Visibility>
-                        </Border>
-                        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource ScrollLeftCue}">
-                            <Border.Visibility>
-                                <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
-                                    <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                </MultiBinding>
-                            </Border.Visibility>
-                        </Border>
-                        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollRightCue}">
-                            <Border.Visibility>
-                                <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
-                                    <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                </MultiBinding>
-                            </Border.Visibility>
                         </Border>
                         <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Panel.ZIndex="100"
                                    Margin="{DynamicResource ScrollBarClearance}"
@@ -3393,51 +3362,21 @@
         </Setter>
     </Style>
 
-    <!-- What scrolls on a card or a settings page: ShadowScrollViewer with a softer shadow, as strong
-         on Light as on the dark themes. -->
-    <Style x:Key="OverlayScrollViewer" TargetType="ScrollViewer" BasedOn="{StaticResource ShadowScrollViewer}">
-        <Style.Resources>
-            <Style x:Key="ScrollTopCue" TargetType="Border" BasedOn="{StaticResource ScrollTopCue}">
-                <Setter Property="Opacity" Value="{DynamicResource EdgeFadeOpacity}"/>
-                <Setter Property="Background">
-                    <Setter.Value>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Color="#50000000" Offset="0"/>
-                            <GradientStop Color="#22000000" Offset="0.35"/>
-                            <GradientStop Color="#00000000" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-            <Style x:Key="ScrollBottomCue" TargetType="Border" BasedOn="{StaticResource ScrollBottomCue}">
-                <Setter Property="Opacity" Value="{DynamicResource EdgeFadeOpacity}"/>
-                <Setter Property="Background">
-                    <Setter.Value>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                            <GradientStop Color="#00000000" Offset="0"/>
-                            <GradientStop Color="#22000000" Offset="0.65"/>
-                            <GradientStop Color="#50000000" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-        </Style.Resources>
-    </Style>
+    <!-- What scrolls on a card or a settings page. It fades like every other. -->
+    <Style x:Key="OverlayScrollViewer" TargetType="ScrollViewer" BasedOn="{StaticResource ShadowScrollViewer}"/>
 
     <!-- SHADOW DATA GRID: a table tool's DataGrid on ShadowScrollViewer's terms. The stock
          template reserves a strip along the foot for the horizontal bar; here the bar floats over
-         the rows (98SE keeps its reserved Win98 bar through ScrollViewportRowSpan) and the four
-         edge cues say where more rows or columns lie. The column headings span the scrollbar
-         column, so their strip runs to the pane edge, and sit above the cues: the top shadow
-         falls from the heading onto the rows, the side shadows never cross the heading. Row
-         headers and the select-all corner are left out; the family tables show column headings
-         only. -->
+         the rows (98SE keeps its reserved Win98 bar through ScrollViewportRowSpan), and the rows fade
+         out under the headings and where more rows or columns lie. The column headings span the
+         scrollbar column, so 98SE's strip runs to the pane edge. Row headers and the select-all
+         corner are left out; the family tables show column headings only. -->
     <ControlTemplate x:Key="ShadowDataGridTemplate" TargetType="DataGrid">
         <Border Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
                 Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-            <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False">
+            <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False" kui:ScrollFade.Edges="All">
                 <ScrollViewer.Template>
                     <ControlTemplate TargetType="ScrollViewer">
                         <Grid>
@@ -3457,38 +3396,6 @@
                                     Grid.RowSpan="{DynamicResource ScrollViewportRowSpan}">
                                 <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
                                                         CanContentScroll="{TemplateBinding CanContentScroll}"/>
-                            </Border>
-                            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource ScrollTopCue}">
-                                <Border.Visibility>
-                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
-                                        <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                        <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    </MultiBinding>
-                                </Border.Visibility>
-                            </Border>
-                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollBottomCue}">
-                                <Border.Visibility>
-                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
-                                        <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                        <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    </MultiBinding>
-                                </Border.Visibility>
-                            </Border>
-                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource ScrollLeftCue}">
-                                <Border.Visibility>
-                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
-                                        <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                        <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    </MultiBinding>
-                                </Border.Visibility>
-                            </Border>
-                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollRightCue}">
-                                <Border.Visibility>
-                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
-                                        <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                        <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                    </MultiBinding>
-                                </Border.Visibility>
                             </Border>
                             <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Panel.ZIndex="100"
                                        Orientation="Vertical" Cursor="Arrow"
@@ -3520,7 +3427,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TreeView">
                     <Border Background="{TemplateBinding Background}" BorderThickness="0">
-                        <ScrollViewer Style="{StaticResource BareScrollViewer}"
+                        <ScrollViewer Style="{StaticResource BareScrollViewer}" kui:ScrollFade.Edges="All"
                                       Padding="{TemplateBinding Padding}"
                                       CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}"
                                       HorizontalScrollBarVisibility="Auto"
@@ -3620,7 +3527,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Entry name: normal for folders, muted for files, white while selected. -->
+    <!-- Entry name: the text's full color (98SE has muted files), and the selection's while selected. -->
     <Style x:Key="PickerName" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -3629,7 +3536,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsFolder}" Value="False">
-                <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource FileNameTextBrush}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
@@ -3642,7 +3549,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource FileMetaTextBrush}"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
@@ -3728,7 +3635,8 @@
     <!-- Sortable column header buttons (details view), each a piece of paper on the pane (HeadFace in CutFace.cs). -->
     <Style x:Key="PickerColBtn" TargetType="Button">
         <Setter Property="MinHeight" Value="{DynamicResource TableHeadMinHeight}"/>
-        <Setter Property="kui:HeadFace.Room" Value="-4,3,-2,4"/>
+        <Setter Property="kui:HeadFace.Room" Value="-4,3,-2,1"/>
+        <Setter Property="kui:HeadFace.OnWhite" Value="True"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource PickerHeadTextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
@@ -3746,7 +3654,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Bd" Property="Lifted" Value="True"/>
-                            <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource PickerHeadHoverTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource SelectionBg}"/>
@@ -3841,10 +3749,36 @@
         <Setter Property="Background" Value="{DynamicResource TableRowBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="BorderThickness" Value="0"/>
+        <!-- WPF's own template, with the row's color as a strip with slanted ends (RowStrip in CutFace.cs). -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridRow">
+                    <kui:RowStrip x:Name="DGR_Border" Whole="True" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+                        <SelectiveScrollingGrid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <kui:RowStrip Grid.Column="1" Whole="False" HorizontalAlignment="Left" Background="{TemplateBinding Background}">
+                                <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </kui:RowStrip>
+                            <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" Visibility="{TemplateBinding DetailsVisibility}"
+                                                      SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
+                            <DataGridRowHeader Grid.RowSpan="2" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
+                                               Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
+                        </SelectiveScrollingGrid>
+                    </kui:RowStrip>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
         <Style.Triggers>
-            <!-- GridRowAltBrush, not RowAltBrush: identical on every ordinary theme (the token
-                 mirrors it), but 98SE states its own solid stripe so the Events/Processes/
-                 Registry tables read white-and-gray striped. -->
+            <!-- GridRowAltBrush, not RowAltBrush: a quieter tint in the cut themes, and 98SE states its
+                 own solid stripe so the Events/Processes/Registry tables read white-and-gray striped. -->
             <Trigger Property="AlternationIndex" Value="1">
                 <Setter Property="Background" Value="{DynamicResource GridRowAltBrush}"/>
             </Trigger>
@@ -3852,8 +3786,8 @@
                 <Setter Property="Background" Value="{DynamicResource RowHoverBrush}"/>
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource GridRowSelectedBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource GridRowSelectedTextBrush}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -3872,18 +3806,16 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
-            <!-- GridSelectedTextBrush mirrors PrimaryBrush - exactly the accent this trigger
-                 always set, so nothing changes on the ordinary themes. 98SE states WHITE: its
-                 selected row is a solid navy block and PrimaryBrush IS that navy, which is what
-                 made selected text unreadable in the Registry/Events/Processes tables. -->
+            <!-- The words of a selection, as in every list. 98SE states its white: its selected row
+                 is a solid navy block and PrimaryBrush IS that navy. -->
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource GridSelectedTextBrush}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
 
-    <!-- Column header: a piece of paper of its own on the pane, a step lighter than that, with the text's
-         full color (HeadFace in CutFace.cs). In 98SE and a contrast theme it is the old strip:
+    <!-- Column header: a piece of paper of its own on the pane, in the color of the gray buttons and with
+         their words, or white in Light (HeadFace in CutFace.cs). In 98SE and a contrast theme it is the old strip:
          TableHeaderBrush behind, MutedTextBrush type at 11, and a 1px HeaderLineBrush line underneath.
          Resize grippers are wired to the exact PART_ names WPF expects; a template that drops them
          silently kills column resizing. -->
@@ -3893,7 +3825,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TableHeadTextBrush}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="Padding" Value="{DynamicResource TableHeadPadding}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource HeaderLineBrush}"/>
         <Setter Property="BorderThickness" Value="0,0,0,1"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -3919,7 +3851,7 @@
                                 <TextBlock x:Name="sortGlyph" Grid.Column="1"
                                            Text="&#x25B2;" FontSize="8"
                                            VerticalAlignment="Center" Margin="6,1,0,0"
-                                           Foreground="{DynamicResource PrimaryBrush}"
+                                           Foreground="{DynamicResource TableHeadArrowBrush}"
                                            Visibility="Collapsed"/>
                             </Grid>
                         </kui:HeadFace>
@@ -3948,19 +3880,20 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                             <Setter TargetName="hdrBg" Property="Lifted" Value="True"/>
-                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TableHeadHoverTextBrush}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
                             <Setter TargetName="hdrBg" Property="Tint" Value="{DynamicResource SelectionBg}"/>
                             <Setter TargetName="hdrBg" Property="Lifted" Value="False"/>
                             <Setter Property="Foreground" Value="{DynamicResource TableHeadPressedTextBrush}"/>
+                            <Setter TargetName="sortGlyph" Property="Foreground" Value="{DynamicResource TableHeadPressedArrowBrush}"/>
                         </Trigger>
                         <!-- Headers are tab stops for the Apps key column menu: an accent edge marks keyboard focus. -->
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="hdrBg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             <Setter TargetName="hdrBg" Property="BorderThickness" Value="1"/>
-                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TableHeadHoverTextBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -4455,7 +4388,7 @@
         <Setter Property="OverridesDefaultStyle" Value="True"/>
         <Setter Property="Background" Value="{DynamicResource DropDownFieldBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource InputEdgeBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="FontSize" Value="11"/>

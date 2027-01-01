@@ -509,7 +509,19 @@ public class SharedDataGrid : Avalonia.Controls.DataGrid
             KillerScan.Services.ThemeManager.ThemeChanged -= FitColumns; KillerScan.Services.ThemeManager.ThemeChanged += FitColumns;
         };
         Unloaded += (_, _) => KillerScan.Services.ThemeManager.ThemeChanged -= FitColumns;
+        // The row the keyboard goes to stays clear of the fade at the table's edges. The table moves in a handler of its own, before this one.
+        int was = -1;
+        AddHandler(KeyDownEvent, (_, _) => was = SelectedIndex, Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(KeyDownEvent, (_, _) =>
+        {
+            if (SelectedIndex != was && ItemsSource is not null) KillerScan.Controls.ScrollFade.Clear(this, Items.Cast<object?>().ToList(), was, SelectedIndex);
+        }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
+        Sorting += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (_rows is not null && ItemsSource is not null) KillerScan.Controls.ScrollFade.ClearSorted(this, _rows, Items.Cast<object?>().ToList());
+        }, Avalonia.Threading.DispatcherPriority.Background);
     }
+    private Avalonia.Controls.Control? _rows;
     // The header strip runs on over the scroll bar, in the table's own header look. It shares the bar's column, so it takes no room
     // for a title it doesn't have: that made the column wider than the bar, which then stood off the table's edge.
     protected override void OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs e)
@@ -518,6 +530,8 @@ public class SharedDataGrid : Avalonia.Controls.DataGrid
         // Avalonia's own line under the headings goes where those are cut pieces on the pane (HeadFace in CutFace.cs).
         if (e.NameScope.Find<Avalonia.Controls.Shapes.Rectangle>("PART_ColumnHeadersAndRowsSeparator") is { } line)
             line.Bind(OpacityProperty, Avalonia.Controls.ResourceNodeExtensions.GetResourceObservable(this, "CutPaper", cut => cut is true ? 0.0 : 1.0));
+        if ((_rows = e.NameScope.Find<Avalonia.Controls.Control>("PART_RowsPresenter")) is { } rows)
+            KillerScan.Controls.ScrollFade.Table(this, rows, e.NameScope.Find<Avalonia.Controls.Primitives.ScrollBar>("PART_VerticalScrollbar"), e.NameScope.Find<Avalonia.Controls.Primitives.ScrollBar>("PART_HorizontalScrollbar"));
         if (ColumnHeaderTheme == null || e.NameScope.Find<DataGridColumnHeader>("PART_TopRightCornerHeader") is not { } corner) return;
         corner.Theme = ColumnHeaderTheme;
         corner.Padding = default;

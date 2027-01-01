@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using KillerScan.Shell;
 
@@ -166,6 +167,7 @@ namespace KillerScan.Controls
         /// </summary>
         internal static void CloseOnSecondClick(ContextMenu menu, FrameworkElement button)
         {
+            Follow(menu, button);
 #if NET48 || WINDOWS
             int? closing = null;   // the time stamp of the press that closed the menu
             bool rightClosed = false;
@@ -204,6 +206,51 @@ namespace KillerScan.Controls
                 rightClosed = false;
             }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 #endif
+        }
+
+        // In a short window a long menu scrolls. It opens with its picked row in sight, which is the RadioButton in it that is checked, and
+        // doesn't move where that row is in sight anyway. Escape closes it also while the keyboard is still in the window.
+        private static void Follow(ContextMenu menu, FrameworkElement button)
+        {
+            Window? owner = null;
+            void Escape(object sender, KeyEventArgs e)
+            {
+                if (e.Key != Key.Escape || !menu.IsOpen) return;
+                menu.IsOpen = false;
+                e.Handled = true;
+            }
+            menu.Opened += (_, _) =>
+            {
+                if (owner is not null) owner.PreviewKeyDown -= Escape;
+                owner = Window.GetWindow(button);
+                if (owner is not null) owner.PreviewKeyDown += Escape;
+                Inside<ScrollViewer>(menu, _ => true)?.ScrollToTop();
+                menu.Dispatcher.BeginInvoke(new Action(() => Inside<RadioButton>(menu, row => row.IsChecked == true)?.BringIntoView()),
+                    System.Windows.Threading.DispatcherPriority.Loaded);
+            };
+            menu.Closed += (_, _) =>
+            {
+                if (owner is not null) owner.PreviewKeyDown -= Escape;
+                owner = null;
+            };
+#if !(NET48 || WINDOWS)
+            // WPF scrolls to a row the arrow keys reach. Not for a click, which would lose the row under the mouse.
+            menu.AddHandler(Avalonia.Input.InputElement.GotFocusEvent, (_, e) =>
+            {
+                if (e.NavigationMethod != Avalonia.Input.NavigationMethod.Pointer && e.Source is Avalonia.Controls.Control row and not Avalonia.Controls.MenuItem) row.BringIntoView();
+            }, handledEventsToo: true);
+#endif
+        }
+
+        private static T? Inside<T>(DependencyObject under, Func<T, bool> wanted) where T : class
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(under, i);
+                if (child is T one && wanted(one)) return one;
+                if (Inside(child, wanted) is { } deeper) return deeper;
+            }
+            return null;
         }
 
         /// <summary>
@@ -376,8 +423,11 @@ namespace KillerScan.Controls
             if (root == null || root.ActualHeight <= 0)
             {
                 menu.ClearValue(FrameworkElement.MaxHeightProperty);
+                menu.ClearValue(FrameworkElement.MaxWidthProperty);
                 return;
             }
+            // The language menu counts its columns from this (LanguageColumns.cs).
+            menu.MaxWidth = Math.Max(0, root.ActualWidth - 2 * Inset) + halo.Left + halo.Right;
             double foot = root.ActualHeight;
             if (_side != SidebarSide.Top && _pane != null && _pane.IsDescendantOf(root) && _pane.ActualHeight > 0)
                 foot = Math.Min(foot, PaneIn(_pane, root).Bottom);
@@ -411,6 +461,9 @@ namespace KillerScan.Controls
             double x = _side == SidebarSide.Left
                 ? topLeft.X + inX - halo.Left * fx
                 : bottomRight.X - popupSize.Width + halo.Right * fx - inX;
+            // One wider than the pane goes on over the rail instead of out of the window.
+            double wide = Device(new Point(root.ActualWidth, 0)).X;
+            x = Math.Max(inX - halo.Left * fx, Math.Min(x, wide - inX - popupSize.Width + halo.Right * fx));
 
             // The corner: visible card's foot eight pixels above the pane's foot (or its top below
             // the pane's top for a top sidebar).

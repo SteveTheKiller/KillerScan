@@ -435,6 +435,7 @@ internal static class TrashPolkaSurfaceTests
             column++;
             var r = Bounds(cell);
             if (r.Width < 12 || r.Height < 8) continue;
+            if (!AppDoors.Descendants(cell).OfType<TextBlock>().Any(words => words.Text.Length > 0)) continue;
             var colors = new List<(int R, int G, int B)>();
             for (int y = (int)r.Top + 1; y < (int)r.Bottom - 1; y++)
                 for (int x = (int)r.Left + 1; x < (int)r.Right - 1; x++)
@@ -446,7 +447,8 @@ internal static class TrashPolkaSurfaceTests
             int Dist((int R, int G, int B) c) => Math.Abs(c.R - bg.R) + Math.Abs(c.G - bg.G) + Math.Abs(c.B - bg.B);
             var text = colors.Where(c => Dist(c) > 40).OrderByDescending(Dist).ToList();
             if (text.Count < 15) continue;
-            var core = text.Take(Math.Max(5, text.Count / 5)).ToList();
+            // Only the letters' own pixels: the row is a gradient, so its other end is a good way off the background too.
+            var core = text.Take(8).ToList();
             var ink = ((int)core.Average(c => c.R), (int)core.Average(c => c.G), (int)core.Average(c => c.B));
             double ratio = Contrast(ink, bg);
             Console.WriteLine($"selected row {accent}: column {column} text #{ink.Item1:X2}{ink.Item2:X2}{ink.Item3:X2} on #{bg.R:X2}{bg.G:X2}{bg.B:X2}, {ratio:F2}:1.");

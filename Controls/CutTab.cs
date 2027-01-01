@@ -496,6 +496,8 @@ namespace KillerScan.Controls
     /// the right. Set Line on the pane's border in place of BorderBrush, to the key that BorderBrush had, and swap Line where the app
     /// swapped BorderBrush. While it is the theme's PaneBorderBrush the border has the two edges, and any other brush, such as the ring
     /// of the pane with the focus, is drawn as it is. 98SE and a Windows contrast theme (CutPaper) keep the line.
+    /// <para>What floats over the window has the same edges: a menu, a flyout or a tooltip, whose Line is MenuBorderBrush, and the About
+    /// card, whose Line is OverlayEdgeBrush. FlyoutCard has it already. A separator stays a BorderBrush or a Background.</para>
     /// <para>The border is 1 thick. One without a Background lies over the pane, and what is under it shows through its edges.</para>
     /// </summary>
     public sealed class PaneEdge
@@ -586,9 +588,12 @@ namespace KillerScan.Controls
         /// <summary>The key of the color a pane's artwork is drawn on, or null for one without any. ThemeMotif sets it.</summary>
         internal static Func<FrameworkElement, string?>? InkedOn { get; set; }
 
-        /// <summary>Whether a pane or a tab whose outline has this brush is raised instead.</summary>
+        // The lines of a pane, of a menu or whatever else floats over the window, and of the About card.
+        private static readonly string[] Lines = { "PaneBorderBrush", "MenuBorderBrush", "OverlayEdgeBrush" };
+
+        /// <summary>Whether a pane, a tab, a menu or a card whose outline has this brush is raised instead.</summary>
         internal static bool Raises(FrameworkElement on, Brush? line) => line is not null && on.TryFindResource("CutPaper") is true
-            && on.TryFindResource("PaneBorderBrush") is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color);
+            && Lines.Any(key => on.TryFindResource(key) is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color));
 
         /// <summary>The two colors of a pane's edges, or a tool bar's (IsBar), on this fill. Artwork has no color of its own and counts as the face it is drawn on.</summary>
         internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill)

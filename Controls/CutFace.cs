@@ -51,7 +51,7 @@ namespace KillerScan.Controls
             this.SetResourceReference(GrainProperty, "GrainOpacity");
             this.IsEnabledChanged += (_, _) => InvalidateVisual();
             // A part of a split button hears nothing when the part beside it changes its size or goes.
-            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; if (SplitName() is not null) LayoutUpdated += OnLayoutUpdated; };
+            Loaded += (_, _) => { Whole(); LayoutUpdated -= OnLayoutUpdated; if (SplitName() is not null) LayoutUpdated += OnLayoutUpdated; };
             Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
         }
 
@@ -59,13 +59,16 @@ namespace KillerScan.Controls
 
         /// <summary>The button is up.</summary>
         public static readonly DependencyProperty LiftedProperty = DependencyProperty.Register(
-            nameof(Lifted), typeof(bool), typeof(CutFace), new PropertyMetadata(false, (d, _) => (d as CutFace)?.Move()));
+            nameof(Lifted), typeof(bool), typeof(CutFace), new PropertyMetadata(false, (d, _) => (d as CutFace)?.LiftedChanged()));
+        private protected virtual void LiftedChanged() => Move();
         public bool Lifted { get => GetValue(LiftedProperty) is true; set => SetValue(LiftedProperty, value); }
 
         /// <summary>The fill of the cut piece where it isn't the Background, which 98SE and a contrast theme go on using.</summary>
         public static readonly DependencyProperty CutFillProperty = DependencyProperty.Register(
             nameof(CutFill), typeof(Brush), typeof(CutFace), new PropertyMetadata(null, Redraw));
         public Brush? CutFill { get => GetValue(CutFillProperty) as Brush; set => SetValue(CutFillProperty, value); }
+
+        private protected virtual Brush? Fill => CutFill ?? Background;
 
         /// <summary>A tint over the cut piece's fill: a button that is on, under the pointer or pressed.</summary>
         public static readonly DependencyProperty TintProperty = DependencyProperty.Register(
@@ -165,7 +168,22 @@ namespace KillerScan.Controls
         private protected virtual bool AlwaysStands => false;
 
         // The theme cuts its pieces now, or it no longer does.
-        private protected virtual void PaperChanged() => Move();
+        private protected virtual void PaperChanged() { Move(); Whole(); }
+
+        // A piece reaches a little past its box. Avalonia cuts a control off at its own, unless it or its style says otherwise, and WPF doesn't.
+#if NET48 || WINDOWS
+        private void Whole() { }
+#else
+        private IDisposable? _whole;
+        private void Whole()
+        {
+            if (TemplatedParent is not Avalonia.Controls.Control owner) return;
+            // The row of a checkbox or a radio begins left of its box in every theme.
+            if (!IsCut && Margin.Left >= 0) { _whole?.Dispose(); _whole = null; }
+            else if (_whole is null && !owner.IsSet(Avalonia.Visual.ClipToBoundsProperty))
+                _whole = owner.SetValue(Avalonia.Visual.ClipToBoundsProperty, false, Avalonia.Data.BindingPriority.Style);
+        }
+#endif
 
         private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as CutFace)?.InvalidateVisual();
 
@@ -383,7 +401,7 @@ namespace KillerScan.Controls
             if (Background is not null) dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, up, w, h));
             Point[] corners = Corners();
             Geometry piece = CutTab.Shape(corners);
-            Brush? fill = CutFill ?? Background;
+            Brush? fill = Fill;
             if (Shows(fill)) dc.DrawGeometry(fill, null, piece);
             if (Shows(Tint)) dc.DrawGeometry(Tint, null, piece);
             if (Shows(fill)) Grained(dc, piece, fill);
@@ -401,7 +419,9 @@ namespace KillerScan.Controls
             {
                 double line = CutTab.Hairline(this) * BorderThickness.Top;
                 Point[] middle = Inside(corners, line / 2);
-                dc.DrawGeometry(null, new Pen(BorderBrush!, line) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(middle));
+                // The list of a dropdown floats, so it has the edges of a menu.
+                if (Joined is not null && PaneEdge.Raises(this, BorderBrush)) CutTab.DrawEdges(dc, this, corners, PaneEdge.On(this, Background));
+                else dc.DrawGeometry(null, new Pen(BorderBrush!, line) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(middle));
                 if (Joined is CutFace { IsCut: true } field && Shows(field.BorderBrush))
                     dc.DrawLine(new Pen(field.BorderBrush!, line), middle[Above ? 3 : 0], middle[Above ? 2 : 1]);
                 // A line in a color of its own stays whole, and the raised edges lie inside it.
@@ -413,7 +433,7 @@ namespace KillerScan.Controls
         private bool Artwork => GetValue(ArtworkProperty) is true;
 
         // What the piece is filled with. Trash Polka's main button is filled by its tint alone.
-        private Brush? Seen => (CutFill ?? Background) is { } fill && Shows(fill) ? fill : Tint;
+        private Brush? Seen => Fill is { } fill && Shows(fill) ? fill : Tint;
 
         // How strong its raised edges are, from 0 to 1. They come with the lift, and what has the selection's color stands out at rest too.
         private double Standing
@@ -548,11 +568,12 @@ namespace KillerScan.Controls
     }
 
     /// <summary>
-    /// The paper behind the heading of one column of a table: a piece a step lighter than the pane it lies on, with the raised edges and a small
-    /// shadow. It fills the heading in its template, or its cell of a table that is built by hand, and lies inside that with a gap all round
-    /// (<see cref="RoomProperty"/>), so the words stay where they were.
+    /// The paper behind the heading of one column of a table: gray like the gray buttons, or white on Light's gray paper, with the raised edges
+    /// and a small shadow. It fills the heading in its template, or its cell of a table that is built by hand, and lies inside that with a gap all round
+    /// (<see cref="RoomProperty"/>). The gap is wider above than below, so words in the middle of the heading stand one above the middle of the
+    /// piece, and the first row begins right under it.
     /// <para>One that sorts is clean and rises under the pointer, by <see cref="CutFace.Lifted"/>. One that can't be clicked has the film grain and
-    /// stays: a column that doesn't sort, or a piece with IsEnabled false. The strip past the last column has no piece.</para>
+    /// stays: a column that doesn't sort, or a piece with IsEnabled false. The last column's piece goes on to the end of the rows.</para>
     /// In 98SE and in a Windows contrast theme it is a Border with the Background and the line its style gives it.
     /// </summary>
     public class HeadFace : CutFace
@@ -560,20 +581,91 @@ namespace KillerScan.Controls
         public HeadFace()
         {
             Stands = true;
-            this.SetResourceReference(CutFillProperty, "TableHeadBrush");
+            this.SetResourceReference(RestProperty, "TableHeadBrush");
+            this.SetResourceReference(OverProperty, "TableHeadHoverBrush");
+            this.SetResourceReference(WhiteRestProperty, "PickerHeadBrush");
+            this.SetResourceReference(WhiteOverProperty, "PickerHeadHoverBrush");
+            LayoutUpdated += Reach;
+#if !NO_TABLES
+            Unloaded += (_, _) => { _table = null; _bar = null; };
+#endif
         }
+
+        private static DependencyProperty Named(string name) => DependencyProperty.Register(name, typeof(object), typeof(HeadFace), new PropertyMetadata(null, (d, _) => (d as HeadFace)?.InvalidateVisual()));
+        private static readonly DependencyProperty RestProperty = Named("Rest"), OverProperty = Named("Over"), WhiteRestProperty = Named("WhiteRest"), WhiteOverProperty = Named("WhiteOver");
+
+        // The colors of the theme, on the surface it lies on, at rest and under the pointer. A CutFill of its own goes first.
+        private protected override Brush? Fill
+        {
+            get
+            {
+                if (CutFill is { } own) return own;
+                bool white = TemplatedParent is DependencyObject head && GetOnWhite(head), over = Lifted && CanBeClicked;
+                return GetValue(white ? over ? WhiteOverProperty : WhiteRestProperty : over ? OverProperty : RestProperty) as Brush;
+            }
+        }
+
+        private protected override void LiftedChanged() { base.LiftedChanged(); InvalidateVisual(); }
+
+        /// <summary>On a heading over the file window's list, which is white paper in Light. A white piece can't be told on that, so it is gray there.</summary>
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty OnWhiteProperty = DependencyProperty.RegisterAttached("OnWhite", typeof(bool), typeof(HeadFace), new PropertyMetadata(false));
+#else
+        public static readonly Avalonia.AttachedProperty<bool> OnWhiteProperty = Avalonia.AvaloniaProperty.RegisterAttached<HeadFace, Avalonia.StyledElement, bool>("OnWhite");
+#endif
+        public static bool GetOnWhite(DependencyObject head) => head.GetValue(OnWhiteProperty) is true;
+        public static void SetOnWhite(DependencyObject head, bool value) => head.SetValue(OnWhiteProperty, value);
 
         /// <summary>The gap between the piece and its box. Set it on the heading's button where the columns stand closer or further apart than usual.</summary>
 #if NET48 || WINDOWS
         public static readonly DependencyProperty RoomProperty = DependencyProperty.RegisterAttached(
-            "Room", typeof(Thickness), typeof(HeadFace), new PropertyMetadata(new Thickness(2, 3, 2, 4)));
+            "Room", typeof(Thickness), typeof(HeadFace), new PropertyMetadata(new Thickness(2, 3, 2, 1)));
 #else
         // A style sets it, and there that takes a property that says its type.
         public static readonly Avalonia.AttachedProperty<Thickness> RoomProperty =
-            Avalonia.AvaloniaProperty.RegisterAttached<HeadFace, Avalonia.StyledElement, Thickness>("Room", new Thickness(2, 3, 2, 4));
+            Avalonia.AvaloniaProperty.RegisterAttached<HeadFace, Avalonia.StyledElement, Thickness>("Room", new Thickness(2, 3, 2, 1));
 #endif
         public static Thickness GetRoom(DependencyObject head) => (Thickness)head.GetValue(RoomProperty)!;
         public static void SetRoom(DependencyObject head, Thickness value) => head.SetValue(RoomProperty, value);
+
+        /// <summary>On the panel that holds the headings of a list an app builds itself. The last heading that shows goes on to the panel's end, as a
+        /// table's does to the end of its rows.</summary>
+#if NET48 || WINDOWS
+        public static readonly DependencyProperty IsRowProperty = DependencyProperty.RegisterAttached("IsRow", typeof(bool), typeof(HeadFace), new PropertyMetadata(false));
+#else
+        public static readonly Avalonia.AttachedProperty<bool> IsRowProperty = Avalonia.AvaloniaProperty.RegisterAttached<HeadFace, Avalonia.StyledElement, bool>("IsRow");
+#endif
+        public static bool GetIsRow(DependencyObject panel) => panel.GetValue(IsRowProperty) is true;
+        public static void SetIsRow(DependencyObject panel, bool value) => panel.SetValue(IsRowProperty, value);
+
+        // How far this one goes on to the end of its row, when it is in one and the last there.
+        private double PastInRow()
+        {
+            for (DependencyObject at = this; VisualTreeHelper.GetParent(at) is { } up; at = up)
+            {
+                if (!GetIsRow(up) || up is not FrameworkElement row) continue;
+                double end = this.TranslatePoint(new Point(RenderSize.Width, 0), row).X;
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(up); i++)
+                    if (VisualTreeHelper.GetChild(up, i) is { } other && other != at && Heading(other) is { } head && head.TranslatePoint(new Point(head.RenderSize.Width, 0), row).X > end + 0.5) return 0;
+                return Math.Max(0, Math.Round(row.RenderSize.Width - end, 2));
+            }
+            return 0;
+        }
+
+        // A hidden one keeps the size it had. A heading's own words and arrow have no piece in them.
+        private static HeadFace? Heading(DependencyObject under)
+        {
+            if (under is UIElement part && IsHidden(part)) return null;
+            if (under is HeadFace face) return face.RenderSize.Width > 0 ? face : null;
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+                if (Heading(VisualTreeHelper.GetChild(under, i)) is { } found) return found;
+            return null;
+        }
+#if NET48 || WINDOWS
+        private static bool IsHidden(UIElement part) => part.Visibility != Visibility.Visible;
+#else
+        private static bool IsHidden(UIElement part) => !part.IsVisible;
+#endif
 
         private protected override bool AlwaysStands => true;
 
@@ -597,11 +689,63 @@ namespace KillerScan.Controls
         {
             Thickness room = GetRoom(TemplatedParent as DependencyObject ?? this);
             double w = Math.Max(1, RenderSize.Width - room.Left - room.Right), h = Math.Max(1, RenderSize.Height - room.Top - room.Bottom);
-            Point[] own = Corners(CutOf(this), w, h);
+            Point[] own = Corners(RowStrip.Pick(CutOf(this), 5, 4), w, h);
             double left = Math.Min(own[0].X, own[3].X), right = Math.Max(own[1].X, own[2].X) - w, top = Math.Min(own[0].Y, own[1].Y), foot = Math.Max(own[2].Y, own[3].Y) - h;
-            for (int i = 0; i < 4; i++) own[i] = new Point(own[i].X + room.Left - (i is 0 or 3 ? left : right), own[i].Y + room.Top - (i < 2 ? top : foot));
+            for (int i = 0; i < 4; i++) own[i] = new Point(own[i].X + room.Left - (i is 0 or 3 ? left : right - _past), own[i].Y + room.Top - (i < 2 ? top : foot));
             return own;
         }
+
+        // How far the last column's piece goes on past its column, to where the rows end. The table's own space past its columns has no heading.
+        private double _past;
+        private void Reach(object? sender, EventArgs e)
+        {
+            double past = RenderSize.Width <= 0 ? 0 :
+#if !NO_TABLES
+                TemplatedParent is DataGridColumnHeader head ? PastInTable(head) :
+#endif
+                PastInRow();
+            if (Math.Abs(past - _past) < 0.1) return;
+            _past = past;
+            InvalidateVisual();
+        }
+#if !NO_TABLES
+        private DataGrid? _table;
+        private ScrollBar? _bar;
+        private double PastInTable(DataGridColumnHeader head)
+        {
+            if (head.Column is not { } column) return 0;
+            for (DependencyObject? up = head; _table is null && up is not null; up = VisualTreeHelper.GetParent(up)) _table = up as DataGrid;
+            if (_table is not { } table || !IsLast(table, column)) return 0;
+            _bar ??= Bar(table);
+            double end = table.RenderSize.Width - table.BorderThickness.Right - table.Padding.Right;
+            if (_bar is { IsVisible: true } bar && bar.RenderSize.Width > 0) end = Math.Min(end, bar.TranslatePoint(new Point(0, 0), table).X);
+            return Math.Max(0, Math.Round(end - this.TranslatePoint(new Point(RenderSize.Width, 0), table).X, 2));
+        }
+
+        private static bool IsLast(DataGrid table, DataGridColumn column)
+        {
+            foreach (DataGridColumn other in table.Columns)
+#if NET48 || WINDOWS
+                if (other.Visibility == Visibility.Visible && other.DisplayIndex > column.DisplayIndex) return false;
+#else
+                if (other.IsVisible && other.DisplayIndex > column.DisplayIndex) return false;
+#endif
+            return true;
+        }
+
+        private static ScrollBar? Bar(DependencyObject under)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(under); i++)
+                if (VisualTreeHelper.GetChild(under, i) is DependencyObject child && (child is ScrollBar { Orientation: Orientation.Vertical } bar ? bar : child is DataGridRow ? null : Bar(child)) is { } found) return found;
+            return null;
+        }
+#endif
+
+        /// <summary>The words of a heading, on its text. They begin with a capital wherever the language has those.</summary>
+        public static readonly DependencyProperty WordsProperty = DependencyProperty.RegisterAttached("Words", typeof(string), typeof(HeadFace),
+            new PropertyMetadata(null, (d, e) => { if (d is TextBlock text) text.Text = e.NewValue is string { Length: > 0 } words ? char.ToUpperInvariant(words[0]) + words.Substring(1) : ""; }));
+        public static string? GetWords(DependencyObject text) => text.GetValue(WordsProperty) as string;
+        public static void SetWords(DependencyObject text, string? value) => text.SetValue(WordsProperty, value);
 
         // How dark the shadow is under a dark piece and under a light one, and how far it lies below.
         private const double Dark = 0.32, Light = 0.16, Below = 1;
@@ -612,12 +756,239 @@ namespace KillerScan.Controls
             if (IsCut && RenderSize.Width > 0 && RenderSize.Height > 0)
             {
                 // Three copies on each other, the largest one unit wider, are as soft as a blur of one. It stays where it is when the piece goes up.
-                double strength = ColorContrast.Lightness(ColorContrast.Middle(CutFill)) > 50 ? Light : Dark;
+                double strength = ColorContrast.Lightness(ColorContrast.Middle(Fill)) > 80 ? Light : Dark;
                 var shade = new SolidColorBrush(Color.FromArgb((byte)Math.Round(255 * (1 - Math.Pow(1 - strength, 1 / 3.0))), 0, 0, 0));
                 Point[] corners = Corners().Select(p => new Point(p.X, p.Y + Below + Raised)).ToArray();
                 foreach (double wider in new[] { 1, 0.5, 0 }) dc.DrawGeometry(shade, null, CutTab.Shape(Inside(corners, -wider)));
             }
             base.OnRender(dc);
+        }
+    }
+
+    /// <summary>
+    /// The color behind one row of a table or of a list with columns: a strip from the outer edge of the first heading to that of the last, with
+    /// slanted ends. Its top and bottom are straight, so rows that are selected together have no gap, and it has no raised edge and no shadow.
+    /// Which ends it has goes by the row's place in the list, so they stay while it scrolls, under the pointer and selected.
+    /// <para>A table's row can be wider than its columns, and the last heading and the strips go on to its end. So its template has one of these with <see cref="Whole"/> on the outside, which can be
+    /// clicked and is the row's color in the themes without cut paper, and a second one round the cells.</para>
+    /// In 98SE and in a Windows contrast theme it is a Border.
+    /// </summary>
+    public class RowStrip : BorderBase
+    {
+        public RowStrip()
+        {
+            this.SetResourceReference(PaperProperty, "CutPaper");
+            DataContextChanged += (_, _) => InvalidateVisual();   // a row that is used again for another place
+            LayoutUpdated += Reach;
+        }
+
+        // How far the strip round a row's cells goes on past them, to where the row ends. Its own size says nothing of that, and the row can
+        // still move it after it was drawn.
+        private double _past;
+        private void Reach(object? sender, EventArgs e)
+        {
+            if (Whole is not false || GetValue(PaperProperty) is not true) return;
+            double past = 0;
+            for (DependencyObject? up = VisualTreeHelper.GetParent(this); up is not null; up = VisualTreeHelper.GetParent(up))
+                if (up is RowStrip { Whole: true } row)
+                {
+                    past = Math.Max(0, Math.Round(row.RenderSize.Width - this.TranslatePoint(new Point(RenderSize.Width, 0), row).X, 2));
+                    break;
+                }
+            if (Math.Abs(past - _past) < 0.1) return;
+            _past = past;
+            InvalidateVisual();
+        }
+
+        private static readonly DependencyProperty PaperProperty = DependencyProperty.Register(
+            "Paper", typeof(object), typeof(RowStrip), new PropertyMetadata(null, (d, _) => (d as RowStrip)?.InvalidateVisual()));
+
+        /// <summary>True for the outer one of a table's row, false for the one round its cells, and nothing where there is only one.</summary>
+        public bool? Whole { get; set; }
+
+        /// <summary>The row's place in a list an app builds itself, where nothing else says it. The rows of a table and of a list box know theirs.</summary>
+        public int? Row { get => _row; set { _row = value; InvalidateVisual(); } }
+        private int? _row;
+
+        /// <summary>How far in from the box the strip begins and ends, as the pieces of the headings do.</summary>
+        public Thickness Inset { get; set; } = new(2, 0, 2, 0);
+
+        // How far each end stands in, at the top and at the foot. The two are picked apart from each other, so a list has 77 different rows.
+        private static readonly (double Top, double Foot)[] Lefts = [(0, 5), (5, 1), (1, 6), (4, 0), (2, 5), (6, 2), (0, 3)];
+        private static readonly (double Top, double Foot)[] Rights = [(4, 0), (0, 4), (6, 1), (1, 5), (3, 0), (2, 6), (5, 0), (0, 6), (6, 3), (1, 4), (5, 2)];
+
+        /// <summary>One of so many shapes for a place in a row of things, with no rhythm to be seen, and never the one of the place before. The same
+        /// place always has the same one. What goes by <paramref name="kind"/> is picked apart from what goes by another.</summary>
+        internal static int Pick(int place, int count, int kind)
+        {
+            uint seed = (uint)(kind * 7919 + 17);
+            int at = 0;
+            for (int i = 0; i <= place % 509; i++)
+            {
+                seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+                at = (at + 1 + (int)(seed % (uint)(count - 1))) % count;
+            }
+            return at;
+        }
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            double w = RenderSize.Width, h = RenderSize.Height;
+            if (GetValue(PaperProperty) is not true) { if (Whole is not false) base.OnRender(dc); return; }
+            if (w <= 0 || h <= 0) return;
+            if (Whole is not false) dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, w, h));
+            if (Whole is true || !CutTab.Shows(Background)) return;
+            // Every other row has the tint, so each half of the list is picked on its own and no stripe has the ends of the one before it.
+            int at = Place(), half = at % 2;
+            var (start, end) = (Lefts[Pick(at / 2, Lefts.Length, half)], Rights[Pick(at / 2, Rights.Length, 2 + half)]);
+            double left = Inset.Left, right = Math.Max(left + 1, w + _past - Inset.Right), most = Math.Min(1, (right - left) / 40);
+            Geometry strip = CutTab.Shape(new Point(left + start.Top * most, 0), new Point(right - end.Top * most, 0), new Point(right - end.Foot * most, h), new Point(left + start.Foot * most, h));
+#if NET48 || WINDOWS
+            // On whole pixels, or two rows on each other would show a seam. Linux puts its rows on whole pixels itself.
+            dc.PushGuidelineSet(new GuidelineSet([], [0, h]));
+            dc.DrawGeometry(Background, null, strip);
+            dc.Pop();
+#else
+            dc.DrawGeometry(Background, null, strip);
+#endif
+        }
+
+        private int Place()
+        {
+            if (_row is { } told) return Math.Max(0, told);
+            for (DependencyObject? at = TemplatedParent as DependencyObject ?? this; at is not null; at = VisualTreeHelper.GetParent(at))
+            {
+#if !NO_TABLES
+#if NET48 || WINDOWS
+                if (at is DataGridRow row) return Math.Max(0, row.GetIndex());
+#else
+                if (at is DataGridRow row) return Math.Max(0, row.Index);
+#endif
+#endif
+                if (at is FrameworkElement one && ItemsControl.ItemsControlFromItemContainer(one) is { } list) return Math.Max(0, list.ItemContainerGenerator.IndexFromContainer(one));
+            }
+            return 0;
+        }
+
+        /// <summary>Keeps the headings over a list on its columns, whether its scroll bar is there or not. <paramref name="less"/> is what a row
+        /// keeps free at its end. In 98SE and a contrast theme the headings keep their own place, less what the scroll bar takes.</summary>
+        internal static void KeepOver(FrameworkElement heads, ListBox list, double less)
+        {
+            Thickness own = heads.Margin;
+            void Fit()
+            {
+                Thickness wanted = own;
+                if (heads.TryFindResource("CutPaper") is not true) wanted = new Thickness(own.Left, own.Top, own.Right + BarWidth(list), own.Bottom);
+                else if (Presenter(list) is { ActualWidth: > 0 } rows)
+                    wanted = new Thickness(own.Left, own.Top, Math.Round(list.ActualWidth - rows.TranslatePoint(new Point(rows.ActualWidth, 0), list).X + less, 2), own.Bottom);
+                if (heads.Margin != wanted) heads.Margin = wanted;
+            }
+            list.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) => Fit()));
+            list.SizeChanged += (_, _) => Fit();
+            list.Loaded += (_, _) => Fit();
+        }
+
+        private static double BarWidth(DependencyObject at)
+        {
+            double wide = 0;
+            for (int i = 0; wide == 0 && i < VisualTreeHelper.GetChildrenCount(at); i++)
+                if (VisualTreeHelper.GetChild(at, i) is DependencyObject child && child is not ListBoxItem)
+                    wide = child is ScrollBar bar ? Shows(bar) && bar.Orientation == Orientation.Vertical ? bar.ActualWidth : 0 : BarWidth(child);
+            return wide;
+        }
+#if NET48 || WINDOWS
+        private static bool Shows(ScrollBar bar) => bar.Visibility == Visibility.Visible;
+#else
+        private static bool Shows(ScrollBar bar) => bar.IsVisible;
+#endif
+
+        // The rows' own box. What is round it holds the list's padding too, on Linux.
+        private static FrameworkElement? Presenter(DependencyObject at)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(at); i++)
+                if (VisualTreeHelper.GetChild(at, i) is FrameworkElement child && (child.GetType().Name == "ItemsPresenter" ? child : Presenter(child)) is { } found) return found;
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// The gutter of one item of a folder tree: a small cut triangle, which points at a closed branch and down from an open one, and the lines
+    /// between it and the others. A line runs from an open triangle to the last thing in its branch and ends there, with a gap round every
+    /// triangle. Something without a branch has a short line to it instead. The template says what it is, and it fills the gutter from the
+    /// top of the row to the end of the branch. In 98SE and in a Windows contrast theme it draws nothing, and the template's own arrow shows.
+    /// </summary>
+    public class TreeMark : BorderBase
+    {
+        /// <summary>How large the triangles are. At 1 they are 10 long and nearly 6 deep.</summary>
+        private const double Size = 1.4;
+        private const double Back = 10 * Size, Tip = 5.7 * Size, Line = 1.6, Gap = 1.4;
+
+        public TreeMark()
+        {
+            IsHitTestVisible = false;
+            this.SetResourceReference(PaperProperty, "CutPaper");
+            this.SetResourceReference(QuietProperty, "TreeFoldedBrush");
+            this.SetResourceReference(AccentProperty, "TreeOpenBrush");
+            this.SetResourceReference(LinesProperty, "TreeCutLineBrush");
+            DataContextChanged += (_, _) => InvalidateVisual();   // an item that is used again for another place
+        }
+
+        public static readonly DependencyProperty IsOpenProperty = Said(nameof(IsOpen), true), HasBranchProperty = Said(nameof(HasBranch), true),
+            IsLastProperty = Said(nameof(IsLast), false), IsHotProperty = Said(nameof(IsHot), false);
+        public bool IsOpen { get => GetValue(IsOpenProperty) is true; set => SetValue(IsOpenProperty, value); }
+        public bool HasBranch { get => GetValue(HasBranchProperty) is true; set => SetValue(HasBranchProperty, value); }
+        public bool IsLast { get => GetValue(IsLastProperty) is true; set => SetValue(IsLastProperty, value); }
+        public bool IsHot { get => GetValue(IsHotProperty) is true; set => SetValue(IsHotProperty, value); }
+
+        private static readonly DependencyProperty PaperProperty = Themed("Paper"), QuietProperty = Themed("Quiet"), AccentProperty = Themed("Accent"), LinesProperty = Themed("Lines");
+        private static DependencyProperty Said(string name, bool first) => DependencyProperty.Register(name, typeof(bool), typeof(TreeMark), new PropertyMetadata(first, Redraw));
+        private static DependencyProperty Themed(string name) => DependencyProperty.Register(name, typeof(object), typeof(TreeMark), new PropertyMetadata(null, Redraw));
+        private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as TreeMark)?.InvalidateVisual();
+
+        // How far each corner of a triangle is moved: along its back and across it, for both ends of the back and the tip.
+        private static readonly double[][] Turns =
+        [
+            [0, 0.9, 0.8, 0, -0.9, 0], [0.7, 0, 0, 0.8, 0.8, -0.6], [0, 0.2, 1, 0.9, 0.2, 0], [0.9, 0.9, 0, 0, -0.5, -0.9],
+            [0.2, 0, 0.5, 0.6, 1, -0.2], [0.5, 0.6, 0.6, 0, -1, -0.5], [0, 0, 0.9, 0.4, 0.5, -1],
+        ];
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            double w = RenderSize.Width, h = RenderSize.Height;
+            if (GetValue(PaperProperty) is not true || w <= 0 || h <= 0 || TemplatedParent is not TreeViewItem item) return;
+            var around = ItemsControl.ItemsControlFromItemContainer(item);
+            int place = around is null ? 0 : Math.Max(0, around.ItemContainerGenerator.IndexFromContainer(item)), depth = 0;
+            for (DependencyObject? up = around; up is TreeViewItem one; up = ItemsControl.ItemsControlFromItemContainer(one)) depth++;
+            double row = VisualTreeHelper.GetParent(this) is Grid { RowDefinitions.Count: > 0 } grid && grid.RowDefinitions[0].ActualHeight is > 0 and var first ? Math.Min(first, h) : h;
+            double middle = row / 2, x = w / 2, clear = HasBranch ? (IsOpen ? Tip : Back) / 2 + Gap : 0;
+            int turn = RowStrip.Pick(place, Turns.Length, 7 + depth);
+
+            if (GetValue(LinesProperty) is Brush lines)
+            {
+                // The first thing in the tree has nothing above it.
+                if (place > 0 || depth > 0) Down(0, middle - clear, turn);
+                if (!IsLast) Down(middle + clear, h, turn + 3);
+                else if (HasBranch && IsOpen) Down(middle + clear, End(), turn + 3);
+                if (!HasBranch) dc.DrawGeometry(lines, null, CutTab.Shape(new Point(x + Line / 2, middle - 0.9), new Point(w, middle - 0.6), new Point(w, middle + 0.7), new Point(x + Line / 2, middle + 0.8)));
+
+                void Down(double from, double to, int which)
+                {
+                    if (to - from < 0.5) return;
+                    double[] by = Turns[which % Turns.Length];
+                    double left = x - Line / 2;
+                    dc.DrawGeometry(lines, null, CutTab.Shape(new Point(left + by[1] * 0.3, from), new Point(left + Line - by[3] * 0.3, from), new Point(left + Line + by[0] * 0.2, to), new Point(left - by[2] * 0.2, to)));
+                }
+                // The middle of the last row in the branch.
+                double End() => item.Items.Count > 0 && item.ItemContainerGenerator.ContainerFromIndex(item.Items.Count - 1) is FrameworkElement { ActualHeight: > 0 } last ? h - last.ActualHeight + middle : h;
+            }
+
+            if (!HasBranch || GetValue(IsOpen || IsHot ? AccentProperty : QuietProperty) is not Brush fill) return;
+            double[] t = Turns[turn];
+            Point At(double along, double across) => IsOpen ? new Point(x - along, middle + across) : new Point(x + across, middle + along);
+            Point[] corners = [At(-Back / 2 + t[0], -Tip / 2 + t[1]), At(t[4], Tip / 2 + t[5] * 0.4), At(Back / 2 - t[2], -Tip / 2 + t[3])];
+            var shade = new SolidColorBrush(Color.FromArgb(0x1f, 0, 0, 0));
+            foreach (double wider in new[] { 1, 0.5, 0 }) dc.DrawGeometry(shade, null, CutTab.Shape([.. CutTab.Inside(corners, -wider).Select(p => new Point(p.X, p.Y + 1))]));
+            dc.DrawGeometry(fill, null, CutTab.Shape(corners));
         }
     }
 

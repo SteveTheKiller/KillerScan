@@ -164,7 +164,7 @@ internal static class RadioCenterUiTests
         TextOptions.SetTextFormattingMode(root, TextFormattingMode.Display);
         VisualTreeHelper.SetRootDpi(root, new DpiScale(dpi, dpi));
         // Only the indicator outline and the label are colored, so the scan sees nothing else.
-        root.Resources["DimTextBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
+        root.Resources["DimTextBrush"] = root.Resources["EmptyBoxEdgeBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
         // On 98SE the checkbox is a sunken well whose bevel covers the ring, so the bevel is the
         // indicator's outline there and is colored the same.
         foreach (string bevel in new[] { "PaneBevelDarkBrush", "PaneBevelLightBrush", "PaneBevelDark2Brush", "PaneBevelLight2Brush" })

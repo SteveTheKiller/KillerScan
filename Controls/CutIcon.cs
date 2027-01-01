@@ -100,6 +100,10 @@ namespace KillerFamily.Controls
         /// <summary>Its icon's <see cref="Body"/>.</summary>
         public static readonly DependencyProperty ToneProperty = DependencyProperty.RegisterAttached(
             "Tone", typeof(Brush), typeof(CutIcon), new PropertyMetadata(null));
+        /// <summary>Its icon keeps its full strength while the control is locked, as long as it has a tone. For a state that has to be seen just
+        /// then, such as the check that is running. A control that fades as a whole still fades with it.</summary>
+        public static readonly DependencyProperty ToneStaysProperty = DependencyProperty.RegisterAttached(
+            "ToneStays", typeof(bool), typeof(CutIcon), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits, (d, _) => (d as CutIcon)?.InvalidateVisual()));
         /// <summary>Its icon's <see cref="Size"/>.</summary>
         public static readonly DependencyProperty EdgeProperty = DependencyProperty.RegisterAttached(
             "Edge", typeof(double), typeof(CutIcon), new PropertyMetadata(Smallest));
@@ -112,6 +116,9 @@ namespace KillerFamily.Controls
             Avalonia.AvaloniaProperty.RegisterAttached<CutIcon, Avalonia.StyledElement, string?>("Named");
         public static readonly Avalonia.AttachedProperty<Brush?> ToneProperty =
             Avalonia.AvaloniaProperty.RegisterAttached<CutIcon, Avalonia.StyledElement, Brush?>("Tone");
+        public static readonly Avalonia.AttachedProperty<bool> ToneStaysProperty =
+            Avalonia.AvaloniaProperty.RegisterAttached<CutIcon, Avalonia.StyledElement, bool>("ToneStays", inherits: true);
+        static CutIcon() => AffectsRender<CutIcon>(ToneStaysProperty);
         public static readonly Avalonia.AttachedProperty<double> EdgeProperty =
             Avalonia.AvaloniaProperty.RegisterAttached<CutIcon, Avalonia.StyledElement, double>("Edge", Smallest);
         public static readonly Avalonia.AttachedProperty<bool> ChevronProperty =
@@ -121,6 +128,8 @@ namespace KillerFamily.Controls
         public static void SetNamed(DependencyObject on, string? value) => on.SetValue(NamedProperty, value);
         public static Brush? GetTone(DependencyObject on) => on.GetValue(ToneProperty) as Brush;
         public static void SetTone(DependencyObject on, Brush? value) => on.SetValue(ToneProperty, value);
+        public static bool GetToneStays(DependencyObject on) => on.GetValue(ToneStaysProperty) is true;
+        public static void SetToneStays(DependencyObject on, bool value) => on.SetValue(ToneStaysProperty, value);
         public static double GetEdge(DependencyObject on) => on.GetValue(EdgeProperty) is double edge ? edge : Smallest;
         public static void SetEdge(DependencyObject on, double value) => on.SetValue(EdgeProperty, value);
         public static bool GetChevron(DependencyObject on) => on.GetValue(ChevronProperty) is true;
@@ -263,7 +272,7 @@ namespace KillerFamily.Controls
             double scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
             (left, top) = (Math.Round(left * scale) / scale, Math.Round(top * scale) / scale);
 #endif
-            bool fades = !OneColor && IsOff && !FadedAlready();
+            bool fades = !OneColor && IsOff && !(Body is not null && GetToneStays(this)) && !FadedAlready();
             if (fades) dc.PushOpacity(TryFindResource("OffOpacity") is double off && off < 1 ? off : 0.4);
             // An app can hold a glyph back, such as the sign for sync that is turned off.
             double held = Words()?.Opacity ?? 1;

@@ -79,10 +79,10 @@ internal static class TableHeadTests
         foreach (var head in heads)
         {
             string name = $"{where}, {head.Column.Header}";
-            Check(head.ActualHeight == (cut ? 32 : 28), $"{name}: the heading is {head.ActualHeight} high.");
+            Check(head.ActualHeight == (cut ? 29 : 28), $"{name}: the heading is {head.ActualHeight} high.");
             var face = AppDoors.Descendants(head).OfType<CutFace>().FirstOrDefault();
             Check(face != null && face.IsCut == cut, $"{name}: the heading is {(face == null ? "no piece at all" : face.IsCut ? "cut" : "not cut")}.");
-            Check(Equals(head.Foreground, window.FindResource(cut ? "TextBrush" : "MutedTextBrush")), $"{name}: its words are {head.Foreground}.");
+            Check(Equals(head.Foreground, window.FindResource(!cut ? "MutedTextBrush" : theme == Theme.Light ? "TextBrush" : "SecondaryTextBrush")), $"{name}: its words are {head.Foreground}.");
             if (!cut) continue;
             // The first row's text starts where the heading's words start.
             var item = grid.Items[0];

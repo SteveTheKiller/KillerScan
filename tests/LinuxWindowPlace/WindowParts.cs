@@ -743,7 +743,7 @@ internal static class WindowParts
         }
     }
 
-    // Each heading of a table is a piece of paper 32 high with its words over the text below. 98SE has its header of 28.
+    // Each heading of a table is a piece of paper in a row 29 high with its words over the text below. 98SE has its header of 28.
     private static void HeadingsStandOverTheirColumns()
     {
         var before = ThemeManager.Current;
@@ -763,7 +763,7 @@ internal static class WindowParts
                 foreach (var head in heads)
                 {
                     var face = head.GetVisualDescendants().OfType<CutFace>().FirstOrDefault();
-                    if (face?.IsCut != cut || head.Bounds.Height != (cut ? 32 : 28)) wrong.Add($"{head.Content}: cut {face?.IsCut}, {head.Bounds.Height} high");
+                    if (face?.IsCut != cut || head.Bounds.Height != (cut ? 29 : 28)) wrong.Add($"{head.Content}: cut {face?.IsCut}, {head.Bounds.Height} high");
                     if (!cut) continue;
                     double left = Left(head, table);
                     double words = Left(head.GetVisualDescendants().OfType<TextBlock>().First(text => text.Text == (string)head.Content!), table);

@@ -176,7 +176,7 @@ internal static class DeviceTableTests
         try
         {
             Require(menu.IsOpen && VisualTreeHelper.GetChildrenCount(menu) > 0, "The device card opens.");
-            var face = Descendants(menu).OfType<Border>().FirstOrDefault(b => b.BorderThickness.Left > 0 && ReferenceEquals(b.BorderBrush, menu.BorderBrush))
+            var face = Descendants(menu).OfType<Border>().FirstOrDefault(b => b.BorderThickness.Left > 0 && ReferenceEquals(PaneEdge.GetLine(b), menu.BorderBrush))
                 ?? throw new InvalidOperationException("The device card's face is in its template.");
             var theme = (CornerRadius)Application.Current.FindResource("PanelCornerRadius");
             Require(face.CornerRadius == new CornerRadius(theme.TopLeft),

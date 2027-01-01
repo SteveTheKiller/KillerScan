@@ -20,7 +20,7 @@ events=[]; ROW='x:Object'; rowtype=[ROW]; LATE_BOUND=set(); OWN_HINTS=set()   # 
 REN={'Panel.ZIndex':'ZIndex','ToolTip':'ToolTip.Tip','SelectionTextBrush':'SelectionForegroundBrush','SelectionOpacity':'c:Wpf.SelectionOpacity','Viewport':'DestinationRect','ToolTipService.InitialShowDelay':'ToolTip.ShowDelay',
  'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','AllowDrop':'DragDrop.AllowDrop','StrokeStartLineCap':'StrokeLineCap','StrokeEndLineCap':None,'ButtonBase.Click':'Button.Click'}
 PSEUDO={('IsMouseOver','True'):':pointerover',('IsPressed','True'):':pressed',('IsEnabled','False'):':disabled',('IsSelected','True'):':selected',('IsKeyboardFocusWithin','True'):':focus-within',
- ('AlternationIndex','1'):':nth-child(even)',('SortDirection','{x:Static cm:ListSortDirection.Ascending}'):':sortascending',('SortDirection','{x:Static cm:ListSortDirection.Descending}'):':sortdescending',
+ ('AlternationIndex','1'):':nth-child(even)',('ItemsControl.AlternationIndex','1'):':nth-child(even)',('SortDirection','{x:Static cm:ListSortDirection.Ascending}'):':sortascending',('SortDirection','{x:Static cm:ListSortDirection.Descending}'):':sortdescending',
  ('SortDirection','Ascending'):':sortascending',('SortDirection','Descending'):':sortdescending',('IsFocused','True'):':focus',('IsKeyboardFocused','True'):':focus',('DisplayIndex','0'):':nth-child(1)',('IsDragging','True'):':pressed',('IsChecked','True'):':checked',('IsHighlighted','True'):':selected',('IsDropDownOpen','True'):':dropdownopen',
  ('HasItems','False'):':empty',('HasItems','True'):':not(:empty)'}
 COMPACT='{Binding Tag, ElementName=RootBorder}'
@@ -299,12 +299,14 @@ def style(e,key=None,classes=None):
     for k in kids(e):
         if k.tagName=='Setter':
             if t=='DataGrid' and k.getAttribute('Property') in('Template','CanUserAddRows','CanUserDeleteRows','SelectionUnit'): dropped['setter '+k.getAttribute('Property')]+=1; continue
+            if t=='DataGridRow' and k.getAttribute('Property')=='Template': hand['row template']+=1; continue   # its parts are others here, see HAND_STYLE
             if k.getAttribute('Property')=='Template' and k.getAttribute('Value'):   # a template the dictionary keeps under a key
                 ch.append(El('Setter',{'Property':'Template','Value':k.getAttribute('Value')})); continue
             if k.getAttribute('Property')=='Template':
                 tm,s2=template(kids(kids(k)[0])[0]); st+=s2; ch.append(El('Setter',{'Property':'Template'},[tm])); continue
             x=setter(k,t)
             if x: ch.append(x)
+            if t=='Button' and k.getAttribute('Property').endswith(':HeadFace.Room'): ch.append(El('Setter',{'Property':'ClipToBounds','Value':'False'}))   # its piece reaches past it, and a control is clipped here
         elif k.tagName=='Style.Triggers':
             for tr in kids(k):
                 if tr.tagName=='DataTrigger' and t=='DataGridCell':
@@ -438,7 +440,9 @@ def conv(e,intemplate=False):
         # WPF lines up the card, not the shadow room around it.
     if tag=='Line': a={'StartPoint':a.pop('X1')+','+a.pop('Y1'),'EndPoint':a.pop('X2')+','+a.pop('Y2'),'StrokeThickness':'1',**a}
     if 'RenderTransform' in a or any(k.tagName.endswith('.RenderTransform') for k in kids(e)): a.setdefault('RenderTransformOrigin','0%,0%')
-    if tag=='ItemsPresenter': a.setdefault('Name','PART_ItemsPresenter'); a.setdefault('ItemsPanel','{TemplateBinding ItemsPanel}')
+    if tag=='ItemsPresenter':
+        if 'x:Name' not in a: a.setdefault('Name','PART_ItemsPresenter')   # a second name takes the place of the first, and the triggers look for that
+        a.setdefault('ItemsPanel','{TemplateBinding ItemsPanel}')
     # WPF's TextBlock.Text starts empty and Avalonia's starts null; code that reads a named one keeps WPF's.
     # A style or a tooltip of its own is not text, unless the style sets the text.
     own=''.join(n.toxml() for n in e.childNodes if n.nodeType!=n.COMMENT_NODE and not (getattr(n,'tagName','').startswith('TextBlock.') and n.tagName not in('TextBlock.Text','TextBlock.Inlines') and not re.search(r'<Setter [^>]*Property="Text"',n.toxml())))
@@ -525,7 +529,14 @@ ROWS={'PlacesList':'controls:PickerPlace','FileList':'controls:PickerEntry','Row
 HAND_STYLE={
 'BareButton':'''<Style Selector="^ /template/ Border#ink"><Setter Property="IsVisible" Value="False"/></Style>
 ''',
-'DarkDataGridRow':'''<Style Selector="^:selected /template/ Rectangle#BackgroundRectangle, ^:pointerover /template/ Rectangle#BackgroundRectangle"><Setter Property="IsVisible" Value="False"/></Style>
+'DarkDataGridRow':'''<Setter Property="Template"><ControlTemplate><controls:RowStrip Whole="True" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+<DataGridFrozenGrid Name="PART_Root" ColumnDefinitions="Auto,*" RowDefinitions="*,Auto,Auto">
+<DataGridRowHeader Name="PART_RowHeader" Grid.RowSpan="3" DataGridFrozenGrid.IsFrozen="True"/>
+<controls:RowStrip Grid.Column="1" Whole="False" HorizontalAlignment="Left" Width="{Binding #PART_CellsPresenter.Bounds.Width}" Background="{TemplateBinding Background}"/>
+<DataGridCellsPresenter Name="PART_CellsPresenter" Grid.Column="1" DataGridFrozenGrid.IsFrozen="True"/>
+<DataGridDetailsPresenter Name="PART_DetailsPresenter" Grid.Row="1" Grid.Column="1"/>
+<Rectangle Name="PART_BottomGridLine" Grid.Row="2" Grid.ColumnSpan="2" Height="1" HorizontalAlignment="Stretch"/>
+</DataGridFrozenGrid></controls:RowStrip></ControlTemplate></Setter>
 ''',
 'DarkTextBox':'''<Setter Property="c:Wpf.Compact" Value="{DynamicResource UseDialogCaption}"/>
 <Style Selector="^[(c|Wpf.Compact)=True]">

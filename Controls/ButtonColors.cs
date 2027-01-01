@@ -32,7 +32,10 @@ internal static class InkTheme
         bool classic = theme["UseDialogCaption"] is true;
         theme["CutPaper"] = !classic;
         theme["UncutVisibility"] = classic ? Visibility.Visible : Visibility.Hidden;   // what only shows where nothing is cut
-        theme["OffOpacity"] = classic ? 1.0 : 0.5;   // a small button that can't be clicked, which was never faded where nothing is cut
+        theme["CutVisibility"] = classic ? Visibility.Collapsed : Visibility.Visible;
+        theme["UncutOpacity"] = classic ? 1.0 : 0.0;
+        theme["SideTabHeight"] = classic ? 26.0 : 30.0;   // a tab at the side of its page
+        theme["OffOpacity"] = classic ? 1.0 : 0.5;  // a small button that can't be clicked, which was never faded where nothing is cut
         theme["TabFootLineBrush"] = classic ? theme["TabActiveRingBrush"] : Brushes.Transparent;
         TabStroke(theme, classic);
         NameStroke(theme, classic);
@@ -43,6 +46,9 @@ internal static class InkTheme
         CutButtons.Finish(theme, classic);
         CutButtons.IconRoom(theme, classic);
         CutButtons.TableHeads(theme, classic);
+        CutButtons.Boxes(theme, classic);
+        CutButtons.OnePane(theme, classic);
+        theme["ScrollFadeOpacity"] = classic ? 0.0 : 1.0;   // what scrolls fades out at an edge with more behind it (ScrollFade.cs)
         // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
         theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;
     }
@@ -210,18 +216,75 @@ internal static class CutButtons
         theme["PickerButtonHeight"] = classic ? 22.0 : 26.0;
     }
 
-    /// <summary>The headings of tables (HeadFace in CutFace.cs): paper a step lighter than the pane, close to white in a light theme, with the
-    /// text's full color, and room for the piece and its shadow. 98SE and a contrast theme keep their header.</summary>
+    /// <summary>The headings of tables (HeadFace in CutFace.cs): pieces in the color of the gray buttons, white on Light's gray paper, with their words
+    /// in line with the text of its column. The words stand in the middle of the heading, which is one above the middle of the piece.
+    /// Every other row has a quiet tint to keep track of the lines (RowStrip). 98SE and a contrast theme keep their header and their rows.</summary>
     internal static void TableHeads(ResourceDictionary theme, bool classic)
     {
-        theme["TableHeadMinHeight"] = classic ? 0.0 : 32.0;
-        theme["TableHeadTextBrush"] = theme[classic ? "MutedTextBrush" : "TextBrush"];
+        theme["TableHeadMinHeight"] = classic ? 0.0 : 29.0;
+        theme["TableHeadPadding"] = classic ? new Thickness(8, 0, 8, 0) : new Thickness(10, 0, 6, 0);
+        // About 6% white, or 10% black in Light. RowAltBrush stays as it is: it fills more than table rows.
+        if (!classic && theme["RowAltBrush"] is SolidColorBrush { Color: var alt })
+            theme["GridRowAltBrush"] = Frozen(Color.FromArgb((byte)Math.Round(alt.A * (ColorContrast.Lightness(alt) > 50 ? 0.64 : 1.28)), alt.R, alt.G, alt.B));
+        theme["FileRowAltBrush"] = classic ? Brushes.Transparent : theme["GridRowAltBrush"];   // Windows 98 has no stripes in its file window
+        // A picked row has the selection's color and words, as in every list.
+        theme["GridRowSelectedBrush"] = theme[classic ? "RowSelectedBrush" : "SelectionBg"];
+        theme["GridRowSelectedTextBrush"] = theme[classic ? "PrimaryBrush" : "SelectionFg"];
+        if (!classic) theme["GridSelectedTextBrush"] = theme["SelectionFg"];
+        // The headings have the gray buttons' colors. On Light's gray paper they are white, and on the white paper of its file window gray.
+        bool light = !classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane && ColorContrast.Lightness(pane[0]) > 50;
+        object? words = theme[light ? "TextBrush" : "SecondaryTextBrush"];
+        theme["TableHeadBrush"] = classic ? theme["TableHeaderBrush"] : light ? Frozen(Color.FromRgb(0xFB, 0xFB, 0xFB)) : theme["SecondaryFaceBrush"];
+        theme["TableHeadHoverBrush"] = classic ? theme["RowHoverBrush"] : light ? Frozen(Color.FromRgb(0xDC, 0xDC, 0xDC)) : theme["SecondaryHoverFaceBrush"];
+        theme["PickerHeadBrush"] = light ? Frozen(Color.FromRgb(0xC8, 0xC8, 0xC8)) : theme["TableHeadBrush"];
+        theme["PickerHeadHoverBrush"] = light ? Frozen(Color.FromRgb(0xAC, 0xAC, 0xAC)) : theme["TableHeadHoverBrush"];
+        theme["TableHeadTextBrush"] = classic ? theme["MutedTextBrush"] : words;
+        theme["TableHeadHoverTextBrush"] = classic ? theme["TextBrush"] : words;
+        theme["TableHeadArrowBrush"] = classic ? theme["PrimaryBrush"] : words;
         theme["TableHeadPressedTextBrush"] = theme[classic ? "TextBrush" : "SelectionFg"];
-        theme["PickerHeadTextBrush"] = theme[classic ? "DimTextBrush" : "TextBrush"];
-        theme["PickerSizeHeadMargin"] = new Thickness(0, 0, classic ? 0 : 10, 0);   // over its numbers, clear of the next piece
-        theme["TableHeadBrush"] = theme["TableHeaderBrush"];
-        if (!classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane)
-            theme["TableHeadBrush"] = Frozen(ColorContrast.Mix(pane[0], Colors.White, ColorContrast.Lightness(pane[0]) > 50 ? 0.87 : 0.16));
+        theme["TableHeadPressedArrowBrush"] = theme[classic ? "PrimaryBrush" : "SelectionFg"];
+        theme["PickerHeadTextBrush"] = classic ? theme["DimTextBrush"] : words;
+        theme["PickerHeadHoverTextBrush"] = classic ? theme["ToolHoverTextBrush"] : words;
+        // A file's name has the text's full color, its size and its date are a step softer.
+        theme["FileNameTextBrush"] = theme[classic ? "MutedTextBrush" : "TextBrush"];
+        theme["FileMetaTextBrush"] = theme[classic ? "DimTextBrush" : "MutedTextBrush"];
+        theme["PickerSizeHeadMargin"] = new Thickness(0, 0, classic ? -7 : 6, 0);   // over its numbers: the sort arrow's gap is the other 4
+        theme["PickerDateHeadMargin"] = new Thickness(classic ? 23 : 10, 0, 0, 0);  // over its dates
+        theme["PickerLineMargin"] = classic ? new Thickness(2, 1, 2, 1) : new Thickness(0);
+        theme["PickerLinePadding"] = classic ? new Thickness(8, 5, 8, 5) : new Thickness(10, 6, 10, 6);
+        theme["PickerLinesPadding"] = classic ? new Thickness(2, 4, 2, 4) : new Thickness(2, 0, 2, 4);   // the first row begins right under the headings
+    }
+
+    /// <summary>An empty checkbox and the ring of a radio button have the edge and the fill of a text field. What is ticked or picked has the
+    /// theme's color. 98SE keeps its white wells, and a contrast theme its lines.</summary>
+    internal static void Boxes(ResourceDictionary theme, bool classic)
+    {
+        theme["EmptyBoxEdgeBrush"] = theme[classic ? "DimTextBrush" : "InputEdgeBrush"];
+        // A row of a language menu (LanguageRow) is a piece in the selection's color while it is picked, and has a circle only here.
+        theme["LanguageCircleVisibility"] = classic ? Visibility.Visible : Visibility.Collapsed;
+        theme["LanguagePickedTextBrush"] = theme[classic ? "PrimaryBrush" : "SelectionFg"];
+        theme["LanguagePickedHoverTextBrush"] = theme[classic ? "RadioHoverFgBrush" : "SelectionFg"];
+        theme["LanguagePickedCodeBrush"] = theme[classic ? "MutedTextBrush" : "SelectionFg"];
+        if (classic) return;
+        theme["CheckBoxBorderBrush"] = theme["InputEdgeBrush"];
+        theme["CheckBoxBackgroundBrush"] = theme["RadioWellBrush"] = theme["TextFieldBrush"];
+        // So has a closed drop-down, both kinds of it.
+        theme["ComboFieldBrush"] = theme["DropDownFieldBrush"] = theme["TextFieldBrush"];
+        // The lines of a folder tree (TreeMark in CutFace.cs): the text's color at 40%. Its triangles are gray while folded, and open ones
+        // have the theme's color. On light paper that is the color of a picked row, because the accent's own is dark there.
+        if (theme["TextBrush"] is not SolidColorBrush { Color: var text }) return;
+        theme["TreeCutLineBrush"] = Frozen(Color.FromArgb(0x66, text.R, text.G, text.B));
+        bool light = ColorContrast.Lightness(text) < 50;
+        byte gray = light ? (byte)0x7A : (byte)0x9A;
+        theme["TreeFoldedBrush"] = Frozen(Color.FromRgb(gray, gray, gray));
+        theme["TreeOpenBrush"] = light && theme["AccentFillBrush"] is Brush fill ? fill : theme["PrimaryBrush"];
+    }
+
+    /// <summary>The file window's places and files lie on one piece of paper. Windows 98 has a sunken list for each.</summary>
+    internal static void OnePane(ResourceDictionary theme, bool classic)
+    {
+        theme["PickerOnePaneVisibility"] = classic ? Visibility.Collapsed : Visibility.Visible;
+        theme["PickerPanesVisibility"] = classic ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>Run on a theme once all of its buttons are in place.</summary>

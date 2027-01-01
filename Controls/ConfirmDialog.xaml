@@ -114,15 +114,16 @@
                      is 0 on every ordinary theme, and 98SE uses it to pull the body in tight the
                      way a Win98 dialog packs its content. -->
                 <Grid Grid.Row="1" Margin="{DynamicResource ConfirmBodyMargin}">
-                    <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                     <!-- Notice ring, as in the family setup dialog: amber "!" on a confirmation, accent "i" on a notice. -->
-                    <Border x:Name="NoticeRing" Width="28" Height="28" CornerRadius="14" BorderThickness="2" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <Border x:Name="NoticeRing" Width="28" Height="28" Margin="0,0,10,0" CornerRadius="14" BorderThickness="2" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <TextBlock x:Name="NoticeGlyph" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
                     </Border>
                     <!-- The dialog sizes to its content: a short prompt like Quit stays narrow, and
                          MaxWidth caps the body so a long detail wraps at the old 390 px dialog width
-                         instead of stretching the window. -->
-                    <StackPanel Grid.Column="1" MaxWidth="284">
+                         instead of stretching the window. It begins right beside the ring, or at the
+                         edge where there is none, also when the buttons make the window wider. -->
+                    <StackPanel Grid.Column="1" MaxWidth="284" HorizontalAlignment="Left">
                     <!-- Lifted 4 px with the 4 given back below, so the heading rides higher
                          beside the ring and the first checkbox gets room under it. -->
                     <TextBlock x:Name="HeadingText" Foreground="{DynamicResource TextBrush}" Margin="0,-4,0,4"

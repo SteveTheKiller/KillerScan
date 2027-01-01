@@ -127,12 +127,47 @@
             </Style.Triggers>
         </Style>
 
+        <!-- A row of the view with columns: every other one has the quiet tint, and that, the hover and the
+             selection are one strip with slanted ends (RowStrip in CutFace.cs). In 98SE and a contrast
+             theme it is PickerRow. -->
+        <Style x:Key="PickerLineRow" TargetType="ListBoxItem" BasedOn="{StaticResource PickerRow}">
+            <Setter Property="Padding" Value="{DynamicResource PickerLinePadding}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <kui:RowStrip x:Name="bg" Inset="1,0,4,0" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="{TemplateBinding Padding}" Margin="{DynamicResource PickerLineMargin}">
+                            <ContentPresenter/>
+                        </kui:RowStrip>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource FileRowAltBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- The places and file lists. On 98SE the pane's sunken edge is 2px all round, so the list
              is inset exactly that far and its scrollbar meets the edge; the 4px top and bottom
              inset left white strips above and below the gray scrollbar. -->
         <Style x:Key="PickerPaneList" TargetType="ListBox">
             <Setter Property="Padding" Value="2,4"/>
+            <Setter Property="kui:ScrollFade.Edges" Value="All"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource PickerRow}"/>
             <Style.Triggers>
+                <!-- The view with columns (ApplyView). -->
+                <Trigger Property="Tag" Value="columns">
+                    <Setter Property="ItemContainerStyle" Value="{StaticResource PickerLineRow}"/>
+                    <Setter Property="Padding" Value="{DynamicResource PickerLinesPadding}"/>
+                </Trigger>
                 <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                     <Setter Property="Padding" Value="2"/>
                 </DataTrigger>
@@ -331,11 +366,11 @@
                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
                                    Visibility="{DynamicResource DialogWordmarkVisibility}" Margin="1,2,0,0" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run x:Name="WordLead1" Text="Killer" Foreground="Transparent"/><Run x:Name="WordAccent1" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
                         <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
-                                   Visibility="{DynamicResource DialogWordmarkVisibility}"><Run x:Name="WordLead2" Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run x:Name="WordAccent2" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="Transparent" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}  {0}'}"/></TextBlock>
+                                   Visibility="{DynamicResource DialogWordmarkVisibility}"><Run x:Name="WordLead2" Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run x:Name="WordAccent2" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="Transparent" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}     {0}'}"/></TextBlock>
                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
                                    Visibility="{DynamicResource DialogWordmarkVisibility}"
                                    TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                                   RenderOptions.ClearTypeHint="Enabled"><Run x:Name="WordLead3" Text="Killer" Foreground="Transparent"/><Run x:Name="WordAccent3" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="Transparent"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="{DynamicResource FilenameBrush}" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}  {0}'}"/></TextBlock>
+                                   RenderOptions.ClearTypeHint="Enabled"><Run x:Name="WordLead3" Text="Killer" Foreground="Transparent"/><Run x:Name="WordAccent3" FontFamily="{DynamicResource WordmarkAccentFont}" Text="App" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="Transparent"/><Run FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}" Foreground="{DynamicResource FilenameBrush}" Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}, Mode=OneWay, StringFormat='{}     {0}'}"/></TextBlock>
                     </Grid>
                     <!-- 98SE's plain caption keeps the bare operation name, outside the wordmark grid so
                          the wordmark's lift and bleed never move it. -->
@@ -392,7 +427,7 @@
                     <Popup x:Name="NewFolderPopup" PlacementTarget="{Binding ElementName=NewFolderButton}"
                            Placement="Bottom" StaysOpen="False" AllowsTransparency="True" VerticalOffset="2"
                            PopupAnimation="{DynamicResource PopupFade}" Closed="NewFolderPopup_Closed">
-                        <Border Background="{DynamicResource FileDialogPaneBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
+                        <Border Background="{DynamicResource FileDialogPaneBrush}" kui:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                                 BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8">
                             <StackPanel Width="260">
                                 <TextBox x:Name="NewFolderBox" Style="{StaticResource DialogPickerTextBox}"
@@ -434,10 +469,12 @@
                            Opened="RecentsPopup_Opened" Closed="RecentsPopup_Closed">
                         <Border x:Name="RecentsBd" Width="{Binding ActualWidth, ElementName=PathBox}" MaxHeight="280"
                                 kui:ThemeMotif.Part="Popup" kui:ThemeMotif.BaseBrush="ComboPopupBrush"
-                                Background="{DynamicResource ComboPopupBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
+                                Background="{DynamicResource ComboPopupBrush}" kui:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                                 BorderThickness="1" CornerRadius="{DynamicResource MenuCornerRadius}" Margin="22,0,22,26" UseLayoutRounding="True"
                                 Effect="{DynamicResource ComboPopupShadow}">
                             <Grid>
+                                <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=RecentsBd}"
+                                        Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                                 <ListBox x:Name="RecentsList" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,4"
                                          AutomationProperties.Name="{DynamicResource Str_TT_RecentLocations}"
                                          ItemContainerStyle="{StaticResource RecentsRow}"
@@ -451,9 +488,6 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
-                                <!-- Grain last, over the rows, so a highlighted row keeps its texture. -->
-                                <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=RecentsBd}"
-                                        Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             </Grid>
                         </Border>
                     </Popup>
@@ -518,7 +552,21 @@
                      so the two apps read identically. Draggable divider between. -->
                 <!-- Trash Polka: the panes carry the window piece, as the main window's panes do, so the ink shows
                      through instead of a flat slab over the dialog's own ink. -->
-                <Border Grid.Column="0" IsHitTestVisible="False"
+                <!-- The places, the files and the preview lie on ONE piece of paper, with nothing between them.
+                     98SE has a sunken list for each instead (PickerPanesVisibility). -->
+                <Border Grid.ColumnSpan="5" IsHitTestVisible="False" Visibility="{DynamicResource PickerOnePaneVisibility}"
+                        Background="{DynamicResource FileDialogPaneBrush}"
+                        kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="FileDialogPaneBrush"
+                        CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>
+                    </Border.Effect>
+                </Border>
+                <Border Grid.ColumnSpan="5" IsHitTestVisible="False" Visibility="{DynamicResource PickerOnePaneVisibility}"
+                        CornerRadius="{DynamicResource ControlCornerRadius}"
+                        Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                <Control Grid.ColumnSpan="5" Panel.ZIndex="20" Visibility="{DynamicResource PickerOnePaneVisibility}" Style="{StaticResource PaneBevelOverlay}"/>
+                <Border Grid.Column="0" IsHitTestVisible="False" Visibility="{DynamicResource PickerPanesVisibility}"
                         Background="{DynamicResource FileDialogPaneBrush}"
                         kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="FileDialogPaneBrush"
                         CornerRadius="{DynamicResource ControlCornerRadius}">
@@ -527,7 +575,7 @@
                     </Border.Effect>
                 </Border>
                 <!-- Film grain on the places card - the card's fill covers the dialog-wide tile. -->
-                <Border Grid.Column="0" IsHitTestVisible="False"
+                <Border Grid.Column="0" IsHitTestVisible="False" Visibility="{DynamicResource PickerPanesVisibility}"
                         CornerRadius="{DynamicResource ControlCornerRadius}"
                         Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                 <Grid Grid.Column="0">
@@ -536,7 +584,7 @@
                         <RowDefinition Height="0"/>
                         <RowDefinition x:Name="PlacesRow" Height="*" MinHeight="56"/>
                     </Grid.RowDefinitions>
-                    <Control Grid.RowSpan="3" Panel.ZIndex="20" Style="{StaticResource PaneBevelOverlay}"/>
+                    <Control Grid.RowSpan="3" Panel.ZIndex="20" Visibility="{DynamicResource PickerPanesVisibility}" Style="{StaticResource PaneBevelOverlay}"/>
                     <ListBox x:Name="PlacesList" Grid.Row="2" Background="Transparent" BorderThickness="0" Style="{StaticResource PickerPaneList}" AutomationProperties.Name="{DynamicResource Str_Dlg_Places}"
                              ItemContainerStyle="{StaticResource PickerPlaceRow}" SelectionChanged="Places_SelectionChanged"
                              ContextMenuOpening="Places_ContextMenuOpening"
@@ -619,68 +667,18 @@
                             </HierarchicalDataTemplate>
                         </TreeView.ItemTemplate>
                     </TreeView>
-                    <!-- Edge fades, KillerShell's tree pattern verbatim (MainWindow.xaml): the
-                         overlay IS the surface - BackgroundBrush plus the same grain, exactly as
-                         KillerShell's, now that the pane is flat on the card - under an opacity
-                         mask, so rows dissolve into an exact match instead of a flat band.
-                         Hit-test-transparent; each edge only shows while there is something PAST
-                         it, ramped in code (SyncTreeEdgeFades). Right inset clears the
-                         scrollbar; the bottom margin is driven from code when a horizontal bar
-                         appears (SyncTreeFade). -->
-
-                    <Border x:Name="TreeFadeTop" Grid.Row="0" Height="18" Opacity="0" Visibility="Collapsed"
-                            VerticalAlignment="Top" Margin="0,3,14,0" IsHitTestVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Color="#FF000000" Offset="0"/>
-                                <GradientStop Color="#00000000" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Grid>
-                            <Border Background="{DynamicResource BackgroundBrush}"/>
-                            <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        </Grid>
-                    </Border>
-                    <Border x:Name="TreeFadeBottom" Grid.Row="0" Height="22" Opacity="0" Visibility="Collapsed"
-                            VerticalAlignment="Bottom" Margin="0,0,14,4" IsHitTestVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Color="#00000000" Offset="0"/>
-                                <GradientStop Color="#FF000000" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Grid>
-                            <Border Background="{DynamicResource BackgroundBrush}"/>
-                            <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        </Grid>
-                    </Border>
-                    <!-- The places list's scroll cues: the family scroll shadow (ScrollTopCue and
-                         ScrollBottomCue), shown only while there is more past that edge and ramped in
-                         by SyncPlacesEdgeFades. They used to be a band of the flat pane color, which on
-                         Trash Polka covered the ink and read as a dead chin under the list.
-                         The shadow runs under the scrollbar to the pane's edges. -->
-                    <Border x:Name="PlacesFadeTop" Grid.Row="2" Height="24" Opacity="0"
-                            VerticalAlignment="Top" IsHitTestVisible="False">
-                        <Border Style="{StaticResource ScrollTopCue}" Height="24"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    </Border>
-                    <Border x:Name="PlacesFadeBottom" Grid.Row="2" Height="28" Opacity="0"
-                            VerticalAlignment="Bottom" IsHitTestVisible="False">
-                        <Border Style="{StaticResource ScrollBottomCue}" Height="28"
-                                CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                    </Border>
                 </Grid>
 
                 <Grid Grid.Column="2">
-                  <Border Background="{DynamicResource FileDialogPaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
+                  <Border Background="{DynamicResource FileDialogPaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False" Visibility="{DynamicResource PickerPanesVisibility}">
                     <Border.Effect>
                       <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>
                     </Border.Effect>
                   </Border>
-                  <Border Background="{DynamicResource FileDialogPaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}"
-                          kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="FileDialogPaneBrush">
+                  <Border Background="{DynamicResource FileDialogPaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" Visibility="{DynamicResource PickerPanesVisibility}"
+                          kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="FileDialogPaneBrush"/>
                   <Grid>
-                    <Border IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
+                    <Border IsHitTestVisible="False" Visibility="{DynamicResource PickerPanesVisibility}" CornerRadius="{DynamicResource ControlCornerRadius}"
                             Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                     <DockPanel>
                         <Grid DockPanel.Dock="Top" x:Name="DetailsHeader" Visibility="Collapsed" Margin="12,4,26,0">
@@ -689,29 +687,28 @@
                                 <ColumnDefinition Width="80"/>
                                 <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" kui:HeadFace.Room="-4,3,16,4" Click="SortName_Click">
+                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" kui:HeadFace.Room="-4,3,16,1" Click="SortName_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Name}"/>
+                                    <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Name}"/>
                                     <TextBlock x:Name="NameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click">
+                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" kui:HeadFace.Room="-4,3,2,1" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Size}"/>
+                                    <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Size}"/>
                                     <TextBlock x:Name="SizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="10,0,0,0" Click="SortModified_Click">
+                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="{DynamicResource PickerDateHeadMargin}" Click="SortModified_Click">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Modified}"/>
+                                    <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Modified}"/>
                                     <TextBlock x:Name="ModArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
                         </Grid>
                         <Grid>
-                            <ListBox x:Name="FileList" Background="Transparent" BorderThickness="0" Style="{StaticResource PickerPaneList}"
+                            <ListBox x:Name="FileList" AlternationCount="2" Background="Transparent" BorderThickness="0" Style="{StaticResource PickerPaneList}"
                                      AutomationProperties.Name="{DynamicResource Str_FD_Files}"
-                                     ItemContainerStyle="{StaticResource PickerRow}"
                                      ItemTemplate="{StaticResource RowTemplate}"
                                      ItemsPanel="{StaticResource PanelStack}"
                                      SelectionChanged="Files_SelectionChanged" MouseDoubleClick="Files_DoubleClick"
@@ -734,14 +731,13 @@
                         </Grid>
                     </DockPanel>
                   </Grid>
-                  </Border>
-                  <Control Panel.ZIndex="20" Style="{StaticResource PaneBevelOverlay}"/>
+                  <Control Panel.ZIndex="20" Visibility="{DynamicResource PickerPanesVisibility}" Style="{StaticResource PaneBevelOverlay}"/>
                 </Grid>
 
                 <!-- The selected picture, in every dialog that opens for pictures alone (ShowImagePreview).
                      Ordinary Open and Save dialogs don't have it. -->
                 <Grid x:Name="ImagePreviewHost" Grid.Column="4" Visibility="Collapsed">
-                    <Border Background="{DynamicResource FileDialogPaneBrush}"
+                    <Border Background="{DynamicResource FileDialogPaneBrush}" Visibility="{DynamicResource PickerPanesVisibility}"
                             CornerRadius="{DynamicResource ControlCornerRadius}"
                             IsHitTestVisible="False">
                         <Border.Effect>
@@ -749,11 +745,11 @@
                                               Opacity="{DynamicResource FlyoutShadowOpacity}"/>
                         </Border.Effect>
                     </Border>
-                    <Border Background="{DynamicResource FileDialogPaneBrush}"
+                    <Border Background="{DynamicResource FileDialogPaneBrush}" Visibility="{DynamicResource PickerPanesVisibility}"
                             kui:ThemeMotif.Part="Window" kui:ThemeMotif.BaseBrush="FileDialogPaneBrush"
-                            CornerRadius="{DynamicResource ControlCornerRadius}">
+                            CornerRadius="{DynamicResource ControlCornerRadius}"/>
                         <Grid>
-                            <Border IsHitTestVisible="False"
+                            <Border IsHitTestVisible="False" Visibility="{DynamicResource PickerPanesVisibility}"
                                     CornerRadius="{DynamicResource ControlCornerRadius}"
                                     Background="{DynamicResource GrainTileBrush}"
                                     Opacity="{DynamicResource GrainOpacity}"/>
@@ -778,8 +774,7 @@
                                 </Grid>
                             </Grid>
                         </Grid>
-                    </Border>
-                    <Control Panel.ZIndex="20" Style="{StaticResource PaneBevelOverlay}"/>
+                    <Control Panel.ZIndex="20" Visibility="{DynamicResource PickerPanesVisibility}" Style="{StaticResource PaneBevelOverlay}"/>
                 </Grid>
             </Grid>
 
