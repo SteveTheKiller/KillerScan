@@ -570,10 +570,17 @@ namespace KillerScan.Controls
 
         /// <summary>
         /// The foot's curve reaches past the tab into its neighbors. Only the tab's own rectangle takes the pointer, so a
-        /// click on the neighbor's close button or title at the foot reaches the neighbor.
+        /// click on the neighbor's close button or title at the foot reaches the neighbor. A cut tab is drawn lower and narrower than
+        /// that, and takes the pointer there too: at the top of the screen it would stop above the tab.
         /// </summary>
         protected override HitTestResult? HitTestCore(PointHitTestParameters hitTestParameters)
-            => new Rect(RenderSize).Contains(hitTestParameters.HitPoint) ? base.HitTestCore(hitTestParameters) : null;
+        {
+            if (!new Rect(RenderSize).Contains(hitTestParameters.HitPoint)) return null;
+#if NET48 || WINDOWS
+            if (_cut is not null && (Background ?? MenuBackground) is not null) return new PointHitTestResult(this, hitTestParameters.HitPoint);
+#endif
+            return base.HitTestCore(hitTestParameters);
+        }
 
         public static readonly DependencyProperty FlareLeftProperty = DependencyProperty.Register(
             nameof(FlareLeft), typeof(bool), typeof(TabSurfaceBorder),

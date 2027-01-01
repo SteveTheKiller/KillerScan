@@ -681,19 +681,22 @@
                                 <ColumnDefinition Width="80"/>
                                 <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" kui:HeadFace.Room="-4,3,16,1" Click="SortName_Click">
+                            <Button Grid.Column="0" Style="{StaticResource PickerColBtn}" kui:HeadFace.Room="-4,3,16,1" Click="SortName_Click"
+                                    AutomationProperties.Name="{DynamicResource Str_Col_Name}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Name}"/>
                                     <TextBlock x:Name="NameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" kui:HeadFace.Room="-4,3,2,1" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click">
+                            <Button Grid.Column="1" Style="{StaticResource PickerColBtn}" HorizontalContentAlignment="Right" kui:HeadFace.Room="-4,3,2,1" Margin="{DynamicResource PickerSizeHeadMargin}" Click="SortSize_Click"
+                                    AutomationProperties.Name="{DynamicResource Str_Col_Size}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Size}"/>
                                     <TextBlock x:Name="SizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="{DynamicResource PickerDateHeadMargin}" Click="SortModified_Click">
+                            <Button Grid.Column="2" Style="{StaticResource PickerColBtn}" Margin="{DynamicResource PickerDateHeadMargin}" Click="SortModified_Click"
+                                    AutomationProperties.Name="{DynamicResource Str_Col_Modified}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock kui:HeadFace.Words="{DynamicResource Str_Col_Modified}"/>
                                     <TextBlock x:Name="ModArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,1,0,0"/>

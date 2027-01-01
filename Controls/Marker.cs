@@ -39,12 +39,12 @@ namespace KillerFamily.Theming
             "Ink", typeof(object), typeof(Marker), new PropertyMetadata(null, (d, _) =>
             {
                 var text = (TextBlock)d;
-                Update(text);
+                UpdateSoon(text);
                 // A new theme can give the words their own color after this, so the letters are set again once it is all in.
                 text.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() => Update(text)));
             }));
         private static readonly DependencyProperty WordsProperty = DependencyProperty.RegisterAttached(
-            "Words", typeof(string), typeof(Marker), new PropertyMetadata(null, (d, _) => Update((TextBlock)d)));
+            "Words", typeof(string), typeof(Marker), new PropertyMetadata(null, (d, _) => UpdateSoon((TextBlock)d)));
         // Another reading direction moves the words and leaves the size, and they have moved only once the layout is done.
         private static readonly DependencyProperty ReadsProperty = DependencyProperty.RegisterAttached(
             "Reads", typeof(FlowDirection), typeof(Marker), new PropertyMetadata(FlowDirection.LeftToRight, (d, _) =>
@@ -182,6 +182,11 @@ namespace KillerFamily.Theming
             if (!ReferenceEquals(on.GetValue(TextElement.ForegroundProperty), letters)) on.SetCurrentValue(TextElement.ForegroundProperty, letters);
             stroke.Letters = on;
         }
+
+        /// <summary>Before the next frame, and not at once: a new theme or language comes here while WPF goes through the window. Measuring the
+        /// words lays the window out, and an app that changes a list in that layout would have WPF throw.</summary>
+        private static void UpdateSoon(TextBlock text) =>
+            text.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.DataBind, new Action(() => Update(text)));
 
         private static void Update(TextBlock text)
         {

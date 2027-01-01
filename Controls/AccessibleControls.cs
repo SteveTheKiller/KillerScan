@@ -506,7 +506,22 @@ namespace KillerFamily.Accessibility
             _radius = radius <= 0 ? 0 : Math.Max(0, radius - Inset);
             _corner = radius;
             FindButton();
+            FindMenu();
             InvalidateVisual();
+        }
+
+        // A menu's own box has the room for its shadow in it, and its edge is the card's inside of that.
+        private void FindMenu()
+        {
+#if NET48 || WINDOWS
+            DependencyObject? d = this;
+            while (d is not null and not Adorner) d = VisualTreeHelper.GetParent(d);
+            var card = (d as Adorner)?.AdornedElement is ContextMenu menu ? menu.Template?.FindName("MenuRoot", menu) as FrameworkElement : null;
+#else
+            var card = Avalonia.Controls.Primitives.AdornerLayer.GetAdornedElement(this) is Avalonia.Controls.ContextMenu menu
+                ? Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(menu).OfType<Avalonia.Controls.Control>().FirstOrDefault(part => part.Name == "MenuRoot") : null;
+#endif
+            if (card?.Margin is { } room) Margin = new Thickness(room.Left + Inset, room.Top + Inset, room.Right + Inset, room.Bottom + Inset);
         }
 
         private double _corner;
