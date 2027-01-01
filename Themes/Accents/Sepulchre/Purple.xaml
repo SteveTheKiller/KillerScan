@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+    <!-- Sepulchre in purple. What isn't here is as in teal (Sepulchre.xaml). -->
+    <SolidColorBrush x:Key="TabEdgeBrush" Color="#66cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#55cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#ba9feb" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#8e76ba" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OutlineBtnBrush" Color="#cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputHoverBrush" Color="#cbb5f5" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="BackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#25282b" Offset="0"/><GradientStop Color="#53436e" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#574f67" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#765d9f" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" StartPoint="0,0" EndPoint="0,1" po:Freeze="True"><GradientStop Color="#6e5f8c" Offset="0"/><GradientStop Color="#493964" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="MenuHoverBrush" Color="#7962a0" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="TitleBarBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#25282b" Offset="0"/><GradientStop Color="#53436e" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentLogo" Color="#ac8de2" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioAccent" Color="#cbb5f5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SelectionAccent" Color="#cbb5f5" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="FooterBackgroundBrush" StartPoint="0,0.5" EndPoint="1,0.5" po:Freeze="True"><GradientStop Color="#25282b" Offset="0"/><GradientStop Color="#53436e" Offset="1"/></LinearGradientBrush>
+</ResourceDictionary>

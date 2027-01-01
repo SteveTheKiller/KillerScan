@@ -28,7 +28,7 @@ internal static class ReportLogoTests
             "var document={documentElement:{className:''},getElementById:function(id){return id=='logo'?logo:wm}};",
             Line("var LOGOS="),
             Line("var CUSTOM_ACCENT="),
-            Line("var THEMED="),
+            Line("var ACC_NAMES="),
             Line("function updateLogo(){"),
             "function show(t){document.documentElement.className='theme-'+t;updateLogo();",
             "  return (logo.style.display!=='none')+','+(wm.style.display!=='none')+','+logo.style.props['--lg0']+','+logo.style.props['--lg1'];}",
@@ -58,7 +58,7 @@ internal static class ReportLogoTests
         {
             string key = theme.ToString().ToLowerInvariant();
             string themed = ReportExport.BuildHtml([new NetworkDevice { IpAddress = "192.0.2.10" }], "192.0.2.0/24", key);
-            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
+            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : theme == Theme.Sepulchre ? "-teal" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
                 throw new InvalidOperationException("The report has a palette and a swatch for the " + theme + " theme.");
         }
         // Trash Polka carries the app's window ink: the ink and the accent mask as embedded PNGs, scoped to the theme and

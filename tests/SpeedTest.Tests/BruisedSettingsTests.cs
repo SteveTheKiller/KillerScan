@@ -41,13 +41,23 @@ internal static class BruisedSettingsTests
             }
             Start(("Theme", "Bruised"));
             Shows(bruised, Accent.Red, "Bruised without a saved color");
+
+            // Sepulchre has colors since 2.1.0, and was teal before.
+            var old98 = Start(("Theme", "Sepulchre"), ("DarkAccent", "Magenta"));
+            Shows(Theme.Sepulchre, Accent.Teal, "a saved Sepulchre");
+            Require(old98.Count == 2, "Opening the app writes nothing over a saved Sepulchre.");
+            Require(ThemeManager.SupportsAccents(Theme.Sepulchre), "Sepulchre offers its colors.");
+            ThemeManager.ApplyAccent(Theme.Sepulchre, Accent.Yellow);
+            Again(old98);
+            Shows(Theme.Sepulchre, Accent.Yellow, "a color picked for Sepulchre, after a restart");
+            Require(old98["DarkAccent"] == "Magenta" && !old98.ContainsKey("BruisedAccent"), "A color of Sepulchre leaves the other themes' alone.");
         }
         finally
         {
             ThemeManager.GetSetting = read;
             ThemeManager.SetSetting = write;
         }
-        Console.WriteLine("PASS: a saved Blood, Greed or Cyanotic opens as Bruised in its own color.");
+        Console.WriteLine("PASS: a saved Blood, Greed or Cyanotic opens as Bruised in its own color, and Sepulchre stays teal until a color is picked.");
 
         static Dictionary<string, string> Start(params (string Name, string Value)[] settings)
         {

@@ -287,12 +287,19 @@ namespace KillerScan.Features.Cli
 
         private static readonly string[] HtmlThemes =
         [
-            "dark", "light", "black", "98se", "bruised", "ectoplasm",
-            "decay", "malaise", "sepulchre", "delirium", "mourning", "trashpolka", "exposure"
+            "dark", "light", "black", "98se", "trashpolka", "exposure", "bruised",
+            "mourning", "sepulchre", "ectoplasm", "decay", "malaise", "delirium"
         ];
 
         // Three colors of Bruised were themes of their own before 2.1.0, and scripts still name them.
         private static readonly string[] OldHtmlThemes = ["blood", "greed", "cyanotic"];
+
+        // Bruised and Sepulchre also take a color, as the report names it: bruised-green.
+        private static bool IsHtmlTheme(string theme) =>
+            HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase) || (theme.Contains('-') && ReportExport.PaletteOf(theme) != null);
+
+        private static string HtmlThemeUsage =>
+            "/theme must name one of: " + string.Join(", ", HtmlThemes) + ". bruised and sepulchre also take a color, such as bruised-green.";
 
         /// <summary>
         /// Where the uiscan command is, or -1. It has to come first, after any demo switch, because
@@ -632,8 +639,7 @@ namespace KillerScan.Features.Cli
             var (format, formatFromExtension) = ResolveFormat(options, Value(options, "/format", "--format"), exportPath);
             if (format.Length == 0) return Usage(err, "format must be table, csv, json, or html, with only one format selected.");
             string theme = Value(options, "/theme", "--theme") ?? "dark";
-            if (!HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase))
-                return Usage(err, "/theme must name one of: " + string.Join(", ", HtmlThemes) + ".");
+            if (!IsHtmlTheme(theme)) return Usage(err, HtmlThemeUsage);
             var devices = entry.Devices.Select(saved => new NetworkDevice
             {
                 IpAddress = saved.IpAddress, Hostname = saved.Hostname, MacAddress = saved.MacAddress,
@@ -944,8 +950,7 @@ namespace KillerScan.Features.Cli
             int limit = ParsePositive(options, "/limit", "--limit");
             if (limit == -1) return Usage(err, "/limit must be a positive integer.");
             string theme = Value(options, "/theme", "--theme") ?? "dark";
-            if (!HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase))
-                return Usage(err, "/theme must name one of: " + string.Join(", ", HtmlThemes) + ".");
+            if (!IsHtmlTheme(theme)) return Usage(err, HtmlThemeUsage);
             int[]? ports = ParsePorts(Value(options, "/ports", "--ports"));
             if (ports != null && ports.Length == 0) return Usage(err, "/ports must be comma-separated numbers from 1 to 65535.");
 
@@ -1369,7 +1374,8 @@ namespace KillerScan.Features.Cli
             "  /table | /csv | /json | /html   shorthand for /format",
             "  /export <path>         write output; extension selects format unless overridden (or /output)",
             "  /no-header             omit table and CSV headings",
-            "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, exposure, or a grunge theme)",
+            "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, exposure, or a grunge theme);",
+            "                        bruised and sepulchre also take a color, such as bruised-green",
             "  /quiet                 suppress stdout and status; normally paired with /export",
 #if NET48
             "  /log <path>            also write status, progress and errors to a file; use it from",

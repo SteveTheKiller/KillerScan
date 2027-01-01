@@ -139,11 +139,8 @@ namespace KillerScan.Services
         private static Accent _lightAccent = Accent.Green;
         private static Accent _blackAccent = Accent.Orange;
         private static Accent _se98Accent  = Accent.Green;
-        // Trash Polka and Bruised open on Red, the accent their base palettes bake in.
-        private static Accent _trashPolkaAccent = Accent.Red;
-        private static Accent _bruisedAccent = Accent.Red;
-        // Exposure opens on rust (Orange), for the same reason.
-        private static Accent _exposureAccent = Accent.Orange;
+        // The accents of the themes that open in their baked one (ThemeAccentRules.OpenInBaked), as far as one is known.
+        private static readonly Dictionary<Theme, Accent> _ownAccents = [];
 
         /// <summary>Call before <see cref="Initialize"/> to set the app's first-run theme and accents.</summary>
         public static void SetDefaults(Theme theme, Accent dark, Accent light, Accent black, Accent se98)
@@ -178,10 +175,11 @@ namespace KillerScan.Services
             t == Theme.Light ? _lightAccent
             : t == Theme.Black ? _blackAccent
             : t == Theme.SE98 ? _se98Accent
-            : t == Theme.TrashPolka ? _trashPolkaAccent
-            : t == Theme.Exposure ? _exposureAccent
-            : t == Theme.Bruised ? _bruisedAccent
-            : _darkAccent;
+            : !OpensInBaked(t) ? _darkAccent
+            : _ownAccents.TryGetValue(t, out var own) ? own
+            : (Accent)Enum.Parse(typeof(Accent), ThemeAccentRules.BakedAccent(ThemeFileName(t)));
+
+        private static bool OpensInBaked(Theme t) => Array.IndexOf(ThemeAccentRules.OpenInBaked, ThemeFileName(t)) >= 0;
 
         private static bool HasAccents(Theme t) => ThemeAccentRules.TakesAccents(ThemeFileName(t));
 
@@ -245,7 +243,8 @@ namespace KillerScan.Services
         public static bool Elevated { get; set; }
 
         private static string ThemeKey => Elevated ? "ThemeAdmin" : "Theme";
-        private static string BruisedKey => ThemeAccentRules.SettingKey("Bruised") + (Elevated ? "Admin" : "");
+        private static string BruisedKey => OwnKey("Bruised");
+        private static string OwnKey(string family) => ThemeAccentRules.SettingKey(family) + (family == "Bruised" && Elevated ? "Admin" : "");
 
         /// <summary>The theme that a setting or a command line names, and its color if the name says that too, as the ones of
         /// older versions do (<see cref="ThemeAccentRules.OldColor"/>). Null for what is no theme.</summary>
@@ -272,9 +271,11 @@ namespace KillerScan.Services
             _blackAccent = Enum.TryParse<Accent>(GetSetting("BlackAccent"), out var ba) && Enum.IsDefined(typeof(Accent), ba) ? ba : _blackAccent;
             // SE98Accent is the spelling some apps once wrote.
             _se98Accent  = Enum.TryParse<Accent>(GetSetting("98SEAccent") ?? GetSetting("SE98Accent"), out var wa) && Enum.IsDefined(typeof(Accent), wa) ? wa : _se98Accent;
-            _trashPolkaAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("TrashPolka")), out var ta) && Enum.IsDefined(typeof(Accent), ta) ? ta : _trashPolkaAccent;
-            _exposureAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("Exposure")), out var ea) && Enum.IsDefined(typeof(Accent), ea) ? ea : _exposureAccent;
-            _bruisedAccent = saved?.Color ?? (Enum.TryParse<Accent>(GetSetting(BruisedKey), out var br) && Enum.IsDefined(typeof(Accent), br) ? br : Accent.Red);
+            _ownAccents.Clear();
+            foreach (string family in ThemeAccentRules.OpenInBaked)
+                if (Enum.TryParse<Theme>(family, out var own) && Enum.TryParse<Accent>(GetSetting(OwnKey(family)), out var oa) && Enum.IsDefined(typeof(Accent), oa)) _ownAccents[own] = oa;
+            // The name of an older version says its color itself.
+            if (saved?.Color is { } named) _ownAccents[Theme.Bruised] = named;
             LoadDict(Current);
         }
 
@@ -296,14 +297,12 @@ namespace KillerScan.Services
             if      (family == Theme.Light) { _lightAccent = accent; SetSetting("LightAccent", accent.ToString()); }
             else if (family == Theme.Black) { _blackAccent = accent; SetSetting("BlackAccent", accent.ToString()); }
             else if (family == Theme.SE98)  { _se98Accent  = accent; SetSetting("98SEAccent",  accent.ToString()); }
-            else if (family == Theme.TrashPolka) { _trashPolkaAccent = accent; SetSetting(ThemeAccentRules.SettingKey("TrashPolka"), accent.ToString()); }
-            else if (family == Theme.Exposure) { _exposureAccent = accent; SetSetting(ThemeAccentRules.SettingKey("Exposure"), accent.ToString()); }
-            else if (family == Theme.Bruised)
+            else if (OpensInBaked(family))
             {
-                _bruisedAccent = accent;
-                SetSetting(BruisedKey, accent.ToString());
-                // The name of an older version stands for a color, which would go before the new one.
-                if (ThemeAccentRules.OldColor(GetSetting(ThemeKey)) != null) SetSetting(ThemeKey, ThemeFileName(Theme.Bruised));
+                _ownAccents[family] = accent;
+                SetSetting(OwnKey(ThemeFileName(family)), accent.ToString());
+                // The name of an older version stands for a color of Bruised, which would go before the new one.
+                if (family == Theme.Bruised && ThemeAccentRules.OldColor(GetSetting(ThemeKey)) != null) SetSetting(ThemeKey, ThemeFileName(Theme.Bruised));
             }
             else                            { _darkAccent  = accent; SetSetting("DarkAccent",  accent.ToString()); }
 

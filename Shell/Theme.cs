@@ -638,6 +638,10 @@ namespace KillerScan.Shell
             [(Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
              (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")];
 
+        private static readonly (Accent Accent, string Hex)[] SepulchreStripColors =
+            [(Accent.Red, "#8F5654"), (Accent.Orange, "#9D5113"), (Accent.Yellow, "#EDD14D"), (Accent.Green, "#507153"),
+             (Accent.Teal, "#487074"), (Accent.Blue, "#4E6A8F"), (Accent.Purple, "#6E5F8C"), (Accent.Magenta, "#865772")];
+
         private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Services.Theme.Light => LightStripColors,
@@ -646,6 +650,7 @@ namespace KillerScan.Shell
             Services.Theme.TrashPolka => TrashPolkaStripColors,
             Services.Theme.Exposure => ExposureStripColors,
             Services.Theme.Bruised => BruisedStripColors,
+            Services.Theme.Sepulchre => SepulchreStripColors,
             _ => DarkStripColors,
         };
 

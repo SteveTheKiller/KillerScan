@@ -5,19 +5,20 @@ namespace KillerScan.Services
     /// <summary>
     /// The accent rules for each theme family, by its file name ("Dark", "98SE", "TrashPolka"): whether it takes
     /// accents, which accent its base palette bakes in, and the setting its chosen accent is saved under. The older
-    /// neutral families bake Green; Trash Polka and Bruised bake Red and Exposure Orange (rust), so their overlays cover the
-    /// other seven, Green included.
+    /// neutral families bake Green; Trash Polka and Bruised bake Red, Exposure Orange (rust) and Sepulchre Teal, so their overlays
+    /// cover the other seven, Green included.
     /// </summary>
     internal static class ThemeAccentRules
     {
-        private static readonly HashSet<string> AccentFamilies = new(StringComparer.Ordinal)
-        {
-            "Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Bruised",
-        };
+        /// <summary>The families that open in the accent they bake in, whatever an app's own default is. A new theme with colors
+        /// goes in here and, if it doesn't bake Green, into <see cref="BakedAccent"/>.</summary>
+        internal static readonly string[] OpenInBaked = ["TrashPolka", "Exposure", "Bruised", "Sepulchre"];
+
+        private static readonly HashSet<string> AccentFamilies = new(OpenInBaked, StringComparer.Ordinal) { "Dark", "Light", "Black", "98SE" };
 
         internal static bool TakesAccents(string family) => AccentFamilies.Contains(family);
 
-        internal static string BakedAccent(string family) => family switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", _ => "Green" };
+        internal static string BakedAccent(string family) => family switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", "Sepulchre" => "Teal", _ => "Green" };
 
         internal static string SettingKey(string family) => family + "Accent";
 

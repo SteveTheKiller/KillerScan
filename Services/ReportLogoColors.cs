@@ -45,7 +45,14 @@ namespace KillerScan.Services
             ["light-yellow"] = new[] { "#ffe81a", "0.42" },
             ["malaise"] = new[] { "#ffb199", "0.75" },
             ["mourning"] = new[] { "#ff6f91", "0.75" },
-            ["sepulchre"] = new[] { "#4faaa8", "0.75" },
+            ["sepulchre-blue"] = new[] { "#6b9fe4", "0.75" },
+            ["sepulchre-green"] = new[] { "#62ad6c", "0.75" },
+            ["sepulchre-magenta"] = new[] { "#de7db7", "0.75" },
+            ["sepulchre-orange"] = new[] { "#f57b00", "0.75" },
+            ["sepulchre-purple"] = new[] { "#ac8de2", "0.75" },
+            ["sepulchre-red"] = new[] { "#ec7c7a", "0.75" },
+            ["sepulchre-teal"] = new[] { "#4faaa8", "0.75" },
+            ["sepulchre-yellow"] = new[] { "#e2c200", "0.75" },
         };
     }
 }

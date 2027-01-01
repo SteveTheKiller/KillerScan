@@ -55,7 +55,7 @@ internal static class ReportSortTests
                 string html = File.ReadAllText(path);
                 var initial = Regex.Match(html, "<html[^>]*class='theme-([^']+)'", RegexOptions.CultureInvariant);
                 string expected = theme.Equals("98se", StringComparison.OrdinalIgnoreCase) ? "se98"
-                    : theme switch { "bruised" or "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", _ => theme };
+                    : theme switch { "bruised" or "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", "sepulchre" => "sepulchre-teal", _ => theme };
                 if (!initial.Success || initial.Groups[1].Value != expected || !html.Contains("html.theme-" + expected + "{")
                     || !html.Contains("setTheme(saved||'" + expected + "')"))
                     throw new InvalidOperationException("CLI theme " + theme + " must initialize a matching emitted palette.");

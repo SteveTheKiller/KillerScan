@@ -41,20 +41,49 @@ internal static class ReportBruisedTests
         Check("/theme bruised opens in red", "bruised", "", "", "theme-bruised-red+accents", "");
         Check("another color of Bruised is kept, apart from the other themes' accent", "dark", "ksTheme=greed ksAccent=#50AEE8", "accent('Blue');open()", "theme-bruised-blue+accents", "ksAccent=#50AEE8 ksBruised=blue ksTheme=bruised");
         Check("Dark keeps its own accent", "greed", "ksAccent=#50AEE8", "theme('dark')", "theme-dark+accents", "ksAccent=#50AEE8 ksBruised=green ksTheme=dark");
+        Check("/theme sepulchre opens in teal", "sepulchre", "", "", "theme-sepulchre-teal+accents", "");
+        Check("a reader's saved Sepulchre stays teal", "dark", "ksTheme=sepulchre ksBruised=blue", "", "theme-sepulchre-teal+accents", "ksBruised=blue ksTheme=sepulchre");
+        Check("an export in Sepulchre blue opens in blue", "sepulchre-blue", "", "", "theme-sepulchre-blue+accents", "");
+        Check("Bruised and Sepulchre keep a color each", "bruised-green", "", "theme('sepulchre');accent('Purple');open();theme('bruised');open();theme('sepulchre');open()", "theme-sepulchre-purple+accents", "ksBruised=green ksSepulchre=purple ksTheme=sepulchre");
+
+        // The command line names a color as the report does.
+        foreach (var (name, opens) in new[] { ("bruised", "bruised-red"), ("Bruised-Green", "bruised-green"), ("cyanotic", "bruised-blue"), ("sepulchre", "sepulchre-teal"), ("sepulchre-yellow", "sepulchre-yellow") })
+            if (Cli(name) is var (code, page) && (code != 0 || !page.Contains($" class='theme-{opens}'"))) throw new InvalidOperationException($"/theme {name} opens in {opens} (exit code {code}).");
+        foreach (string name in new[] { "dark-blue", "bruised-pink", "bruised-", "exposure-red", "-red" })
+            if (Cli(name).Code != 2) throw new InvalidOperationException($"/theme {name} is refused.");
 
         string html = Html("dark");
         foreach (string old in new[] { "blood", "greed", "cyanotic" })
             if (html.Contains($"html.theme-{old}{{") || html.Contains($"['{old}',")) throw new InvalidOperationException($"{old} is no theme of its own in the report.");
         // The whole report changes with the color, so each has a palette of its own.
-        var palettes = new List<string>();
-        foreach (Accent accent in Enum.GetValues(typeof(Accent)))
+        foreach (string theme in new[] { "bruised", "sepulchre" })
         {
-            string start = "html.theme-bruised-" + accent.ToString().ToLowerInvariant() + "{";
-            string line = html.Split('\n').FirstOrDefault(l => l.StartsWith(start, StringComparison.Ordinal)) ?? throw new InvalidOperationException($"Bruised has no palette in {accent}.");
-            palettes.Add(line.Substring(line.IndexOf("--bg:", StringComparison.Ordinal), 60));
+            var palettes = new List<string>();
+            foreach (Accent accent in Enum.GetValues(typeof(Accent)))
+            {
+                string key = theme + "-" + accent.ToString().ToLowerInvariant(), start = "html.theme-" + key + "{";
+                string line = html.Split('\n').FirstOrDefault(l => l.StartsWith(start, StringComparison.Ordinal)) ?? throw new InvalidOperationException($"{theme} has no palette in {accent}.");
+                palettes.Add(line.Substring(line.IndexOf("--bg:", StringComparison.Ordinal), 60));
+                if (!html.Contains($"'{key}':[")) throw new InvalidOperationException($"{theme} has no logo in {accent}.");
+            }
+            if (palettes.Distinct().Count() != 8) throw new InvalidOperationException($"Each color of {theme} has its own palette.");
         }
-        if (palettes.Distinct().Count() != 8) throw new InvalidOperationException("Each color of Bruised has its own palette.");
-        Console.WriteLine("PASS: the report's Bruised.");
+        Console.WriteLine("PASS: the report's themes with colors of their own.");
+    }
+
+    private static (int Code, string Page) Cli(string theme)
+    {
+        string path = Path.Combine(Path.GetTempPath(), "KillerScan-ReportTheme-" + Guid.NewGuid().ToString("N") + ".html");
+        try
+        {
+            string exe = Path.Combine(AppContext.BaseDirectory, "KillerScan.exe");
+            using var process = Process.Start(new ProcessStartInfo(exe, $"scan /demo /html /quiet /theme {theme} /export \"{path}\"")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true })!;
+            process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            return (process.ExitCode, File.Exists(path) ? File.ReadAllText(path) : "");
+        }
+        finally { File.Delete(path); }
     }
 
     private static string Html(string theme) => ReportExport.BuildHtml([new NetworkDevice { IpAddress = "192.0.2.10" }], "192.0.2.0/24", theme);

@@ -148,9 +148,32 @@ namespace KillerScan.Services
             return sb.ToString();
         }
 
-        /// <summary>The app's theme as a report names it, with the color of Bruised, which changes the whole page.</summary>
-        internal static string ThemeOnScreen =>
-            (ThemeManager.Current == Theme.Bruised ? "bruised-" + ThemeManager.AccentChoiceFor(Theme.Bruised) : ThemeManager.Current.ToString()).ToLowerInvariant();
+        /// <summary>The themes whose color changes the whole page, the color each opens in, and its dots. Each color has a
+        /// palette of its own in <see cref="ReportThemes"/> and is named with it: bruised-red, sepulchre-teal and so on.</summary>
+        private static readonly (string Theme, string Opens, string Dots)[] OwnColors =
+        [
+            ("bruised", "red", "red:'#cc1a2b',orange:'#e3701d',yellow:'#edd22e',green:'#138a42',teal:'#1a8888',blue:'#1a7db0',purple:'#991fe8',magenta:'#c63288'"),
+            ("sepulchre", "teal", "red:'#8f5654',orange:'#9d5113',yellow:'#edd14d',green:'#507153',teal:'#487074',blue:'#4e6a8f',purple:'#6e5f8c',magenta:'#865772'"),
+        ];
+
+        /// <summary>The app's theme as a report names it, with its color where that changes the whole page.</summary>
+        internal static string ThemeOnScreen
+        {
+            get
+            {
+                string theme = ThemeManager.Current.ToString().ToLowerInvariant();
+                return OwnColors.Any(own => own.Theme == theme) ? theme + "-" + ThemeManager.AccentChoiceFor(ThemeManager.Current).ToString().ToLowerInvariant() : theme;
+            }
+        }
+
+        /// <summary>The palette a theme's name stands for, or null for a name the report doesn't know. Blood, Greed and Cyanotic
+        /// were themes of their own before 2.1.0, and /theme still takes them.</summary>
+        internal static string? PaletteOf(string? themeKey)
+        {
+            string key = (themeKey ?? "").ToLowerInvariant() switch { "blood" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", var name => name };
+            foreach (var own in OwnColors) if (key == own.Theme) key += "-" + own.Opens;
+            return ReportThemes.Any(t => t.Key == key) ? key : null;
+        }
 
         /// <summary>
         /// Self-contained HTML report: the device table plus a theme and accent switcher and
@@ -165,9 +188,7 @@ namespace KillerScan.Services
             string location = "", string adapter = "")
         {
             // A theme without a report palette would open unstyled, so it opens in Dark.
-            // Blood, Greed and Cyanotic were themes of their own before 2.1.0, and /theme still takes them.
-            string current = (themeKey ?? "").ToLowerInvariant() switch { "blood" or "bruised" => "bruised-red", "greed" => "bruised-green", "cyanotic" => "bruised-blue", var key => key };
-            if (!ReportThemes.Any(t => t.Key == current)) current = "dark";
+            string current = PaletteOf(themeKey) ?? "dark";
             var list = devices.OrderBy(d => d.IpSortKey).ToList();
             var sb = new StringBuilder();
 
@@ -185,23 +206,22 @@ namespace KillerScan.Services
             // The device types' colors stand once for all, and a theme has only the ones that differ.
             var usual = TypeMapFor("dark");
             sb.AppendLine("html{" + string.Concat(TypeSlugs.Select(slug => $"--t-{slug}:{usual[slug]};")) + "}");
-            foreach (var t in ReportThemes)
+            string[] Values(ReportTheme t)
             {
                 var ty = TypeMapFor(t.Key);
-                var b = new StringBuilder();
-                b.Append("html.theme-").Append(t.Key).Append('{')
-                 .Append("--bg:").Append(t.Bg).Append(';')
-                 .Append("--surface:").Append(t.Surface).Append(';')
-                 .Append("--pane:").Append(t.Pane).Append(';')
-                 .Append("--accent:").Append(t.Accent).Append(';')
-                 .Append("--text:").Append(t.Text).Append(';')
-                 .Append("--muted:").Append(t.Muted).Append(';')
-                 .Append("--border:").Append(t.Border).Append(';')
-                 .Append("--hover:").Append(t.Hover).Append(';');
-                foreach (var slug in TypeSlugs.Where(slug => ty[slug] != usual[slug]))
-                    b.Append("--t-").Append(slug).Append(':').Append(ty[slug]).Append(';');
-                b.Append('}');
-                sb.AppendLine(b.ToString());
+                return
+                [
+                    $"--bg:{t.Bg};", $"--surface:{t.Surface};", $"--pane:{t.Pane};", $"--accent:{t.Accent};", $"--text:{t.Text};",
+                    $"--muted:{t.Muted};", $"--border:{t.Border};", $"--hover:{t.Hover};",
+                    .. TypeSlugs.Where(slug => ty[slug] != usual[slug]).Select(slug => $"--t-{slug}:{ty[slug]};")
+                ];
+            }
+            // What all colors of a theme have in common stands once for them too.
+            foreach (var family in ReportThemes.GroupBy(t => OwnColors.FirstOrDefault(own => t.Key.StartsWith(own.Theme + "-", StringComparison.Ordinal)).Theme ?? t.Key))
+            {
+                string[] common = family.Count() == 1 ? [] : [.. family.Select(t => (IEnumerable<string>)Values(t)).Aggregate((all, one) => all.Intersect(one))];
+                if (common.Length > 0) sb.AppendLine($"html[class*=theme-{family.Key}]{{{string.Concat(common)}}}");
+                foreach (var t in family) sb.AppendLine($"html.theme-{t.Key}{{{string.Concat(Values(t).Except(common))}}}");
             }
 
             sb.AppendLine("*{box-sizing:border-box}");
@@ -357,30 +377,32 @@ namespace KillerScan.Services
                 $"['light','{Ljs("Str_Theme_Light", "Light")}','#e8e8e8']",
                 $"['black','{Ljs("Str_Theme_Black", "Black")}','#000000']",
                 $"['se98','{Ljs("Str_Theme_SE98", "98SE")}','#c0c0c0']",
+                $"['trashpolka','{Ljs("Str_Theme_TrashPolka", "Trash Polka")}','#d7263d']",
+                $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f26727']",
                 $"['bruised','{Ljs("Str_Theme_Bruised", "Bruised")}','#4a1f20']",
+                $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#554c5d']",
+                $"['sepulchre','{Ljs("Str_Theme_Sepulchre", "Sepulchre")}','#454039']",
                 $"['ectoplasm','{Ljs("Str_Theme_Ectoplasm", "Ectoplasm")}','#314548']",
                 $"['decay','{Ljs("Str_Theme_Decay", "Decay")}','#514e48']",
                 $"['malaise','{Ljs("Str_Theme_Malaise", "Malaise")}','#3f4947']",
-                $"['sepulchre','{Ljs("Str_Theme_Sepulchre", "Sepulchre")}','#454039']",
                 $"['delirium','{Ljs("Str_Theme_Delirium", "Delirium")}','#3e3c50']",
-                $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#554c5d']",
-                $"['trashpolka','{Ljs("Str_Theme_TrashPolka", "Trash Polka")}','#d7263d']",
-                $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f26727']",
             ]) + "];");
             sb.AppendLine("var sw=document.getElementById('themesw');");
             sb.AppendLine("var CUSTOM_ACCENT={dark:1,light:1,black:1};");
-            // Bruised changes the whole report with its color, so each color has a palette of its own: bruised-red and so on. A
-            // browser can still have one of the three older themes saved, and that one stays saved until something else is picked.
-            sb.AppendLine("var BRUISED={red:'#cc1a2b',orange:'#e3701d',yellow:'#edd22e',green:'#138a42',teal:'#1a8888',blue:'#1a7db0',purple:'#991fe8',magenta:'#c63288'},OLD={blood:'red',greed:'green',cyanotic:'blue'};");
+            // The themes that change the whole report with their color keep it under a key each, such as ksBruised. A browser can
+            // still have one of the three older themes saved, and that one stays saved until something else is picked.
+            sb.AppendLine("var OWN={" + string.Join(",", OwnColors.Select(own => $"{own.Theme}:{{now:'{own.Opens}',key:'ks{char.ToUpperInvariant(own.Theme[0])}{own.Theme.Substring(1)}',dots:{{{own.Dots}}}}}"))
+                + "},OLD={blood:'bruised-red',greed:'bruised-green',cyanotic:'bruised-blue'},shownTheme='';");
             sb.AppendLine("function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}");
             sb.AppendLine("function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}");
-            sb.AppendLine("var bruise=BRUISED[stored('ksBruised')]?stored('ksBruised'):'red',shownTheme='';");
+            sb.AppendLine("for(var o in OWN)if(OWN[o].dots[stored(OWN[o].key)])OWN[o].now=stored(OWN[o].key);");
             sb.AppendLine("var LOGOS=" + (LogoSvg.Value.Length == 0 ? "{}" : LogoTable()) + ";");
-            sb.AppendLine($"var THEMED={{ectoplasm:1,decay:1,malaise:1,sepulchre:1,delirium:1,mourning:1,exposure:1}},ACC_NAMES={{'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'}};");
-            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(THEMED[t]||t.indexOf('bruised-')===0)key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]);logo.style.display='';wm.style.display='none';}");
-            sb.AppendLine("function setTheme(t){var c=OLD[t]||(t.indexOf('bruised-')===0?t.substring(8):'');if(c){bruise=c;t='bruised';}shownTheme=t;document.documentElement.className='theme-'+t+(t==='bruised'?'-'+bruise:'');var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';var ar=document.getElementById('accentrow');ar.style.display=(CUSTOM_ACCENT[t]||t==='bruised')?'flex':'none';var a=CUSTOM_ACCENT[t]?stored('ksAccent'):null;if(a)document.documentElement.style.setProperty('--accent',a);else document.documentElement.style.removeProperty('--accent');updateLogo();markAccent();}");
-            // Only a click is saved. The color of Bruised goes along, for the way back to it.
-            sb.AppendLine("function pickTheme(t){if(shownTheme==='bruised')store('ksBruised',bruise);setTheme(t);store('ksTheme',t);}");
+            sb.AppendLine("var ACC_NAMES={'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'};");
+            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(LOGOS[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]);logo.style.display='';wm.style.display='none';}");
+            sb.AppendLine("function setTheme(t){var p=(OLD[t]||t).split('-'),own=OWN[p[0]];t=p[0];if(own&&p[1])own.now=p[1];shownTheme=t;document.documentElement.className='theme-'+t+(own?'-'+own.now:'');var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';var ar=document.getElementById('accentrow');ar.style.display=(CUSTOM_ACCENT[t]||own)?'flex':'none';var a=CUSTOM_ACCENT[t]?stored('ksAccent'):null;if(a)document.documentElement.style.setProperty('--accent',a);else document.documentElement.style.removeProperty('--accent');updateLogo();markAccent();}");
+            // Only a click is saved. A theme's own color goes along, for the way back to it.
+            sb.AppendLine("function keepColor(){var own=OWN[shownTheme];if(own)store(own.key,own.now)}");
+            sb.AppendLine("function pickTheme(t){keepColor();setTheme(t);store('ksTheme',t);}");
             sb.AppendLine("THEMES.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-t',a[0]);b.style.background=a[2];b.onclick=function(){pickTheme(a[0])};sw.appendChild(b);});");
             // Accent picker (ROYGBIV, matching the app) - overrides --accent and persists.
             sb.AppendLine("var ACCENTS=[" + string.Join(",",
@@ -396,8 +418,8 @@ namespace KillerScan.Services
             ]) + "];");
             sb.AppendLine("var asw=document.getElementById('accentsw');");
             sb.AppendLine("function accentName(c){return ACC_NAMES[c.toUpperCase()]}");
-            sb.AppendLine("function markAccent(){var own=shownTheme==='bruised',c=own?'':stored('ksAccent'),k=asw.children;for(var i=0;i<k.length;i++){var d=k[i].getAttribute('data-c'),n=accentName(d);k[i].className=(own?n===bruise:d===c)?'active':'';k[i].style.background=own?BRUISED[n]:d;}}");
-            sb.AppendLine("function setAccent(c){if(shownTheme==='bruised'){setTheme('bruised-'+accentName(c));store('ksBruised',bruise);store('ksTheme','bruised');}else{store('ksAccent',c);setTheme(shownTheme);}}");
+            sb.AppendLine("function markAccent(){var own=OWN[shownTheme],c=own?'':stored('ksAccent'),k=asw.children;for(var i=0;i<k.length;i++){var d=k[i].getAttribute('data-c'),n=accentName(d);k[i].className=(own?n===own.now:d===c)?'active':'';k[i].style.background=own?own.dots[n]:d;}}");
+            sb.AppendLine("function setAccent(c){if(OWN[shownTheme]){setTheme(shownTheme+'-'+accentName(c));keepColor();store('ksTheme',shownTheme);}else{store('ksAccent',c);setTheme(shownTheme);}}");
             sb.AppendLine("ACCENTS.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-c',a[0]);b.style.background=a[0];b.onclick=function(){setAccent(a[0])};asw.appendChild(b);});");
             sb.AppendLine("var saved=stored('ksTheme');");
             sb.AppendLine($"setTheme(saved||'{current}');");
@@ -440,7 +462,14 @@ namespace KillerScan.Services
             new("ectoplasm","linear-gradient(90deg,#5e1764 0%,#25232b 100%)", "#314548", "#293c3f", "#ead900", "#f4f4f0", "#d7d7cf", "#096366", "#25232c"),
             new("decay",    "linear-gradient(90deg,#3b3f46 0%,#50564b 100%)", "#514e48", "#403f3b", "#8fa88d", "#f2f4f3", "#d8cfb5", "#5c554c", "#5f6258"),
             new("malaise",  "linear-gradient(90deg,#563343 0%,#365b58 100%)", "#3f4947", "#343b3d", "#ffb199", "#f2f4f3", "#d8cfb5", "#394742", "#4b5b57"),
-            new("sepulchre","linear-gradient(90deg,#25282b 0%,#2c5458 100%)", "#454039", "#3a352f", "#4faaa8", "#f4f4f0", "#d7d7cf", "#4d3d2b", "#2d595d"),
+            Sepulchre("red",     "#713a39", "#ec7c7a", "#763f3e"),
+            Sepulchre("orange",  "#783900", "#f57b00", "#7d3e05"),
+            Sepulchre("yellow",  "#5f4900", "#e2c200", "#644e05"),
+            Sepulchre("green",   "#355538", "#62ad6c", "#3a5a3d"),
+            Sepulchre("teal",    "#2c5458", "#4faaa8", "#2d595d"),
+            Sepulchre("blue",    "#334e71", "#6b9fe4", "#385376"),
+            Sepulchre("purple",  "#53436e", "#ac8de2", "#584873"),
+            Sepulchre("magenta", "#683c56", "#de7db7", "#6d415b"),
             new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#343344", "#dd8500", "#f4f4f0", "#d7d7cf", "#5c527d", "#312958"),
             new("mourning", "#3b3642", "#34373e", "#554c5d", "#ff6f91", "#f4f4f0", "#d7d7cf", "#756b79", "#a75167"),
             new("se98",     "#c0c0c0", "#c0c0c0", "#ffffff", "#000080", "#000000", "#404040", "#808080", "#c0c0c0"),
@@ -448,6 +477,10 @@ namespace KillerScan.Services
             new("trashpolka","#000000", "#333333", "#3a3a3a", "#d7263d", "#f2f2f2", "#bdbdbd", "#2e2e2e", "#404040"),
             new("exposure", FilmBackground, "#261812", "#1d120e", "#f26727", "#f6ead8", "#c9b698", "#42291f", "#3e261c"),
         ];
+
+        // Only the right end of the window, the accent and the row under the mouse follow Sepulchre's color.
+        private static ReportTheme Sepulchre(string color, string end, string accent, string hover) =>
+            new("sepulchre-" + color, $"linear-gradient(90deg,#25282b 0%,{end} 100%)", "#454039", "#3a352f", accent, "#f4f4f0", "#d7d7cf", "#4d3d2b", hover);
 
         private static readonly string[] TypeSlugs =
         ["router","windows","printer","switch","hypervisor","nas","iot","server","linux","dns","ha","mobile","camera","smarttv","media"];
