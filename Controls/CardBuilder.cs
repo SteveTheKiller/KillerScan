@@ -2286,8 +2286,8 @@ namespace KillerFamily.Controls
             card.Resources["CardCaptionWidthFor"] = card.MaxWidth;
         }
 
-        // What a tile has around its shortcut: its padding and its edge.
-        private const double AroundKeys = 6;
+        // What a tile has around its shortcut: its padding, its edge and the shortcut's margin, which keeps it off a cut side.
+        private const double AroundKeys = 16;
         // What a card has around its tiles: the room for its shadow, its padding and its edge.
         private const double AroundTiles = 44 + 16;
 
