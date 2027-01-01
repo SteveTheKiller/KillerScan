@@ -12,7 +12,7 @@
 <link rel="icon" type="image/x-icon" href="brand/ks-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="4589e763-30f4-42b8-a31d-3af4cc9a2882"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="ks.css?v=20261230">
+<link rel="stylesheet" href="ks.css?v=20261231">
 <link rel="stylesheet" href="landing-scale.css?v=3">
 <link rel="stylesheet" href="landing-bar.css?v=2">
 <link rel="stylesheet" href="landing-phone.css?v=1">
@@ -35,42 +35,37 @@
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
 @media (max-width: 765px) { .outline { display:flex; flex-direction:row; flex-wrap:wrap; padding:8px; gap:4px; } .outline a { border-left:0; border-radius:5px; padding:6px 10px; } .outline a.on { border-left:0; } }
-/* Also try (cross-promo): chrome follows the page theme, wordmark swaps light/dark.
-   Every wordmark file has the same height around the same size of lettering, so one height makes
-   "Killer" equal in every row. The widest, The Killendar (9508 x 1860), decides the columns: at
-   65.39px its card is 451px wide, so the list has as many 451px columns as fit, and no name shrinks
-   to make room for one. The space under the letters in the file is empty, except for KillerPDF's
-   drip, so the description moves up into it. */
+/* Also try (cross-promo): chrome follows the page theme, the picture swaps light/dark.
+   The icon and the name are one picture. Every file has the same height around the same size of lettering,
+   so one height makes "Killer" equal in every row. The widest, The Killendar (4.428 times as wide as high),
+   fits every column at full size. Each file has room for its shadow above and below, and the margins take
+   that out again. */
 #also { container: also / inline-size; }
 #also h2 { white-space: nowrap; }
 .also-grid, body #also.about-card .also-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(451px, 100%), 1fr)); gap: 12px; margin-top: 4px; }
 /*90*/@media(min-width:766px){.also-grid, body #also.about-card .also-grid{grid-template-columns:repeat(auto-fill, minmax(min(406px, 100%), 1fr));gap:11px}}/*09*/
-.also-card { display: flex; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 10px; transition: background 0.15s; }
-/*90*/@media(min-width:766px){.also-card{gap:14px;padding:9px 11px;border-radius:9px}}/*09*/
+.also-card { display: flex; align-items: center; padding: 10px 12px; border-radius: 10px; transition: background 0.15s; }
+/*90*/@media(min-width:766px){.also-card{padding:9px 11px;border-radius:9px}}/*09*/
 .also-card:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); filter: none; }
-.also-icon { width: 76px; height: 76px; border-radius: 14px; flex-shrink: 0; }
-/*90*/@media(min-width:766px){.also-icon{width:68px;height:68px;border-radius:13px}}/*09*/
 .also-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; container-type: inline-size; }
-body img.also-wm { height: 65.39px; width: auto; margin: -1px 0 -3px; display: block; }
-/*90*/@media(min-width:766px){body img.also-wm{height:59px}}/*09*/
+body img.also-wm { --also-h: 84.7px; height: var(--also-h); width: auto; margin: calc(-1px - var(--also-h) * .113) 0 calc(-3px - var(--also-h) * .115); display: block; }
+/*90*/@media(min-width:766px){body img.also-wm{--also-h:76.4px}}/*09*/
 .also-wm.light { display: none; }
 html[data-theme="light"] .also-wm.dark { display: none; }
 html[data-theme="light"] .also-wm.light { display: block; }
 .also-tag { font-size: 12.5px; color: var(--muted); }
 /*90*/@media(min-width:766px){.also-tag{font-size:11.5px}}/*09*/
-/* A smaller icon with less space around it makes a card 413px wide. That fits the names at full size
-   where one 451px card doesn't (phones), and a second column where two don't (small tablets). */
+/* Less space around it makes a card 413px wide. That fits where one 451px card doesn't (phones), and a
+   second column where two don't (small tablets). */
 @container also (max-width: 450.99px) or ((min-width: 733px) and (max-width: 822.99px)) {
   body #also.about-card .also-grid { grid-template-columns: repeat(auto-fill, minmax(min(413px, 100%), 1fr)); margin-inline: -12px; }
 /*90*/@media(min-width:766px){body #also.about-card .also-grid{grid-template-columns:repeat(auto-fill, minmax(min(372px, 100%), 1fr));margin-inline:-11px}}/*09*/
-  .also-card { gap: 10px; padding-inline: 6px; }
-/*90*/@media(min-width:766px){.also-card{gap:9px;padding-inline:5px}}/*09*/
-  .also-icon { width: 56px; height: 56px; border-radius: 10px; }
-/*90*/@media(min-width:766px){.also-icon{width:50px;height:50px;border-radius:9px}}/*09*/
+  .also-card { padding-inline: 6px; }
+/*90*/@media(min-width:766px){.also-card{padding-inline:5px}}/*09*/
 }
-/* Too narrow for that too: all names shrink together to the size at which The Killendar fits. */
+/* Too narrow for that too: all pictures shrink together, and The Killendar still fits. */
 @container also (max-width: 388.99px) {
-  body img.also-wm { height: 19.5cqi; }
+  body img.also-wm { --also-h: calc((100cqi - 66px) * .2525); }
 }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=13">
@@ -81,8 +76,8 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <div class="topbar">
 <a href="index.html" class="tb-home" title="KillerScan home">
-<img class="tb-icon" src="brand/ks-icon.png" alt="KillerScan" width="44" height="44">
-<img class="wm-logo tb-wm" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan">
+<img class="wm-logo tb-wm" src="brand/killerscan-whole-black-orange.svg" alt="KillerScan">
+<img class="wm-logo wm-words tb-wm" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan">
 </a>
 <a class="tb-dl" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-KillerScan.exe"><svg viewBox="0 0 24 24"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="nav_dl">Download</span></a>
 <a class="tb-store" href="https://apps.microsoft.com/detail/XPDCGDNQ2VX925" target="_blank" rel="noopener" title="Get KillerScan from the Microsoft Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z"/></svg><span>Microsoft Store</span></a>
@@ -153,7 +148,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <section class="page-hero">
 <span class="page-title" data-i18n="about_kicker">About</span>
-<div class="about-brand"><img class="about-icon" src="brand/ks-icon.png" alt="" width="256" height="256"><img class="wm-logo" src="brand/killerscan-logo-black-orange.svg" alt="KillerScan"></div>
+<div class="about-brand"><img class="wm-logo" src="brand/killerscan-whole-black-orange.svg" alt="KillerScan"></div>
 <p data-i18n="about_sub">The story behind the scanner, and the field tech who built it.</p>
 </section>
 
@@ -215,50 +210,44 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <h2 data-i18n="ak_2">Also try...</h2>
 <div class="also-grid">
 <a class="also-card" href="https://killerpdf.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/kp-icon.png" alt="KillerPDF" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killerpdf-logo-brand-dark.svg" alt="KillerPDF">
-<img class="also-wm light" src="brand/killerpdf-logo-brand-light.svg" alt="KillerPDF">
+<img class="also-wm dark" src="brand/killerpdf-whole-brand-dark.svg" alt="KillerPDF">
+<img class="also-wm light" src="brand/killerpdf-whole-brand-light.svg" alt="KillerPDF">
 <span class="also-tag" data-i18n="ak_3">Open-source PDF editor for Windows, Linux, and Android</span>
 </span>
 </a>
 <a class="also-card" href="https://killershell.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/ksh-icon.png" alt="KillerShell" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killershell-logo-brand-dark.svg" alt="KillerShell">
-<img class="also-wm light" src="brand/killershell-logo-brand-light.svg" alt="KillerShell">
+<img class="also-wm dark" src="brand/killershell-whole-brand-dark.svg" alt="KillerShell">
+<img class="also-wm light" src="brand/killershell-whole-brand-light.svg" alt="KillerShell">
 <span class="also-tag" data-i18n="ak_kf">Open-source Windows shell for power users</span>
 </span>
 </a>
 <a class="also-card" href="https://killernotes.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/kn-icon.png" alt="KillerNotes" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killernotes-logo-brand-dark.svg" alt="KillerNotes">
-<img class="also-wm light" src="brand/killernotes-logo-brand-light.svg" alt="KillerNotes">
+<img class="also-wm dark" src="brand/killernotes-whole-brand-dark.svg" alt="KillerNotes">
+<img class="also-wm light" src="brand/killernotes-whole-brand-light.svg" alt="KillerNotes">
 <span class="also-tag" data-i18n="ak_kn">Open-source encrypted notepad for Windows, Linux, and Android</span>
 </span>
 </a>
 <a class="also-card" href="https://killendar.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/kd-icon.png" alt="Killendar" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killendar-logo-brand-dark.svg" alt="Killendar">
-<img class="also-wm light" src="brand/killendar-logo-brand-light.svg" alt="Killendar">
+<img class="also-wm dark" src="brand/killendar-whole-brand-dark.svg" alt="Killendar">
+<img class="also-wm light" src="brand/killendar-whole-brand-light.svg" alt="Killendar">
 <span class="also-tag" data-i18n="ak_kd">Open-source encrypted calendar for Windows, Linux, and Android</span>
 </span>
 </a>
 <a class="also-card" href="https://killerbench.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/kb-icon.png" alt="KillerBench" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killerbench-logo-brand-dark.svg" alt="KillerBench">
-<img class="also-wm light" src="brand/killerbench-logo-brand-light.svg" alt="KillerBench">
+<img class="also-wm dark" src="brand/killerbench-whole-brand-dark.svg" alt="KillerBench">
+<img class="also-wm light" src="brand/killerbench-whole-brand-light.svg" alt="KillerBench">
 <span class="also-tag" data-i18n="ak_kb">Open-source diagnosis and repair workbench for Windows</span>
 </span>
 </a>
 <a class="also-card" href="https://killershot.net" target="_blank" rel="noopener">
-<img class="also-icon" src="brand/kst-icon.png" alt="KillerShot" width="46" height="46">
 <span class="also-body">
-<img class="also-wm dark" src="brand/killershot-logo-brand-dark.svg" alt="KillerShot">
-<img class="also-wm light" src="brand/killershot-logo-brand-light.svg" alt="KillerShot">
+<img class="also-wm dark" src="brand/killershot-whole-brand-dark.svg" alt="KillerShot">
+<img class="also-wm light" src="brand/killershot-whole-brand-light.svg" alt="KillerShot">
 <span class="also-tag" data-i18n="ak_kst">Open-source encrypted screenshot album and virtual camera for Windows and Linux</span>
 </span>
 </a>
@@ -299,7 +288,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <script src="ks-i18n-201.js?v=2"></script>
 <script src="ks-i18n-202-site.js?v=1"></script>
 <script src="trash-polka.js?v=3"></script>
-<script src="ks.js?v=20261229-languages"></script>
+<script src="ks.js?v=20261231"></script>
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.outline a'));

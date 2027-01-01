@@ -159,19 +159,20 @@
   }
   function updateLogos() {
     var theme = root.getAttribute('data-theme');
-    var src;
+    var file;
     if (THEMED.indexOf(theme) >= 0) {
       // Fixed-color themes carry their own wordmark art, colored with the theme's in-app
       // PrimaryBrush (make-logo-svgs.py --themes).
-      src = 'brand/killerscan-logo-' + theme + '.svg';
+      file = theme + '.svg';
     } else {
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
       var variant = theme === 'light' ? 'light' : (theme === 'hc' || theme === 'trashpolka') ? 'black' : 'dark';
       var color = (NEUTRAL.indexOf(theme) >= 0) ? curAccent : 'orange';
-      src = 'brand/killerscan-logo-' + variant + '-' + color + '.svg';
+      file = variant + '-' + color + '.svg';
     }
+    // The icon and the name are one picture. Only a place without the icon (wm-words) has the name alone.
     var imgs = document.querySelectorAll('img.wm-logo');
-    for (var i = 0; i < imgs.length; i++) imgs[i].src = src;
+    for (var i = 0; i < imgs.length; i++) imgs[i].src = 'brand/killerscan-' + (imgs[i].classList.contains('wm-words') ? 'logo-' : 'whole-') + file;
   }
 
   function setTheme(name) {

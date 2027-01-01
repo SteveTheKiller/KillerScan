@@ -118,8 +118,6 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .tb-home { display: inline-flex; align-items: center; gap: 9px; color: var(--text); }
 /*90*/@media(min-width:766px){.tb-home{gap:8px}}/*09*/
 .tb-home:hover { filter: none; }
-.tb-icon { width: 36px; height: 36px; border-radius: 9px; display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.55)); }
-/*90*/@media(min-width:766px){.tb-icon{width:32px;height:32px;border-radius:8px}}/*09*/
 .tb-wm { height: 26px; transform: translateY(4px); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
 /*90*/@media(min-width:766px){.tb-wm{height:23px}}/*09*/
 .tb-sub { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; }
@@ -379,15 +377,13 @@ body.compact-sidebar .outline a:hover { color: var(--text); background: color-mi
 /* ---- Phones: reflow the app-chrome topbar into tidy rows + stack the statusbar ---- */
 @media (max-width: 560px) {
   .topbar { max-width: 100vw; }
-  .tb-home .tb-icon { display: none; }
   .hero .hero-lockup { flex-wrap: nowrap; gap: 8px; max-width: 100%; }
   .hero .hero-icon { width: min(30vw, 110px); height: auto; }
   .hero .hero-lockup .wm-logo { width: min(62vw, 260px); height: auto; max-width: calc(100vw - 150px); }
   body .mcp-brand { gap: 6px; max-width: 100%; }
-  body .mcp-brand .mcp-brand-wordmark { width: min(50vw, 200px); }
+  body .mcp-brand .mcp-brand-wordmark { width: min(51vw, 204px); margin-left: -5px; }
   body .mcp-brand .mcp-suffix { font-size: clamp(22px, 7vw, 28px); }
   .topbar { min-height: 0; padding: 8px 12px; gap: 8px 9px; justify-content: center; flex-wrap: wrap; }
-  .tb-icon { width: 30px; height: 30px; }
   .tb-wm { height: 21px; }
   .tb-spacer { display: none; }
   /* Row 1: home logo on the left, download button pushed to the right */
@@ -626,7 +622,7 @@ html:not([data-theme="light"]) .codeblock { background-color: color-mix(in srgb,
   }
 
   body .mcp-brand .mcp-brand-wordmark {
-    width: min(48vw, 180px) !important;
+    width: min(49vw, 184px) !important;
     max-width: calc(100vw - 150px) !important;
   }
 
@@ -703,17 +699,31 @@ body img.help-wm {
   object-fit: contain;
 }
 /*90*/@media(min-width:766px){body .page-hero > img.wm-logo, body img.help-wm{height:round(clamp(90px, 17.2559vw, 149px), 1px)}}/*09*/
-body img.tb-wm { height: 47.2266px; margin: -1.6662px 0 -10.1730px; }
-/*90*/@media(min-width:766px){body img.tb-wm{height:43px;margin:-1px 0 -9px}}/*09*/  /* the canvas above and below the lettering takes no room in the bar */
+/* The icon and the name are one picture, and only phones have the name alone in the top bar. Every file's box is 3950 units
+   high with room for its border and shadow, so the margins (11.3% of the height above, 11.5% below) take that room out of
+   the layout. The shadow is in the file. */
+.topbar img.tb-wm { filter: none; }
+.topbar img.tb-wm.wm-words { display: none; }
+html .topbar > .tb-home > img.tb-wm { height: 61.2px; margin-block: -12.9px -13px; }
+/*90*/@media(min-width:766px){html .topbar > .tb-home > img.tb-wm{height:55.7px;margin-block:-11.3px -11.4px}}/*09*/
+body .hero2 .wm-logo { --mark-h: clamp(98.4px, 10.1vw, 139.9px); height: var(--mark-h); margin: calc(var(--mark-h) * -.113) 0 calc(var(--mark-h) * -.115); filter: none; }
+/*90*/@media(min-width:766px){body .hero2 .wm-logo{--mark-h:round(clamp(88px, 10.1vw, 125.6px), 1px)}}/*09*/
+.about-brand { --fit: 4.94; }
+:is(#paper, .about-brand) > img.wm-logo { height: calc(var(--wm) * 1.295); margin: calc(var(--wm) * -.146) 0 calc(var(--wm) * -.149); }
+.sums-bar > img.sums-wm { height: 28.5px; margin-block: -3.2px -3.3px; }
+/*90*/@media(min-width:766px){.sums-bar > img.sums-wm{height:25.9px;margin-block:-2.9px -3px}}/*09*/
 body .engine-lockup img.wm-logo { height: 81.7383px; }
 /*90*/@media(min-width:766px){body .engine-lockup img.wm-logo{height:74px}}/*09*/
 @media (max-width: 600px) {
-  body img.tb-wm { height: 38.1445px; margin: -1.3457px 0 -8.2166px; }
+  html .topbar > .tb-home > img.tb-wm { height: 49.4px; margin-block: -11.6px -11.7px; }
   body .engine-lockup img.wm-logo { height: 65.3906px; }
 }
 @media (max-width: 560px) {
   /* Phones keep the wordmark and drop the icon; it shrinks with the screen so the bar still fits. */
-  body img.tb-wm { --tb-wm-h: min(28px, 6.5vw); height: var(--tb-wm-h); margin: calc(var(--tb-wm-h) * -0.035279) 0 calc(var(--tb-wm-h) * -0.215408); }
+  .topbar img.tb-wm:not(.wm-words) { display: none; }
+  .topbar img.tb-wm.wm-words { --tb-wm-h: min(28px, 6.5vw); display: block; }
+  html .topbar > .tb-home > img.tb-wm.wm-words { height: calc(var(--tb-wm-h) * 1.295); margin: calc(-6px - var(--tb-wm-h) * .146) 0 calc(-6px - var(--tb-wm-h) * .149) calc(var(--tb-wm-h) * -.106); }
+  body .hero2 .wm-logo { --mark-h: min(81.5px, 19.68vw); width: auto; }
   body .hero-info .hash { white-space: normal; overflow-wrap: anywhere; }
 }
 
