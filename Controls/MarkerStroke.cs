@@ -26,6 +26,9 @@ internal static class MarkerStroke
     /// <summary>The same for a heading, whose stroke is the open tab's: the room a tab gives it at 13 px, and more with the size.</summary>
     internal static (double Left, double Edge, double Right) HeadingReach(double fontSize) => (7 * fontSize / 13, 3, 8 * fontSize / 13);
 
+    /// <summary>A ring of pencil around a heading stands further off than a stroke behind it, so that it can be round.</summary>
+    internal static (double Left, double Edge, double Right) RingReach(double fontSize) => (7.5 * fontSize / 13, Math.Round(.3 * fontSize), 8 * fontSize / 13);
+
     private static uint Hash(string s) { uint h = 2166136261; foreach (char c in s) h = unchecked((h ^ c) * 16777619); return h; }
 
     private static Func<double> Random(uint start)
@@ -82,6 +85,44 @@ internal static class MarkerStroke
     /// <summary>The stroke behind a tab's name. A tab has little room beside its words, so both ends stay within 7 px on the
     /// left and 8 on the right, and the body reaches the whole name.</summary>
     internal static List<double[]> Behind(double w, double h, string key) => Shapes(w, h, key, 0, 0, true);
+
+    /// <summary>A ring of grease pencil drawn around the words instead of a stroke behind them, for the same space as Behind. It is
+    /// rounder around a short word and flatter around a long one, so its corners never cross the letters. The hand starts at the
+    /// left, goes once around and ends a little past its start, beside the first line. The pencil is equally thick at every length.</summary>
+    internal static List<double[]> Ring(double w, double h, string key)
+    {
+        var r = Random(Hash("ring " + key));
+        double U(double a, double b) => a + (b - a) * r();
+        double thick = Within(h * .085, 1.7, 3.6), rx = w / 2 - thick / 2 - .4, ry = h / 2 - thick / 2 - .4;
+        double square = Within(2.1 + .17 * w / h, 2.2, 5), from = Math.PI + U(.05, .4), around = Math.PI * 2 + U(.35, .8);
+        double lean = U(-.035, .035) * Math.Min(1, 4 * h / w), one = U(0, 6), two = U(0, 6), miss = U(.08, .15);
+        int n = Math.Max(48, (int)((w + h) / 5));
+        var line = new (double X, double Y, double Half)[n + 1];
+        for (int i = 0; i <= n; i++)
+        {
+            double t = (double)i / n, a = from + around * t, c = Math.Cos(a), s = Math.Sin(a);
+            // It starts further in and drifts out to the edge, so the two ends lie side by side.
+            double reach = 1 - miss * Math.Pow(1 - t, 3) - .035 * (1 + Math.Sin(a * 2 + one));
+            double x = w / 2 + rx * (1 - (1 - reach) * Math.Min(1, 2.4 * h / w)) * Math.Sign(c) * Math.Pow(Math.Abs(c), 2 / square);
+            double y = h / 2 + ry * reach * Math.Sign(s) * Math.Pow(Math.Abs(s), 2 / square) + lean * (x - w / 2);
+            double press = Math.Min(1, Math.Min(t * 14 + .35, (1 - t) * 9 + .2));
+            line[i] = (x, Within(y, thick / 2, h - thick / 2), thick / 2 * press * (.9 + .1 * Math.Sin(t * 23 + two)));
+        }
+        // Short pieces that overlap and all turn the same way, so filled together they are one line.
+        var shapes = new List<double[]>();
+        for (int i = 0; i < n; i++)
+        {
+            var (ax, ay, ah) = line[i];
+            var (bx, by, bh) = line[i + 1];
+            double dx = bx - ax, dy = by - ay, far = Math.Sqrt(dx * dx + dy * dy);
+            if (far < .01) continue;
+            dx /= far; dy /= far;
+            double over = Math.Min(.5, ah / 2);
+            (ax, ay, bx, by) = (ax - dx * over, ay - dy * over, bx + dx * over, by + dy * over);
+            shapes.Add([ax - dy * ah, ay + dx * ah, ax + dy * ah, ay - dx * ah, bx + dy * bh, by - dx * bh, bx - dy * bh, by + dx * bh]);
+        }
+        return shapes;
+    }
 
     /// <summary>The stroke that fills the open tab, for the room inside the tab's edges. The tab says how large it is, and the name
     /// only which one. A wider tab gets a longer body between the same two ends, so it doesn't change its shape with every pixel

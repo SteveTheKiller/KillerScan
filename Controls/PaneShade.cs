@@ -72,7 +72,7 @@ namespace KillerScan.Controls
             Child = _own;
             this.SetResourceReference(ShadowProperty, "PaneShadowEffect");
             this.SetResourceReference(StrengthProperty, "PaneShadowOpacity");
-            this.SetResourceReference(MotifProperty, "ThemeMotif");
+            this.SetResourceReference(MotifProperty, "OutlinedButtons");
             Loaded += (_, _) =>
             {
                 LayoutUpdated -= OnLayoutUpdated;

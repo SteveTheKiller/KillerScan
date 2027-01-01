@@ -54,9 +54,9 @@ namespace KillerScan.Services
             // is outlined by the pane border instead (KillerPDF's tab).
             ThemeManager.SetIfAbsent(d, "TabStripFadeOpacity", 0.0);
 
-            // Trash Polka inks every surface painting the menu brush (Controls/ThemeMotif.cs). Topology nodes and the
-            // Keep Alive log are data, not menus: their own copy of the color keeps them plain and readable.
-            if (theme == Theme.TrashPolka && d["MenuBackgroundBrush"] is SolidColorBrush menu)
+            // Trash Polka and Exposure put artwork on every surface painting the menu brush (Controls/ThemeMotif.cs). Topology
+            // nodes and the Keep Alive log are data, not menus: their own copy of the color keeps them plain and readable.
+            if (d["ThemeMotif"] is true && d["MenuBackgroundBrush"] is SolidColorBrush menu)
             {
                 ThemeManager.SetIfAbsent(d, "TopologyNodeBrush", Frozen(menu.Color));
                 ThemeManager.SetIfAbsent(d, "WatchLogBrush", Frozen(menu.Color));

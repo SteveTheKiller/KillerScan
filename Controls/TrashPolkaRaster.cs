@@ -81,6 +81,13 @@ namespace KillerScan.Controls
                     Builds.Remove(key);
         }
 
+        /// <summary>Forgets the layers of the artwork that is no longer shown, when a theme with one takes over from another with one.</summary>
+        internal static void Release(Func<int, bool> seeds)
+        {
+            foreach (var key in Builds.Keys.Where(k => seeds(k.Seed)).ToList()) Builds.Remove(key);
+            foreach (var key in OnDisk.Keys.Where(k => seeds(k.Seed)).ToList()) OnDisk.Remove(key);
+        }
+
         /// <summary>Forgets every set of layers, finished or building (a build still running lands into nothing).</summary>
         internal static void ReleaseAll()
         {

@@ -85,6 +85,7 @@ namespace KillerScan.Controls
 
         internal static DrawingGroup Draw(Color accent, Size size, int seed)
         {
+            if (FilmInk.Has(seed)) return FilmInk.Draw(size, seed);   // Exposure's pictures come the same way
             SetAccent(accent);
             var group = new DrawingGroup();
             using (var dc = group.Open())
@@ -106,6 +107,7 @@ namespace KillerScan.Controls
         /// </summary>
         internal static DrawingGroup DrawFrozen(Color accent, Size size, int seed)
         {
+            if (FilmInk.Has(seed)) return FilmInk.Draw(size, seed);
             var group = new DrawingGroup();
             using (var dc = group.Open())
             {

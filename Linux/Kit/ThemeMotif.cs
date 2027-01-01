@@ -5,7 +5,7 @@ namespace KillerScan.Controls;
 
 public enum MotifPart { None, Window, Chrome, Split, Popup }
 
-/// <summary>Trash Polka's ink on this platform: the same pieces (TrashPolkaInk), pinned to the window the same way.
+/// <summary>Trash Polka's ink and Exposure's film on this platform: the same pieces (TrashPolkaInk, FilmInk), pinned to the window the same way.
 /// Each surface's picture is drawn once at screen size; a resize only moves the part of it that shows.</summary>
 public sealed class ThemeMotif : AvaloniaObject
 {
@@ -84,7 +84,7 @@ public sealed class ThemeMotif : AvaloniaObject
     internal static void Retune() => Retuned?.Invoke();
 
     /// <summary>What a border was last painted with. Each border gets one, however often its part changes.</summary>
-    private sealed class State { public Rect Last; public bool Painted, HadBackground, Waiting; public IBrush? Ink; }
+    private sealed class State { public Rect Last; public Size Window; public bool Film, Painted, HadBackground, Waiting; public IBrush? Ink; }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, State> States = [];
 
     static ThemeMotif()
@@ -137,36 +137,91 @@ public sealed class ThemeMotif : AvaloniaObject
         if (!e.IsLoaded || TopLevel.GetTopLevel(e) is not { } top || e.Bounds.Width <= 0) return;
         if (Avalonia.VisualExtensions.TransformToVisual(e, top) is not { } map) return;
         var place = new Rect(e.Bounds.Size).TransformToAABB(map);
-        if (place == state.Last) return;
-        state.Last = place;
+        // Exposure's light follows the window's size, so there a surface that stays where it is changes with it.
+        if (place == state.Last && (!state.Film || top.Bounds.Size == state.Window)) return;
+        bool film = e.TryFindResource("FilmMotif") is true;
+        (state.Last, state.Window, state.Film) = (place, top.Bounds.Size, film);
         string key = GetBaseBrush(e);
-        if (e.TryFindResource("ThemeMotif") is not true || System.Windows.SystemParameters.HighContrast ||e.TryFindResource(key) is not SolidColorBrush face || e.TryFindResource("PrimaryBrush") is not SolidColorBrush accent)
+        // Exposure's buttons are solid, and the lower edge of its film starts at the footer's own corner.
+        bool edge = film && key == "FooterBackgroundBrush";
+        if (e.TryFindResource("ThemeMotif") is not true || film && e.Name == "ink" && e.TemplatedParent is Avalonia.Controls.Button
+            || System.Windows.SystemParameters.HighContrast || e.TryFindResource(key) is not SolidColorBrush face || e.TryFindResource("PrimaryBrush") is not SolidColorBrush accent)
         {
             Restore(e, state);
             return;
         }
-        var part = GetPart(e);
+        var part = edge ? MotifPart.Popup : GetPart(e);
         if (part == MotifPart.Popup) place = new Rect(place.Size);   // menus and cards draw from their own corner
         double opacity = GetPreview(e) ? TrashPolkaInk.PreviewOpacity : GetPage(e) ? TrashPolkaInk.PageOpacity : part == MotifPart.Chrome ? TrashPolkaInk.BackgroundOpacity : part == MotifPart.Popup || key == "OverlayWindowBrush" ? TrashPolkaInk.PopupOpacity : GetScreen(e) ? TrashPolkaInk.ScreenOpacity : TrashPolkaInk.PaneOpacity;
+        if (film) opacity = edge ? 1 : FilmOpacity(e, part, key);
         var bounds = top.Screens?.Primary?.Bounds.Size ?? new PixelSize(1920, 1080);
         double dpi = top.RenderScaling;
         var screen = new Size(Math.Max(bounds.Width / dpi, top.Bounds.Width), Math.Max(bounds.Height / dpi, top.Bounds.Height));
-        var id = (part is MotifPart.Chrome or MotifPart.Popup ? TrashPolkaInk.BackgroundSeed : TrashPolkaInk.WindowSeed, accent.Color, face.Color, opacity, screen, dpi);
+        if (edge) screen = screen.WithHeight(FilmInk.EdgeHeight);
+        int seed = film ? edge ? FilmInk.EdgeSeed : part == MotifPart.Popup ? FilmInk.CardSeed : FilmInk.WindowSeed
+            : part is MotifPart.Chrome or MotifPart.Popup ? TrashPolkaInk.BackgroundSeed : TrashPolkaInk.WindowSeed;
+        var id = (seed, accent.Color, face.Color, opacity, screen, dpi);
         if (!Pieces.TryGetValue(id, out var picture)) Pieces[id] = picture = Draw(id.Item1, accent.Color, face.Color, opacity, screen, dpi);
         if (!state.Painted) { state.HadBackground = e.IsSet(Border.BackgroundProperty); state.Painted = true; }
         // Set through the property, because a Border and the compat layer's DrawnBorder share it but not a base class with it.
-        state.Ink = new ImageBrush(picture)
-        {
-            // The place is measured in the window, the border in its own units. The two differ when the app is scaled.
-            // Tiled, because an untiled picture is cut to the size of the shape it fills: a tab's face starts a pixel inside
-            // the tab, so its last row and columns stayed empty and the pane's line showed through under the open tab.
-            Stretch = Stretch.Fill, TileMode = TileMode.FlipXY,
-            SourceRect = new RelativeRect(place, RelativeUnit.Absolute), DestinationRect = new RelativeRect(new Rect(e.Bounds.Size), RelativeUnit.Absolute),
-            // A right-to-left window draws everything in it mirrored; the ink is turned back so it stays the same picture.
-            Transform = map.M11 < 0 ? new ScaleTransform(-1, 1) : null, TransformOrigin = RelativePoint.Center,
-        };
+        TileBrush ink = film ? new DrawingBrush(Lit(picture, screen, seed, part == MotifPart.Popup ? place.Size : top.Bounds.Size, opacity)) : new ImageBrush(picture);
+        // The place is measured in the window, the border in its own units. The two differ when the app is scaled.
+        // Tiled, because an untiled picture is cut to the size of the shape it fills: a tab's face starts a pixel inside
+        // the tab, so its last row and columns stayed empty and the pane's line showed through under the open tab.
+        (ink.Stretch, ink.TileMode) = (Stretch.Fill, TileMode.FlipXY);
+        (ink.SourceRect, ink.DestinationRect) = (new RelativeRect(place, RelativeUnit.Absolute), new RelativeRect(new Rect(e.Bounds.Size), RelativeUnit.Absolute));
+        // A right-to-left window draws everything in it mirrored; the ink is turned back so it stays the same picture.
+        (ink.Transform, ink.TransformOrigin) = (map.M11 < 0 ? new ScaleTransform(-1, 1) : null, RelativePoint.Center);
+        state.Ink = ink;
         e.SetValue(Border.BackgroundProperty, state.Ink);
     }
+
+    // The last few, because every surface of a window shares its light.
+    private static readonly List<((RenderTargetBitmap Picture, Size Window) For, Drawing Lit)> Lights = [];
+
+    /// <summary>Exposure's picture with the light on it for a window of this size: the burn, the darkness toward the corners and the
+    /// fading ends of the film, as in the Windows half. The picture itself is never drawn again for another size.</summary>
+    private static Drawing Lit(RenderTargetBitmap picture, Size screen, int seed, Size window, double opacity)
+    {
+        foreach (var (made, lit) in Lights) if (made == (picture, window)) return lit;
+        static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
+        static GradientStops Stops(IEnumerable<(double At, Color Color)> steps) { var all = new GradientStops(); foreach (var (at, color) in steps) all.Add(new GradientStop(color, at)); return all; }
+        static LinearGradientBrush Along((double At, double Alpha)[] steps) => new() { GradientStops = Stops(steps.Select(s => (s.At, Dark(s.Alpha)))), StartPoint = new(0, 0, RelativeUnit.Relative), EndPoint = new(1, 0, RelativeUnit.Relative) };
+        static RadialGradientBrush Around(Point middle, double wide, double high, GradientStops stops) => new()
+        {
+            GradientStops = stops, Center = new(middle, RelativeUnit.Absolute), GradientOrigin = new(middle, RelativeUnit.Absolute),
+            RadiusX = new(wide, RelativeUnit.Absolute), RadiusY = new(high, RelativeUnit.Absolute),
+        };
+        var all = new DrawingGroup();
+        void Over(IBrush brush, Rect area) { if (area.Width > 0 && area.Height > 0) all.Children.Add(new GeometryDrawing { Brush = brush, Geometry = new RectangleGeometry(area) }); }
+        // As a brush, because an ImageDrawing shows only the first part of it, enlarged, where the screen's scale isn't 100%.
+        Over(new ImageBrush(picture) { Stretch = Stretch.Fill }, new Rect(screen));
+        var (wide, high) = (window.Width, window.Height);
+        if (seed == FilmInk.EdgeSeed) Over(Along(FilmInk.LowerFade), new Rect(window));
+        else
+        {
+            double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
+            if (seed == FilmInk.WindowSeed)
+            {
+                double burn = FilmInk.BurnWide(wide);
+                var glow = Around(new Point(0, high * FilmInk.BurnY), burn, high * FilmInk.BurnTall, Stops(FilmInk.Burn.Select(s => (s.At, Color.FromArgb((byte)Math.Round(s.Alpha * opacity * 255), s.Color.R, s.Color.G, s.Color.B)))));
+                Over(glow, new Rect(0, top, burn, high - top));
+                Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top));
+            }
+            Over(Around(new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY), wide * FilmInk.ReachX, high * FilmInk.ReachY, Stops(FilmInk.Vignette.Select(s => (s.At, Dark(s.Alpha))))), new Rect(0, top, wide, high - top));
+        }
+        if (Lights.Count > 11) Lights.RemoveAt(0);
+        Lights.Add(((picture, window), all));
+        return all;
+    }
+
+    /// <summary>The same strengths as the Windows half's: the window and its panes show one picture, and a page shows less of it.</summary>
+    private static double FilmOpacity(Avalonia.Controls.Control e, MotifPart part, string key) =>
+        part == MotifPart.Popup || key == "OverlayWindowBrush" ? FilmInk.CardOpacity
+        : GetPreview(e) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PreviewOpacity)
+        : GetPage(e) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PageOpacity)
+        : part == MotifPart.Chrome ? FilmInk.WindowOpacity
+        : GetScreen(e) ? FilmInk.ScreenOpacity : FilmInk.PageOpacity;
 
     private static RenderTargetBitmap Draw(int seed, Color accent, Color face, double opacity, Size screen, double dpi)
     {

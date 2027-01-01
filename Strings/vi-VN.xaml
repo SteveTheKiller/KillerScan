@@ -168,6 +168,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Mê sảng</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Tang tóc</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polka rác</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Phơi sáng</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Biểu tượng Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Hiển thị biểu tượng Killer cho tệp và thư mục. Tắt đi để dùng biểu tượng của Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Hiển thị biểu tượng Killer cho tệp và thư mục. Tắt đi để dùng biểu tượng trong chủ đề màn hình nền của bạn.</sys:String>

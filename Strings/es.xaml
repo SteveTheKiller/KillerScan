@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirio</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Luto</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polca basura</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Exposición</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Iconos Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Muestra los iconos Killer en archivos y carpetas. Desactívalo para usar los de Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Muestra los iconos Killer en archivos y carpetas. Desactívalo para usar los del tema de tu escritorio.</sys:String>

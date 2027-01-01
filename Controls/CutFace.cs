@@ -46,7 +46,7 @@ namespace KillerScan.Controls
         {
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(SelectionProperty, "SelectionBg");
-            this.SetResourceReference(ArtworkProperty, "ThemeMotif");
+            this.SetResourceReference(ArtworkProperty, "OutlinedButtons");
             this.SetResourceReference(TileProperty, "GrainTileBrush");
             this.SetResourceReference(GrainProperty, "GrainOpacity");
             this.IsEnabledChanged += (_, _) => InvalidateVisual();

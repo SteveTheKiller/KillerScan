@@ -72,6 +72,9 @@ public sealed class Marker : Avalonia.AvaloniaObject
     /// <summary>A name, with a stroke of its own.</summary>
     private static bool Named(Avalonia.Controls.TextBlock? text) => text != null && (GetKey(text) != null || Runs(text.Inlines).Any(GetWord));
 
+    /// <summary>True while the theme rings its headings with a grease pencil instead of a stroke behind them (Exposure).</summary>
+    internal static bool ThemeHasPencil(Avalonia.Controls.Control at) => at.TryFindResource("PencilBrush", out object? pencil) && pencil is Avalonia.Media.ISolidColorBrush;
+
     private static string Ink(Avalonia.Controls.TextBlock? text) => Named(text) ? "HeadingMarkerBrush" : "TabMarkerBrush";
 
     /// <summary>Puts an app's name on its stroke: "Killer" or "The", then the word in the accent.</summary>
@@ -176,7 +179,8 @@ public sealed class Marker : Avalonia.AvaloniaObject
         Letter(text, stroke, word);
         double size = word?.FontSize ?? text.FontSize, fray = MarkerStroke.Fray(size);
         bool heading = !Named(text);
-        var reach = heading ? MarkerStroke.HeadingReach(size) : MarkerStroke.Reach(size * (word == null ? 1.25 : 0.95), fray);
+        bool ring = heading && ThemeHasPencil(text);
+        var reach = ring ? MarkerStroke.RingReach(size) : heading ? MarkerStroke.HeadingReach(size) : MarkerStroke.Reach(size * (word == null ? 1.25 : 0.95), fray);
         double before = word == null ? reach.Left : 0, after = word == null ? reach.Right : Math.Ceiling(MarkerStroke.WordPast(size)), edge = reach.Edge;
         // Text isn't mirrored in a right-to-left window, only the space around it is.
         // A wordmark reads from the left everywhere.
@@ -200,6 +204,8 @@ public sealed class Marker : Avalonia.AvaloniaObject
         string drawn = words + "|" + ink.Color + "|" + text.Bounds.Size + "|" + string.Join("|", lines);
         if (lines.Count == 0 || drawn == stroke.Drawn) return;
         stroke.Drawn = drawn;
+        // One ring goes around all lines of a heading.
+        if (ring) lines = [lines.Aggregate((a, b) => a.Union(b))];
         var pieces = new Avalonia.Media.StreamGeometry();
         using (var pen = pieces.Open())
         {
@@ -215,7 +221,7 @@ public sealed class Marker : Avalonia.AvaloniaObject
                 var line = lines[i];
                 double w = line.Width + before + after, x = line.X - (back ? after : before), y = line.Y - edge;
                 Avalonia.Point At(double px, double py) => new(x + (back ? w - px : px), y + py);
-                foreach (double[] p in heading ? MarkerStroke.Behind(w, line.Height + 2 * edge, key) : word == null ? MarkerStroke.Shapes(w, line.Height + 2 * edge, key, fray)
+                foreach (double[] p in ring ? MarkerStroke.Ring(w, line.Height + 2 * edge, key) : heading ? MarkerStroke.Behind(w, line.Height + 2 * edge, key) : word == null ? MarkerStroke.Shapes(w, line.Height + 2 * edge, key, fray)
                     : MarkerStroke.Wordmark(line.Width, line.Height + 2 * edge, size, key))
                 {
                     pen.BeginFigure(At(p[0], p[1]), true);
@@ -360,7 +366,7 @@ public sealed class MarkerBack : Avalonia.Controls.Control
             double Far(int a, int b) => Avalonia.Point.Distance(corners[a], corners[b]);
             double wide = (Far(0, 1) + Far(3, 2)) / 2, high = (Far(0, 3) + Far(1, 2)) / 2;
             if (wide < 28 || high < 6) return;
-            Draw(context, ink, MarkerStroke.InTab(wide, high, words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+            Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, words) : MarkerStroke.InTab(wide, high, words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
             return;
         }
         if (Bounds.Width < 24) return;
@@ -368,7 +374,7 @@ public sealed class MarkerBack : Avalonia.Controls.Control
         var room = new Avalonia.Rect(0, 0, _wide, _high);
         if (_tab != null) room = KillerScan.Controls.CutTab.Fit(_tab, room, KillerScan.Controls.CutTab.Clear);
         if (room.Width < 20 || room.Height < 6) return;
-        Draw(context, ink, MarkerStroke.Behind(room.Width, room.Height, words), (x, y) => new Avalonia.Point(room.X + x, room.Y + y));
+        Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(room.Width, room.Height, words) : MarkerStroke.Behind(room.Width, room.Height, words), (x, y) => new Avalonia.Point(room.X + x, room.Y + y));
     }
 
     private static void Draw(Avalonia.Media.DrawingContext context, Avalonia.Media.IBrush ink, List<double[]> shapes, Func<double, double, Avalonia.Point> at)

@@ -189,6 +189,7 @@
     <sys:String x:Key="Str_Theme_Delirium">เพ้อคลั่ง</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">ไว้ทุกข์</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">การเปิดรับแสง</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">ไอคอน Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">ใช้ไอคอน Killer กับ&#8203;ไฟล์&#8203;และ&#8203;โฟลเดอร์ ปิด&#8203;เพื่อ&#8203;ใช้&#8203;ไอคอน&#8203;ของ Windows</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">ใช้ไอคอน Killer กับ&#8203;ไฟล์&#8203;และ&#8203;โฟลเดอร์ ปิด&#8203;เพื่อ&#8203;ใช้&#8203;ไอคอน&#8203;จาก&#8203;ธีม&#8203;เดสก์ท็อป&#8203;ของ&#8203;ระบบ</sys:String>

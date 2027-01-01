@@ -21,6 +21,8 @@ internal static class InkTheme
         Give("OutlineFillBrush", theme[theme["MarkerBrush"] is SolidColorBrush ? "MarkerBrush" : "OutlineBtnBrush"]);   // a fill in the outline's own color
         Give("AccentPressTintBrush", new SolidColorBrush(Color.FromArgb(0x38, 0, 0, 0)));
         bool ink = theme["MarkerBrush"] is SolidColorBrush;
+        // Trash Polka's buttons show its artwork inside a thin line. Exposure has artwork too, and solid buttons.
+        theme["OutlinedButtons"] = theme["ThemeMotif"] is true && theme["FilmMotif"] is not true;
         // The strokes behind headings. A theme can have those without writing its accents in ink, as Trash Polka does.
         if (ink) Give("HeadingMarkerBrush", theme["MarkerBrush"]);
         // What a link has under it: a thick line of ink on Light, elsewhere whatever the app gives it.
@@ -61,6 +63,8 @@ internal static class InkTheme
     private static void TabStroke(ResourceDictionary theme, bool classic)
     {
         theme["TabMarkerTextBrush"] = theme["TextBrush"];
+        // A ring around the words leaves them their own color.
+        if (!classic && theme["PencilBrush"] is SolidColorBrush pencil) { theme["TabMarkerBrush"] = pencil; return; }
         if (classic || (theme["MarkerBrush"] ?? theme["HeadingMarkerBrush"] ?? theme["PrimaryBrush"]) is not SolidColorBrush stroke) return;
         theme["TabMarkerBrush"] = stroke;
         if (theme["MarkerBrush"] is not SolidColorBrush)
@@ -81,7 +85,7 @@ internal static class InkTheme
     // it is OutlineButton: see through with an outline in the accent, and it fills with that color under the pointer.
     private static void MainButton(ResourceDictionary theme, bool classic)
     {
-        bool artwork = theme["ThemeMotif"] is true;
+        bool artwork = theme["OutlinedButtons"] is true;
         // The outline button fills with that color under the pointer too. Minimize and maximize keep the accent.
         theme["CaptionHoverTextBrush"] = theme["OutlineHoverTextBrush"];
         if (!classic)
@@ -144,7 +148,7 @@ internal static class SecondaryButton
     internal static void Finish(ResourceDictionary theme)
     {
         // A Windows 98 button is told by its bevel and Trash Polka's by its artwork and its outline.
-        if (theme["UseDialogCaption"] is true || theme["ThemeMotif"] is true || theme["PrimaryButtonFaceBrush"] is not Brush primary)
+        if (theme["UseDialogCaption"] is true || theme["OutlinedButtons"] is true || theme["PrimaryButtonFaceBrush"] is not Brush primary)
         {
             theme["SecondaryGrayBrush"] = theme["SecondaryFaceBrush"] = theme["ChipFaceBrush"];
             theme["SecondaryHoverFaceBrush"] = theme["ChipHoverFaceBrush"];
@@ -161,14 +165,17 @@ internal static class SecondaryButton
         if (!theme.Contains("SecondaryGrayBrush"))
             theme["SecondaryGrayBrush"] = Frozen(new SolidColorBrush(Gray(light ? under.Min() - Apart - shade : Math.Max(Middle, under.Max() + Apart + shade))));
         double gray = theme["SecondaryGrayBrush"] is SolidColorBrush { Color: var named } ? ColorContrast.Lightness(named) : Middle;
-        Brush Face(double by) => shade == 0 ? Frozen(new SolidColorBrush(Gray(gray + by)))
-            : Frozen(GradientPoint.Down(Gray(gray + by + shade), Gray(gray + by - shade)));
+        // A theme can name a paper with a color of its own, which keeps it in every state.
+        Color? paper = theme["SecondaryGrayBrush"] is SolidColorBrush { Color: var own } && (own.R != own.G || own.G != own.B) ? own : null;
+        Color Tone(double lightness) => paper is { } color ? ColorContrast.At(color, lightness) : Gray(lightness);
+        Brush Face(double by) => shade == 0 ? Frozen(new SolidColorBrush(Tone(gray + by)))
+            : Frozen(GradientPoint.Down(Tone(gray + by + shade), Tone(gray + by - shade)));
         theme["SecondaryFaceBrush"] = Face(0);
         theme["SecondaryHoverFaceBrush"] = Face(light ? -Hover : Hover);
         double pressed = light ? Hover + LightPressed : Pressed;
-        theme["SecondaryPressedFaceBrush"] = light ? Frozen(new SolidColorBrush(Gray(gray - pressed))) : Face(-pressed);
+        theme["SecondaryPressedFaceBrush"] = light ? Frozen(new SolidColorBrush(Tone(gray - pressed))) : Face(-pressed);
         var words = (theme["OnPrimaryBrush"] as SolidColorBrush)?.Color ?? Colors.Black;
-        theme["SecondaryTextBrush"] = Frozen(new SolidColorBrush(Darker(words, Gray(gray - pressed - (light ? 0 : shade)))));
+        theme["SecondaryTextBrush"] = Frozen(new SolidColorBrush(Darker(words, Tone(gray - pressed - (light ? 0 : shade)))));
         theme["SecondaryEdgeBrush"] = theme["SecondaryHoverEdgeBrush"] = Brushes.Transparent;
     }
 
@@ -310,7 +317,7 @@ internal static class CutButtons
         Same("ChipOverTextBrush", "ChipTextBrush");
         Same("BareTextBrush", "OutlineTextBrush");
         Same("BareFaceBrush", "OutlineFaceBrush");
-        bool artwork = theme["ThemeMotif"] is true;
+        bool artwork = theme["OutlinedButtons"] is true;
         Same("IconButtonEdgeBrush", "ChipEdgeBrush");
         Same("IconButtonHoverEdgeBrush", "ChipHoverEdgeBrush");
         // The open database's name in the title bar and the button beside it. A caption button on 98SE.

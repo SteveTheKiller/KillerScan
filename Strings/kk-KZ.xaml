@@ -189,6 +189,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Сандырақ</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Аза</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Треш-полька</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Экспозиция</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer белгішелері</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Файлдар мен қалталарда Killer белгішелерін көрсетеді. Өшірсеңіз, Windows белгішелері шығады.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Файлдар мен қалталарда Killer белгішелерін көрсетеді. Өшірсеңіз, жұмыс үстелі тақырыбының белгішелері шығады.</sys:String>

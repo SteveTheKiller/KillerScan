@@ -17,6 +17,7 @@ namespace KillerScan.Services
     /// --accent, which is the same layer math TrashPolkaRaster uses in the app (Rest/(1 - M) under M tinted in the accent),
     /// so the report shows the app's piece in whatever accent it has. Built once per process at a fixed size on its own
     /// STA thread, so the command line can build it too; a failed build leaves the report without the ink.
+    /// Exposure's film is one JPEG on the theme's own background: it has a single fixed accent, so nothing in it is recolored.
     /// </summary>
     internal static class ReportWallpaper
     {
@@ -29,28 +30,32 @@ namespace KillerScan.Services
             internal string CoverageUri { get; } = coverage;
         }
 
-        private static readonly Lazy<Layers?> Built = new(BuildOnStaThread, LazyThreadSafetyMode.ExecutionAndPublication);
+        private static readonly Lazy<Layers?> Built = new(() => OnStaThread(Build), LazyThreadSafetyMode.ExecutionAndPublication);
+        private static readonly Lazy<string?> BuiltFilm = new(() => OnStaThread(BuildFilm), LazyThreadSafetyMode.ExecutionAndPublication);
 
         internal static Layers? Get() => Built.Value;
+
+        /// <summary>Exposure's film as a JPEG data URI.</summary>
+        internal static string? GetFilm() => BuiltFilm.Value;
 
         /// <summary>Readies the drawing the ink needs, where a program without a window has none yet: the command line on Linux.</summary>
         internal static Action? StartDrawing { get; set; }
 
         private static int _warming;
 
-        /// <summary>Starts the one build in the background, so the first report rarely waits for it. Safe to call often.</summary>
+        /// <summary>Starts the builds in the background, so the first report rarely waits for them. Safe to call often.</summary>
         internal static void Prewarm()
         {
-            if (Built.IsValueCreated || Interlocked.Exchange(ref _warming, 1) == 1) return;
-            System.Threading.Tasks.Task.Run(() => Built.Value);
+            if (BuiltFilm.IsValueCreated || Interlocked.Exchange(ref _warming, 1) == 1) return;
+            System.Threading.Tasks.Task.Run(() => { _ = Built.Value; _ = BuiltFilm.Value; });
         }
 
-        private static Layers? BuildOnStaThread()
+        private static T? OnStaThread<T>(Func<T> build) where T : class
         {
-            Layers? result = null;
+            T? result = null;
             var thread = new Thread(() =>
             {
-                try { StartDrawing?.Invoke(); result = Build(); }
+                try { StartDrawing?.Invoke(); result = build(); }
                 catch (Exception) { result = null; }
             });
 #if NET48
@@ -95,6 +100,27 @@ namespace KillerScan.Services
                 ink[i + 3] = Step(alpha, 8);
             }
             return new Layers(Png(ink, w, h), Png(mask, w, h));
+        }
+
+        private static string BuildFilm()
+        {
+            var visual = new DrawingVisual();
+            var size = new Size(Width, Height);
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle(new SolidColorBrush((Color)ColorConverter.ConvertFromString(ReportExport.FilmBackground)), null, new Rect(size));
+                // The picture is drawn for the app's scale, as the app shows it.
+                dc.PushTransform(new ScaleTransform(TrashPolkaInk.Scale, TrashPolkaInk.Scale));
+                dc.DrawDrawing(TrashPolkaInk.DrawFrozen(Colors.Black, new Size(Math.Ceiling(Width / TrashPolkaInk.Scale), Math.Ceiling(Height / TrashPolkaInk.Scale)), FilmInk.WindowSeed));
+                dc.Pop();
+            }
+            var target = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);
+            target.Render(visual);
+            var jpeg = new JpegBitmapEncoder { QualityLevel = 50 };
+            jpeg.Frames.Add(BitmapFrame.Create(target));
+            using var file = new MemoryStream();
+            jpeg.Save(file);
+            return "data:image/jpeg;base64," + Convert.ToBase64String(file.ToArray());
         }
 
         // The ink shows at a quarter opacity, so coarser steps cannot be seen and let the PNGs compress to a fraction.

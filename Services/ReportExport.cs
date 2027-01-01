@@ -35,8 +35,25 @@ namespace KillerScan.Services
             return reader.ReadToEnd().Trim();
         });
 
+        // Exposure has no artwork of its own among the website's: its stroke is the theme's accent, and its shadow a dark theme's.
         private static string LogoTable() => "{" + string.Join(",", ReportLogoColors.Variants.Select(v =>
-            "'" + v.Key + "':[" + string.Join(",", v.Value.Select(c => "'" + c + "'")) + "]")) + "}";
+            "'" + v.Key + "':[" + string.Join(",", v.Value.Select(c => "'" + c + "'")) + "]").Append("'exposure':['#f0641e','0.75']")) + "}";
+
+        /// <summary>Exposure's background, which its film lies on (Themes/Exposure.xaml).</summary>
+        internal const string FilmBackground = "#110e0c";
+
+        // The light on the film (Controls/FilmInk.cs) as CSS: darker toward the corners, with a burn at the left.
+        private static string FilmLight()
+        {
+            static string Number(double value) => value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+            string corners = string.Join(",", KillerScan.Controls.FilmInk.Vignette.Where((_, i) => i % 3 == 0)
+                .Select(s => "rgba(0,0,0," + Number(s.Alpha) + ") " + Number(s.At * 100) + "%"));
+            string burn = string.Join(",", KillerScan.Controls.FilmInk.Burn
+                .Select(s => $"rgba({s.Color.R},{s.Color.G},{s.Color.B},{Number(s.Alpha)}) {Number(s.At * 100)}%"));
+            return "radial-gradient(ellipse " + Number(KillerScan.Controls.FilmInk.ReachX * 100) + "% " + Number(KillerScan.Controls.FilmInk.ReachY * 100) + "% at "
+                + Number(KillerScan.Controls.FilmInk.CenterX * 100) + "% " + Number(KillerScan.Controls.FilmInk.CenterY * 100) + "%," + corners + "),"
+                + "radial-gradient(ellipse min(215px,30vw) " + Number(KillerScan.Controls.FilmInk.BurnTall * 100) + "% at 0 " + Number(KillerScan.Controls.FilmInk.BurnY * 100) + "%," + burn + ")";
+        }
 
         /// <summary>Comma-separated devices, IP-ordered, every field quoted.</summary>
         /// <summary>Resource lookup that survives having no Application - the CLI builds reports
@@ -173,7 +190,7 @@ namespace KillerScan.Services
             sb.AppendLine(".switchers{display:flex;flex-direction:column;gap:6px;align-items:flex-end}");
             sb.AppendLine(".swrow{display:flex;align-items:center;gap:8px}");
             sb.AppendLine(".swlabel{color:var(--muted);font-size:10px;font-family:Consolas,monospace;letter-spacing:.5px;text-transform:uppercase}");
-            sb.AppendLine(".themesw{display:flex;gap:7px;align-items:center}");
+            sb.AppendLine(".themesw{display:flex;flex-wrap:wrap;gap:7px;align-items:center}");
             sb.AppendLine(".themesw button{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0;outline:none;transition:transform .1s}");
             sb.AppendLine(".themesw button:hover{transform:scale(1.15)}.themesw button.active{border-color:var(--text)}");
             sb.AppendLine(".meta{color:var(--muted);font-size:13px;margin:0 0 18px}.meta b{color:var(--text)}");
@@ -224,6 +241,19 @@ namespace KillerScan.Services
                 sb.AppendLine("html.theme-trashpolka td{border-top-color:#555555}html.theme-trashpolka tbody tr:first-child td{border-top:0}");
                 sb.AppendLine("html.theme-trashpolka tbody tr:nth-child(even) td{background:rgba(255,255,255,.094)}html.theme-trashpolka tbody tr:hover td{background:var(--hover)}");
                 sb.AppendLine("@media print,(forced-colors:active){html.theme-trashpolka body::before,html.theme-trashpolka body::after,html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{display:none}}");
+            }
+            // Exposure's film behind the page with the app's light on it, and fainter in the table, as on the app's screens.
+            if (ReportWallpaper.GetFilm() is { } film)
+            {
+                sb.AppendLine("html.theme-exposure body::before,html.theme-exposure .tablewrap::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}");
+                sb.Append("html.theme-exposure{--film:url(").Append(film).AppendLine(")}");
+                sb.Append("html.theme-exposure body::before{background:").Append(FilmLight()).AppendLine(",var(--film) top center/cover no-repeat}");
+                sb.AppendLine("html.theme-exposure .tablewrap{position:relative;isolation:isolate;clip-path:inset(0)}");
+                sb.Append("html.theme-exposure .tablewrap::before{background:var(--film) top center/cover no-repeat;opacity:")
+                  .Append(KillerScan.Controls.FilmInk.ScreenOpacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)).AppendLine("}");
+                // The app's table: every other row lifted by RowAltBrush.
+                sb.AppendLine("html.theme-exposure tbody tr:nth-child(even) td{background:rgba(246,234,216,.078)}html.theme-exposure tbody tr:hover td{background:var(--hover)}");
+                sb.AppendLine("@media print,(forced-colors:active){html.theme-exposure body::before,html.theme-exposure .tablewrap::before{display:none}}");
             }
             sb.AppendLine("</style></head><body><div class='wrap'>");
 
@@ -311,11 +341,12 @@ namespace KillerScan.Services
                 $"['delirium','{Ljs("Str_Theme_Delirium", "Delirium")}','#3e3c50']",
                 $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#554c5d']",
                 $"['trashpolka','{Ljs("Str_Theme_TrashPolka", "Trash Polka")}','#d7263d']",
+                $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f0641e']",
             ]) + "];");
             sb.AppendLine("var sw=document.getElementById('themesw');");
             sb.AppendLine("var CUSTOM_ACCENT={dark:1,light:1,black:1};");
             sb.AppendLine("var LOGOS=" + (LogoSvg.Value.Length == 0 ? "{}" : LogoTable()) + ";");
-            sb.AppendLine($"var THEMED={{blood:1,greed:1,cyanotic:1,ectoplasm:1,decay:1,malaise:1,sepulchre:1,delirium:1,mourning:1}},ACC_NAMES={{'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'}};");
+            sb.AppendLine($"var THEMED={{blood:1,greed:1,cyanotic:1,ectoplasm:1,decay:1,malaise:1,sepulchre:1,delirium:1,mourning:1,exposure:1}},ACC_NAMES={{'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'}};");
             sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(THEMED[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]);logo.style.display='';wm.style.display='none';}");
             sb.AppendLine("function setTheme(t){document.documentElement.className='theme-'+t;try{localStorage.setItem('ksTheme',t)}catch(e){}var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';var ar=document.getElementById('accentrow');ar.style.display=CUSTOM_ACCENT[t]?'flex':'none';if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}if(a)document.documentElement.style.setProperty('--accent',a);}else document.documentElement.style.removeProperty('--accent');updateLogo();}");
             sb.AppendLine("THEMES.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-t',a[0]);b.style.background=a[2];b.onclick=function(){setTheme(a[0])};sw.appendChild(b);});");
@@ -378,6 +409,7 @@ namespace KillerScan.Services
             new("se98",     "#c0c0c0", "#c0c0c0", "#ffffff", "#000080", "#000000", "#404040", "#808080", "#c0c0c0"),
             // Trash Polka: Dark's surfaces on a black ground, with its blood-red ink as the accent.
             new("trashpolka","#000000", "#333333", "#3a3a3a", "#d7263d", "#f2f2f2", "#bdbdbd", "#2e2e2e", "#404040"),
+            new("exposure", FilmBackground, "#201a15", "#181411", "#f0641e", "#f6ead8", "#c9b698", "#372d25", "#342921"),
         ];
 
         private static readonly string[] TypeSlugs =

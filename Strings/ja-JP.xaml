@@ -181,6 +181,7 @@
     <sys:String x:Key="Str_Theme_Delirium">デリリウム</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">モーニング</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">トラッシュポルカ</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">露出</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer アイコン</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">ファイルとフォルダーに Killer のアイコンを表示します。オフにすると Windows のアイコンになります。</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">ファイルとフォルダーに Killer のアイコンを表示します。オフにするとデスクトップのテーマのアイコンになります。</sys:String>

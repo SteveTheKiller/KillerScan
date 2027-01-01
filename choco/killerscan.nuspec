@@ -28,7 +28,7 @@
 - Open a device in a browser, Remote Desktop, or SSH, with terminals built in
 - Measure your internet speed with KillerScan's own test, which asks before sending any data
 - Run scans, diagnostics, and speed tests from the command line, with JSON output, and save scans as CSV or HTML too
-- Fourteen themes and thirty languages
+- Fifteen themes and thirty languages
 - Also runs on Linux
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install
 - GPLv3, no account, no telemetry. The only connection KillerScan makes on its own is an update check, which can be turned off

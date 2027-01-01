@@ -189,6 +189,7 @@
     <sys:String x:Key="Str_Theme_Delirium">ہذیان</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">سوگ</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">کچرا پولکا</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">ایکسپوژر</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer آئیکن</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">فائلوں اور فولڈرز پر Killer آئیکن دکھاتا ہے۔ بند کرنے پر Windows کے اپنے آئیکن نظر آتے ہیں۔</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">فائلوں اور فولڈرز پر Killer آئیکن دکھاتا ہے۔ بند کرنے پر آپ کے ڈیسک ٹاپ کی تھیم کے آئیکن نظر آتے ہیں۔</sys:String>

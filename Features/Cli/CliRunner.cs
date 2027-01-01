@@ -288,7 +288,7 @@ namespace KillerScan.Features.Cli
         private static readonly string[] HtmlThemes =
         [
             "dark", "light", "black", "98se", "blood", "greed", "cyanotic", "ectoplasm",
-            "decay", "malaise", "sepulchre", "delirium", "mourning", "trashpolka"
+            "decay", "malaise", "sepulchre", "delirium", "mourning", "trashpolka", "exposure"
         ];
 
         /// <summary>
@@ -1366,7 +1366,7 @@ namespace KillerScan.Features.Cli
             "  /table | /csv | /json | /html   shorthand for /format",
             "  /export <path>         write output; extension selects format unless overridden (or /output)",
             "  /no-header             omit table and CSV headings",
-            "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, or a grunge theme)",
+            "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, exposure, or a grunge theme)",
             "  /quiet                 suppress stdout and status; normally paired with /export",
 #if NET48
             "  /log <path>            also write status, progress and errors to a file; use it from",

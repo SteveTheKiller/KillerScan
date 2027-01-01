@@ -8,7 +8,7 @@ using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
-    /// <summary>Which motif an element paints when the theme has one (Trash Polka).</summary>
+    /// <summary>Which motif an element paints when the theme has one (Trash Polka, and Exposure with FilmInk's pictures).</summary>
     internal enum MotifPart { None, Window, Chrome, Split, Popup }
 
     /// <summary>
@@ -47,9 +47,10 @@ namespace KillerScan.Controls
 
         private static readonly object Unstamped = new();
 
-        // Everything a painted brush depends on. The window size is not in it: the pinned piece never reads it, so a
-        // pane whose own place is unchanged keeps its brush through a window resize.
-        private readonly record struct PaintKey(MotifPart Part, Color Accent, Color Base, Rect Pane, Size Local, double Opacity, Drawing Piece);
+        // Everything a painted brush depends on. The window size is not in it under Trash Polka: the pinned piece never reads it,
+        // so a pane whose own place is unchanged keeps its brush through a window resize. Exposure's light follows the window, so
+        // there it has the size.
+        private readonly record struct PaintKey(MotifPart Part, int Seed, Color Accent, Color Base, Rect Pane, Size Local, double Opacity, Drawing Piece, Size Lit);
 
         /// <summary>
         /// Inherited: set on the second document pane in split view. Its <c>Window</c> parts (the card and its active
@@ -116,7 +117,7 @@ namespace KillerScan.Controls
         public static bool GetPreview(DependencyObject element) => (bool)element.GetValue(PreviewProperty);
         public static void SetPreview(DependencyObject element, bool value) => element.SetValue(PreviewProperty, value);
 
-        private static readonly Dictionary<MotifPart, (Color Accent, Size Size, Drawing Piece)> Pieces = [];
+        private static readonly Dictionary<int, (Color Accent, Size Size, Drawing Piece)> Pieces = [];
 
         // The bitmap pieces, one per set of layers, tinted for the current accent only. A new accent is composed on a
         // worker (TrashPolkaRaster.TintAsync); the element keeps its brush until the new piece lands.
@@ -153,8 +154,12 @@ namespace KillerScan.Controls
             ThemeManager.ThemeChanged += () => System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
                 System.Windows.Threading.DispatcherPriority.ApplicationIdle, () =>
                 {
-                    if (Application.Current?.TryFindResource("ThemeMotif") is true) return;
-                    ReleaseAll();
+                    if (Application.Current?.TryFindResource("ThemeMotif") is not true) { ReleaseAll(); return; }
+                    // Another artwork took over: the one before it goes.
+                    bool film = Application.Current.TryFindResource("FilmMotif") is true;
+                    bool Gone(int seed) => FilmInk.Has(seed) != film;
+                    foreach (int seed in Pieces.Keys.Where(Gone).ToArray()) Pieces.Remove(seed);
+                    TrashPolkaRaster.Release(Gone);
                 });
         }
 
@@ -388,9 +393,11 @@ namespace KillerScan.Controls
             if (!element.IsVisible || element.GetValue(PaintedProperty) is not PaintKey painted || painted.Part == MotifPart.Popup) return null;
             if (Window.GetWindow(element) is not { Content: FrameworkElement root } || !root.IsAncestorOf(element)) return null;
             var (pane, unflip) = MotifPlacement.PlaceInWindow(element, root);
+            var window = new Size(root.ActualWidth, root.ActualHeight);
+            bool lit = painted.Lit != default && painted.Lit != window;
             // A new size comes through SizeChanged.
-            if (pane == painted.Pane || pane.Size != painted.Pane.Size || element.RenderSize != painted.Local) return null;
-            return (pane, () => Cover(element, painted with { Pane = pane }, new Size(root.ActualWidth, root.ActualHeight), unflip));
+            if (pane == painted.Pane && !lit || pane.Size != painted.Pane.Size || element.RenderSize != painted.Local) return null;
+            return (pane, () => Cover(element, painted with { Pane = pane, Lit = lit ? window : painted.Lit }, window, unflip));
         }
 
         // Surfaces caught partway through a slide, with the place each was last seen in and for how many frames. An
@@ -619,7 +626,7 @@ namespace KillerScan.Controls
                 double dpi = VisualTreeHelper.GetDpi(content).DpiScaleX;
                 PrewarmTask = Task.Run(async () =>
                 {
-                    var keys = PrewarmSeeds.Select(seed => new TrashPolkaRaster.LayerKey(seed, size, TrashPolkaInk.Scale, dpi)).ToArray();
+                    var keys = PrewarmSeeds.Select(seed => new TrashPolkaRaster.LayerKey(seed, FilmInk.SizeOf(seed, size), TrashPolkaInk.Scale, dpi)).ToArray();
                     if (keys.All(TrashPolkaRaster.IsCached)) return;
                     var start = new System.Diagnostics.ProcessStartInfo(exe)
                     {
@@ -672,7 +679,7 @@ namespace KillerScan.Controls
             return sb.ToString();
         }
 
-        private static readonly int[] PrewarmSeeds = [TrashPolkaInk.WindowSeed, TrashPolkaInk.SplitSeed, TrashPolkaInk.BackgroundSeed];
+        private static readonly int[] PrewarmSeeds = [TrashPolkaInk.WindowSeed, TrashPolkaInk.SplitSeed, TrashPolkaInk.BackgroundSeed, .. FilmInk.Seeds];
 
         /// <summary>
         /// The child side of <see cref="PrewarmWhenIdle"/>: <c>--build-motif-cache &lt;root&gt; &lt;width&gt; &lt;height&gt; &lt;dpi&gt;</c>
@@ -693,7 +700,7 @@ namespace KillerScan.Controls
             try
             {
                 MotifDiskCache.Root = System.IO.Path.GetFullPath(args[1]);
-                var keys = PrewarmSeeds.Select(seed => new TrashPolkaRaster.LayerKey(seed, new Size(w, h), TrashPolkaInk.Scale, dpi)).ToArray();
+                var keys = PrewarmSeeds.Select(seed => new TrashPolkaRaster.LayerKey(seed, FilmInk.SizeOf(seed, new Size(w, h)), TrashPolkaInk.Scale, dpi)).ToArray();
                 TrashPolkaRaster.Prewarm(keys).Wait();
                 return 0;
             }
@@ -783,11 +790,26 @@ namespace KillerScan.Controls
             if (sender is FrameworkElement element) Paint(element);
         }
 
+        // The layer of a button that shows its artwork. Only Trash Polka's buttons do, Exposure's are solid.
+        private static bool IsButtonFace(FrameworkElement element) =>
+            element.Name == "ink" && element.TemplatedParent is System.Windows.Controls.Primitives.ButtonBase;
+
+        // Under Exposure the window and its panes show one picture, and a page shows less of it. The lower edge of the film is the
+        // footer's own, from the footer's corner, so it stays at the bottom whatever the window's size.
+        private static double FilmOpacity(FrameworkElement element, MotifPart part) =>
+            part == MotifPart.Popup || GetBaseBrush(element) is "OverlayWindowBrush" ? FilmInk.CardOpacity
+            : GetPreview(element) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PreviewOpacity)
+            : GetPage(element) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PageOpacity)
+            : part == MotifPart.Chrome ? FilmInk.WindowOpacity
+            : GetCell(element) || GetScreen(element) ? FilmInk.ScreenOpacity : FilmInk.PageOpacity;
+
         private static void Paint(FrameworkElement element)
         {
             var part = GetPart(element);
             if (part == MotifPart.Window && GetSecondPane(element)) part = MotifPart.Split;
-            if (part == MotifPart.None || element.TryFindResource("ThemeMotif") is not true
+            bool film = element.TryFindResource("FilmMotif") is true, edge = film && GetBaseBrush(element) == "FooterBackgroundBrush";
+            if (edge) part = MotifPart.Popup;
+            if (part == MotifPart.None || element.TryFindResource("ThemeMotif") is not true || film && IsButtonFace(element)
                 || KillerFamily.Accessibility.HighContrastResources.GetIsActive(element) || SystemParameters.HighContrast
                 || element.TryFindResource(GetMotifBrush(element) ?? GetBaseBrush(element)) is not SolidColorBrush baseBrush
                 || element.TryFindResource("PrimaryBrush") is not SolidColorBrush accent
@@ -818,6 +840,7 @@ namespace KillerScan.Controls
 
             double opacity = part switch
             {
+                _ when film => edge ? 1 : FilmOpacity(element, part),
                 _ when GetPreview(element) => TrashPolkaInk.PreviewOpacity,
                 _ when GetPage(element) => TrashPolkaInk.PageOpacity,
                 MotifPart.Chrome => TrashPolkaInk.BackgroundOpacity,
@@ -827,8 +850,10 @@ namespace KillerScan.Controls
                 _ when GetScreen(element) => TrashPolkaInk.ScreenOpacity,
                 _ => TrashPolkaInk.PaneOpacity,
             };
-            var size = InkSize(element);
-            int seed = part switch { MotifPart.Window => TrashPolkaInk.WindowSeed, MotifPart.Split => TrashPolkaInk.SplitSeed, _ => TrashPolkaInk.BackgroundSeed };
+            int seed = part switch { _ when film => edge ? FilmInk.EdgeSeed : part == MotifPart.Popup ? FilmInk.CardSeed : FilmInk.WindowSeed, MotifPart.Window => TrashPolkaInk.WindowSeed, MotifPart.Split => TrashPolkaInk.SplitSeed, _ => TrashPolkaInk.BackgroundSeed };
+            var size = FilmInk.SizeOf(seed, InkSize(element));
+            // What still shows the other artwork doesn't keep it while this one is on its way.
+            if (element.GetValue(PaintedProperty) is PaintKey before && FilmInk.Has(before.Seed) != film) Restore(element);
             // The bitmap layers (TrashPolkaRaster) are built in the background at this monitor's scale; until they land the
             // element shows the vector piece, and Retune repaints every element once they do.
             double dpi = VisualTreeHelper.GetDpi(element).DpiScaleX;
@@ -861,20 +886,63 @@ namespace KillerScan.Controls
             else
             {
                 TrashPolkaInk.SetAccent(accent.Color);
-                if (!Pieces.TryGetValue(part, out var cached) || cached.Size != size)
+                if (!Pieces.TryGetValue(seed, out var cached) || cached.Size != size)
                 {
                     cached = (accent.Color, size, TrashPolkaInk.Draw(accent.Color, size, seed));
-                    Pieces[part] = cached;
+                    Pieces[seed] = cached;
                 }
                 piece = cached.Piece;
                 VectorPaints++;
             }
             // The element's own size is in the stamp too: under a new app size an element that fills its window keeps the
             // same place in root units but not in its own, and its old brush would stay at the old scale.
-            var stamp = new PaintKey(part, accent.Color, baseBrush.Color, pane, element.RenderSize, opacity, piece);
+            var stamp = new PaintKey(part, seed, accent.Color, baseBrush.Color, pane, element.RenderSize, opacity, piece, film ? window : default);
             WatchMoves(element);
             if (element.GetValue(PaintedProperty) is PaintKey painted && painted == stamp) return;
             Cover(element, stamp, window, unflip);
+        }
+
+        // The last few, because every surface of a window shares its light.
+        private static readonly List<((int Seed, Size Window, double Opacity) For, Drawing Light)> Lights = [];
+
+        /// <summary>The light on Exposure's film for a window of this size, in the window's units: the burn, the darkness toward the
+        /// corners and the fading ends of the film. A menu and a card have the corners alone, and the footer only its ends.</summary>
+        private static Drawing FilmLight(int seed, Size window, double opacity)
+        {
+            var key = (seed, window, opacity);
+            foreach (var (made, light) in Lights) if (made == key) return light;
+            static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
+            static GradientStopCollection Stops((double At, double Alpha)[] steps) => new(steps.Select(s => new GradientStop(Dark(s.Alpha), s.At)));
+            static GeometryDrawing Over(Brush brush, Rect area) => new(brush, null, new RectangleGeometry(area));
+            static LinearGradientBrush Along((double At, double Alpha)[] steps) => new(Stops(steps), new Point(0, 0), new Point(1, 0));
+            var all = new DrawingGroup();
+            double wide = window.Width, high = window.Height;
+            if (seed == FilmInk.EdgeSeed) all.Children.Add(Over(Along(FilmInk.LowerFade), new Rect(window)));
+            else
+            {
+                double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
+                var below = new Rect(0, top, wide, high - top);
+                if (seed == FilmInk.WindowSeed)
+                {
+                    double burn = FilmInk.BurnWide(wide);
+                    var glow = new RadialGradientBrush(new GradientStopCollection(FilmInk.Burn.Select(s => new GradientStop(Color.FromArgb((byte)Math.Round(s.Alpha * 255), s.Color.R, s.Color.G, s.Color.B), s.At))))
+                    {
+                        MappingMode = BrushMappingMode.Absolute, Center = new Point(0, high * FilmInk.BurnY), GradientOrigin = new Point(0, high * FilmInk.BurnY),
+                        RadiusX = burn, RadiusY = high * FilmInk.BurnTall, Opacity = opacity,
+                    };
+                    all.Children.Add(Over(glow, new Rect(0, top, burn, high - top)));
+                    all.Children.Add(Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top)));
+                }
+                var middle = new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY);
+                all.Children.Add(Over(new RadialGradientBrush(Stops(FilmInk.Vignette))
+                {
+                    MappingMode = BrushMappingMode.Absolute, Center = middle, GradientOrigin = middle, RadiusX = wide * FilmInk.ReachX, RadiusY = high * FilmInk.ReachY,
+                }, below));
+            }
+            all.Freeze();
+            if (Lights.Count > 11) Lights.RemoveAt(0);
+            Lights.Add((key, all));
+            return all;
         }
 
         private static void Cover(FrameworkElement element, PaintKey stamp, Size window, Transform? unflip)
@@ -887,7 +955,8 @@ namespace KillerScan.Controls
             double units = element.ActualWidth > 0 ? pane.Width / element.ActualWidth : 1;
             var local = Math.Abs(units - 1) < 1e-9 ? pane
                 : new Rect(pane.X / units, pane.Y / units, element.ActualWidth, element.ActualHeight);
-            var brush = TrashPolkaMotif.Compose(stamp.Base, stamp.Piece, local, window, scale: TrashPolkaInk.Scale / units, opacity: stamp.Opacity);
+            var brush = TrashPolkaMotif.Compose(stamp.Base, stamp.Piece, local, window, scale: TrashPolkaInk.Scale / units, opacity: stamp.Opacity,
+                light: FilmInk.Has(stamp.Seed) ? FilmLight(stamp.Seed, window, stamp.Opacity) : null, units: units);
             if (unflip is not null)
             {
                 if (brush.IsFrozen) brush = brush.Clone();

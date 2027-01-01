@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Theme_Delirium">প্রলাপ</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">শোক</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">আবর্জনা পোলকা</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">এক্সপোজার</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer আইকন</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">ফাইল ও ফোল্ডারে Killer আইকন দেখায়। বন্ধ করলে Windows-এর নিজের আইকন দেখা যায়।</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">ফাইল ও ফোল্ডারে Killer আইকন দেখায়। বন্ধ করলে আপনার ডেস্কটপের থিমের আইকন দেখা যায়।</sys:String>

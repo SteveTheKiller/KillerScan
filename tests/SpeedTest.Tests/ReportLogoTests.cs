@@ -71,8 +71,19 @@ internal static class ReportLogoTests
             || html.IndexOf(wallpaper.CoverageUri, StringComparison.Ordinal) != html.LastIndexOf(wallpaper.CoverageUri, StringComparison.Ordinal)
             || !html.Contains("@media print,(forced-colors:active){html.theme-trashpolka body::before"))
             throw new InvalidOperationException("Every report carries the Trash Polka ink under that theme only.");
-        if (System.Text.RegularExpressions.Regex.IsMatch(html, @"html\.theme-(?!trashpolka)\w+ body::(before|after)"))
-            throw new InvalidOperationException("Only Trash Polka draws the ink behind the report.");
+        if (System.Text.RegularExpressions.Regex.IsMatch(html, @"html\.theme-(?!trashpolka|exposure)\w+ body::(before|after)"))
+            throw new InvalidOperationException("Only Trash Polka and Exposure draw a picture behind the report.");
+        // Exposure carries its film once, under its own theme, left out of print and high contrast, with the name on its stroke.
+        string film = ReportWallpaper.GetFilm() ?? throw new InvalidOperationException("Exposure's film for the report builds.");
+        if (!film.StartsWith("data:image/jpeg;base64,", StringComparison.Ordinal) || !html.Contains("html.theme-exposure{--film:url(" + film + ")")
+            || html.IndexOf(film, StringComparison.Ordinal) != html.LastIndexOf(film, StringComparison.Ordinal)
+            || !html.Contains("@media print,(forced-colors:active){html.theme-exposure body::before") || !html.Contains("'exposure':['#f0641e','0.75']"))
+            throw new InvalidOperationException("Every report carries Exposure's film and its name under that theme only.");
+        using (var jpeg = new MemoryStream(Convert.FromBase64String(film.Substring(film.IndexOf(',') + 1))))
+        {
+            var frame = System.Windows.Media.Imaging.BitmapDecoder.Create(jpeg, System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames[0];
+            if (frame.PixelWidth != ReportWallpaper.Width || frame.PixelHeight != ReportWallpaper.Height) throw new InvalidOperationException($"The film is {frame.PixelWidth}x{frame.PixelHeight}.");
+        }
         static byte[] Decode(string uri) => Convert.FromBase64String(uri.Substring(uri.IndexOf(',') + 1));
         using (var inkPng = new MemoryStream(Decode(wallpaper.InkUri)))
         using (var maskPng = new MemoryStream(Decode(wallpaper.CoverageUri)))
@@ -93,7 +104,7 @@ internal static class ReportLogoTests
             if (inkPixels < total / 50 || accentPixels < total / 50)
                 throw new InvalidOperationException($"The report ink carries both layers: {inkPixels} ink and {accentPixels} accent pixels of {total}.");
         }
-        Console.WriteLine($"report html {html.Length / 1024} KB, ink {wallpaper.InkUri.Length / 1024} KB, accent {wallpaper.CoverageUri.Length / 1024} KB");
+        Console.WriteLine($"report html {html.Length / 1024} KB, ink {wallpaper.InkUri.Length / 1024} KB, accent {wallpaper.CoverageUri.Length / 1024} KB, film {film.Length / 1024} KB");
         // Reports go out by email, and the two pictures are most of one.
         if (html.Length > 900 * 1024) throw new InvalidOperationException($"A one-device report takes {html.Length / 1024} KB, and 900 is enough.");
 

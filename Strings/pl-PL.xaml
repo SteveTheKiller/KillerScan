@@ -157,6 +157,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Żałoba</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Śmieciowa polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Ekspozycja</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Ikony Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Pokazuje ikony Killer przy plikach i folderach. Wyłącz, aby używać ikon systemu Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Pokazuje ikony Killer przy plikach i folderach. Wyłącz, aby używać ikon z motywu pulpitu.</sys:String>

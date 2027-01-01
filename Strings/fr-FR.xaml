@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Délire</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Deuil</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polka poubelle</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Exposition</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Icônes Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Affiche les icônes Killer pour les fichiers et les dossiers. Désactivez cette option pour utiliser celles de Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Affiche les icônes Killer pour les fichiers et les dossiers. Désactivez cette option pour utiliser celles du thème de votre bureau.</sys:String>

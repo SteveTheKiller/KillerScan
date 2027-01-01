@@ -1,4 +1,5 @@
 #nullable enable
+#if !PHONE   // the phones take only the artwork's classes from here (Screens/Kit/AppName.cs)
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,7 @@ using PieceBase = System.Windows.FrameworkElement;
 #else
 using PieceBase = KillerFamily.Compat.DrawnElement;
 using System.Windows.Automation.Peers;
+#endif
 #endif
 
 namespace KillerFamily.Controls
@@ -68,6 +70,7 @@ namespace KillerFamily.Controls
     }
 }
 
+#if !PHONE
 namespace KillerScan.Controls
 {
     /// <summary>What an AppMark shows: the icon and the name in one piece, or one of the two.</summary>
@@ -380,3 +383,4 @@ new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Wid
         }
     }
 }
+#endif

@@ -41,7 +41,7 @@ namespace KillerScan.Controls
         /// edge instead of its left; <paramref name="opacity"/> draws it faint (the chrome panes).
         /// </summary>
         internal static DrawingBrush Compose(Color baseColor, Drawing motif, Rect paneInWindow, Size window, bool anchorRight = false,
-            double opacity = 1, double? scale = null)
+            double opacity = 1, double? scale = null, Drawing? light = null, double units = 1)
         {
             // A fixed, small scale: stretching the piece to cover the window blew every dot and hex up to poster size.
             double s = scale ?? MotifScale;
@@ -58,6 +58,9 @@ namespace KillerScan.Controls
             };
             placed.Children.Add(motif);
             group.Children.Add(placed);
+            // Exposure's light lies over it. It is drawn in the window's units, and the pane is in its own.
+            if (light is not null)
+                group.Children.Add(new DrawingGroup { Transform = new MatrixTransform(1 / units, 0, 0, 1 / units, -paneInWindow.X, -paneInWindow.Y), Children = { light } });
 
             var brush = new DrawingBrush(group)
             {

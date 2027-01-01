@@ -8,13 +8,13 @@ using System.Windows.Media.Effects;
 // Promoted from KillerShell, the family reference for theme colors, grain and geometry.
 namespace KillerScan.Services
 {
-    // Fourteen palettes. SE98 cannot be written "98SE" because an enum member
+    // Fifteen palettes. SE98 cannot be written "98SE" because an enum member
     // may not start with a digit; ThemeFileName below maps it back to the real file and accent
     // folder name. Order matches KillerNotes, which is the reference for the theme set.
     public enum Theme
     {
         Dark, Light, Black, SE98, Blood, Greed, Cyanotic, Ectoplasm, Decay,
-        Mourning, Sepulchre, Delirium, Malaise, TrashPolka
+        Mourning, Sepulchre, Delirium, Malaise, TrashPolka, Exposure
     }
     public enum Accent { Green, Red, Blue, Purple, Orange, Teal, Yellow, Magenta }
 
@@ -347,9 +347,9 @@ namespace KillerScan.Services
             }
 
 
-            // Trash Polka draws its motif behind the window and its chrome panes (Controls/ThemeMotif.cs); every other
+            // Trash Polka and Exposure draw a motif behind the window and its chrome panes (Controls/ThemeMotif.cs); every other
             // theme keeps plain backgrounds. Set before the app's tokens so an app can turn it off.
-            combined["ThemeMotif"] = theme == Theme.TrashPolka;
+            combined["ThemeMotif"] = theme is Theme.TrashPolka or Theme.Exposure;
 
             // The app's own values go in before the family contract, so they win over its defaults.
             AppTokens?.Invoke(combined, theme, accent);
@@ -358,7 +358,7 @@ namespace KillerScan.Services
             //
             // 98SE is the only FLAT theme: a hard 2px frame, raised bevels, a short Win98
             // caption. It carries 126 keys no other palette declares, and controls that bind
-            // them have to resolve on all fourteen themes - so every one gets a neutral default
+            // them have to resolve on all fifteen themes - so every one gets a neutral default
             // here and 98SE's own value simply wins, with no branch on the theme name anywhere.
             //
             // SetIfAbsent, never a plain assignment: the palette is read FIRST and must not be

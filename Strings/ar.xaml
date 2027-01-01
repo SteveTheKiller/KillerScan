@@ -189,6 +189,7 @@
     <sys:String x:Key="Str_Theme_Delirium">الهذيان</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">الحداد</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">بولكا القمامة</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">التعريض</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">أيقونات Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">يعرض أيقونات Killer للملفات والمجلدات. عند إيقافه تظهر أيقونات Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">يعرض أيقونات Killer للملفات والمجلدات. عند إيقافه تظهر أيقونات سمة سطح المكتب.</sys:String>

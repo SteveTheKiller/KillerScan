@@ -190,6 +190,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Mourning</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Exposure</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer icons</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Shows the Killer icons for files and folders. Turn it off to use Windows' own.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Shows the Killer icons for files and folders. Turn it off to use the ones from your desktop's theme.</sys:String>

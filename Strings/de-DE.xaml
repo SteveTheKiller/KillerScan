@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Trauer</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Müllpolka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Belichtung</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer-Symbole</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Zeigt für Dateien und Ordner die Killer-Symbole. Ausgeschaltet gelten die von Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Zeigt für Dateien und Ordner die Killer-Symbole. Ausgeschaltet gelten die aus dem Design Ihres Desktops.</sys:String>

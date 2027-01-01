@@ -189,6 +189,7 @@
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Sorg</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Søppelpolka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Eksponering</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer-ikoner</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Viser Killer-ikonene for filer og mapper. Slå av for å bruke ikonene fra Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Viser Killer-ikonene for filer og mapper. Slå av for å bruke ikonene fra skrivebordstemaet.</sys:String>
