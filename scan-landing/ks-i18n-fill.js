@@ -36,8 +36,13 @@
     de: 'Müllpolka', fr: 'Polka poubelle', tr: 'Çöp Polka', zh: '垃圾波爾卡', 'zh-cn': '垃圾波尔卡', bn: 'আবর্জনা পোলকা', ja: 'トラッシュポルカ',
     kk: 'Треш-полька', vi: 'Polka rác', uk: 'Треш-полька', nb: 'Søppelpolka', pt: 'Polca lixo', sl: 'Smetna polka', sv: 'Skräppolka', ko: '트래시 폴카'
   };
+  var exposure = {
+    ru: 'Экспозиция', it: 'Esposizione', hu: 'Expozíció', pl: 'Ekspozycja', cs: 'Expozice', es: 'Exposición',
+    de: 'Belichtung', fr: 'Exposition', tr: 'Pozlama', zh: '曝光', 'zh-cn': '曝光', bn: 'এক্সপোজার', ja: '露出',
+    kk: 'Экспозиция', vi: 'Phơi sáng', uk: 'Експозиція', nb: 'Eksponering', pt: 'Exposição', sl: 'Osvetlitev', sv: 'Exponering', ko: '노출'
+  };
   Object.keys(trashPolka).forEach(function (lang) {
-    if (I18N[lang]) I18N[lang].ui_theme_trashpolka = trashPolka[lang];
+    if (I18N[lang]) { I18N[lang].ui_theme_trashpolka = trashPolka[lang]; I18N[lang].ui_theme_exposure = exposure[lang]; }
   });
   // Swedish and Korean left the Report an issue subtitle in English.
   var issues = { sv: 'GitHub-ärenden', ko: 'GitHub 이슈' };

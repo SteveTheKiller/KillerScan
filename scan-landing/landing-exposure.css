@@ -1,0 +1,116 @@
+/* Exposure on the landing sites (family copy, keep every site's file identical): a damaged strip of film in eight dark
+   colors. Load it last, after landing-paper.css. The colors are those of KillerUI's Themes/Exposure.xaml and
+   Themes/Accents/Exposure. landing-exposure.js brings the pictures of the picked accent: --ex-page, --ex-chrome, --ex-film
+   and --ex-crack. The light leaks are drawn here, so they follow the window's size. */
+
+/* ---- The colors ---- */
+/* --accent is the bright tone for what is thin: links, marks, icons. What is filled has the dark color, --sel-top to
+   --sel-foot. The whole page takes the accent's hue. The pages' scripts write the accent into the style of html. */
+html[data-theme="exposure"] {
+  --accent: #F26727; --accent-text: #0B0705; --btn: #6A2308; --btn-text: #F6EAD6 !important; --sel: #42291F; --tab-edge: #6A2308;
+  --bg: #1D120E; --canvas: #1D120E; --surface: #261812; --panel: #1D120E; --modal: #1A100C; --sidebar: #150D0A; --chrome: #150D0A; --foot: #0A0604;
+  --border: #59372B; --pane-border: #42291F; --dragline: #42291F; --card-edge: #42291F;
+  --text: #F6EAD8; --text2: #C9B698; --muted: #C9B698; --footer-text: #C9B698; --danger: #FF8A8A;
+  --grain: .26; --fade: rgb(0 0 0 / 60%); --logo-pdf: var(--accent); --marker-ink: #8A2D0B; --marker-words: #F6EAD6;
+  --sel-top: #6A2308; --sel-foot: #612008; --sel-text: #F6EAD6; --sel-tint: 14%;
+}
+html[data-theme="exposure"][style*="#F06661" i] { --marker-ink: #75090D; --btn: #5A070A; --sel: #422021; --tab-edge: #5A070A; --bg: #1D0E0F; --canvas: #1D0E0F; --surface: #261313; --panel: #1D0E0F; --modal: #1A0C0C; --sidebar: #150A0A; --chrome: #150A0A; --foot: #0A0404; --border: #592C2C; --pane-border: #422021; --dragline: #422021; --card-edge: #422021; }
+html[data-theme="exposure"][style*="#F2A218" i] { --marker-ink: #7C4906; --btn: #5F3805; --sel: #42331F; --tab-edge: #5F3805; --bg: #1D170E; --canvas: #1D170E; --surface: #261E11; --panel: #1D170E; --modal: #1A130B; --sidebar: #15100A; --chrome: #15100A; --foot: #0A0704; --border: #59442A; --pane-border: #42331F; --dragline: #42331F; --card-edge: #42331F; }
+html[data-theme="exposure"][style*="#46B855" i] { --marker-ink: #0F4C23; --btn: #0C3A1B; --sel: #26412D; --tab-edge: #0C3A1B; --bg: #111C15; --canvas: #111C15; --surface: #16261B; --panel: #111C15; --modal: #0F1912; --sidebar: #0B140F; --chrome: #0B140F; --foot: #050A07; --border: #33583E; --pane-border: #26412D; --dragline: #26412D; --card-edge: #26412D; }
+html[data-theme="exposure"][style*="#39BDB8" i] { --marker-ink: #075156; --btn: #053E42; --sel: #213F41; --tab-edge: #053E42; --bg: #0F1B1C; --canvas: #0F1B1C; --surface: #132526; --panel: #0F1B1C; --modal: #0D1819; --sidebar: #0B1414; --chrome: #0B1414; --foot: #04090A; --border: #2D5557; --pane-border: #213F41; --dragline: #213F41; --card-edge: #213F41; }
+html[data-theme="exposure"][style*="#50A2EB" i] { --marker-ink: #0B366E; --btn: #082A55; --sel: #222F41; --tab-edge: #082A55; --bg: #10151C; --canvas: #10151C; --surface: #131B26; --panel: #10151C; --modal: #0D1219; --sidebar: #0B0F14; --chrome: #0B0F14; --foot: #04070A; --border: #2D4057; --pane-border: #222F41; --dragline: #222F41; --card-edge: #222F41; }
+html[data-theme="exposure"][style*="#B770E0" i] { --marker-ink: #511D67; --btn: #3E1650; --sel: #3B2741; --tab-edge: #3E1650; --bg: #1A121C; --canvas: #1A121C; --surface: #221726; --panel: #1A121C; --modal: #160F19; --sidebar: #120C14; --chrome: #120C14; --foot: #08050A; --border: #4F3657; --pane-border: #3B2741; --dragline: #3B2741; --card-edge: #3B2741; }
+html[data-theme="exposure"][style*="#F068B0" i] { --marker-ink: #720E3C; --btn: #580B2E; --sel: #422230; --tab-edge: #580B2E; --bg: #1D0F16; --canvas: #1D0F16; --surface: #26141B; --panel: #1D0F16; --modal: #1A0D13; --sidebar: #150B0F; --chrome: #150B0F; --foot: #0A0507; --border: #592E41; --pane-border: #422230; --dragline: #422230; --card-edge: #422230; }
+/* What is picked, in the form landing-paper.css has it for the other themes. */
+html[data-theme="exposure"][style*="#F06661" i] { --sel-top: #5A070A; --sel-foot: #520709; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#F26727" i] { --sel-top: #6A2308; --sel-foot: #612008; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#F2A218" i] { --sel-top: #5F3805; --sel-foot: #573304; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#46B855" i] { --sel-top: #0C3A1B; --sel-foot: #0B3519; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#39BDB8" i] { --sel-top: #053E42; --sel-foot: #05393D; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#50A2EB" i] { --sel-top: #082A55; --sel-foot: #08264E; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#B770E0" i] { --sel-top: #3E1650; --sel-foot: #391449; --sel-text: #F6EAD6; }
+html[data-theme="exposure"][style*="#F068B0" i] { --sel-top: #580B2E; --sel-foot: #500A2A; --sel-text: #F6EAD6; }
+/* Words on a marker stroke. "MCP" after an app's name and the groups of keys have a color of their own, and keep it. */
+html[data-theme="exposure"] [data-marker] { --marker-name: var(--marker-words); }
+html[data-theme="exposure"] :is(.tb-mcp-accent, .killermcp-accent, .mcp-wordmark *) { --marker-ink: var(--accent); --marker-name: #24231C; }
+html[data-theme="exposure"] .kbd-group[style*="--kc"] h4 { --marker-ink: var(--accent); --marker-name: var(--key-ink); }
+.sw-exposure { background: #150D0A; --sw-accent: #662108; }
+
+/* ---- The light ---- */
+/* The leak runs down the whole right side and never ends: a thin white line, and two long swells that taper off. */
+html[data-theme="exposure"] {
+  --ex-size: max(1600px, 100vw, 178vh) auto;
+  --ex-at: 0px;
+  /* The crack's width.It starts at the window's right edge, a little under the middle. */
+  --ex-lens: clamp(277px, min(51vw, 84.8vh), 988px);
+  --ex-heat: #FFF 0, #FFFAE4 5%, rgb(255 222 130 / 92%) 13%, rgb(255 140 30 / 74%) 25%, rgb(196 54 6 / 48%) 44%, rgb(70 10 2 / 26%) 70%, transparent;
+  --ex-light:
+    linear-gradient(to left, #FFF 0, #FFFAE4 1px, rgb(255 222 130 / 85%) 2.5px, rgb(255 140 30 / 60%) 5px, rgb(196 54 6 / 34%) 8px, transparent 13px),
+    radial-gradient(ellipse 34px 30vh at 100% 31vh, var(--ex-heat)),
+    radial-gradient(ellipse 27px 26vh at 100% 62vh, var(--ex-heat)),
+    radial-gradient(ellipse 90px 52vh at 100% 46vh, rgb(196 54 6 / 26%), rgb(92 18 4 / 16%) 50%, transparent),
+    radial-gradient(ellipse 190px 150px at 0 100vh, rgb(255 150 38 / 30%), rgb(206 62 8 / 27%) 34%, rgb(92 18 4 / 24%) 66%, transparent);
+  --ex-beam: linear-gradient(114deg, transparent 54%, rgb(92 18 4 / 30%) 57%, rgb(206 62 8 / 26%) 59.5%, rgb(92 18 4 / 26%) 62%, transparent 64.5%, rgb(150 40 6 / 20%) 66%, transparent 67.5%);
+}
+/* Every surface pins its picture and its light to the window, so they go on from one surface to the next. */
+html[data-theme="exposure"][data-theme] body .content {
+  background: var(--ex-light), var(--ex-crack, none) right calc(54vh - .709 * var(--ex-lens)) / var(--ex-lens) auto no-repeat, var(--ex-beam), var(--ex-page, none) var(--ex-at) 0 / var(--ex-size) no-repeat, var(--bg);
+  background-attachment: fixed;
+}
+html[data-theme="exposure"][data-theme] body :is(.shell, .topbar, .statusbar) {
+  background: var(--ex-light), var(--ex-chrome, none) var(--ex-at) 0 / var(--ex-size) no-repeat, var(--chrome);
+  background-attachment: fixed;
+}
+html[data-theme="exposure"][data-theme] body .statusbar { background-color: var(--foot); }
+/* A card, and the open tab with its page, have the page's own film under a veil, both pinned, so no seam shows between them. */
+html[data-theme="exposure"][data-theme] body .content :is(.hero-info, .about-card, .codeblock, .code-block, .cli-demo, .diagram, .tech-sec, .acc-item, .engine-doc-hero, .engine-doc, .doc-pager a, .feature-card, .feature-stage),
+html[data-theme="exposure"][data-theme] body .cut-paper {
+  background: var(--grain-img) 0 0 / 256px 256px repeat, linear-gradient(color-mix(in srgb, var(--modal) 62%, transparent) 0 0), var(--ex-page, none) var(--ex-at) 0 / var(--ex-size) no-repeat, var(--modal);
+  background-attachment: fixed;
+}
+/* A transform breaks the pinned pictures, so a card keeps its edge and its shadow under the pointer but doesn't rise. */
+html[data-theme="exposure"][data-theme] body .content *:hover { transform: none; }
+/* The light goes over the pane's side without a line or a strip of grain in it. */
+html[data-theme="exposure"] .shell::before { content: none; }
+html[data-theme="exposure"][data-theme] body .content { border-right-color: transparent; }
+/* The second kind of button and the headings of tables are warm paper in every accent. */
+html[data-theme="exposure"] :is(#paper, .gh-btn, .mcp-store, .brochure-btn, .engine-link, .help-link, .sums-close, .lin-pkg:not(.main), .corpus-dl.secondary, .connection-action) {
+  --text: #17120D; --text2: #17120D; --muted: #3A2F22; --cut-face: #C2B397; --cut-hover: #D3C6AD; --fill: #C2B397; color: #17120D; text-shadow: none; }
+html[data-theme="exposure"] :is(#paper, .spec-table, .engine-doc table) th { --sel-fill: linear-gradient(#C2B397 0 0); --fill: #C2B397; color: #17120D; text-shadow: none; }
+/* Menus and dialogs lie on top and show less of it. */
+html[data-theme="exposure"][data-theme] :is(.lang-menu, .acc-pop, .tb-more-menu, .topbar .tgrp.open, .accent-bar .pill, .sums) {
+  background: linear-gradient(color-mix(in srgb, var(--modal) 78%, transparent) 0 0), var(--ex-page, none) var(--ex-at) 0 / var(--ex-size) no-repeat, var(--modal);
+}
+
+/* ---- The film along the bars ---- */
+/* It takes the place of the bars' grain, and --ex-free leaves it only where nothing is to read or to click. */
+html[data-theme="exposure"] .topbar::before,
+html[data-theme="exposure"] .statusbar::after {
+  background: var(--ex-film, none) center / auto 100% repeat-x;
+  -webkit-mask: var(--ex-free, linear-gradient(transparent 0 0)); mask: var(--ex-free, linear-gradient(transparent 0 0));
+}
+/* The text at the right of the bar stands clear of the light, and so does the corner's grip. */
+html[data-theme="exposure"] .statusbar { padding-right: 32px; }
+html[data-theme="exposure"] .statusbar::before { right: 20px; }
+html[data-theme="exposure"] .statusbar .right { opacity: 1; }
+
+@media (max-width: 765px) {
+  /* A phone has less of everything, and nothing that is costly to scroll. */
+  html[data-theme="exposure"] {
+    /* The part with the tape and the strip, not the picture's dark corner. */
+    --ex-size: max(1300px, 180vh) auto; --ex-at: -19vh;
+    --ex-beam: linear-gradient(transparent 0 0);
+    --ex-light:
+      linear-gradient(to left, #FFF 0, rgb(255 222 130 / 80%) 1px, rgb(255 140 30 / 52%) 2.5px, rgb(196 54 6 / 28%) 4px, transparent 7px),
+      radial-gradient(ellipse 22px 30vh at 100% 40vh, var(--ex-heat));
+  }
+  /* The frame around the page is its own film here, so no box shows around it. */
+  html[data-theme="exposure"][data-theme] body .shell {
+    background: var(--ex-light), var(--ex-page, none) var(--ex-at) 0 / var(--ex-size) no-repeat, var(--bg);
+    background-attachment: fixed;
+  }
+  html[data-theme="exposure"] .statusbar { padding-right: 16px; }
+}
+@media (forced-colors: active) {
+  html[data-theme="exposure"] :is(.topbar::before, .statusbar::after) { background: none; }
+}

@@ -172,7 +172,7 @@
 
   var ink = 'html[data-yellow-outline] ', style = document.createElement('style');
   style.textContent = '[data-marker]{position:relative;isolation:isolate}' +
-    '[data-marker]::before{content:"";position:absolute;inset:0 var(--marker-room);z-index:-1;pointer-events:none;background:var(--accent);' +
+    '[data-marker]::before{content:"";position:absolute;inset:0 var(--marker-room);z-index:-1;pointer-events:none;background:var(--marker-ink,var(--accent));' +
     '-webkit-mask:var(--marker-stroke) 0 0/100% 100% no-repeat;mask:var(--marker-stroke) 0 0/100% 100% no-repeat}' +
     /* KillerMCP's name: the stroke goes under the "Killer" before it. */
     /* The MCP page gives it no height, so the stroke would have none. The margins keep its row as high as it was. */
@@ -312,7 +312,7 @@
     svg('path', { 'class': 'cut-ink', d: stroke(stop - start, low - high, said, 0, start, high, 0,
       ends(low - high, [edge[1][1] + KEEP - high, edge[2][1] + KEEP - high, 0, 0], (b.left - t.left) / k - start, stop - (b.right - t.left) / k)) }, art);
     tab.appendChild(made);
-    tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
+    tab.style.setProperty('--cut-name', look.getPropertyValue('--marker-words').trim() || nameOn(getComputedStyle(art.lastChild).fill));
 
     /* The tab throws the page's own shadow. It is left out where the page lies, so no shadow falls between the two. */
     row.shade.hidden = !shadow;
@@ -385,7 +385,7 @@
     var before = (b.left - t.left) / k - (rtl ? w - far : near), after = (rtl ? w - near : far) - (b.right - t.left) / k;
     svg('path', { 'class': 'cut-ink', d: stroke(far - near, low - high, said, 0, rtl ? w - far : near, high, 0, ends(low - high, lean, before, after)) }, art);
     tab.appendChild(made);
-    tab.style.setProperty('--cut-name', nameOn(getComputedStyle(art.lastChild).fill));
+    tab.style.setProperty('--cut-name', look.getPropertyValue('--marker-words').trim() || nameOn(getComputedStyle(art.lastChild).fill));
   }
 
   function rowsAgain() {
@@ -423,7 +423,7 @@
     /* Its paper is in landing-paper.css, because the grain's picture is found from the folder of the styles. */
     '.cut-paper{position:absolute;left:-12px;top:-12px}' +
     '.cut svg{position:absolute;left:0;top:0;overflow:visible}' +
-    '.cut-line{fill:none;stroke-width:1}.cut-lit{stroke:var(--lit)}.cut-dim{stroke:var(--dim)}.cut-ink{fill:var(--accent)}' +
+    '.cut-line{fill:none;stroke-width:1}.cut-lit{stroke:var(--lit)}.cut-dim{stroke:var(--dim)}.cut-ink{fill:var(--marker-ink,var(--accent))}' +
     '.cut-page.cut-l{border-top-left-radius:0!important}.cut-page.cut-r{border-top-right-radius:0!important}' +
     '.cut-host{isolation:isolate}.cut-shade{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.cut-shade[hidden]{display:none}' +
     '.cut-shade svg{display:block}.cut-cast{position:absolute;overflow:hidden}';

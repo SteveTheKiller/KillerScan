@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -207,6 +207,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <link rel="stylesheet" href="sums.css?v=11">
 <link rel="stylesheet" href="killersetup.css?v=4">
 <link rel="stylesheet" href="landing-paper.css?v=3">
+<link rel="stylesheet" href="landing-exposure.css?v=1">
 </head>
 <body class="kp-tabbed" data-tabs="home">
 
@@ -239,6 +240,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
 <button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
 <button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
+<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>
@@ -434,7 +436,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_oui_t">Vendor database</h3><p data-i18n="f_oui_d">The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Update from the latest registries in App Settings (Ctrl+,) to download a newer list; an older local copy never replaces a larger bundle.</p></div>
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">Vendor identification and device classification run on your own PC. Updates and other network features make external connections. Speed tests transfer generated data through speed.killerscan.net. <a href="technical.html#privacy">See what connects and what is sent.</a></p></div>
 <div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">On Windows, run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Fourteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE and Trash Polka (49 looks in all), plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Fifteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE, Trash Polka and Exposure (57 looks in all), plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
 </div>
 </div>
 </div>
@@ -486,16 +488,16 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="egg-toast" id="eggToast"></div>
 
 <script src="landing-tabs.js?v=9"></script><script src="landing-tab-pick.js?v=2"></script>
-<script src="ks-i18n.js?v=20261224-grain"></script>
-<script src="ks-i18n-fill.js?v=2"></script>
-<script src="ks-i18n-ar.js?v=7"></script>
-<script src="ks-i18n-he.js?v=7"></script>
-<script src="ks-i18n-fa.js?v=7"></script>
-<script src="ks-i18n-ur.js?v=7"></script>
-<script src="ks-i18n-hi.js?v=6"></script>
-<script src="ks-i18n-id.js?v=6"></script>
-<script src="ks-i18n-nl.js?v=1"></script>
-<script src="ks-i18n-th.js?v=1"></script>
+<script src="ks-i18n.js?v=20261229"></script>
+<script src="ks-i18n-fill.js?v=3"></script>
+<script src="ks-i18n-ar.js?v=10"></script>
+<script src="ks-i18n-he.js?v=10"></script>
+<script src="ks-i18n-fa.js?v=10"></script>
+<script src="ks-i18n-ur.js?v=10"></script>
+<script src="ks-i18n-hi.js?v=9"></script>
+<script src="ks-i18n-id.js?v=9"></script>
+<script src="ks-i18n-nl.js?v=2"></script>
+<script src="ks-i18n-th.js?v=2"></script>
 <script src="ks-i18n-topology.js?v=1"></script>
 <script src="ks-i18n-downloads.js?v=2"></script>
 <script src="ks-i18n-linux.js?v=6"></script>
@@ -504,8 +506,8 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <script src="ks-i18n-210.js?v=1"></script>
 <script src="ks-i18n-210-users.js?v=1"></script>
 <script src="killersetup.js?v=3" data-app="KillerScan"></script>
-<script src="trash-polka.js?v=3"></script>
-<script src="ks.js?v=20261231"></script>
+<script src="trash-polka.js?v=3"></script><script src="landing-exposure.js?v=1"></script>
+<script src="ks.js?v=20261232"></script>
 <script src="sums.js?v=1"></script>
 <script>
 (function () {
