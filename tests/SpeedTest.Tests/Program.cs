@@ -684,7 +684,7 @@ internal static class Program
                 var themes = typeof(KillerScan.Services.ThemeManager);
                 const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
                 object se98Accent = themes.GetMethod("AccentFor", hidden | System.Reflection.BindingFlags.Public)!.Invoke(null, new object[] { KillerScan.Services.Theme.SE98 })!;
-                var se98Dictionary = (ResourceDictionary)themes.GetMethod("CreateDictionary", hidden)!.Invoke(null, new[] { KillerScan.Services.Theme.SE98, se98Accent })!;
+                var se98Dictionary = (ResourceDictionary)themes.GetMethod("CreateDictionary", hidden, null, new[] { typeof(KillerScan.Services.Theme), typeof(KillerScan.Services.Accent) }, null)!.Invoke(null, new[] { KillerScan.Services.Theme.SE98, se98Accent })!;
                 app.Resources.MergedDictionaries.Add(se98Dictionary);
                 var previousThemeValues = new Dictionary<object, object>();
                 var directThemeKeys = new HashSet<object>(app.Resources.Keys.Cast<object>());
