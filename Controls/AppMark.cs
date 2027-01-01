@@ -83,7 +83,9 @@ namespace KillerScan.Controls
     public sealed class AppMark : Panel
     {
         // The looks of the piece. Everything that is likely to be tuned is here.
-        private static readonly Color First = Color.FromRgb(0xF0, 0xF0, 0xF0), Last = Color.FromRgb(0xC8, 0xC8, 0xC8);
+        private static readonly Color First = Color.FromRgb(0xF0, 0xF0, 0xF0), Last = Color.FromRgb(0xA0, 0xA0, 0xA0);
+        /// <summary>How far down the border and the icon's white stay even before they fade: to the middle.</summary>
+        private const double EvenTo = 0.5;
         private static readonly Color Black = Color.FromRgb(0x08, 0x08, 0x08), Gray = Color.FromRgb(0x30, 0x30, 0x30), Red = Color.FromRgb(0xD7, 0x1C, 0x1C);
         /// <summary>The shadow in black: right, down, how soft as a standard deviation, and how strong on a dark and on a light theme.</summary>
         private const double ShadowX = 0.9, ShadowY = 1.1, ShadowSoft = 1.0, ShadowOnDark = 0.75, ShadowOnLight = 0.42;
@@ -92,6 +94,13 @@ namespace KillerScan.Controls
 
         /// <summary>The app's own artwork, or null for a name in letters.</summary>
         internal static KillerWordmark? Art { get; set; }
+
+        /// <summary>Another app's artwork for this one mark. Null is the app's own, <see cref="Art"/>.</summary>
+        private static readonly DependencyProperty MarkProperty = DependencyProperty.Register("Mark", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        internal KillerWordmark? Mark { get => GetValue(MarkProperty) as KillerWordmark ?? Art; set => SetValue(MarkProperty, value); }
+
+        /// <summary>What a screen reader calls this one mark. Null is the app's own name.</summary>
+        public string? Called { get; set; }
 
         public static readonly DependencyProperty ShowsProperty = DependencyProperty.Register(
             nameof(Shows), typeof(AppMarkPart), typeof(AppMark), new PropertyMetadata(AppMarkPart.Whole, Again));
@@ -130,7 +139,7 @@ namespace KillerScan.Controls
         }
 
         /// <summary>Whether the icon and the name are one piece here, which the theme and the app's artwork decide.</summary>
-        public bool HasPiece => Art is not null && GetValue(PaperProperty) is true;
+        public bool HasPiece => Mark is not null && GetValue(PaperProperty) is true;
 
         /// <summary>The scale at which the icon alone fills a square of this size, with its shadow.</summary>
         internal static double IconScale(double side) => Art is { } art ? side / (Math.Max(art.Icon.Width, art.Icon.Height) + 2 * Reach) : 1;
@@ -157,7 +166,7 @@ namespace KillerScan.Controls
                 child.Measure(room);
                 (wide, high) = (Math.Max(wide, child.DesiredSize.Width), Math.Max(high, child.DesiredSize.Height));
             }
-            if (!piece || Art is not { } art) return new Size(wide, high);
+            if (!piece || Mark is not { } art) return new Size(wide, high);
             Size body = Body(art);
             _piece.Measure(body);
             (wide, high) = (body.Width, body.Height);
@@ -174,7 +183,7 @@ namespace KillerScan.Controls
 
         protected override Size ArrangeOverride(Size size)
         {
-            if (!HasPiece || Art is not { } art)
+            if (!HasPiece || Mark is not { } art)
             {
                 foreach (var child in Own().Where(GetPlain)) child.Arrange(new Rect(0, 0, size.Width, size.Height));
                 return size;
@@ -225,7 +234,7 @@ namespace KillerScan.Controls
             private bool Speaks => ((AppMark)Owner).HasPiece;
             protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Text;
             protected override string GetClassNameCore() => nameof(AppMark);
-            protected override string GetNameCore() => Speaks ? KillerScan.Services.AppInfo.DisplayName : "";
+            protected override string GetNameCore() => Speaks ? ((AppMark)Owner).Called ?? KillerScan.Services.AppInfo.DisplayName : "";
             protected override bool IsControlElementCore() => Speaks;
             protected override bool IsContentElementCore() => Speaks;
         }
@@ -233,7 +242,7 @@ namespace KillerScan.Controls
         private sealed class NamePeer(AppMark mark) : Avalonia.Automation.Peers.ControlAutomationPeer(mark)
         {
             protected override Avalonia.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() => Avalonia.Automation.Peers.AutomationControlType.Text;
-            protected override string? GetNameCore() => mark.HasPiece ? KillerScan.Services.AppInfo.DisplayName : "";
+            protected override string? GetNameCore() => mark.HasPiece ? mark.Called ?? KillerScan.Services.AppInfo.DisplayName : "";
             protected override bool IsControlElementCore() => mark.HasPiece;
             protected override bool IsContentElementCore() => mark.HasPiece;
         }
@@ -241,19 +250,11 @@ namespace KillerScan.Controls
 
         // ---- the piece ----
 
-        private static KillerWordmark? _known;
-        private static Dictionary<string, Geometry> _shapes = new();
-        private static Dictionary<(AppMarkPart, double), BitmapSource> _shadows = new();
-
-        private static void Renew()
-        {
-            if (ReferenceEquals(_known, Art)) return;
-            (_known, _shapes, _shadows) = (Art, new(), new());
-        }
+        private static readonly Dictionary<string, Geometry> _shapes = new();
+        private static readonly Dictionary<(KillerWordmark, AppMarkPart, double), BitmapSource> _shadows = new();
 
         private static Geometry Shape(string path)
         {
-            Renew();
             if (_shapes.TryGetValue(path, out var made)) return made;
             Geometry shape = Geometry.Parse(path);
 #if NET48 || WINDOWS
@@ -269,12 +270,10 @@ namespace KillerScan.Controls
         // How wide or high the shadow's picture is for a border of this size, in units.
         private static int Room(double side) => (int)Math.Ceiling(side + 2 * Reach);
 
-        /// <summary>The border's shadow, drawn once for each strength and then kept.</summary>
-        internal static BitmapSource? ShadowFor(AppMarkPart part, double strength)
+        /// <summary>The border's shadow, drawn once for each artwork and strength and then kept.</summary>
+        internal static BitmapSource ShadowFor(KillerWordmark art, AppMarkPart part, double strength)
         {
-            if (Art is not { } art) return null;
-            Renew();
-            if (_shadows.TryGetValue((part, strength), out var made)) return made;
+            if (_shadows.TryGetValue((art, part, strength), out var made)) return made;
             var border = Border(art, part);
             int wide = Room(border.Width) * Fine, high = Room(border.Height) * Fine;
             var visual = new DrawingVisual();
@@ -299,7 +298,7 @@ namespace KillerScan.Controls
 #if NET48 || WINDOWS
             picture.Freeze();
 #endif
-            return _shadows[(part, strength)] = picture;
+            return _shadows[(art, part, strength)] = picture;
         }
 
         // One pass of a bell curve, along the rows with a step of 1 and down the columns with a step of one row.
@@ -331,7 +330,7 @@ namespace KillerScan.Controls
                 StartPoint = new Avalonia.RelativePoint(0, top, Avalonia.RelativeUnit.Absolute), EndPoint = new Avalonia.RelativePoint(0, foot, Avalonia.RelativeUnit.Absolute),
 #endif
             };
-            fade.GradientStops.Add(new GradientStop(First, 0));
+            fade.GradientStops.Add(new GradientStop(First, EvenTo));
             fade.GradientStops.Add(new GradientStop(Last, 1));
             return fade;
         }
@@ -348,7 +347,7 @@ namespace KillerScan.Controls
 
             protected override void OnRender(DrawingContext dc)
             {
-                if (!_mark.HasPiece || Art is not { } art) return;
+                if (!_mark.HasPiece || _mark.Mark is not { } art) return;
                 var border = Border(art, _mark.Shows);
                 double scale = _mark.Scale, back = 1, shift = 0;
 #if NET48 || WINDOWS
@@ -358,8 +357,8 @@ namespace KillerScan.Controls
 #endif
                 dc.PushTransform(new MatrixTransform(new Matrix(back * scale, 0, 0, scale, shift - back * border.X * scale, -border.Y * scale)));
                 bool light = _mark.GetValue(InkProperty) is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
-                if (ShadowFor(_mark.Shows, light ? ShadowOnLight : ShadowOnDark) is { } shadow)
-                    dc.DrawImage(shadow, new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
+                dc.DrawImage(ShadowFor(art, _mark.Shows, light ? ShadowOnLight : ShadowOnDark),
+new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
                 dc.DrawGeometry(Fade(border.StartY, border.EndY), null, Shape(border.Path));
                 foreach (var part in art.Parts)
                 {
