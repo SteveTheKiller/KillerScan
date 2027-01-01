@@ -45,6 +45,9 @@ namespace KillerScan.Shell
             // height is only known once it is laid out.
             _workspaceToolbar.SizeChanged += (_, e) => { if (e.HeightChanged) SizeTitleBar(); };
             TitleTools.SizeChanged += (_, _) => QueueTitleTabs();
+            // Keep Alive's address box ends before the window's buttons. TitleBarParts is measured in its own units, so it
+            // changes with the app size as well as with the window.
+            foreach (var part in new FrameworkElement[] { TitleBarParts, TitleMark, CaptionButtons }) part.SizeChanged += (_, _) => FitToolbarViews();
         }
 
         /// <summary>

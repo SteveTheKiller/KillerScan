@@ -269,14 +269,9 @@ namespace KillerScan.Shell
         internal void SetHistoryFilter(string filter)
         {
             _historyFilter = filter;
-            var buttons = new[] { HistoryFilterAll, HistoryFilterScans, HistoryFilterTests };
-            bool fromKeyboard = buttons.Any(button => button.IsKeyboardFocused && !button.IsMouseOver);
-            // The one in use can't be clicked, which is also what paints it in the accent.
-            foreach (var button in buttons) button.IsEnabled = !Equals(button.Tag, filter);
+            foreach (var button in new[] { HistoryFilterAll, HistoryFilterScans, HistoryFilterTests }) button.IsChecked = Equals(button.Tag, filter);
             RefreshHistoryList();
             if (_workspaceView == "history") ShowHistoryEntry();
-            // A button that can't be clicked loses the focus, and Tab would start over from the window.
-            if (fromKeyboard) HistoryList.Focus();
         }
 
         private readonly System.Windows.Threading.DispatcherTimer _historyWatch = new() { Interval = TimeSpan.FromSeconds(5) };

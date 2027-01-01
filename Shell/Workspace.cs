@@ -378,6 +378,13 @@ namespace KillerScan.Shell
         {
             NetworkFooterAdapter.Visibility = adapter ? Visibility.Visible : Visibility.Collapsed;
             NetworkFooterSpeed.Visibility = speed ? Visibility.Visible : Visibility.Collapsed;
+            // Asked twice for the same room, the cell answers with its last width, whatever changed inside it since. So
+            // everything from the texts up to the cell measures again.
+            for (FrameworkElement? part = NetworkFooterAdapter; part != null; part = part.Parent as FrameworkElement)
+            {
+                part.InvalidateMeasure();
+                if (part == VersionCell) break;
+            }
             VersionCell.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             return VersionCell.DesiredSize.Width;
         }

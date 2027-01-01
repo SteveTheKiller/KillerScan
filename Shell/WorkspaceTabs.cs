@@ -553,14 +553,14 @@ namespace KillerScan.Shell
         /// width the last fit left it made every squeeze compound on the one before.
         /// </summary>
         private readonly Dictionary<string, FrameworkElement> _viewToolbarTargets = [];
-        private const double TargetPreferredWidth = 220;
+        private const double TargetPreferredWidth = 280;
         private const double TargetFloor = 40;
 
         /// <summary>
-        /// Gives a view's address box whatever the bar has left, between its floor and its
-        /// preferred width. The view buttons used to share this bar; the tabs took them off it,
-        /// so the box only has the view's own controls to fit beside. The scan bar also fits its
-        /// filter box, so it finishes that itself.
+        /// Gives a view's address box whatever the title bar has left, between its floor and its
+        /// preferred width. The bar itself is only as wide as what is in it, so the room goes from its
+        /// left edge to the window's buttons. Tabs in the title bar need no room here: they have left it
+        /// for their own row long before. The scan bar also fits its filter box, so it finishes that itself.
         /// </summary>
         private void FitToolbarViews()
         {
@@ -571,9 +571,17 @@ namespace KillerScan.Shell
             var unbounded = new Size(double.PositiveInfinity, double.PositiveInfinity);
             toolbar.InvalidateMeasure();
             toolbar.Measure(unbounded);
-            double others = toolbar.DesiredSize.Width + toolbar.Margin.Left + toolbar.Margin.Right
-                - (double.IsNaN(target.Width) ? target.DesiredSize.Width : target.Width);
-            target.Width = Math.Max(TargetFloor, Math.Min(TargetPreferredWidth, _workspaceToolbar.ActualWidth - others));
+            double room = CaptionButtons.TranslatePoint(new Point(0, 0), _workspaceToolbar).X - TitleTabGap - (toolbar.DesiredSize.Width - target.Width);
+            // An enlarged app in a small window: the app's name makes room first, and its icon stays.
+            if (_scanWorkspace is { TitleNameRoom: { } titleName, GiveTitleNameRoom: { } give })
+            {
+                var (width, given) = titleName();
+                room -= given;
+                bool away = room < TargetFloor;
+                if (away) room += width;
+                give(away);
+            }
+            target.Width = Math.Max(TargetFloor, Math.Min(TargetPreferredWidth, room));
         }
 
         private void NewTerminalView()

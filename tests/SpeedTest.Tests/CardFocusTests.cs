@@ -61,7 +61,7 @@ internal static class CardFocusTests
         var list = (ListBox)window.FindName("HistoryList");
         list.SelectedItem = list.Items.OfType<KillerScan.Services.ScanHistoryEntry>().First(entry => !entry.IsSpeedTest);
         RealAppHost.Pump(800);
-        AppDoors.Click(AppDoors.Descendants(window).OfType<Button>().First(button => button.Name == "HistoryAllViewButton"));
+        AppDoors.Key(window, Key.H, ModifierKeys.Control | ModifierKeys.Shift);
         RealAppHost.Pump(400);
         Look("history", "HistoryAllGrid");
 

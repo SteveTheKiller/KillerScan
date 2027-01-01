@@ -29,6 +29,7 @@ namespace KillerScan.Shell
                 _watchWorkspace.DiagnoseRequested += address => ShowDeviceDetails(address);
                 var bar = _watchWorkspace.DetachToolbar();
                 bar.Margin = new Thickness(8, 0, 0, 0);
+                _viewToolbarTargets["watch"] = _watchWorkspace.Targets;
                 RegisterViewToolbar("watch", bar);
                 DressScanBarButtons();
                 // Start the first demo visit automatically; later visits preserve its samples.

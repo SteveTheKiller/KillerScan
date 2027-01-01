@@ -95,8 +95,8 @@ namespace KillerScan.Controls
             HistoryAllGrid.Visibility = _showAll && !speed ? Visibility.Visible : Visibility.Collapsed;
             HistoryChangesViewButton.Visibility = HistoryAllViewButton.Visibility = speed ? Visibility.Collapsed : Visibility.Visible;
             // The active side is marked by foreground alone, as in the shortcuts overlay.
-            HistoryChangesViewButton.IsEnabled = _showAll;
-            HistoryAllViewButton.IsEnabled = !_showAll;
+            HistoryChangesViewButton.IsChecked = !_showAll;
+            HistoryAllViewButton.IsChecked = _showAll;
         }
 
         public void RefreshLocale()

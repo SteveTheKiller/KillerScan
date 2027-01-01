@@ -7,14 +7,6 @@
              Background="{DynamicResource ScanContentPaneBrush}" UseLayoutRounding="True"
              controls:ThemeMotif.Part="Window" controls:ThemeMotif.BaseBrush="ScanContentPaneBrush">
     <UserControl.Resources>
-        <Style x:Key="HistoryViewButton" TargetType="Button" BasedOn="{StaticResource ViewTabButton}">
-            <Style.Triggers>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                    <Setter Property="Opacity" Value="1"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
         <Style x:Key="HistoryGrid" TargetType="DataGrid">
             <Setter Property="Template" Value="{StaticResource ScanDataGridTemplate}"/>
             <Setter Property="AutoGenerateColumns" Value="False"/>
@@ -68,10 +60,10 @@
                                    TextWrapping="Wrap" VerticalAlignment="Center"/>
                     </WrapPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button x:Name="HistoryChangesViewButton" Style="{StaticResource HistoryViewButton}"
+                        <RadioButton x:Name="HistoryChangesViewButton" Style="{StaticResource ViewTabChoice}"
                                 Content="{DynamicResource Str_History_ViewChanges}"
                                 Margin="0,0,12,0" ToolTip="Ctrl+Shift+H" Click="HistoryChangesView_Click"/>
-                        <Button x:Name="HistoryAllViewButton" Style="{StaticResource HistoryViewButton}"
+                        <RadioButton x:Name="HistoryAllViewButton" Style="{StaticResource ViewTabChoice}"
                                 Content="{DynamicResource Str_History_ViewAll}"
                                 ToolTip="Ctrl+Shift+H" Click="HistoryAllView_Click"/>
                     </StackPanel>

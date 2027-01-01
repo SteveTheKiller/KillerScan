@@ -77,13 +77,13 @@ internal static class SpeedHistoryUiTests
             }
 
             // The switch over the list.
-            Button Filter(string name) => (Button)window.FindName("HistoryFilter" + name);
+            RadioButton Filter(string name) => (RadioButton)window.FindName("HistoryFilter" + name);
             foreach (var (name, scans, tests) in new[] { ("Scans", 5, 0), ("Tests", 0, 3), ("All", 5, 3) })
             {
                 Filter(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Pump(200);
-                Require(Rows().Count(row => !row.IsSpeedTest) == scans && Rows().Count(row => row.IsSpeedTest) == tests && !Filter(name).IsEnabled
-                    && new[] { "All", "Scans", "Tests" }.Count(other => Filter(other).IsEnabled) == 2, "The switch shows " + name + ".");
+                Require(Rows().Count(row => !row.IsSpeedTest) == scans && Rows().Count(row => row.IsSpeedTest) == tests && Filter(name).IsChecked == true
+                    && new[] { "All", "Scans", "Tests" }.Count(other => Filter(other).IsChecked == true) == 1, "The switch shows " + name + ".");
             }
 
             // The page.
@@ -126,10 +126,10 @@ internal static class SpeedHistoryUiTests
             var wrong = new List<string>();
             void Expect(bool ok, string what) { if (!ok) wrong.Add(what); }
 
-            // The switch from the keyboard: the button that was pressed can't keep the focus, so the list it filtered gets it.
+            // The switch from the keyboard: the one that was picked keeps the focus.
             AppDoors.Focus(Filter("Scans"));
-            AppDoors.Click(Filter("Scans"));
-            Expect(!Filter("Scans").IsEnabled && list.IsKeyboardFocusWithin, "After a choice from the keyboard the list has the focus, not " + System.Windows.Input.Keyboard.FocusedElement + ".");
+            SetFilter("Scans");
+            Expect(Filter("Scans").IsChecked == true && Filter("Scans").IsKeyboardFocused, "After a choice from the keyboard the picked one has the focus, not " + System.Windows.Input.Keyboard.FocusedElement + ".");
             SetFilter("All");
             void SetFilter(string name) { Filter(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Pump(200); }
 

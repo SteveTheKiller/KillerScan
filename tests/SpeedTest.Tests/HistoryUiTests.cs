@@ -320,8 +320,8 @@ internal static partial class HistoryUiTests
             // The stroke itself is drawn once a window is on screen, which this one never is.
             Require(new[] { "HistoryCurrentTimestamp", "HistoryPreviousTimestamp" }.Select(name => (TextBlock)history.FindName(name)).All(date =>
                 Equals(date.Foreground, app.FindResource("PrimaryBrush")) && KillerFamily.Theming.Marker.GetEnabled(date)), theme + ": both dates use the current accent and have a marker stroke.");
-            Require(Equals(((Button)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")) &&
-                ((Button)history.FindName("HistoryChangesViewButton")).Opacity == 1, theme + ": selected view is fully visible in the accent.");
+            Require(Equals(((RadioButton)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")) &&
+                ((RadioButton)history.FindName("HistoryChangesViewButton")).Opacity == 1, theme + ": selected view is fully visible in the accent.");
         }
         Theme("Black");
         foreach (string accent in Enum.GetNames(accentType))
@@ -329,7 +329,7 @@ internal static partial class HistoryUiTests
             themeManager.GetMethod("LoadDict", Static)!.Invoke(null, new[] { Enum.Parse(themeType, "Black"), Enum.Parse(accentType, accent) });
             Render(root, 1200, 780);
             Require(Equals(((TextBlock)history.FindName("HistoryCurrentTimestamp")).Foreground, app.FindResource("PrimaryBrush")) &&
-                Equals(((Button)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")),
+                Equals(((RadioButton)history.FindName("HistoryChangesViewButton")).Foreground, app.FindResource("PrimaryBrush")),
                 accent + ": timestamps and selected view follow an accent change.");
         }
         Theme("Black");
@@ -348,7 +348,7 @@ internal static partial class HistoryUiTests
                 ("all", "Str_History_ViewAll", "HistoryAllViewButton", "All Devices") })
             {
                 string label = (string)app.FindResource(view.Item2);
-                var button = (Button)history.FindName(view.Item3);
+                var button = (RadioButton)history.FindName(view.Item3);
                 var choice = (Button)CardMenuTestHelpers.Actions(menu)[view.Item1];
                 Require(Equals(button.Content, label) && Equals(choice.Tag, label), locale + ": view buttons and card tiles share the localized label: " + button.Content + " / " + choice.Tag + " / " + label);
                 Require(!label.Any(char.IsUpper) || label.Any(char.IsLower), locale + ": cased view labels use normal capitalization.");
@@ -510,7 +510,7 @@ internal static partial class HistoryUiTests
         var surface = (Grid)window.FindName("TerminalLayout");
         var frame = (Border)window.FindName("DevicesPane");
         var summary = (TextBlock)history.FindName("HistorySummary");
-        var toggle = (Button)history.FindName("HistoryAllViewButton");
+        var toggle = (RadioButton)history.FindName("HistoryAllViewButton");
         var identity = (FrameworkElement)history.FindName("HistoryIdentity");
         var supplemental = (FrameworkElement)Field(window, "_workspaceSummary")!;
         Rect Bounds(FrameworkElement element) => new Rect(element.TranslatePoint(new Point(), root), element.RenderSize);

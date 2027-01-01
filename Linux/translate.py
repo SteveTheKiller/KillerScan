@@ -12,7 +12,7 @@ CONTROLS={'WordmarkFont','WordmarkAccentFont','BrandSansFont','PrimaryButton','O
  'PickerPlaceRow','PickerRow','PickerName','PickerMeta','PickerViewBtn','PickerColBtn','RowTemplate','IconTemplate','DetailsTemplate','PanelStack','PanelListCols','PanelIconGrid','DarkDataGridRow','DarkDataGridCell',
  'RailButton','SmallGlyphButton','ChromeButton','ChromeCloseButton','SurfaceButton','SurfaceToggle','MenuGlyph','MenuIcon','CardMenu','CardSlot','CardLabel','CardCaptionWidth','CardQuickButton','CardSwatch','CardSegment','CardToggle','OverlayCloseButton',
  'ToolbarButton','CheckBox','RadioButton','ThemeRadio','ThemeCheck','LanguageRow','AccentDot','PanelMenuItem','DialogCard','Card','DangerRed','WarningAmber','InfoBlue'}
-APP={'PaneBevelOverlay','ThemedDataGridColumnHeader','ViewTabButton'}
+APP={'PaneBevelOverlay','ThemedDataGridColumnHeader','ViewTabButton','ViewTabChoice'}
 def rows_are(body,table,row):
     """Says what a table's rows are in the cell templates written inside it, so their bindings are compiled."""
     at=body.index('x:Name="%s"'%table); end=body.index('</c:SharedDataGrid>',at); w.hand['typed table']+=1

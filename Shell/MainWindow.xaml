@@ -395,22 +395,11 @@
                     <!-- What History lists: everything, only the scans or only the speed tests. Plain words like Changes and
                          All Devices, the one in use in the accent (History.cs). -->
                     <WrapPanel x:Name="HistoryFilter" Margin="23,0,5,8">
-                        <WrapPanel.Resources>
-                            <Style x:Key="HistoryFilterButton" TargetType="Button" BasedOn="{StaticResource ViewTabButton}">
-                                <Setter Property="FontSize" Value="12"/>
-                                <Style.Triggers>
-                                    <Trigger Property="IsEnabled" Value="False">
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                        <Setter Property="Opacity" Value="1"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </WrapPanel.Resources>
-                        <Button x:Name="HistoryFilterAll" Tag="all" Style="{StaticResource HistoryFilterButton}" Margin="0,0,12,0"
-                                Content="{DynamicResource Str_History_FilterAll}" IsEnabled="False" Click="HistoryFilter_Click"/>
-                        <Button x:Name="HistoryFilterScans" Tag="scans" Style="{StaticResource HistoryFilterButton}" Margin="0,0,12,0"
+                        <RadioButton x:Name="HistoryFilterAll" Tag="all" Style="{StaticResource ViewTabChoice}" FontSize="12" Margin="0,0,12,0"
+                                Content="{DynamicResource Str_History_FilterAll}" IsChecked="True" Click="HistoryFilter_Click"/>
+                        <RadioButton x:Name="HistoryFilterScans" Tag="scans" Style="{StaticResource ViewTabChoice}" FontSize="12" Margin="0,0,12,0"
                                 Content="{DynamicResource Str_History_FilterScans}" Click="HistoryFilter_Click"/>
-                        <Button x:Name="HistoryFilterTests" Tag="tests" Style="{StaticResource HistoryFilterButton}"
+                        <RadioButton x:Name="HistoryFilterTests" Tag="tests" Style="{StaticResource ViewTabChoice}" FontSize="12"
                                 Content="{DynamicResource Str_History_FilterTests}" Click="HistoryFilter_Click"/>
                     </WrapPanel>
                 </StackPanel>
