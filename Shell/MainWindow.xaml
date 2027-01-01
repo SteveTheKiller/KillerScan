@@ -811,7 +811,8 @@
                             MouseLeftButtonUp="NetworkFooter_Click"
                             ToolTip="{DynamicResource Str_TT_FooterNetwork}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <kfc:CutIcon Size="20" Margin="0,-2,5,-2" VerticalAlignment="Center">
+                            <!-- The footer's own icons are 16 high in the 20 px box. Workspace.cs names the one to show. -->
+                            <kfc:CutIcon x:Name="NetworkFooterPicture" Size="20" Margin="0,-2,5,-2" VerticalAlignment="Center">
                                 <a11y:Glyph x:Name="NetworkFooterIcon" FontSize="13" FontFamily="Segoe MDL2 Assets"
                                            Foreground="{DynamicResource MutedTextBrush}" Margin="0,2" VerticalAlignment="Center"/>
                             </kfc:CutIcon>

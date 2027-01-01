@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using KillerScan.Controls;
 using KillerScan.Models;
@@ -203,6 +204,8 @@ namespace KillerScan.Shell
                     { Source = _scanWorkspace.FindName("FooterNetSpeed") });
                 NetworkFooterIcon.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Text")
                     { Source = _scanWorkspace.FindName("InterfaceIcon") });
+                NetworkFooterPicture.SetBinding(KillerFamily.Controls.CutIcon.IconProperty, new System.Windows.Data.Binding("Text")
+                    { Source = _scanWorkspace.FindName("InterfaceIcon"), Converter = new FooterNetworkIcon() });
                 // The portable link widens the corner cell when it appears, and the address changes
                 // width with the network, so the fit is re-run on both rather than once.
                 UpdateScanLight();
@@ -358,6 +361,16 @@ namespace KillerScan.Shell
 
             NetworkFooterAdapter.Visibility = showAdapter ? Visibility.Visible : Visibility.Collapsed;
             NetworkFooterSpeed.Visibility = showSpeed ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>The footer's Killer icon for the glyph that says wired or wireless (ScanWorkspace.InterfaceGlyph).</summary>
+        private sealed class FooterNetworkIcon : IValueConverter
+        {
+            public object? Convert(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+                value as string == Controls.ScanWorkspace.InterfaceGlyph(wireless: true) ? "footer-wifi" : "footer-cable";
+
+            public object ConvertBack(object? value, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
+                throw new NotSupportedException();
         }
 
         /// <summary>The right cell's full width, margins included, with the given parts shown.</summary>

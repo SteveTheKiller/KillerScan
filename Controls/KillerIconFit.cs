@@ -45,7 +45,9 @@ namespace KillerFamily.Controls
         private static Fitted Fit(KillerIconShape shape, int pixels)
         {
             double unit = pixels / KillerIconShapes.Box;
-            double outline = pixels > Largest ? KillerIconShapes.Outline * unit : Math.Max(1, Math.Round(KillerIconShapes.Outline * unit));
+            // The footer's icons stand side by side: their outline is one pixel at 20, and those that fill the field all get the same size.
+            double reach = shape.Footer ? KillerIconShapes.Box / 20 : KillerIconShapes.Outline;
+            double outline = pixels > Largest ? reach * unit : Math.Max(1, Math.Round(reach * unit));
             List<List<double[]>> body = Read(shape.Body), light = Read(shape.Light), over = Read(shape.Over), overLight = Read(shape.OverLight), mark = Read(shape.Mark);
             // What lies over the rest is a picture of its own, and a mark belongs to what it lies on.
             var below = body.Concat(light).Concat(over.Count == 0 ? mark : new()).ToList();
@@ -58,7 +60,7 @@ namespace KillerFamily.Controls
                     // With every detail on whole pixels some pictures would get larger or smaller. Those fit only their longer sides.
                     foreach (double shortest in Details)
                     {
-                        var group = new Group(part, unit, pixels, outline, shortest);
+                        var group = new Group(part, unit, pixels, outline, shortest, shape.Footer);
                         if (!group.Fits() && shortest < Details[Details.Length - 1]) continue;
                         group.Move();
                         break;
@@ -77,25 +79,27 @@ namespace KillerFamily.Controls
         private sealed class Edge { internal double Low, High; internal int At; internal double Middle => (Low + High) / 2; }
 
         /// <summary>The same distance between two edges, wherever it is in the picture.</summary>
-        private sealed class Step { internal double Wanted, Sum; internal bool Part; internal int Times, Pixels; internal int Least => Part || Wanted >= 0.5 ? 1 : 0; }
+        private sealed class Step { internal double Wanted, Sum; internal bool Part; internal int Times, Pixels, Open; internal int Least => Open > 0 ? Open : Part || Wanted >= 0.5 ? 1 : 0; }
 
         private sealed class Group
         {
             private readonly List<List<double[]>> _parts;
             private readonly double _unit, _outline, _shortest;
             private readonly int _pixels;
+            private readonly bool _footer;
             private readonly List<Edge>[] _edges = { new(), new() };
             private readonly List<Step>[] _between = { new(), new() };
             private readonly List<Step> _steps = new();
+            private readonly HashSet<Step> _gaps = new();
             // The first and the last edge of every part, in each direction, and how long it is there.
             private readonly List<(int Axis, int From, int To, double Long)> _spans = new();
             private readonly List<(int A, int B)> _equal = new();
             // The outermost edges in each direction, and how far apart they are.
             private readonly List<(Edge From, Edge To, double Wide)> _whole = new();
 
-            internal Group(List<List<double[]>> parts, double unit, int pixels, double outline, double shortest)
+            internal Group(List<List<double[]>> parts, double unit, int pixels, double outline, double shortest, bool footer)
             {
-                (_parts, _unit, _pixels, _outline, _shortest) = (parts, unit, pixels, outline, shortest);
+                (_parts, _unit, _pixels, _outline, _shortest, _footer) = (parts, unit, pixels, outline, shortest, footer);
                 foreach (int axis in new[] { 0, 1 })
                 {
                     Find(axis);
@@ -169,6 +173,8 @@ namespace KillerFamily.Controls
                     step.Sum += wide;
                     step.Times++;
                     _between[axis].Add(step);
+                    double middle = (edges[i].Middle + edges[i + 1].Middle) / 2;
+                    if (_footer && wide > 2.5 && !_parts.Any(p => p.Min(q => q[axis]) < middle && p.Max(q => q[axis]) > middle)) _gaps.Add(step);
                 }
             }
 
@@ -176,6 +182,8 @@ namespace KillerFamily.Controls
             internal bool Fits()
             {
                 foreach (var step in _steps) step.Wanted = step.Sum / step.Times * _unit;
+                // Between two parts of a footer icon the ground shows, whatever their outlines take of it.
+                if (_footer) foreach (var step in _steps) step.Open = !step.Part && _gaps.Contains(step) ? 2 * (int)_outline + 1 : 0;
                 foreach (var step in _steps) step.Pixels = Math.Max(step.Least, (int)Math.Round(step.Wanted));
                 // A pixel or two more or less in one distance, or in two at once: the best of all those, until none is better.
                 double now = Cost();
@@ -245,6 +253,12 @@ namespace KillerFamily.Controls
                     }
                     if (at > _pixels - 2 * _outline) cost += 50 * (at - _pixels + 2 * _outline);
                 }
+                // What is the same on both sides stays so, or a hand of the clock would push its circle out of shape.
+                if (_footer)
+                    foreach (var edges in _edges)
+                        for (int i = 0; i < edges.Count; i++)
+                            for (int j = i; j < edges.Count; j++)
+                                if (Math.Abs(edges[i].Middle + edges[j].Middle - KillerIconShapes.Box) <= Slack) cost += 30 * Math.Abs(edges[i].At + edges[j].At - _pixels);
                 int Long(int span) => _edges[_spans[span].Axis][_spans[span].To].At - _edges[_spans[span].Axis][_spans[span].From].At;
                 foreach (var (a, b) in _equal) { int off = Long(a) - Long(b); cost += 3 * off * off; }
                 // Every part stays about as large as it is, such as a letter, whose strokes are less than a pixel apart.
@@ -254,8 +268,17 @@ namespace KillerFamily.Controls
                 {
                     double off = to.At - from.At - wide * _unit;
                     cost += 8 * off * off;
+                    if (_footer && wide > 11.1) cost += 400 * Math.Abs(to.At - from.At - Full(wide));
                 }
                 return cost;
+            }
+
+            /// <summary>How long a side is that fills the field, in whole pixels: the nearest length that leaves as much room before it as after it.</summary>
+            private int Full(double wide)
+            {
+                int least = (int)Math.Floor(wide * _unit);
+                if ((_pixels - least) % 2 != 0) least--;
+                return wide * _unit - least > 1 + 1e-6 ? least + 2 : least;
             }
 
             private double Place(List<Edge> edges, double value)
