@@ -12,14 +12,14 @@ html[data-theme="decay"]    { --bg:#3b3f46; --surface:#514e48; --panel:#403f3b; 
 html[data-theme="malaise"]  { --bg:#563343; --surface:#3f4947; --panel:#303638; --sidebar:#3f4947; --canvas:#303638; --border:#4a5154; --pane-border:#394742; --dragline:#394742; --tab-edge:#a0ffe6; --accent:#ffb199; --accent-text:#292c31; --text:#f2f4f3; --text2:#d8cfb5; --muted:#cec8bd; --footer-text:#cec8bd; --danger:#ff5b67; --grain:0.3; --btn:#ffb199; --btn-text:#292c31; --logo-pdf:#e8962c; --chrome:#3f4947; --modal:#343b3d; --fade:rgba(0,0,0,0.58); }
 html[data-theme="sepulchre"] { --bg:#25282b; --surface:#454039; --panel:#3a352f; --sidebar:#454039; --canvas:#3a352f; --border:#835a30; --pane-border:#4d3d2b; --dragline:#4d3d2b; --tab-edge:#292d2f; --accent:#8ccac8; --accent-text:#1e2424; --text:#f4f4f0; --text2:#d7d7cf; --muted:#bdbfba; --footer-text:#bdbfba; --danger:#dc6666; --grain:0.32; --btn:#8ccac8; --btn-text:#1e2424; --logo-pdf:#e8962c; --chrome:#454039; --modal:#3a352f; --fade:rgba(0,0,0,0.62); }
 html[data-theme="delirium"] { --bg:#641d25; --surface:#3e3c50; --panel:#343344; --sidebar:#3e3c50; --canvas:#343344; --border:#8e101c; --pane-border:#5c527d; --dragline:#5c527d; --tab-edge:#cf1020; --accent:#f29200; --accent-text:#1e1f22; --text:#f4f4f0; --text2:#d7d7cf; --muted:#b4b6b1; --footer-text:#b4b6b1; --danger:#ff5360; --grain:0.32; --btn:#f29200; --btn-text:#1e1f22; --logo-pdf:#e8962c; --chrome:#3e3c50; --modal:#343344; --fade:rgba(0,0,0,0.62); }
-html[data-theme="mourning"] { --bg:#3b3642; --surface:#34373e; --panel:#554c5d; --sidebar:#34373e; --canvas:#554c5d; --border:#756b79; --pane-border:#756b79; --dragline:#756b79; --tab-edge:#a0ffe6; --accent:#ffa9bd; --accent-text:#292c31; --text:#f4f4f0; --text2:#d7d7cf; --muted:#c0c1bd; --footer-text:#c0c1bd; --danger:#ff5360; --grain:0.34; --btn:#ffa9bd; --btn-text:#292c31; --logo-pdf:#e8962c; --chrome:#34373e; --modal:#554c5d; --fade:rgba(0,0,0,0.62); }
+/* Mourning's eight palettes are in landing-paper.css. */
+html[data-theme="mourning"] { --accent:#ffddd2; --btn:var(--accent); --grain:0.34; --logo-pdf:#e8962c; --fade:rgba(0,0,0,0.62); }
 /* The app paints its signature palette on the outer window and keeps the reading pane solid. */
 html[data-theme="ectoplasm"] { --bg:#293c3f; --sidebar:linear-gradient(90deg,#5e1764 0%,#25232b 100%); }
 html[data-theme="decay"] { --bg:#403f3b; --sidebar:linear-gradient(90deg,#3b3f46 0%,#50564b 100%); }
 html[data-theme="malaise"] { --bg:#303638;--sidebar:linear-gradient(90deg,#563343 0%,#365b58 100%); }
 html[data-theme="sepulchre"] { --bg:#3a352f; --sidebar:linear-gradient(90deg,#25282b 0%,#2c5458 100%); }
 html[data-theme="delirium"] { --bg:#343344; --sidebar:linear-gradient(90deg,#641d25 0%,#2f2853 100%); }
-html[data-theme="mourning"] { --bg:#554c5d; --sidebar:#3b3642; }
 /* Card surfaces mirror the app context-menu background in every web theme. */
 html[data-theme="dark"] { --modal:#2b2b2b; }
 html[data-theme="light"] { --modal:#d6d6d6; }
@@ -29,12 +29,10 @@ html[data-theme="decay"] { --modal:#3b3f46; }
 html[data-theme="malaise"] { --modal:#262b2d; }
 html[data-theme="sepulchre"] { --modal:#242729; }
 html[data-theme="delirium"] { --modal:#24212b; }
-html[data-theme="mourning"] { --modal:#4f413f; }
 :root { --accent-dim: color-mix(in srgb, var(--accent) 16%, transparent); }
 +/* Inactive tab/card edges are muted active colors; hover rules brighten to --accent. */
 html[data-theme="ectoplasm"] { --tab-edge:rgba(234,217,0,.42); }
 html[data-theme="sepulchre"] { --tab-edge:rgba(79,170,168,.42); }
-html[data-theme="mourning"] { --tab-edge:rgba(255,111,145,.42); }
 /* Delirium downloads rest orange and turn yellow when focused/hovered. */
 html[data-theme="delirium"] .tb-dl:hover,
 html[data-theme="delirium"] body .download-btn:hover { background:#ffa112; color:#1e1f22; filter:none; }
@@ -140,7 +138,7 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .sw-malaise { background:#563343; --sw-accent:#ffb199; }
 .sw-sepulchre { background:#3a352f; --sw-accent:#8ccac8; }
 .sw-delirium { background:#641d25; --sw-accent:#f29200; }
-.sw-mourning { background:#554c5d; --sw-accent:#ffa9bd; }
+.sw-mourning { background:#69607c; --sw-accent:#ffddd2; }
 .sw-trashpolka { background:#000; --sw-accent:#D7263D; }
 .acc { width: 17px; height: 17px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.25); padding: 0; transition: transform 0.12s; }
 /*90*/@media(min-width:766px){.acc{width:15px;height:15px}}/*09*/
