@@ -7,7 +7,7 @@
     <owners>SteveTheKiller</owners>
     <title>KillerScan</title>
     <authors>Steve the Killer</authors>
-    <copyright>Copyright (c) 2026 Steve the Killer</copyright>
+    <copyright>Copyright (c) 2027 Steve the Killer</copyright>
     <projectUrl>https://killerscan.net</projectUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/SteveTheKiller/KillerScan@vREPLACE_VERSION/Resources/ks-icon.ico</iconUrl>
     <licenseUrl>https://github.com/SteveTheKiller/KillerScan/blob/main/LICENSE</licenseUrl>
@@ -21,6 +21,7 @@
 
 - Find devices by ARP, ping, mDNS, and SSDP, including phones that don't answer a ping
 - Identify routers, servers, printers, cameras, phones, and more from open ports, banners, certificates, SNMP, and the vendor
+- See who is logged in on each Windows PC
 - Scan several networks in one pass, and check ports 1 to 1024 with Deep Scan
 - Keep each site's scans, device names, and approvals in its own Place, and see what is new, missing, or changed since the last scan
 - See how the network fits together on a topology map, and export the map as PNG, JPG, or HTML
@@ -28,7 +29,7 @@
 - Open a device in a browser, Remote Desktop, or SSH, with terminals built in
 - Measure your internet speed with KillerScan's own test, which asks before sending any data
 - Run scans, diagnostics, and speed tests from the command line, with JSON output, and save scans as CSV or HTML too
-- Fifteen themes and thirty languages
+- Thirteen themes, eight of them in eight colors, and thirty languages
 - Also runs on Linux
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install
 - GPLv3, no account, no telemetry. The only connection KillerScan makes on its own is an update check, which can be turned off
