@@ -822,6 +822,7 @@ namespace KillerScan.Controls
                 _ when GetPage(element) => TrashPolkaInk.PageOpacity,
                 MotifPart.Chrome => TrashPolkaInk.BackgroundOpacity,
                 MotifPart.Popup => TrashPolkaInk.PopupOpacity,
+                _ when GetBaseBrush(element) is "OverlayWindowBrush" => TrashPolkaInk.PopupOpacity,   // a card such as About has words right on it
                 _ when GetCell(element) => TrashPolkaInk.CellOpacity,
                 _ when GetScreen(element) => TrashPolkaInk.ScreenOpacity,
                 _ => TrashPolkaInk.PaneOpacity,

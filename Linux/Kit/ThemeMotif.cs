@@ -147,7 +147,7 @@ public sealed class ThemeMotif : AvaloniaObject
         }
         var part = GetPart(e);
         if (part == MotifPart.Popup) place = new Rect(place.Size);   // menus and cards draw from their own corner
-        double opacity = GetPreview(e) ? TrashPolkaInk.PreviewOpacity : GetPage(e) ? TrashPolkaInk.PageOpacity : part == MotifPart.Chrome ? TrashPolkaInk.BackgroundOpacity : part == MotifPart.Popup ? TrashPolkaInk.PopupOpacity : GetScreen(e) ? TrashPolkaInk.ScreenOpacity : TrashPolkaInk.PaneOpacity;
+        double opacity = GetPreview(e) ? TrashPolkaInk.PreviewOpacity : GetPage(e) ? TrashPolkaInk.PageOpacity : part == MotifPart.Chrome ? TrashPolkaInk.BackgroundOpacity : part == MotifPart.Popup || key == "OverlayWindowBrush" ? TrashPolkaInk.PopupOpacity : GetScreen(e) ? TrashPolkaInk.ScreenOpacity : TrashPolkaInk.PaneOpacity;
         var bounds = top.Screens?.Primary?.Bounds.Size ?? new PixelSize(1920, 1080);
         double dpi = top.RenderScaling;
         var screen = new Size(Math.Max(bounds.Width / dpi, top.Bounds.Width), Math.Max(bounds.Height / dpi, top.Bounds.Height));

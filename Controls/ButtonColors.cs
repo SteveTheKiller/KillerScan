@@ -48,6 +48,9 @@ internal static class InkTheme
         CutButtons.TableHeads(theme, classic);
         CutButtons.Boxes(theme, classic);
         CutButtons.OnePane(theme, classic);
+        // A menu's check mark is in the accent. On Trash Polka's picture that red is lighter, so it's clear on the picture's grays too.
+        theme["MenuCheckBrush"] = theme["ThemeMotif"] is true && theme["PrimaryBrush"] is SolidColorBrush accent && theme["MenuBackgroundBrush"] is SolidColorBrush menu
+            ? new SolidColorBrush(ColorContrast.ReadableOn(accent.Color, ColorContrast.Mix(menu.Color, Colors.White, 0.2), 4)) : theme["PrimaryBrush"];
         theme["ScrollFadeOpacity"] = classic ? 0.0 : 1.0;   // what scrolls fades out at an edge with more behind it (ScrollFade.cs)
         // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
         theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;

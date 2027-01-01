@@ -1544,7 +1544,7 @@
                             <!-- check glyph for checkable items (e.g. OCR language multi-select) -->
                             <TextBlock x:Name="Check" Grid.Column="0" Text="&#xE73E;"
                                        FontFamily="Segoe MDL2 Assets" FontSize="11"
-                                       Foreground="{DynamicResource PrimaryBrush}"
+                                       Foreground="{DynamicResource MenuCheckBrush}"
                                        VerticalAlignment="Center" HorizontalAlignment="Left" Margin="{DynamicResource MenuCheckMargin}"
                                        Visibility="Collapsed"/>
                             <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center"/>
