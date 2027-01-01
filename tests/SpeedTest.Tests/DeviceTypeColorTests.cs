@@ -103,6 +103,7 @@ internal static class DeviceTypeColorTests
         var all = Regex.Matches(page, @"(?m)^(html[^{\s]*)\{((?:--[a-z-]+:[^;]+;)+)\}").Cast<Match>().Select(m => (On: m.Groups[1].Value,
             Values: Regex.Matches(m.Groups[2].Value, @"--([a-z-]+):([^;]+);").Cast<Match>().ToDictionary(v => v.Groups[1].Value, v => v.Groups[2].Value))).ToList();
         if (!page.Contains("tr:hover .type{color:var(--row,var(--text))}")) wrong.Add("The report's row under the mouse doesn't have words of one color.");
+        if (!page.Contains(".type{font-weight:600;color:var(--row,var(--text))}")) wrong.Add("In the report, a type without a color of its own doesn't have the color of the text.");
         var themes = all.Where(rule => rule.On.StartsWith("html.theme-", StringComparison.Ordinal)).Select(rule => rule.On.Substring(11)).Distinct().ToList();
         if (themes.Count != 39) wrong.Add($"The report has {themes.Count} themes.");
         foreach (string theme in themes)
@@ -116,6 +117,7 @@ internal static class DeviceTypeColorTests
             var own = Regex.Match(page, $@"html\[class\*=theme-{theme.Split('-')[0]}\] td\{{[^}}]*--row:(#\w+)");
             var row = own.Success ? (Color)ColorConverter.ConvertFromString(own.Groups[1].Value) : Of("text");
             check($"Report, {theme}, the row under the mouse", row, Of("hover"), 4.5);
+            check($"Report, {theme}, a type without a color of its own", row, Of("pane"), 4.5);
             foreach (string type in values.Keys.Where(name => name.StartsWith("t-", StringComparison.Ordinal))) check($"Report, {theme}, {type}", Of(type), Of("pane"), 4.5);
         }
     }

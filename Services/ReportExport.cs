@@ -282,7 +282,7 @@ namespace KillerScan.Services
             // Addresses and port lists keep their left-to-right order inside a right-to-left table.
             sb.AppendLine(".mono{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}");
             sb.AppendLine("[dir=rtl] th,[dir=rtl] .sortbtn,[dir=rtl] .mono{text-align:right}");
-            sb.AppendLine(".type{font-weight:600;color:var(--accent)}");
+            sb.AppendLine(".type{font-weight:600;color:var(--row,var(--text))}");   // a type without a color of its own, such as Network
             foreach (var slug in TypeSlugs)
                 sb.AppendLine($".type.t-{slug}{{color:var(--t-{slug})}}");
             sb.AppendLine("tbody tr:hover .type{color:var(--row,var(--text))}");   // as in the app, where the row under the mouse has words of one color
