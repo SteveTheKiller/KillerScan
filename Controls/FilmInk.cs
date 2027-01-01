@@ -140,12 +140,12 @@ namespace KillerScan.Controls
         /// <summary>What lies over the film in a window of this size. The leaks and the crack belong to its edges and go along with them,
         /// and the fungus keeps its size. A small window has less. Its strength is for a whole window, and <see cref="OnTop"/> for what
         /// lies on one.</summary>
-        internal static List<Placed> Damage(double wide, double high)
+        internal static List<Placed> Damage(double wide, double high, double upper = UpperEdgeHeight)
         {
             var all = new List<Placed>();
             double small = Math.Max(0.35, Math.Min(1, Math.Min(wide / 1100, high / 700))), lean = high * Lean;
             all.Add(new(Beam.Value, wide * 0.6 - lean - BeamLeft * small, 0, lean + (BeamLeft + BeamRight) * small, high, 1));
-            all.Add(new(Burn.Value, 0, UpperEdgeHeight, Math.Min(260, wide * 0.3), Math.Max(1, high - UpperEdgeHeight), 1));
+            all.Add(new(Burn.Value, 0, upper, Math.Min(260, wide * 0.3), Math.Max(1, high - upper), 1));
             all.Add(new(Corner.Value, 0, high * 0.97 - CornerHigh * small, CornerWide * small, 2 * CornerHigh * small, 1));
             if (wide > 900 && high > 560) all.Add(new(LargePatch.Value, 300, high - 282, 290, 270, 1));
             if (wide > 760 && high > 360) all.Add(new(UpperPatch.Value, wide - 394, 40, 160, 160, 1));

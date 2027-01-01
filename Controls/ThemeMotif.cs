@@ -984,7 +984,7 @@ namespace KillerScan.Controls
             if (seed == FilmInk.EdgeSeed) all.Children.Add(Over(Along(FilmInk.LowerFade), new Rect(window)));
             else
             {
-                double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
+                double top = seed == FilmInk.WindowSeed ? Math.Min(calm?.Upper ?? FilmInk.UpperEdgeHeight, high) : 0;
                 var below = new Rect(0, top, wide, high - top);
                 if (seed == FilmInk.WindowSeed)
                 {
@@ -993,7 +993,7 @@ namespace KillerScan.Controls
                     else
                     {
                         all.Children.Add(Over(new SolidColorBrush(FilmInk.Rim(accent)), upper));
-                        if (calm.Print() is { } print) all.Children.Add(print);
+                        if (calm.Print(accent) is { } print) all.Children.Add(print);
                         all.Children.Add(Over(Along(FilmInk.RimEnds), upper));
                         all.Children.Add(Over(new LinearGradientBrush(Stops(FilmInk.RimTop), new Point(0, 0), new Point(0, 1)), upper));
                     }
@@ -1013,7 +1013,7 @@ namespace KillerScan.Controls
                     if (right > 0) all.Children.Add(Over(Sink(1, 0), new Rect(behind.Right, behind.Top, right, behind.Height)));
                 }
             var broken = new DrawingGroup { Opacity = damage, ClipGeometry = new RectangleGeometry(new Rect(window)) };
-            foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high))
+            foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high, calm?.Upper ?? FilmInk.UpperEdgeHeight))
             {
                 var shown = new ImageDrawing(Shown(part.Picture), new Rect(part.X, part.Y, part.Wide, part.High));
                 broken.Children.Add(part.Strength == 1 ? shown : new DrawingGroup { Opacity = part.Strength, Children = { shown } });

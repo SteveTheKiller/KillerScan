@@ -257,12 +257,12 @@ public sealed class ThemeMotif : AvaloniaObject
         if (seed == FilmInk.EdgeSeed) Over(Along(FilmInk.LowerFade), new Rect(window));
         else
         {
-            double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
+            double top = seed == FilmInk.WindowSeed ? Math.Min(calm?.Upper ?? FilmInk.UpperEdgeHeight, high) : 0;
             var upper = new Rect(0, 0, wide, top);
             if (seed == FilmInk.WindowSeed && calm is { HasPrint: true })
             {
                 Over(new SolidColorBrush(FilmInk.Rim(accent)), upper);
-                if (calm.Print() is { } print) all.Children.Add(print);
+                if (calm.Print(accent) is { } print) all.Children.Add(print);
                 Over(Along(FilmInk.RimEnds), upper);
                 Over(new LinearGradientBrush { GradientStops = Stops(FilmInk.RimTop.Select(s => (s.At, Dark(s.Alpha)))), StartPoint = new(0, 0, RelativeUnit.Relative), EndPoint = new(0, 1, RelativeUnit.Relative) }, upper);
             }
@@ -277,7 +277,7 @@ public sealed class ThemeMotif : AvaloniaObject
             Over(Sink(0, 1), new Rect(behind.X - left, behind.Y, left, behind.Height));
             Over(Sink(1, 0), new Rect(behind.Right, behind.Y, right, behind.Height));
         }
-        foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high))
+        foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high, calm?.Upper ?? FilmInk.UpperEdgeHeight))
         {
             // Only what is in the window, so nothing of it comes back mirrored at the edge.
             var whole = new Rect(part.X, part.Y, part.Wide, part.High);

@@ -48,8 +48,11 @@ namespace KillerScan.Controls
         /// <summary>The title bar asks for the print (ThemeMotif.EdgePrint), so there are no holes in it, also where no piece has room.</summary>
         internal bool HasPrint { get; }
 
-        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print, List<Mark> marks, bool hasPrint) =>
-            (Stretches, _runs, _print, _marks, HasPrint) = (stretches, runs, print, marks, hasPrint);
+        /// <summary>How high the film's upper edge is: that of the title bar with the print, which grows with the app's size.</summary>
+        internal double Upper { get; }
+
+        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print, List<Mark> marks, double? printed) =>
+            (Stretches, _runs, _print, _marks, HasPrint, Upper) = (stretches, runs, print, marks, printed is not null, printed ?? FilmInk.UpperEdgeHeight);
 
         /// <summary>The steps of the fade, from nothing to dark.</summary>
         internal static readonly (double At, double Alpha)[] Steps = Enumerable.Range(0, 9).Select(i => (i / 8.0, Dark * (i / 8.0) * (i / 8.0) * (3 - 2 * (i / 8.0)))).ToArray();
@@ -58,21 +61,23 @@ namespace KillerScan.Controls
         /// <paramref name="before"/> when nothing is in another place.</summary>
         internal static FilmCalm In(FrameworkElement root, bool footer, FilmCalm? before)
         {
-            double wide = root.ActualWidth, high = footer ? root.ActualHeight : FilmInk.UpperEdgeHeight;
+            double? printed = footer ? null : BarWithPrint(root);
+            double wide = root.ActualWidth, high = footer ? root.ActualHeight : printed ?? FilmInk.UpperEdgeHeight, size = high / FilmInk.UpperEdgeHeight;
             var things = new List<Rect>();
             var buttons = new List<Rect>();
-            // What is read or clicked where the sidebar's row of holes and its print would be.
+            // What is read or clicked where the sidebar's row of holes and its print would be, and the rows of a list there. The holes show
+            // in those beside their words, and the print doesn't.
             var beside = new List<Rect>();
+            var rows = new List<Rect>();
             int budget = 2000;
             var page = footer || Window.GetWindow(root)?.Owner is not null ? null : PageOf(root, ref budget);
             Rect? strip = page is { } known ? new Rect(known.Way < 0 ? known.Edge - Strip - PrintRoom : known.Edge, 0, Strip + PrintRoom, root.ActualHeight) : null;
             budget = 5000;
-            bool printed = false;
             Look(root);
             var all = new List<Stretch>();
             Bar(things, 0, high);
             var marks = new List<Mark>();
-            if (printed) Marks();
+            if (printed is not null) Marks();
             // Each row of a toolbar's buttons. Their icons are small, so they need no more than a little room around them.
             foreach (var row in buttons.GroupBy(b => Math.Round((b.Y + b.Height / 2) / 8)).Where(r => r.Count() >= Row))
                 Bar(row, Math.Max(high, row.Min(b => b.Top) - 4), row.Max(b => b.Bottom) + 4);
@@ -80,7 +85,7 @@ namespace KillerScan.Controls
             var print = new List<Words>();
             if (page is { } side) Holes(side.Edge, side.Way, side.Top);
             if (before is not null && before.Stretches.SequenceEqual(all) && before._runs.SequenceEqual(runs) && before._print.SequenceEqual(print)
-                && before.HasPrint == printed && before._marks.SequenceEqual(marks)) return before;
+                && before.HasPrint == printed is not null && before.Upper == (printed ?? before.Upper) && before._marks.SequenceEqual(marks)) return before;
             return new FilmCalm(all, runs, print, marks, printed);
 
             void Marks()
@@ -98,18 +103,18 @@ namespace KillerScan.Controls
                     double from = i == 0 ? 16 : dark[i - 1].Behind.Right + 0.75 * dark[i - 1].Right, to = i == dark.Count ? wide - FilmInk.LeakWide - 10 : dark[i].Behind.Left - 0.75 * dark[i].Left;
                     if (i < dark.Count && dark[i].Behind.Left <= 0 || i > 0 && dark[i - 1].Behind.Right >= wide) continue;
                     // Where not even one group has room, the number with its arrow stands alone in the middle.
-                    if (to - from < BarsAt + BarsWide)
+                    if (to - from < (BarsAt + BarsWide) * size)
                     {
-                        double number = NumberAt - ArrowAt + WideOf(Number(group), NumberSize);
+                        double number = (NumberAt - ArrowAt + WideOf(Number(group), NumberSize)) * size;
                         if (to - from >= number) Put(Number(group), true, (from + to - number) / 2, number);
                         group++;
                         continue;
                     }
-                    for (double x = from; x < to; x += Group, group++)
+                    for (double x = from; x < to; x += Group * size, group++)
                     {
-                        Put(Film, false, x, WideOf(Film, FilmSize));
-                        Put(Number(group), true, x + ArrowAt, NumberAt - ArrowAt + WideOf(Number(group), NumberSize));
-                        Put(null, false, x + BarsAt, BarsWide);
+                        Put(Film, false, x, WideOf(Film, FilmSize) * size);
+                        Put(Number(group), true, x + ArrowAt * size, (NumberAt - ArrowAt + WideOf(Number(group), NumberSize)) * size);
+                        Put(null, false, x + BarsAt * size, BarsWide * size);
                     }
 
                     void Put(string? text, bool arrow, double x, double length)
@@ -137,7 +142,7 @@ namespace KillerScan.Controls
                 {
                     double x = way < 0 ? edge - Strip - 14 : edge + Strip + 9, y = top + down;
                     var place = new Rect(x - 2, y - 6, 9, FilmInk.LengthOf(words) * PrintSize + 12);
-                    if (runs.Any(r => place.Top > r.Top && place.Bottom < r.Bottom) && !beside.Any(b => Meet(b, place))) print.Add(new Words(words, x, y));
+                    if (runs.Any(r => place.Top > r.Top && place.Bottom < r.Bottom) && !beside.Concat(rows).Any(b => Meet(b, place))) print.Add(new Words(words, x, y));
                 }
             }
 
@@ -172,7 +177,6 @@ namespace KillerScan.Controls
                     if (!on.IsVisible || on.Opacity == 0 || on.ActualWidth <= 0 || on.ActualHeight <= 0) continue;
                     Point one = on.TranslatePoint(new Point(0, 0), root), other = on.TranslatePoint(new Point(on.ActualWidth, on.ActualHeight), root);
                     var place = new Rect(Math.Min(one.X, other.X), Math.Min(one.Y, other.Y), Math.Abs(other.X - one.X), Math.Abs(other.Y - one.Y));
-                    if (!footer && ThemeMotif.GetEdgePrint(on)) printed = true;
                     bool up = place.Top < (footer ? high : ToolbarsEnd);
                     if (!up && !(strip is { } near && Meet(place, near)) || place.Bottom <= 0) continue;
                     bool inBar = place.Top < high - 4 && place.Bottom < high + 24, button = IsButton(on);
@@ -187,9 +191,36 @@ namespace KillerScan.Controls
                         else if (button && !footer && place.Width < 120) buttons.Add(place);
                         continue;
                     }
+                    if (strip is { } at3 && Meet(place, at3))
+                    {
+                        if (IsRow(on)) rows.Add(place);
+                        // The open side tab is one piece, so no hole shows in it or is cut off at its edge.
+                        if (on is SideTabFace && SideTabFace.GetIsOpen(on)) beside.Add(place);
+                    }
                     Look(on);
                 }
             }
+        }
+
+        /// <summary>The foot of the title bar that has the print, or null where no title bar asks for it. It is near the root, so this looks
+        /// at the outer elements first.</summary>
+        private static double? BarWithPrint(FrameworkElement root)
+        {
+            var next = new Queue<DependencyObject>();
+            next.Enqueue(root);
+            for (int budget = 1500; next.Count > 0 && budget > 0; budget--)
+            {
+                DependencyObject at = next.Dequeue();
+                if (at is FrameworkElement on)
+                {
+                    if (!on.IsVisible) continue;
+                    if (ThemeMotif.GetEdgePrint(on) && on.ActualHeight > 0)
+                        return Math.Max(FilmInk.UpperEdgeHeight, Math.Min(ToolbarsEnd, Math.Round(on.TranslatePoint(new Point(0, on.ActualHeight), root).Y)));
+                }
+                int count = VisualTreeHelper.GetChildrenCount(at);
+                for (int i = 0; i < count; i++) next.Enqueue(VisualTreeHelper.GetChild(at, i));
+            }
+            return null;
         }
 
         // ---- The print in the title bar --------------------------------------------------------------------------------------
@@ -209,16 +240,18 @@ namespace KillerScan.Controls
         private static double WideOf(string text, double size) =>
             Widths.TryGetValue((text, size), out double known) ? known : Widths[(text, size)] = LettersOf(text, size).BuildGeometry(new Point(0, 0)).Bounds.Width;
 
-        /// <summary>The print, in the window's units. It is exposed film, so it is orange in every accent. Null where nothing has room.</summary>
-        internal DrawingGroup? Print()
+        /// <summary>The print, in the window's units and in an accent, which is given as its dark fill. Null where nothing has room.</summary>
+        internal DrawingGroup? Print(Color fill)
         {
             if (_marks.Count == 0) return null;
             const double middle = FilmInk.UpperEdgeHeight / 2;
+            double size = Upper / FilmInk.UpperEdgeHeight;
             var group = new DrawingGroup();
             using (var dc = group.Open())
-                foreach (var (text, frame, arrow, x, strength) in _marks)
+                foreach (var (text, frame, arrow, place, strength) in _marks)
                 {
-                    Brush Ink(int alpha) => Solid(Color.FromArgb((byte)(alpha * strength), 226, 108, 34));
+                    double x = place / size;
+                    Brush Ink(int alpha) => Solid(Hued((byte)(alpha * strength), 226, 108, 34, fill));
                     if (text is null)
                     {
                         // The same bars for a frame every time.
@@ -243,6 +276,7 @@ namespace KillerScan.Controls
                     Rect box = letters.BuildGeometry(new Point(0, 0)).Bounds;
                     dc.DrawGeometry(Ink(arrow ? 170 : 150), null, letters.BuildGeometry(new Point(words - box.X, middle - box.Y - box.Height / 2)));
                 }
+            group.Transform = new ScaleTransform(size, size);
             group.Freeze();
             return group;
         }
@@ -360,6 +394,14 @@ namespace KillerScan.Controls
             double most = Math.Max(fill.R, Math.Max(fill.G, fill.B)), least = Math.Min(fill.R, Math.Min(fill.G, fill.B)), spread = Math.Max(1, most - least);
             byte Part(byte of) => (byte)Math.Round(bright * (1 - strong * (1 - (of - least) / spread)));
             return Color.FromArgb(alpha, Part(fill.R), Part(fill.G), Part(fill.B));
+        }
+
+        // A row of a list, which is clicked as a whole. By the name, because the apps have kinds of their own.
+        private static bool IsRow(FrameworkElement on)
+        {
+            for (Type? kind = on.GetType(); kind is not null && kind != typeof(object); kind = kind.BaseType)
+                if (kind.Name is "ListBoxItem" or "TreeViewItem" or "DataGridRow") return true;
+            return false;
         }
 
         private static bool IsButton(FrameworkElement on) =>
