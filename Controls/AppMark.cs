@@ -83,7 +83,8 @@ namespace KillerScan.Controls
     /// The app's icon and name in one piece on a shared border, for title bars, captions and the About card. An app gives it the artwork
     /// at startup, beside DialogChrome.IconUri: <c>AppMark.Art = WordmarkArt.Own;</c>
     /// <para>What it contains, such as a file's name, stands 8 after the border with its first text on the line "Killer" stands on.</para>
-    /// <para>The stroke has the accent's color (HeadingMarkerBrush), and the name on it is black unless the theme says WordmarkNameBrush. In a window from right to left the piece is on the other side and not
+    /// <para>The stroke has the accent's color (HeadingMarkerBrush), and the name on it is black unless the theme says WordmarkNameBrush. The border is
+    /// white in a light theme and silver in a dark one, unless that one says WordmarkPaperBrush. In a window from right to left the piece is on the other side and not
     /// mirrored. A Windows contrast theme has no piece, and neither has an app without artwork. 98SE has it everywhere but in the blue
     /// title bar of a window or a dialog, which is what TitleBarSize.Grow has been called for or what says <see cref="Caption"/>. What they
     /// show instead is a child marked <c>AppMark.Plain="True"</c>, which has the whole place to itself and is hidden while there is a piece.</para>
@@ -123,6 +124,7 @@ namespace KillerScan.Controls
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register("Paper", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty StrokeProperty = DependencyProperty.Register("Stroke", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty NameInkProperty = DependencyProperty.Register("NameInk", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty WhiteProperty = DependencyProperty.Register("White", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty InkProperty = DependencyProperty.Register("Ink", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
 
         /// <summary>Marks what stands here while there is no piece.</summary>
@@ -153,6 +155,7 @@ namespace KillerScan.Controls
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(StrokeProperty, "HeadingMarkerBrush");
             this.SetResourceReference(NameInkProperty, "WordmarkNameBrush");
+            this.SetResourceReference(WhiteProperty, "WordmarkPaperBrush");
             this.SetResourceReference(InkProperty, "TextBrush");
         }
 
@@ -386,9 +389,10 @@ namespace KillerScan.Controls
                 bool light = _mark.GetValue(InkProperty) is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
                 dc.DrawImage(ShadowFor(art, _mark.Shows, light ? ShadowOnLight : ShadowOnDark),
 new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
-                // White would glare in a dark theme, so there the border and the icon's own white are silver. A border with grays of its own keeps them.
-                bool silver = !light && !_mark.Classic && border.First == 0xF0;
-                byte Tone(byte gray) => silver ? (byte)(gray * 4 / 5) : gray;
+                // White would glare in a dark theme, so there the border and the icon's own white are silver, or what the theme names
+                // (WordmarkPaperBrush). A border with grays of its own keeps them.
+                int top = light || _mark.Classic || border.First != 0xF0 ? 0xF0 : _mark.GetValue(WhiteProperty) is SolidColorBrush { Color: var own } ? own.G : 0xC0;
+                byte Tone(byte gray) => (byte)(gray * top / 0xF0);
                 dc.DrawGeometry(Fade(border.StartY, border.EndY, Tone(border.First), Tone(border.Last)), null, Shape(border.Path));
                 var name = _mark.GetValue(NameInkProperty) as SolidColorBrush;
                 // The light letters bring only an edge of their own, so the brush stroke behind them is everybody's.

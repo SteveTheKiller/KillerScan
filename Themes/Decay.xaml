@@ -83,6 +83,10 @@
 
     <SolidColorBrush x:Key="TableHeaderBrush" Color="#5a5c51" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 
+    <!-- The gray buttons and the headings of tables are one warm gray. -->
+    <SolidColorBrush x:Key="SecondaryGrayBrush" Color="#a7a49a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TableHeadPaperBrush" Color="#a7a49a" po:Freeze="True"/>
+
     <SolidColorBrush x:Key="CardBorderBrush" Color="#6b705c" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />
 
     <SolidColorBrush x:Key="PaneBorderBrush" Color="#5c554c" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" />

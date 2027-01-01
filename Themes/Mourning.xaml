@@ -159,4 +159,6 @@
     <!-- The gray buttons and the headings of tables are light paper in the window's color. -->
     <SolidColorBrush x:Key="SecondaryGrayBrush" Color="#aea3c3" po:Freeze="True"/>
     <SolidColorBrush x:Key="TableHeadPaperBrush" Color="#aea3c3" po:Freeze="True"/>
+    <!-- The border of the app's name and its icon's white. The other dark themes have silver there. -->
+    <SolidColorBrush x:Key="WordmarkPaperBrush" Color="#f0f0f0" po:Freeze="True"/>
 </ResourceDictionary>
