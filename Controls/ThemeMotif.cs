@@ -118,6 +118,14 @@ namespace KillerScan.Controls
         public static bool GetPreview(DependencyObject element) => (bool)element.GetValue(PreviewProperty);
         public static void SetPreview(DependencyObject element, bool value) => element.SetValue(PreviewProperty, value);
 
+        /// <summary>On a main window's title bar: in Exposure the film behind it has the print of a film's rim instead of the sprocket holes.
+        /// Dialogs and smaller windows leave it off and keep the holes. It means nothing in another theme.</summary>
+        public static readonly DependencyProperty EdgePrintProperty = DependencyProperty.RegisterAttached(
+            "EdgePrint", typeof(bool), typeof(ThemeMotif), new PropertyMetadata(false));
+
+        public static bool GetEdgePrint(DependencyObject element) => (bool)element.GetValue(EdgePrintProperty);
+        public static void SetEdgePrint(DependencyObject element, bool value) => element.SetValue(EdgePrintProperty, value);
+
         private static readonly Dictionary<int, (Color Accent, Size Size, Drawing Piece)> Pieces = [];
 
         // The bitmap pieces, one per set of layers, tinted for the current accent only. A new accent is composed on a
@@ -978,7 +986,18 @@ namespace KillerScan.Controls
             {
                 double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
                 var below = new Rect(0, top, wide, high - top);
-                if (seed == FilmInk.WindowSeed) all.Children.Add(Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top)));
+                if (seed == FilmInk.WindowSeed)
+                {
+                    var upper = new Rect(0, 0, wide, top);
+                    if (calm is not { HasPrint: true }) all.Children.Add(Over(Along(FilmInk.UpperFade), upper));
+                    else
+                    {
+                        all.Children.Add(Over(new SolidColorBrush(FilmInk.Rim(accent)), upper));
+                        if (calm.Print() is { } print) all.Children.Add(print);
+                        all.Children.Add(Over(Along(FilmInk.RimEnds), upper));
+                        all.Children.Add(Over(new LinearGradientBrush(Stops(FilmInk.RimTop), new Point(0, 0), new Point(0, 1)), upper));
+                    }
+                }
                 var middle = new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY);
                 all.Children.Add(Over(new RadialGradientBrush(Stops(FilmInk.Vignette))
                 {

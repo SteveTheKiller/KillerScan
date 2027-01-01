@@ -87,7 +87,7 @@
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the toolbar row below. -->
         <Border Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <!-- TitleBarGrid also carries the view tabs when they sit in the title bar (Shell/TitleBarTabs.cs). -->
-            <Grid x:Name="TitleBarGrid">
+            <Grid x:Name="TitleBarGrid" controls:ThemeMotif.EdgePrint="True">
                 <!-- Everything else in the bar grows with the app as one piece (Shell/Theme.cs, SizeTitleBar). -->
                 <Grid x:Name="TitleBarParts">
                 <StackPanel x:Name="TitleLeftStack" Orientation="Horizontal">

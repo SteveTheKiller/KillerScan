@@ -53,6 +53,11 @@ namespace KillerScan.Controls
         /// <summary>The black on the upper edge from its left end to its right, which leaves it at its clearest in the middle.</summary>
         internal static readonly (double At, double Alpha)[] UpperFade = Steps(t => 0.30 / EdgeLight * Smooth((Math.Abs(t - 0.5) - 0.3) / 0.2));
 
+        /// <summary>The upper edge of a main window's film, which has print on it and no holes (FilmCalm): its color, and the black on it
+        /// toward both ends and toward the top.</summary>
+        internal static Color Rim(Color fill) => Tint(Tone(Color.FromRgb(0x18, 0x14, 0x10), 1, 1, EdgeLight), Tints(fill));
+        internal static readonly (double At, double Alpha)[] RimEnds = Steps(t => 0.55 * Smooth((Math.Abs(t - 0.5) - 0.12) / 0.38)), RimTop = Steps(t => 0.5 * (1 - Smooth(t / 0.7)));
+
         /// <summary>The same on the lower edge. It lies at the foot of the window, where the light has fallen off already.</summary>
         internal static readonly (double At, double Alpha)[] LowerFade = Steps(t => 1 - 0.6 * (1 - 0.75 * Smooth((Math.Abs(t - 0.5) - 0.22) / 0.28)));
 

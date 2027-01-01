@@ -16,6 +16,10 @@ public sealed class ThemeMotif : AvaloniaObject
     /// which wins over the part's.</summary>
     public static readonly AttachedProperty<bool> PageProperty = AvaloniaProperty.RegisterAttached<ThemeMotif, Avalonia.Controls.Control, bool>("Page");
     public static readonly AttachedProperty<bool> PreviewProperty = AvaloniaProperty.RegisterAttached<ThemeMotif, Avalonia.Controls.Control, bool>("Preview");
+    /// <summary>On a main window's title bar: in Exposure the film behind it has print instead of the sprocket holes, as in the Windows half.</summary>
+    public static readonly AttachedProperty<bool> EdgePrintProperty = AvaloniaProperty.RegisterAttached<ThemeMotif, Avalonia.Controls.Control, bool>("EdgePrint");
+    public static void SetEdgePrint(Avalonia.Controls.Control e, bool v) => e.SetValue(EdgePrintProperty, v);
+    public static bool GetEdgePrint(Avalonia.Controls.Control e) => e.GetValue(EdgePrintProperty);
     public static void SetPage(Avalonia.Controls.Control e, bool v) => e.SetValue(PageProperty, v);
     public static bool GetPage(Avalonia.Controls.Control e) => e.GetValue(PageProperty);
     public static void SetPreview(Avalonia.Controls.Control e, bool v) => e.SetValue(PreviewProperty, v);
@@ -254,7 +258,15 @@ public sealed class ThemeMotif : AvaloniaObject
         else
         {
             double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
-            if (seed == FilmInk.WindowSeed) Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top));
+            var upper = new Rect(0, 0, wide, top);
+            if (seed == FilmInk.WindowSeed && calm is { HasPrint: true })
+            {
+                Over(new SolidColorBrush(FilmInk.Rim(accent)), upper);
+                if (calm.Print() is { } print) all.Children.Add(print);
+                Over(Along(FilmInk.RimEnds), upper);
+                Over(new LinearGradientBrush { GradientStops = Stops(FilmInk.RimTop.Select(s => (s.At, Dark(s.Alpha)))), StartPoint = new(0, 0, RelativeUnit.Relative), EndPoint = new(0, 1, RelativeUnit.Relative) }, upper);
+            }
+            else if (seed == FilmInk.WindowSeed) Over(Along(FilmInk.UpperFade), upper);
             Over(Around(new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY), wide * FilmInk.ReachX, high * FilmInk.ReachY, Stops(FilmInk.Vignette.Select(s => (s.At, Dark(s.Alpha))))), new Rect(0, top, wide, high - top));
         }
         Color Sunk(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), ground.R, ground.G, ground.B);

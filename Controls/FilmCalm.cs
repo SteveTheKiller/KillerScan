@@ -14,6 +14,7 @@ namespace KillerScan.Controls
     /// and controls of a footer. It shows in the free space between them. Where there is too little of that, there is no film.
     /// <para>It goes by where the controls really are, so an app marks nothing and a narrow window is right too. ThemeMotif asks for
     /// it again when the layout has changed and lays it over the film.</para>
+    /// <para>A main window's title bar has the print of a film's rim there instead of holes, where it asks for it.</para>
     /// <para>A sidebar has a row of film holes along the page, and that shows only where nothing is read or clicked too.</para>
     /// </summary>
     internal sealed class FilmCalm
@@ -35,11 +36,20 @@ namespace KillerScan.Controls
         /// <summary>The film's print beside the row, which stands sideways.</summary>
         private readonly record struct Words(string Text, double X, double Y);
 
+        /// <summary>A piece of the print in a main window's title bar: the film's name, a frame's number or a barcode. It is as strong as the
+        /// film is where the piece is weakest, so a fade never cuts one.</summary>
+        private readonly record struct Mark(string? Text, int Frame, bool Arrow, double X, double Strength);
+
         internal IReadOnlyList<Stretch> Stretches { get; }
         private readonly List<Run> _runs;
         private readonly List<Words> _print;
+        private readonly List<Mark> _marks;
 
-        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print) => (Stretches, _runs, _print) = (stretches, runs, print);
+        /// <summary>The title bar asks for the print (ThemeMotif.EdgePrint), so there are no holes in it, also where no piece has room.</summary>
+        internal bool HasPrint { get; }
+
+        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print, List<Mark> marks, bool hasPrint) =>
+            (Stretches, _runs, _print, _marks, HasPrint) = (stretches, runs, print, marks, hasPrint);
 
         /// <summary>The steps of the fade, from nothing to dark.</summary>
         internal static readonly (double At, double Alpha)[] Steps = Enumerable.Range(0, 9).Select(i => (i / 8.0, Dark * (i / 8.0) * (i / 8.0) * (3 - 2 * (i / 8.0)))).ToArray();
@@ -57,17 +67,57 @@ namespace KillerScan.Controls
             var page = footer || Window.GetWindow(root)?.Owner is not null ? null : PageOf(root, ref budget);
             Rect? strip = page is { } known ? new Rect(known.Way < 0 ? known.Edge - Strip - PrintRoom : known.Edge, 0, Strip + PrintRoom, root.ActualHeight) : null;
             budget = 5000;
+            bool printed = false;
             Look(root);
             var all = new List<Stretch>();
             Bar(things, 0, high);
+            var marks = new List<Mark>();
+            if (printed) Marks();
             // Each row of a toolbar's buttons. Their icons are small, so they need no more than a little room around them.
             foreach (var row in buttons.GroupBy(b => Math.Round((b.Y + b.Height / 2) / 8)).Where(r => r.Count() >= Row))
                 Bar(row, Math.Max(high, row.Min(b => b.Top) - 4), row.Max(b => b.Bottom) + 4);
             var runs = new List<Run>();
             var print = new List<Words>();
             if (page is { } side) Holes(side.Edge, side.Way, side.Top);
-            if (before is not null && before.Stretches.SequenceEqual(all) && before._runs.SequenceEqual(runs) && before._print.SequenceEqual(print)) return before;
-            return new FilmCalm(all, runs, print);
+            if (before is not null && before.Stretches.SequenceEqual(all) && before._runs.SequenceEqual(runs) && before._print.SequenceEqual(print)
+                && before.HasPrint == printed && before._marks.SequenceEqual(marks)) return before;
+            return new FilmCalm(all, runs, print, marks, printed);
+
+            void Marks()
+            {
+                var dark = all.ToList();
+                double Clear(double x) => dark.Select(s =>
+                {
+                    double away = x < s.Behind.Left ? (s.Behind.Left - x) / Math.Max(1, s.Left) : x > s.Behind.Right ? (x - s.Behind.Right) / Math.Max(1, s.Right) : 0;
+                    return away >= 1 ? 1 : away * away * (3 - 2 * away);
+                }).DefaultIfEmpty(1).Min();
+                int group = 0;
+                for (int i = 0; i <= dark.Count; i++)
+                {
+                    // From one dark stretch to the next. The pieces begin where the film is nearly clear again.
+                    double from = i == 0 ? 16 : dark[i - 1].Behind.Right + 0.75 * dark[i - 1].Right, to = i == dark.Count ? wide - FilmInk.LeakWide - 10 : dark[i].Behind.Left - 0.75 * dark[i].Left;
+                    if (i < dark.Count && dark[i].Behind.Left <= 0 || i > 0 && dark[i - 1].Behind.Right >= wide) continue;
+                    // Where not even one group has room, the number with its arrow stands alone in the middle.
+                    if (to - from < BarsAt + BarsWide)
+                    {
+                        double number = NumberAt - ArrowAt + WideOf(Number(group), NumberSize);
+                        if (to - from >= number) Put(Number(group), true, (from + to - number) / 2, number);
+                        group++;
+                        continue;
+                    }
+                    for (double x = from; x < to; x += Group, group++)
+                    {
+                        Put(Film, false, x, WideOf(Film, FilmSize));
+                        Put(Number(group), true, x + ArrowAt, NumberAt - ArrowAt + WideOf(Number(group), NumberSize));
+                        Put(null, false, x + BarsAt, BarsWide);
+                    }
+
+                    void Put(string? text, bool arrow, double x, double length)
+                    {
+                        if (x + length <= to) marks.Add(new Mark(text, group, arrow, x, Math.Min(Clear(x), Clear(x + length))));
+                    }
+                }
+            }
 
             void Holes(double edge, int way, double pageTop)
             {
@@ -122,6 +172,7 @@ namespace KillerScan.Controls
                     if (!on.IsVisible || on.Opacity == 0 || on.ActualWidth <= 0 || on.ActualHeight <= 0) continue;
                     Point one = on.TranslatePoint(new Point(0, 0), root), other = on.TranslatePoint(new Point(on.ActualWidth, on.ActualHeight), root);
                     var place = new Rect(Math.Min(one.X, other.X), Math.Min(one.Y, other.Y), Math.Abs(other.X - one.X), Math.Abs(other.Y - one.Y));
+                    if (!footer && ThemeMotif.GetEdgePrint(on)) printed = true;
                     bool up = place.Top < (footer ? high : ToolbarsEnd);
                     if (!up && !(strip is { } near && Meet(place, near)) || place.Bottom <= 0) continue;
                     bool inBar = place.Top < high - 4 && place.Bottom < high + 24, button = IsButton(on);
@@ -139,6 +190,74 @@ namespace KillerScan.Controls
                     Look(on);
                 }
             }
+        }
+
+        // ---- The print in the title bar --------------------------------------------------------------------------------------
+
+        // The film's name, the arrow with the frame's number and the barcode: where each begins in its group, and how far apart groups are.
+        private const string Film = "KILLER 400";
+        private const double Group = 184, ArrowAt = 78.4, NumberAt = 89.6, BarsAt = 120, BarsWide = 44, FilmSize = 10.4, NumberSize = 12;
+
+        // 21, 22A, 23, 24A and on.
+        private static string Number(int group) => (21 + group % 16).ToString(System.Globalization.CultureInfo.InvariantCulture) + (group % 2 == 1 ? "A" : "");
+
+        private static readonly Dictionary<(string, double), double> Widths = new();
+
+        private static FormattedText LettersOf(string text, double size) => new(text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+            new Typeface(ThemeManager.KillerSansFont, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), size, Brushes.Black, 1.0);
+
+        private static double WideOf(string text, double size) =>
+            Widths.TryGetValue((text, size), out double known) ? known : Widths[(text, size)] = LettersOf(text, size).BuildGeometry(new Point(0, 0)).Bounds.Width;
+
+        /// <summary>The print, in the window's units. It is exposed film, so it is orange in every accent. Null where nothing has room.</summary>
+        internal DrawingGroup? Print()
+        {
+            if (_marks.Count == 0) return null;
+            const double middle = FilmInk.UpperEdgeHeight / 2;
+            var group = new DrawingGroup();
+            using (var dc = group.Open())
+                foreach (var (text, frame, arrow, x, strength) in _marks)
+                {
+                    Brush Ink(int alpha) => Solid(Color.FromArgb((byte)(alpha * strength), 226, 108, 34));
+                    if (text is null)
+                    {
+                        // The same bars for a frame every time.
+                        uint next = (uint)(frame + 5) * 2654435761;
+                        double Of(params double[] widths) { next = next * 1664525 + 1013904223; return widths[(next >> 16) % widths.Length]; }
+                        Brush ink = Ink(135);
+                        for (double at = x; at < x + BarsWide - 1;)
+                        {
+                            double bar = Math.Min(Of(1.2, 2.4, 3.6), x + BarsWide - at);
+                            dc.DrawRectangle(ink, null, new Rect(at, middle - 5.6, bar, 11.2));
+                            at += bar + Of(1.2, 2.4);
+                        }
+                        continue;
+                    }
+                    double words = x;
+                    if (arrow)
+                    {
+                        dc.DrawGeometry(Ink(150), null, Triangle(x, middle));
+                        words += NumberAt - ArrowAt;
+                    }
+                    var letters = LettersOf(text, arrow ? NumberSize : FilmSize);
+                    Rect box = letters.BuildGeometry(new Point(0, 0)).Bounds;
+                    dc.DrawGeometry(Ink(arrow ? 170 : 150), null, letters.BuildGeometry(new Point(words - box.X, middle - box.Y - box.Height / 2)));
+                }
+            group.Freeze();
+            return group;
+        }
+
+        private static Geometry Triangle(double x, double middle)
+        {
+            var shape = new StreamGeometry();
+            using (var pen = shape.Open())
+            {
+                pen.BeginFigure(new Point(x, middle - 4.8), true, true);
+                pen.LineTo(new Point(x + 7.2, middle), false, false);
+                pen.LineTo(new Point(x, middle + 4.8), false, false);
+            }
+            shape.Freeze();
+            return shape;
         }
 
         // ---- The row of film holes in the sidebar ---------------------------------------------------------------------------
