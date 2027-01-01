@@ -778,9 +778,46 @@
     "nl": " De snelheidstests komen na de scans, dus 1 is altijd de nieuwste scan.",
     "th": " การทดสอบความเร็วอยู่หลังการสแกน ดังนั้น 1 คือการสแกนล่าสุดเสมอ"
   };
+  // Blood, Greed and Cyanotic became one theme, Bruised, so fifteen themes are thirteen and 57 looks are 62. Old and new words
+  // for the four texts that count or list the themes.
+  var counted = ["f_themes_d", "help_themes", "tk_exp_html", "tk_cli_headers"];
+  var themes = {
+    "ru": [["Пятнадцат", "Тринадцат"], ["пятнадцат", "тринадцат"], ["Треш-полька и Экспозиция", "Треш-полька, Экспозиция и Синяк"], ["57 вариантов", "62 варианта"]],
+    "it": [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka spazzatura ed Esposizione", "Polka spazzatura, Esposizione e Livido"], ["57", "62"]],
+    "hu": [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Szemétpolka és Expozíció", "Szemétpolka, Expozíció és Zúzódás"], ["57", "62"]],
+    "pl": [["Piętna", "Trzyna"], ["piętna", "trzyna"], ["Śmieciowa polka i Ekspozycja", "Śmieciowa polka, Ekspozycja i Siniak"], ["57 wyglądów", "62 wyglądy"]],
+    "cs": [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Odpadková polka a Expozice", "Odpadková polka, Expozice a Pohmožděný"], ["57", "62"]],
+    "es": [["Quince", "Trece"], ["quince", "trece"], ["Polca basura y Exposición", "Polca basura, Exposición y Amoratado"], ["57", "62"]],
+    "de": [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Müllpolka und Belichtung", "Müllpolka, Belichtung und Bluterguss"], ["57", "62"]],
+    "fr": [["Quinze", "Treize"], ["quinze", "treize"], ["Polka poubelle et Exposition", "Polka poubelle, Exposition et Meurtri"], ["57", "62"]],
+    "tr": [["on beş", "on üç"], ["Çöp Polka ve Pozlama'nın", "Çöp Polka, Pozlama ve Morluk'un"], ["Çöp Polka ve Pozlama", "Çöp Polka, Pozlama ve Morluk"], ["57", "62"]],
+    "zh": [["十五", "十三"], ["垃圾波爾卡與曝光", "垃圾波爾卡、曝光與瘀青"], ["57", "62"]],
+    "zh-cn": [["十五", "十三"], ["垃圾波尔卡与曝光", "垃圾波尔卡、曝光与淤青"], ["垃圾波尔卡和曝光", "垃圾波尔卡、曝光和淤青"], ["57", "62"]],
+    "bn": [["পনেরো", "তেরো"], ["আবর্জনা পোলকা ও এক্সপোজারের", "আবর্জনা পোলকা, এক্সপোজার ও কালশিটের"], ["আবর্জনা পোলকা ও এক্সপোজার", "আবর্জনা পোলকা, এক্সপোজার ও কালশিটে"], ["৫৭", "৬২"], ["57", "62"]],
+    "ja": [["15", "13"], ["トラッシュポルカ・露出", "トラッシュポルカ・露出・ブルーズド"], ["トラッシュポルカ、露出", "トラッシュポルカ、露出、ブルーズド"], ["57", "62"]],
+    "kk": [["Он бес", "Он үш"], ["он бес", "он үш"], ["Треш-полька және Экспозиция", "Треш-полька, Экспозиция және Көгерген"], ["57", "62"]],
+    "vi": [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka rác và Phơi sáng", "Polka rác, Phơi sáng và Bầm tím"], ["57", "62"]],
+    "uk": [["П'ятнадцят", "Тринадцят"], ["п'ятнадцят", "тринадцят"], ["Треш-полька та Експозиція", "Треш-полька, Експозиція та Синець"], ["Треш-полька і Експозиція", "Треш-полька, Експозиція і Синець"], ["57 варіантів", "62 варіанти"]],
+    "nb": [["Femten", "Tretten"], ["femten", "tretten"], ["Søppelpolka og Eksponering", "Søppelpolka, Eksponering og Blåmerke"], ["57", "62"]],
+    "pt": [["Quinze", "Treze"], ["quinze", "treze"], ["Polca lixo e Exposição", "Polca lixo, Exposição e Hematoma"], ["57", "62"]],
+    "sl": [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Smetna polka in Osvetlitev", "Smetna polka, Osvetlitev in Modrica"], ["57", "62"]],
+    "sv": [["Femton", "Tretton"], ["femton", "tretton"], ["Skräppolka och Exponering", "Skräppolka, Exponering och Blåmärke"], ["57", "62"]],
+    "ko": [["15", "13"], ["열다섯", "열세"], ["트래시 폴카, 노출에는", "트래시 폴카, 노출, 멍에는"], ["57", "62"]],
+    "ar": [["خمس عشرة", "ثلاث عشرة"],["وبولكا القمامة والتعريض", "وبولكا القمامة والتعريض والكدمات"], ["57", "62"]],
+    "he": [["חמש עשרה", "שלוש עשרה"], ["פולקת אשפה וחשיפה", "פולקת אשפה, חשיפה וחבול"], ["57", "62"]],
+    "fa": [["پانزده", "سیزده"], ["پولکای زباله و نوردهی", "پولکای زباله، نوردهی و کبودی"], ["57", "62"]],
+    "ur": [["پندرہ", "تیرہ"], ["کچرا پولکا اور ایکسپوژر", "کچرا پولکا، ایکسپوژر اور چوٹ زدہ"], ["57", "62"]],
+    "hi": [["पंद्रह", "तेरह"], ["कचरा पोल्का और एक्सपोज़र", "कचरा पोल्का, एक्सपोज़र और चोटिल"], ["57", "62"]],
+    "id": [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka Sampah, dan Eksposur", "Polka Sampah, Eksposur, dan Memar"], ["57", "62"]],
+    "nl": [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Trash Polka en Belichting", "Trash Polka, Belichting en Gekneusd"], ["57", "62"]],
+    "th": [["สิบห้า", "สิบสาม"], ["Trash Polka และการเปิดรับแสง", "Trash Polka, การเปิดรับแสง และฟกช้ำ"], ["57", "62"]]
+  };
   Object.keys(texts).forEach(function (locale) {
     var words = I18N[locale];
     if (!words) return;
+    counted.forEach(function (key) {
+      if (words[key]) (themes[locale] || []).forEach(function (pair) { words[key] = words[key].split(pair[0]).join(pair[1]); });
+    });
     keys.forEach(function (key, i) { if (texts[locale][i]) words[key] = texts[locale][i]; });
     if (order[locale]) { words.tk_cmd_scanhistory += order[locale]; words.tk_cli_historycmd += order[locale]; }
     if (tab[locale]) words.grp_sites = tab[locale];

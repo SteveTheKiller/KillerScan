@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -98,9 +98,7 @@
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
-<button class="swatch sw-blood"    data-theme="blood"    title="Blood"></button>
-<button class="swatch sw-greed"    data-theme="greed"    title="Greed"></button>
-<button class="swatch sw-cyanotic" data-theme="cyanotic" title="Cyanotic"></button>
+<button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
@@ -536,7 +534,7 @@
 <script src="ks-i18n-id.js?v=9"></script>
 <script src="ks-i18n-nl.js?v=2"></script>
 <script src="ks-i18n-th.js?v=2"></script>
-<script src="ks-i18n-linux.js?v=6"></script>
+<script src="ks-i18n-linux.js?v=7"></script>
 <script src="ks-i18n-201.js?v=2"></script>
 <script src="ks-i18n-202-site.js?v=1"></script>
 <script src="ks-i18n-210.js?v=1"></script>

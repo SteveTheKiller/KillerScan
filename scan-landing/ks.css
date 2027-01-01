@@ -5,9 +5,8 @@
 html[data-theme="dark"]     { --bg:#333333; --surface:#2b2b2b; --panel:#3a3a3a; --sidebar:#1c1c1c; --canvas:#3a3a3a; --border:#2e2e2e; --pane-border:#2e2e2e; --dragline:#363636; --tab-edge:var(--sel,var(--btn)); --accent:#e8962c; --accent-text:#1e1f22; --text:#ededed; --text2:#bcbcbc; --muted:#a3a3a3; --footer-text:#b4b4b4; --danger:#ef4444; --grain:0.26; --btn:var(--accent); --btn-text:#1e1f22; --logo-pdf:var(--accent); --chrome:#222222; --modal:#1e1e1e; --fade:rgba(0,0,0,0.55); }
 html[data-theme="light"]    { --bg:#e0e0e0; --surface:#e6e6e6; --panel:#e6e6e6; --sidebar:#cccccc; --canvas:#e0e0e0; --border:#c0c0c0; --pane-border:#a8a8a8; --dragline:#a0a0a0; --tab-edge:var(--sel,var(--btn)); --accent:#FF9F33; --accent-text:#24231C; --text:#1a1a1a; --text2:#2b2b2b; --muted:#2b2b2b; --footer-text:#2b2b2b; --danger:#dc2626; --grain:0.20; --btn:var(--accent); --btn-text:#ffffff; --logo-pdf:var(--accent); --chrome:#cccccc; --modal:#d6d6d6; --fade:rgba(0,0,0,0.22); }
 html[data-theme="hc"]       { --bg:#161616; --surface:#0a0a0a; --panel:#141414; --sidebar:#000000; --canvas:#161616; --border:#787878; --pane-border:#333333; --dragline:#373737; --tab-edge:var(--sel,var(--btn)); --accent:#ff910a; --accent-text:#000000; --text:#ffffff; --text2:#cccccc; --muted:#cccccc; --footer-text:#aaaaaa; --danger:#ff4444; --grain:0.08; --btn:var(--accent); --btn-text:#000000; --logo-pdf:var(--accent); --chrome:#000000; --modal:#000000; --fade:rgba(0,0,0,0.75); }
-html[data-theme="blood"]    { --bg:#4c2328; --surface:#2c1012; --panel:#2c1012; --sidebar:#240c0d; --canvas:#4c2328; --border:#361619; --pane-border:#3a1a1d; --dragline:#3e1e21; --tab-edge:rgba(255,255,255,0.27); --accent:#f8c99e; --accent-text:#2c1012; --text:#fffde8; --text2:#b09e9c; --muted:#f8c99e; --footer-text:#b09e9c; --danger:#ff6666; --grain:0.32; --btn:var(--accent); --btn-text:#2c1012; --logo-pdf:#1ea54c; --chrome:#240c0d; --modal:#160607; --fade:rgba(0,0,0,0.6); }
-html[data-theme="greed"]    { --bg:#00462d; --surface:#002e1c; --panel:#002e1c; --sidebar:#002115; --canvas:#00462d; --border:#07371f; --pane-border:#07371f; --dragline:#0b3b23; --tab-edge:rgba(255,255,255,0.27); --accent:#e0d49a; --accent-text:#002e1c; --text:#fffde8; --text2:#b4b7aa; --muted:#e0d49a; --footer-text:#b4b7aa; --danger:#ff6666; --grain:0.26; --btn:var(--accent); --btn-text:#002e1c; --logo-pdf:#1ea54c; --chrome:#002115; --modal:#00140c; --fade:rgba(0,0,0,0.6); }
-html[data-theme="cyanotic"] { --bg:#003a5a; --surface:#00263a; --panel:#00263a; --sidebar:#001a28; --canvas:#003a5a; --border:#093250; --pane-border:#093250; --dragline:#0d3654; --tab-edge:rgba(255,255,255,0.27); --accent:#e0d49a; --accent-text:#00263a; --text:#fffde8; --text2:#adb4bb; --muted:#e0d49a; --footer-text:#adb4bb; --danger:#ff6666; --grain:0.26; --btn:var(--accent); --btn-text:#00263a; --logo-pdf:#1ea54c; --chrome:#001a28; --modal:#000f1a; --fade:rgba(0,0,0,0.6); }
+/* Bruised's eight palettes are in landing-paper.css, the same for every site. */
+html[data-theme="bruised"]  { --logo-pdf:#1ea54c; }
 html[data-theme="ectoplasm"] { --bg:#5e1764; --surface:#314548; --panel:#293c3f; --sidebar:#314548; --canvas:#293c3f; --border:#109fa3; --pane-border:#096366; --dragline:#096366; --tab-edge:#bd00c6; --accent:#ead900; --accent-text:#1e1f22; --text:#f4f4f0; --text2:#d7d7cf; --muted:#b4b6b1; --footer-text:#b4b6b1; --danger:#ff5a67; --grain:0.28; --btn:#ead900; --btn-text:#1e1f22; --logo-pdf:#e8962c; --chrome:#314548; --modal:#293c3f; --fade:rgba(0,0,0,0.58); }
 html[data-theme="decay"]    { --bg:#3b3f46; --surface:#514e48; --panel:#403f3b; --sidebar:#514e48; --canvas:#403f3b; --border:#6b705c; --pane-border:#5c554c; --dragline:#5c554c; --tab-edge:#8a8a78; --accent:#d1c8aa; --accent-text:#202321; --text:#f2f4f3; --text2:#d8cfb5; --muted:#cdc7bd; --footer-text:#cdc7bd; --danger:#d86b68; --grain:0.3; --btn:#d1c8aa; --btn-text:#202321; --logo-pdf:#e8962c; --chrome:#514e48; --modal:#403f3b; --fade:rgba(0,0,0,0.58); }
 html[data-theme="malaise"]  { --bg:#563343; --surface:#3f4947; --panel:#303638; --sidebar:#3f4947; --canvas:#303638; --border:#4a5154; --pane-border:#394742; --dragline:#394742; --tab-edge:#a0ffe6; --accent:#ffb199; --accent-text:#292c31; --text:#f2f4f3; --text2:#d8cfb5; --muted:#cec8bd; --footer-text:#cec8bd; --danger:#ff5b67; --grain:0.3; --btn:#ffb199; --btn-text:#292c31; --logo-pdf:#e8962c; --chrome:#3f4947; --modal:#343b3d; --fade:rgba(0,0,0,0.58); }
@@ -25,9 +24,6 @@ html[data-theme="mourning"] { --bg:#554c5d; --sidebar:#3b3642; }
 html[data-theme="dark"] { --modal:#2b2b2b; }
 html[data-theme="light"] { --modal:#d6d6d6; }
 html[data-theme="hc"] { --panel:#000000; --modal:#202020; }
-html[data-theme="blood"] { --modal:#160607; }
-html[data-theme="greed"] { --modal:#00140c; }
-html[data-theme="cyanotic"] { --modal:#000f1a; }
 html[data-theme="ectoplasm"] { --modal:#383838; }
 html[data-theme="decay"] { --modal:#3b3f46; }
 html[data-theme="malaise"] { --modal:#262b2d; }
@@ -97,10 +93,8 @@ a:hover { filter: brightness(1.15); }
 /*90*/@media(min-width:766px){.wm-logo .wms{font-size:round(1.3em, 0.5px);font-weight:bold;text-shadow:-1px -1px 0 rgba(255,255,255,0.5), 1px 1px 0 rgba(0,0,0,0.4), 2px 2px 0 rgba(0,0,0,0.22), 0 3px 7px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5)}}/*09*/
 html[data-theme="light"] .wm-logo { text-shadow: none; }
 html[data-theme="light"] .wm-logo .wms { text-shadow: -1px -1px 0 rgba(255,255,255,0.6), 1px 1px 0 rgba(0,0,0,0.28); }
-/* Blood / Greed / Cyanotic use the app's cream accent; keep the brand orange on the "Scan" wordmark */
-html[data-theme="blood"] .wm-logo .wms,
-html[data-theme="greed"] .wm-logo .wms,
-html[data-theme="cyanotic"] .wm-logo .wms { color: #e8962c; }
+/* Bruised's accent is cream, so a wordmark set as text keeps the app's own orange. */
+html[data-theme="bruised"] .wm-logo .wms { color: #e8962c; }
 
 /* ---- Page title kicker (sits above the wordmark on sub-pages), page-title face ---- */
 .page-title { display: block; text-align: center; font-family: var(--kt-font-page-title); font-size: clamp(30px, 5.2vw, 48px); letter-spacing: 1px; color: var(--text); margin: 0 auto 2px; line-height: 1.1;
@@ -140,8 +134,7 @@ html[data-theme="light"] .page-title { text-shadow: none; }
 .swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .swatch::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--sw-accent); }
 .sw-dark { background:#2b2b2b; --sw-accent:#E8962C; } .sw-light { background:#cccccc; --sw-accent:#FF9F33; }
-.sw-hc { background:#000; --sw-accent:#FF910A; } .sw-blood { background:#73000e; --sw-accent:#f8c99e; }
-.sw-greed { background:#004d32; --sw-accent:#e0d49a; } .sw-cyanotic { background:#003450; --sw-accent:#e0d49a; }
+.sw-hc { background:#000; --sw-accent:#FF910A; }
 .sw-ectoplasm { background:#5e1764; --sw-accent:#ead900; }
 .sw-decay { background:#403f3b; --sw-accent:#d1c8aa; }
 .sw-malaise { background:#563343; --sw-accent:#ffb199; }

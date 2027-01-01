@@ -1867,10 +1867,11 @@
       "KillerScan di Linux: topologi jaringan dalam tema Delirium dengan kotak lebih besar dan tab di sepanjang bagian bawah."
   ]
   };
-  // The captions above name a theme or an accent in English. A visitor reads the label the theme menu has for it.
+  // The captions above name a theme or an accent in English. A visitor reads the label the theme menu has for it. Blood and
+  // Greed are two colors of Bruised now, so they read as its name with the color after it.
   var labels = {
-    Black: 'theme_hc', Light: 'theme_light', Dark: 'theme_dark', Blood: 'theme_blood', Decay: 'theme_decay', Mourning: 'theme_mourning',
-    Greed: 'theme_greed', Delirium: 'theme_delirium', Orange: 'accent_orange', Teal: 'accent_teal', Green: 'accent_green', Magenta: 'accent_magenta'
+    Black: 'theme_hc', Light: 'theme_light', Dark: 'theme_dark', Blood: 'theme_bruised accent_red', Decay: 'theme_decay', Mourning: 'theme_mourning',
+    Greed: 'theme_bruised accent_green', Delirium: 'theme_delirium', Orange: 'accent_orange', Teal: 'accent_teal', Green: 'accent_green', Magenta: 'accent_magenta'
   };
   var names = new RegExp('( ?)\\b(' + Object.keys(labels).join('|') + ')\\b( ?)', 'g');
   Object.keys(texts).forEach(function (locale) {
@@ -1878,8 +1879,9 @@
     keys.forEach(function (key, i) {
       var text = texts[locale][i];
       I18N[locale][key] = key.indexOf('shot_') ? text : text.replace(names, function (all, before, name, after) {
-        var own = I18N[locale]['ui_' + labels[name]];
+        var label = labels[name].split(' ').map(function (part) { return I18N[locale]['ui_' + part]; }), own = label[0];
         if (!own) return all;
+        if (label[1]) own += !locale.indexOf('zh') ? '（' + label[1] + '）' : ' (' + label[1] + ')';
         // Chinese puts a space around an English word, and none around its own.
         return locale.indexOf('zh') ? before + own + after : own;
       });

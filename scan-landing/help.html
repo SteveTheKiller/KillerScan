@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -101,9 +101,7 @@ html[data-theme="light"] .help-cat { text-shadow: none; }
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
-<button class="swatch sw-blood"    data-theme="blood"    title="Blood"></button>
-<button class="swatch sw-greed"    data-theme="greed"    title="Greed"></button>
-<button class="swatch sw-cyanotic" data-theme="cyanotic" title="Cyanotic"></button>
+<button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
@@ -195,7 +193,7 @@ html[data-theme="light"] .help-cat { text-shadow: none; }
 <p data-i18n="help_cards_keys">While customizing, Alt+arrow keys move the focused tile, and a screen reader hears its new place. Tab reaches the Hidden drawer, Reset and the close X, and Enter moves a tile between the card and the drawer, so a tile hidden from the keyboard comes back from the keyboard.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="help_themes_title">Themes</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="help_themes">KillerScan has fifteen themes, and the theme menu switches them live. Dark, Light, Black, 98SE, Trash Polka and Exposure each come in eight accent colors, for 57 looks in all.</p>
+<p data-i18n="help_themes">KillerScan has thirteen themes, and the theme menu switches them live. Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised each come in eight accent colors, for 62 looks in all.</p>
 <p data-i18n="help_themes_trash">Trash Polka sits under 98SE in the theme menu. It is black with a tattoo-style ink background in your accent color, and Blood red is its default accent. The ink runs behind every view, About, Keyboard shortcuts and the dialogs, and the Keep Alive cards sit over it as dark inked bars.</p>
 <p data-i18n="help_themes_trash_p2">The ink is fainter behind the Devices and Services tables and the terminal, so every row stays readable, and a selected row shows light text in every accent. Under a Windows high contrast theme, the ink steps aside for the system colors.</p>
 </div></div></div>
@@ -365,7 +363,7 @@ html[data-theme="light"] .help-cat { text-shadow: none; }
 <p data-i18n="tk_exp_body_p2">In Topology it drops those entirely, because there is no table on screen to write, and offers the picture instead: a transparent PNG to drop onto someone else's document, a JPG flattened onto the theme's own surface and grain for the places that refuse transparency, and an HTML page carrying real SVG, which stays sharp at any size and can be edited afterwards. In Keep Alive it writes the run as CSV or as a page, or the cards themselves as a picture.</p>
 <p data-i18n="tk_exp_body_p3">In the Terminal it writes the session to a text file, scrollback included. Files are named with the date and time, so exporting the same network twice in an afternoon does not overwrite the morning's evidence.</p>
 <p data-i18n="tk_exp_vector">The picture exports render the whole canvas rather than the part of it on screen, so a device you scrolled past is still in the file, in the position you left it. The SVG is written from the canvas itself, one element per connector and per device box, reading its colors from the theme you are using, so it arrives as shapes and text you can restyle rather than as pixels.</p>
-<p data-i18n="tk_exp_html">The HTML report is one self-contained file. It carries the whole device table with every column sortable by clicking its heading, addresses sorted as numbers rather than as text, device types colored the way they are in the app, and a theme and accent picker with the same fifteen themes, remembered in the browser for the next time that report is opened. It needs nothing from the network to render.</p>
+<p data-i18n="tk_exp_html">The HTML report is one self-contained file. It carries the whole device table with every column sortable by clicking its heading, addresses sorted as numbers rather than as text, device types colored the way they are in the app, and a theme and accent picker with the same thirteen themes, remembered in the browser for the next time that report is opened. It needs nothing from the network to render.</p>
 <p data-i18n="tk_exp_trashpolka">Reports saved under Trash Polka open in its black and blood red, with the same ink behind the page. Every report offers Trash Polka in its theme switcher.</p>
 <p data-i18n="tk_exp_newfolder">The file picker has a New folder button, also on Ctrl+Shift+N. It checks the name first and says what is wrong with it before anything is created. A network share that stops answering never freezes the picker, and screen readers hear why a name was refused.</p>
 </div></div></div>
@@ -411,7 +409,7 @@ html[data-theme="light"] .help-cat { text-shadow: none; }
 <tr><td><code>/sort field</code>, <code>/descending</code>, <code>/limit N</code></td><td data-i18n="tk_cli_sorting">Order by IP, hostname, MAC, vendor, type or open-port count, reverse it if wanted, then cap the result count.</td></tr>
 <tr><td><code>/format kind</code></td><td data-i18n="tk_cli_format">Select table, CSV, JSON or interactive HTML. The shorthand flags <code>/table</code>, <code>/csv</code>, <code>/json</code> and <code>/html</code> do the same.</td></tr>
 <tr><td><code>/export &lt;path&gt;</code></td><td data-i18n="tk_cli_export">Write the output to a file. The .csv, .json, .html or .htm extension selects its format unless /format overrides it.</td></tr>
-<tr><td><code>/no-header</code>, <code>/theme name</code></td><td data-i18n="tk_cli_headers">Drop table/CSV headings, or select any of the fifteen app themes for HTML output, such as <code>/theme trashpolka</code>.</td></tr>
+<tr><td><code>/no-header</code>, <code>/theme name</code></td><td data-i18n="tk_cli_headers">Drop table/CSV headings, or select any of the thirteen app themes for HTML output, such as <code>/theme trashpolka</code>.</td></tr>
 <tr><td><code>/fail-empty</code></td><td data-i18n="tk_cli_failempty">Return exit code 3 when filtering leaves no devices, making empty automation results explicit.</td></tr>
 <tr><td><code>/quiet</code></td><td data-i18n="tk_cli_quiet">Suppress normal progress and results. Intended for unattended use with /export and an exit-code check.</td></tr>
 <tr><td><code>/log &lt;path&gt;</code></td><td data-i18n="tk_cli_log">Also write status, progress and errors to a file. On Windows, use it from PowerShell, which never hands a GUI app its <code>2&gt;</code> redirect.</td></tr>
@@ -625,7 +623,7 @@ paint();
 <script src="ks-i18n-nl.js?v=2"></script>
 <script src="ks-i18n-th.js?v=2"></script>
 <script src="ks-i18n-topology.js?v=1"></script>
-<script src="ks-i18n-linux.js?v=6"></script>
+<script src="ks-i18n-linux.js?v=7"></script>
 <script src="ks-i18n-201.js?v=2"></script>
 <script src="ks-i18n-202.js?v=3"></script>
 <script src="ks-i18n-202-site.js?v=1"></script>
