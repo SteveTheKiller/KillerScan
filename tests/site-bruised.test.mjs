@@ -70,7 +70,7 @@ test('every color of Bruised, Mourning and Sepulchre has its logos', () => {
     for (const kind of ['logo', 'whole']) assert.match(read(`brand/killerscan-${kind}-${theme}-${color}.svg`), /<svg/);
 });
 
-test('every language has Bruised and Sepulchre, thirteen themes and 69 looks', () => {
+test('every language has Bruised, Mourning and Sepulchre, thirteen themes and 76 looks', () => {
   for (const page of pages) for (const [language, words] of Object.entries(texts(page))) assert.ok(words.ui_theme_bruised, `${page} ${language}`);
 
   const home = texts('index'), help = texts('help');
@@ -78,10 +78,10 @@ test('every language has Bruised and Sepulchre, thirteen themes and 69 looks', (
   for (const language of Object.keys(home)) {
     const name = home[language].ui_theme_bruised;
     for (const text of [home[language].f_themes_d, help[language].help_themes]) {
-      assert.match(text, /69|৬৯/, language);
-      assert.doesNotMatch(text, /57|৫৭|62|৬২/, language);
+      assert.match(text, /76|৭৬/, language);
+      assert.doesNotMatch(text, /57|৫৭|62|৬২|69|৬৯/, language);
       // Some languages decline the name.
-      for (const theme of [name, home[language].ui_theme_sepulchre.replace(/^ال/, '')])
+      for (const theme of [name, ...[home[language].ui_theme_mourning, home[language].ui_theme_sepulchre].map(each => each.replace(/^ال/, ''))])
         assert.ok(text.includes(theme) || text.includes(theme.slice(0, -1)), `${language} names ${theme}: ${text}`);
     }
     for (const caption of [home[language].shot_3, home[language].shot_8]) {

@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
+- A device's type can be read in the row under the mouse in every theme, and the log in Keep Alive changes its red and green with the theme.
 - A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
@@ -30,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 - The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name.
-- Bruised and Sepulchre are each one theme in eight colors. Bruised takes the place of Blood, Greed and Cyanotic, and the one you use keeps its color.
+- Bruised, Mourning and Sepulchre are each one theme in eight colors. Bruised takes the place of Blood, Greed and Cyanotic, and the one you use keeps its color. Mourning opens in lavender, and its other colors have a light window around dark pages.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
 
 ### Added
@@ -39,7 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Dutch and Thai, bringing KillerScan to 30 languages.
 - Four shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages and Shift+F12 the release notes, and Ctrl+Q quits. In the terminal, Ctrl+Q stays the shell's.
 - `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
-- `/theme` can name a color for an HTML report, such as `/theme bruised-green` or `/theme sepulchre-blue`.
+- `/theme` can name a color for an HTML report, such as `/theme bruised-green` or `/theme mourning-blue`.
 - The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - Exposure, a theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
 
