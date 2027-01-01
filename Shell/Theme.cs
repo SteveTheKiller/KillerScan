@@ -153,8 +153,8 @@ namespace KillerScan.Shell
         private double BarPixels => BarScale * System.Windows.Media.VisualTreeHelper.GetDpi(TitleBarParts).DpiScaleY;
 
         /// <summary>
-        /// The family's 29px bar (TitleBarHeight), and on 98SE a 27px caption, the scan bar's buttons with 2px over and
-        /// under them. All of it grows with the app size as one piece, to whole pixels (KillerUI TitleBarSize), and
+        /// The family's 34px bar (TitleBarHeight, with 1 over it and 4 under it; 29 in a contrast theme), and on 98SE a 27px
+        /// caption, the scan bar's buttons with 2px over and under them. All of it grows with the app size as one piece, to whole pixels (KillerUI TitleBarSize), and
         /// the view tabs beside it.
         /// The row, the draggable caption and the window buttons move together, or the strip you can drag stops matching the
         /// bar you can see.
@@ -188,6 +188,9 @@ namespace KillerScan.Shell
             // theme's. In 98SE their size is TitleBarSize's.
             if (flat) CaptionButtons.Resources.Remove("CaptionButtonHeight");
             else CaptionButtons.Resources["CaptionButtonHeight"] = h / scale;
+            // The device filter stands among the window's buttons, which fill the bar, and keeps to the line of the scan bar.
+            Thickness room = TitleBarParts.Margin;
+            TitleTools.Margin = new Thickness(0, 0, 6, (room.Bottom - room.Top) / scale);
         }
 
         /// <summary>

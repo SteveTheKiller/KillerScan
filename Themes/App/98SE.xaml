@@ -13,8 +13,6 @@
     <!-- No strokes here. -->
     <Thickness x:Key="ScanHeadingIconMargin">0,0,6,0</Thickness>
     <Thickness x:Key="HistoryDateMargin">0</Thickness>
-    <!-- Win98's caption buttons sit 2px in from the right, in the middle of the caption (Shell/Theme.cs SizeTitleBar). -->
-    <Thickness x:Key="ScanCaptionButtonsMargin">0,0,2,0</Thickness>
     <!-- Plain white, as a Win98 list view. With Film Grain on, the theme's FieldGrainOpacity puts the grain on it
          (Themes/98SE.xaml, Controls/GrainTexture.cs). -->
     <SolidColorBrush x:Key="ScanContentPaneBrush" Color="#ffffff" po:Freeze="True"/>

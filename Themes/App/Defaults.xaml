@@ -26,8 +26,8 @@
     <!-- The devices pane sits 4px in from the window, the family gutter (8 until KillerPDF 1.9.7). -->
     <Thickness x:Key="DevicesPaneMargin">0,0,4,0</Thickness>
     <!-- The title-bar scan bar rides in the logo row, which TitleLogoMargin and TitleLogoTransform push down. A -6 top
-         margin cancels that, so the scan bar is centered in the title bar at every app size: Scan, Location and the
-         address box (23 tall) sit 3px clear of the 29px bar above and below. At -7 it sat a pixel high. -->
+         margin cancels that, so the scan bar is centered on the bar's 29px of parts at every app size: Scan, Location and
+         the address box (23 tall) sit 3px clear of them above and below. At -7 it sat a pixel high. -->
     <Thickness x:Key="ScanTitleToolbarMargin">16,-6,0,0</Thickness>
     <!-- A key on the F1 keyboard. -->
     <CornerRadius x:Key="KeyCapCornerRadius">0</CornerRadius>
@@ -37,7 +37,6 @@
     <Thickness x:Key="HistoryDateMargin">11,0,13,0</Thickness>
     <!-- The scan bar's inset after the wordmark; 98SE's title is plain text and has none. -->
     <Thickness x:Key="ScanToolbarInset">8,0,0,0</Thickness>
-    <Thickness x:Key="ScanCaptionButtonsMargin">0</Thickness>
     <!-- The info panel sits 8 inside the card's border on both sides with an 18px chin, as KillerPDF's About. -->
     <Thickness x:Key="ScanAboutContentMargin">8,10,8,18</Thickness>
     <!-- Takes the list out to the card's edge, over ShortcutsContentMargin (Services/ThemeManager.cs), and no further. -->

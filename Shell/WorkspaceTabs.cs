@@ -261,7 +261,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// The tab's padding and the layers that reach out through it. In the title bar the tab is 2px shorter than
-        /// the bar, 27px at 100%, so it stands clear of the bar's top, and keeps its icon. The padding takes the tab's own
+        /// the bar, 32px at 100%, so it stands clear of the bar's top, and keeps its icon. The padding takes the tab's own
         /// border off the inset, so the icon and title sit at the same spot whether the tab is active (1px outline),
         /// inactive (right divider) or just left of the active one (no divider): selecting a tab used to push them
         /// 1px down and right. The grain, shade and ink still reach the face's edges (and past its sides under the
@@ -273,7 +273,7 @@ namespace KillerScan.Shell
         {
             // The row's tab stays 29px tall with its title where the active one always had it, 7px down. The title bar
             // grows with the app size to whole pixels (Theme.cs SizeTitleBar) while the band scales exactly, so there the
-            // tab's height is set in screen pixels from the bar's: 27 tall, 6 above the 16px title and 5 below at 100%.
+            // tab's height is set in screen pixels from the bar's: 32 tall, 7 above the 16px title and 9 below at 100%.
             var inset = new Thickness(14, 7, 16, 6);
             double row = 0;
             if (_tabsInTitle)
@@ -291,7 +291,10 @@ namespace KillerScan.Shell
                 else
                 {
                     double room = Math.Max(2, (_titleBarHeight - TitleTabClear) / scale - TabTitleHeight);
-                    inset = new Thickness(14, room / 2 + 0.5, 16, room / 2 - 0.5);
+                    // The bar has 1 over the app's name and 4 under it (KillerUI TitleBarSize), so a tab's title stands over the
+                    // middle, on the name's line. A contrast theme's bar has neither.
+                    double lift = SystemParameters.HighContrast ? -0.5 : 1;
+                    inset = new Thickness(14, room / 2 - lift, 16, room / 2 + lift);
                 }
             }
             // 98SE: a Win98 tab is short. The family's 98SE tab padding (KillerUI TabPadding) sets its height in its own row,

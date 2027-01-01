@@ -162,6 +162,7 @@ internal static class Program
                 return 0;
             }
             if (args.SequenceEqual(new[] { "--title-tabs", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--title-contrast", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Contrast); return 0; }
             if (args.SequenceEqual(new[] { "--title-labels-outside", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.LabelsOutside); return 0; }
             if (args.SequenceEqual(new[] { "--tab-shadow", "--demo" })) { RealAppHost.Run(TabShadowTests.Run); return 0; }
             if (args.SequenceEqual(new[] { "--site-shots" })) { HistoryUiTests.Isolated = SiteShots.Run; await HistoryUiTests.Run(lifecycleOnly: true); return 0; }

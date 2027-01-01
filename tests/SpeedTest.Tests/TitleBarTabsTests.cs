@@ -106,7 +106,7 @@ internal static class TitleBarTabsTests
         }
 
         InTitle("1700 wide");
-        LabelSteady(window, strip, "1700 wide", 27);
+        LabelSteady(window, strip, "1700 wide", 32);
         double settled = Bounds(strip, window).Left;
         Save(window, shots, "title-tabs-dark-1700");
         foreach (var view in new[] { "topology", "scan" })
@@ -240,7 +240,7 @@ internal static class TitleBarTabsTests
             AppDoors.AppSize(window, scale);
             string at = $"{scale * 100:0}% app size";
             InTitle(at);
-            LabelSteady(window, strip, at, Math.Round(29 * scale) - 2);
+            LabelSteady(window, strip, at, Math.Round(34 * scale) - 2);
             ScanBarCentered(window, shots, at);
             BarFits(window, at, scale);
             Save(window, shots, $"title-tabs-dark-{scale * 100:0}");
@@ -290,7 +290,7 @@ internal static class TitleBarTabsTests
         ScanBarCentered(window, shots, "Light");
         AppDoors.Theme(window, Theme.TrashPolka);
         InTitle("Trash Polka");
-        LabelSteady(window, strip, "Trash Polka", 27);
+        LabelSteady(window, strip, "Trash Polka", 32);
         Save(window, shots, "title-tabs-trashpolka-1700");
         ScanBarCentered(window, shots, "Trash Polka");
         AppDoors.Theme(window, Theme.SE98);
@@ -527,6 +527,66 @@ internal static class TitleBarTabsTests
     }
 
     /// <summary>
+    /// The bar has 1 over the app's name and 4 under it, the window's buttons fill it, and the filter and the tabs' titles keep
+    /// to the line of what is beside them. A Windows contrast theme turned on while the app is open takes the 5 away, and
+    /// turned off it gives them back. 98SE never has them, and its window's buttons stay 2 in from the right.
+    /// STAND-IN: the contrast theme is WPF's own record of it and the event WPF raises, so Windows' setting isn't touched.
+    /// </summary>
+    internal static void Contrast(MainWindow window)
+    {
+        string? shots = Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS");
+        if (shots is { Length: > 0 }) Directory.CreateDirectory(shots); else shots = null;
+        if (SystemParameters.HighContrast) { Console.WriteLine("SKIP: Windows has a contrast theme on already."); return; }
+        AppDoors.Key(window, System.Windows.Input.Key.Up, System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift);
+        window.Width = 1700; window.Height = 800;
+        var record = typeof(SystemParameters).GetField("_highContrast", Any)!;
+        var raised = typeof(SystemParameters).GetField("StaticPropertyChanged", Any)!;
+        void Switch(bool on)
+        {
+            record.SetValue(null, on);
+            ((System.ComponentModel.PropertyChangedEventHandler)raised.GetValue(null)!).Invoke(null, new System.ComponentModel.PropertyChangedEventArgs("HighContrast"));
+            Pump(700);
+        }
+        foreach (var (theme, size) in new[] { (Theme.Dark, 1.0), (Theme.Light, 1.25), (Theme.SE98, 1.0) })
+        {
+            AppDoors.Theme(window, theme);
+            AppDoors.AppSize(window, size);
+            Pump(700);
+            bool classic = theme == Theme.SE98;
+            string at = $"{theme} at {size * 100:0}%";
+            Check(at, classic ? 27 : Math.Round(34 * size), classic);
+            Save(window, shots, $"title-contrast-{theme}-{size * 100:0}");
+            try
+            {
+                Switch(true);
+                Check(at + ", contrast on", classic ? 27 : Math.Round(29 * size), classic);
+            }
+            finally { Switch(false); }
+            Check(at + ", contrast off again", classic ? 27 : Math.Round(34 * size), classic);
+        }
+        if (Failures.Count > 0) throw new InvalidOperationException(string.Join("\n", Failures));
+        Console.WriteLine("PASS: the title bar follows a contrast theme while the app is open.");
+
+        void Check(string when, double want, bool classic)
+        {
+            var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
+            var title = (Panel)window.FindName("TitleBarGrid");
+            Rect bar = Bounds(title, window), close = Bounds(((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last(), window);
+            Rect button = Bounds((FrameworkElement)scan.FindName("ScanBtn"), window), filter = Bounds((FrameworkElement)scan.FindName("FilterToggleButton"), window);
+            var tab = ((Panel)Field(window, "_viewTabStrip")!).Children.OfType<FrameworkElement>().First();
+            Rect label = Bounds(Label(tab), window);
+            double Middle(Rect r) => (r.Top + r.Bottom) / 2 - bar.Top;
+            Console.WriteLine($"{when}: bar {bar.Height:0.##}, close {close.Top - bar.Top:0.##} to {close.Bottom - bar.Top:0.##} and {bar.Right - close.Right:0.##} in, middle of Scan {Middle(button):0.##}, " +
+                $"filter {Middle(filter):0.##}, a tab's title {Middle(label):0.##}, in the bar {ReferenceEquals(((FrameworkElement)Field(window, "_viewTabBand")!).Parent, title)}.");
+            double inset = classic ? 2 : 0;
+            if (Math.Abs(bar.Height - want) > 0.01) Failures.Add($"{when}: the title bar is {bar.Height:0.##} tall, want {want}.");
+            if (Math.Abs(close.Top - bar.Top - inset) > 0.01 || Math.Abs(bar.Bottom - close.Bottom - inset) > 0.01 || Math.Abs(bar.Right - close.Right - inset) > 0.01)
+                Failures.Add($"{when}: the close button is {close.Top - bar.Top:0.##} under the bar's top, {bar.Bottom - close.Bottom:0.##} over its foot and {bar.Right - close.Right:0.##} in, want {inset} each.");
+            if (Math.Abs(Middle(filter) - Middle(button)) > 0.6) Failures.Add($"{when}: the filter's middle is at {Middle(filter):0.##} and Scan's at {Middle(button):0.##}.");
+        }
+    }
+
+    /// <summary>
     /// A large app in a narrow window has Keep Alive's Start and Stop past the window's edge. There is nothing to center on
     /// there, and a picture of the window for it at every layout pass would slow the whole app down.
     /// </summary>
@@ -622,9 +682,9 @@ internal static class TitleBarTabsTests
 
     /// <summary>
     /// The title bar grows with the app size as one piece, the icon and the window buttons too: the
-    /// bar is 29px times the app size to whole pixels, the address box keeps at least a pixel over and under it at every
+    /// bar is 34px times the app size to whole pixels, the address box keeps at least a pixel over and under it at every
     /// size from 70% to 250%, the draggable caption and the window buttons match it, and the
-    /// scan bar keeps its 3px of clearance, grown with the app size, over and under it. At 125% Scan used to fill all
+    /// scan bar keeps 4px over it and 7px under it, grown with the app size. At 125% Scan used to fill all
     /// but a quarter pixel of a 29px bar and the address box touched both edges.
     /// </summary>
     private static void BarFits(MainWindow window, string when, double scale)
@@ -634,9 +694,11 @@ internal static class TitleBarTabsTests
         var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
         var scanButton = (FrameworkElement)scan.FindName("ScanBtn");
         Rect bar = Bounds(title, window), button = Bounds(scanButton, window);
-        // 29 times the size, or the view bar's height times the size plus a pixel each side where that is taller (70%).
+        // 29 times the size, or the view bar's height times the size plus a pixel each side where that is taller (70%), and
+        // over and under that the 1 and the 4 the app's name has for itself.
         var viewBar = (FrameworkElement)Field(window, "_workspaceToolbar")!;
-        double want = Math.Max(Math.Round(29 * scale), Math.Ceiling(viewBar.ActualHeight * scale - 0.01) + 2);
+        double content = Math.Ceiling(viewBar.ActualHeight * scale - 0.01) + 2;
+        double want = Math.Round((content > Math.Round(29 * scale) ? content : 29 * scale) + 5 * scale);
         DragEndsWithTheBar(window, when, bar);
         Rect close = Bounds(((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last(), window);
         Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
@@ -647,8 +709,8 @@ internal static class TitleBarTabsTests
             $"Scan {button.Height:0.##} tall with {over:0.##} over and {under:0.##} under.");
         if (Math.Abs(bar.Height - want) > 0.01) Failures.Add($"{when}: the title bar is {bar.Height:0.##} tall, want {want}.");
         if (Math.Abs(close.Height - want) > 0.01) Failures.Add($"{when}: the window buttons are {close.Height:0.##} tall, want {want}.");
-        if (Math.Abs(over - clear) > 1 || Math.Abs(under - clear) > 1)
-            Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the title bar, want {clear:0.##} each.");
+        if (Math.Abs(over - clear - scale) > 1 || Math.Abs(under - clear - 4 * scale) > 1)
+            Failures.Add($"{when}: Scan has {over:0.##} over and {under:0.##} under it in the title bar, want {clear + scale:0.##} and {clear + 4 * scale:0.##}.");
         // The address box is the tallest thing in the bar, and touching the bar's edge it ran over the pane's border
         // below, so it always keeps at least a pixel each side.
         var box = (FrameworkElement)scan.FindName("SubnetInput");

@@ -21,6 +21,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'Window test build failed' }
 $suiteExe = Join-Path $PSScriptRoot 'tests\SpeedTest.Tests\bin\Release\net48\SpeedTest.Tests.exe'
 $windowSuites = @(
     @{ Switch = '--title-tabs'; Seconds = 360; Name = 'Title bar tabs' },
+    @{ Switch = '--title-contrast'; Seconds = 180; Name = 'Title bar in a contrast theme' },
     @{ Switch = '--trash-polka-surfaces'; Seconds = 360; Name = 'Trash Polka surfaces' },
     @{ Switch = '--release-ui'; Seconds = 600; Name = 'Release UI' },
     @{ Switch = '--scan-options-ui'; Seconds = 600; Name = 'Scan settings' },

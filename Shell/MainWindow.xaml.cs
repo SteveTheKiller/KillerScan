@@ -102,6 +102,13 @@ namespace KillerScan.Shell
             void FitBarToDisplay() { SizeTitleBar(); SizeFooter(); DressScanBarButtons(); }
             DpiChanged += (_, _) => Dispatcher.BeginInvoke(new Action(FitBarToDisplay));
             DpiChanged += (_, _) => ApplyTabTuck();
+            // A contrast theme's title bar is 5 lower, and Windows can turn one on or off while the app is open.
+            void FitBarToContrast(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+            {
+                if (e.PropertyName == nameof(SystemParameters.HighContrast)) Dispatcher.BeginInvoke(new Action(FitBarToDisplay));
+            }
+            SystemParameters.StaticPropertyChanged += FitBarToContrast;
+            Closed += (_, _) => SystemParameters.StaticPropertyChanged -= FitBarToContrast;
 
             Loaded += (_, _) =>
             {

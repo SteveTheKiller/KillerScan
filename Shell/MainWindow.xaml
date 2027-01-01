@@ -166,7 +166,7 @@
                 <!-- Window Controls (Segoe MDL2 glyphs, matched to KillerPDF) -->
                 <!-- As tall as the bar. On 98SE they fill it with two pixels left over, under and beside them. -->
                 <StackPanel x:Name="CaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
-                            Margin="{DynamicResource ScanCaptionButtonsMargin}"
+                            Margin="{DynamicResource CaptionButtonsMargin}"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                     <!-- The device filter, where KillerShell keeps its search: left of the window
                          controls (Shell/Workspace.cs moves it here from the scan bar). -->
