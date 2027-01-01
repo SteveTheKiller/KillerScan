@@ -10,7 +10,7 @@ using System.Windows.Threading;
 // right-aligned before the window buttons, with their feet tucked into the pane's top edge just
 // below, so the active tab still runs into its page. The tabs keep their icon there, all one width
 // (TitleTabMax at most, or as much as the longest name in the language needs, so no name is cut),
-// and always leave at least TitleTabGrab of empty title bar to drag the window by.
+// and may fill the bar up to what is left of them: the app's icon and name are there to drag the window by.
 // 98SE does the same with its own gray tabs (RetroTabs.cs): the scan bar rides in its caption too,
 // and the open tab stands 2px under the caption's top and runs into the page (KillerUI TitleTabs).
 // When the bar is too short for that, or the tabs are at the bottom, they sit in their own
@@ -20,7 +20,7 @@ namespace KillerScan.Shell
 {
     public partial class MainWindow
     {
-        private const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGrab = 120, TitleTabGap = 8;
+        private const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGap = 8;
         private bool _tabsInTitleSetting;
         private bool _tabsInTitle;
         private double _titleTabLeft, _titleTabWidth;
@@ -84,8 +84,8 @@ namespace KillerScan.Shell
         }
 
         /// <summary>
-        /// True when the five tabs fit the title bar at TitleTabMin or wider with TitleTabGrab left to
-        /// drag by. Left is the strip's left edge in the title bar, width one tab's width in the band's
+        /// True when the five tabs fit the title bar at TitleTabMin or wider, with TitleTabGap on both
+        /// sides. Left is the strip's left edge in the title bar, width one tab's width in the band's
         /// own units (the band carries the app size as a LayoutTransform).
         /// </summary>
         private bool TitleTabsFit(out double left, out double width)
@@ -115,7 +115,7 @@ namespace KillerScan.Shell
             // A name can measure wider up here than in the row. Fitting by the last measurement alone sent the tabs up and
             // down without end, so the widest one counts.
             double name = _titleNameWidest = System.Math.Max(_titleNameWidest, WidestTabName());
-            double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGrab - 2 * overhang) / count);
+            double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGap - 2 * overhang) / count);
             if (count == 0 || each < System.Math.Max(TitleTabMin, name) * scale) return false;
             left = right - each * count - 2 * overhang;
             width = each / scale;

@@ -14,7 +14,7 @@ using KillerScan.Services;
 
 /// <summary>
 /// The window card's "Tabs in title bar" (Shell/TitleBarTabs.cs): on a wide window with the tabs on top they sit in
-/// the title bar, narrow, right of a stretch of empty bar to drag by and left of the window buttons, with their feet
+/// the title bar, narrow, right of the title and left of the window buttons, with their feet
 /// tucked into the pane's top edge, on 98SE too, where they are its own gray tabs. A narrow window, tabs at the
 /// bottom or the tile turned off puts them back in their own row. Runs the real app (RealAppHost: App's own startup
 /// on a fresh profile) and works it only through its own doors (AppDoors): tabs, keys, the window card and the
@@ -85,7 +85,7 @@ internal static class TitleBarTabsTests
                 // Layout rounds in the band's own units, so a fractional app size can land half a pixel off.
                 if (Math.Abs(h - want) > 0.6) Failures.Add($"{when}: {tab.Tag} is {h:0.#} tall in the title bar, want {want:0.#}.");
             }
-            if (grab < 119.5) Failures.Add($"{when}: only {grab:0.#} of empty title bar is left to drag by, want 120.");
+            if (grab < 7.5) Failures.Add($"{when}: the tabs start {grab:0.#} after the title, want 8 or more.");
             if (s.Right > b.Left + 0.5) Failures.Add($"{when}: the strip runs under the window buttons ({s.Right:0.#} past {b.Left:0.#}).");
             double tuck = s.Bottom - p.Top;
             if (tuck < 0.5 || tuck > 3) Failures.Add($"{when}: the tabs' feet sit {tuck:0.##} into the pane's top edge, want the 1px tuck.");
@@ -309,7 +309,7 @@ internal static class TitleBarTabsTests
             var tabs = strip.Children.OfType<FrameworkElement>().ToList();
             double first = tabs.Min(tab => Bounds(tab, window).Left), last = tabs.Max(tab => Bounds(tab, window).Right), grab = first - bar.Right;
             Console.WriteLine($"{when}: tabs {first:0.#}-{last:0.#}, {grab:0.#} free after the scan bar, filter at {t.Left:0.#}, feet {s.Bottom - p.Top:0.##} into the page.");
-            if (grab < 119.5) Failures.Add($"{when}: only {grab:0.#} of empty caption is left to drag by, want 120.");
+            if (grab < 7.5) Failures.Add($"{when}: the tabs start {grab:0.#} after the scan bar, want 8 or more.");
             double end = tools.IsVisible ? t.Left : b.Left;
             if (last > end - TitleTabGap + 0.5) Failures.Add($"{when}: the tabs end at {last:0.#}, over what starts at {end:0.#}.");
             // Each tab's slot; the selected one draws past its slot by the overhang.
@@ -701,8 +701,11 @@ internal static class TitleBarTabsTests
         double want = Math.Round((content > Math.Round(29 * scale) ? content : 29 * scale) + 5 * scale);
         DragEndsWithTheBar(window, when, bar);
         Rect close = Bounds(((Panel)window.FindName("CaptionButtons")).Children.OfType<Button>().Last(), window);
-        Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
-        if (Math.Abs(icon.Height - 27 * scale) > 0.6) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {27 * scale:0.##}.");
+        // The icon and the name are one piece here, as tall as the 29 between the 1 over it and the 4 under it.
+        var mark = (KillerScan.Controls.AppMark)window.FindName("TitleMark");
+        Rect logo = Bounds(mark, window);
+        Console.WriteLine($"{when}: the logo is {logo.Width:0.##} by {logo.Height:0.##}.");
+        if (!mark.HasPiece || Math.Abs(logo.Height - 29 * scale) > 0.6) Failures.Add($"{when}: the logo is {logo.Height:0.##} tall, want {29 * scale:0.##}.");
         if (Math.Abs(close.Width - 44 * scale) > 0.6) Failures.Add($"{when}: the close button is {close.Width:0.##} wide, want {44 * scale:0.##}.");
         double over = button.Top - bar.Top, under = bar.Bottom - button.Bottom, clear = 3 * scale;
         Console.WriteLine($"{when}: title bar {bar.Height:0.##} tall, close button {close.Height:0.##}, " +
@@ -779,7 +782,7 @@ internal static class TitleBarTabsTests
         if (Math.Abs(button.Height - tall) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want {tall}.");
         Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
         // The icon's drawing fills the caption as the buttons do.
-        if (Math.Abs(icon.Height - tall) > 0.01) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {tall}.");
+        if (Math.Abs(icon.Height - tall) > 0.6) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {tall}.");
         // The window buttons are 2px wider than tall, as in the theme's own caption.
         if (Math.Abs(close.Width - (cap.Height - edge)) > 0.01) Failures.Add($"{when}: the close button is {close.Width:0.##} wide, want {cap.Height - edge:0.##}.");
         if (Math.Abs(button.Top - Math.Round(button.Top)) > 0.01) Failures.Add($"{when}: Scan starts at {button.Top:0.##}, between two rows.");

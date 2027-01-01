@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In every theme but 98SE, each key on the F1 keyboard says in a word or two what it does.
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
+- The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
 
 ### Added

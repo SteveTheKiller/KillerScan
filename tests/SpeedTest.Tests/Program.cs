@@ -161,7 +161,7 @@ internal static class Program
                 RealAppHost.Run(w => { RealAppHost.Save(RealAppHost.Capture(w), folder, "real-app-smoke"); Console.WriteLine($"Opened {w.ActualWidth:0}x{w.ActualHeight:0}, theme {KillerScan.Services.ThemeManager.Current}."); });
                 return 0;
             }
-            if (args.SequenceEqual(new[] { "--title-tabs", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Run); return 0; }
+            if (args.SequenceEqual(new[] { "--title-tabs", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Run, 12); return 0; }
             if (args.SequenceEqual(new[] { "--title-contrast", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.Contrast); return 0; }
             if (args.SequenceEqual(new[] { "--title-labels-outside", "--demo" })) { RealAppHost.Run(TitleBarTabsTests.LabelsOutside); return 0; }
             if (args.SequenceEqual(new[] { "--tab-shadow", "--demo" })) { RealAppHost.Run(TabShadowTests.Run); return 0; }
