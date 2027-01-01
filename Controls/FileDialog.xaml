@@ -348,7 +348,7 @@
                 <Grid>
                     <!-- The icon and the name in one piece, with the caller's Title 8 after it (AppMark.cs). The row in
                          it is what 98SE, a contrast theme and an app without the artwork have. -->
-                    <kui:AppMark IsHitTestVisible="False" HorizontalAlignment="Left" Margin="2,0,0,0">
+                    <kui:AppMark Caption="True" IsHitTestVisible="False" HorizontalAlignment="Left" Margin="2,0,0,0">
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                                FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
                                Foreground="{DynamicResource FilenameBrush}" TextTrimming="CharacterEllipsis"
@@ -383,7 +383,7 @@
                          the wordmark's lift and bleed never move it. -->
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                                FontFamily="{DynamicResource ChromeFontFamily}"
-                               FontSize="{DynamicResource MenuFontSize}" FontWeight="Bold"
+                               FontSize="{DynamicResource PlainTitleSize}" FontWeight="Bold"
                                Foreground="{DynamicResource ChromeTextBrush}"
                                Visibility="{DynamicResource DialogPlainTitleVisibility}"
                                VerticalAlignment="Center" IsHitTestVisible="False"/>

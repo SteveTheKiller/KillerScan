@@ -96,6 +96,12 @@ internal static class RetroTabJoinTests
             // Beside the tab's right edge, clear of its title: from the tab's face, over the page's edge, into the page.
             Color[] down = Column(shot, (int)right - (int)Math.Round(16 * display * size), top - 8, (int)Math.Round(16 * display));
             if (down.Distinct().Count() != 1) failures.Add($"{where} the active tab and its page are not one surface: {Say(down)}.");
+            // Across the tab under its title: each edge is whole pixels of its own color, with nothing blended beside it.
+            int line = (int)Math.Max(1, Math.Round(display)), l = (int)Math.Round(left), r = (int)Math.Round(right);
+            Color[] across = Row(shot, l, top - 1 - line, r - l);
+            string face = Say(new[] { across[across.Length / 2] }).Split(' ')[0];
+            string sides = $"#ffffff x{line}, #dfdfdf x{line}, {face} x{r - l - 4 * line}, #808080 x{line}, #000000 x{line}";
+            if (Say(across) != sides) failures.Add($"{where} across the open tab the colors are {Say(across)}, want {sides}.");
             if (!ownRow) return;
             // Every row from under the tab's cut corner into the page: the strip, then white, then #dfdfdf, then the face.
             int from = (int)Math.Round(tab.TranslatePoint(new Point(0, 0), window).Y * display) + (int)Math.Ceiling(3 * display);

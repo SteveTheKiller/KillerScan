@@ -185,6 +185,7 @@ namespace KillerFamily.Accessibility
             Brushes(System.Windows.Media.Brushes.Transparent, "CaptionButtonBrush", "PrimaryButtonEdgeBrush");
             // Straight tabs and buttons, and the open tab has its line instead of a stroke behind its name.
             d["CutPaper"] = false;
+            d["PlainCaptions"] = false;
             d["OneColorIcons"] = true;   // the Killer icons, in the color of the text (CutIcon.cs)
             KillerFamily.Theming.CutButtons.IconRoom(d, classic: false);
             KillerFamily.Theming.CutButtons.TableHeads(d, classic: true);

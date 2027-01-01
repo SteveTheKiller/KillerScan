@@ -13,10 +13,15 @@ namespace KillerFamily.Windowing
     /// it stands Above lower. The window's buttons fill the whole bar. Tabs are made for the height Grow returns. Beside the parts they end on the page,
     /// and among them they have to reach down by the parts' own Margin.Bottom, divided by the bar's scale.
     /// 98SE and contrast themes have a plain title and keep their height. The cards that take TitleBarHeight are as they were.</para>
+    /// <para>98SE's icon fills the bar: its drawing has 2 over and under it, and 1 in a bar lower than 24. The name is as large as
+    /// the bar allows. The app's icon takes TitleIconSize and TitleIconMargin (or MainTitleIconSize and MainTitleIconMargin), the
+    /// name PlainTitleSize, and the row they are in TitleLogoMargin. Symbols of the font on tabs and buttons in the bar take
+    /// CaptionSymbolSize.</para>
     /// </summary>
     /// <remarks>
-    /// Call Grow when the app size, the theme or the display's scale changes, once the window is loaded, and when what is in
-    /// the bar changes its height:
+    /// Call Grow when the app size, the theme or the display's scale changes, once the window is loaded, when what is in
+    /// the bar changes its height, and when a contrast theme goes on or off, which changes the height too
+    /// (HighContrastResources.SystemColorsRefreshed):
     ///   double bar = TitleBarSize.Grow(TitleBarParts, tall, _appScale, classic);
     /// Then give the bar's row that height, and take it for WindowChrome's CaptionHeight, which counts from the window's own
     /// frame. The parts are laid out in the bar's own units: divide a width on the screen by TitleTabs.BarScale to compare the two.
@@ -31,7 +36,12 @@ namespace KillerFamily.Windowing
     {
         private const string Bar = "TitleBarHeight", ButtonHeight = "CaptionButtonHeight", ButtonWidth = "CaptionButtonWidth",
             SideWidth = "TitleSideWidth",   // the button beside the open file's name, as wide as a caption button in 98SE
-            ButtonsMargin = "CaptionButtonsMargin";
+            ButtonsMargin = "CaptionButtonsMargin", NameSize = "PlainTitleSize", LogoMargin = "TitleLogoMargin", InCaption = "InCaption";
+        // KillerNotes and KillerSetup have names of their own for the title bar's icon, and all of them for its margin.
+        private static readonly string[] IconSizes = ["TitleIconSize", "MainTitleIconSize"], IconMargins = ["TitleIconMargin", "MainTitleIconMargin"];
+
+        /// <summary>98SE: the blue over and under the icon's drawing, and how large the name is, in a caption this tall.</summary>
+        private static (double Free, double Name) ClassicTitle(double bar) => (bar < 24 ? 1 : 2, bar < 21 ? 11 : bar < 24 ? 12 : 14);
 
         /// <summary>The room over the app's name and under it, added to the theme's height at 100%.</summary>
         public const double Above = 1, Below = 4;
@@ -94,9 +104,12 @@ namespace KillerFamily.Windowing
             Scale(parts, scale);
             // The sizes are the bar's own, so the close buttons of the cards over the page keep the theme's.
             var own = parts.Resources;
+            if (own[InCaption] is not true) own[InCaption] = true;   // for AppMark and AppIcon
             if (!classic)
             {
-                foreach (string key in new[] { ButtonWidth, SideWidth }) own.Remove(key);
+                foreach (string key in new[] { ButtonWidth, SideWidth, NameSize, LogoMargin }) own.Remove(key);
+                foreach (string key in IconSizes) own.Remove(key);
+                foreach (string key in IconMargins) own.Remove(key);
                 if (above > 0)
                 {
                     var room = new Thickness(0, above, 0, below);
@@ -121,10 +134,22 @@ namespace KillerFamily.Windowing
             Set(ButtonHeight, height);
             Set(ButtonWidth, width);
             Set(SideWidth, width);
+            // The icon's drawing in whole pixels, with as many over it as under it (AppIcon.cs leaves its file's clear room away).
+            var (free, name) = ClassicTitle(bar);
+            double pixels = scale * display, edge = Math.Max(1, Math.Floor(free * pixels + 0.5));
+            double icon = Math.Max(1, Math.Round(bar * pixels) - 2 * edge) / pixels;   // rounded as the layout rounds the bar
+            foreach (string key in IconSizes) Set(key, icon);
+            foreach (string key in IconMargins) Around(key, new Thickness(0, 0, 4, 0));
+            Around(LogoMargin, new Thickness(edge / pixels, 0, 0, 0));
+            Set(NameSize, name);
 
             void Set(string key, double value)
             {
                 if (!(own[key] is double was && was == value)) own[key] = value;
+            }
+            void Around(string key, Thickness value)
+            {
+                if (!(own[key] is Thickness was && was == value)) own[key] = value;
             }
         }
     }

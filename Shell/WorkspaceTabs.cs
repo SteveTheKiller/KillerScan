@@ -162,18 +162,18 @@ namespace KillerScan.Shell
             name.Children.Add(label);
             // Icon at the tab's left edge, title centred in the whole tab.
             var content = new Grid { VerticalAlignment = VerticalAlignment.Center };
+            var symbol = new Glyph
+            {
+                Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
+            };
+            symbol.SetResourceReference(TextBlock.FontSizeProperty, "CaptionSymbolSize");
             var icon = new KillerFamily.Controls.CutIcon
             {
-                Size = 20, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
-                Child = new Glyph
-                {
-                    Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
-                    VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left
-                }
+                Size = 20, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, Child = symbol
             };
-            // The Killer icon is higher than the title and reaches into the tab's padding, so a tab stays as high as before.
-            // 98SE's own icon stays on its pixel without that.
-            void PlaceIcon() => icon.Margin = Controls.MenuGlyph.Outlined ? new Thickness(0, -3, 0, -3) : new Thickness();
+            // The icon is higher than the title and reaches into the tab's padding, so a tab stays as high as before.
+            void PlaceIcon() => icon.Margin = Controls.MenuGlyph.Outlined ? new Thickness(0, -3, 0, -3) : new Thickness(0, -2, 0, -2);
             PlaceIcon();
             content.Children.Add(icon);
             content.Children.Add(name);

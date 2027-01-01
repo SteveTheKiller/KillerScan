@@ -81,8 +81,9 @@ namespace KillerScan.Controls
     /// at startup, beside DialogChrome.IconUri: <c>AppMark.Art = WordmarkArt.Own;</c>
     /// <para>What it contains, such as a file's name, stands 8 after the border with its first text on the line "Killer" stands on.</para>
     /// <para>The stroke has the accent's color (HeadingMarkerBrush). In a window from right to left the piece is on the other side and not
-    /// mirrored. 98SE and a Windows contrast theme (CutPaper is false) have no piece, and neither has an app without artwork. What they show
-    /// instead is a child marked <c>AppMark.Plain="True"</c>, which has the whole place to itself and is hidden while there is a piece.</para>
+    /// mirrored. A Windows contrast theme has no piece, and neither has an app without artwork. 98SE has it everywhere but in the blue
+    /// title bar of a window or a dialog, which is what TitleBarSize.Grow has been called for or what says <see cref="Caption"/>. What they
+    /// show instead is a child marked <c>AppMark.Plain="True"</c>, which has the whole place to itself and is hidden while there is a piece.</para>
     /// <para>The mark fills its bar's height and puts the middle of the icon and the stroke on the middle of the bar. A drip and the shadow
     /// reach past it, so nothing around it clips.</para>
     /// </summary>
@@ -125,12 +126,26 @@ namespace KillerScan.Controls
         public static bool GetPlain(DependencyObject on) => on.GetValue(PlainProperty) is true;
         public static void SetPlain(DependencyObject on, bool value) => on.SetValue(PlainProperty, value);
 
+        // 98SE: its captions are plain, this one is in a caption, and the stroke's color everywhere else.
+        private static readonly DependencyProperty PlainCaptionsProperty = DependencyProperty.Register("PlainCaptions", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty InCaptionProperty = DependencyProperty.Register("InCaption", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty CaptionLightProperty = DependencyProperty.Register("CaptionLight", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+
+        /// <summary>What a title bar sets in its resources, for the marks and the icons in it.</summary>
+        internal const string InCaptionKey = "InCaption";
+
+        /// <summary>It is in a dialog's title bar. A window's says so through TitleBarSize.Grow.</summary>
+        public bool Caption { get => Resources[InCaptionKey] is true; set => Resources[InCaptionKey] = value; }
+
         private readonly Piece _piece;
 
         public AppMark()
         {
             _piece = new Piece(this);
             Children.Add(_piece);
+            this.SetResourceReference(PlainCaptionsProperty, "PlainCaptions");
+            this.SetResourceReference(InCaptionProperty, InCaptionKey);
+            this.SetResourceReference(CaptionLightProperty, "CaptionLightBrush");
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(StrokeProperty, "HeadingMarkerBrush");
             this.SetResourceReference(InkProperty, "TextBrush");
@@ -144,7 +159,9 @@ namespace KillerScan.Controls
         }
 
         /// <summary>Whether the icon and the name are one piece here, which the theme and the app's artwork decide.</summary>
-        public bool HasPiece => Mark is not null && GetValue(PaperProperty) is true;
+        public bool HasPiece => Mark is not null && (GetValue(PaperProperty) is true || Classic && GetValue(InCaptionProperty) is not true);
+
+        private bool Classic => GetValue(PlainCaptionsProperty) is true;
 
         /// <summary>The scale at which the icon alone fills a square of this size, with its shadow.</summary>
         internal static double IconScale(double side) => Art is { } art ? side / (Math.Max(art.Icon.Width, art.Icon.Height) + 2 * Reach) : 1;
@@ -370,7 +387,7 @@ new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Wid
                     if (_mark.Shows == AppMarkPart.Icon && !part.Icon || _mark.Shows == AppMarkPart.Words && part.Icon) continue;
                     Brush fill = part.Ink switch
                     {
-                        KillerWordmarkInk.Stroke => _mark.GetValue(StrokeProperty) as Brush ?? Brushes.Transparent,
+                        KillerWordmarkInk.Stroke => _mark.GetValue(_mark.Classic ? CaptionLightProperty : StrokeProperty) as Brush ?? Brushes.Transparent,
                         KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY),
                         KillerWordmarkInk.Gray => new SolidColorBrush(Gray),
                         KillerWordmarkInk.Red => new SolidColorBrush(Red),

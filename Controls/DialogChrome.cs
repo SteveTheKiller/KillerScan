@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
+using KillerFamily.Controls;
 #if !(NET48 || WINDOWS)
 using Image = KillerScan.Controls.AppIcon;   // the Linux icon draws itself and is not an Image
 #endif
@@ -76,22 +77,32 @@ namespace KillerScan.Controls
         /// gradient on several themes, and TextBrush is the color calibrated for the CONTENT
         /// surface (black on a light theme), which vanishes against it.
         /// </summary>
-        public static UIElement Wordmark(string subtitle)
+        public static UIElement Wordmark(string subtitle) => Wordmark(subtitle, AppName, WordmarkSplit, IconUri, null);
+
+        /// <summary>
+        /// The same with a name and an icon of its own in one piece, as the color pickers have:
+        /// <paramref name="piece"/> is their WordmarkArtColor.Own, and null the app's own. 98SE and a contrast theme show
+        /// <paramref name="icon"/> and <paramref name="name"/> in letters.
+        /// </summary>
+        public static UIElement Wordmark(string subtitle, string name, int split, Uri? icon, KillerWordmark? piece)
         {
-            // The icon and the name in one piece, where the theme and the app have it (AppMark.cs). A caption with a name of
-            // its own, as below, has no such piece.
+            // The icon and the name in one piece, where the theme and the app have it (AppMark.cs).
             var title = new TextBlock { Text = subtitle, TextTrimming = TextTrimming.CharacterEllipsis };
             title.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
             title.SetResourceReference(TextBlock.FontSizeProperty, "TitleSubtitleSize");
             title.SetResourceReference(TextBlock.ForegroundProperty, "ChromeTextBrush");
-            UIElement row = Wordmark(subtitle, AppName, WordmarkSplit, IconUri);
+            UIElement row = Wordmark(subtitle, name, split, icon);
             AppMark.SetPlain(row, true);
-            return new AppMark { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Children = { title, row } };
+            return new AppMark
+            {
+                Mark = piece, Called = piece is null ? null : name, Caption = true,
+                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Children = { title, row },
+            };
         }
 
         /// <summary>
-        /// A caption with its own play on the name and its own icon, as KillerPDF's ColorPDF color
-        /// picker has: <paramref name="name"/> splits at <paramref name="split"/> into the neutral and
+        /// A caption in letters with its own play on the name and its own icon:
+        /// <paramref name="name"/> splits at <paramref name="split"/> into the neutral and
         /// accent runs ("Color" | "Notes"), and <paramref name="icon"/> replaces the app icon.
         /// </summary>
         public static UIElement Wordmark(string subtitle, string name, int split, Uri? icon)
@@ -101,6 +112,7 @@ namespace KillerScan.Controls
             // open through a live theme switch must not keep the logotype painted over a Win98
             // caption, or the plain title over a wordmark theme.
             var host = new Grid { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+            host.Resources[AppMark.InCaptionKey] = true;   // the icon fills 98SE's caption
 
             // Icon + bold title, from the SAME keys the main window's caption uses, so the two
             // cannot disagree: TitleIconSize, TitleIconMargin, ChromeFontFamily, ChromeTextBrush.
@@ -115,10 +127,10 @@ namespace KillerScan.Controls
             var plain = new TextBlock
             {
                 Text = subtitle.Length > 0 ? name + " - " + subtitle : name,
-                FontSize = 11,
-                FontWeight = FontWeights.Bold,   // match the main window's plain title exactly
+                FontWeight = FontWeights.Bold,
                 VerticalAlignment = VerticalAlignment.Center,
             };
+            plain.SetResourceReference(TextBlock.FontSizeProperty, "PlainTitleSize");
             plain.SetResourceReference(TextBlock.FontFamilyProperty, "ChromeFontFamily");
             plain.SetResourceReference(TextBlock.ForegroundProperty, "ChromeTextBrush");
             flatRow.Children.Add(plain);

@@ -53,6 +53,8 @@ namespace KillerScan.Services
             // Inactive view tabs sit straight on the window background, with no shade under the strip, and the active tab
             // is outlined by the pane border instead (KillerPDF's tab).
             ThemeManager.SetIfAbsent(d, "TabStripFadeOpacity", 0.0);
+            // The title bar's icon stands in the middle of the bar. 98SE's bar sets its own (Controls/TitleBarSize.cs).
+            ThemeManager.SetIfAbsent(d, "MainTitleIconMargin", new Thickness(0, 0, 7, 0));
 
             // Trash Polka and Exposure put artwork on every surface painting the menu brush (Controls/ThemeMotif.cs). Topology
             // nodes and the Keep Alive log are data, not menus: their own copy of the color keeps them plain and readable.

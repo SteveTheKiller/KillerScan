@@ -101,8 +101,8 @@
                             ToolTip="{DynamicResource Str_TT_AppSize}">
                     <StackPanel controls:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center"
                             RenderTransform="{DynamicResource TitleLogoTransform}">
-                    <icons:AppIcon x:Name="TitleIcon" Width="27" Height="27"
-                            VerticalAlignment="Center" Margin="0,0,7,0"
+                    <icons:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
+                            VerticalAlignment="Center" Margin="{DynamicResource MainTitleIconMargin}"
                             WindowChrome.IsHitTestVisibleInChrome="True"
                             MouseWheel="LogoBar_MouseWheel"
                             MouseLeftButtonDown="LogoBar_MouseLeftButtonDown"
@@ -120,7 +120,7 @@
                                MouseWheel="LogoBar_MouseWheel"
                                MouseLeftButtonDown="LogoBar_MouseLeftButtonDown"
                                ToolTip="{DynamicResource Str_TT_AppSize}"
-                               FontFamily="Segoe UI" FontWeight="Bold" FontSize="11"
+                               FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="{DynamicResource PlainTitleSize}"
                                Foreground="{DynamicResource ChromeTextBrush}"/>
                     <!-- Typewriter wordmark with KillerPDF-style soft shadow: a blurred dark copy behind the
                          crisp text, faded by WordmarkShadowOpacity (off on 98SE).

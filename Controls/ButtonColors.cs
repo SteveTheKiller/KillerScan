@@ -39,7 +39,14 @@ internal static class InkTheme
         theme["SideTabHeight"] = classic ? 26.0 : 30.0;   // a tab at the side of its page
         theme["OffOpacity"] = classic ? 1.0 : 0.5;  // a small button that can't be clicked, which was never faded where nothing is cut
         theme["TabFootLineBrush"] = classic ? theme["TabActiveRingBrush"] : Brushes.Transparent;
+        // 98SE's title bars have a plain icon and name. Everywhere else it has the one-piece logo, on the light end of the caption's
+        // color, because its accents are too dark for the black letters (AppMark.cs).
+        if (classic && theme["DialogTitleBarBrush"] is LinearGradientBrush { GradientStops: { Count: > 0 } caption })
+            theme["CaptionLightBrush"] = new SolidColorBrush(caption.OrderBy(stop => stop.Offset).Last().Color);
+        Give("PlainTitleSize", 11.0);   // the plain name in a caption. A title bar sets its own (TitleBarSize.cs).
+        theme["CaptionSymbolSize"] = classic ? 18.0 : 14.0;   // the font's symbols on tabs and buttons in a title bar
         TabStroke(theme, classic);
+        Contrast(theme);
         NameStroke(theme, classic);
         if (ink) Ink(theme);
         MainButton(theme, classic);
@@ -62,14 +69,30 @@ internal static class InkTheme
     // own dark color, the others in black or white, whichever reads better. 98SE has no stroke.
     private static void TabStroke(ResourceDictionary theme, bool classic)
     {
-        theme["TabMarkerTextBrush"] = theme["TextBrush"];
         // A ring around the words leaves them their own color.
         if (!classic && theme["PencilBrush"] is SolidColorBrush pencil) { theme["TabMarkerBrush"] = pencil; return; }
         if (classic || (theme["MarkerBrush"] ?? theme["HeadingMarkerBrush"] ?? theme["PrimaryBrush"]) is not SolidColorBrush stroke) return;
         theme["TabMarkerBrush"] = stroke;
-        if (theme["MarkerBrush"] is not SolidColorBrush)
-            theme["TabMarkerTextBrush"] = ColorContrast.Contrast(Colors.Black, stroke.Color) >= ColorContrast.Contrast(Colors.White, stroke.Color) ? Brushes.Black : Brushes.White;
     }
+
+    // With high contrast on there is no stroke, so the open tab's name keeps the text's color, and 98SE has no logo. On Windows a
+    // contrast theme brings all of its colors (HighContrastResources.cs). On Linux the theme stays, and only this changes with it.
+    private static void Contrast(ResourceDictionary theme)
+    {
+        bool classic = theme["UseDialogCaption"] is true, high = SystemParameters.HighContrast;
+        theme["PlainCaptions"] = classic && !high;
+        theme["TabMarkerTextBrush"] = classic || high || theme["PencilBrush"] is SolidColorBrush || theme["MarkerBrush"] is SolidColorBrush || theme["TabMarkerBrush"] is not SolidColorBrush stroke
+            ? theme["TextBrush"]
+            : ColorContrast.Contrast(Colors.Black, stroke.Color) >= ColorContrast.Contrast(Colors.White, stroke.Color) ? Brushes.Black : Brushes.White;
+    }
+
+#if !(NET48 || WINDOWS)
+    static InkTheme() => SystemParameters.StaticPropertyChanged += (_, e) =>
+    {
+        if (e.PropertyName != nameof(SystemParameters.HighContrast) || Application.Current is not { } app) return;
+        foreach (var theme in app.Resources.MergedDictionaries.OfType<ResourceDictionary>().Where(one => one.Contains("PlainCaptions")).ToList()) Contrast(theme);
+    };
+#endif
 
     // The stroke behind an app's name, in the color its word has without one. The letters are the wordmark pictures' own: bone
     // where it has a contrast of 3 on the stroke, or charcoal. Light and Trash Polka name their stroke themselves.

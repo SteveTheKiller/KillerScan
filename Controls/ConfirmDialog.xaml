@@ -75,7 +75,7 @@
                     <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                         <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE, a contrast
                              theme and an app without the artwork have. -->
-                        <local:AppMark HorizontalAlignment="Left">
+                        <local:AppMark Caption="True" HorizontalAlignment="Left">
                         <StackPanel local:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <!-- The app icon leads the caption, as it does in the main title bar, pinned
                              to TitleIconMargin's top so it never lands on a half pixel. -->
@@ -98,7 +98,7 @@
                         </Grid>
                             <!-- Outside the wordmark grid so the wordmark's lift and bleed never move it. -->
                             <TextBlock x:Name="PlainTitle" Text="KillerScan" FontFamily="{DynamicResource ChromeFontFamily}" VerticalAlignment="Center"
-                                       FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
+                                       FontSize="{DynamicResource PlainTitleSize}" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         </StackPanel>
                         </local:AppMark>

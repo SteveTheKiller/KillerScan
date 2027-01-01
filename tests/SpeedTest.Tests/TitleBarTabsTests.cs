@@ -778,7 +778,8 @@ internal static class TitleBarTabsTests
         double edge = Math.Floor(2 * scale + 0.5), tall = Math.Floor(want + 0.5) - 2 * edge;
         if (Math.Abs(button.Height - tall) > 0.01) Failures.Add($"{when}: Scan is {button.Height:0.##} tall in the caption, want {tall}.");
         Rect icon = Bounds((FrameworkElement)window.FindName("TitleIcon"), window);
-        if (Math.Abs(icon.Height - 16 * scale) > 0.6) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {16 * scale:0.##}.");
+        // The icon's drawing fills the caption as the buttons do.
+        if (Math.Abs(icon.Height - tall) > 0.01) Failures.Add($"{when}: the icon is {icon.Height:0.##} tall, want {tall}.");
         // The window buttons are 2px wider than tall, as in the theme's own caption.
         if (Math.Abs(close.Width - (cap.Height - edge)) > 0.01) Failures.Add($"{when}: the close button is {close.Width:0.##} wide, want {cap.Height - edge:0.##}.");
         if (Math.Abs(button.Top - Math.Round(button.Top)) > 0.01) Failures.Add($"{when}: Scan starts at {button.Top:0.##}, between two rows.");

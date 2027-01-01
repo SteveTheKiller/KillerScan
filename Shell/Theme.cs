@@ -120,13 +120,6 @@ namespace KillerScan.Shell
             if (FindName("LogoBar")      is UIElement lb) lb.Visibility = wordmark;
             if (FindName("PlainTitle")   is UIElement pt) pt.Visibility = plain;
 
-            // The classic caption carries the original 16-pixel small icon.
-            if (FindName("TitleIcon") is FrameworkElement icon)
-            {
-                icon.Width = icon.Height = flat ? 16 : 27;
-                icon.Margin = new Thickness(0, 0, flat ? 5 : 7, 0);
-            }
-
             foreach (var text in new[] { VersionLabel, PortableBadge, FooterCopyright })
                 KillerFamily.Controls.FooterLink.SetRest(text, flat ? 1 : 0.75);
 

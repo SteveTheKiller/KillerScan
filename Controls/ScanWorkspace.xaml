@@ -147,7 +147,7 @@
         FontSize="12" Height="23" Padding="8,0,8,1" Margin="0,0,6,0" VerticalAlignment="Center" VerticalContentAlignment="Center">
     <StackPanel Orientation="Horizontal">
         <kfc:CutIcon Size="20" Margin="0,0,3,0" VerticalAlignment="Center">
-            <a11y:Glyph x:Name="LocationGlyph" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,2,0" VerticalAlignment="Center"/>
+            <a11y:Glyph x:Name="LocationGlyph" Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" Margin="0,0,2,0" VerticalAlignment="Center"/>
         </kfc:CutIcon>
         <TextBlock x:Name="LocationLabel" MaxWidth="140" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
         <a11y:Glyph x:Name="LocationArrow" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="7,1,0,0" VerticalAlignment="Center"/>
@@ -179,7 +179,7 @@
 <TextBlock x:Name="FooterNetAdapter" Visibility="Collapsed"/>
 <TextBlock x:Name="FooterNetSpeed" Visibility="Collapsed"/>
 <Button x:Name="FilterToggleButton" Style="{StaticResource BareButton}" Width="26" Height="26" Padding="0" Margin="0,2,6,2" Click="FilterToggle_Click">
-<kfc:CutIcon x:Name="FilterGlyph" Size="20"><a11y:Glyph Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center"/></kfc:CutIcon>
+<kfc:CutIcon x:Name="FilterGlyph" Size="20"><a11y:Glyph Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" HorizontalAlignment="Center" VerticalAlignment="Center"/></kfc:CutIcon>
 <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_FilterPlaceholder}"/><Run Text=" (Ctrl+Shift+F)"/></TextBlock></Button.ToolTip>
 </Button>
                     <controls:CutFace x:Name="FilterBox" Margin="0,2,6,2" Width="150" MaxWidth="150" Visibility="Collapsed" Height="26" VerticalAlignment="Center" HorizontalAlignment="Stretch"
