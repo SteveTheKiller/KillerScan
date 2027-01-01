@@ -191,6 +191,8 @@ namespace KillerScan.Controls
                         else if (button && !footer && place.Width < 120) buttons.Add(place);
                         continue;
                     }
+                    // A tab is taken as a whole, also between a short name and the X at its other end.
+                    if (inBar && on is IOpenTab) things.Add(place);
                     if (strip is { } at3 && Meet(place, at3))
                     {
                         if (IsRow(on)) rows.Add(place);
