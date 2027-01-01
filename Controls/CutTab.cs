@@ -104,9 +104,18 @@ namespace KillerScan.Controls
     /// <summary>
     /// An open tab's face in the tab's own units: its foot from one end to the other, and the far corner over the first end.
     /// The corners are the far ones, and the curves are those at the foot, 0 for a side that runs straight into the page.
-    /// A tab cut from paper has neither, and Cut says how it is cut.
+    /// A tab cut from paper has neither, and Cut says how it is cut. StartBend and EndBend are the corners in the middle of a leaning
+    /// tab's sides (TitleTabs.Lean).
     /// </summary>
-    internal sealed record TabFace(Point Start, Point End, Point Far, double StartCorner, double EndCorner, double StartCurve, double EndCurve, TabCut? Cut = null);
+    internal sealed record TabFace(Point Start, Point End, Point Far, double StartCorner, double EndCorner, double StartCurve, double EndCurve, TabCut? Cut = null, Point? StartBend = null, Point? EndBend = null);
+
+    /// <summary>A leaning tab's two edges in the units of the part that draws it, from the foot up (TitleTabs.Lean).</summary>
+    internal sealed record TabLean(Point[] Start, Point[] End, bool Open, double Amount)
+    {
+        /// <summary>All of its outline, from the start of its foot around to the other end.</summary>
+        public Point[] Around => Start.Concat(Enumerable.Reverse(End)).ToArray();
+        public bool Same(TabLean? other) => other is not null && Open == other.Open && Amount == other.Amount && Around.SequenceEqual(other.Around);
+    }
 
     /// <summary>
     /// The open tab looks cut from paper by hand: four straight edges, none of them quite level or upright. TabSurfaceBorder
@@ -263,6 +272,7 @@ namespace KillerScan.Controls
         /// open tab beside it. <paramref name="beside"/> are the outlines of the open tabs around it (PaneShade.OpenBeside).</summary>
         internal static Point[] Loose(FrameworkElement tab, bool level, System.Collections.Generic.IEnumerable<Point[]> beside)
         {
+            if (level && LeanIn(tab) is { } leaning) return LooseIn(leaning, tab.RenderSize.Height, PlaceOf(tab));
             double w = tab.RenderSize.Width, h = tab.RenderSize.Height;
             double[] cut = Pieces[PlaceOf(tab) % Pieces.Length];
             // The page is under a level tab and to the right of one beside it, and the piece keeps the most room there.
@@ -316,6 +326,44 @@ namespace KillerScan.Controls
             if (!moves) tab.SetValue(UpProperty, to);
         }
         private static readonly DependencyProperty GoalProperty = DependencyProperty.RegisterAttached("Goal", typeof(double), typeof(CutTab), new PropertyMetadata(0.0));
+
+        // The loose piece of a leaning tab is as wide as its edges let it be, and as clear of them as it is of an upright tab's.
+        private static Point[] LooseIn(TabLean lean, double high, int place)
+        {
+            double top = 3, foot = Math.Max(4, high - 4);
+            double[] cut = Pieces[place % Pieces.Length];
+            (double Top, double Foot) Side(Point[] edge, int way)
+            {
+                var at = edge.Select(p => ((double X, double Y))(p.X, p.Y / high)).ToArray();
+                double a = KillerFamily.Windowing.TitleTabs.Along(at, top / high) + way * 2, b = KillerFamily.Windowing.TitleTabs.Along(at, foot / high) + way * 2, over = 0;
+                foreach (Point p in edge)
+                    if (p.Y > top && p.Y < foot) over = Math.Max(over, way * (p.X - (a + (b - a) * (p.Y - top) / (foot - top))) + 2);
+                return (a + way * over, b + way * over);
+            }
+            var (start, end) = (Side(lean.Start, 1), Side(lean.End, -1));
+            return new[]
+            {
+                new Point(start.Top + cut[0] * 0.4, top + cut[1] * 0.5), new Point(end.Top - cut[2] * 0.4, top + cut[3] * 0.5),
+                new Point(end.Foot - cut[4] * 0.4, foot - cut[5] * 0.5), new Point(start.Foot + cut[6] * 0.4, foot - cut[7] * 0.5),
+            };
+        }
+
+        /// <summary>The edges of a leaning open tab, from the start of its foot around to the other end. The light comes from the top left, so what
+        /// faces down is dark, and the long slant gets there as the tab begins to lean.</summary>
+        internal static void DrawLeaning(DrawingContext dc, FrameworkElement on, Point[] around, (Color Light, Color Dark) colors, double amount)
+        {
+            Point[] inner = Inside(around, Hairline(on));
+            bool mirrored = on.FlowDirection == FlowDirection.RightToLeft;
+            int sides = around.Length - 1;
+            for (int i = 0; i < sides; i++)
+            {
+                Vector way = around[i + 1] - around[i];
+                // Up is a start side and down an end side. A side whose foot is further in than its top hangs over.
+                bool top = i == sides / 2, start = i < sides / 2, lit = top || start != mirrored;
+                double over = top ? 0 : Math.Max(0, start ? -way.X : way.X > 0 ? 0 : -way.X) / Math.Max(0.1, Math.Abs(way.Y)), dark = lit ? Math.Min(1, over) * Math.Min(1, amount * 1.5) : 1;
+                dc.DrawGeometry(new SolidColorBrush(ColorContrast.Mix(colors.Light, colors.Dark, dark)), null, Shape(around[i], around[i + 1], inner[i + 1], inner[i]));
+            }
+        }
 
         /// <summary>How far the piece is up now, in units: one whole pixel at the most, or as many as fit in one unit.</summary>
         internal static double Raised(FrameworkElement tab)
@@ -398,6 +446,44 @@ namespace KillerScan.Controls
             };
         }
 
+        /// <summary>A tab's place in a row that leans after its page. Set it on each tab, and null on all of them for an upright row.</summary>
+        public static readonly DependencyProperty LeanProperty = DependencyProperty.RegisterAttached(
+            "Lean", typeof(object), typeof(CutTab), new PropertyMetadata(null, (d, _) => (d as UIElement)?.InvalidateArrange()));
+        public static KillerFamily.Windowing.LeaningTab? GetLean(DependencyObject tab) => tab.GetValue(LeanProperty) as KillerFamily.Windowing.LeaningTab;
+        public static void SetLean(DependencyObject tab, KillerFamily.Windowing.LeaningTab? value) => tab.SetValue(LeanProperty, value);
+
+        /// <summary>The lean of the tab that this part is in, and the tab.</summary>
+        internal static (KillerFamily.Windowing.LeaningTab Lean, FrameworkElement Tab)? LeanAround(FrameworkElement part)
+        {
+            DependencyObject? up = part;
+            for (int i = 0; i < 12 && up is not null; i++, up = VisualTreeHelper.GetParent(up))
+                if (up is FrameworkElement tab && GetLean(tab) is { } lean) return (lean, tab);
+            return null;
+        }
+
+        /// <summary>The lean in the units of the part that draws the tab. foot is where its page begins, when the tab reaches past that.</summary>
+        internal static TabLean? LeanIn(FrameworkElement part, double foot = double.NaN)
+        {
+            double high = double.IsNaN(foot) ? part.RenderSize.Height : Math.Min(foot, part.RenderSize.Height);
+            if (!(high > 0) || LeanAround(part) is not { } found) return null;
+            double left = 0;
+            // By where it is laid out: a tab that is being dragged takes its shape along.
+            for (Visual? up = part; up is not null && !ReferenceEquals(up, found.Tab); up = VisualTreeHelper.GetParent(up) as Visual) left += VisualTreeHelper.GetOffset(up).X;
+            Point[] In(System.Collections.Generic.IReadOnlyList<(double X, double Y)> edge) => edge.Select(p => new Point(Math.Round(p.X - found.Lean.Left - left, 3), Math.Round(p.Y * high, 3))).ToArray();
+            return new TabLean(In(found.Lean.Start), In(found.Lean.End), found.Lean.Open, found.Lean.Amount);
+        }
+
+        /// <summary>The open tab of a leaning row: the lean's edges, and as much of the upright tab's cut as it has not yet leaned.</summary>
+        internal static (TabCut Cut, Point StartBend, Point EndBend) Leaning(TabLean lean, TabCut upright, double wide)
+        {
+            double still = 1 - lean.Amount, high = lean.Start[0].Y;
+            Point a = lean.Start[lean.Start.Length - 1], b = lean.End[lean.End.Length - 1], low = lean.Start[lean.Start.Length / 2], bend = lean.End[lean.End.Length / 2];
+            var cut = new TabCut(a.X + still * upright.StartAlong, upright.StartDown, b.X - wide + still * upright.EndAlong, upright.EndDown);
+            // The top is a little crooked, and a corner close to it goes down with it.
+            double Under(double y, double down) => y + down * Math.Max(0, 1 - y / (high * 0.3));
+            return (cut, new Point(low.X + still * upright.StartAlong * (1 - low.Y / high), Under(low.Y, upright.StartDown)), new Point(bend.X + still * upright.EndAlong * (1 - bend.Y / high), Under(bend.Y, upright.EndDown)));
+        }
+
         /// <summary>The corners of the open tab that a part of it is in, in the part's own units.</summary>
         internal static Point[]? Around(FrameworkElement part)
         {
@@ -456,6 +542,49 @@ namespace KillerScan.Controls
                 least = Math.Min(least, Math.Sign(area) * (edge.X * (y - a.Y) - edge.Y * (x - a.X)) / edge.Length);
             }
             return least;
+        }
+
+        /// <summary>The corners a marker stroke fills in the open tab that part is in, in part's own units. In a leaning tab both its ends
+        /// follow the tab's edges, each as far from them as in an upright one, and it gets there as the tab leans.</summary>
+        internal static Point[] StrokeRoom(FrameworkElement part, Point[] tab)
+        {
+            Point[] upright = Room(tab);
+            if (LeanAround(part) is not { } found || !found.Lean.Open) return upright;
+            var (lean, around) = found;
+            double foot = Math.Max(tab[0].Y, tab[3].Y), roof = Math.Min(tab[1].Y, tab[2].Y), tall = foot - roof;
+            double top = Math.Max(tab[1].Y, tab[2].Y) + Free + 0.5, low = foot - Free;
+            if (!(tall > 0)) return upright;
+            (double Top, double Low) Side(System.Collections.Generic.IReadOnlyList<(double X, double Y)> edge, int way)
+            {
+                double a = KillerFamily.Windowing.TitleTabs.Along(edge, (top - roof) / tall), b = KillerFamily.Windowing.TitleTabs.Along(edge, (low - roof) / tall), over = 0;
+                // A corner that points inward pushes the whole end in.
+                foreach (var (x, y) in edge)
+                    if (y * tall + roof > top && y * tall + roof < low) over = Math.Max(over, way * (x - (a + (b - a) * (y * tall + roof - top) / (low - top))));
+                double slope = (b - a) / (low - top), clear = way * (over + Free * Math.Sqrt(1 + slope * slope));
+                return (a - lean.Left + clear, b - lean.Left + clear);
+            }
+            try
+            {
+                var here = around.TransformToVisual(part);
+                if (here is null) return upright;
+                double At(double x) => here.Transform(new Point(x, 0)).X;
+                var (start, end) = (Side(lean.Start, 1), Side(lean.End, -1));
+                var leaning = new[] { new Point(At(start.Top), top), new Point(At(end.Top), top), new Point(At(end.Low), low), new Point(At(start.Low), low) };
+                // The upright tab is as wide as its place in the row.
+                double from = At(0) + Free, to = At(around.RenderSize.Width) - Free;
+                upright = new[] { new Point(from, top), new Point(to, top), new Point(to, low), new Point(from, low) };
+                return leaning.Zip(upright, (one, other) => new Point(other.X + (one.X - other.X) * lean.Amount, one.Y)).ToArray();
+            }
+            catch (InvalidOperationException) { return upright; }   // not in the same tree yet
+        }
+
+        /// <summary>Whether a point is in a shape with straight edges.</summary>
+        internal static bool Holds(Point[] corners, Point at)
+        {
+            bool inside = false;
+            for (int i = 0, j = corners.Length - 1; i < corners.Length; j = i++)
+                if (corners[i].Y > at.Y != corners[j].Y > at.Y && at.X < (corners[j].X - corners[i].X) * (at.Y - corners[i].Y) / (corners[j].Y - corners[i].Y) + corners[i].X) inside = !inside;
+            return inside;
         }
 
         /// <summary>A filled shape with straight edges.</summary>

@@ -229,7 +229,8 @@ namespace KillerScan.Controls
             bool past = low + (turned ? -leanEnd : leanStart) < -0.5 || high + (turned ? -leanStart : leanEnd) > across + 0.5;
             double? under = past || low < -0.5 || high > across + 0.5 ? Math.Max(0, edge == 0 ? foot : length - foot) : null;
             return new Stand(under,from, to, level ? new Point(start.X, edge) : new Point(edge, start.Y), level ? new Point(end.X, edge) : new Point(edge, end.Y),
-                Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve, face.Cut);
+                Math.Abs(away - edge), level, edge == 0, face.StartCorner, face.EndCorner, face.StartCurve, face.EndCurve, face.Cut, Bend(face.StartBend), Bend(face.EndBend));
+            Point? Bend(Point? at) => at is { } bend ? tab.TransformToVisual(this).Transform(bend) : null;
         }
 
         private bool IsMine(FrameworkElement tab)
@@ -256,7 +257,7 @@ namespace KillerScan.Controls
 
         /// <summary>From and To are where a scrolling strip cuts the tab off, or endless where it doesn't. Under is how far the foot of a tab that
         /// sticks out past the page's side laps over the page's line, or null for a tab that stands wholly on the page.</summary>
-        private sealed record Stand(double? Under, double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve, TabCut? Cut)
+        private sealed record Stand(double? Under, double From, double To, Point Start, Point End, double Tall, bool Level, bool First, double StartCorner, double EndCorner, double StartCurve, double EndCurve, TabCut? Cut, Point? StartBend = null, Point? EndBend = null)
         {
             /// <summary>A tab above the page, whose top faces the light.</summary>
             public bool Lit => Level && First;
@@ -342,7 +343,7 @@ namespace KillerScan.Controls
         private static Rect Strip(Stand tab)
         {
             double low = tab.Level ? Math.Min(tab.Start.X, tab.End.X) : Math.Min(tab.Start.Y, tab.End.Y), high = tab.Level ? Math.Max(tab.Start.X, tab.End.X) : Math.Max(tab.Start.Y, tab.End.Y);
-            const double beside = Reach + 12;   // the shadow and the foot's curve
+            double beside = Reach + 12 + (tab.StartBend is { } bend ? Math.Abs(bend.X - tab.Start.X) : 0);   // the shadow and the foot's curve, or the slant
             double from = Math.Max(tab.From, low - beside), to = Math.Min(tab.To, high + beside), edge = tab.Level ? tab.Start.Y : tab.Start.X, far = tab.Tall + Reach;
             double start = tab.First ? edge - far : edge;
             return tab.Level ? new Rect(from, start, Math.Max(0, to - from), far) : new Rect(start, from, far, Math.Max(0, to - from));
@@ -428,8 +429,10 @@ namespace KillerScan.Controls
                 {
                     g.BeginFigure(At(0, -into), isFilled: true, isClosed: true);
                     g.LineTo(At(0, 0), true, false);
+                    if (tab.StartBend is { } low) g.LineTo(low, true, false);
                     g.LineTo(At(cut.StartAlong, tab.Tall - cut.StartDown), true, false);
                     g.LineTo(At(wide + cut.EndAlong, tab.Tall - cut.EndDown), true, false);
+                    if (tab.EndBend is { } bend) g.LineTo(bend, true, false);
                     g.LineTo(At(wide, 0), true, false);
                     g.LineTo(At(wide, -into), true, false);
                 }

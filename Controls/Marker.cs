@@ -398,7 +398,7 @@ namespace KillerFamily.Theming
             if (Fills)
             {
                 if (_tab == null) return;
-                Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
+                Point[] corners = KillerScan.Controls.CutTab.StrokeRoom(this, _tab);
                 double wide = ((corners[1] - corners[0]).Length + (corners[2] - corners[3]).Length) / 2, high = ((corners[3] - corners[0]).Length + (corners[2] - corners[1]).Length) / 2;
                 if (wide < 28 || high < 6) return;
                 Draw(context, ink, MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));

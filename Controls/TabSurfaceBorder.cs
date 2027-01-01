@@ -34,6 +34,8 @@ namespace KillerScan.Controls
 
         // How the tab is cut, or null for one that is closed or that the theme doesn't cut.
         private TabCut? _cut;
+        private TabLean? _lean;
+        private Point _startBend, _endBend;
 
         /// <summary>The cut goes by the tab's place, and a tab hears nothing when that changes: the one before it closes, or it is
         /// dragged. So this runs after every layout pass, and does something only when the cut is another one.</summary>
@@ -45,8 +47,15 @@ namespace KillerScan.Controls
             // It is a piece of what it joins. Its name belongs to the button it is the template of, so the button has the pane's colors.
             KillerFamily.Theming.PaneColors.Follow(TemplatedParent ?? this, open && KillerFamily.Theming.PaneColors.IsPane(InkBrushKey));
             TabCut? cut = open ? CutTab.For(this, !FlareLeft, !FlareRight, level: true) : null;
-            if (Nullable.Equals(cut, _cut)) return;
+            TabLean? lean = GetValue(PaperProperty) is true && !RetroBottomEdges && !RetroTopEdges && !KillerFamily.Accessibility.HighContrastResources.GetIsActive(this) ? CutTab.LeanIn(this, open && !double.IsNaN(_pageEdge) ? _pageEdge : double.NaN) : null;
+            if (lean is { Open: true })
+            {
+                if (cut is { } upright) (cut, _startBend, _endBend) = CutTab.Leaning(lean, upright, RenderSize.Width);
+                else lean = null;   // the row is laid out for another tab than the one that is open now
+            }
+            if (Nullable.Equals(cut, _cut) && (lean is null ? _lean is null : lean.Same(_lean))) return;
             _cut = cut;
+            _lean = lean;
             UpdateFaceBleed();
             InvalidateArrange();
             InvalidateVisual();
@@ -101,9 +110,24 @@ namespace KillerScan.Controls
         {
             // Half a pixel more than the line is thick. A slanted line shares its pixels with what is beside it, and the ink would cover its part.
             double half = within ? line + 0.5 / VisualTreeHelper.GetDpi(this).DpiScaleX : line / 2;
+            if (_lean is { Open: true } lean)
+            {
+                // Down to the page, and straight on over the page's line.
+                Point[] around = CutTab.Inside(Around(cut, w), half);
+                int last = around.Length - 1;
+                (around[0], around[last]) = (new Point(around[0].X, lean.Start[0].Y), new Point(around[last].X, lean.Start[0].Y));
+                if (h > lean.Start[0].Y) around = around.Concat(new[] { new Point(around[last].X, h), new Point(around[0].X, h) }).ToArray();
+                return CutTab.Shape(around);
+            }
             return CutTab.Shape(new Point(half, h), new Point(cut.StartAlong + half, cut.StartDown + half),
                 new Point(w + cut.EndAlong - half, cut.EndDown + half), new Point(w - half, h));
         }
+
+        // A leaning open tab from the start of its foot around to the other end.
+        private Point[] Around(TabCut cut, double w) => _lean is not { } lean ? new Point[0] : new[]
+        {
+            lean.Start[0], _startBend, new Point(cut.StartAlong, cut.StartDown), new Point(w + cut.EndAlong, cut.EndDown), _endBend, lean.End[0],
+        };
 
         private void DrawCut(DrawingContext dc, TabCut cut)
         {
@@ -116,6 +140,21 @@ namespace KillerScan.Controls
             double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, OnRow(_footLine));
             // Both sides go on a little below it and are cut off level, because the end of a slanted line is slanted too.
             bool raised = PaneEdge.Raises(this, edge);
+            if (_lean is { Open: true } lean)
+            {
+                Point[] around = Around(cut, w);
+                // The sides run on a little past the page's line, where they are cut off level.
+                int last = around.Length - 1;
+                double more = (raised ? 4 : 1) * line;
+                around[0] += (around[0] - around[1]) * (more / (around[0].Y - around[1].Y));
+                around[last] += (around[last] - around[last - 1]) * (more / (around[last].Y - around[last - 1].Y));
+                _turned = Turned();
+                dc.PushClip(new RectangleGeometry(new Rect(around.Min(p => p.X) - 1, -line, around.Max(p => p.X) - around.Min(p => p.X) + 2, foot + line)));
+                if (raised) CutTab.DrawLeaning(dc, this, around, PaneEdge.On(this, Background), lean.Amount);
+                else dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Bevel }, CutTab.Line(CutTab.Inside(around, half)));
+                dc.Pop();
+                return;
+            }
             double inside = raised ? 0 : half, beyond = foot > 1 ? (raised ? 4 : 1) * line / foot : 0;
             Point start = new(inside, foot), end = new(w - inside, foot), startFar = new(cut.StartAlong + inside, cut.StartDown + inside), endFar = new(w + cut.EndAlong - inside, cut.EndDown + inside);
             start += (start - startFar) * beyond;
@@ -172,6 +211,9 @@ namespace KillerScan.Controls
                 CornerRadius r = CornerRadius;
                 double w = RenderSize.Width, h = RenderSize.Height, most = Math.Min(h / 2, w / 4);
                 bool painted = CutTab.Shows(Background);
+                if (_cut is { } leaning && _lean is { Open: true } lean && painted && w > 0 && h > 0)
+                    return new TabFace(new Point(lean.Start[0].X, h), new Point(lean.End[0].X, h), new Point(lean.Start[0].X, 0), 0, 0, 0, 0,
+                        new TabCut(leaning.StartAlong - lean.Start[0].X, leaning.StartDown, w + leaning.EndAlong - lean.End[0].X, leaning.EndDown), _startBend, _endBend);
                 if (_cut is { } cut && painted && w > 0 && h > 0) return new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), 0, 0, 0, 0, cut);
                 bool open = Flares(out _, out _) && painted;
                 return !open || !(w > 0) || !(h > 0) ? null : new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), r.TopLeft, r.TopRight,
@@ -184,7 +226,18 @@ namespace KillerScan.Controls
             if (RetroTop) { DrawRetroTopEdges(drawingContext); return; }
             if (_cut is { } cut) { DrawCut(drawingContext, cut); return; }
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
-            if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
+            if (_lean is { } closed)
+            {
+                // Nothing, in the shape that takes the clicks, and the line between this tab and the next.
+                drawingContext.DrawGeometry(Brushes.Transparent, null, CutTab.Shape(closed.Around));
+                if (BorderBrush is { } divider && BorderThickness.Right > 0)
+                {
+                    double line = CutTab.Hairline(this);
+                    Point low = closed.End[0], high = closed.End[closed.End.Length - 1];
+                    if (closed.End.Length == 2) drawingContext.DrawGeometry(divider, null, CutTab.Shape(new Point(low.X - line, low.Y), new Point(high.X - line, high.Y), high, low));
+                }
+            }
+            else if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
             if (_loose) CutTab.DrawLoose(drawingContext, this, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush);
         }
@@ -542,7 +595,9 @@ namespace KillerScan.Controls
         private void UpdateFaceBleed()
         {
             // A cut tab leans past its own width instead, by Hang at most.
-            var bleed = _cut is not null ? new Thickness(-CutTab.Hang - 1, 0, -CutTab.Hang - 1, 0)
+            var bleed = _lean is { Open: true } lean
+                ? new Thickness(Math.Floor(Math.Min(-CutTab.Hang, lean.Start.Min(p => p.X))) - 1, 0, -Math.Ceiling(Math.Max(CutTab.Hang, lean.End.Max(p => p.X) - RenderSize.Width)) - 1, 0)
+                : _cut is not null ? new Thickness(-CutTab.Hang - 1, 0, -CutTab.Hang - 1, 0)
                 : Flares(out CornerRadius r, out _)
                 ? new Thickness(FlareLeft && r.TopLeft >= 2 ? -r.TopLeft : 0, 0, FlareRight && r.TopRight >= 2 ? -r.TopRight : 0, 0)
                 : new Thickness(0);
@@ -577,6 +632,19 @@ namespace KillerScan.Controls
         /// </summary>
         protected override HitTestResult? HitTestCore(PointHitTestParameters hitTestParameters)
         {
+            if (_lean is { } lean)
+            {
+                Point at = hitTestParameters.HitPoint;
+                Point[] around = lean.Open && _cut is { } cut ? Around(cut, RenderSize.Width) : lean.Around;
+                bool held = CutTab.Holds(around, at);
+                // Two tabs draw the edge between them each in its own height, and there is no gap for a click to fall through.
+                if (!held && !lean.Open) held = CutTab.Holds(around, at + new Vector(1, 0)) || CutTab.Holds(around, at - new Vector(1, 0));
+#if NET48 || WINDOWS
+                return held ? new PointHitTestResult(this, at) : null;
+#else
+                return held ? new HitTestResult(this) : null;
+#endif
+            }
             if (!new Rect(RenderSize).Contains(hitTestParameters.HitPoint)) return null;
 #if NET48 || WINDOWS
             if (_cut is not null && (Background ?? MenuBackground) is not null) return new PointHitTestResult(this, hitTestParameters.HitPoint);

@@ -356,7 +356,7 @@ public sealed class MarkerBack : Avalonia.Controls.Control
         if (Fills)
         {
             if (_tab == null) return;
-            Avalonia.Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
+            Avalonia.Point[] corners = KillerScan.Controls.CutTab.StrokeRoom(this, _tab);
             double Far(int a, int b) => Avalonia.Point.Distance(corners[a], corners[b]);
             double wide = (Far(0, 1) + Far(3, 2)) / 2, high = (Far(0, 3) + Far(1, 2)) / 2;
             if (wide < 28 || high < 6) return;
