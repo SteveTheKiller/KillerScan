@@ -14,8 +14,9 @@ internal static class ReportLogoTests
         // The logo travels inside the report, so opening one contacts nothing (U006).
         if (html.Contains("killerscan.net/brand") || html.Contains("<img"))
             throw new InvalidOperationException("The report must not load its logo from the network.");
-        if (!html.Contains("<span id='logo' class='logo' style='display:none'><svg") || !html.Contains("var(--lg3)"))
-            throw new InvalidOperationException("The report carries the logo artwork with its color slots.");
+        if (!html.Contains("<span id='logo' class='logo' style='display:none'><svg")
+            || !html.Contains("id=\"stroke\" style=\"fill:var(--lg0)\"") || !html.Contains("flood-opacity:var(--lg1)"))
+            throw new InvalidOperationException("The report carries the name on its border, with the stroke's color and the shadow's strength open.");
 
         string[] lines = html.Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
         string Line(string prefix) => lines.Single(line => line.StartsWith(prefix, StringComparison.Ordinal));
@@ -23,14 +24,14 @@ internal static class ReportLogoTests
         // Runs the report's own logo script under Windows Script Host against a minimal page.
         string script = string.Join("\r\n",
             "var wm={style:{display:''}};",
-            "var logo={className:'logo',style:{display:'none',props:{},setProperty:function(n,v){this.props[n]=v}}};",
+            "var logo={style:{display:'none',props:{},setProperty:function(n,v){this.props[n]=v}}};",
             "var document={documentElement:{className:''},getElementById:function(id){return id=='logo'?logo:wm}};",
             Line("var LOGOS="),
             Line("var CUSTOM_ACCENT="),
             Line("var THEMED="),
             Line("function updateLogo(){"),
             "function show(t){document.documentElement.className='theme-'+t;updateLogo();",
-            "  return (logo.style.display!=='none')+','+(wm.style.display!=='none')+','+logo.className+','+logo.style.props['--lg1'];}",
+            "  return (logo.style.display!=='none')+','+(wm.style.display!=='none')+','+logo.style.props['--lg0']+','+logo.style.props['--lg1'];}",
             "WScript.Echo(show('blood')+'|'+show('se98')+'|'+show('light')+'|'+show('black'));");
         string path = Path.Combine(Path.GetTempPath(), "KillerScan-ReportLogo-" + Guid.NewGuid().ToString("N") + ".js");
         File.WriteAllText(path, script);
@@ -44,13 +45,9 @@ internal static class ReportLogoTests
             string error = process.StandardError.ReadToEnd().Trim();
             process.WaitForExit();
             if (process.ExitCode != 0) throw new InvalidOperationException("Report logo script failed: " + error);
-            // Blood: its own colors with the shadow. 98SE: the text wordmark. Light (default green
-            // accent): no shadow. Black: the shadow again. No theme but light-yellow shows the outline.
-            string blood = string.Join(",", "true", "false", "logo nooutline", ReportLogoColors.Variants["blood"][1]);
-            string se98 = "false,true,logo nooutline," + ReportLogoColors.Variants["blood"][1];
-            string light = string.Join(",", "true", "false", "logo noshadow nooutline", ReportLogoColors.Variants["light-green"][1]);
-            string black = string.Join(",", "true", "false", "logo nooutline", ReportLogoColors.Variants["black-green"][1]);
-            string expected = blood + "|" + se98 + "|" + light + "|" + black;
+            // Blood has its own stroke, Light and Black the default green accent's, and Light the softer shadow.
+            // 98SE has the name in plain letters.
+            const string expected = "true,false,#f8c99e,0.75|false,true,#f8c99e,0.75|true,false,#6be45c,0.42|true,false,#00ff66,0.75";
             if (output != expected)
                 throw new InvalidOperationException("The report logo follows the theme. Expected " + expected + ", got " + output);
         }
@@ -107,12 +104,8 @@ internal static class ReportLogoTests
 
         // Malaise's accent and its name are peach, as in the app. Mourning keeps its pink.
         foreach (var (key, accent) in new[] { ("malaise", "#ffb199"), ("mourning", "#ff6f91") })
-            if (!Line("html.theme-" + key + "{").Contains("--accent:" + accent + ";") || ReportLogoColors.Variants[key][3] != accent)
+            if (!Line("html.theme-" + key + "{").Contains("--accent:" + accent + ";") || ReportLogoColors.Variants[key][0] != accent)
                 throw new InvalidOperationException("The report's accent and logo in " + key + " are " + accent + ".");
-
-        if (!ReportLogoColors.Variants.TryGetValue("light-yellow", out var yellow) || yellow[4] == "none"
-            || ReportLogoColors.Variants.Where(v => v.Key != "light-yellow").Any(v => v.Value[4] != "none"))
-            throw new InvalidOperationException("Only light-yellow carries the outline layer.");
         return Task.CompletedTask;
     }
 }

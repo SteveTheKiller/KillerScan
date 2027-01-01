@@ -23,8 +23,8 @@ namespace KillerScan.Services
     internal static class ReportExport
     {
         /// <summary>The report's logo, carried inside the report so opening one contacts nothing.
-        /// One copy of the website's artwork with its colors as CSS variables (--lg0 to --lg4);
-        /// ReportLogoColors holds each theme and accent's colors. Both come from
+        /// One copy of the website's artwork with the stroke's color and the shadow's strength as CSS
+        /// variables (--lg0 and --lg1); ReportLogoColors holds them for each theme and accent. Both come from
         /// tools\Build-ReportLogo.ps1. Empty if the resource is missing, which leaves the text
         /// wordmark.</summary>
         private static readonly Lazy<string> LogoSvg = new(() =>
@@ -167,7 +167,7 @@ namespace KillerScan.Services
             sb.AppendLine(".wrap{max-width:1100px;margin:0 auto}");
             sb.AppendLine(".topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}");
             sb.AppendLine(".brand{display:flex;align-items:center;gap:10px;min-height:38px}");
-            sb.AppendLine(".logo svg{height:36px;width:auto;display:block}.logo.noshadow .lgshadow{filter:none}.logo.nooutline .lgoutline{display:none}");
+            sb.AppendLine(".logo svg{height:48px;width:auto;display:block;margin:-6px 0}");
             sb.AppendLine(".wordmark{font-family:Consolas,'Courier New',monospace;font-size:27px;font-weight:700;letter-spacing:.5px}");
             sb.AppendLine(".wordmark .k{color:var(--text)}.wordmark .s{color:var(--accent)}");
             sb.AppendLine(".switchers{display:flex;flex-direction:column;gap:6px;align-items:flex-end}");
@@ -316,7 +316,7 @@ namespace KillerScan.Services
             sb.AppendLine("var CUSTOM_ACCENT={dark:1,light:1,black:1};");
             sb.AppendLine("var LOGOS=" + (LogoSvg.Value.Length == 0 ? "{}" : LogoTable()) + ";");
             sb.AppendLine($"var THEMED={{blood:1,greed:1,cyanotic:1,ectoplasm:1,decay:1,malaise:1,sepulchre:1,delirium:1,mourning:1}},ACC_NAMES={{'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'}};");
-            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(THEMED[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<5;i++)logo.style.setProperty('--lg'+i,c[i]);logo.className='logo'+(c[5]==='1'?'':' noshadow')+(c[4]==='none'?' nooutline':'');logo.style.display='';wm.style.display='none';}");
+            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(THEMED[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]);logo.style.display='';wm.style.display='none';}");
             sb.AppendLine("function setTheme(t){document.documentElement.className='theme-'+t;try{localStorage.setItem('ksTheme',t)}catch(e){}var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';var ar=document.getElementById('accentrow');ar.style.display=CUSTOM_ACCENT[t]?'flex':'none';if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}if(a)document.documentElement.style.setProperty('--accent',a);}else document.documentElement.style.removeProperty('--accent');updateLogo();}");
             sb.AppendLine("THEMES.forEach(function(a){var b=document.createElement('button');b.title=a[1];b.setAttribute('data-t',a[0]);b.style.background=a[2];b.onclick=function(){setTheme(a[0])};sw.appendChild(b);});");
             sb.AppendLine("var saved=null;try{saved=localStorage.getItem('ksTheme')}catch(e){}");
