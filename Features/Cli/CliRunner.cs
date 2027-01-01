@@ -294,12 +294,12 @@ namespace KillerScan.Features.Cli
         // Three colors of Bruised were themes of their own before 2.1.0, and scripts still name them.
         private static readonly string[] OldHtmlThemes = ["blood", "greed", "cyanotic"];
 
-        // Bruised and Sepulchre also take a color, as the report names it: bruised-green.
+        // Bruised, Mourning and Sepulchre also take a color, as the report names it: bruised-green.
         private static bool IsHtmlTheme(string theme) =>
             HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase) || (theme.Contains('-') && ReportExport.PaletteOf(theme) != null);
 
         private static string HtmlThemeUsage =>
-            "/theme must name one of: " + string.Join(", ", HtmlThemes) + ". bruised and sepulchre also take a color, such as bruised-green.";
+            "/theme must name one of: " + string.Join(", ", HtmlThemes) + ". bruised, mourning and sepulchre also take a color, such as bruised-green.";
 
         /// <summary>
         /// Where the uiscan command is, or -1. It has to come first, after any demo switch, because
@@ -1375,7 +1375,7 @@ namespace KillerScan.Features.Cli
             "  /export <path>         write output; extension selects format unless overridden (or /output)",
             "  /no-header             omit table and CSV headings",
             "  /theme <name>          HTML theme (dark, light, black, 98se, trashpolka, exposure, or a grunge theme);",
-            "                        bruised and sepulchre also take a color, such as bruised-green",
+            "                        bruised, mourning and sepulchre also take a color, such as bruised-green",
             "  /quiet                 suppress stdout and status; normally paired with /export",
 #if NET48
             "  /log <path>            also write status, progress and errors to a file; use it from",

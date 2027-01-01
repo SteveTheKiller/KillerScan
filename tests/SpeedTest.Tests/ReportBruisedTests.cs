@@ -36,7 +36,7 @@ internal static class ReportBruisedTests
         {
             Check($"/theme {old} opens in {color}", old, "", "", $"theme-bruised-{color}+accents", "");
             Check($"a reader's saved {old} shows {color} and stays saved", "dark", $"ksTheme={old}", "", $"theme-bruised-{color}+accents", $"ksTheme={old}");
-            Check($"a reader with {old} who goes to Mourning and back has {color} again", "dark", $"ksTheme={old}", "theme('mourning');open();theme('bruised');open()", $"theme-bruised-{color}+accents", $"ksBruised={color} ksTheme=bruised");
+            Check($"a reader with {old} who goes to Mourning and back has {color} again", "dark", $"ksTheme={old}", "theme('mourning');open();theme('bruised');open()", $"theme-bruised-{color}+accents", $"ksBruised={color} ksMourning=purple ksTheme=bruised");
         }
         Check("/theme bruised opens in red", "bruised", "", "", "theme-bruised-red+accents", "");
         Check("another color of Bruised is kept, apart from the other themes' accent", "dark", "ksTheme=greed ksAccent=#50AEE8", "accent('Blue');open()", "theme-bruised-blue+accents", "ksAccent=#50AEE8 ksBruised=blue ksTheme=bruised");
@@ -46,8 +46,12 @@ internal static class ReportBruisedTests
         Check("an export in Sepulchre blue opens in blue", "sepulchre-blue", "", "", "theme-sepulchre-blue+accents", "");
         Check("Bruised and Sepulchre keep a color each", "bruised-green", "", "theme('sepulchre');accent('Purple');open();theme('bruised');open();theme('sepulchre');open()", "theme-sepulchre-purple+accents", "ksBruised=green ksSepulchre=purple ksTheme=sepulchre");
 
+        Check("/theme mourning opens in purple", "mourning", "", "", "theme-mourning-purple+accents", "");
+        Check("a reader's saved Mourning opens in purple", "dark", "ksTheme=mourning ksSepulchre=blue", "", "theme-mourning-purple+accents", "ksSepulchre=blue ksTheme=mourning");
+        Check("Mourning keeps its own color", "mourning-green", "", "accent('Yellow');open();theme('sepulchre');open();theme('mourning');open()", "theme-mourning-yellow+accents", "ksMourning=yellow ksSepulchre=teal ksTheme=mourning");
+
         // The command line names a color as the report does.
-        foreach (var (name, opens) in new[] { ("bruised", "bruised-red"), ("Bruised-Green", "bruised-green"), ("cyanotic", "bruised-blue"), ("sepulchre", "sepulchre-teal"), ("sepulchre-yellow", "sepulchre-yellow") })
+        foreach (var (name, opens) in new[] { ("mourning", "mourning-purple"), ("mourning-teal", "mourning-teal"), ("bruised", "bruised-red"), ("Bruised-Green", "bruised-green"), ("cyanotic", "bruised-blue"), ("sepulchre", "sepulchre-teal"), ("sepulchre-yellow", "sepulchre-yellow") })
             if (Cli(name) is var (code, page) && (code != 0 || !page.Contains($" class='theme-{opens}'"))) throw new InvalidOperationException($"/theme {name} opens in {opens} (exit code {code}).");
         foreach (string name in new[] { "dark-blue", "bruised-pink", "bruised-", "exposure-red", "-red" })
             if (Cli(name).Code != 2) throw new InvalidOperationException($"/theme {name} is refused.");
@@ -56,7 +60,7 @@ internal static class ReportBruisedTests
         foreach (string old in new[] { "blood", "greed", "cyanotic" })
             if (html.Contains($"html.theme-{old}{{") || html.Contains($"['{old}',")) throw new InvalidOperationException($"{old} is no theme of its own in the report.");
         // The whole report changes with the color, so each has a palette of its own.
-        foreach (string theme in new[] { "bruised", "sepulchre" })
+        foreach (string theme in new[] { "bruised", "mourning", "sepulchre" })
         {
             var palettes = new List<string>();
             foreach (Accent accent in Enum.GetValues(typeof(Accent)))

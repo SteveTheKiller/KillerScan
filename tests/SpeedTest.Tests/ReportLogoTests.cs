@@ -58,14 +58,14 @@ internal static class ReportLogoTests
         {
             string key = theme.ToString().ToLowerInvariant();
             string themed = ReportExport.BuildHtml([new NetworkDevice { IpAddress = "192.0.2.10" }], "192.0.2.0/24", key);
-            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : theme == Theme.Sepulchre ? "-teal" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
+            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : theme == Theme.Mourning ? "-purple" : theme == Theme.Sepulchre ? "-teal" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
                 throw new InvalidOperationException("The report has a palette and a swatch for the " + theme + " theme.");
         }
         // Trash Polka carries the app's window ink: the ink and the accent mask as embedded PNGs, scoped to the theme and
         // left out of print and high contrast, and no other theme gets it.
         var wallpaper = ReportWallpaper.Get() ?? throw new InvalidOperationException("The Trash Polka report ink builds.");
         if (!html.Contains("html.theme-trashpolka{--tpink:url(" + wallpaper.InkUri + ")")
-            || !html.Contains("html.theme-trashpolka body::before{background:var(--tpink)")
+            || !html.Contains("html.theme-trashpolka body::before,html.theme-trashpolka .tablewrap::before{background:var(--tpink)")
             || html.IndexOf(wallpaper.InkUri, StringComparison.Ordinal) != html.LastIndexOf(wallpaper.InkUri, StringComparison.Ordinal)
             || !html.Contains("--tpmask:url(" + wallpaper.CoverageUri + ")")
             || html.IndexOf(wallpaper.CoverageUri, StringComparison.Ordinal) != html.LastIndexOf(wallpaper.CoverageUri, StringComparison.Ordinal)
@@ -114,8 +114,8 @@ internal static class ReportLogoTests
         if (!unknown.Contains("class='theme-dark'") || !unknown.Contains("setTheme(saved||'dark')"))
             throw new InvalidOperationException("A report in an unknown theme falls back to Dark.");
 
-        // Malaise's accent and its name are peach, as in the app. Mourning keeps its pink.
-        foreach (var (key, accent) in new[] { ("malaise", "#ffb199"), ("mourning", "#ff6f91") })
+        // Malaise's accent and its name are peach, as in the app.
+        foreach (var (key, accent) in new[] { ("malaise", "#ffb199") })
             if (!Line("html.theme-" + key + "{").Contains("--accent:" + accent + ";") || ReportLogoColors.Variants[key][0] != accent)
                 throw new InvalidOperationException("The report's accent and logo in " + key + " are " + accent + ".");
         return Task.CompletedTask;

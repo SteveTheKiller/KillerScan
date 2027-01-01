@@ -33,23 +33,41 @@ namespace KillerScan.Services
             if (stream == null) return string.Empty;
             using var reader = new System.IO.StreamReader(stream);
             // "Scan" becomes a path of its own, so a theme can have it in a light color (--lg2) with an edge in the stroke's.
-            return System.Text.RegularExpressions.Regex.Replace(reader.ReadToEnd().Trim(), "<path fill=\"#080808\" d=\"([^\"]*)\"/>", letters =>
+            return ShortLines(System.Text.RegularExpressions.Regex.Replace(reader.ReadToEnd().Trim(), "<path fill=\"#080808\" d=\"([^\"]*)\"/>", letters =>
             {
                 var killer = new StringBuilder();
                 var scan = new StringBuilder();
                 foreach (System.Text.RegularExpressions.Match shape in System.Text.RegularExpressions.Regex.Matches(letters.Groups[1].Value, @"M\s*([\d.]+)[^M]*"))
                     (double.Parse(shape.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) < ScanBegins ? killer : scan).Append(shape.Value);
                 return "<path fill=\"#080808\" d=\"" + killer + "\"/>\n<path id=\"name\" style=\"fill:var(--lg2,#080808);stroke:var(--lg0);stroke-width:var(--lg3,0);paint-order:stroke\" d=\"" + scan + "\"/>";
-            });
+            }));
         });
+
+        // The same outlines with each point as the step from the one before it, which takes much less room than its full place.
+        private static string ShortLines(string svg) =>
+            System.Text.RegularExpressions.Regex.Replace(svg, @"M(\d+) (\d+)((?:L\d+ \d+)+)", shape =>
+            {
+                int x = int.Parse(shape.Groups[1].Value), y = int.Parse(shape.Groups[2].Value);
+                var steps = new StringBuilder($"M{x} {y}l");
+                foreach (string point in shape.Groups[3].Value.Substring(1).Split('L'))
+                {
+                    string[] at = point.Split(' ');
+                    int dx = int.Parse(at[0]) - x, dy = int.Parse(at[1]) - y;
+                    if (dx >= 0 && steps[steps.Length - 1] != 'l') steps.Append(' ');
+                    steps.Append(dx).Append(dy < 0 ? "" : " ").Append(dy);
+                    (x, y) = (x + dx, y + dy);
+                }
+                return steps.ToString();
+            });
 
         // Between the last letter of "Killer" and the first of "Scan" in Resources/report-logo.svg.
         private const double ScanBegins = 4810;
 
         // Exposure has no artwork of its own among the website's: its stroke is the theme's dark rust with the
         // app's name in white on it (HeadingMarkerBrush, WordmarkNameBrush), and its shadow a dark theme's.
+        // A shadow of 0.75 is the usual one, which the report's script puts in where none is named.
         private static string LogoTable() => "{" + string.Join(",", ReportLogoColors.Variants.Select(v =>
-            "'" + v.Key + "':[" + string.Join(",", v.Value.Select(c => "'" + c + "'")) + "]").Append("'exposure':['#8a2d0b','0.75']")) + "}";
+            "'" + v.Key + "':[" + string.Join(",", v.Value.Where(c => c != "0.75").Select(c => "'" + c + "'")) + "]").Append("'exposure':['#8a2d0b','0.75']")) + "}";
 
         /// <summary>Exposure's background in rust, which its film lies on, and the dark fill that colors the film (Themes/Exposure.xaml).</summary>
         internal const string FilmBackground = "#150d0a", FilmFill = "#662108";
@@ -153,6 +171,7 @@ namespace KillerScan.Services
         private static readonly (string Theme, string Opens, string Dots)[] OwnColors =
         [
             ("bruised", "red", "red:'#cc1a2b',orange:'#e3701d',yellow:'#edd22e',green:'#138a42',teal:'#1a8888',blue:'#1a7db0',purple:'#991fe8',magenta:'#c63288'"),
+            ("mourning", "purple", "red:'#d197a1',orange:'#dba682',yellow:'#dbcd88',green:'#9cb999',teal:'#99cec2',blue:'#9ec5e1',purple:'#aea3c3',magenta:'#c89ec3'"),
             ("sepulchre", "teal", "red:'#8f5654',orange:'#9d5113',yellow:'#edd14d',green:'#507153',teal:'#487074',blue:'#4e6a8f',purple:'#6e5f8c',magenta:'#865772'"),
         ];
 
@@ -205,7 +224,8 @@ namespace KillerScan.Services
             // Per-theme variable blocks (built without string interpolation to avoid brace escaping).
             // The device types' colors stand once for all, and a theme has only the ones that differ.
             var usual = TypeMapFor("dark");
-            sb.AppendLine("html{" + string.Concat(TypeSlugs.Select(slug => $"--t-{slug}:{usual[slug]};")) + "}");
+            string[] plain = [.. TypeSlugs.Select(slug => $"--t-{slug}:{usual[slug]};")];
+            sb.AppendLine("html{" + string.Concat(plain) + "}");
             string[] Values(ReportTheme t)
             {
                 var ty = TypeMapFor(t.Key);
@@ -213,15 +233,17 @@ namespace KillerScan.Services
                 [
                     $"--bg:{t.Bg};", $"--surface:{t.Surface};", $"--pane:{t.Pane};", $"--accent:{t.Accent};", $"--text:{t.Text};",
                     $"--muted:{t.Muted};", $"--border:{t.Border};", $"--hover:{t.Hover};",
-                    .. TypeSlugs.Where(slug => ty[slug] != usual[slug]).Select(slug => $"--t-{slug}:{ty[slug]};")
+                    .. TypeSlugs.Select(slug => $"--t-{slug}:{ty[slug]};")
                 ];
             }
-            // What all colors of a theme have in common stands once for them too.
+            // What most colors of a theme have in common stands once for them too, and the others say what they have instead.
             foreach (var family in ReportThemes.GroupBy(t => OwnColors.FirstOrDefault(own => t.Key.StartsWith(own.Theme + "-", StringComparison.Ordinal)).Theme ?? t.Key))
             {
-                string[] common = family.Count() == 1 ? [] : [.. family.Select(t => (IEnumerable<string>)Values(t)).Aggregate((all, one) => all.Intersect(one))];
+                string[] common = [.. family.SelectMany(Values).GroupBy(value => value).Where(same => same.Count() > family.Count() / 2 && family.Count() > 1).Select(same => same.Key).Except(plain)];
+                // A usual color is only said where the theme's common one would stand in its place.
+                bool Said(string value) => !plain.Contains(value) || common.Any(other => other.StartsWith(value.Substring(0, value.IndexOf(':') + 1), StringComparison.Ordinal));
                 if (common.Length > 0) sb.AppendLine($"html[class*=theme-{family.Key}]{{{string.Concat(common)}}}");
-                foreach (var t in family) sb.AppendLine($"html.theme-{t.Key}{{{string.Concat(Values(t).Except(common))}}}");
+                foreach (var t in family) sb.AppendLine($"html.theme-{t.Key}{{{string.Concat(Values(t).Except(common).Where(Said))}}}");
             }
 
             sb.AppendLine("*{box-sizing:border-box}");
@@ -269,8 +291,8 @@ namespace KillerScan.Services
                   .Append(opacity).AppendLine("}");
                 // Each picture is embedded once, as a variable on the root, and both the page and the table use it.
                 sb.Append("html.theme-trashpolka{--tpink:url(").Append(wallpaper.InkUri).Append(");--tpmask:url(").Append(wallpaper.CoverageUri).AppendLine(")}");
-                sb.AppendLine("html.theme-trashpolka body::before{background:var(--tpink) center/cover no-repeat}");
-                sb.AppendLine("html.theme-trashpolka body::after{background:var(--accent);-webkit-mask:var(--tpmask) center/cover no-repeat;mask:var(--tpmask) center/cover no-repeat}");
+                sb.AppendLine("html.theme-trashpolka body::before,html.theme-trashpolka .tablewrap::before{background:var(--tpink) center/cover no-repeat}");
+                sb.AppendLine("html.theme-trashpolka body::after,html.theme-trashpolka .tablewrap::after{background:var(--accent);-webkit-mask:var(--tpmask) center/cover no-repeat;mask:var(--tpmask) center/cover no-repeat}");
                 // The device table is a screen, as in the app: the same ink runs through it at screen strength. The layers
                 // are fixed to the viewport like the page's, so they line up with the ink around the table, and the
                 // table's clip keeps them inside it. The header stays a solid band over them.
@@ -278,8 +300,6 @@ namespace KillerScan.Services
                 sb.AppendLine("html.theme-trashpolka .tablewrap{position:relative;isolation:isolate;clip-path:inset(0 round 8px)}");
                 sb.Append("html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:")
                   .Append(screen).AppendLine("}");
-                sb.AppendLine("html.theme-trashpolka .tablewrap::before{background:var(--tpink) center/cover no-repeat}");
-                sb.AppendLine("html.theme-trashpolka .tablewrap::after{background:var(--accent);-webkit-mask:var(--tpmask) center/cover no-repeat;mask:var(--tpmask) center/cover no-repeat}");
                 // The app's table colors: an accent line under the grained header, #555555 row lines (PaneBorderBrush) and
                 // every other row lifted by RowAltBrush (#18FFFFFF).
                 sb.AppendLine("html.theme-trashpolka th{border-bottom:1px solid var(--accent);background-image:radial-gradient(rgba(255,255,255,.035) .65px,transparent .75px);background-size:3px 3px}");
@@ -288,6 +308,8 @@ namespace KillerScan.Services
                 sb.AppendLine("@media print,(forced-colors:active){html.theme-trashpolka body::before,html.theme-trashpolka body::after,html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{display:none}}");
             }
             sb.AppendLine("html.theme-exposure .logo{--lg2:#f6ead6;--lg3:150}");
+            // Mourning's page is light with dark words and its table dark with white ones. Lavender's page is dark and its headings light.
+            sb.AppendLine("html[class*=theme-mourning] td{color:#fff;--accent:#fff}html.theme-mourning-purple th,html.theme-mourning-purple th:hover{color:#211c2b}");
             // Exposure's film behind the page with the app's light on it, and fainter in the table, as on the app's screens.
             if (ReportWallpaper.GetFilm() is { } film)
             {
@@ -380,7 +402,7 @@ namespace KillerScan.Services
                 $"['trashpolka','{Ljs("Str_Theme_TrashPolka", "Trash Polka")}','#d7263d']",
                 $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f26727']",
                 $"['bruised','{Ljs("Str_Theme_Bruised", "Bruised")}','#4a1f20']",
-                $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#554c5d']",
+                $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#aea3c3']",
                 $"['sepulchre','{Ljs("Str_Theme_Sepulchre", "Sepulchre")}','#454039']",
                 $"['ectoplasm','{Ljs("Str_Theme_Ectoplasm", "Ectoplasm")}','#314548']",
                 $"['decay','{Ljs("Str_Theme_Decay", "Decay")}','#514e48']",
@@ -398,7 +420,7 @@ namespace KillerScan.Services
             sb.AppendLine("for(var o in OWN)if(OWN[o].dots[stored(OWN[o].key)])OWN[o].now=stored(OWN[o].key);");
             sb.AppendLine("var LOGOS=" + (LogoSvg.Value.Length == 0 ? "{}" : LogoTable()) + ";");
             sb.AppendLine("var ACC_NAMES={'#DD504B':'red','#E8962C':'orange','#EAD900':'yellow','#1EA54C':'green','#1FB8A8':'teal','#50AEE8':'blue','#B982E3':'purple','#FF52C9':'magenta'};");
-            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(LOGOS[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]);logo.style.display='';wm.style.display='none';}");
+            sb.AppendLine("function updateLogo(){var t=(document.documentElement.className||'').replace('theme-',''),logo=document.getElementById('logo'),wm=document.getElementById('wm'),key=null;if(LOGOS[t])key=t;else if(CUSTOM_ACCENT[t]){var a=null;try{a=localStorage.getItem('ksAccent')}catch(e){}key=t+'-'+(ACC_NAMES[String(a||'').toUpperCase()]||'green');}var c=key&&LOGOS[key];if(!c){logo.style.display='none';wm.style.display='';return;}for(var i=0;i<2;i++)logo.style.setProperty('--lg'+i,c[i]||'0.75');logo.style.display='';wm.style.display='none';}");
             sb.AppendLine("function setTheme(t){var p=(OLD[t]||t).split('-'),own=OWN[p[0]];t=p[0];if(own&&p[1])own.now=p[1];shownTheme=t;document.documentElement.className='theme-'+t+(own?'-'+own.now:'');var k=sw.children;for(var i=0;i<k.length;i++)k[i].className=(k[i].getAttribute('data-t')===t)?'active':'';var ar=document.getElementById('accentrow');ar.style.display=(CUSTOM_ACCENT[t]||own)?'flex':'none';var a=CUSTOM_ACCENT[t]?stored('ksAccent'):null;if(a)document.documentElement.style.setProperty('--accent',a);else document.documentElement.style.removeProperty('--accent');updateLogo();markAccent();}");
             // Only a click is saved. A theme's own color goes along, for the way back to it.
             sb.AppendLine("function keepColor(){var own=OWN[shownTheme];if(own)store(own.key,own.now)}");
@@ -435,7 +457,7 @@ namespace KillerScan.Services
             sb.AppendLine("</script>");
             sb.AppendLine("</body></html>");
 
-            return sb.ToString();
+            return sb.Replace("\r\n", "\n").ToString();   // a browser needs no more, and a report goes out by email
         }
 
         // ---- Report palette data (the in-report theme switcher embeds every app theme) ----
@@ -471,7 +493,15 @@ namespace KillerScan.Services
             Sepulchre("purple",  "#53436e", "#ac8de2", "#584873"),
             Sepulchre("magenta", "#683c56", "#de7db7", "#6d415b"),
             new("delirium", "linear-gradient(90deg,#641d25 0%,#2f2853 100%)", "#3e3c50", "#343344", "#dd8500", "#f4f4f0", "#d7d7cf", "#5c527d", "#312958"),
-            new("mourning", "#3b3642", "#34373e", "#554c5d", "#ff6f91", "#f4f4f0", "#d7d7cf", "#756b79", "#a75167"),
+            // The table's headings have the page's color, except in lavender.
+            new("mourning-red",     "#d197a1", "var(--bg)", "#5e5455", "#003e3e", "#2a181b", "#372427", "#936870", "#4e4244"),
+            new("mourning-orange",  "#dba682", "var(--bg)", "#5d544f", "#004365", "#291a10", "#36261c", "#9d755a", "#4d433d"),
+            new("mourning-yellow",  "#dbcd88", "var(--bg)", "#58564e", "#663f8b", "#221e0d", "#2e2a19", "#a29863", "#47453b"),
+            new("mourning-green",   "#9cb999", "var(--bg)", "#525851", "#642560", "#162214", "#222e20", "#6d836b", "#3f473f"),
+            new("mourning-teal",    "#99cec2", "var(--bg)", "#4e5856", "#842f28", "#0c231f", "#182f2b", "#6e968d", "#3b4745"),
+            new("mourning-blue",    "#9ec5e1", "var(--bg)", "#50575d", "#802848", "#10202b", "#1c2c38", "#718fa4", "#3d464d"),
+            new("mourning-purple",  "#69607c", "#aea3c3", "#5f5c66", "#ffddd2", "#ffffff", "#f3f0f8", "#9085a9", "#4d4954"),
+            new("mourning-magenta", "#c89ec3", "var(--bg)", "#5c545b", "#004424", "#261925", "#332531", "#8e6f8a", "#4b424a"),
             new("se98",     "#c0c0c0", "#c0c0c0", "#ffffff", "#000080", "#000000", "#404040", "#808080", "#c0c0c0"),
             // Trash Polka: Dark's surfaces on a black ground, with its blood-red ink as the accent.
             new("trashpolka","#000000", "#333333", "#3a3a3a", "#d7263d", "#f2f2f2", "#bdbdbd", "#2e2e2e", "#404040"),
@@ -480,7 +510,7 @@ namespace KillerScan.Services
 
         // Only the right end of the window, the accent and the row under the mouse follow Sepulchre's color.
         private static ReportTheme Sepulchre(string color, string end, string accent, string hover) =>
-            new("sepulchre-" + color, $"linear-gradient(90deg,#25282b 0%,{end} 100%)", "#454039", "#3a352f", accent, "#f4f4f0", "#d7d7cf", "#4d3d2b", hover);
+            new("sepulchre-" + color, $"linear-gradient(90deg,#25282b,{end})", "#454039", "#3a352f", accent, "#f4f4f0", "#d7d7cf", "#4d3d2b", hover);
 
         private static readonly string[] TypeSlugs =
         ["router","windows","printer","switch","hypervisor","nas","iot","server","linux","dns","ha","mobile","camera","smarttv","media"];
@@ -493,11 +523,17 @@ namespace KillerScan.Services
         ["#B06000","#1D5FB0","#9C3F66","#5A5A5A","#B02A2A","#157A45","#6A2A9C","#B0481A","#7A6A10","#1A6A8C","#157A4F","#4040A8","#9A6800","#864A86","#256A9C"];
         private static readonly string[] TypeOnLight =
         ["#794200","#185094","#833556","#505050","#982424","#105C34","#6A2A9C","#873714","#5C500C","#155672","#105C3B","#4040A8","#6C4900","#703E70","#1D547C"];
+        // Mourning's dark panes, and lavender's own (Themes/Panes/Mourning and Themes/Mourning.xaml).
+        private static readonly string[] TypeOnMourning =
+        ["#FEC42A","#9CD6FE","#FEC0D7","#CFCDC9","#FEC0B4","#92DDC2","#DEC9FE","#FEC491","#C3D843","#A8F4FE","#84FD9E","#BED0FE","#FFF3B8","#FEB3FE","#23E3FD"];
+        private static readonly string[] TypeOnLavender =
+        ["#FED988","#BEDFFE","#FECBD7","#F2F2ED","#FED3C8","#85F18C","#FECBF6","#FED1AA","#EDFBB0","#58EBFE","#27FDD9","#D3D8FE","#F4D833","#EECCFE","#9BE4FE"];
 
         /// <summary>Per-theme type color map, mirroring the in-app theme overrides.</summary>
         private static Dictionary<string, string> TypeMapFor(string themeKey)
         {
-            string[] basePal = themeKey == "light" ? TypeOnLight : themeKey == "se98" ? TypeDarkened : TypeBright;
+            string[] basePal = themeKey == "light" ? TypeOnLight : themeKey == "se98" ? TypeDarkened : themeKey == "mourning-purple" ? TypeOnLavender
+                : themeKey.StartsWith("mourning-", StringComparison.Ordinal) ? TypeOnMourning : TypeBright;
             var map = new Dictionary<string, string>();
             for (int i = 0; i < TypeSlugs.Length; i++) map[TypeSlugs[i]] = basePal[i];
             // Same-hue-as-pane tweaks the app applies in the RGB themes:
