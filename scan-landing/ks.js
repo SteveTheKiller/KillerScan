@@ -6,18 +6,19 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark','light','hc','bruised','ectoplasm','decay','malaise','sepulchre','delirium','mourning','trashpolka','exposure'];
-  // Themes that take an accent. Trash Polka, Exposure and Bruised each keep their own, stored apart from the others.
+  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','sepulchre','ectoplasm','decay','malaise','delirium'];
+  // Themes that take an accent. OWN has the ones that each keep their own, stored apart from the others.
   var NEUTRAL = ['dark','light','hc','trashpolka','exposure'];
-  // Bruised takes one too, but as a whole palette in landing-paper.css, picked by data-bruised.
-  var PICKED = NEUTRAL.concat('bruised');
-  var OWN = { trashpolka: { key: 'kscan-tp-accent', first: 'red' }, exposure: { key: 'kscan-ex-accent', first: 'orange' }, bruised: { key: 'kscan-br-accent', first: 'red' } };
+  // These take one too, but as a whole palette in landing-paper.css, picked by data-bruised and data-sepulchre.
+  var PALETTES = ['bruised','sepulchre'];
+  var PICKED = NEUTRAL.concat(PALETTES);
+  var OWN = { trashpolka: { key: 'kscan-tp-accent', first: 'red' }, exposure: { key: 'kscan-ex-accent', first: 'orange' }, bruised: { key: 'kscan-br-accent', first: 'red' }, sepulchre: { key: 'kscan-se-accent', first: 'teal' } };
   // Three of Bruised's colors were themes of their own. A visitor who saved one sees that color, and the saved name stays
   // until they pick something.
   var OLD_THEMES = { blood: 'red', greed: 'green', cyanotic: 'blue' };
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kscan-accent'; }
   function saveTheme() { try { localStorage.setItem('kscan-theme', root.getAttribute('data-theme')); } catch (e) {} }
-  var THEMED = ['ectoplasm','decay','malaise','sepulchre','delirium','mourning'];  // fixed-color wordmark art
+  var THEMED = ['ectoplasm','decay','malaise','delirium','mourning'];  // fixed-color wordmark art
   // Per-family palette copied from the app: [ Accent (bright: text/links/logo/outlines), SelectionBg (darker fill: solid buttons, selected tab edges) ].
   var ACCENTS = {
     dark:  { red:['#FF7C77','#5E1C1C'], orange:['#E8962C','#F29A28'], yellow:['#EAD900','#F2E500'], green:['#22BB56','#1C5E38'], teal:['#1FB8A8','#1C5E5C'], blue:['#50AEE8','#1C3B5E'], purple:['#C08FE6','#411C5E'], magenta:['#FF6CD1','#F664CB'] },
@@ -28,7 +29,7 @@
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
     exposure: { red:['#F06661','#57070A'], orange:['#F26727','#662108'], yellow:['#F2A218','#5C3605'], green:['#46B855','#0B381A'], teal:['#39BDB8','#053C40'], blue:['#50A2EB','#082852'], purple:['#B770E0','#3C154C'], magenta:['#F068B0','#540A2D'] }
   };
-  ACCENTS.bruised = ACCENTS.dark;   // only the names count, landing-paper.css paints this theme's buttons over these
+  PALETTES.forEach(function (t) { ACCENTS[t] = ACCENTS.dark; });   // only the names count, landing-paper.css paints these themes' buttons over these
   // SelectionBg (muted accent) for inactive tab/card edges; brightens to accent on hover. Mirrors KillerTools themes.ts.
   var SEL = {
     dark:  { red:'#5E1C1C', orange:'#5E3B16', yellow:'#2A2908', green:'#1C5E38', teal:'#1C5E5C', blue:'#1C3B5E', purple:'#411C5E', magenta:'#2A0D24' },
@@ -143,7 +144,7 @@
     curAccent = name;
     var pair = ACCENTS[fam][name];
     var neutral = NEUTRAL.indexOf(theme) >= 0;
-    if (theme === 'bruised') root.setAttribute('data-bruised', name);
+    if (PALETTES.indexOf(theme) >= 0) root.setAttribute('data-' + theme, name);
     root.toggleAttribute('data-yellow-outline', neutral && fam === 'light');
     if (neutral) {
       root.style.setProperty('--accent', pair[0]);
@@ -178,8 +179,8 @@
       // Fixed-color themes carry their own wordmark art, colored with the theme's in-app
       // PrimaryBrush (make-logo-svgs.py --themes).
       file = theme + '.svg';
-    } else if (theme === 'bruised') {
-      file = 'bruised-' + curAccent + '.svg';
+    } else if (PALETTES.indexOf(theme) >= 0) {
+      file = theme + '-' + curAccent + '.svg';
     } else {
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent. Exposure's has light letters.
       var variant = theme === 'light' || theme === 'exposure' ? theme : (theme === 'hc' || theme === 'trashpolka') ? 'black' : 'dark';

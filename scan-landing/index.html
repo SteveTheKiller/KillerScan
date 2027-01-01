@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kscan-theme'),o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-bruised',o||localStorage.getItem('kscan-br-accent')||'red');d.setAttribute('data-sepulchre',localStorage.getItem('kscan-se-accent')||'teal');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kscan-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -230,15 +230,15 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
+<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
+<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 <button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
+<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
+<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
-<button class="swatch sw-sepulchre" data-theme="sepulchre" title="Sepulchre"></button>
 <button class="swatch sw-delirium" data-theme="delirium" title="Delirium"></button>
-<button class="swatch sw-mourning" data-theme="mourning" title="Mourning"></button>
-<button class="swatch sw-trashpolka" data-theme="trashpolka" title="Trash Polka"></button>
-<button class="swatch sw-exposure" data-theme="exposure" title="Exposure"></button>
 </div>
 <div class="acc-fly accent-switch" id="accentSwitch">
 <button class="acc-toggle" id="accentToggle" aria-haspopup="true" aria-expanded="false" title="Accent color"></button>
@@ -434,7 +434,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_oui_t">Vendor database</h3><p data-i18n="f_oui_d">The bundled Wireshark MAC vendor database covers MA-L, MA-M and MA-S registrations for offline lookup. Use Update from the latest registries in App Settings (Ctrl+,) to download a newer list; an older local copy never replaces a larger bundle.</p></div>
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">Vendor identification and device classification run on your own PC. Updates and other network features make external connections. Speed tests transfer generated data through speed.killerscan.net. <a href="technical.html#privacy">See what connects and what is sent.</a></p></div>
 <div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">On Windows, run the .exe directly, or click PORTABLE in the status bar to install it. Per-user installation is the default; Install for all users requires administrator permission. .NET Framework 4.8 is required. Standalone install and uninstall dialogs use KillerScan's black/orange colors.</p></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Thirteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE, Trash Polka, Exposure and Bruised (62 looks in all), plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; settings</h3><p data-i18n="f_themes_d">Thirteen themes, all switchable live, with eight accent colors each for Dark, Light, Black, 98SE, Trash Polka, Exposure, Bruised and Sepulchre (69 looks in all), plus per-theme device-type coloring. KillerScan remembers your theme, accent, language and app size between runs. The theme menu can turn Film Grain on or off.</p></div>
 </div>
 </div>
 </div>

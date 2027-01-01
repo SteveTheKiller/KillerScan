@@ -52,7 +52,7 @@ html[data-theme="delirium"] { --sel-top: #EA991E; --sel-foot: #C67300; --sel-tex
 html[data-theme="mourning"] { --sel-top: #FFB199; --sel-foot: #DB9884; --sel-text: #1E1F22; --sel-tint: 30%; }
 /* ---- Bruised ---- */
 /* One theme in eight colors, which were Blood (red), Greed (green), Cyanotic (blue) and five new ones. The color stands in
-   data-bruised on html, and without one it is red. Written by KillerShell's scripts/make-bruised-css.py from KillerUI's palettes,
+   data-bruised on html, and without one it is red. Written by KillerShell's scripts/make-theme-css.py from KillerUI's palettes,
    never by hand. The accent is cream in most of them, so the colors to pick have their own, over what a page's script sets. */
 html[data-theme="bruised"] { --tab-edge: rgb(255 255 255 / 27%); --fade: rgb(0 0 0 / 60%); }
 html[data-theme="bruised"] { --bg: #4c2328; --canvas: #4c2328; --surface: #2c1012; --panel: #2c1012; --sidebar: #240c0d; --chrome: #240c0d; --modal: #160607; --text: #fffde8; --muted: #f8c99e; --danger: #ff6666; --accent: #f8c99e; --accent-text: #2c1012; --btn: var(--accent); --btn-text: #2c1012; --sel-top: #f8c99e; --sel-foot: #d0a884; --sel-text: #2c1012; --sel-tint: 30%; --grain: .32; --border: #361619; --pane-border: #3a1a1d; --dragline: #3e1e21; --text2: #b09e9c; --footer-text: #b09e9c; }
@@ -80,6 +80,32 @@ html[data-theme="bruised"][data-bruised="magenta"] { --bg: #5e1844; --canvas: #5
 html[data-bruised="magenta"] .sw-bruised { background: #5e1844; --sw-accent: #f8c99e; }
 html[data-theme="bruised"] .acc[data-accent="magenta"], html[data-theme="bruised"][data-bruised="magenta"] #accentToggle { background: #c63288 !important; color: #c63288 !important; }
 /* ---- End of Bruised ---- */
+/* ---- Sepulchre ---- */
+/* Eight colors too, in data-sepulchre on html. Teal is the theme as each site's own stylesheet has it, and the others are
+   what differs from it. The window's gradient is --sidebar on some sites and --chrome-bg on others, so both are here. */
+html[data-theme="sepulchre"][data-sepulchre="red"] { --sidebar: linear-gradient(90deg,#25282b 0%,#713a39 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#713a39 100%); --tab-edge: rgba(236,124,122,.42); --accent: #fea9a5; --btn: #fea9a5; --sel-top: #8f5654; --sel-foot: #662f2f; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="red"] .sw-sepulchre { background: #3a352f; --sw-accent: #fea9a5; }
+html[data-theme="sepulchre"] .acc[data-accent="red"], html[data-theme="sepulchre"][data-sepulchre="red"] #accentToggle { background: #fea9a5 !important; color: #fea9a5 !important; }
+html[data-theme="sepulchre"][data-sepulchre="orange"] { --sidebar: linear-gradient(90deg,#25282b 0%,#783900 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#783900 100%); --tab-edge: rgba(245,123,0,.42); --accent: #ffac76; --btn: #ffac76; --sel-top: #9d5113; --sel-foot: #693100; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="orange"] .sw-sepulchre { background: #3a352f; --sw-accent: #ffac76; }
+html[data-theme="sepulchre"] .acc[data-accent="orange"], html[data-theme="sepulchre"][data-sepulchre="orange"] #accentToggle { background: #ffac76 !important; color: #ffac76 !important; }
+html[data-theme="sepulchre"][data-sepulchre="yellow"] { --sidebar: linear-gradient(90deg,#25282b 0%,#5f4900 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#5f4900 100%); --tab-edge: rgba(226,194,0,.42); --accent: #efd55f; --btn: #efd55f; --sel-top: #edd14d; --sel-foot: #cead26; --sel-text: #242729; --sel-tint: 30%; }
+html[data-sepulchre="yellow"] .sw-sepulchre { background: #3a352f; --sw-accent: #efd55f; }
+html[data-theme="sepulchre"] .acc[data-accent="yellow"], html[data-theme="sepulchre"][data-sepulchre="yellow"] #accentToggle { background: #efd55f !important; color: #efd55f !important; }
+html[data-theme="sepulchre"][data-sepulchre="green"] { --sidebar: linear-gradient(90deg,#25282b 0%,#355538 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#355538 100%); --tab-edge: rgba(98,173,108,.42); --accent: #97cd9c; --btn: #97cd9c; --sel-top: #507153; --sel-foot: #2a4b2e; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="green"] .sw-sepulchre { background: #3a352f; --sw-accent: #97cd9c; }
+html[data-theme="sepulchre"] .acc[data-accent="green"], html[data-theme="sepulchre"][data-sepulchre="green"] #accentToggle { background: #97cd9c !important; color: #97cd9c !important; }
+html[data-theme="sepulchre"] .acc[data-accent="teal"], html[data-theme="sepulchre"] #accentToggle { background: #8ccac8 !important; color: #8ccac8 !important; }
+html[data-theme="sepulchre"][data-sepulchre="blue"] { --sidebar: linear-gradient(90deg,#25282b 0%,#334e71 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#334e71 100%); --tab-edge: rgba(107,159,228,.42); --accent: #9bc2f6; --btn: #9bc2f6; --sel-top: #4e6a8f; --sel-foot: #284367; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="blue"] .sw-sepulchre { background: #3a352f; --sw-accent: #9bc2f6; }
+html[data-theme="sepulchre"] .acc[data-accent="blue"], html[data-theme="sepulchre"][data-sepulchre="blue"] #accentToggle { background: #9bc2f6 !important; color: #9bc2f6 !important; }
+html[data-theme="sepulchre"][data-sepulchre="purple"] { --sidebar: linear-gradient(90deg,#25282b 0%,#53436e 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#53436e 100%); --tab-edge: rgba(172,141,226,.42); --accent: #cbb5f5; --btn: #cbb5f5; --sel-top: #6e5f8c; --sel-foot: #493964; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="purple"] .sw-sepulchre { background: #3a352f; --sw-accent: #cbb5f5; }
+html[data-theme="sepulchre"] .acc[data-accent="purple"], html[data-theme="sepulchre"][data-sepulchre="purple"] #accentToggle { background: #cbb5f5 !important; color: #cbb5f5 !important; }
+html[data-theme="sepulchre"][data-sepulchre="magenta"] { --sidebar: linear-gradient(90deg,#25282b 0%,#683c56 100%); --chrome-bg: linear-gradient(90deg,#25282b 0%,#683c56 100%); --tab-edge: rgba(222,125,183,.42); --accent: #f3a9d3; --btn: #f3a9d3; --sel-top: #865772; --sel-foot: #5e314c; --sel-text: #ffffff; --sel-tint: 14%; }
+html[data-sepulchre="magenta"] .sw-sepulchre { background: #3a352f; --sw-accent: #f3a9d3; }
+html[data-theme="sepulchre"] .acc[data-accent="magenta"], html[data-theme="sepulchre"][data-sepulchre="magenta"] #accentToggle { background: #f3a9d3 !important; color: #f3a9d3 !important; }
+/* ---- End of Sepulchre ---- */
 html[data-theme] { --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); --sel-hover: linear-gradient(rgb(255 255 255 / var(--sel-tint)) 0 0), var(--sel-fill); }
 
 /* ---- Trash Polka's ink ---- */
