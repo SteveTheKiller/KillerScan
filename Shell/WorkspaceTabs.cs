@@ -21,7 +21,7 @@ namespace KillerScan.Shell
         // wide. Past that a wide window would stretch five tabs into long empty bars, so the strip stops and sits at
         // the pane's left, with the last tab curving into the pane's top like the others.
         private const double ViewTabMaxWidth = 200;
-        private readonly System.Windows.Controls.Primitives.UniformGrid _viewTabStrip = new()
+        private readonly ViewTabRow _viewTabStrip = new()
         {
             Rows = 1, UseLayoutRounding = true, SnapsToDevicePixels = true, HorizontalAlignment = HorizontalAlignment.Left
         };
@@ -80,8 +80,9 @@ namespace KillerScan.Shell
             // In the title bar the width comes from the bar's free space (Shell/TitleBarTabs.cs), not the band's.
             if (_tabsInTitle) { room = 1; fit = _titleTabWidth * _viewTabStrip.Children.Count; }
             if (room > 0 && (double.IsNaN(_viewTabStrip.Width) || Math.Abs(_viewTabStrip.Width - fit) > 0.01)) _viewTabStrip.Width = fit;
-            _viewTabBandShadow.Margin = new Thickness(_viewTabStrip.Margin.Left, 0, 0, 0);
-            _viewTabBandShadow.Width = _viewTabStrip.ActualWidth;
+            var row = _viewTabStrip.Row;
+            _viewTabBandShadow.Margin = new Thickness(_viewTabStrip.Margin.Left + (row.Length > 0 ? row[0].Left : 0), 0, 0, 0);
+            _viewTabBandShadow.Width = row.Length > 0 ? row[^1].Left + row[^1].Width - row[0].Left : _viewTabStrip.ActualWidth;
             bool atEdge = StripReachesRightEdge();
             if (atEdge == _stripAtRightEdge) return;
             _stripAtRightEdge = atEdge;
@@ -317,6 +318,7 @@ namespace KillerScan.Shell
             tab.AccentLine.Margin = new Thickness(10 - pad.Left, 0, 10 - pad.Right, 1 - pad.Bottom);
             tab.Ink.Margin = reach;
             tab.HoverLine.Margin = tab.AccentLine.Margin;
+            PlaceCaption(tab);
         }
 
         /// <summary>The hover line shows, and the name brightens, while the pointer is on a tab that isn't the open one. The
@@ -592,6 +594,37 @@ namespace KillerScan.Shell
                 _terminalControl.Focus();
             }
             else NewTerminal();
+        }
+    }
+
+    /// <summary>The view tabs in one row: equal shares, or while they lean after the page each in its own place (TitleBarTabs.cs).</summary>
+    internal sealed class ViewTabRow : System.Windows.Controls.Primitives.UniformGrid
+    {
+        private KillerFamily.Windowing.LeaningTab[] _row = [];
+        /// <summary>The leaning tabs' places in the row's own units, or none while the tabs are upright.</summary>
+        internal KillerFamily.Windowing.LeaningTab[] Row
+        {
+            get => _row;
+            set { _row = value; InvalidateMeasure(); InvalidateArrange(); }
+        }
+
+        protected override Size MeasureOverride(Size constraint)
+        {
+            if (_row.Length == 0 || _row.Length != Children.Count) return base.MeasureOverride(constraint);
+            double high = 0;
+            for (int i = 0; i < _row.Length; i++)
+            {
+                Children[i].Measure(new Size(_row[i].Width, constraint.Height));
+                high = Math.Max(high, Children[i].DesiredSize.Height);
+            }
+            return new Size(_row[^1].Left + _row[^1].Width, high);
+        }
+
+        protected override Size ArrangeOverride(Size arrangeSize)
+        {
+            if (_row.Length == 0 || _row.Length != Children.Count) return base.ArrangeOverride(arrangeSize);
+            for (int i = 0; i < _row.Length; i++) Children[i].Arrange(new Rect(_row[i].Left, 0, _row[i].Width, arrangeSize.Height));
+            return arrangeSize;
         }
     }
 

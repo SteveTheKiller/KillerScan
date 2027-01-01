@@ -48,6 +48,94 @@ namespace KillerScan.Shell
             // Keep Alive's address box ends before the window's buttons. TitleBarParts is measured in its own units, so it
             // changes with the app size as well as with the window.
             foreach (var part in new FrameworkElement[] { TitleBarParts, TitleMark, CaptionButtons }) part.SizeChanged += (_, _) => FitToolbarViews();
+            // The page moves on every step of the sidebar's slide, and the tabs go along in the same layout pass.
+            DevicesPane.LayoutUpdated += (_, _) => LeanTitleTabs();
+        }
+
+        // ---- leaning after the page (KillerUI TitleTabs.Lean) ----
+        // An open sidebar pushes the page in from one side. Where the page no longer reaches past the tabs, their feet go with
+        // its edge and their tops part of the way, so the open tab stands on its page. The tabs are at the bar's right end, so
+        // it is a sidebar on the right that gets to them (on the left in a right-to-left window).
+
+        // The widest each tab's icon and name have been, for the same reason as _titleNameWidest.
+        private double[] _leanNames = [];
+        private (double Width, double From, double To, int Open, double Names) _leanedFor;
+
+        /// <summary>98SE and a Windows contrast theme keep their upright tabs.</summary>
+        private bool TabsLean => TryFindResource("CutPaper") is true && !SystemParameters.HighContrast;
+
+        /// <summary>The row between these two places, leaned after the page, or nothing where it stays upright.</summary>
+        private KillerFamily.Windowing.LeaningTab[] LeaningRow(double from, double to, double pageFrom, double pageTo, out bool fits)
+        {
+            fits = true;
+            int count = _viewTabStrip.Children.Count, open = 0;
+            if (!TabsLean || count == 0 || !(to > from)) return [];
+            if (_leanNames.Length != count) _leanNames = new double[count];
+            for (int i = 0; i < count; i++)
+            {
+                if (_viewTabStrip.Children[i] is not ViewTab tab || !(tab.Title.ActualWidth > 0)) return [];   // not laid out yet
+                _leanNames[i] = System.Math.Max(_leanNames[i], System.Math.Ceiling(TabIconRoom + tab.Title.ActualWidth) + 1);
+                if (tab.View == _workspaceView) open = i;
+            }
+            return KillerFamily.Windowing.TitleTabs.Lean(from, to, pageFrom, pageTo, open, _leanNames, out fits);
+        }
+
+        /// <summary>Gives each tab its place beside an open sidebar, or stands them upright again. Runs after every layout pass,
+        /// and does something only when the page, the open tab or a name has changed.</summary>
+        private void LeanTitleTabs()
+        {
+            double wide = _tabsInTitle ? _titleTabWidth * _viewTabStrip.Children.Count : 0, from = 0, to = 0;
+            if (DevicesPane.ActualWidth <= 0) return;
+            if (wide > 0 && _viewTabStrip.ActualWidth > 0 && _viewTabStrip.IsVisible)
+            {
+                from = DevicesPane.TranslatePoint(new Point(0, 0), _viewTabStrip).X;
+                to = DevicesPane.TranslatePoint(new Point(DevicesPane.ActualWidth, 0), _viewTabStrip).X;
+            }
+            else wide = 0;
+            var row = wide > 0 ? LeaningRow(0, wide, from, to, out _) : [];
+            double names = 0;
+            int open = -1;
+            for (int i = 0; i < row.Length; i++) { names += _leanNames[i]; if (row[i].Open) open = i; }
+            var now = (row.Length > 0 ? wide : 0, row.Length > 0 ? from : 0, row.Length > 0 ? to : 0, open, names);
+            bool same = now.Item1 == _leanedFor.Width && System.Math.Abs(now.Item2 - _leanedFor.From) < 0.01 && System.Math.Abs(now.Item3 - _leanedFor.To) < 0.01
+                && open == _leanedFor.Open && names == _leanedFor.Names;
+            if (same) return;
+            _leanedFor = now;
+            _viewTabStrip.Row = row;
+            for (int i = 0; i < _viewTabStrip.Children.Count; i++)
+                if (_viewTabStrip.Children[i] is ViewTab tab)
+                {
+                    Controls.CutTab.SetLean(tab, i < row.Length ? row[i] : null);
+                    PlaceCaption(tab);
+                }
+            FitTabBand();
+            // Names that no longer fit take the tabs to their own row, and back once there is room.
+            QueueTitleTabs();
+        }
+
+        /// <summary>A leaning tab has its icon and name side by side, as near to its middle as its edges allow. An upright one has
+        /// the icon at its start and the name in its middle, and the one look turns into the other as the row starts to lean.</summary>
+        private void PlaceCaption(ViewTab tab)
+        {
+            var caption = tab.Caption;
+            int place = _viewTabStrip.Children.IndexOf(tab);
+            if (Controls.CutTab.GetLean(tab) is not { } lean || place < 0 || place >= _leanNames.Length)
+            {
+                if (caption.HorizontalAlignment == HorizontalAlignment.Stretch) return;
+                caption.HorizontalAlignment = HorizontalAlignment.Stretch;
+                caption.Width = double.NaN;
+                caption.Margin = new Thickness(0);
+                return;
+            }
+            Thickness pad = tab.Padding, line = tab.BorderThickness;
+            double own = _leanNames[place], upright = System.Math.Max(own, lean.Width - pad.Left - pad.Right - line.Left - line.Right);
+            double middle = (pad.Left + line.Left + lean.Width - pad.Right - line.Right) / 2;
+            double at = middle + (lean.Center(own) - lean.Left - middle) * lean.Amount;
+            // The room beside a name is kept by the row, so the tab's own padding takes none of it.
+            double shift = at - (lean.Width + line.Left - line.Right) / 2;
+            caption.HorizontalAlignment = HorizontalAlignment.Center;
+            caption.Width = upright + (own - upright) * lean.Amount;
+            caption.Margin = new Thickness(shift - pad.Left, 0, -shift - pad.Right, 0);
         }
 
         /// <summary>
@@ -57,6 +145,7 @@ namespace KillerScan.Shell
         private void ResetTitleTabWidths()
         {
             _titleBarWidest = _titleToolsWidest = _titleNameWidest = 0;
+            _leanNames = [];
             QueueTitleTabs();
         }
 
@@ -88,7 +177,7 @@ namespace KillerScan.Shell
 
         /// <summary>
         /// True when the five tabs fit the title bar at TitleTabMin or wider, with TitleTabGap on both
-        /// sides. Left is the strip's left edge in the title bar, width one tab's width in the band's
+        /// sides, and their names still fit when an open sidebar makes them lean. Left is the strip's left edge in the title bar, width one tab's width in the band's
         /// own units (the band carries the app size as a LayoutTransform).
         /// </summary>
         private bool TitleTabsFit(out double left, out double width)
@@ -122,7 +211,11 @@ namespace KillerScan.Shell
             if (count == 0 || each < System.Math.Max(TitleTabMin, name) * scale) return false;
             left = right - each * count - 2 * overhang;
             width = each / scale;
-            return true;
+            // Beside an open sidebar there can be room on the bar and too little of it over the page.
+            if (DevicesPane.ActualWidth <= 0) return true;
+            double page = DevicesPane.TranslatePoint(new Point(0, 0), TitleBarGrid).X, pageEnd = DevicesPane.TranslatePoint(new Point(DevicesPane.ActualWidth, 0), TitleBarGrid).X;
+            LeaningRow(0, width * count, (page - left) / scale, (pageEnd - left) / scale, out bool fits);
+            return fits;
         }
 
         /// <summary>Moves the band between its own row in the workspace and the title bar.</summary>
