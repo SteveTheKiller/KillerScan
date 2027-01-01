@@ -127,14 +127,14 @@ namespace KillerScan.Shell
             BuildTabBandShadow();
             Panel.SetZIndex(_viewTabBand, 12);
             _viewTabBand.ContextMenu = ScanCards.Menu();
-            ((ContextMenu)_viewTabBand.ContextMenu).Opened += (_, _) => BuildTabPlacementMenu((ContextMenu)_viewTabBand.ContextMenu);
+            UpdateTabPlacementMenu();
             WorkspaceHost.Children.Add(_viewTabBand);
             BuildTitleBarTabs();
             ApplyTabPlacement();
             // A theme sets every width again, so the widest bar and filter from the old theme are forgotten, and
             // 98SE paints its own tabs (Shell/RetroTabs.cs).
             Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(
-                new Action(() => { ResetTitleTabWidths(); UpdateTitleTabs(force: true); }), System.Windows.Threading.DispatcherPriority.Loaded);
+                new Action(() => { ResetTitleTabWidths(); UpdateTitleTabs(force: true); UpdateTabPlacementMenu(); }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void AddViewTab(string view, string key, string glyph, string shortcut, Action action)
@@ -436,10 +436,11 @@ namespace KillerScan.Shell
         /// tabs on top.</summary>
         private bool TabOnHeader(string view) => !_tabsAtBottom && view is "scan" or "services";
 
-        private void BuildTabPlacementMenu(ContextMenu menu)
+        /// <summary>The tabs card: a Top and a Bottom tile two across, no heading, the place in use checked. It is filled ahead of
+        /// time, as the sidebar's card is.</summary>
+        private void UpdateTabPlacementMenu()
         {
-            // The tabs card: a Top and a Bottom tile two across, no heading, the place in use checked.
-            // Rebuilt as it opens.
+            if (_viewTabBand.ContextMenu is not ContextMenu { IsOpen: false } menu) return;
             var card = ScanCards.Prepare(menu);
             card.Items.Add(ScanCards.Grid(card, 2, new[] { false, true }.Select(bottom =>
                 new KillerFamily.Controls.CardTile(bottom ? "" : "", Loc(bottom ? "Str_Layout_Bottom" : "Str_Layout_Top"),
@@ -454,6 +455,7 @@ namespace KillerScan.Shell
             App.SetSetting("TabsAtBottom", bottom ? "1" : "0");
             // Tabs at the bottom leave the title bar; back on top they return to it if it was on.
             UpdateTitleTabs(force: true);
+            UpdateTabPlacementMenu();
         }
 
         /// <summary>

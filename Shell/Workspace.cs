@@ -429,6 +429,8 @@ namespace KillerScan.Shell
             RefreshWorkspaceLocale();
             UpdateScanLight();
             ResetTitleTabWidths();
+            UpdateSidebarSideMenu();
+            UpdateTabPlacementMenu();
             if (!_sidebarCollapsed) RefreshSidebarWidth();   // Sidebar.cs: never narrower than New Place in this language
         }
 

@@ -158,7 +158,7 @@ namespace KillerScan.Shell
             SidebarToggleBtn.ToolTipOpening += (_, _) =>
                 SidebarToggleBtn.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(Loc(_sidebarCollapsed ? "Str_TT_ExpandSidebar" : "Str_TT_CollapseSidebar"),
                     "F9");
-            menu.Opened += (_, _) => UpdateSidebarSideMenu();
+            menu.Closed += (_, _) => UpdateSidebarSideMenu();   // what changed while it was open
             menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };
             RailSizes.Changed += ResizeRail;   // SidebarAutohide.cs
             Closed += (_, _) => RailSizes.Changed -= ResizeRail;
@@ -221,7 +221,6 @@ namespace KillerScan.Shell
             SidebarToggleBtn.HorizontalAlignment = right ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             SidebarResizeGrip.HorizontalAlignment = right ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             FlyoutPlacement.UsePane(DevicesPane, RootGrid, right ? SidebarSide.Right : SidebarSide.Left);
-            UpdateSidebarSideMenu();
             RefreshSidebarTheme();
             if (railOut) HideRail(shown: true);
         }
@@ -232,15 +231,16 @@ namespace KillerScan.Shell
             else SelectSidebarSide(right);
         }
 
+        /// <summary>Fills the card ahead of time: the kit makes a card wide enough for its longest key only before it opens.</summary>
         private void UpdateSidebarSideMenu()
         {
-            if (_sidebarCard == null) return;
+            if (_sidebarCard is not { IsOpen: false }) return;
             var card = ScanCards.Prepare(_sidebarCard);
             card.Items.Add(ScanCards.Header(card, Loc("Str_Sidebar_Title"), Loc("Str_Sidebar_Side")));
             // A right-to-left interface mirrors the window, so the logical left column shows on the right.
             // The icon and the key go by the side you see; the right-to-left strings files already name
             // Str_Sidebar_Left as the right.
-            bool mirrored = FlowDirection == FlowDirection.RightToLeft;
+            bool mirrored = KillerScan.Services.LayoutDirection.Current == FlowDirection.RightToLeft;   // the window turns only as it loads
             card.Items.Add(ScanCards.Grid(card, new[] { SidebarSide.Left, SidebarSide.Right }.Select(side =>
                 new KillerFamily.Controls.CardTile((side == SidebarSide.Right) != mirrored ? "" : "", Loc(side.StringKey()),
                     (side == SidebarSide.Right) != mirrored ? "Alt+Shift+Right" : "Alt+Shift+Left",
@@ -257,6 +257,7 @@ namespace KillerScan.Shell
         {
             ApplyPaneInset();
             ApplySidebarState();
+            UpdateSidebarSideMenu();
         }
 
         // ---- Sections -----------------------------------------------------------------

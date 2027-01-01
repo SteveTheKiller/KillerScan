@@ -55,6 +55,7 @@ namespace KillerScan.Shell
         {
             RailGrid.UpdateLayout();   // whether the icons fit goes by their new size (FittingRailScale)
             RefreshSidebarWidth();
+            UpdateSidebarSideMenu();
         }
 
         private void ToggleRailAutohide()
