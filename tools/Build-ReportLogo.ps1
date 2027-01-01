@@ -16,8 +16,9 @@ $shadowPattern = 'flood-opacity="([0-9.]+)"'
 $template = $null   # what the report carries
 $plain = $null      # the artwork without the border's color, to compare the files by
 $rows = [ordered]@{}
-# Exposure's name has light letters, and the report sets its colors itself (ReportExport.cs).
-foreach ($file in Get-ChildItem $brand -Filter 'killerscan-logo-*.svg' | Where-Object Name -notlike '*-exposure-*' | Sort-Object Name) {
+# Exposure's name has light letters, and the report sets its colors itself (ReportExport.cs). Blood, Greed and Cyanotic are
+# colors of Bruised now. Their files stay on the site, because reports saved by 1.8.2 and 1.8.3 load them from there.
+foreach ($file in Get-ChildItem $brand -Filter 'killerscan-logo-*.svg' | Where-Object Name -notmatch '-exposure-|-(blood|greed|cyanotic)\.svg$' | Sort-Object Name) {
     $raw = Get-Content $file.FullName -Raw
     $stroke = [regex]::Matches($raw, $strokePattern)
     $shadow = [regex]::Matches($raw, $shadowPattern)
