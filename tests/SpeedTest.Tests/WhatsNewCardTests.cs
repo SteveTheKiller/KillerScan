@@ -140,9 +140,18 @@ internal static class WhatsNewCardTests
         var title = (FrameworkElement)window.FindName("TitleBarGrid");
         var titleIcon = (FrameworkElement)window.FindName("TitleIcon");
         var titleWord = (FrameworkElement)window.FindName("LogoBar");
-        var cardIcon = (FrameworkElement)((Panel)logo).Children[0];
-        var cardWord = (FrameworkElement)((Panel)logo).Children[1];
+        var row = ((Panel)logo).Children.OfType<Panel>().Single(KillerScan.Controls.AppMark.GetPlain);
+        var cardIcon = (FrameworkElement)row.Children[0];
+        var cardWord = (FrameworkElement)row.Children[1];
         Rect t = Bounds(title, window);
+        if (((KillerScan.Controls.AppMark)logo).HasPiece)
+        {
+            // The icon and the name in one piece: the card's is the title bar's.
+            Rect mine = Bounds(logo, window), theirs = Bounds((FrameworkElement)window.FindName("TitleMark"), window);
+            if (Math.Abs(mine.Left - h.Left - theirs.Left + t.Left) > 0.5 || Math.Abs(mine.Width - theirs.Width) > 0.5)
+                Failures.Add($"{when}: the card's icon and name are {mine.Width:0.#} wide at {mine.Left - h.Left:0.#}, the title bar's {theirs.Width:0.#} at {theirs.Left - t.Left:0.#}.");
+            return;
+        }
         Vector Offset(FrameworkElement e, Rect row) => Bounds(e, window).TopLeft - row.TopLeft;
         Rect cardRow = h;
         foreach (var (mine, theirs, name) in new[] { (cardIcon, titleIcon, "icon"), (cardWord, titleWord, "wordmark") })

@@ -1197,15 +1197,18 @@ namespace KillerScan.Services
             SetIfAbsent("ToolbarCaptionUnderMargin", new Thickness(0, UiFontStack.ToolbarCaptionUnderGap(UiLanguage), 0, 0));
             if (!combined.Contains("FileNameTransform"))
             {
-                // 1 puts the name's baseline on the wordmark's in the running app. Screenshots of the real title bar
-                // showed 3 leaving the name 2px low and 2 leaving it 1px low (#490).
-                var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 1);
+                // 3 puts the name on the line that "Killer" stands on in the one piece of icon and name (AppMark.cs).
+                var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 3);
                 fileNameShift.Freeze();
                 combined["FileNameTransform"] = fileNameShift;
             }
-            // The title bar lost 3px at the bottom. The file name takes a 3px top margin, so it stays centered
-            // where it was and only the toolbar moves up. The logo row's offset lives in TitleLogoTransform.
-            SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));
+            // 8 after that piece's border. The title bar lost 3px at the bottom, so the name has a top margin of 3.
+            SetIfAbsent("FileNameMargin", new Thickness(flatTitle ? 16 : 8, flatTitle ? 0 : 3, 12, 0));
+            // Beside the name in letters, which a Windows contrast theme has (HighContrastResources.cs), it's 2 higher and 8 farther away.
+            var plainShift = new TranslateTransform(0, flatTitle ? 0 : 1);
+            plainShift.Freeze();
+            combined["PlainFileNameTransform"] = plainShift;
+            combined["PlainFileNameMargin"] = new Thickness(16, flatTitle ? 0 : 3, 12, 0);
             // The open database's button (TitleNameButton): a face 21px tall in the 29px bar, or on a flat
             // theme a raised caption button as tall as the others.
             SetIfAbsent("TitleNameInset", flatTitle ? new Thickness(8, 0, 0, 0) : new Thickness(8, 4, 0, 4));

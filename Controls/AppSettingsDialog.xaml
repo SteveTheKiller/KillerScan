@@ -85,7 +85,14 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <!-- The icon shows on every theme, 98SE's plain caption included; only the
                              wordmark and the plain title trade places. -->
-                        <StackPanel x:Name="CaptionRow" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="{DynamicResource DialogTitleBarPadding}">
+                        <!-- The icon and the name in one piece, with this window's name after it (AppMark.cs). The row in it is what
+                             98SE, a contrast theme and an app without the artwork have. -->
+                        <kui:AppMark HorizontalAlignment="Left" Margin="{DynamicResource DialogTitleBarPadding}">
+                        <TextBlock Text="{DynamicResource Str_Settings_Title}"
+                                   FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
+                                   Foreground="{DynamicResource FilenameBrush}" TextTrimming="CharacterEllipsis"
+                                   TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType" RenderOptions.ClearTypeHint="Enabled"/>
+                        <StackPanel x:Name="CaptionRow" kui:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <icons:AppIcon x:Name="TitleIcon" Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                VerticalAlignment="Top" Margin="{DynamicResource TitleIconMargin}"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
@@ -107,6 +114,7 @@
                                    FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
                                    Foreground="{DynamicResource ChromeTextBrush}"><Run Text="KillerScan"/><Run Text=" - "/><Run Text="{DynamicResource Str_Settings_Title}"/></TextBlock>
                         </StackPanel>
+                        </kui:AppMark>
                         <Button x:Name="CaptionCloseButton" Grid.Column="1" Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click" AutomationProperties.Name="{DynamicResource Str_Sys_Close}"
                                 Style="{StaticResource OverlayCloseButton}"
                                 HorizontalAlignment="Right" VerticalAlignment="Center"

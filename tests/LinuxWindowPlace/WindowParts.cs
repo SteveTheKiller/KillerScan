@@ -570,11 +570,14 @@ internal static class WindowParts
         Control Part(string name) => page.FindControl<Control>(name)!;
         double Edge(Control part, bool end) => part.TranslatePoint(new Point(end ? part.Bounds.Width : 0, 0), window)!.Value.X;
         var name = window.FindControl<Control>("LogoBar")!;
+        // Of the icon and the name in one piece, the icon alone stays.
+        var mark = window.FindControl<AppMark>("TitleMark")!;
+        bool NameShown() => mark.HasPiece ? mark.Shows == AppMarkPart.Whole : name.Opacity == 1;
         void Look(string when, bool nameShown, bool targetShown)
         {
             Program.Wait(700);
             double ends = Edge(Part("LocationButton"), true), starts = Edge(Part("FilterToggleButton"), false);
-            Program.Check($"the filter covers nothing {when}", ends <= starts && name.Opacity == (nameShown ? 1 : 0) && Part("SubnetInput").IsVisible == targetShown,
+            Program.Check($"the filter covers nothing {when}", ends <= starts && NameShown() == nameShown && Part("SubnetInput").IsVisible == targetShown,
                 $"the button ends at {ends:F0}, the filter starts at {starts:F0}, the name's opacity is {name.Opacity}, the target box shows {Part("SubnetInput").IsVisible}");
             if (Environment.GetEnvironmentVariable("KS_SURFACE_SHOTS") is not { Length: > 0 } folder) return;
             using var shot = window.CaptureRenderedFrame()!;

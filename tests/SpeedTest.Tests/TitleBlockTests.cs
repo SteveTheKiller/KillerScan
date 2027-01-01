@@ -6,7 +6,7 @@ using System.Xml.Linq;
 
 /// <summary>
 /// KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift, file name
-/// margin 16,3 and a 1px drop. The logo row takes TitleLogoMargin and TitleLogoTransform, never an app
+/// margin 8,3 and a 3px drop, on the line "Killer" stands on. The logo row takes TitleLogoMargin and TitleLogoTransform, never an app
 /// inset, and nothing but ThemeManager sets FileNameTransform. The title row, the drag band and the
 /// code that resizes both follow the same bar, and the devices pane keeps the family's 4px gutter.
 /// Reads the source only.
@@ -24,14 +24,16 @@ internal static class TitleBlockTests
             "SetIfAbsent(\"TitleBarHeight\", 29.0);",
             "? combined[\"TitleBarPadding\"] : new Thickness(4, 0, 0, 0));",
             "new TranslateTransform(0, captionLogo ? 0 : 3);",
-            "new TranslateTransform(0, flatTitle ? 0 : 1);",
-            "SetIfAbsent(\"FileNameMargin\", new Thickness(16, flatTitle ? 0 : 3, 12, 0));",
+            "new TranslateTransform(0, flatTitle ? 0 : 3);",
+            "SetIfAbsent(\"FileNameMargin\", new Thickness(flatTitle ? 16 : 8, flatTitle ? 0 : 3, 12, 0));",
         })
             if (!manager.Contains(line)) throw new InvalidOperationException("ThemeManager.cs lacks: " + line);
 
         var window = XDocument.Load(Path.Combine(root, "Shell", "MainWindow.xaml"));
         var logo = window.Descendants().Single(e => (string?)e.Attribute(X + "Name") == "LogoBar").Parent!;
-        if ((string?)logo.Attribute("Margin") != "{DynamicResource TitleLogoMargin}"
+        // The row stands in the AppMark, which has the margin and fills the bar.
+        if (logo.Parent!.Name.LocalName != "AppMark" || (string?)logo.Parent.Attribute("Margin") != "{DynamicResource TitleLogoMargin}"
+            || logo.Parent.Attribute("VerticalAlignment") != null
             || (string?)logo.Attribute("RenderTransform") != "{DynamicResource TitleLogoTransform}")
             throw new InvalidOperationException("The logo row does not take TitleLogoMargin and TitleLogoTransform.");
         var titleRow = window.Descendants().First(e => e.Name.LocalName == "RowDefinition");

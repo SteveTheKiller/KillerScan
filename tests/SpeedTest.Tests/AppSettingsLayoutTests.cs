@@ -158,9 +158,12 @@ internal static class AppSettingsLayoutTests
             if (file is "AppSettingsDialog" or "HistorySettingsDialog" or "TerminalFontDialog")
             {
                 var row = Named(doc, "CaptionRow");
-                Require((string?)row.Attribute("VerticalAlignment") == "Stretch" && (string?)row.Attribute("Margin") == "{DynamicResource DialogTitleBarPadding}",
+                // The row stands in the AppMark, which has the margin.
+                var mark = row.Parent!;
+                Require(mark.Name.LocalName == "AppMark" && mark.Attribute("VerticalAlignment") == null
+                    && (string?)row.Attribute("VerticalAlignment") == "Stretch" && (string?)mark.Attribute("Margin") == "{DynamicResource DialogTitleBarPadding}",
                     file + "'s caption row does not fill the band from DialogTitleBarPadding.");
-                Require((string?)row.Parent!.Parent!.Attribute("Margin") == "{DynamicResource DialogCaptionInset}", file + "'s caption is not inside the 98SE frame.");
+                Require((string?)mark.Parent!.Parent!.Attribute("Margin") == "{DynamicResource DialogCaptionInset}", file + "'s caption is not inside the 98SE frame.");
                 var plain = row.Elements().Single(e => (string?)e.Attribute("Visibility") == "{DynamicResource DialogPlainTitleVisibility}");
                 var runs = plain.Elements().Select(r => (string?)r.Attribute("Text")).ToArray();
                 Require(runs.Length == 3 && runs[0] == "KillerScan" && runs[1] == " - ", file + "'s plain title is not \"KillerScan - Name\".");

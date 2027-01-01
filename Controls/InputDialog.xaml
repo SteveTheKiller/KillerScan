@@ -54,7 +54,10 @@
                         MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+                            <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE, a contrast theme and an
+                                 app without the artwork have. -->
+                            <kui:AppMark HorizontalAlignment="Left">
+                            <StackPanel kui:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                                 <!-- The app icon leads the caption, as it does in the main title bar, pinned
                                      to TitleIconMargin's top so it never lands on a half pixel. -->
                                 <kui:AppIcon x:Name="TitleIcon" VerticalAlignment="Top"
@@ -79,6 +82,7 @@
                                            FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                            Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                             </StackPanel>
+                            </kui:AppMark>
                         </Grid>
                         <!-- The family close: in the window's corner (AboutCloseMargin), as on ConfirmDialog
                              and the About card, not inset inside the title padding. -->

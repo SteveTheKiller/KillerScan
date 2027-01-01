@@ -158,13 +158,21 @@ namespace KillerScan.Shell
                 }
                 // The wordmark, or 98SE's plain title. Taken away it is still laid out, so its width stays known, but over no
                 // room of its own. The icon beside it keeps the wheel that changes the app size.
+                // Where the icon and the name are one piece, the icon alone stays of it.
                 FrameworkElement TitleName() => LogoBar.Visibility == Visibility.Visible ? LogoBar : PlainTitle;
-                _scanWorkspace.TitleNameRoom = () => (TitleName().ActualWidth, -TitleName().Margin.Right);
+                _scanWorkspace.TitleNameRoom = () =>
+                {
+                    if (!TitleMark.HasPiece || TitleMark.Mark is not { } art) return (TitleName().ActualWidth, -TitleName().Margin.Right);
+                    double name = (art.Whole.Width - art.Icon.Width) * TitleMark.Scale;
+                    return (name, TitleMark.Shows == AppMarkPart.Icon ? name : 0);
+                };
                 _scanWorkspace.GiveTitleNameRoom = away =>
                 {
+                    bool piece = TitleMark.HasPiece;
+                    TitleMark.Shows = away && piece ? AppMarkPart.Icon : AppMarkPart.Whole;
                     foreach (var name in new FrameworkElement[] { LogoBar, PlainTitle })
                     {
-                        bool gone = away && name == TitleName();
+                        bool gone = away && !piece && name == TitleName();
                         name.Opacity = gone ? 0 : 1;
                         name.IsHitTestVisible = !gone;
                         name.Margin = new Thickness(name.Margin.Left, name.Margin.Top, gone ? -name.ActualWidth : 0, name.Margin.Bottom);

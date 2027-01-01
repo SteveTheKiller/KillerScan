@@ -27,6 +27,8 @@ namespace KillerScan.Services
             Controls.DialogChrome.AppName = "KillerScan";
             Controls.DialogChrome.WordmarkSplit = 6;
             Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/KillerScan;component/Resources/ks-icon.ico");
+            // The icon and the name in one piece (Controls/AppMark.cs).
+            Controls.AppMark.Art = KillerFamily.Controls.WordmarkArt.Own;
         }
 
         private static string FileName(Theme theme) => theme == Theme.SE98 ? "98SE" : theme.ToString();

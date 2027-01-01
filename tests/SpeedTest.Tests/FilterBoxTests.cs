@@ -71,7 +71,10 @@ internal static class FilterBoxTests
             var name = (FrameworkElement)window.FindName(theme == Theme.SE98 ? "PlainTitle" : "LogoBar");
             Check($"{at}, room between while closed", Edge(location, true) <= Edge(toggle, false),
                 $"the button beside Scan ends at {Edge(location, true):0} and the filter button starts at {Edge(toggle, false):0}, the target box is {before:0} wide");
-            Check($"{at}, the name", name.Opacity == (theme == Theme.Dark && size == 2 && width < 1100 ? 0 : 1), $"its opacity is {name.Opacity}");
+            // Of the icon and the name in one piece, the icon alone stays.
+            var mark = (AppMark)window.FindName("TitleMark");
+            bool away = mark.HasPiece ? mark.Shows == AppMarkPart.Icon : name.Opacity == 0;
+            Check($"{at}, the name", away == (theme == Theme.Dark && size == 2 && width < 1100), $"its opacity is {name.Opacity}, the piece shows {mark.Shows}");
             Save(window, $"filter-{theme}-{size * 100:0}-{width:0}-closed");
             page.FocusFilter();
             RealAppHost.Pump(500);
@@ -114,7 +117,8 @@ internal static class FilterBoxTests
         AppDoors.Key(window, System.Windows.Input.Key.F6, System.Windows.Input.ModifierKeys.None);
         RealAppHost.Pump(500);
         var wordmark = (FrameworkElement)window.FindName("LogoBar");
-        Check("wide again, the name", wordmark.Opacity == 1 && wordmark.Margin.Right == 0 && wordmark.IsHitTestVisible, $"opacity {wordmark.Opacity}, margin {wordmark.Margin.Right}");
+        Check("wide again, the name", wordmark.Opacity == 1 && wordmark.Margin.Right == 0 && wordmark.IsHitTestVisible
+            && ((AppMark)window.FindName("TitleMark")).Shows == AppMarkPart.Whole,$"opacity {wordmark.Opacity}, margin {wordmark.Margin.Right}");
         Check("wide again, the target box", target.IsVisible && target.ActualWidth == 220, $"it is {target.ActualWidth:0} wide");
         if (wrong.Count > 0) throw new InvalidOperationException($"{wrong.Count} of {seen} filter box checks failed:\n  " + string.Join("\n  ", wrong));
         Console.WriteLine($"PASS: the filter box and the target box ({seen} checks).");
