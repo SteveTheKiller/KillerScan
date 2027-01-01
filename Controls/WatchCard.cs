@@ -63,14 +63,13 @@ namespace KillerScan.Controls
 
         internal void LogEvent(DateTimeOffset time, string state, bool up)
         {
-            var palette = TerminalPalette.For(TerminalSkin.Default);
             Events.Add(new CardEvent
             {
                 Time = time.ToLocalTime().ToString("HH:mm:ss"),
                 ExportTime = time.ToLocalTime().ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture),
                 State = state,
                 Up = up,
-                StateBrush = StateColor(up ? "WatchUpBrush" : "WatchDownBrush", palette.Ansi[up ? 2 : 1])
+                StateBrush = EventColor(up)
             });
             while (Events.Count > EventWindow) Events.RemoveAt(0);
         }
@@ -146,7 +145,9 @@ namespace KillerScan.Controls
             string key = !_known ? "WatchIdleBrush" : _up ? "WatchUpBrush" : "WatchDownBrush";
             Color color = !_known ? palette.Ansi[8] : palette.Ansi[_up ? 2 : 1];
             StateBrush = StateColor(key, color);
-            SparkBrush = Frozen(_known && !_up ? palette.Ansi[1] : palette.Ansi[6]);
+            SparkBrush = _known && !_up ? StateBrush : Frozen(palette.Ansi[6]);
+            // The log's older lines follow another theme too.
+            if (Events.Any(e => ((SolidColorBrush)e.StateBrush).Color != ((SolidColorBrush)EventColor(e.Up)).Color)) Rewrite(e => e.State);
         }
 
         /// <summary>
@@ -157,16 +158,22 @@ namespace KillerScan.Controls
         internal void Relabel(string reply, string noReply, string waiting)
         {
             State = !_known ? waiting : _up ? reply : noReply;
+            Rewrite(e => e.Up ? reply : noReply);
+        }
 
-            // The log lines are immutable, so they are rebuilt rather than edited. Rebuilding also
-            // gives the list something to notice: editing a property on them would not.
+        // The log lines are immutable, so they are rebuilt rather than edited. Rebuilding also
+        // gives the list something to notice: editing a property on them would not.
+        private void Rewrite(Func<CardEvent, string> words)
+        {
             var rewritten = Events
-                .Select(e => new CardEvent { Time = e.Time, ExportTime = e.ExportTime, Up = e.Up, StateBrush = e.StateBrush,
-                                             State = e.Up ? reply : noReply })
+                .Select(e => new CardEvent { Time = e.Time, ExportTime = e.ExportTime, Up = e.Up, StateBrush = EventColor(e.Up), State = words(e) })
                 .ToList();
             Events.Clear();
             foreach (var entry in rewritten) Events.Add(entry);
         }
+
+        private static Brush EventColor(bool up) =>
+            StateColor(up ? "WatchUpBrush" : "WatchDownBrush", TerminalPalette.For(TerminalSkin.Default).Ansi[up ? 2 : 1]);
 
         /// <summary>
         /// The up / down / waiting color for the current theme. The terminal palette carries a
