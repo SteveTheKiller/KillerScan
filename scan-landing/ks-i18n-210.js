@@ -778,39 +778,39 @@
     "nl": " De snelheidstests komen na de scans, dus 1 is altijd de nieuwste scan.",
     "th": " การทดสอบความเร็วอยู่หลังการสแกน ดังนั้น 1 คือการสแกนล่าสุดเสมอ"
   };
-  // Blood, Greed and Cyanotic became one theme, Bruised, so fifteen themes are thirteen, and with Sepulchre's colors 57 looks
-  // are 69. Old and new words for the four texts that count or list the themes.
+  // Blood, Greed and Cyanotic became one theme, Bruised, so fifteen themes are thirteen, and with Mourning's and Sepulchre's
+  // colors 57 looks are 76. Old and new words for the four texts that count or list the themes.
   var counted = ["f_themes_d", "help_themes", "tk_exp_html", "tk_cli_headers"];
   var themes = {
-    "ru": [["Пятнадцат", "Тринадцат"], ["пятнадцат", "тринадцат"], ["Треш-полька и Экспозиция", "Треш-полька, Экспозиция, Синяк и Гробница"], ["57", "69"]],
-    "it": [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka spazzatura ed Esposizione", "Polka spazzatura, Esposizione, Livido e Sepolcro"], ["57", "69"]],
-    "hu": [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Szemétpolka és Expozíció", "Szemétpolka, Expozíció, Zúzódás és Sír"], ["57", "69"]],
-    "pl": [["Piętna", "Trzyna"], ["piętna", "trzyna"], ["Śmieciowa polka i Ekspozycja", "Śmieciowa polka, Ekspozycja, Siniak i Grobowiec"], ["57", "69"]],
-    "cs": [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Odpadková polka a Expozice", "Odpadková polka, Expozice, Pohmožděný a Hrobka"], ["57", "69"]],
-    "es": [["Quince", "Trece"], ["quince", "trece"], ["Polca basura y Exposición", "Polca basura, Exposición, Amoratado y Sepulcro"], ["57", "69"]],
-    "de": [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Müllpolka und Belichtung", "Müllpolka, Belichtung, Bluterguss und Grabmal"], ["57", "69"]],
-    "fr": [["Quinze", "Treize"], ["quinze", "treize"], ["Polka poubelle et Exposition", "Polka poubelle, Exposition, Meurtri et Sépulcre"], ["57", "69"]],
-    "tr": [["on beş", "on üç"], ["Çöp Polka ve Pozlama'nın", "Çöp Polka, Pozlama, Morluk ve Kabir'in"], ["Çöp Polka ve Pozlama", "Çöp Polka, Pozlama, Morluk ve Kabir"], ["57", "69"]],
-    "zh": [["十五", "十三"], ["垃圾波爾卡與曝光", "垃圾波爾卡、曝光、瘀青與陵墓"], ["57", "69"]],
-    "zh-cn": [["十五", "十三"], ["垃圾波尔卡与曝光", "垃圾波尔卡、曝光、淤青与陵墓"], ["垃圾波尔卡和曝光", "垃圾波尔卡、曝光、淤青和陵墓"], ["57", "69"]],
-    "bn": [["পনেরো", "তেরো"], ["আবর্জনা পোলকা ও এক্সপোজারের", "আবর্জনা পোলকা, এক্সপোজার, কালশিটে ও সমাধির"], ["আবর্জনা পোলকা ও এক্সপোজার", "আবর্জনা পোলকা, এক্সপোজার, কালশিটে ও সমাধি"], ["৫৭", "৬৯"], ["57", "69"]],
-    "ja": [["15", "13"], ["トラッシュポルカ・露出", "トラッシュポルカ・露出・ブルーズド・セパルカー"], ["トラッシュポルカ、露出", "トラッシュポルカ、露出、ブルーズド、セパルカー"], ["57", "69"]],
-    "kk": [["Он бес", "Он үш"], ["он бес", "он үш"], ["Треш-полька және Экспозиция", "Треш-полька, Экспозиция, Көгерген және Қабірхана"], ["57", "69"]],
-    "vi": [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka rác và Phơi sáng", "Polka rác, Phơi sáng, Bầm tím và Mộ"], ["57", "69"]],
-    "uk": [["П'ятнадцят", "Тринадцят"], ["п'ятнадцят", "тринадцят"], ["Треш-полька та Експозиція", "Треш-полька, Експозиція, Синець та Гробниця"], ["Треш-полька і Експозиція", "Треш-полька, Експозиція, Синець і Гробниця"], ["57", "69"]],
-    "nb": [["Femten", "Tretten"], ["femten", "tretten"], ["Søppelpolka og Eksponering", "Søppelpolka, Eksponering, Blåmerke og Gravkammer"], ["57", "69"]],
-    "pt": [["Quinze", "Treze"], ["quinze", "treze"], ["Polca lixo e Exposição", "Polca lixo, Exposição, Hematoma e Sepulcro"], ["57", "69"]],
-    "sl": [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Smetna polka in Osvetlitev", "Smetna polka, Osvetlitev, Modrica in Grobnica"], ["57", "69"]],
-    "sv": [["Femton", "Tretton"], ["femton", "tretton"], ["Skräppolka och Exponering", "Skräppolka, Exponering, Blåmärke och Gravkammare"], ["57", "69"]],
-    "ko": [["15", "13"], ["열다섯", "열세"], ["트래시 폴카, 노출에는", "트래시 폴카, 노출, 멍, 무덤에는"], ["57", "69"]],
-    "ar": [["خمس عشرة", "ثلاث عشرة"],["وبولكا القمامة والتعريض", "وبولكا القمامة والتعريض والكدمات والضريح"], ["57", "69"]],
-    "he": [["חמש עשרה", "שלוש עשרה"], ["פולקת אשפה וחשיפה", "פולקת אשפה, חשיפה, חבול וקבר"], ["57", "69"]],
-    "fa": [["پانزده", "سیزده"], ["پولکای زباله و نوردهی", "پولکای زباله، نوردهی، کبودی و آرامگاه"], ["57", "69"]],
-    "ur": [["پندرہ", "تیرہ"], ["کچرا پولکا اور ایکسپوژر", "کچرا پولکا، ایکسپوژر، چوٹ زدہ اور مقبرہ"], ["57", "69"]],
-    "hi": [["पंद्रह", "तेरह"], ["कचरा पोल्का और एक्सपोज़र", "कचरा पोल्का, एक्सपोज़र, चोटिल और समाधि"], ["57", "69"]],
-    "id": [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka Sampah, dan Eksposur", "Polka Sampah, Eksposur, Memar, dan Makam"], ["57", "69"]],
-    "nl": [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Trash Polka en Belichting", "Trash Polka, Belichting, Gekneusd en Graftombe"], ["57", "69"]],
-    "th": [["สิบห้า", "สิบสาม"], ["Trash Polka และการเปิดรับแสง", "Trash Polka, การเปิดรับแสง, ฟกช้ำ และสุสาน"], ["57", "69"]]
+    "ru": [["Пятнадцат", "Тринадцат"], ["пятнадцат", "тринадцат"], ["Треш-полька и Экспозиция", "Треш-полька, Экспозиция, Синяк, Траур и Склеп"], ["57", "76"]],
+    "it": [["Quindici", "Tredici"], ["quindici", "tredici"], ["Polka spazzatura ed Esposizione", "Polka spazzatura, Esposizione, Livido, Lutto e Sepolcro"], ["57", "76"]],
+    "hu": [["Tizenöt", "Tizenhárom"], ["tizenöt", "tizenhárom"], ["Szemétpolka és Expozíció", "Szemétpolka, Expozíció, Zúzódás, Gyász és Sír"], ["57", "76"]],
+    "pl": [["Piętna", "Trzyna"], ["piętna", "trzyna"], ["Śmieciowa polka i Ekspozycja", "Śmieciowa polka, Ekspozycja, Siniak, Żałoba i Grobowiec"], ["57", "76"]],
+    "cs": [["Patnáct", "Třináct"], ["patnáct", "třináct"], ["Odpadková polka a Expozice", "Odpadková polka, Expozice, Pohmožděný, Smutek a Hrobka"], ["57", "76"]],
+    "es": [["Quince", "Trece"], ["quince", "trece"], ["Polca basura y Exposición", "Polca basura, Exposición, Amoratado, Luto y Sepulcro"], ["57", "76"]],
+    "de": [["Fünfzehn", "Dreizehn"], ["fünfzehn", "dreizehn"], ["Müllpolka und Belichtung", "Müllpolka, Belichtung, Bluterguss, Trauer und Grabmal"], ["57", "76"]],
+    "fr": [["Quinze", "Treize"], ["quinze", "treize"], ["Polka poubelle et Exposition", "Polka poubelle, Exposition, Meurtri, Deuil et Sépulcre"], ["57", "76"]],
+    "tr": [["on beş", "on üç"], ["Çöp Polka ve Pozlama'nın", "Çöp Polka, Pozlama, Morluk, Yas ve Kabir'in"], ["Çöp Polka ve Pozlama", "Çöp Polka, Pozlama, Morluk, Yas ve Kabir"], ["57", "76"]],
+    "zh": [["十五", "十三"], ["垃圾波爾卡與曝光", "垃圾波爾卡、曝光、瘀青、哀悼與陵墓"], ["57", "76"]],
+    "zh-cn": [["十五", "十三"], ["垃圾波尔卡与曝光", "垃圾波尔卡、曝光、淤青、哀悼与陵墓"], ["垃圾波尔卡和曝光", "垃圾波尔卡、曝光、淤青、哀悼和陵墓"], ["57", "76"]],
+    "bn": [["পনেরো", "তেরো"], ["আবর্জনা পোলকা ও এক্সপোজারের", "আবর্জনা পোলকা, এক্সপোজার, কালশিটে, শোক ও সমাধির"], ["আবর্জনা পোলকা ও এক্সপোজার", "আবর্জনা পোলকা, এক্সপোজার, কালশিটে, শোক ও সমাধি"], ["৫৭", "৭৬"], ["57", "76"]],
+    "ja": [["15", "13"], ["トラッシュポルカ・露出", "トラッシュポルカ・露出・ブルーズド・モーニング・セパルカー"], ["トラッシュポルカ、露出", "トラッシュポルカ、露出、ブルーズド、モーニング、セパルカー"], ["57", "76"]],
+    "kk": [["Он бес", "Он үш"], ["он бес", "он үш"], ["Треш-полька және Экспозиция", "Треш-полька, Экспозиция, Көгерген, Аза және Кесене"], ["57", "76"]],
+    "vi": [["Mười lăm", "Mười ba"], ["mười lăm", "mười ba"], ["Polka rác và Phơi sáng", "Polka rác, Phơi sáng, Bầm tím, Tang tóc và Hầm mộ"], ["57", "76"]],
+    "uk": [["П'ятнадцят", "Тринадцят"], ["п'ятнадцят", "тринадцят"], ["Треш-полька та Експозиція", "Треш-полька, Експозиція, Синець, Жалоба та Гробниця"], ["Треш-полька і Експозиція", "Треш-полька, Експозиція, Синець, Жалоба і Гробниця"], ["57", "76"]],
+    "nb": [["Femten", "Tretten"], ["femten", "tretten"], ["Søppelpolka og Eksponering", "Søppelpolka, Eksponering, Blåmerke, Sorg og Gravkammer"], ["57", "76"]],
+    "pt": [["Quinze", "Treze"], ["quinze", "treze"], ["Polca lixo e Exposição", "Polca lixo, Exposição, Hematoma, Luto e Sepulcro"], ["57", "76"]],
+    "sl": [["Petnajst", "Trinajst"], ["petnajst", "trinajst"], ["Smetna polka in Osvetlitev", "Smetna polka, Osvetlitev, Modrica, Žalovanje in Grobnica"], ["57", "76"]],
+    "sv": [["Femton", "Tretton"], ["femton", "tretton"], ["Skräppolka och Exponering", "Skräppolka, Exponering, Blåmärke, Sorg och Gravkammare"], ["57", "76"]],
+    "ko": [["15", "13"], ["열다섯", "열세"], ["트래시 폴카, 노출에는", "트래시 폴카, 노출, 멍, 애도, 무덤에는"], ["57", "76"]],
+    "ar": [["خمس عشرة", "ثلاث عشرة"],["وبولكا القمامة والتعريض", "وبولكا القمامة والتعريض والكدمات والحداد والضريح"], ["57", "76"]],
+    "he": [["חמש עשרה", "שלוש עשרה"], ["פולקת אשפה וחשיפה", "פולקת אשפה, חשיפה, חבול, אבל וקבר"], ["57", "76"]],
+    "fa": [["پانزده", "سیزده"], ["پولکای زباله و نوردهی", "پولکای زباله، نوردهی، کبودی، سوگواری و آرامگاه"], ["57", "76"]],
+    "ur": [["پندرہ", "تیرہ"], ["کچرا پولکا اور ایکسپوژر", "کچرا پولکا، ایکسپوژر، چوٹ زدہ، سوگ اور مقبرہ"], ["57", "76"]],
+    "hi": [["पंद्रह", "तेरह"], ["कचरा पोल्का और एक्सपोज़र", "कचरा पोल्का, एक्सपोज़र, चोटिल, शोक और समाधि"], ["57", "76"]],
+    "id": [["Lima belas", "Tiga belas"], ["lima belas", "tiga belas"], ["Polka Sampah, dan Eksposur", "Polka Sampah, Eksposur, Memar, Berkabung, dan Makam"], ["57", "76"]],
+    "nl": [["Vijftien", "Dertien"], ["vijftien", "dertien"], ["Trash Polka en Belichting", "Trash Polka, Belichting, Gekneusd, Rouw en Graftombe"], ["57", "76"]],
+    "th": [["สิบห้า", "สิบสาม"], ["Trash Polka และการเปิดรับแสง", "Trash Polka, การเปิดรับแสง, ฟกช้ำ, ไว้ทุกข์ และสุสาน"], ["57", "76"]]
   };
   Object.keys(texts).forEach(function (locale) {
     var words = I18N[locale];
