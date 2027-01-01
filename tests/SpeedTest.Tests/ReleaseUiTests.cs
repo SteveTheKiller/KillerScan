@@ -98,7 +98,7 @@ internal static class ReleaseUiTests
             AppDoors.AppSize(_window, 1.0);
             AppDoors.Language(_window, Locale.EnUS);
         });
-        Console.WriteLine("PASS: scan settings button, card and chips, profile JSON, defaults, dependencies, 15 themes and 22 locales on the real app.");
+        Console.WriteLine("PASS: scan settings button, card and chips, profile JSON, defaults, dependencies, every theme and 22 locales on the real app.");
         Console.WriteLine("Scan settings shots: " + _output);
     }
 
