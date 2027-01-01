@@ -134,6 +134,7 @@
 
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#F2F4F3"/>
     <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#ffffff" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GridRowHoverTextBrush" Color="#ffffff" po:Freeze="True"/>
     <sys:Double x:Key="WordmarkShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.45</sys:Double>
     <SolidColorBrush x:Key="AccentLogo" Color="#FFB8AA7C" po:Freeze="True"/>
     <sys:Double x:Key="FlyoutShadowOpacity" xmlns:sys="clr-namespace:System;assembly=mscorlib">0.55</sys:Double>

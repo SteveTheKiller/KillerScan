@@ -318,6 +318,11 @@ def style(e,key=None,classes=None):
             if t=='Button' and k.getAttribute('Property').endswith(':HeadFace.Room'): ch.append(El('Setter',{'Property':'ClipToBounds','Value':'False'}))   # its piece reaches past it, and a control is clipped here
         elif k.tagName=='Style.Triggers':
             for tr in kids(k):
+                if tr.tagName=='DataTrigger' and t=='DataGridCell' and 'IsMouseOver' in tr.getAttribute('Binding') and 'DataGridRow' in tr.getAttribute('Binding') and tr.getAttribute('Value')=='True':
+                    # The row under the pointer, which the cell asks its row for, as it does for the selection.
+                    ch.append(El('Setter',{'Property':'c:Wpf.RowOver','Value':'{Binding IsPointerOver, RelativeSource={RelativeSource AncestorType=DataGridRow}}'}))
+                    st.append(El('Style',{'Selector':'^.row-over'},[x for x in(setter(s,t) for s in kids(tr) if s.tagName=='Setter') if x])); auto['triggers']+=1
+                    continue
                 if tr.tagName=='DataTrigger' and t=='DataGridCell':
                     # A blank cell's own look or name. No element carries a cell's classes, so the style binds what it watches.
                     if tr.getAttribute('Value') not in('','{x:Null}'): dropped['cell data trigger']+=1; continue

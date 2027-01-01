@@ -3802,6 +3802,10 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <!-- The row's hover color can need other words than the pane (CutButtons.TableHeads). Before the selection, which wins. -->
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource GridRowHoverTextBrush}"/>
+            </DataTrigger>
             <!-- The words of a selection, as in every list. 98SE states its white: its selected row
                  is a solid navy block and PrimaryBrush IS that navy. -->
             <Trigger Property="IsSelected" Value="True">

@@ -261,6 +261,8 @@ internal static class CutButtons
         theme["GridRowSelectedBrush"] = theme[classic ? "RowSelectedBrush" : "SelectionBg"];
         theme["GridRowSelectedTextBrush"] = theme[classic ? "PrimaryBrush" : "SelectionFg"];
         if (!classic) theme["GridSelectedTextBrush"] = theme["SelectionFg"];
+        // The row under the pointer keeps the text's color, unless a theme names one that reads better on its hover color.
+        if (!theme.Contains("GridRowHoverTextBrush")) theme["GridRowHoverTextBrush"] = theme["TextBrush"];
         // The headings have the gray buttons' colors. On Light's gray paper they are white, and on the white paper of its file window gray.
         bool light = !classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane && ColorContrast.Lightness(pane[0]) > 50;
         object? words = theme[light ? "TextBrush" : "SecondaryTextBrush"];
