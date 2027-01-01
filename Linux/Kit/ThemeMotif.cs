@@ -205,7 +205,7 @@ public sealed class ThemeMotif : AvaloniaObject
         double damage = part == MotifPart.Popup && !edge || key == "OverlayWindowBrush" || top is Avalonia.Controls.Window { Owner: not null } ? FilmInk.OnTop : 1;
         if (film && (edge || part != MotifPart.Popup)) state.Calm = CalmOf(state.CalmFrom = edge ? e : top, edge);
         // Set through the property, because a Border and the compat layer's DrawnBorder share it but not a base class with it.
-        TileBrush ink = film ? new DrawingBrush(Lit(picture, screen, seed, part == MotifPart.Popup ? place.Size : top.Bounds.Size, face.Color, state.Calm, damage)) : new ImageBrush(picture);
+        TileBrush ink = film ? new DrawingBrush(Lit(picture, screen, seed, part == MotifPart.Popup ? place.Size : top.Bounds.Size, face.Color, accent.Color, state.Calm, damage)) : new ImageBrush(picture);
         // The place is measured in the window, the border in its own units. The two differ when the app is scaled.
         // Tiled, because an untiled picture is cut to the size of the shape it fills: a tab's face starts a pixel inside
         // the tab, so its last row and columns stayed empty and the pane's line showed through under the open tab.
@@ -232,9 +232,9 @@ public sealed class ThemeMotif : AvaloniaObject
     }
 
     /// <summary>Exposure's picture with the light on it for a window of this size: the darkness toward the corners, the fading ends of the
-    /// film, the dark behind what is read and clicked, and over all of it the leaks, the crack and the fungus, as in the Windows half. The
-    /// picture itself is never drawn again for another size.</summary>
-    private static Drawing Lit(RenderTargetBitmap picture, Size screen, int seed, Size window, Color ground, FilmCalm? calm, double damage)
+    /// film, the dark behind what is read and clicked, over all of it the leaks, the crack and the fungus, and the sidebar's row of film
+    /// holes, as in the Windows half. The picture itself is never drawn again for another size.</summary>
+    private static Drawing Lit(RenderTargetBitmap picture, Size screen, int seed, Size window, Color ground, Color accent, FilmCalm? calm, double damage)
     {
         foreach (var (made, lit) in Lights) if (made == (picture, window, calm, damage)) return lit;
         static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
@@ -280,18 +280,16 @@ public sealed class ThemeMotif : AvaloniaObject
             // Moved as a drawing, because a picture in a brush that starts anywhere but in the corner is in the wrong place where the screen's scale isn't 100%.
             all.Children.Add(new DrawingGroup { Transform = new TranslateTransform(seen.X, seen.Y), Children = { new GeometryDrawing { Brush = brush, Geometry = new RectangleGeometry(new Rect(seen.Size)) } } });
         }
+        if (calm?.Holes(accent) is { } row) all.Children.Add(row);
         if (Lights.Count > 11) Lights.RemoveAt(0);
         Lights.Add(((picture, window, calm, damage), all));
         return all;
     }
 
-    /// <summary>The same strengths as the Windows half's: the window and its panes show one picture, and a page shows less of it.</summary>
+    /// <summary>The same strengths as the Windows half's: the window and its panes show one picture, as strong on every list and page.</summary>
     private static double FilmOpacity(Avalonia.Controls.Control e, MotifPart part, string key) =>
         part == MotifPart.Popup || key == "OverlayWindowBrush" ? FilmInk.CardOpacity
-        : GetPreview(e) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PreviewOpacity)
-        : GetPage(e) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PageOpacity)
-        : part == MotifPart.Chrome ? FilmInk.WindowOpacity
-        : GetScreen(e) ? FilmInk.ScreenOpacity : FilmInk.PageOpacity;
+        : GetPreview(e) || GetPage(e) || part != MotifPart.Chrome ? FilmInk.PageOpacity : FilmInk.WindowOpacity;
 
     private static RenderTargetBitmap Draw(int seed, Color accent, Color face, double opacity, Size screen, double dpi)
     {

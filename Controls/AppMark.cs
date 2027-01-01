@@ -346,7 +346,7 @@ namespace KillerScan.Controls
             return to;
         }
 
-        private static Brush Fade(double top, double foot, byte first = 0xF0, byte last = 0xA0)
+        private static Brush Fade(double top, double foot, byte first, byte last)
         {
             var fade = new LinearGradientBrush
             {
@@ -386,7 +386,10 @@ namespace KillerScan.Controls
                 bool light = _mark.GetValue(InkProperty) is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
                 dc.DrawImage(ShadowFor(art, _mark.Shows, light ? ShadowOnLight : ShadowOnDark),
 new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
-                dc.DrawGeometry(Fade(border.StartY, border.EndY, border.First, border.Last), null, Shape(border.Path));
+                // White would glare in a dark theme, so there the border and the icon's own white are silver. A border with grays of its own keeps them.
+                bool silver = !light && !_mark.Classic && border.First == 0xF0;
+                byte Tone(byte gray) => silver ? (byte)(gray * 4 / 5) : gray;
+                dc.DrawGeometry(Fade(border.StartY, border.EndY, Tone(border.First), Tone(border.Last)), null, Shape(border.Path));
                 var name = _mark.GetValue(NameInkProperty) as SolidColorBrush;
                 // The light letters bring only an edge of their own, so the brush stroke behind them is everybody's.
                 foreach (var part in name is not null && art.Pale is { } pale ? art.Parts.Where(p => p.Icon || p.Ink != KillerWordmarkInk.Black).Concat(pale) : art.Parts)
@@ -395,7 +398,7 @@ new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Wid
                     Brush fill = part.Ink switch
                     {
                         KillerWordmarkInk.Stroke => _mark.GetValue(_mark.Classic ? CaptionLightProperty : StrokeProperty) as Brush ?? Brushes.Transparent,
-                        KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY),
+                        KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY, Tone(0xF0), Tone(0xA0)),
                         KillerWordmarkInk.Gray => new SolidColorBrush(Gray),
                         KillerWordmarkInk.Red => new SolidColorBrush(Red),
                         KillerWordmarkInk.Name when name is not null => name,

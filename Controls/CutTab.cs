@@ -551,6 +551,7 @@ namespace KillerScan.Controls
                 BindingOperations.SetBinding(pane, SidesProperty, Own(Border.BorderThicknessProperty));
                 BindingOperations.SetBinding(pane, TurnProperty,Own(FrameworkElement.FlowDirectionProperty));
                 pane.SizeChanged += (_, _) => Show(pane);
+                pane.Loaded += (_, _) => Show(pane);   // only then it is known where in the window it is
             }
             Show(pane);
         }
@@ -564,14 +565,61 @@ namespace KillerScan.Controls
             if (wide > 0 && high > 0) pane.SetValue(SizeProperty, new Size(wide, high));
             else if (pane.GetValue(SizeProperty) is Size last) (wide, high) = (last.Width, last.Height);
             bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
-            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.GetValue(SidesProperty) is Thickness sides ? sides : new Thickness(1), pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
+            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.GetValue(SidesProperty) is Thickness sides ? sides : new Thickness(1), pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush), LightOver(pane)) : line);
+        }
+
+        /// <summary>Where the light at the right edge of Exposure's window covers a pane's line and its shadow, in the pane's units: they begin to
+        /// fade at From and are gone at To. Null for a pane that isn't near that edge.</summary>
+        internal static (double From, double To)? LightOver(FrameworkElement pane)
+        {
+            const double begins = 90, whole = 42;
+            if (pane.TryFindResource("FilmMotif") is not true || Window.GetWindow(pane) is not { Owner: null } window) return null;
+#if NET48 || WINDOWS
+            if (window.Content is not FrameworkElement root || !root.IsAncestorOf(pane)) return null;
+#else
+            FrameworkElement root = window;
+#endif
+            double edge = root.TranslatePoint(new Point(root.ActualWidth, 0), pane).X, other = root.TranslatePoint(new Point(0, 0), pane).X, way = edge < other ? -1 : 1;
+            var (from, to) = (edge - way * begins, edge - way * whole);
+            return way > 0 ? from < pane.ActualWidth ? (from, to) : null : from > 0 ? (from, to) : null;
         }
 
         // One color up to the line between the two inner corners where the light meets the shade, and the other from there on. A side without a
         // line has its inner corners at its rim, so the sides next to it are of one color up to their ends.
-        private static Brush Edges(double wide, double high, double thick, Thickness sides, bool mirrored, (Color Light, Color Dark) colors)
+        private static Brush Edges(double wide, double high, double thick, Thickness sides, bool mirrored, (Color Light, Color Dark) colors, (double From, double To)? over)
         {
             double left = sides.Left > 0 ? thick : 0, right = wide - (sides.Right > 0 ? thick : 0), top = sides.Top > 0 ? thick : 0, foot = high - (sides.Bottom > 0 ? thick : 0);
+            if (over is { } light)
+            {
+                // Each side by itself, and the two that run toward the light fade into it.
+                Color start = mirrored ? colors.Dark : colors.Light, end = mirrored ? colors.Light : colors.Dark;
+                bool startGone = light.To < light.From, endGone = !startGone;
+                var lines = new DrawingGroup();
+                void Side(Color color, Rect area)
+                {
+                    if (!(area.Width > 0) || !(area.Height > 0)) return;
+                    var fade = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(light.From, 0), EndPoint = GradientPoint.Px(light.To, 0) };
+                    fade.GradientStops.Add(new GradientStop(color, 0));
+                    fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 1));
+                    fade.Freeze();
+                    lines.Children.Add(new GeometryDrawing { Brush = fade, Geometry = new RectangleGeometry(area) });
+                }
+                // Nothing all around, so the picture is as large as the pane.
+                lines.Children.Add(new GeometryDrawing { Brush = Brushes.Transparent, Geometry = new RectangleGeometry(new Rect(0, 0, wide, high)) });
+                Side(colors.Light, new Rect(0, 0, wide, top));
+                Side(colors.Dark, new Rect(0, foot, wide, high - foot));
+                if (!startGone || light.To < 0) Side(start, new Rect(0, top, left, foot - top));
+                if (!endGone || light.To > wide) Side(end, new Rect(right, top, wide - right, foot - top));
+                lines.Freeze();
+#if NET48 || WINDOWS
+                var all = new Rect(0, 0, wide, high);
+                var drawn = new DrawingBrush(lines) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = all, ViewportUnits = BrushMappingMode.Absolute, Viewport = all };
+#else
+                var drawn = new DrawingBrush(lines) { Stretch = Stretch.Fill };
+#endif
+                drawn.Freeze();
+                return drawn;
+            }
             double across = foot - top, down = right - left, far = Math.Sqrt(across * across + down * down) * 20, x = (left + right) / 2, y = (top + foot) / 2;
             (across, down) = (mirrored ? -across / far : across / far, down / far);
             var brush = new LinearGradientBrush

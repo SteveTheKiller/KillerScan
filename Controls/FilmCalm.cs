@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using KillerScan.Services;
 
 namespace KillerScan.Controls
 {
@@ -13,6 +14,7 @@ namespace KillerScan.Controls
     /// and controls of a footer. It shows in the free space between them. Where there is too little of that, there is no film.
     /// <para>It goes by where the controls really are, so an app marks nothing and a narrow window is right too. ThemeMotif asks for
     /// it again when the layout has changed and lays it over the film.</para>
+    /// <para>A sidebar has a row of film holes along the page, and that shows only where nothing is read or clicked too.</para>
     /// </summary>
     internal sealed class FilmCalm
     {
@@ -26,9 +28,18 @@ namespace KillerScan.Controls
         /// <summary>One dark stretch: what it is behind, and how far the fade reaches past it at each side. Nothing at the window's edge.</summary>
         internal readonly record struct Stretch(Rect Behind, double Left, double Right);
 
-        internal IReadOnlyList<Stretch> Stretches { get; }
+        /// <summary>A free stretch of the row of holes that the sidebar has along the page. Way is -1 where the sidebar is at the page's left.
+        /// The row fades at an end that something stands at.</summary>
+        private readonly record struct Run(double Edge, int Way, double Begin, double Top, double Bottom, bool FadesTop, bool FadesBottom);
 
-        private FilmCalm(List<Stretch> stretches) => Stretches = stretches;
+        /// <summary>The film's print beside the row, which stands sideways.</summary>
+        private readonly record struct Words(string Text, double X, double Y);
+
+        internal IReadOnlyList<Stretch> Stretches { get; }
+        private readonly List<Run> _runs;
+        private readonly List<Words> _print;
+
+        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print) => (Stretches, _runs, _print) = (stretches, runs, print);
 
         /// <summary>The steps of the fade, from nothing to dark.</summary>
         internal static readonly (double At, double Alpha)[] Steps = Enumerable.Range(0, 9).Select(i => (i / 8.0, Dark * (i / 8.0) * (i / 8.0) * (3 - 2 * (i / 8.0)))).ToArray();
@@ -40,15 +51,45 @@ namespace KillerScan.Controls
             double wide = root.ActualWidth, high = footer ? root.ActualHeight : FilmInk.UpperEdgeHeight;
             var things = new List<Rect>();
             var buttons = new List<Rect>();
-            int budget = 3000;
+            // What is read or clicked where the sidebar's row of holes and its print would be.
+            var beside = new List<Rect>();
+            int budget = 2000;
+            var page = footer || Window.GetWindow(root)?.Owner is not null ? null : PageOf(root, ref budget);
+            Rect? strip = page is { } known ? new Rect(known.Way < 0 ? known.Edge - Strip - PrintRoom : known.Edge, 0, Strip + PrintRoom, root.ActualHeight) : null;
+            budget = 5000;
             Look(root);
             var all = new List<Stretch>();
             Bar(things, 0, high);
             // Each row of a toolbar's buttons. Their icons are small, so they need no more than a little room around them.
             foreach (var row in buttons.GroupBy(b => Math.Round((b.Y + b.Height / 2) / 8)).Where(r => r.Count() >= Row))
                 Bar(row, Math.Max(high, row.Min(b => b.Top) - 4), row.Max(b => b.Bottom) + 4);
-            if (before is not null && before.Stretches.SequenceEqual(all)) return before;
-            return new FilmCalm(all);
+            var runs = new List<Run>();
+            var print = new List<Words>();
+            if (page is { } side) Holes(side.Edge, side.Way, side.Top);
+            if (before is not null && before.Stretches.SequenceEqual(all) && before._runs.SequenceEqual(runs) && before._print.SequenceEqual(print)) return before;
+            return new FilmCalm(all, runs, print);
+
+            void Holes(double edge, int way, double pageTop)
+            {
+                // From under the bars above the page to the foot of the window, where the footer covers it.
+                double top = Math.Max(high, all.Select(s => s.Behind.Bottom).Where(y => y <= pageTop + 2).DefaultIfEmpty(0).Max()), bottom = root.ActualHeight;
+                var row = new Rect(way < 0 ? edge - 30 : edge + 6, top, 24, Math.Max(0, bottom - top));
+                double from = top;
+                bool fades = false;
+                foreach (Rect thing in beside.Where(b => Meet(b, row)).OrderBy(b => b.Top).Append(new Rect(0, bottom + 8, 0, 0)))
+                {
+                    bool last = thing.Top > bottom;
+                    double to = Math.Min(bottom, thing.Top - 8);
+                    if (to - from >= 3 * Step) runs.Add(new Run(edge, way, top, from, to, fades, !last));
+                    if (thing.Bottom + 8 > from) (from, fades) = (thing.Bottom + 8, true);
+                }
+                foreach (var (words, down) in new[] { ("KILLER 400", 264.0), ("23A", 400.0), ("SAFETY FILM", 472.0) })
+                {
+                    double x = way < 0 ? edge - Strip - 14 : edge + Strip + 9, y = top + down;
+                    var place = new Rect(x - 2, y - 6, 9, FilmInk.LengthOf(words) * PrintSize + 12);
+                    if (runs.Any(r => place.Top > r.Top && place.Bottom < r.Bottom) && !beside.Any(b => Meet(b, place))) print.Add(new Words(words, x, y));
+                }
+            }
 
             void Bar(IEnumerable<Rect> on, double top, double bottom)
             {
@@ -81,13 +122,16 @@ namespace KillerScan.Controls
                     if (!on.IsVisible || on.Opacity == 0 || on.ActualWidth <= 0 || on.ActualHeight <= 0) continue;
                     Point one = on.TranslatePoint(new Point(0, 0), root), other = on.TranslatePoint(new Point(on.ActualWidth, on.ActualHeight), root);
                     var place = new Rect(Math.Min(one.X, other.X), Math.Min(one.Y, other.Y), Math.Abs(other.X - one.X), Math.Abs(other.Y - one.Y));
-                    if (place.Top >= (footer ? high : ToolbarsEnd) || place.Bottom <= 0) continue;
+                    bool up = place.Top < (footer ? high : ToolbarsEnd);
+                    if (!up && !(strip is { } near && Meet(place, near)) || place.Bottom <= 0) continue;
                     bool inBar = place.Top < high - 4 && place.Bottom < high + 24, button = IsButton(on);
-                    if (button || IsRead(on))
+                    if (button || IsRead(on) || on.GetType().Name == "ScrollBar")
                     {
                         // A text often has more room than its words need.
                         if (on is TextBlock { TextAlignment: TextAlignment.Left } text && text.DesiredSize.Width is > 0 and var words && words < place.Width)
                             place = one.X <= other.X ? new Rect(place.X, place.Y, words, place.Height) : new Rect(place.Right - words, place.Y, words, place.Height);
+                        if (strip is { } at2 && Meet(place, at2)) beside.Add(place);
+                        if (!up) continue;
                         if (inBar) things.Add(place);
                         else if (button && !footer && place.Width < 120) buttons.Add(place);
                         continue;
@@ -95,6 +139,108 @@ namespace KillerScan.Controls
                     Look(on);
                 }
             }
+        }
+
+        // ---- The row of film holes in the sidebar ---------------------------------------------------------------------------
+
+        /// <summary>How wide the strip with the holes is, how far apart they are, and the least width of a sidebar that has them. One that
+        /// is only a row of icons has none.</summary>
+        private const double Strip = 36, Step = 41, Sidebar = 120;
+        private const double PrintRoom = 16, PrintSize = 0.7;
+
+        private static bool Meet(Rect a, Rect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
+
+        /// <summary>The side of the page that the sidebar is at: where the page begins there, which way the sidebar is from it, and how far
+        /// down it begins. A page is found by its shadow (PaneShade, by its name, because not every app has one). Of two panes side by side
+        /// it is the one next to the sidebar.</summary>
+        private static (double Edge, int Way, double Top)? PageOf(FrameworkElement root, ref int budget)
+        {
+            (double Edge, double Top) left = (double.MaxValue, 0), right = (double.MinValue, 0);
+            var next = new Queue<DependencyObject>();
+            next.Enqueue(root);
+            while (next.Count > 0 && budget-- > 0)
+            {
+                DependencyObject at = next.Dequeue();
+                if (at is FrameworkElement { IsVisible: true } on && on.GetType().Name == "PaneShade")
+                {
+                    Point one = on.TranslatePoint(new Point(0, 0), root), other = on.TranslatePoint(new Point(on.ActualWidth, on.ActualHeight), root);
+                    if (Math.Abs(other.Y - one.Y) < root.ActualHeight / 2) continue;
+                    double top = Math.Min(one.Y, other.Y);
+                    if (Math.Min(one.X, other.X) < left.Edge) left = (Math.Min(one.X, other.X), top);
+                    if (Math.Max(one.X, other.X) > right.Edge) right = (Math.Max(one.X, other.X), top);
+                    continue;
+                }
+                if (at is FrameworkElement { IsVisible: false }) continue;
+                int count = VisualTreeHelper.GetChildrenCount(at);
+                for (int i = 0; i < count; i++) next.Enqueue(VisualTreeHelper.GetChild(at, i));
+            }
+            if (left.Edge == double.MaxValue) return null;
+            double free = root.ActualWidth - right.Edge;
+            if (Math.Max(left.Edge, free) < Sidebar) return null;
+            return left.Edge >= free ? (Math.Round(left.Edge), -1, left.Top) : (Math.Round(right.Edge), 1, right.Top);
+        }
+
+        /// <summary>The row of holes and the print beside it, in the window's units and in an accent, which is given as its dark fill. Null
+        /// where there is no room for any.</summary>
+        internal DrawingGroup? Holes(Color fill)
+        {
+            if (_runs.Count == 0) return null;
+            const double soft = 30;
+            var group = new DrawingGroup();
+            using (var dc = group.Open())
+            {
+                foreach (var run in _runs)
+                {
+                    double near = Math.Min(run.Edge, run.Edge + run.Way * Strip), middle = run.Edge + run.Way * 18.4;
+                    Brush Even(Color color)
+                    {
+                        double high = run.Bottom - run.Top, part = Math.Min(0.5, soft / high);
+                        Color none = Color.FromArgb(0, color.R, color.G, color.B);
+                        var brush = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(near, run.Top), EndPoint = GradientPoint.Px(near, run.Bottom) };
+                        brush.GradientStops.Add(new GradientStop(run.FadesTop ? none : color, 0));
+                        brush.GradientStops.Add(new GradientStop(color, part));
+                        brush.GradientStops.Add(new GradientStop(color, 1 - part));
+                        brush.GradientStops.Add(new GradientStop(run.FadesBottom ? none : color, 1));
+                        brush.Freeze();
+                        return brush;
+                    }
+                    dc.DrawRectangle(Even(Hued(34, 120, 66, 38, fill)), null, new Rect(near, run.Top, Strip, run.Bottom - run.Top));
+                    dc.DrawRectangle(Even(Hued(60, 190, 110, 62, fill)), null, new Rect(run.Way < 0 ? near : near + Strip - 1, run.Top, 1, run.Bottom - run.Top));
+                    for (double y = run.Begin + 8; y + 24 < run.Bottom; y += Step)
+                    {
+                        double strength = Math.Min(run.FadesTop ? (y - run.Top) / soft : 1, run.FadesBottom ? (run.Bottom - y - 24) / soft : 1);
+                        if (y < run.Top || strength < 0.6) continue;
+                        strength = Math.Min(1, strength);
+                        dc.DrawGeometry(Solid(Hued((byte)(105 * strength), 150, 84, 48, fill)), null, new RectangleGeometry(new Rect(middle - 9.8, y - 0.8, 19.6, 25.6), 4.8, 4.8));
+                        dc.DrawGeometry(Solid(Color.FromArgb((byte)(245 * strength), 7, 4, 3)), null, new RectangleGeometry(new Rect(middle - 9, y, 18, 24), 4, 4));
+                    }
+                }
+                Brush ink = Solid(Hued(150, 214, 104, 34, fill));
+                foreach (var (words, x, y) in _print)
+                {
+                    double all = FilmInk.LengthOf(words);
+                    foreach (var (along, down, far) in FilmInk.Dots(words))
+                        dc.DrawRectangle(ink, null, new Rect(x + down * PrintSize, y + (all - along - far) * PrintSize, PrintSize, far * PrintSize));
+                }
+            }
+            group.Freeze();
+            return group;
+        }
+
+        private static Brush Solid(Color color)
+        {
+            var brush = new SolidColorBrush(color);
+            brush.Freeze();
+            return brush;
+        }
+
+        // A color of the film in the accent's hue, as bright and as strong as it is in rust.
+        private static Color Hued(byte alpha, int r, int g, int b, Color fill)
+        {
+            double bright = Math.Max(r, Math.Max(g, b)), strong = (bright - Math.Min(r, Math.Min(g, b))) / bright;
+            double most = Math.Max(fill.R, Math.Max(fill.G, fill.B)), least = Math.Min(fill.R, Math.Min(fill.G, fill.B)), spread = Math.Max(1, most - least);
+            byte Part(byte of) => (byte)Math.Round(bright * (1 - strong * (1 - (of - least) / spread)));
+            return Color.FromArgb(alpha, Part(fill.R), Part(fill.G), Part(fill.B));
         }
 
         private static bool IsButton(FrameworkElement on) =>

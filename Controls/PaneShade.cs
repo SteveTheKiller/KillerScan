@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using KillerScan.Services;
 #if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
 #else
@@ -254,6 +255,18 @@ namespace KillerScan.Controls
             if (Shadow is not { } shadow || GetValue(MotifProperty) is true || !(ActualWidth > 0) || !(ActualHeight > 0)) return;
             // One layer, or on Linux each faint stroke rounds away to nothing on a nearly black window.
             drawingContext.PushOpacity(1);
+            // Exposure's light at the window's right edge lies over the shadow.
+            bool lit = false;
+            if (PaneEdge.LightOver(this) is { } light)
+            {
+                lit = true;
+                // The mask begins far outside, because on Windows it's stretched over what is drawn and in units of its own on Linux.
+                var fade = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = Services.GradientPoint.Px(light.From, 0), EndPoint = Services.GradientPoint.Px(light.To, 0) };
+                fade.GradientStops.Add(new GradientStop(Colors.Black, 0));
+                fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 1));
+                fade.Freeze();
+                drawingContext.PushOpacityMask(fade, new Rect(-2 * Reach, -200, ActualWidth + 4 * Reach, ActualHeight + 400));
+            }
             Geometry shape = Page(new Rect(0, 0, ActualWidth, ActualHeight), Corners);
             // A tab above the page has a part of its own for each corner, and one that its strip cuts off casts nothing beside the strip.
             Geometry? parts = null;
@@ -298,6 +311,7 @@ namespace KillerScan.Controls
                 drawingContext.PushClip(new CombinedGeometry(GeometryCombineMode.Exclude, new RectangleGeometry(new Rect(-Everywhere, -Everywhere, 2 * Everywhere, 2 * Everywhere)), parts));
             Around(drawingContext, shadow, shape, 0, 0, 0, 0);
             if (parts is not null) drawingContext.Pop();
+            if (lit) drawingContext.Pop();
             drawingContext.Pop();
         }
 

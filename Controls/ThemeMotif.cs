@@ -835,14 +835,12 @@ namespace KillerScan.Controls
         private static bool IsButtonFace(FrameworkElement element) =>
             element.Name == "ink" && element.TemplatedParent is System.Windows.Controls.Primitives.ButtonBase;
 
-        // Under Exposure the window and its panes show one picture, and a page shows less of it. The lower edge of the film is the
-        // footer's own, from the footer's corner, so it stays at the bottom whatever the window's size.
+        // Under Exposure the window and its panes show one picture, and every list and page shows it as strongly as any other pane,
+        // whatever an app has set for Trash Polka's pages. The lower edge of the film is the footer's own, from the footer's corner,
+        // so it stays at the bottom whatever the window's size.
         private static double FilmOpacity(FrameworkElement element, MotifPart part) =>
             part == MotifPart.Popup || GetBaseBrush(element) is "OverlayWindowBrush" ? FilmInk.CardOpacity
-            : GetPreview(element) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PreviewOpacity)
-            : GetPage(element) ? Math.Min(FilmInk.PageOpacity, TrashPolkaInk.PageOpacity)
-            : part == MotifPart.Chrome ? FilmInk.WindowOpacity
-            : GetCell(element) || GetScreen(element) ? FilmInk.ScreenOpacity : FilmInk.PageOpacity;
+            : GetPreview(element) || GetPage(element) || part != MotifPart.Chrome ? FilmInk.PageOpacity : FilmInk.WindowOpacity;
 
         private static void Paint(FrameworkElement element)
         {
@@ -949,7 +947,7 @@ namespace KillerScan.Controls
         }
 
         // The last few, because every surface of a window shares its light.
-        private static readonly List<((int Seed, Size Window, Color Ground, FilmCalm? Calm, double Damage) For, Drawing Light)> Lights = [];
+        private static readonly List<((int Seed, Size Window, Color Ground, Color Accent, FilmCalm? Calm, double Damage) For, Drawing Light)> Lights = [];
 
         // The damage, each picture once.
         private static readonly Dictionary<FilmInk.Picture, BitmapSource> Damages = [];
@@ -963,10 +961,11 @@ namespace KillerScan.Controls
         }
 
         /// <summary>The light on Exposure's film for a window of this size, in the window's units: the darkness toward the corners, the
-        /// fading ends of the film, the dark behind what is read and clicked, and over all of it the leaks, the crack and the fungus.</summary>
-        private static Drawing FilmLight(int seed, Size window, Color ground, FilmCalm? calm, double damage)
+        /// fading ends of the film, the dark behind what is read and clicked, over all of it the leaks, the crack and the fungus, and
+        /// the sidebar's row of film holes.</summary>
+        private static Drawing FilmLight(int seed, Size window, Color ground, Color accent, FilmCalm? calm, double damage)
         {
-            var key = (seed, window, ground, calm, damage);
+            var key = (seed, window, ground, accent, calm, damage);
             foreach (var (made, light) in Lights) if (made == key) return light;
             static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
             static GradientStopCollection Stops((double At, double Alpha)[] steps) => new(steps.Select(s => new GradientStop(Dark(s.Alpha), s.At)));
@@ -1001,6 +1000,7 @@ namespace KillerScan.Controls
                 broken.Children.Add(part.Strength == 1 ? shown : new DrawingGroup { Opacity = part.Strength, Children = { shown } });
             }
             all.Children.Add(broken);
+            if (calm?.Holes(accent) is { } row) all.Children.Add(row);
             all.Freeze();
             if (Lights.Count > 11) Lights.RemoveAt(0);
             Lights.Add((key, all));
@@ -1018,7 +1018,7 @@ namespace KillerScan.Controls
             var local = Math.Abs(units - 1) < 1e-9 ? pane
                 : new Rect(pane.X / units, pane.Y / units, element.ActualWidth, element.ActualHeight);
             var brush = TrashPolkaMotif.Compose(stamp.Base, stamp.Piece, local, window, scale: TrashPolkaInk.Scale / units, opacity: stamp.Opacity,
-                light: FilmInk.Has(stamp.Seed) ? FilmLight(stamp.Seed, window, stamp.Base, stamp.Calm, stamp.Damage) : null, units: units);
+                light: FilmInk.Has(stamp.Seed) ? FilmLight(stamp.Seed, window, stamp.Base, stamp.Accent, stamp.Calm, stamp.Damage) : null, units: units);
             if (unflip is not null)
             {
                 if (brush.IsFrozen) brush = brush.Clone();

@@ -9,7 +9,6 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="#131B26" po:Freeze="True"/>
     <SolidColorBrush x:Key="PaneBrush" Color="#10151C" po:Freeze="True"/>
     <SolidColorBrush x:Key="ContentPaneBrush" Color="#10151C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ListPaneBrush" Color="#10151C" po:Freeze="True"/>
     <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#10151C" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextFieldBrush" Color="#070B0F" po:Freeze="True"/>
     <SolidColorBrush x:Key="RadioWellBrush" Color="#070B0F" po:Freeze="True"/>

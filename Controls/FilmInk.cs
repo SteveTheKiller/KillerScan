@@ -26,8 +26,8 @@ namespace KillerScan.Controls
         internal const int WindowSeed = 170, CardSeed = 171, EdgeSeed = 172;
         internal static readonly int[] Seeds = [WindowSeed, CardSeed, EdgeSeed];
 
-        /// <summary>The window shows its damage in full, and what is read line by line shows through to less of it.</summary>
-        internal const double WindowOpacity = 1, PageOpacity = 0.42, ScreenOpacity = 0.26, CardOpacity = 0.6;
+        /// <summary>The window shows its film in full, and a pane less of it, the same on every list and page. The damage is as strong everywhere.</summary>
+        internal const double WindowOpacity = 1, PageOpacity = 0.42, ScreenOpacity = PageOpacity, CardOpacity = 0.6;
 
         /// <summary>How high the picture of the lower edge is. A footer shows as much of it as it is high itself.</summary>
         internal const double EdgeHeight = 32;
@@ -55,6 +55,10 @@ namespace KillerScan.Controls
 
         /// <summary>The same on the lower edge. It lies at the foot of the window, where the light has fallen off already.</summary>
         internal static readonly (double At, double Alpha)[] LowerFade = Steps(t => 1 - 0.6 * (1 - 0.75 * Smooth((Math.Abs(t - 0.5) - 0.22) / 0.28)));
+
+        /// <summary>The film's print as rows of dots, and how long it is, for the sidebar's strip (FilmCalm).</summary>
+        internal static IEnumerable<(int Along, int Down, int Far)> Dots(string words) => Film.Dots(words);
+        internal static int LengthOf(string words) => words.Length * 7 - 2;
 
         // ---- The accent's color -------------------------------------------------------------------------------------------
 
@@ -617,6 +621,13 @@ namespace KillerScan.Controls
             private void Print(double x, string words)
             {
                 Brush ink = Fill(Amber, Cap, 1);
+                foreach (var (along, down, far) in Dots(words)) dc.DrawRectangle(ink, null, Box(x + along, PrintTop + down, far, 1));
+            }
+
+            /// <summary>The dots of the film's print, 7 rows high. Dots side by side are one piece, so no seam shows between them.</summary>
+            internal static IEnumerable<(int Along, int Down, int Far)> Dots(string words)
+            {
+                int x = 0;
                 foreach (char letter in words)
                 {
                     if (Letters.TryGetValue(letter, out string? dots))
@@ -624,12 +635,11 @@ namespace KillerScan.Controls
                         for (int row = 0; row < 7; row++)
                         {
                             int line = Convert.ToInt32(dots.Substring(row * 2, 2), 16);
-                            // Dots side by side are one piece, so no seam shows between them.
                             for (int from = 0; from < 5; from++)
                             {
                                 int to = from;
                                 while (to < 5 && (line >> (4 - to) & 1) == 1) to++;
-                                if (to > from) dc.DrawRectangle(ink, null, Box(x + from, PrintTop + row, to - from, 1));
+                                if (to > from) yield return (x + from, row, to - from);
                                 from = Math.Max(from, to);
                             }
                         }
