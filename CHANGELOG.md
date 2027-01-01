@@ -13,35 +13,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The "Saved scans" Location from an older version no longer deletes itself, with its history and device names, when its last saved scan is moved or deleted.
 - The sidebar, its icons, right-click cards and menus grow with the app size, like the rest of the window. In an enlarged app in a small window, the device filter no longer covers the button beside the target box.
 - In a narrow or enlarged window, Start and Stop in Keep Alive stay clear of the window's buttons, and the footer drops the link speed before the adapter's name.
+- On Windows, the card behind the Place button opens under it in a maximized window too, instead of above the screen's edge.
 - "Changes" and "All Devices" in History keep the keyboard when picked, and tell a screen reader which one is on.
 - On Linux, HTML reports carry the KillerScan logo, and those made on the command line also have Trash Polka's artwork.
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - `killerscan vendor` says `(Randomized)` for the made-up addresses phones use, as a scan does, instead of "Unknown".
-- On Windows, the card behind the Place button opens under it in a maximized window too, instead of above the screen's edge.
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
 - A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
-- Locations are called Places. Everybody starts in "My network", which saves every scan, and "Scan without saving" is in the same list. On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
+- Locations are called Places, and everybody starts in "My network", which saves every scan, with "Scan without saving" in the same list. The command line and the PowerShell module say `places` and `place` too, and the old names still work.
 - The Place button opens a card with all your Places and the scans saved in this one. On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - HTML reports are over a third smaller.
+- Refreshed the bundled MAC vendor database to 59,279 assignments.
 - In every theme but 98SE, each key on the F1 keyboard says in a word or two what it does.
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 - The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name.
-- Blood, Greed and Cyanotic are one theme now, Bruised, in eight colors. If you use one of them, yours stays as it is.
+- Bruised and Sepulchre are each one theme in eight colors. Bruised takes the place of Blood, Greed and Cyanotic, and the one you use keeps its color.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
-- Refreshed the bundled MAC vendor database to 59,279 assignments.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)
 - Speed tests are saved to History, with all their figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
-- Exposure, a new theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
-- Sepulchre comes in eight colors too, and stays teal until you pick another. For an HTML report from the command line, `/theme bruised-green` or `/theme sepulchre-blue` names the color.
 - Dutch and Thai, bringing KillerScan to 30 languages.
-- The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - Four shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages and Shift+F12 the release notes, and Ctrl+Q quits. In the terminal, Ctrl+Q stays the shell's.
 - `killerscan speedtest --record` saves a test another program measured, such as KillerMCP's.
+- `/theme` can name a color for an HTML report, such as `/theme bruised-green` or `/theme sepulchre-blue`.
+- The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
+- Exposure, a theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
 
 ## [2.0.2] - 2026-12-28
 

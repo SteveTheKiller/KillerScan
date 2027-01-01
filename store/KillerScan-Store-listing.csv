@@ -31,6 +31,9 @@ Watch up to sixteen devices at once, each as a card with a latency graph, packet
 Terminal built in
 A real terminal inside the app, running PowerShell 7 where it exists, with KillerShell's prompt and a KillerScan module that turns a scan into objects you can filter and pipe. Device actions open here: ping in color, SSH with the account you gave for that device.
 
+Logged-in users
+See who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes.
+
 History & approved devices
 Each Place keeps its own History of scans and speed tests. Comparisons use earlier scans of the same target on the same network. The first scan establishes which devices are known; later scans flag unfamiliar devices. Device approval is a separate choice.
 
@@ -86,6 +89,9 @@ Keep Alive
 
 বিল্ট-ইন টার্মিনাল
 অ্যাপের ভেতরে একটি প্রকৃত টার্মিনাল, যেখানে থাকলে PowerShell 7 চালায়, সঙ্গে KillerShell-এর প্রম্পট এবং একটি KillerScan মডিউল যা স্ক্যানকে এমন অবজেক্টে পরিণত করে যা আপনি ফিল্টার ও পাইপ করতে পারেন। ডিভাইস অ্যাকশনও এখানেই খোলে: রঙিন ping, এবং সেই ডিভাইসের জন্য আপনার দেওয়া অ্যাকাউন্ট দিয়ে SSH।
+
+লগ ইন করা ব্যবহারকারী
+Windows-এ প্রতিটি Windows পিসিতে কে লগ ইন করে আছেন তা দেখায়। যেসব পিসি শুধু প্রশাসককে তা জানায়, সেগুলোর জন্য লগইন চাওয়া হয়। তা কখনও সংরক্ষণ হয় না, KillerScan বন্ধ হলে মুছে যায়।
 
 ইতিহাস ও অনুমোদিত ডিভাইস
 প্রতিটি স্থান স্ক্যান ও গতি পরীক্ষার নিজস্ব ইতিহাস রাখে। তুলনার জন্য একই নেটওয়ার্কে একই লক্ষ্যের আগের স্ক্যান ব্যবহার করা হয়। প্রথম স্ক্যান কোন ডিভাইসগুলো পরিচিত তা নির্ধারণ করে; পরের স্ক্যানগুলো অপরিচিত ডিভাইস চিহ্নিত করে। ডিভাইস অনুমোদন একটি আলাদা সিদ্ধান্ত।
@@ -143,6 +149,9 @@ Sledujte až šestnáct zařízení najednou, každé jako kartu s grafem latenc
 Vestavěný terminál
 Skutečný terminál uvnitř aplikace, spouštějící PowerShell 7 tam, kde existuje, s promptem KillerShell a modulem KillerScan, který mění sken na objekty, které lze filtrovat a přesměrovávat. Akce nad zařízením se otevírají zde: barevný ping, SSH s účtem, který jste pro dané zařízení zadali.
 
+Přihlášení uživatelé
+Ve Windows ukáže, kdo je přihlášen na každém počítači s Windows. Pokud to počítač řekne jen správci, KillerScan požádá o přihlášení. To se nikdy neukládá a po zavření KillerScanu se zapomene.
+
 Historie a schválená zařízení
 Každé místo má vlastní historii skenů a testů rychlosti. Porovnání používají starší skeny stejného cíle ve stejné síti. První sken určí známá zařízení; další označují neznámá zařízení. Schválení zařízení je samostatná volba.
 
@@ -198,6 +207,9 @@ Keep Alive
 
 Terminal eingebaut
 Ein echtes Terminal innerhalb der App, das PowerShell 7 ausführt, wo vorhanden, mit dem Prompt von KillerShell und einem KillerScan-Modul, das einen Scan in Objekte verwandelt, die Sie filtern und weiterleiten können. Geräteaktionen öffnen sich hier: Ping in Farbe, SSH mit dem Benutzernamen, den Sie für dieses Gerät angegeben haben.
+
+Angemeldete Benutzer
+Unter Windows zeigt KillerScan, wer an jedem Windows-PC angemeldet ist. Verrät ein PC das nur einem Administrator, fragt KillerScan nach einer Anmeldung. Sie wird nie gespeichert und beim Schließen von KillerScan vergessen.
 
 Verlauf & freigegebene Geräte
 Jeder Ort behält seinen eigenen Verlauf mit Scans und Geschwindigkeitstests. Vergleiche verwenden frühere Scans desselben Ziels im selben Netzwerk. Der erste Scan legt fest, welche Geräte bekannt sind; spätere Scans markieren unbekannte Geräte. Die Gerätefreigabe ist eine separate Entscheidung.
@@ -255,6 +267,9 @@ Surveillez jusqu'à seize appareils à la fois, chacun sous forme de carte avec 
 Terminal intégré
 Un vrai terminal à l'intérieur de l'application, exécutant PowerShell 7 lorsqu'il est présent, avec l'invite de KillerShell et un module KillerScan qui transforme un scan en objets que vous pouvez filtrer et rediriger. Les actions sur les appareils s'ouvrent ici : ping en couleur, SSH avec le compte que vous avez donné pour cet appareil.
 
+Utilisateurs connectés
+Sous Windows, affiche qui est connecté sur chaque PC Windows. Si un PC ne le dit qu'à un administrateur, KillerScan demande une connexion, qui n'est jamais enregistrée et est oubliée à la fermeture de KillerScan.
+
 Historique & appareils approuvés
 Chaque lieu conserve son propre historique de scans et de tests de vitesse. Les comparaisons utilisent des scans précédents de la même cible sur le même réseau. Le premier scan établit quels appareils sont connus ; les suivants signalent les appareils inconnus. L'approbation des appareils est un choix distinct.
 
@@ -310,6 +325,9 @@ Egyszerre akár tizenhat eszközt figyelhet, mindegyiket egy-egy kártyaként, k
 
 Beépített terminál
 Valódi terminál az alkalmazáson belül, amely PowerShell 7-et futtat, ahol elérhető, a KillerShell promptjával és egy KillerScan modullal, amely a vizsgálatot szűrhető és továbbcsövezhető objektumokká alakítja. Az eszközműveletek itt nyílnak meg: színes ping, SSH az adott eszközhöz megadott fiókkal.
+
+Bejelentkezett felhasználók
+Windowson megmutatja, ki van bejelentkezve az egyes windowsos gépeken. Amelyik gép ezt csak rendszergazdának árulja el, ahhoz bejelentkezést kér, amelyet soha nem ment, és a KillerScan bezárásakor elfelejt.
 
 Előzmények és jóváhagyott eszközök
 Minden hely saját előzményeket őriz a vizsgálatokról és sebességtesztekről. Az összehasonlítások ugyanazon célpont ugyanazon hálózaton végzett korábbi vizsgálatait használják. Az első vizsgálat rögzíti az ismert eszközöket; a későbbiek jelzik az ismeretleneket. Az eszköz jóváhagyása külön döntés.
@@ -367,6 +385,9 @@ Tieni d'occhio fino a sedici dispositivi alla volta, ciascuno come scheda con un
 Terminale integrato
 Un vero terminale dentro l'app, che esegue PowerShell 7 dove esiste, con il prompt di KillerShell e un modulo KillerScan che trasforma una scansione in oggetti che puoi filtrare e incanalare. Le azioni sui dispositivi si aprono qui: ping a colori, SSH con l'account che hai assegnato a quel dispositivo.
 
+Utenti connessi
+Su Windows mostra chi ha effettuato l'accesso su ogni PC Windows. Se un PC lo dice solo a un amministratore, KillerScan chiede un accesso, che non viene mai salvato e viene dimenticato alla chiusura di KillerScan.
+
 Cronologia e dispositivi approvati
 Ogni luogo conserva la propria cronologia di scansioni e test di velocità. I confronti usano scansioni precedenti dello stesso obiettivo sulla stessa rete. La prima scansione stabilisce quali dispositivi sono conosciuti; le successive segnalano quelli sconosciuti. L'approvazione dei dispositivi è una scelta separata.
 
@@ -422,6 +443,9 @@ Keep Alive
 
 内蔵ターミナル
 アプリの内部に本物のターミナルがあり、存在する環境では PowerShell 7 で動作し、KillerShell のプロンプトと、スキャンをフィルタやパイプ可能なオブジェクトに変換する KillerScan モジュールを備えています。デバイスの操作もここから開きます: 色付きの ping、そのデバイスに設定したアカウントでの SSH。
+
+ログイン中のユーザー
+Windows では、各 Windows PC に誰がログインしているかを表示します。管理者にしか教えない PC ではログインを求めます。ログイン情報は保存されず、KillerScan を閉じると消えます。
 
 履歴と承認済みデバイス
 それぞれの場所がスキャンと速度テストの履歴を保持します。比較には、同じネットワークで同じ対象をスキャンした過去の結果を使用します。最初のスキャンで既知のデバイスを定め、その後のスキャンで見慣れないデバイスを示します。デバイスの承認は別途選択します。
@@ -479,6 +503,9 @@ Keep Alive
 Кірістірілген терминал
 Қолданба ішіндегі нақты терминал, бар болса PowerShell 7-ні жүргізеді, KillerShell промпты және сканерлеуді сүзуге және құбыр арқылы өткізуге болатын объектілерге айналдыратын KillerScan модулімен бірге келеді. Құрылғы әрекеттері дәл осында ашылады: түрлі-түсті ping, сол құрылғы үшін берген есептік жазбаңызбен SSH.
 
+Кірген пайдаланушылар
+Windows жүйесінде әр Windows компьютерінде кім кіргенін көрсетеді. Мұны тек әкімшіге айтатын компьютерлер үшін кіру деректері сұралады. Олар ешқашан сақталмайды және KillerScan жабылғанда ұмытылады.
+
 Тарих және мақұлданған құрылғылар
 Әр орын өзінің сканерлеулері мен жылдамдық сынақтарының тарихын сақтайды. Салыстырулар бір желідегі бір нысананың бұрынғы сканерлеулерін пайдаланады. Алғашқы сканерлеу белгілі құрылғыларды анықтайды; кейінгілері бейтаныс құрылғыларды белгілейді. Құрылғыны мақұлдау бөлек таңдалады.
 
@@ -534,6 +561,9 @@ Overvåk opptil seksten enheter samtidig, hver som et kort med ventetidsgraf, pa
 
 Innebygd terminal
 En ekte terminal inni appen, som kjører PowerShell 7 der den finnes, med KillerShells ledetekst og en KillerScan-modul som gjør en skanning om til objekter du kan filtrere og pipe. Enhetshandlinger åpnes her: ping i farger, SSH med kontoen du oppga for den enheten.
+
+Påloggede brukere
+På Windows vises hvem som er logget på hver Windows-PC. Hvis en PC bare sier det til en administrator, ber KillerScan om en pålogging. Den lagres aldri og glemmes når KillerScan lukkes.
 
 Logg & godkjente enheter
 Hvert sted har sin egen historikk med skanninger og hastighetstester. Sammenligninger bruker tidligere skanninger av samme mål på samme nettverk. Den første skanningen fastslår hvilke enheter som er kjente; senere skanninger markerer ukjente enheter. Godkjenning av enheter er et eget valg.
@@ -591,6 +621,9 @@ Obserwuj do szesnastu urządzeń naraz, każde jako karta z wykresem opóźnień
 Wbudowany terminal
 Prawdziwy terminal wewnątrz aplikacji, uruchamiający PowerShell 7 tam, gdzie jest dostępny, z wierszem poleceń KillerShell i modułem KillerScan, który zamienia skanowanie w obiekty, które można filtrować i przekazywać dalej. Tutaj otwierają się akcje na urządzeniach: ping w kolorze, SSH z kontem podanym dla danego urządzenia.
 
+Zalogowani użytkownicy
+W systemie Windows pokazuje, kto jest zalogowany na każdym komputerze z Windows. Jeśli komputer mówi to tylko administratorowi, KillerScan prosi o dane logowania, których nigdy nie zapisuje i które zapomina po zamknięciu.
+
 Historia i zatwierdzone urządzenia
 Każde miejsce zachowuje własną historię skanów i testów prędkości. Porównania wykorzystują wcześniejsze skany tego samego celu w tej samej sieci. Pierwszy skan ustala, które urządzenia są znane; kolejne oznaczają nieznane urządzenia. Zatwierdzenie urządzenia to osobny wybór.
 
@@ -646,6 +679,9 @@ Monitore até dezesseis dispositivos ao mesmo tempo, cada um como um cartão com
 
 Terminal embutido
 Um terminal de verdade dentro do aplicativo, executando o PowerShell 7 onde existir, com o prompt do KillerShell e um módulo do KillerScan que transforma uma varredura em objetos que você pode filtrar e encadear. As ações de dispositivo abrem aqui: ping em cores, SSH com a conta que você informou para esse dispositivo.
+
+Usuários conectados
+No Windows, mostra quem está conectado em cada PC com Windows. Se um PC só conta isso a um administrador, o KillerScan pede um login, que nunca é salvo e é esquecido ao fechar o KillerScan.
 
 Histórico & dispositivos aprovados
 Cada lugar mantém seu próprio histórico de varreduras e testes de velocidade. As comparações usam varreduras anteriores do mesmo alvo na mesma rede. A primeira varredura estabelece quais dispositivos são conhecidos; as seguintes sinalizam dispositivos desconhecidos. A aprovação de dispositivos é uma escolha separada.
@@ -703,6 +739,9 @@ Keep Alive
 Встроенный терминал
 Настоящий терминал внутри приложения, работающий на PowerShell 7 там, где он есть, с промптом KillerShell и модулем KillerScan, который превращает сканирование в объекты, которые можно фильтровать и передавать по конвейеру. Здесь же открываются действия с устройством: ping в цвете, SSH с учётной записью, которую вы задали для этого устройства.
 
+Кто вошёл в систему
+В Windows показывает, кто вошёл в систему на каждом ПК с Windows. Если ПК сообщает это только администратору, KillerScan запрашивает вход. Он никогда не сохраняется и забывается при закрытии KillerScan.
+
 История и одобренные устройства
 Каждое Место хранит собственную историю сканирований и тестов скорости. Сравнения используют предыдущие сканирования той же цели в той же сети. Первое сканирование определяет известные устройства; последующие отмечают незнакомые. Одобрение устройства выполняется отдельно.
 
@@ -758,6 +797,9 @@ Aynı anda on altıya kadar cihazı izleyin; her biri bir gecikme grafiği, pake
 
 Yerleşik terminal
 Uygulamanın içinde gerçek bir terminal; mevcut olduğunda PowerShell 7'yi çalıştırır, KillerShell'in istemiyle ve bir taramayı filtreleyip boru hattına aktarabileceğiniz nesnelere dönüştüren bir KillerScan modülüyle birlikte gelir. Cihaz eylemleri burada açılır: renkli ping, o cihaz için verdiğiniz hesapla SSH.
+
+Oturum açanlar
+Windows'ta her Windows bilgisayarında kimin oturum açtığını gösterir. Bunu yalnızca yöneticiye söyleyen bilgisayarlar için oturum bilgisi istenir. Bu bilgi hiç kaydedilmez ve KillerScan kapanınca unutulur.
 
 Geçmiş ve onaylı cihazlar
 Her yer kendi tarama ve hız testi geçmişini tutar. Karşılaştırmalar, aynı ağda aynı hedefin önceki taramalarını kullanır. İlk tarama hangi cihazların bilindiğini belirler; sonraki taramalar tanınmayan cihazları işaretler. Cihaz onayı ayrı bir tercihtir.
@@ -815,6 +857,9 @@ Keep Alive
 Вбудований термінал
 Справжній термінал усередині застосунку, що працює на PowerShell 7 там, де він є, із запрошенням KillerShell і модулем KillerScan, який перетворює сканування на об'єкти, що їх можна фільтрувати й передавати конвеєром. Тут же відкриваються дії з пристроєм: ping у кольорі, SSH з обліковим записом, який ви задали для цього пристрою.
 
+Хто ввійшов у систему
+У Windows показує, хто ввійшов у систему на кожному ПК з Windows. Якщо ПК повідомляє це лише адміністратору, KillerScan просить увійти. Ці дані ніколи не зберігаються і забуваються після закриття KillerScan.
+
 Історія та схвалені пристрої
 Кожне місце зберігає власну історію сканувань і тестів швидкості. Порівняння використовують попередні сканування тієї самої цілі в тій самій мережі. Перше сканування визначає відомі пристрої; наступні позначають незнайомі. Схвалення пристрою є окремим вибором.
 
@@ -870,6 +915,9 @@ Xem tới mười sáu thiết bị cùng lúc, mỗi thiết bị dưới dạn
 
 Được tích hợp sẵn terminal
 Một terminal thực sự bên trong ứng dụng, chạy PowerShell 7 nếu có, với lời nhắc của KillerShell và một module KillerScan biến một lần quét thành các đối tượng mà bạn có thể lọc và truyền. Các hành động thiết bị mở ở đây: ping có màu, SSH với tài khoản bạn cung cấp cho thiết bị đó.
+
+Người đang đăng nhập
+Trên Windows, cho biết ai đang đăng nhập trên từng PC Windows. Nếu một PC chỉ cho quản trị viên biết, KillerScan sẽ yêu cầu đăng nhập. Thông tin này không bao giờ được lưu và bị quên đi khi đóng KillerScan.
 
 Lịch sử & thiết bị đã phê duyệt
 Mỗi địa điểm giữ Lịch sử quét và kiểm tra tốc độ riêng. Việc so sánh sử dụng những lần quét trước của cùng mục tiêu trên cùng mạng. Lần quét đầu xác định các thiết bị đã biết; các lần sau đánh dấu thiết bị lạ. Phê duyệt thiết bị là một lựa chọn riêng.
@@ -927,6 +975,9 @@ Keep Alive
 内置终端
 应用内置一个真正的终端，在有 PowerShell 7 的机器上就使用它，搭配 KillerShell 的提示符，以及一个会把扫描结果转换成可过滤、可通过管道传递的对象的 KillerScan 模块。设备操作也在这里打开：ping 以颜色显示，SSH 则使用你为该设备设置的账户。
 
+已登录的用户
+在 Windows 上显示每台 Windows 电脑上登录的是谁。如果电脑只告诉管理员，KillerScan 会要求登录，登录信息从不保存，关闭 KillerScan 后即清除。
+
 历史记录与已批准的设备
 每个地点各自保留扫描和速度测试的历史记录。比较使用同一网络中同一目标的先前扫描。首次扫描建立已知设备基线；后续扫描会标记不熟悉的设备。批准设备是另一项独立选择。
 
@@ -982,6 +1033,9 @@ Keep Alive
 
 內建終端機
 應用程式內建一個真正的終端機，在有 PowerShell 7 的機器上就使用它，搭配 KillerShell 的提示字元，以及會把掃描結果轉換成可篩選、可管線化物件的 KillerScan 模組。裝置動作也在這裡開啟：ping 以顏色顯示，SSH 則使用你為該裝置設定的帳號。
+
+已登入的使用者
+在 Windows 上顯示每台 Windows 電腦上登入的是誰。如果電腦只告訴系統管理員，KillerScan 會要求登入，登入資訊絕不儲存，關閉 KillerScan 後即清除。
 
 歷史記錄與已核准的裝置
 每個地點各自保有掃描和速度測試的歷史記錄。比較時會使用同一網路中同一目標的先前掃描。首次掃描建立已知裝置的基準；後續掃描會標示不熟悉的裝置。核准裝置是另一項獨立選擇。
@@ -1039,6 +1093,9 @@ Spremljaj do šestnajst naprav, vsako na kartici z grafom zakasnitve, izgubo pak
 Vgrajeni terminal
 Pravi terminal v programu s PowerShell 7, kadar je na voljo, pozivom KillerShell in modulom KillerScan, ki rezultate spremeni v objekte za filtriranje in cevovode. Dejanja naprav se odprejo tukaj: barvni ping in SSH z računom, ki si ga navedel za napravo.
 
+Prijavljeni uporabniki
+V sistemu Windows pokaže, kdo je prijavljen v vsakem računalniku z Windows. Če računalnik to pove le skrbniku, KillerScan zahteva prijavo. Ta se nikoli ne shrani in se ob zaprtju KillerScana pozabi.
+
 Zgodovina in odobrene naprave
 Vsak kraj ima svojo zgodovino pregledov in preizkusov hitrosti. Primerjave uporabljajo prejšnje preglede istega cilja v istem omrežju. Prvi pregled določi znane naprave; naslednji označijo neznane. Odobritev naprave je ločena izbira.
 
@@ -1094,6 +1151,9 @@ Supervisa hasta dieciséis dispositivos a la vez, cada uno en una tarjeta con un
 
 Terminal integrado
 Un terminal real dentro de la aplicación que ejecuta PowerShell 7 cuando está disponible, con el indicador de KillerShell y un módulo de KillerScan que convierte el escaneo en objetos que puedes filtrar y pasar por una canalización. Las acciones de los dispositivos se abren aquí: ping en color y SSH con la cuenta que indicaste para ese dispositivo.
+
+Usuarios conectados
+En Windows, muestra quién ha iniciado sesión en cada PC con Windows. Si un PC solo se lo dice a un administrador, KillerScan pide un inicio de sesión, que nunca se guarda y se olvida al cerrar KillerScan.
 
 Historial y dispositivos aprobados
 Cada lugar conserva su propio historial de escaneos y pruebas de velocidad. Las comparaciones usan escaneos anteriores del mismo destino en la misma red. El primer escaneo establece qué dispositivos son conocidos; los siguientes señalan los desconocidos. La aprobación de dispositivos es una decisión aparte.
@@ -1151,6 +1211,9 @@ Bevaka upp till sexton enheter samtidigt, var och en som ett kort med latensgraf
 Inbyggd terminal
 En riktig terminal i appen som kör PowerShell 7 där det finns, med KillerShells prompt och en KillerScan-modul som gör en skanning till objekt som du kan filtrera och skicka vidare i pipeline. Enhetsåtgärder öppnas här: ping i färg, SSH med det konto du angav för enheten.
 
+Inloggade användare
+I Windows visas vem som är inloggad på varje Windows-dator. Om en dator bara berättar det för en administratör ber KillerScan om en inloggning. Den sparas aldrig och glöms när KillerScan stängs.
+
 Historik och godkända enheter
 Varje plats har sin egen historik med skanningar och hastighetstest. Jämförelser använder tidigare skanningar av samma mål i samma nätverk. Den första skanningen avgör vilka enheter som är kända, och senare skanningar flaggar okända enheter. Att godkänna en enhet är ett separat val.
 
@@ -1206,6 +1269,9 @@ F8을 누르면 장치가 역할, 종류, 주소, 제조사별로 묶인 이동 
 
 내장 터미널
 앱 안에 진짜 터미널이 있어, PowerShell 7이 있으면 그것을 실행하며 KillerShell의 프롬프트와, 스캔 결과를 필터링하고 파이프로 넘길 수 있는 개체로 바꾸는 KillerScan 모듈을 함께 제공합니다. 장치 작업이 여기에서 열립니다. 색이 있는 ping, 그 장치에 지정한 계정으로 하는 SSH가 그렇습니다.
+
+로그인한 사용자
+Windows에서 각 Windows PC에 누가 로그인해 있는지 보여 줍니다. PC가 관리자에게만 알려 주면 KillerScan이 로그인을 요청합니다. 로그인 정보는 저장되지 않으며 KillerScan을 닫으면 지워집니다.
 
 기록과 승인된 장치
 장소마다 자체 스캔 및 속도 테스트 기록을 보관합니다. 비교에는 같은 네트워크에서 같은 대상을 스캔한 이전 결과를 사용합니다. 첫 스캔에서 알려진 장치가 정해지고, 이후 스캔에서는 낯선 장치를 표시합니다. 장치 승인은 별도로 선택합니다.
@@ -1263,6 +1329,9 @@ Keep Alive
 طرفية مدمجة
 طرفية حقيقية داخل التطبيق، تشغّل PowerShell 7 حيثما وُجد، مع موجّه KillerShell ووحدة KillerScan التي تحوّل الفحص إلى كائنات يمكنك تصفيتها وتمريرها عبر الأنابيب. تُفتح إجراءات الأجهزة هنا: Ping بالألوان، وSSH بالحساب الذي حددته لذلك الجهاز.
 
+المستخدمون المسجّلون
+على Windows، يعرض من سجّل الدخول على كل جهاز Windows. إذا كان الجهاز لا يخبر بذلك إلا المسؤول، يطلب KillerScan تسجيل دخول، وهو لا يُحفظ أبدًا ويُنسى عند إغلاق KillerScan.
+
 السجل والأجهزة المعتمدة
 يحتفظ كل مكان بسجله الخاص لعمليات الفحص واختبارات السرعة. تستخدم المقارنات عمليات فحص سابقة للهدف نفسه على الشبكة نفسها. يحدد الفحص الأول الأجهزة المعروفة، وتنبّه عمليات الفحص اللاحقة إلى الأجهزة غير المألوفة. اعتماد الجهاز خيار منفصل.
 
@@ -1318,6 +1387,9 @@ Keep Alive
 
 טרמינל מובנה
 טרמינל אמיתי בתוך היישום, שמריץ PowerShell 7 כשהוא קיים, עם ההנחיה של KillerShell ומודול KillerScan שהופך סריקה לאובייקטים שאפשר לסנן ולהעביר בצינור. פעולות על מכשירים נפתחות כאן: ping בצבע, SSH עם החשבון שהזנתם למכשיר.
+
+משתמשים מחוברים
+ב-Windows, מציג מי מחובר בכל מחשב Windows. אם מחשב מגלה זאת רק למנהל, KillerScan מבקש פרטי כניסה. הם לעולם לא נשמרים, ונשכחים כש-KillerScan נסגר.
 
 היסטוריה ומכשירים מאושרים
 כל מקום שומר היסטוריה משלו של סריקות ובדיקות מהירות. ההשוואות משתמשות בסריקות קודמות של אותו יעד באותה רשת. הסריקה הראשונה קובעת אילו מכשירים מוכרים; סריקות מאוחרות יותר מסמנות מכשירים לא מוכרים. אישור מכשיר הוא בחירה נפרדת.
@@ -1375,6 +1447,9 @@ Keep Alive
 ترمینال داخلی
 یک ترمینال واقعی درون برنامه، که در صورت وجود PowerShell 7 را اجرا می‌کند، با اعلان KillerShell و یک ماژول KillerScan که اسکن را به اشیایی تبدیل می‌کند که می‌توانید فیلتر کنید و به خط لوله بدهید. کنش‌های دستگاه اینجا باز می‌شوند: ping رنگی، SSH با حسابی که برای آن دستگاه داده‌اید.
 
+کاربران وارد شده
+در Windows نشان می‌دهد چه کسی در هر رایانهٔ Windows وارد شده است. اگر رایانه‌ای این را فقط به مدیر بگوید، KillerScan اطلاعات ورود می‌خواهد. این اطلاعات هرگز ذخیره نمی‌شود و با بستن KillerScan فراموش می‌شود.
+
 تاریخچه و دستگاه‌های تأییدشده
 هر مکان تاریخچه اسکن‌ها و آزمون‌های سرعت خودش را نگه می‌دارد. مقایسه‌ها از اسکن‌های قبلی همان هدف در همان شبکه استفاده می‌کنند. اولین اسکن مشخص می‌کند کدام دستگاه‌ها شناخته‌شده‌اند و اسکن‌های بعدی دستگاه‌های ناآشنا را علامت می‌زنند. تأیید دستگاه یک انتخاب جداگانه است.
 
@@ -1430,6 +1505,9 @@ Keep Alive
 
 بلٹ اِن ٹرمینل
 ایپ کے اندر ایک اصل ٹرمینل، جو PowerShell 7 موجود ہو تو اسی پر چلتا ہے، KillerShell کے پرامپٹ اور KillerScan ماڈیول کے ساتھ جو اسکین کو ایسی اشیا میں بدل دیتا ہے جنہیں آپ فلٹر اور پائپ کر سکتے ہیں۔ ڈیوائس کی کارروائیاں یہیں کھلتی ہیں: رنگین ping، اور SSH اس اکاؤنٹ کے ساتھ جو آپ نے اس ڈیوائس کے لیے دیا۔
+
+لاگ ان صارفین
+Windows پر دکھاتا ہے کہ ہر Windows پی سی پر کون لاگ ان ہے۔ جو پی سی یہ صرف منتظم کو بتاتے ہیں، ان کے لیے لاگ ان مانگا جاتا ہے۔ یہ کبھی محفوظ نہیں ہوتا اور KillerScan بند ہونے پر بھلا دیا جاتا ہے۔
 
 تاریخ اور منظور شدہ ڈیوائسز
 ہر ایک جگہ اسکینز اور اسپیڈ ٹیسٹ کی اپنی تاریخ رکھتی ہے۔ موازنے اسی نیٹ ورک پر اسی ہدف کے پچھلے اسکینز سے کیے جاتے ہیں۔ پہلا اسکین طے کرتا ہے کہ کون سی ڈیوائسز معلوم ہیں؛ بعد کے اسکین نامانوس ڈیوائسز کو نشان زد کرتے ہیں۔ ڈیوائس کی منظوری ایک الگ انتخاب ہے۔
@@ -1487,6 +1565,9 @@ Keep Alive
 बिल्ट-इन टर्मिनल
 ऐप के अंदर असली टर्मिनल, जो जहाँ उपलब्ध हो वहाँ PowerShell 7 चलाता है, KillerShell के प्रॉम्प्ट और एक KillerScan मॉड्यूल के साथ, जो स्कैन को ऐसे ऑब्जेक्ट में बदल देता है जिन्हें आप फ़िल्टर और पाइप कर सकते हैं। डिवाइस की क्रियाएँ यहीं खुलती हैं: रंगीन ping, और उस डिवाइस के लिए दिए गए खाते से SSH।
 
+लॉग इन उपयोगकर्ता
+Windows पर दिखाता है कि हर Windows PC पर कौन लॉग इन है। जो PC यह केवल व्यवस्थापक को बताते हैं, उनके लिए लॉगिन माँगा जाता है। इसे कभी सहेजा नहीं जाता और KillerScan बंद होने पर भुला दिया जाता है।
+
 इतिहास और स्वीकृत डिवाइस
 हर एक जगह स्कैन और स्पीड टेस्ट का अपना इतिहास रखती है। तुलना उसी नेटवर्क पर उसी लक्ष्य के पिछले स्कैन से होती है। पहला स्कैन तय करता है कि कौन-से डिवाइस जाने-पहचाने हैं; बाद के स्कैन अनजान डिवाइस को चिह्नित करते हैं। डिवाइस को स्वीकृत करना अलग चुनाव है।
 
@@ -1542,6 +1623,9 @@ Pantau hingga enam belas perangkat sekaligus, masing-masing sebagai kartu dengan
 
 Terminal bawaan
 Terminal sungguhan di dalam aplikasi, menjalankan PowerShell 7 jika tersedia, dengan prompt KillerShell dan modul KillerScan yang mengubah pemindaian menjadi objek yang dapat Anda filter dan pipa. Tindakan perangkat terbuka di sini: ping berwarna, SSH dengan akun yang Anda berikan untuk perangkat itu.
+
+Pengguna yang masuk
+Di Windows, menampilkan siapa yang masuk di setiap PC Windows. Jika sebuah PC hanya memberi tahu administrator, KillerScan akan meminta login. Login itu tidak pernah disimpan dan dilupakan saat KillerScan ditutup.
 
 Riwayat & perangkat yang disetujui
 Setiap Tempat menyimpan Riwayat pemindaian dan tes kecepatannya sendiri. Perbandingan memakai pemindaian sebelumnya dari target yang sama di jaringan yang sama. Pemindaian pertama menentukan perangkat mana yang dikenal; pemindaian berikutnya menandai perangkat yang tidak dikenal. Persetujuan perangkat adalah pilihan terpisah.
@@ -1599,6 +1683,9 @@ Bewaak tot zestien apparaten tegelijk, elk op een eigen kaart met een latentiegr
 Ingebouwde terminal
 Een echte terminal in de app, die PowerShell 7 draait waar dat aanwezig is, met de prompt van KillerShell en een KillerScan-module die van een scan objecten maakt die je kunt filteren en doorsluizen. Acties voor apparaten openen hier: ping in kleur, SSH met het account dat je voor dat apparaat hebt opgegeven.
 
+Aangemelde gebruikers
+Op Windows zie je wie er op elke Windows-pc is aangemeld. Vertelt een pc dat alleen aan een beheerder, dan vraagt KillerScan om een aanmelding. Die wordt nooit opgeslagen en wordt vergeten als KillerScan sluit.
+
 Geschiedenis & goedgekeurde apparaten
 Elke plek houdt een eigen geschiedenis van scans en snelheidstests bij. Er wordt vergeleken met eerdere scans van hetzelfde doel op hetzelfde netwerk. De eerste scan legt vast welke apparaten bekend zijn; latere scans melden onbekende apparaten. Een apparaat goedkeuren is een aparte keuze.
 
@@ -1654,6 +1741,9 @@ Keep Alive
 
 เทอร์มินัลในตัว
 เทอร์มินัลจริงภายในแอป ใช้ PowerShell 7 หากเครื่องมีอยู่ พร้อมพรอมต์ของ KillerShell และโมดูล KillerScan ที่เปลี่ยนผลสแกนเป็นออบเจกต์ให้กรองและไปป์ต่อได้ คำสั่งกับอุปกรณ์จะเปิดที่นี่ เช่น ping แบบมีสี และ SSH ด้วยบัญชีที่ระบุไว้สำหรับอุปกรณ์นั้น
+
+ผู้ใช้ที่เข้าสู่ระบบ
+บน Windows จะแสดงว่าใครเข้าสู่ระบบอยู่ในพีซี Windows แต่ละเครื่อง ถ้าพีซีบอกเฉพาะผู้ดูแลระบบ KillerScan จะขอข้อมูลเข้าสู่ระบบ ซึ่งไม่ถูกบันทึกเลย และจะถูกลืมเมื่อปิด KillerScan
 
 ประวัติและอุปกรณ์ที่อนุมัติ
 แต่ละสถานที่เก็บประวัติการสแกนและการทดสอบความเร็วของตัวเอง การเปรียบเทียบใช้การสแกนก่อนหน้าของเป้าหมายเดียวกันบนเครือข่ายเดียวกัน การสแกนครั้งแรกกำหนดว่าอุปกรณ์ใดเป็นที่รู้จัก การสแกนครั้งต่อไปจะแจ้งอุปกรณ์ที่ไม่คุ้นเคย ส่วนการอนุมัติอุปกรณ์เป็นอีกขั้นตอนที่เลือกทำเอง
