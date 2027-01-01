@@ -22,7 +22,7 @@ using System.Windows.Automation.Peers;
 namespace KillerFamily.Controls
 {
     /// <summary>What a part of the artwork is filled with. Paper is the border's fade over the part's own height.</summary>
-    internal enum KillerWordmarkInk { Black, Gray, Red, Stroke, Paper }
+    internal enum KillerWordmarkInk { Black, Gray, Red, Stroke, Paper, Name }
 
     /// <summary>A part of the icon, or of the words with the stroke behind them. StartY and EndY are where a Paper part's fade begins and ends.</summary>
     internal sealed class KillerWordmarkPart
@@ -59,8 +59,11 @@ namespace KillerFamily.Controls
     /// pixel, and all paths share one set of coordinates. The parts come from back to front.</summary>
     internal sealed class KillerWordmark
     {
-        internal KillerWordmark(double baseline, double middle, KillerWordmarkPart[] parts, KillerWordmarkBorder whole, KillerWordmarkBorder icon, KillerWordmarkBorder words) =>
-            (Baseline, Middle, Parts, Whole, Icon, Words) = (baseline, middle, parts, whole, icon, words);
+        internal KillerWordmark(double baseline, double middle, KillerWordmarkPart[] parts, KillerWordmarkBorder whole, KillerWordmarkBorder icon, KillerWordmarkBorder words, KillerWordmarkPart[]? pale = null) =>
+            (Baseline, Middle, Parts, Whole, Icon, Words, Pale) = (baseline, middle, parts, whole, icon, words, pale);
+        /// <summary>The words where the theme has the app's name in a light color, in place of the black ones: the name's edge in the stroke's
+        /// color, "Killer" and the name. They lie on the stroke in <see cref="Parts"/>. Null when there are none.</summary>
+        internal KillerWordmarkPart[]? Pale { get; }
         internal double Baseline { get; }
         internal double Middle { get; }
         internal KillerWordmarkPart[] Parts { get; }
@@ -80,7 +83,7 @@ namespace KillerScan.Controls
     /// The app's icon and name in one piece on a shared border, for title bars, captions and the About card. An app gives it the artwork
     /// at startup, beside DialogChrome.IconUri: <c>AppMark.Art = WordmarkArt.Own;</c>
     /// <para>What it contains, such as a file's name, stands 8 after the border with its first text on the line "Killer" stands on.</para>
-    /// <para>The stroke has the accent's color (HeadingMarkerBrush). In a window from right to left the piece is on the other side and not
+    /// <para>The stroke has the accent's color (HeadingMarkerBrush), and the name on it is black unless the theme says WordmarkNameBrush. In a window from right to left the piece is on the other side and not
     /// mirrored. A Windows contrast theme has no piece, and neither has an app without artwork. 98SE has it everywhere but in the blue
     /// title bar of a window or a dialog, which is what TitleBarSize.Grow has been called for or what says <see cref="Caption"/>. What they
     /// show instead is a child marked <c>AppMark.Plain="True"</c>, which has the whole place to itself and is hidden while there is a piece.</para>
@@ -119,6 +122,7 @@ namespace KillerScan.Controls
 
         private static readonly DependencyProperty PaperProperty = DependencyProperty.Register("Paper", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty StrokeProperty = DependencyProperty.Register("Stroke", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty NameInkProperty = DependencyProperty.Register("NameInk", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
         private static readonly DependencyProperty InkProperty = DependencyProperty.Register("Ink", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
 
         /// <summary>Marks what stands here while there is no piece.</summary>
@@ -148,6 +152,7 @@ namespace KillerScan.Controls
             this.SetResourceReference(CaptionLightProperty, "CaptionLightBrush");
             this.SetResourceReference(PaperProperty, "CutPaper");
             this.SetResourceReference(StrokeProperty, "HeadingMarkerBrush");
+            this.SetResourceReference(NameInkProperty, "WordmarkNameBrush");
             this.SetResourceReference(InkProperty, "TextBrush");
         }
 
@@ -382,7 +387,9 @@ namespace KillerScan.Controls
                 dc.DrawImage(ShadowFor(art, _mark.Shows, light ? ShadowOnLight : ShadowOnDark),
 new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
                 dc.DrawGeometry(Fade(border.StartY, border.EndY, border.First, border.Last), null, Shape(border.Path));
-                foreach (var part in art.Parts)
+                var name = _mark.GetValue(NameInkProperty) as SolidColorBrush;
+                // The light letters bring only an edge of their own, so the brush stroke behind them is everybody's.
+                foreach (var part in name is not null && art.Pale is { } pale ? art.Parts.Where(p => p.Icon || p.Ink != KillerWordmarkInk.Black).Concat(pale) : art.Parts)
                 {
                     if (_mark.Shows == AppMarkPart.Icon && !part.Icon || _mark.Shows == AppMarkPart.Words && part.Icon) continue;
                     Brush fill = part.Ink switch
@@ -391,6 +398,7 @@ new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Wid
                         KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY),
                         KillerWordmarkInk.Gray => new SolidColorBrush(Gray),
                         KillerWordmarkInk.Red => new SolidColorBrush(Red),
+                        KillerWordmarkInk.Name when name is not null => name,
                         _ => new SolidColorBrush(Black),
                     };
                     dc.DrawGeometry(fill, null, Shape(part.Path));

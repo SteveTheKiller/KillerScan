@@ -17,7 +17,7 @@ namespace KillerScan.Services
     /// --accent, which is the same layer math TrashPolkaRaster uses in the app (Rest/(1 - M) under M tinted in the accent),
     /// so the report shows the app's piece in whatever accent it has. Built once per process at a fixed size on its own
     /// STA thread, so the command line can build it too; a failed build leaves the report without the ink.
-    /// Exposure's film is one JPEG on the theme's own background: it has a single fixed accent, so nothing in it is recolored.
+    /// Exposure's film is one JPEG on the theme's own background: a report has it in rust, the theme's first color, so nothing in it is recolored.
     /// </summary>
     internal static class ReportWallpaper
     {
@@ -111,7 +111,7 @@ namespace KillerScan.Services
                 dc.DrawRectangle(new SolidColorBrush((Color)ColorConverter.ConvertFromString(ReportExport.FilmBackground)), null, new Rect(size));
                 // The picture is drawn for the app's scale, as the app shows it.
                 dc.PushTransform(new ScaleTransform(TrashPolkaInk.Scale, TrashPolkaInk.Scale));
-                dc.DrawDrawing(TrashPolkaInk.DrawFrozen(Colors.Black, new Size(Math.Ceiling(Width / TrashPolkaInk.Scale), Math.Ceiling(Height / TrashPolkaInk.Scale)), FilmInk.WindowSeed));
+                dc.DrawDrawing(TrashPolkaInk.DrawFrozen((Color)ColorConverter.ConvertFromString(ReportExport.FilmFill), new Size(Math.Ceiling(Width / TrashPolkaInk.Scale), Math.Ceiling(Height / TrashPolkaInk.Scale)), FilmInk.WindowSeed));
                 dc.Pop();
             }
             var target = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);

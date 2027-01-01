@@ -402,7 +402,7 @@ namespace KillerFamily.Theming
                 Point[] corners = KillerScan.Controls.CutTab.Room(_tab);
                 double wide = ((corners[1] - corners[0]).Length + (corners[2] - corners[3]).Length) / 2, high = ((corners[3] - corners[0]).Length + (corners[2] - corners[1]).Length) / 2;
                 if (wide < 28 || high < 6) return;
-                Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, Words) : MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+                Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, Words, tab: true) : MarkerStroke.InTab(wide, high, Words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
                 return;
             }
             if (ActualWidth < 24) return;

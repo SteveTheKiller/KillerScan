@@ -366,7 +366,7 @@ public sealed class MarkerBack : Avalonia.Controls.Control
             double Far(int a, int b) => Avalonia.Point.Distance(corners[a], corners[b]);
             double wide = (Far(0, 1) + Far(3, 2)) / 2, high = (Far(0, 3) + Far(1, 2)) / 2;
             if (wide < 28 || high < 6) return;
-            Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, words) : MarkerStroke.InTab(wide, high, words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
+            Draw(context, ink, Marker.ThemeHasPencil(this) ? MarkerStroke.Ring(wide, high, words, tab: true) : MarkerStroke.InTab(wide, high, words), (x, y) => KillerScan.Controls.CutTab.Into(corners, wide, high, x, y));
             return;
         }
         if (Bounds.Width < 24) return;

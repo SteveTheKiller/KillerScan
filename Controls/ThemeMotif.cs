@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using KillerScan.Services;
 
 namespace KillerScan.Controls
@@ -50,7 +51,7 @@ namespace KillerScan.Controls
         // Everything a painted brush depends on. The window size is not in it under Trash Polka: the pinned piece never reads it,
         // so a pane whose own place is unchanged keeps its brush through a window resize. Exposure's light follows the window, so
         // there it has the size.
-        private readonly record struct PaintKey(MotifPart Part, int Seed, Color Accent, Color Base, Rect Pane, Size Local, double Opacity, Drawing Piece, Size Lit);
+        private readonly record struct PaintKey(MotifPart Part, int Seed, Color Accent, Color Base, Rect Pane, Size Local, double Opacity, Drawing Piece, Size Lit, FilmCalm? Calm = null, double Damage = 0);
 
         /// <summary>
         /// Inherited: set on the second document pane in split view. Its <c>Window</c> parts (the card and its active
@@ -384,6 +385,46 @@ namespace KillerScan.Controls
                 else { Sliding.Remove(element); (moved ??= []).Add(cover); }
             }
             if (moved is not null) foreach (var cover in moved) cover();
+            LookAgain();
+        }
+
+        // ---- Where Exposure's film is dark -------------------------------------------------------------------------------
+
+        private sealed class CalmPlace { internal FilmCalm? Calm; internal Size Size; }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<FrameworkElement, CalmPlace> Calms = new();
+        private static System.Windows.Threading.DispatcherTimer? _looking;
+
+        // The dark stretches of a window or a footer. A new size moves the controls at the right, so that looks at once.
+        private static FilmCalm? CalmOf(FrameworkElement root, bool footer, bool look = false)
+        {
+            var place = Calms.GetOrCreateValue(root);
+            if (place.Calm is null || look || place.Size != root.RenderSize)
+                (place.Calm, place.Size) = (FilmCalm.In(root, footer, place.Calm), root.RenderSize);
+            return place.Calm;
+        }
+
+        // A button that came, or a text that got longer. Layouts come in bursts, so they are looked at once the burst is over.
+        private static void LookAgain()
+        {
+            if (_looking is { IsEnabled: true } || !Pinned.Any(e => e.GetValue(PaintedProperty) is PaintKey { Calm: not null })) return;
+            if (_looking is null)
+            {
+                _looking = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(120) };
+                _looking.Tick += (_, _) =>
+                {
+                    _looking!.Stop();
+                    var seen = new Dictionary<FrameworkElement, bool>();
+                    foreach (var element in Pinned.ToArray())
+                    {
+                        if (!element.IsVisible || element.GetValue(PaintedProperty) is not PaintKey { Calm: { } shown } painted) continue;
+                        bool footer = painted.Seed == FilmInk.EdgeSeed;
+                        if ((footer ? element : Window.GetWindow(element)?.Content as FrameworkElement) is not { } root) continue;
+                        if (!seen.ContainsKey(root)) { seen[root] = true; CalmOf(root, footer, look: true); }
+                        if (!ReferenceEquals(CalmOf(root, footer), shown)) Paint(element);
+                    }
+                };
+            }
+            _looking.Start();
         }
 
         /// <summary>Where the element is now, and the repaint for that place, when its picture belongs to another one.</summary>
@@ -397,7 +438,7 @@ namespace KillerScan.Controls
             bool lit = painted.Lit != default && painted.Lit != window;
             // A new size comes through SizeChanged.
             if (pane == painted.Pane && !lit || pane.Size != painted.Pane.Size || element.RenderSize != painted.Local) return null;
-            return (pane, () => Cover(element, painted with { Pane = pane, Lit = lit ? window : painted.Lit }, window, unflip));
+            return (pane, () => Cover(element, painted with { Pane = pane, Lit = lit ? window : painted.Lit, Calm = lit && painted.Calm is not null ? CalmOf(root, false) : painted.Calm }, window, unflip));
         }
 
         // Surfaces caught partway through a slide, with the place each was last seen in and for how many frames. An
@@ -812,7 +853,7 @@ namespace KillerScan.Controls
             if (part == MotifPart.None || element.TryFindResource("ThemeMotif") is not true || film && IsButtonFace(element)
                 || KillerFamily.Accessibility.HighContrastResources.GetIsActive(element) || SystemParameters.HighContrast
                 || element.TryFindResource(GetMotifBrush(element) ?? GetBaseBrush(element)) is not SolidColorBrush baseBrush
-                || element.TryFindResource("PrimaryBrush") is not SolidColorBrush accent
+                || element.TryFindResource(film ? "PrimaryFillBaseBrush" : "PrimaryBrush") is not SolidColorBrush accent   // the film is tinted with the dark one
                 || element.ActualWidth <= 0 || element.ActualHeight <= 0)
             {
                 Restore(element);
@@ -822,6 +863,7 @@ namespace KillerScan.Controls
             Rect pane;
             Size window;
             Transform? unflip = null;
+            FilmCalm? calm = null;
             // Popups float free of the window, so they draw from their own corner; everything else is pinned to it.
             // A pane surface inside a popup (a gray swatch in a flyout) has the window as its owner but is not under the
             // window's root, so it has no place there and draws from its own corner too; pinning it threw.
@@ -830,13 +872,17 @@ namespace KillerScan.Controls
             {
                 pane = new Rect(0, 0, element.ActualWidth, element.ActualHeight);
                 window = pane.Size;
+                if (edge) calm = CalmOf(element, true);
             }
             else
             {
                 if (host is not { Content: FrameworkElement root }) return;
                 (pane, unflip) = MotifPlacement.PlaceInWindow(element, root);
                 window = new Size(root.ActualWidth, root.ActualHeight);
+                if (film) calm = CalmOf(root, false);
             }
+            // A dialog, a menu and a card lie on top of a window, and the damage there shows through to only a little of it.
+            double damage = !film ? 0 : part == MotifPart.Popup && !edge || GetBaseBrush(element) is "OverlayWindowBrush" || host?.Owner is not null ? FilmInk.OnTop : 1;
 
             double opacity = part switch
             {
@@ -896,20 +942,31 @@ namespace KillerScan.Controls
             }
             // The element's own size is in the stamp too: under a new app size an element that fills its window keeps the
             // same place in root units but not in its own, and its old brush would stay at the old scale.
-            var stamp = new PaintKey(part, seed, accent.Color, baseBrush.Color, pane, element.RenderSize, opacity, piece, film ? window : default);
+            var stamp = new PaintKey(part, seed, accent.Color, baseBrush.Color, pane, element.RenderSize, opacity, piece, film ? window : default, calm, damage);
             WatchMoves(element);
             if (element.GetValue(PaintedProperty) is PaintKey painted && painted == stamp) return;
             Cover(element, stamp, window, unflip);
         }
 
         // The last few, because every surface of a window shares its light.
-        private static readonly List<((int Seed, Size Window, double Opacity) For, Drawing Light)> Lights = [];
+        private static readonly List<((int Seed, Size Window, Color Ground, FilmCalm? Calm, double Damage) For, Drawing Light)> Lights = [];
 
-        /// <summary>The light on Exposure's film for a window of this size, in the window's units: the burn, the darkness toward the
-        /// corners and the fading ends of the film. A menu and a card have the corners alone, and the footer only its ends.</summary>
-        private static Drawing FilmLight(int seed, Size window, double opacity)
+        // The damage, each picture once.
+        private static readonly Dictionary<FilmInk.Picture, BitmapSource> Damages = [];
+
+        private static BitmapSource Shown(FilmInk.Picture picture)
         {
-            var key = (seed, window, opacity);
+            if (Damages.TryGetValue(picture, out var made)) return made;
+            var drawn = BitmapSource.Create(picture.Wide, picture.High, 96, 96, PixelFormats.Pbgra32, null, picture.Pixels, picture.Wide * 4);
+            drawn.Freeze();
+            return Damages[picture] = drawn;
+        }
+
+        /// <summary>The light on Exposure's film for a window of this size, in the window's units: the darkness toward the corners, the
+        /// fading ends of the film, the dark behind what is read and clicked, and over all of it the leaks, the crack and the fungus.</summary>
+        private static Drawing FilmLight(int seed, Size window, Color ground, FilmCalm? calm, double damage)
+        {
+            var key = (seed, window, ground, calm, damage);
             foreach (var (made, light) in Lights) if (made == key) return light;
             static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
             static GradientStopCollection Stops((double At, double Alpha)[] steps) => new(steps.Select(s => new GradientStop(Dark(s.Alpha), s.At)));
@@ -922,23 +979,28 @@ namespace KillerScan.Controls
             {
                 double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
                 var below = new Rect(0, top, wide, high - top);
-                if (seed == FilmInk.WindowSeed)
-                {
-                    double burn = FilmInk.BurnWide(wide);
-                    var glow = new RadialGradientBrush(new GradientStopCollection(FilmInk.Burn.Select(s => new GradientStop(Color.FromArgb((byte)Math.Round(s.Alpha * 255), s.Color.R, s.Color.G, s.Color.B), s.At))))
-                    {
-                        MappingMode = BrushMappingMode.Absolute, Center = new Point(0, high * FilmInk.BurnY), GradientOrigin = new Point(0, high * FilmInk.BurnY),
-                        RadiusX = burn, RadiusY = high * FilmInk.BurnTall, Opacity = opacity,
-                    };
-                    all.Children.Add(Over(glow, new Rect(0, top, burn, high - top)));
-                    all.Children.Add(Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top)));
-                }
+                if (seed == FilmInk.WindowSeed) all.Children.Add(Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top)));
                 var middle = new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY);
                 all.Children.Add(Over(new RadialGradientBrush(Stops(FilmInk.Vignette))
                 {
                     MappingMode = BrushMappingMode.Absolute, Center = middle, GradientOrigin = middle, RadiusX = wide * FilmInk.ReachX, RadiusY = high * FilmInk.ReachY,
                 }, below));
             }
+            if (calm is not null)
+                foreach (var (behind, left, right) in calm.Stretches)
+                {
+                    LinearGradientBrush Sink(double from, double to) => new(new GradientStopCollection(FilmCalm.Steps.Select(s => new GradientStop(Color.FromArgb((byte)Math.Round(s.Alpha * 255), ground.R, ground.G, ground.B), s.At))), new Point(from, 0), new Point(to, 0));
+                    if (behind.Width > 0) all.Children.Add(Over(new SolidColorBrush(Color.FromArgb((byte)Math.Round(FilmCalm.Dark * 255), ground.R, ground.G, ground.B)), behind));
+                    if (left > 0) all.Children.Add(Over(Sink(0, 1), new Rect(behind.Left - left, behind.Top, left, behind.Height)));
+                    if (right > 0) all.Children.Add(Over(Sink(1, 0), new Rect(behind.Right, behind.Top, right, behind.Height)));
+                }
+            var broken = new DrawingGroup { Opacity = damage, ClipGeometry = new RectangleGeometry(new Rect(window)) };
+            foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high))
+            {
+                var shown = new ImageDrawing(Shown(part.Picture), new Rect(part.X, part.Y, part.Wide, part.High));
+                broken.Children.Add(part.Strength == 1 ? shown : new DrawingGroup { Opacity = part.Strength, Children = { shown } });
+            }
+            all.Children.Add(broken);
             all.Freeze();
             if (Lights.Count > 11) Lights.RemoveAt(0);
             Lights.Add((key, all));
@@ -956,7 +1018,7 @@ namespace KillerScan.Controls
             var local = Math.Abs(units - 1) < 1e-9 ? pane
                 : new Rect(pane.X / units, pane.Y / units, element.ActualWidth, element.ActualHeight);
             var brush = TrashPolkaMotif.Compose(stamp.Base, stamp.Piece, local, window, scale: TrashPolkaInk.Scale / units, opacity: stamp.Opacity,
-                light: FilmInk.Has(stamp.Seed) ? FilmLight(stamp.Seed, window, stamp.Opacity) : null, units: units);
+                light: FilmInk.Has(stamp.Seed) ? FilmLight(stamp.Seed, window, stamp.Base, stamp.Calm, stamp.Damage) : null, units: units);
             if (unflip is not null)
             {
                 if (brush.IsFrozen) brush = brush.Clone();

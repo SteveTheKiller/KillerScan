@@ -42,6 +42,8 @@ namespace KillerScan.Controls
             internal int Width { get; }
             internal int Height { get; }
             internal double Dpi { get; }
+            /// <summary>Exposure's film: no mark is in the accent, and all of them take its hue (FilmInk.Tints).</summary>
+            internal bool Film { get; set; }
         }
 
         /// <summary>One set of layers: a piece at one screen size and device scale.</summary>
@@ -248,7 +250,7 @@ namespace KillerScan.Controls
                 && MotifDiskCache.TryRead(CacheVersion, key, "coverage", w, h, 1) is { } cachedCoverage)
             {
                 CacheHits++;
-                return Pack(cachedInk, cachedCoverage, w, h, dpi);
+                return Pack(cachedInk, cachedCoverage, w, h, dpi, FilmInk.Has(seed));
             }
             // One render target serves both accents. The black render is copied out whole and becomes the ink in place;
             // the white render is read back one row at a time.
@@ -291,11 +293,11 @@ namespace KillerScan.Controls
                     MotifDiskCache.Write(CacheVersion, key, "ink", ink, w, h, 4);
                     MotifDiskCache.Write(CacheVersion, key, "coverage", coverage, w, h, 1);
                 };
-            return Pack(ink, coverage, w, h, dpi);
+            return Pack(ink, coverage, w, h, dpi, FilmInk.Has(seed));
         }
 
         // The ink as runs of non-transparent pixels, each run inside one row.
-        private static Layers Pack(byte[] ink, byte[] coverage, int w, int h, double dpi)
+        private static Layers Pack(byte[] ink, byte[] coverage, int w, int h, double dpi, bool film)
         {
             // net48 has no MemoryMarshal: one packed copy of the pixels, read the same little-endian way.
             var pixels = new uint[w * h];
@@ -334,7 +336,7 @@ namespace KillerScan.Controls
                     }
                 }
             }
-            return new Layers(runs, values, coverage, w, h, dpi);
+            return new Layers(runs, values, coverage, w, h, dpi) { Film = film };
         }
 
         private static void Render(RenderTargetBitmap target, Color accent, int seed, Size size, double zoom)
@@ -343,7 +345,8 @@ namespace KillerScan.Controls
             using (var dc = visual.RenderOpen())
             {
                 dc.PushTransform(new ScaleTransform(zoom, zoom));
-                dc.DrawDrawing(TrashPolkaInk.DrawFrozen(accent, size, seed));
+                // The film is kept in its own colors, and Tint gives it the accent's.
+                dc.DrawDrawing(FilmInk.Has(seed) ? FilmInk.Draw(size, seed) : TrashPolkaInk.DrawFrozen(accent, size, seed));
                 dc.Pop();
             }
             target.Render(visual);
@@ -359,6 +362,8 @@ namespace KillerScan.Controls
             var runs = layers.Runs;
             var values = layers.InkValues;
             int r = 0, v = 0;
+            uint[]? film = layers.Film ? FilmInk.Tints(accent) : null;
+            uint last = 0, became = 0;   // neighbors are mostly alike
             for (int y = 0; y < layers.Height; y++)
             {
                 Array.Clear(rowPixels, 0, w);
@@ -370,8 +375,14 @@ namespace KillerScan.Controls
                     v += count;
                     r += 2;
                 }
+                if (film is not null)
+                    for (int x = 0; x < w; x++)
+                    {
+                        if (rowPixels[x] != last) became = FilmInk.Tint(last = rowPixels[x], film);
+                        rowPixels[x] = became;
+                    }
                 Buffer.BlockCopy(rowPixels, 0, row, 0, w * 4);
-                for (int x = 0, j = 0, i = rowStart; x < w; x++, j += 4, i++)
+                for (int x = 0, j = 0, i = rowStart; film is null && x < w; x++, j += 4, i++)
                 {
                     int m = layers.Coverage[i];
                     if (m == 0) continue;

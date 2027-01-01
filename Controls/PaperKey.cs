@@ -201,7 +201,9 @@ namespace KillerScan.Controls
             Color color = Ink(at, ink);
             words.Margin = room;
             words.VerticalAlignment = VerticalAlignment.Center;
-            words.Foreground = Solid(Letters(color));
+            // A ring leaves them on the card itself.
+            if (Marker.ThemeHasPencil(at)) words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            else words.Foreground = Solid(Letters(color));
             // In a frame of its own the stroke is as wide as the frame, and not as what comes after it.
             var stroke = new Border { IsHitTestVisible = false, Child = new MarkerBack { Words = words.Text, Ink = Solid(color) } };
             return new Grid { Children = { stroke, words } };

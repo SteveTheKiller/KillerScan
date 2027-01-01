@@ -32,27 +32,44 @@ namespace KillerScan.Services
             using var stream = typeof(ReportExport).Assembly.GetManifestResourceStream("KillerScan.ReportLogo.svg");
             if (stream == null) return string.Empty;
             using var reader = new System.IO.StreamReader(stream);
-            return reader.ReadToEnd().Trim();
+            // "Scan" becomes a path of its own, so a theme can have it in a light color (--lg2) with an edge in the stroke's.
+            return System.Text.RegularExpressions.Regex.Replace(reader.ReadToEnd().Trim(), "<path fill=\"#080808\" d=\"([^\"]*)\"/>", letters =>
+            {
+                var killer = new StringBuilder();
+                var scan = new StringBuilder();
+                foreach (System.Text.RegularExpressions.Match shape in System.Text.RegularExpressions.Regex.Matches(letters.Groups[1].Value, @"M\s*([\d.]+)[^M]*"))
+                    (double.Parse(shape.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) < ScanBegins ? killer : scan).Append(shape.Value);
+                return "<path fill=\"#080808\" d=\"" + killer + "\"/>\n<path id=\"name\" style=\"fill:var(--lg2,#080808);stroke:var(--lg0);stroke-width:var(--lg3,0);paint-order:stroke\" d=\"" + scan + "\"/>";
+            });
         });
 
-        // Exposure has no artwork of its own among the website's: its stroke is the theme's accent, and its shadow a dark theme's.
+        // Between the last letter of "Killer" and the first of "Scan" in Resources/report-logo.svg.
+        private const double ScanBegins = 4810;
+
+        // Exposure has no artwork of its own among the website's: its stroke is the theme's dark rust with the
+        // app's name in white on it (HeadingMarkerBrush, WordmarkNameBrush), and its shadow a dark theme's.
         private static string LogoTable() => "{" + string.Join(",", ReportLogoColors.Variants.Select(v =>
-            "'" + v.Key + "':[" + string.Join(",", v.Value.Select(c => "'" + c + "'")) + "]").Append("'exposure':['#f0641e','0.75']")) + "}";
+            "'" + v.Key + "':[" + string.Join(",", v.Value.Select(c => "'" + c + "'")) + "]").Append("'exposure':['#8a2d0b','0.75']")) + "}";
 
-        /// <summary>Exposure's background, which its film lies on (Themes/Exposure.xaml).</summary>
-        internal const string FilmBackground = "#110e0c";
+        /// <summary>Exposure's background in rust, which its film lies on, and the dark fill that colors the film (Themes/Exposure.xaml).</summary>
+        internal const string FilmBackground = "#150d0a", FilmFill = "#662108";
 
-        // The light on the film (Controls/FilmInk.cs) as CSS: darker toward the corners, with a burn at the left.
+        // The light on the film (Controls/FilmInk.cs) as CSS: a sharp leak down the right edge that is white at the edge itself, a
+        // glow in the lower left corner, a weak one over it along the left edge, and the page darker toward its corners.
         private static string FilmLight()
         {
             static string Number(double value) => value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
             string corners = string.Join(",", KillerScan.Controls.FilmInk.Vignette.Where((_, i) => i % 3 == 0)
                 .Select(s => "rgba(0,0,0," + Number(s.Alpha) + ") " + Number(s.At * 100) + "%"));
-            string burn = string.Join(",", KillerScan.Controls.FilmInk.Burn
-                .Select(s => $"rgba({s.Color.R},{s.Color.G},{s.Color.B},{Number(s.Alpha)}) {Number(s.At * 100)}%"));
-            return "radial-gradient(ellipse " + Number(KillerScan.Controls.FilmInk.ReachX * 100) + "% " + Number(KillerScan.Controls.FilmInk.ReachY * 100) + "% at "
-                + Number(KillerScan.Controls.FilmInk.CenterX * 100) + "% " + Number(KillerScan.Controls.FilmInk.CenterY * 100) + "%," + corners + "),"
-                + "radial-gradient(ellipse min(215px,30vw) " + Number(KillerScan.Controls.FilmInk.BurnTall * 100) + "% at 0 " + Number(KillerScan.Controls.FilmInk.BurnY * 100) + "%," + burn + ")";
+            const string heat = "#fff 0,#fffae4 5%,rgba(255,222,130,.92) 13%,rgba(255,140,30,.74) 25%,rgba(196,54,6,.48) 44%,rgba(70,10,2,.26) 70%,transparent";
+            return "linear-gradient(to left,#fff 0,#fffae4 1px,rgba(255,222,130,.85) 2.5px,rgba(255,140,30,.6) 5px,rgba(196,54,6,.34) 8px,transparent 13px),"
+                + "radial-gradient(ellipse min(34px,3vw) 30% at 100% 31%," + heat + "),"
+                + "radial-gradient(ellipse min(27px,2.4vw) 26% at 100% 62%," + heat + "),"
+                + "radial-gradient(ellipse min(90px,8vw) 52% at 100% 46%,rgba(196,54,6,.26),rgba(92,18,4,.16) 50%,transparent),"
+                + "radial-gradient(ellipse min(480px,44vw) 380px at 0 97%,rgba(206,62,8,.3),rgba(92,18,4,.24) 40%,rgba(46,9,2,.12) 70%,transparent),"
+                + "radial-gradient(ellipse min(260px,30vw) 34% at 0 58%,rgba(92,18,4,.3),transparent),"
+                + "radial-gradient(ellipse " + Number(KillerScan.Controls.FilmInk.ReachX * 100) + "% " + Number(KillerScan.Controls.FilmInk.ReachY * 100) + "% at "
+                + Number(KillerScan.Controls.FilmInk.CenterX * 100) + "% " + Number(KillerScan.Controls.FilmInk.CenterY * 100) + "%," + corners + ")";
         }
 
         /// <summary>Comma-separated devices, IP-ordered, every field quoted.</summary>
@@ -242,6 +259,7 @@ namespace KillerScan.Services
                 sb.AppendLine("html.theme-trashpolka tbody tr:nth-child(even) td{background:rgba(255,255,255,.094)}html.theme-trashpolka tbody tr:hover td{background:var(--hover)}");
                 sb.AppendLine("@media print,(forced-colors:active){html.theme-trashpolka body::before,html.theme-trashpolka body::after,html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{display:none}}");
             }
+            sb.AppendLine("html.theme-exposure .logo{--lg2:#f6ead6;--lg3:150}");
             // Exposure's film behind the page with the app's light on it, and fainter in the table, as on the app's screens.
             if (ReportWallpaper.GetFilm() is { } film)
             {
@@ -341,7 +359,7 @@ namespace KillerScan.Services
                 $"['delirium','{Ljs("Str_Theme_Delirium", "Delirium")}','#3e3c50']",
                 $"['mourning','{Ljs("Str_Theme_Mourning", "Mourning")}','#554c5d']",
                 $"['trashpolka','{Ljs("Str_Theme_TrashPolka", "Trash Polka")}','#d7263d']",
-                $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f0641e']",
+                $"['exposure','{Ljs("Str_Theme_Exposure", "Exposure")}','#f26727']",
             ]) + "];");
             sb.AppendLine("var sw=document.getElementById('themesw');");
             sb.AppendLine("var CUSTOM_ACCENT={dark:1,light:1,black:1};");
@@ -409,7 +427,7 @@ namespace KillerScan.Services
             new("se98",     "#c0c0c0", "#c0c0c0", "#ffffff", "#000080", "#000000", "#404040", "#808080", "#c0c0c0"),
             // Trash Polka: Dark's surfaces on a black ground, with its blood-red ink as the accent.
             new("trashpolka","#000000", "#333333", "#3a3a3a", "#d7263d", "#f2f2f2", "#bdbdbd", "#2e2e2e", "#404040"),
-            new("exposure", FilmBackground, "#201a15", "#181411", "#f0641e", "#f6ead8", "#c9b698", "#372d25", "#342921"),
+            new("exposure", FilmBackground, "#261812", "#1d120e", "#f26727", "#f6ead8", "#c9b698", "#42291f", "#3e261c"),
         ];
 
         private static readonly string[] TypeSlugs =

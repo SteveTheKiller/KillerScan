@@ -77,7 +77,8 @@ internal static class ReportLogoTests
         string film = ReportWallpaper.GetFilm() ?? throw new InvalidOperationException("Exposure's film for the report builds.");
         if (!film.StartsWith("data:image/jpeg;base64,", StringComparison.Ordinal) || !html.Contains("html.theme-exposure{--film:url(" + film + ")")
             || html.IndexOf(film, StringComparison.Ordinal) != html.LastIndexOf(film, StringComparison.Ordinal)
-            || !html.Contains("@media print,(forced-colors:active){html.theme-exposure body::before") || !html.Contains("'exposure':['#f0641e','0.75']"))
+            || !html.Contains("@media print,(forced-colors:active){html.theme-exposure body::before") || !html.Contains("'exposure':['#8a2d0b','0.75']")
+            || !System.Text.RegularExpressions.Regex.IsMatch(html, "<path id=\"name\" style=\"fill:var\\(--lg2,#080808\\)[^>]* d=\"M\\d") || !html.Contains("html.theme-exposure .logo{--lg2:#f6ead6"))
             throw new InvalidOperationException("Every report carries Exposure's film and its name under that theme only.");
         using (var jpeg = new MemoryStream(Convert.FromBase64String(film.Substring(film.IndexOf(',') + 1))))
         {

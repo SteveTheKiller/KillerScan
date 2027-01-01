@@ -4,7 +4,9 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Exposure: a damaged strip of film. Controls/FilmInk.cs draws it and Controls/ThemeMotif.cs puts it behind the window
-         (ThemeMotif = true). FilmMotif says which artwork it is, and that the buttons are solid. One fixed accent. -->
+         (ThemeMotif = true). FilmMotif says which artwork it is, and that the buttons are solid. Eight dark accents, and this file
+         has rust, the first one shown. The whole window takes the accent's color, so Accents/Exposure has the surfaces too. What is
+         filled has the dark color (PrimaryFillBaseBrush, SelectionBg), and what is thin the bright one (PrimaryBrush). -->
     <sys:Boolean x:Key="FilmMotif">True</sys:Boolean>
     <!-- Headings and the open tab's name have a ring of red grease pencil instead of a marker stroke. -->
     <SolidColorBrush x:Key="PencilBrush"         Color="#E5261F" po:Freeze="True"/>
@@ -15,33 +17,34 @@
     <DropShadowEffect x:Key="TextStroke"     Color="Black" BlurRadius="3" ShadowDepth="0.8" Direction="270" Opacity="0.7"/>
     <DropShadowEffect x:Key="TextStrokeSoft" Color="Black" BlurRadius="2" ShadowDepth="0.6" Direction="270" Opacity="0.45"/>
 
-    <SolidColorBrush x:Key="PrimaryBrush"        Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="PrimaryHoverBrush"   Color="#FF8A3C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#C2410C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="HeaderLineBrush"     Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="OnPrimaryBrush"      Color="#17120D" po:Freeze="True"/>
-    <SolidColorBrush x:Key="OutlineBtnBrush"     Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="InputHoverBrush"     Color="#8C7454" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryBrush"        Color="#F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush"   Color="#FF8A54" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#C2531F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryFillBaseBrush" Color="#662108" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeaderLineBrush"     Color="#F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OnPrimaryBrush"      Color="#0B0705" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OutlineBtnBrush"     Color="#F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputHoverBrush"     Color="#A9644A" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextFooter"          Color="#C9B698" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="BackgroundBrush"     Color="#110E0C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TitleBarBrush"       Color="#110E0C" po:Freeze="True"/>
-    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#080705" po:Freeze="True"/>
-    <SolidColorBrush x:Key="SurfaceBrush"        Color="#201A15" po:Freeze="True"/>
-    <SolidColorBrush x:Key="PaneBrush"           Color="#181411" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ContentPaneBrush"    Color="#181411" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ListPaneBrush"       Color="#181411" po:Freeze="True"/>
-    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#181411" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TextFieldBrush"      Color="#0D0A08" po:Freeze="True"/>
-    <SolidColorBrush x:Key="RadioWellBrush"      Color="#0D0A08" po:Freeze="True"/>
-    <SolidColorBrush x:Key="CheckBoxBackgroundBrush" Color="#0D0A08" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TableHeaderBrush"    Color="#201A15" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BackgroundBrush"     Color="#150D0A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TitleBarBrush"       Color="#150D0A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#0A0604" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceBrush"        Color="#261812" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBrush"           Color="#1D120E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ContentPaneBrush"    Color="#1D120E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ListPaneBrush"       Color="#1D120E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#1D120E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextFieldBrush"      Color="#100907" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioWellBrush"      Color="#100907" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CheckBoxBackgroundBrush" Color="#100907" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TableHeaderBrush"    Color="#261812" po:Freeze="True"/>
     <SolidColorBrush x:Key="DialogTitleBarBrush" Color="Transparent" po:Freeze="True"/>
-    <SolidColorBrush x:Key="CardBorderBrush"     Color="#372D25" po:Freeze="True"/>
-    <SolidColorBrush x:Key="PaneBorderBrush"     Color="#372D25" po:Freeze="True"/>
-    <SolidColorBrush x:Key="AppBorderBrush"      Color="#372D25" po:Freeze="True"/>
-    <SolidColorBrush x:Key="TreeLineBrush"       Color="#372D25" po:Freeze="True"/>
-    <SolidColorBrush x:Key="InputBorderBrush"    Color="#4A3D32" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CardBorderBrush"     Color="#42291F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBorderBrush"     Color="#42291F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AppBorderBrush"      Color="#42291F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TreeLineBrush"       Color="#42291F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputBorderBrush"    Color="#59372B" po:Freeze="True"/>
 
     <SolidColorBrush x:Key="TextBrush"           Color="#F6EAD8" po:Freeze="True"/>
     <SolidColorBrush x:Key="ChromeTextBrush"     Color="#F6EAD8" po:Freeze="True"/>
@@ -50,29 +53,35 @@
     <SolidColorBrush x:Key="DimTextBrush"        Color="#C9B698" po:Freeze="True"/>
 
     <SolidColorBrush x:Key="RowAltBrush"         Color="#14F6EAD8" po:Freeze="True"/>
-    <SolidColorBrush x:Key="RowHoverBrush"       Color="#342921" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RowHoverBrush"       Color="#3E261C" po:Freeze="True"/>
     <SolidColorBrush x:Key="RowSelectedBrush"    Color="#44FFFFFF" po:Freeze="True"/>
     <SolidColorBrush x:Key="OutlinePressedBrush" Color="#44FFFFFF" po:Freeze="True"/>
-    <SolidColorBrush x:Key="SurfaceHoverBrush"   Color="#342921" po:Freeze="True"/>
-    <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#E67C36" Offset="0"/><GradientStop Color="#D0540F" Offset="1"/></LinearGradientBrush>
-    <SolidColorBrush x:Key="SelectionFg"         Color="#120803" po:Freeze="True"/>
-    <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#120803" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush"   Color="#3E261C" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#6A2308" Offset="0"/><GradientStop Color="#612008" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="SelectionFg"         Color="#F6EAD6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#F6EAD6" po:Freeze="True"/>
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#F6EAD8" po:Freeze="True"/>
     <!-- Headings of tables and the second kind of button: warm paper. -->
     <SolidColorBrush x:Key="SecondaryGrayBrush"  Color="#C2B397" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#15110E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="MenuBorderBrush"     Color="#372D25" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#1A100C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBorderBrush"     Color="#42291F" po:Freeze="True"/>
     <SolidColorBrush x:Key="MenuTextBrush"       Color="#F6EAD8" po:Freeze="True"/>
-    <SolidColorBrush x:Key="MenuHoverBrush"      Color="#372C23" po:Freeze="True"/>
-    <SolidColorBrush x:Key="MenuSeparatorBrush"  Color="#372D25" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuHoverBrush"      Color="#42281E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuSeparatorBrush"  Color="#42291F" po:Freeze="True"/>
 
-    <SolidColorBrush x:Key="TabEdgeBrush"          Color="#66F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ScrollThumbBrush"      Color="#88F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="AccentLogo"            Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="RadioAccent"           Color="#F0641E" po:Freeze="True"/>
-    <SolidColorBrush x:Key="SelectionAccent"       Color="#F0641E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TabEdgeBrush"          Color="#66F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush"      Color="#88F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentLogo"            Color="#F26727" po:Freeze="True"/>
+    <!-- The app's name: white letters on a stroke a little brighter than what is filled. -->
+    <SolidColorBrush x:Key="HeadingMarkerBrush"    Color="#8A2D0B" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerTextBrush" Color="#F6EAD6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WordmarkNameBrush"     Color="#F6EAD6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioAccent"           Color="#F26727" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SelectionAccent"       Color="#F26727" po:Freeze="True"/>
+    <!-- The light at the right edge runs down past the footer, so the text there stands this much further in. -->
+    <Thickness x:Key="FooterCornerPadding">0,0,18,0</Thickness>
 
     <SolidColorBrush x:Key="OkBrush"        Color="#3fb950" po:Freeze="True"/>
     <SolidColorBrush x:Key="WarnBrush"      Color="#d9a218" po:Freeze="True"/>

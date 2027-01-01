@@ -141,6 +141,8 @@ namespace KillerScan.Services
         private static Accent _se98Accent  = Accent.Green;
         // Trash Polka opens on Blood (Red), the accent its base palette bakes in.
         private static Accent _trashPolkaAccent = Accent.Red;
+        // Exposure opens on rust (Orange), for the same reason.
+        private static Accent _exposureAccent = Accent.Orange;
 
         /// <summary>Call before <see cref="Initialize"/> to set the app's first-run theme and accents.</summary>
         public static void SetDefaults(Theme theme, Accent dark, Accent light, Accent black, Accent se98)
@@ -176,6 +178,7 @@ namespace KillerScan.Services
             : t == Theme.Black ? _blackAccent
             : t == Theme.SE98 ? _se98Accent
             : t == Theme.TrashPolka ? _trashPolkaAccent
+            : t == Theme.Exposure ? _exposureAccent
             : _darkAccent;
 
         private static bool HasAccents(Theme t) => ThemeAccentRules.TakesAccents(ThemeFileName(t));
@@ -258,6 +261,7 @@ namespace KillerScan.Services
             // SE98Accent is the spelling some apps once wrote.
             _se98Accent  = Enum.TryParse<Accent>(GetSetting("98SEAccent") ?? GetSetting("SE98Accent"), out var wa) && Enum.IsDefined(typeof(Accent), wa) ? wa : _se98Accent;
             _trashPolkaAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("TrashPolka")), out var ta) && Enum.IsDefined(typeof(Accent), ta) ? ta : _trashPolkaAccent;
+            _exposureAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("Exposure")), out var ea) && Enum.IsDefined(typeof(Accent), ea) ? ea : _exposureAccent;
             LoadDict(Current);
         }
 
@@ -278,6 +282,7 @@ namespace KillerScan.Services
             else if (family == Theme.Black) { _blackAccent = accent; SetSetting("BlackAccent", accent.ToString()); }
             else if (family == Theme.SE98)  { _se98Accent  = accent; SetSetting("98SEAccent",  accent.ToString()); }
             else if (family == Theme.TrashPolka) { _trashPolkaAccent = accent; SetSetting(ThemeAccentRules.SettingKey("TrashPolka"), accent.ToString()); }
+            else if (family == Theme.Exposure) { _exposureAccent = accent; SetSetting(ThemeAccentRules.SettingKey("Exposure"), accent.ToString()); }
             else                            { _darkAccent  = accent; SetSetting("DarkAccent",  accent.ToString()); }
 
             if (Current == family) Reload();

@@ -89,20 +89,24 @@ internal static class MarkerStroke
     /// <summary>A ring of grease pencil drawn around the words instead of a stroke behind them, for the same space as Behind. It is
     /// rounder around a short word and flatter around a long one, so its corners never cross the letters. The hand starts at the
     /// left, goes once around and ends a little past its start, beside the first line. The pencil is equally thick at every length.</summary>
-    internal static List<double[]> Ring(double w, double h, string key)
+    internal static List<double[]> Ring(double w, double h, string key, bool tab = false)
     {
         var r = Random(Hash("ring " + key));
         double U(double a, double b) => a + (b - a) * r();
         double thick = Within(h * .085, 1.7, 3.6), rx = w / 2 - thick / 2 - .4, ry = h / 2 - thick / 2 - .4;
         double square = Within(2.1 + .17 * w / h, 2.2, 5), from = Math.PI + U(.05, .4), around = Math.PI * 2 + U(.35, .8);
         double lean = U(-.035, .035) * Math.Min(1, 4 * h / w), one = U(0, 6), two = U(0, 6), miss = U(.08, .15);
+        // Around a whole tab, whose words begin near its end and have little room above them: straighter, and with fuller corners.
+        double loose = 1;
+        if (tab && w > 3 * h) (loose, square) = (.3, Math.Max(square, 7.5));
+        (lean, miss) = (lean * loose, miss * loose);
         int n = Math.Max(48, (int)((w + h) / 5));
         var line = new (double X, double Y, double Half)[n + 1];
         for (int i = 0; i <= n; i++)
         {
             double t = (double)i / n, a = from + around * t, c = Math.Cos(a), s = Math.Sin(a);
             // It starts further in and drifts out to the edge, so the two ends lie side by side.
-            double reach = 1 - miss * Math.Pow(1 - t, 3) - .035 * (1 + Math.Sin(a * 2 + one));
+            double reach = 1 - miss * Math.Pow(1 - t, 3) - .035 * loose * (1 + Math.Sin(a * 2 + one));
             double x = w / 2 + rx * (1 - (1 - reach) * Math.Min(1, 2.4 * h / w)) * Math.Sign(c) * Math.Pow(Math.Abs(c), 2 / square);
             double y = h / 2 + ry * reach * Math.Sign(s) * Math.Pow(Math.Abs(s), 2 / square) + lean * (x - w / 2);
             double press = Math.Min(1, Math.Min(t * 14 + .35, (1 - t) * 9 + .2));

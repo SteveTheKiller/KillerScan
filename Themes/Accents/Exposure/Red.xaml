@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+    <!-- Exposure family - OXBLOOD accent overlay (Red). The whole window is tinted, so the surfaces are here too. -->
+    <SolidColorBrush x:Key="InputHoverBrush" Color="#A94C4D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#150A0A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="#150A0A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#0A0404" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#261313" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBrush" Color="#1D0E0F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ContentPaneBrush" Color="#1D0E0F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ListPaneBrush" Color="#1D0E0F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FileDialogPaneBrush" Color="#1D0E0F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TextFieldBrush" Color="#100707" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioWellBrush" Color="#100707" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CheckBoxBackgroundBrush" Color="#100707" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TableHeaderBrush" Color="#261313" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PaneBorderBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TreeLineBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#592C2C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#3E1D1E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#3E1D1E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#1A0C0C" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuBorderBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuHoverBrush" Color="#421F1F" po:Freeze="True"/>
+    <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#422021" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#F36E69" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#B83A35" po:Freeze="True"/>
+    <SolidColorBrush x:Key="PrimaryFillBaseBrush" Color="#57070A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeaderLineBrush" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OutlineBtnBrush" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#88E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TabEdgeBrush" Color="#66E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="AccentLogo" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="HeadingMarkerBrush" Color="#75090D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="RadioAccent" Color="#E64843" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SelectionAccent" Color="#E64843" po:Freeze="True"/>
+    <LinearGradientBrush x:Key="SelectionBg" po:Freeze="True" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#5A070A" Offset="0"/><GradientStop Color="#520709" Offset="1"/></LinearGradientBrush>
+</ResourceDictionary>

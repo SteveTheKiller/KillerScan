@@ -31,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)
 - Speed tests are saved to History, with all their figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
-- Exposure, a 15th theme that looks like a damaged strip of film. HTML reports have it too.
+- Exposure, a 15th theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
 - Dutch and Thai, bringing KillerScan to 30 languages.
 - The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - Four shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages and Shift+F12 the release notes, and Ctrl+Q quits. In the terminal, Ctrl+Q stays the shell's.

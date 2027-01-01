@@ -127,6 +127,12 @@ internal static class InkTheme
             theme["PrimaryButtonFaceBrush"] = theme["SelectionBg"];
             theme["PrimaryButtonTextBrush"] = theme["SelectionFg"];
         }
+        // Exposure's fills are dark and its accent is bright, so a toggle that is on has the words of what is picked and not the accent's.
+        if (theme["FilmMotif"] is true)
+        {
+            theme["ToggleOnTextBrush"] = theme["SelectionFg"];
+            theme["ToggleOnHoverTintBrush"] = ColorContrast.AccentHoverTint(theme, "PrimaryFillBrush", "ToggleOnTextBrush");
+        }
         theme["PrimaryButtonEdgeBrush"] = artwork ? theme["OutlineRestBrush"] : Brushes.Transparent;
         theme["PrimaryButtonPressTintBrush"] = theme[artwork ? "OutlinePressedFillBrush" : "AccentPressTintBrush"];
         theme["PrimaryButtonHoverTextBrush"] = theme[artwork ? "SelectionFg" : "PrimaryButtonTextBrush"];

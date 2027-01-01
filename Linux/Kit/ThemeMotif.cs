@@ -84,8 +84,46 @@ public sealed class ThemeMotif : AvaloniaObject
     internal static void Retune() => Retuned?.Invoke();
 
     /// <summary>What a border was last painted with. Each border gets one, however often its part changes.</summary>
-    private sealed class State { public Rect Last; public Size Window; public bool Film, Painted, HadBackground, Waiting; public IBrush? Ink; }
+    private sealed class State { public Rect Last; public Size Window; public bool Film, Painted, HadBackground, Waiting; public IBrush? Ink; public FilmCalm? Calm; public Avalonia.Controls.Control? CalmFrom; }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, State> States = [];
+
+    // ---- Where Exposure's film is dark, as in the Windows half ----
+
+    private sealed class CalmPlace { public FilmCalm? Calm; public Size Size; }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, CalmPlace> Calms = [];
+    private static readonly HashSet<Avalonia.Controls.Control> Shown = [];
+    private static Avalonia.Threading.DispatcherTimer? _looking;
+
+    // A new size moves the controls at the right, so that looks at once.
+    private static FilmCalm? CalmOf(Avalonia.Controls.Control root, bool footer, bool look = false)
+    {
+        var place = Calms.GetOrCreateValue(root);
+        if (place.Calm is null || look || place.Size != root.Bounds.Size)
+            (place.Calm, place.Size) = (FilmCalm.In(root, footer, place.Calm), root.Bounds.Size);
+        return place.Calm;
+    }
+
+    // A button that came, or a text that got longer. Layouts come in bursts, so they are looked at once the burst is over.
+    private static void LookAgain()
+    {
+        if (_looking is { IsEnabled: true }) return;
+        if (_looking is null)
+        {
+            _looking = new Avalonia.Threading.DispatcherTimer(Avalonia.Threading.DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(120) };
+            _looking.Tick += (_, _) =>
+            {
+                _looking!.Stop();
+                var seen = new HashSet<Avalonia.Controls.Control>();
+                foreach (var e in Shown.ToArray())
+                {
+                    if (!States.TryGetValue(e, out var state) || state.Calm is null || state.CalmFrom is not { } root) continue;
+                    if (seen.Add(root)) CalmOf(root, ReferenceEquals(root, e), look: true);
+                    if (!ReferenceEquals(CalmOf(root, ReferenceEquals(root, e)), state.Calm)) Repaint(e, state);
+                }
+            };
+        }
+        _looking.Start();
+    }
 
     static ThemeMotif()
     {
@@ -106,9 +144,9 @@ public sealed class ThemeMotif : AvaloniaObject
         void Again() => Repaint(e, state);
         void Leave() { ThemeManager.ThemeChanged -= Again; Retuned -= Again; KillerFamily.Accessibility.DesktopContrast.Changed -= Again; }
         void Follow() { Leave(); ThemeManager.ThemeChanged += Again; Retuned += Again; KillerFamily.Accessibility.DesktopContrast.Changed += Again; }
-        e.Loaded += (_, _) => { Follow(); Again(); };
-        e.Unloaded += (_, _) => Leave();
-        e.LayoutUpdated += (_, _) => Paint(e, state);
+        e.Loaded += (_, _) => { Follow(); Shown.Add(e); Again(); };
+        e.Unloaded += (_, _) => { Leave(); Shown.Remove(e); };
+        e.LayoutUpdated += (_, _) => { Paint(e, state); if (state.Calm is not null) LookAgain(); };
         // The app can put its plain brush back over the ink while the border stays where it is, as a document pane does
         // when its tab strip comes or goes. The ink goes on again before the next frame.
         e.PropertyChanged += (_, change) =>
@@ -117,7 +155,7 @@ public sealed class ThemeMotif : AvaloniaObject
             state.Waiting = true;
             Avalonia.Threading.Dispatcher.UIThread.Post(() => { state.Waiting = false; Again(); }, Avalonia.Threading.DispatcherPriority.Render);
         };
-        if (e.IsLoaded) Follow();
+        if (e.IsLoaded) { Follow(); Shown.Add(e); }
     }
 
     private static void Repaint(Avalonia.Controls.Control e, State state) { state.Last = default; Paint(e, state); }
@@ -140,12 +178,12 @@ public sealed class ThemeMotif : AvaloniaObject
         // Exposure's light follows the window's size, so there a surface that stays where it is changes with it.
         if (place == state.Last && (!state.Film || top.Bounds.Size == state.Window)) return;
         bool film = e.TryFindResource("FilmMotif") is true;
-        (state.Last, state.Window, state.Film) = (place, top.Bounds.Size, film);
+        (state.Last, state.Window, state.Film, state.Calm) = (place, top.Bounds.Size, film, null);
         string key = GetBaseBrush(e);
         // Exposure's buttons are solid, and the lower edge of its film starts at the footer's own corner.
         bool edge = film && key == "FooterBackgroundBrush";
         if (e.TryFindResource("ThemeMotif") is not true || film && e.Name == "ink" && e.TemplatedParent is Avalonia.Controls.Button
-            || System.Windows.SystemParameters.HighContrast || e.TryFindResource(key) is not SolidColorBrush face || e.TryFindResource("PrimaryBrush") is not SolidColorBrush accent)
+            || System.Windows.SystemParameters.HighContrast || e.TryFindResource(key) is not SolidColorBrush face || e.TryFindResource(film ? "PrimaryFillBaseBrush" : "PrimaryBrush") is not SolidColorBrush accent)
         {
             Restore(e, state);
             return;
@@ -163,8 +201,11 @@ public sealed class ThemeMotif : AvaloniaObject
         var id = (seed, accent.Color, face.Color, opacity, screen, dpi);
         if (!Pieces.TryGetValue(id, out var picture)) Pieces[id] = picture = Draw(id.Item1, accent.Color, face.Color, opacity, screen, dpi);
         if (!state.Painted) { state.HadBackground = e.IsSet(Border.BackgroundProperty); state.Painted = true; }
+        // A dialog, a menu and a card lie on top of a window, and have only a little of the damage.
+        double damage = part == MotifPart.Popup && !edge || key == "OverlayWindowBrush" || top is Avalonia.Controls.Window { Owner: not null } ? FilmInk.OnTop : 1;
+        if (film && (edge || part != MotifPart.Popup)) state.Calm = CalmOf(state.CalmFrom = edge ? e : top, edge);
         // Set through the property, because a Border and the compat layer's DrawnBorder share it but not a base class with it.
-        TileBrush ink = film ? new DrawingBrush(Lit(picture, screen, seed, part == MotifPart.Popup ? place.Size : top.Bounds.Size, opacity)) : new ImageBrush(picture);
+        TileBrush ink = film ? new DrawingBrush(Lit(picture, screen, seed, part == MotifPart.Popup ? place.Size : top.Bounds.Size, face.Color, state.Calm, damage)) : new ImageBrush(picture);
         // The place is measured in the window, the border in its own units. The two differ when the app is scaled.
         // Tiled, because an untiled picture is cut to the size of the shape it fills: a tab's face starts a pixel inside
         // the tab, so its last row and columns stayed empty and the pane's line showed through under the open tab.
@@ -177,13 +218,25 @@ public sealed class ThemeMotif : AvaloniaObject
     }
 
     // The last few, because every surface of a window shares its light.
-    private static readonly List<((RenderTargetBitmap Picture, Size Window) For, Drawing Lit)> Lights = [];
+    private static readonly List<((RenderTargetBitmap Picture, Size Window, FilmCalm? Calm, double Damage) For, Drawing Lit)> Lights = [];
 
-    /// <summary>Exposure's picture with the light on it for a window of this size: the burn, the darkness toward the corners and the
-    /// fading ends of the film, as in the Windows half. The picture itself is never drawn again for another size.</summary>
-    private static Drawing Lit(RenderTargetBitmap picture, Size screen, int seed, Size window, double opacity)
+    // The damage, each picture once.
+    private static readonly Dictionary<FilmInk.Picture, Avalonia.Media.Imaging.Bitmap> Damages = [];
+
+    private static Avalonia.Media.Imaging.Bitmap Of(FilmInk.Picture picture)
     {
-        foreach (var (made, lit) in Lights) if (made == (picture, window)) return lit;
+        if (Damages.TryGetValue(picture, out var made)) return made;
+        var pixels = System.Runtime.InteropServices.GCHandle.Alloc(picture.Pixels, System.Runtime.InteropServices.GCHandleType.Pinned);
+        try { return Damages[picture] = new(Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Premul, pixels.AddrOfPinnedObject(), new PixelSize(picture.Wide, picture.High), new Avalonia.Vector(96, 96), picture.Wide * 4); }
+        finally { pixels.Free(); }
+    }
+
+    /// <summary>Exposure's picture with the light on it for a window of this size: the darkness toward the corners, the fading ends of the
+    /// film, the dark behind what is read and clicked, and over all of it the leaks, the crack and the fungus, as in the Windows half. The
+    /// picture itself is never drawn again for another size.</summary>
+    private static Drawing Lit(RenderTargetBitmap picture, Size screen, int seed, Size window, Color ground, FilmCalm? calm, double damage)
+    {
+        foreach (var (made, lit) in Lights) if (made == (picture, window, calm, damage)) return lit;
         static Color Dark(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), 0, 0, 0);
         static GradientStops Stops(IEnumerable<(double At, Color Color)> steps) { var all = new GradientStops(); foreach (var (at, color) in steps) all.Add(new GradientStop(color, at)); return all; }
         static LinearGradientBrush Along((double At, double Alpha)[] steps) => new() { GradientStops = Stops(steps.Select(s => (s.At, Dark(s.Alpha)))), StartPoint = new(0, 0, RelativeUnit.Relative), EndPoint = new(1, 0, RelativeUnit.Relative) };
@@ -201,17 +254,34 @@ public sealed class ThemeMotif : AvaloniaObject
         else
         {
             double top = seed == FilmInk.WindowSeed ? Math.Min(FilmInk.UpperEdgeHeight, high) : 0;
-            if (seed == FilmInk.WindowSeed)
-            {
-                double burn = FilmInk.BurnWide(wide);
-                var glow = Around(new Point(0, high * FilmInk.BurnY), burn, high * FilmInk.BurnTall, Stops(FilmInk.Burn.Select(s => (s.At, Color.FromArgb((byte)Math.Round(s.Alpha * opacity * 255), s.Color.R, s.Color.G, s.Color.B)))));
-                Over(glow, new Rect(0, top, burn, high - top));
-                Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top));
-            }
+            if (seed == FilmInk.WindowSeed) Over(Along(FilmInk.UpperFade), new Rect(0, 0, wide, top));
             Over(Around(new Point(wide * FilmInk.CenterX, high * FilmInk.CenterY), wide * FilmInk.ReachX, high * FilmInk.ReachY, Stops(FilmInk.Vignette.Select(s => (s.At, Dark(s.Alpha))))), new Rect(0, top, wide, high - top));
         }
+        Color Sunk(double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), ground.R, ground.G, ground.B);
+        foreach (var (behind, left, right) in calm?.Stretches ?? [])
+        {
+            LinearGradientBrush Sink(double from, double to) => new() { GradientStops = Stops(FilmCalm.Steps.Select(s => (s.At, Sunk(s.Alpha)))), StartPoint = new(from, 0, RelativeUnit.Relative), EndPoint = new(to, 0, RelativeUnit.Relative) };
+            Over(new SolidColorBrush(Sunk(FilmCalm.Dark)), behind);
+            Over(Sink(0, 1), new Rect(behind.X - left, behind.Y, left, behind.Height));
+            Over(Sink(1, 0), new Rect(behind.Right, behind.Y, right, behind.Height));
+        }
+        foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high))
+        {
+            // Only what is in the window, so nothing of it comes back mirrored at the edge.
+            var whole = new Rect(part.X, part.Y, part.Wide, part.High);
+            var seen = whole.Intersect(new Rect(window));
+            if (seen.Width <= 0 || seen.Height <= 0) continue;
+            var brush = new ImageBrush(Of(part.Picture))
+            {
+                Stretch = Stretch.Fill, Opacity = damage * part.Strength,
+                // In parts of the picture, because its own units are wrong where the screen's scale isn't 100%.
+                SourceRect = new((seen.X - whole.X) / part.Wide, (seen.Y - whole.Y) / part.High, seen.Width / part.Wide, seen.Height / part.High, RelativeUnit.Relative),
+            };
+            // Moved as a drawing, because a picture in a brush that starts anywhere but in the corner is in the wrong place where the screen's scale isn't 100%.
+            all.Children.Add(new DrawingGroup { Transform = new TranslateTransform(seen.X, seen.Y), Children = { new GeometryDrawing { Brush = brush, Geometry = new RectangleGeometry(new Rect(seen.Size)) } } });
+        }
         if (Lights.Count > 11) Lights.RemoveAt(0);
-        Lights.Add(((picture, window), all));
+        Lights.Add(((picture, window, calm, damage), all));
         return all;
     }
 
