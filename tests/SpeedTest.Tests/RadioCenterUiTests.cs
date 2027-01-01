@@ -70,7 +70,7 @@ internal static class RadioCenterUiTests
         var load = manager.GetMethod("LoadDict", BindingFlags.NonPublic | BindingFlags.Static)!;
 
         var failures = new List<string>();
-        foreach (string theme in new[] { "Dark", "Light", "Black", "SE98", "Blood" })
+        foreach (string theme in new[] { "Dark", "Light", "Black", "SE98", "Bruised" })
         {
             load.Invoke(null, new[] { Enum.Parse(themeType, theme), Enum.Parse(accentType, "Green") });
             foreach (double zoom in new[] { 1.0, 1.25, 1.5, 2.0 })

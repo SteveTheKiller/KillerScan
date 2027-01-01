@@ -634,6 +634,10 @@ namespace KillerScan.Shell
             [(Accent.Red, "#5A070A"), (Accent.Orange, "#6A2308"), (Accent.Yellow, "#5F3805"), (Accent.Green, "#0C3A1B"),
              (Accent.Teal, "#053E42"), (Accent.Blue, "#082A55"), (Accent.Purple, "#3E1650"), (Accent.Magenta, "#580B2E")];
 
+        private static readonly (Accent Accent, string Hex)[] BruisedStripColors =
+            [(Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
+             (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")];
+
         private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Services.Theme.Light => LightStripColors,
@@ -641,6 +645,7 @@ namespace KillerScan.Shell
             Services.Theme.SE98 => SE98StripColors,
             Services.Theme.TrashPolka => TrashPolkaStripColors,
             Services.Theme.Exposure => ExposureStripColors,
+            Services.Theme.Bruised => BruisedStripColors,
             _ => DarkStripColors,
         };
 
@@ -670,7 +675,16 @@ namespace KillerScan.Shell
                 {
                     Source = new Uri($"/KillerScan;component/{path}", UriKind.Relative)
                 };
-                gradient = (palette["SelectionBg"] as Brush)?.CloneCurrentValue();
+                // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
+                // shaded as a selection is.
+                if (family == Services.Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush { Color: var own })
+                {
+                    var shaded = new LinearGradientBrush { StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1) };
+                    shaded.GradientStops.Add(new GradientStop(own, 0));
+                    shaded.GradientStops.Add(new GradientStop(Color.FromRgb((byte)(own.R * 0.84), (byte)(own.G * 0.84), (byte)(own.B * 0.84)), 1));
+                    gradient = shaded;
+                }
+                else gradient = (palette["SelectionBg"] as Brush)?.CloneCurrentValue();
             }
             Brush brush = gradient ?? new SolidColorBrush((Color)ColorConverter.ConvertFromString(flatHex));
             brush.Freeze();

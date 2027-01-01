@@ -29,13 +29,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The icons beside the device list are larger and easier to press, and a click in the free space above them opens or closes the sidebar.
 - In every theme but 98SE, tabs, buttons, column headers and the devices on the topology map look cut from paper, with square corners and icons of Killer Tools' own. The open tab, headings and scan dates stand on a highlighter stroke.
 - The tabs stay in the title bar in narrower windows, and with longer languages such as German. No empty strip is kept there anymore, so drag the window by its icon and name.
+- Blood, Greed and Cyanotic are one theme now, Bruised, in eight colors. If you use one of them, yours stays as it is.
 - In 98SE, the icon, the name and the symbols in the title bar are larger, and About has the new logo.
 - Refreshed the bundled MAC vendor database to 59,279 assignments.
 
 ### Added
 - On Windows, "Logged-in users" in the Scan button's card shows who is logged in on each Windows PC. When a PC only tells an administrator, KillerScan asks for a login, which is never saved and is forgotten when KillerScan closes. (#16)
 - Speed tests are saved to History, with all their figures on a page of their own. A switch above the list shows all, only scans or only speed tests.
-- Exposure, a 15th theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
+- Exposure, a new theme that looks like a damaged strip of film, in eight dark colors. HTML reports have it too.
 - Dutch and Thai, bringing KillerScan to 30 languages.
 - The icons beside the device list come in three sizes. Right-click them to pick one, or press Alt+Shift with +, - or 0.
 - Four shortcuts every Killer Tools app has: Alt+Shift+K opens the themes, Alt+Shift+J the languages and Shift+F12 the release notes, and Ctrl+Q quits. In the terminal, Ctrl+Q stays the shell's.

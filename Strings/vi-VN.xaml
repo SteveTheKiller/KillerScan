@@ -158,9 +158,7 @@
     <sys:String x:Key="Str_Theme_Light">Sáng</sys:String>
     <sys:String x:Key="Str_Theme_Black">Đen</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Máu</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Tham lam</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Tím tái</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Bầm tím</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ngoại chất</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Mục rữa</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Uể oải</sys:String>

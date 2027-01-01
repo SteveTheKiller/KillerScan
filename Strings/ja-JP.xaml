@@ -171,9 +171,7 @@
     <sys:String x:Key="Str_Theme_Light">ライト</sys:String>
     <sys:String x:Key="Str_Theme_Black">ブラック</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">ブラッド</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">グリード</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">シアノティック</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">ブルーズド</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">エクトプラズム</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ディケイ</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">マレーズ</sys:String>

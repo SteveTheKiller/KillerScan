@@ -149,7 +149,7 @@ internal static class SiteShots
             width: 1040, height: 676);
         Shot("2.0-02-light-topology", Theme.Light, Accent.Teal, false, () => Topology("Straight"),
             width: 1040, height: 600, scale: 0.85, sidebarRight: true);
-        Shot("2.0-03-blood-terminal", Theme.Blood, Accent.Red, true, Terminal, 1500,
+        Shot("2.0-03-blood-terminal", Theme.Bruised, Accent.Red, true, Terminal, 1500,
             width: 960, height: 500, scale: 1.1, sidebarOpen: true);
         Shot("2.0-04-98se-services", Theme.SE98, Accent.Green, false, () =>
         {
@@ -164,7 +164,7 @@ internal static class SiteShots
             width: 1700, height: 564, sidebarRight: true);
         Shot("2.0-06-mourning-history", Theme.Mourning, Accent.Purple, true, History,
             width: 1270, height: 716, sidebarOpen: true);
-        Shot("2.0-07-greed-shortcuts", Theme.Greed, Accent.Yellow, false, () => { Devices(); Pump(300); Invoke(window, "ShowShortcuts"); },
+        Shot("2.0-07-greed-shortcuts", Theme.Bruised, Accent.Green, false, () => { Devices(); Pump(300); Invoke(window, "ShowShortcuts"); },
             width: 1040, height: 760);
         ((FrameworkElement)window.FindName("ShortcutsOverlay")).Visibility = Visibility.Collapsed;
         Shot("2.0-08-decay-devices", Theme.Decay, Accent.Blue, false, () =>

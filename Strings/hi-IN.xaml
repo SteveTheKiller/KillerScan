@@ -179,9 +179,7 @@
     <sys:String x:Key="Str_Theme_Light">हल्का</sys:String>
     <sys:String x:Key="Str_Theme_Black">काला</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">रक्त</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">लालच</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">नीलाभ</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">चोटिल</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">एक्टोप्लाज़्म</sys:String>
     <sys:String x:Key="Str_Theme_Decay">क्षय</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">बेचैनी</sys:String>

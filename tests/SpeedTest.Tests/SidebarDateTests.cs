@@ -15,7 +15,7 @@ using KillerScan.Shell;
 /// Every saved scan's date in the History sidebar shows in full at the sidebar's default width, as the real app
 /// draws it: in every theme, at 100%, 110% and 125% app size, and in the Windows region of every app language.
 /// WPF measures each date itself, at the size and in the text mode it is drawn in, so this can't share a
-/// measuring mistake with the app. Set KS_SURFACE_SHOTS to keep pictures of Blood and Mourning.
+/// measuring mistake with the app. Set KS_SURFACE_SHOTS to keep pictures of Bruised and Mourning.
 /// </summary>
 internal static class SidebarDateTests
 {
@@ -48,10 +48,10 @@ internal static class SidebarDateTests
                     foreach (double scale in Scales)
                     {
                         Show(theme, scale, region);
-                        if (region == "en-US" && theme is (Theme.Blood or Theme.Mourning))
+                        if (region == "en-US" && theme is (Theme.Bruised or Theme.Mourning))
                             RealAppHost.Save(RealAppHost.Capture(window), shots, $"dates-{theme}-{scale * 100:0}");
                     }
-            foreach (string region in regions) Show(Theme.Blood, 1.0, region);
+            foreach (string region in regions) Show(Theme.Bruised, 1.0, region);
         }
         finally { Region(home); }
 

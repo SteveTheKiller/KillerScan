@@ -37,7 +37,8 @@ namespace KillerScan.Terminal
             C(0x8CCCFF), C(0xDEB0FF), C(0x7FF0E6), C(0xFFFFFF),
         ];
 
-        private static readonly Color[] AnsiBlood =
+        // Bruised has a set for each of its colors, from KillerUI's theme contract (ThemeSync/contract.json, terminalColors).
+        private static readonly Color[] AnsiBruisedRed =
         [
             C(0x1A0A0B), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
             C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xF0DCD0),
@@ -45,7 +46,47 @@ namespace KillerScan.Terminal
             C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF4EC),
         ];
 
-        private static readonly Color[] AnsiCyanotic =
+        private static readonly Color[] AnsiBruisedOrange =
+        [
+            C(0x1C0D03), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
+            C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xF0DFCC),
+            C(0x643C1C), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
+            C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF6EA),
+        ];
+
+        private static readonly Color[] AnsiBruisedYellow =
+        [
+            C(0x171203), C(0xE85F5F), C(0x62D98A), C(0xE0B44A),
+            C(0x5FAFE0), C(0xB486DE), C(0x4FCFB8), C(0xECE6CC),
+            C(0x57491A), C(0xFF8181), C(0x8CF0AE), C(0xFFCE72),
+            C(0x8CC9F0), C(0xD0A8F5), C(0x7CE8D4), C(0xFFFCEC),
+        ];
+
+        private static readonly Color[] AnsiBruisedTeal =
+        [
+            C(0x041516), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
+            C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xDAEAE8),
+            C(0x24504F), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
+            C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xF0FFFD),
+        ];
+
+        private static readonly Color[] AnsiBruisedPurple =
+        [
+            C(0x130A1D), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
+            C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xE6DEEE),
+            C(0x4E3A66), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
+            C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xFAF5FF),
+        ];
+
+        private static readonly Color[] AnsiBruisedMagenta =
+        [
+            C(0x1B0913), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
+            C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xEFDCE6),
+            C(0x603450), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
+            C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF3FA),
+        ];
+
+        private static readonly Color[] AnsiBruisedBlue =
         [
             C(0x04121C), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
             C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xDCE8EE),
@@ -53,7 +94,7 @@ namespace KillerScan.Terminal
             C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xF4FBFF),
         ];
 
-        private static readonly Color[] AnsiGreed =
+        private static readonly Color[] AnsiBruisedGreen =
         [
             C(0x04160E), C(0xE85F5F), C(0x62D98A), C(0xE0B44A),
             C(0x5FAFE0), C(0xB486DE), C(0x4FCFB8), C(0xDDEAD8),
@@ -82,13 +123,21 @@ namespace KillerScan.Terminal
             C(0x5555FF), C(0xFF55FF), C(0x55FFFF), C(0xFFFFFF),
         ];
 
-        internal static Color[] AnsiFor(Services.Theme theme) => theme switch
+        internal static Color[] AnsiFor(Services.Theme theme, Services.Accent accent) => theme switch
         {
             Services.Theme.SE98     => AnsiVga,
             Services.Theme.Black    => AnsiBlack,
-            Services.Theme.Blood    => AnsiBlood,
-            Services.Theme.Cyanotic => AnsiCyanotic,
-            Services.Theme.Greed    => AnsiGreed,
+            Services.Theme.Bruised  => accent switch
+            {
+                Services.Accent.Orange  => AnsiBruisedOrange,
+                Services.Accent.Yellow  => AnsiBruisedYellow,
+                Services.Accent.Green   => AnsiBruisedGreen,
+                Services.Accent.Teal    => AnsiBruisedTeal,
+                Services.Accent.Blue    => AnsiBruisedBlue,
+                Services.Accent.Purple  => AnsiBruisedPurple,
+                Services.Accent.Magenta => AnsiBruisedMagenta,
+                _                       => AnsiBruisedRed,
+            },
             Services.Theme.Light    => AnsiLight,
             _                       => AnsiDark,
         };
@@ -119,7 +168,7 @@ namespace KillerScan.Terminal
                 return p;
             }
 
-            Array.Copy(AnsiFor(Services.ThemeManager.Current), p.Ansi, 16);
+            Array.Copy(AnsiFor(Services.ThemeManager.Current, Services.ThemeManager.AccentChoiceFor(Services.ThemeManager.Current)), p.Ansi, 16);
 
             p.Background = Res("TerminalBackgroundBrush", Res("ScanContentPaneBrush", C(0x1E1E1E)));
             p.Foreground = Res("TerminalForegroundBrush", Res("TextBrush", C(0xE0E0E0)));

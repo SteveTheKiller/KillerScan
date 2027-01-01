@@ -180,9 +180,7 @@
     <sys:String x:Key="Str_Theme_Light">Light</sys:String>
     <sys:String x:Key="Str_Theme_Black">Black</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Blood</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Greed</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotic</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Bruised</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasm</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Decay</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>

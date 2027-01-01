@@ -45,8 +45,8 @@ internal static class StandInThemeTests
             Require(ThemeManager.AccentChoiceFor(Theme.Light) == Accent.Purple, "The accent picked meanwhile is kept.");
 
             ThemeManager.StandIn(Theme.Black);
-            ThemeManager.Apply(Theme.Blood);
-            Require(ThemeManager.Current == Theme.Blood && settings["Theme"] == "Blood", "A theme picked during a stand-in shows and is saved.");
+            ThemeManager.Apply(Theme.Bruised);
+            Require(ThemeManager.Current == Theme.Bruised && settings["Theme"] == "Bruised", "A theme picked during a stand-in shows and is saved.");
         }
         finally
         {

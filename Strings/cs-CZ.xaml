@@ -164,9 +164,7 @@
     <sys:String x:Key="Str_Theme_Light">Světlý</sys:String>
     <sys:String x:Key="Str_Theme_Black">Černý</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Krvavý</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Chamtivost</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotický</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Pohmožděný</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplazma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Rozklad</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Malátnost</sys:String>

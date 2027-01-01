@@ -2,8 +2,8 @@
 # scan-landing\brand\killerscan-logo-*.svg files, so HTML reports carry their logo instead of
 # loading it from killerscan.net (U006).
 #
-# Every published variant is the same artwork, the name on its border. Two things differ between
-# them: the color of the stroke behind the name, and how strong the border's shadow is. The
+# Every published variant is the same artwork, the name on its border. The border is silver in the dark ones, and the report
+# takes Light's white one for all. Two more things differ between them: the color of the stroke behind the name, and how strong the border's shadow is. The
 # template has both as CSS variables (--lg0 and --lg1), which each report theme sets.
 # Run it again whenever the brand SVGs change.
 
@@ -13,16 +13,20 @@ $brand = Join-Path $repo 'scan-landing\brand'
 $strokePattern = '(id="stroke") fill="(#[0-9A-Fa-f]{6})"'
 $shadowPattern = 'flood-opacity="([0-9.]+)"'
 
-$template = $null
+$template = $null   # what the report carries
+$plain = $null      # the artwork without the border's color, to compare the files by
 $rows = [ordered]@{}
-foreach ($file in Get-ChildItem $brand -Filter 'killerscan-logo-*.svg' | Sort-Object Name) {
+# Exposure's name has light letters, and the report sets its colors itself (ReportExport.cs).
+foreach ($file in Get-ChildItem $brand -Filter 'killerscan-logo-*.svg' | Where-Object Name -notlike '*-exposure-*' | Sort-Object Name) {
     $raw = Get-Content $file.FullName -Raw
     $stroke = [regex]::Matches($raw, $strokePattern)
     $shadow = [regex]::Matches($raw, $shadowPattern)
     if ($stroke.Count -ne 1 -or $shadow.Count -ne 1) { throw "$($file.Name) has no single stroke and shadow." }
     $shared = $raw -replace $strokePattern, '$1 style="fill:var(--lg0)"' -replace $shadowPattern, 'style="flood-opacity:var(--lg1)"'
-    if ($null -eq $template) { $template = $shared }
-    if ($shared -ne $template) { throw "$($file.Name) is not the shared artwork." }
+    $art = $shared -replace 'stop-color="#[0-9A-Fa-f]{6}"', 'stop-color'
+    if ($null -eq $plain) { $plain = $art }
+    if ($art -ne $plain) { throw "$($file.Name) is not the shared artwork." }
+    if ($null -eq $template -and $file.Name -like '*-light-*') { $template = $shared }
     $rows[$file.BaseName -replace '^killerscan-logo-', ''] = @($stroke[0].Groups[2].Value.ToLower(), $shadow[0].Groups[1].Value)
 }
 if ($rows.Count -eq 0) { throw "No logo files in $brand." }

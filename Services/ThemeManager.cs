@@ -8,12 +8,12 @@ using System.Windows.Media.Effects;
 // Promoted from KillerShell, the family reference for theme colors, grain and geometry.
 namespace KillerScan.Services
 {
-    // Fifteen palettes. SE98 cannot be written "98SE" because an enum member
+    // Thirteen palettes. SE98 cannot be written "98SE" because an enum member
     // may not start with a digit; ThemeFileName below maps it back to the real file and accent
     // folder name. Order matches KillerNotes, which is the reference for the theme set.
     public enum Theme
     {
-        Dark, Light, Black, SE98, Blood, Greed, Cyanotic, Ectoplasm, Decay,
+        Dark, Light, Black, SE98, Bruised, Ectoplasm, Decay,
         Mourning, Sepulchre, Delirium, Malaise, TrashPolka, Exposure
     }
     public enum Accent { Green, Red, Blue, Purple, Orange, Teal, Yellow, Magenta }
@@ -139,8 +139,9 @@ namespace KillerScan.Services
         private static Accent _lightAccent = Accent.Green;
         private static Accent _blackAccent = Accent.Orange;
         private static Accent _se98Accent  = Accent.Green;
-        // Trash Polka opens on Blood (Red), the accent its base palette bakes in.
+        // Trash Polka and Bruised open on Red, the accent their base palettes bake in.
         private static Accent _trashPolkaAccent = Accent.Red;
+        private static Accent _bruisedAccent = Accent.Red;
         // Exposure opens on rust (Orange), for the same reason.
         private static Accent _exposureAccent = Accent.Orange;
 
@@ -179,6 +180,7 @@ namespace KillerScan.Services
             : t == Theme.SE98 ? _se98Accent
             : t == Theme.TrashPolka ? _trashPolkaAccent
             : t == Theme.Exposure ? _exposureAccent
+            : t == Theme.Bruised ? _bruisedAccent
             : _darkAccent;
 
         private static bool HasAccents(Theme t) => ThemeAccentRules.TakesAccents(ThemeFileName(t));
@@ -232,29 +234,39 @@ namespace KillerScan.Services
 
         /// <summary>Set by App before <see cref="Initialize"/> when the process is running elevated.</summary>
         /// <remarks>
-        /// An admin window gets Blood, and keeps its own theme under its own key. Two reasons
+        /// An admin window gets Bruised in red, and keeps its own theme under its own key. Two reasons
         /// for a separate key rather than just forcing the palette: switching theme inside an
         /// admin window must not rewrite the theme every ordinary window uses, and an elevated
         /// process shares the same HKCU as the unelevated one, so a single key would have them
-        /// fighting over it. Blood is the default rather than a lock - the point is that an
-        /// admin window never comes up looking like a user-level one.
+        /// fighting over it. It is the default rather than a lock - the point is that an
+        /// admin window never comes up looking like a user-level one. Bruised's color has a key of its own
+        /// there too, or a color picked in an ordinary window would take the red away.
         /// </remarks>
         public static bool Elevated { get; set; }
 
         private static string ThemeKey => Elevated ? "ThemeAdmin" : "Theme";
+        private static string BruisedKey => ThemeAccentRules.SettingKey("Bruised") + (Elevated ? "Admin" : "");
 
-        public static void Initialize()
+        /// <summary>The theme that a setting or a command line names, and its color if the name says that too, as the ones of
+        /// older versions do (<see cref="ThemeAccentRules.OldColor"/>). Null for what is no theme.</summary>
+        public static (Theme Theme, Accent? Color)? Named(string? name)
         {
+            Accent? color = ThemeAccentRules.OldColor(name) is { } old ? (Accent)Enum.Parse(typeof(Accent), old) : null;
+            name = ThemeAccentRules.NameOf(name);
             // "98SE" is what the setting has always been written as by the other apps in the
             // family, and it is what the file is called - but it does not parse as the enum
             // member, so it is mapped by hand before TryParse gets a look at it.
-            string? saved = GetSetting(ThemeKey);
-            _current = saved == "98SE" ? Theme.SE98
-                     : Enum.TryParse<Theme>(saved, out var t) && Enum.IsDefined(typeof(Theme), t) ? t
-                     : (Elevated ? Theme.Blood : _current);
-
+            if (name == "98SE") return (Theme.SE98, null);
             // TryParse also accepts any number ("99"), which names no theme file; IsDefined keeps
             // a damaged setting from failing startup.
+            return Enum.TryParse<Theme>(name, out var theme) && Enum.IsDefined(typeof(Theme), theme) ? (theme, color) : null;
+        }
+
+        public static void Initialize()
+        {
+            var saved = Named(GetSetting(ThemeKey));
+            _current = saved?.Theme ?? (Elevated ? Theme.Bruised : _current);
+
             _darkAccent  = Enum.TryParse<Accent>(GetSetting("DarkAccent"),  out var da) && Enum.IsDefined(typeof(Accent), da) ? da : _darkAccent;
             _lightAccent = Enum.TryParse<Accent>(GetSetting("LightAccent"), out var la) && Enum.IsDefined(typeof(Accent), la) ? la : _lightAccent;
             _blackAccent = Enum.TryParse<Accent>(GetSetting("BlackAccent"), out var ba) && Enum.IsDefined(typeof(Accent), ba) ? ba : _blackAccent;
@@ -262,6 +274,7 @@ namespace KillerScan.Services
             _se98Accent  = Enum.TryParse<Accent>(GetSetting("98SEAccent") ?? GetSetting("SE98Accent"), out var wa) && Enum.IsDefined(typeof(Accent), wa) ? wa : _se98Accent;
             _trashPolkaAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("TrashPolka")), out var ta) && Enum.IsDefined(typeof(Accent), ta) ? ta : _trashPolkaAccent;
             _exposureAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("Exposure")), out var ea) && Enum.IsDefined(typeof(Accent), ea) ? ea : _exposureAccent;
+            _bruisedAccent = saved?.Color ?? (Enum.TryParse<Accent>(GetSetting(BruisedKey), out var br) && Enum.IsDefined(typeof(Accent), br) ? br : Accent.Red);
             LoadDict(Current);
         }
 
@@ -269,6 +282,8 @@ namespace KillerScan.Services
         {
             _current = theme;
             _standIn = null;   // a theme picked by hand shows, contrast or not
+            // The name of an older version goes now, so its color is kept for Bruised first.
+            if (ThemeAccentRules.OldColor(GetSetting(ThemeKey)) is { } old) SetSetting(BruisedKey, old);
             // Persist the FILE name, not the enum name, so the stored value reads "98SE" the
             // same way every other app in the family writes it.
             SetSetting(ThemeKey, ThemeFileName(theme));
@@ -283,6 +298,13 @@ namespace KillerScan.Services
             else if (family == Theme.SE98)  { _se98Accent  = accent; SetSetting("98SEAccent",  accent.ToString()); }
             else if (family == Theme.TrashPolka) { _trashPolkaAccent = accent; SetSetting(ThemeAccentRules.SettingKey("TrashPolka"), accent.ToString()); }
             else if (family == Theme.Exposure) { _exposureAccent = accent; SetSetting(ThemeAccentRules.SettingKey("Exposure"), accent.ToString()); }
+            else if (family == Theme.Bruised)
+            {
+                _bruisedAccent = accent;
+                SetSetting(BruisedKey, accent.ToString());
+                // The name of an older version stands for a color, which would go before the new one.
+                if (ThemeAccentRules.OldColor(GetSetting(ThemeKey)) != null) SetSetting(ThemeKey, ThemeFileName(Theme.Bruised));
+            }
             else                            { _darkAccent  = accent; SetSetting("DarkAccent",  accent.ToString()); }
 
             if (Current == family) Reload();
@@ -363,7 +385,7 @@ namespace KillerScan.Services
             //
             // 98SE is the only FLAT theme: a hard 2px frame, raised bevels, a short Win98
             // caption. It carries 126 keys no other palette declares, and controls that bind
-            // them have to resolve on all fifteen themes - so every one gets a neutral default
+            // them have to resolve on all thirteen themes - so every one gets a neutral default
             // here and 98SE's own value simply wins, with no branch on the theme name anywhere.
             //
             // SetIfAbsent, never a plain assignment: the palette is read FIRST and must not be

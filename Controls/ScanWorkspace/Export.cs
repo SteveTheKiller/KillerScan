@@ -205,7 +205,7 @@ namespace KillerScan.Controls
                 // picked; a scan that renames a device while the dialog is open cannot reach the file. The Trash
                 // Polka ink it carries is warmed in the background once there are devices to export.
                 string html = ReportExport.BuildSnapshotHtml(
-                    ActiveDevices, _active.ScannedSubnet, ThemeManager.Current.ToString().ToLowerInvariant(),
+                    ActiveDevices, _active.ScannedSubnet, ReportExport.ThemeOnScreen,
                     _active.ScannedAt, _active.Completion, _active.Refresh,
                     _location.IsTemporary ? string.Empty : LocationName, _active.Adapter);
                 if (ShowExportDialog(dlg) != true) return;

@@ -276,9 +276,7 @@
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="SE98"      Content="{DynamicResource Str_Theme_SE98}"      Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="TrashPolka" Content="{DynamicResource Str_Theme_TrashPolka}" Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Exposure"  Content="{DynamicResource Str_Theme_Exposure}"  Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Blood"     Content="{DynamicResource Str_Theme_Blood}"     Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Greed"     Content="{DynamicResource Str_Theme_Greed}"     Checked="ThemeRadio_Checked"/>
-                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Cyanotic"  Content="{DynamicResource Str_Theme_Cyanotic}"  Checked="ThemeRadio_Checked"/>
+                            <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Bruised"   Content="{DynamicResource Str_Theme_Bruised}"   Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Ectoplasm" Content="{DynamicResource Str_Theme_Ectoplasm}" Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Decay"     Content="{DynamicResource Str_Theme_Decay}"     Checked="ThemeRadio_Checked"/>
                             <RadioButton Style="{StaticResource ThemeRadio}" GroupName="ThemeGroup" Tag="Malaise"   Content="{DynamicResource Str_Theme_Malaise}"   Checked="ThemeRadio_Checked"/>
@@ -853,7 +851,7 @@
                  nothing scanned or a scan stopped short, red while scanning, blue during a deep
                  pass, green when a scan finished. Outside the padded grid so it sits at the
                  window's own edge, and fixed colors rather than theme tokens, because a traffic
-                 light means the same thing in all fourteen themes. -->
+                 light means the same thing in every theme. -->
             <Border x:Name="ScanLight" Width="9" Height="9" CornerRadius="5" Panel.ZIndex="60"
                     HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0"
                     Background="#E0A317" BorderThickness="1" BorderBrush="#40000000"/>

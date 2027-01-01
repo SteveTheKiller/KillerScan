@@ -200,7 +200,7 @@ namespace KillerScan.Controls
             try
             {
                 string html = ReportExport.BuildSnapshotHtml(VisibleDevices(), _entry.Target,
-                    ThemeManager.Current.ToString().ToLowerInvariant(), _entry.ScannedAt, _entry.Completion,
+                    ReportExport.ThemeOnScreen, _entry.ScannedAt, _entry.Completion,
                     location: _entry.LocationName, adapter: _entry.Adapter);
                 ExportFile.WriteText(dialog.FileName, html, Encoding.UTF8);
             }

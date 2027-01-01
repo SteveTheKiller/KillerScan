@@ -74,7 +74,7 @@ namespace KillerScan.Services
             // Keep Alive: the event log on the flyout surface, and up / down / waiting in the
             // terminal palette's red and green, which are already tuned per theme.
             ThemeManager.Mirror(d, "WatchLogBrush", "MenuBackgroundBrush");
-            var ansi = Terminal.TerminalPalette.AnsiFor(theme);
+            var ansi = Terminal.TerminalPalette.AnsiFor(theme, accent);
             ThemeManager.SetIfAbsent(d, "WatchUpBrush", Frozen(ansi[2]));
             ThemeManager.SetIfAbsent(d, "WatchDownBrush", Frozen(ansi[1]));
             ThemeManager.SetIfAbsent(d, "WatchIdleBrush", Frozen(ansi[8]));

@@ -155,9 +155,7 @@
     <sys:String x:Key="Str_Theme_Light">Açık</sys:String>
     <sys:String x:Key="Str_Theme_Black">Siyah</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Kan</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Hırs</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Siyanotik</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Morluk</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplazma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Çürüme</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Halsizlik</sys:String>

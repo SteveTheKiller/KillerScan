@@ -65,11 +65,11 @@ public partial class App : Application
         if (Option("theme") is { } name)
         {
             // An unknown name is ignored with a note, so a typo starts the app as usual.
-            // TryParse also takes any number, so a number has to name a real theme or accent too.
-            Theme? known = name == "98SE" ? Theme.SE98 : Enum.TryParse<Theme>(name, out var named) && Enum.IsDefined(named) ? named : null;
-            if (known is { } theme)
+            // TryParse also takes any number, so a number has to name a real accent too.
+            if (ThemeManager.Named(name) is var (theme, color))
             {
                 ThemeManager.Apply(theme);
+                if (color is { } its) ThemeManager.ApplyAccent(theme, its);   // Blood, Greed and Cyanotic name a color of Bruised
                 if (Option("accent") is { } accent)
                 {
                     if (Enum.TryParse<Accent>(accent, out var picked) && Enum.IsDefined(picked)) ThemeManager.ApplyAccent(theme, picked);

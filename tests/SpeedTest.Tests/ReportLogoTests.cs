@@ -32,7 +32,7 @@ internal static class ReportLogoTests
             Line("function updateLogo(){"),
             "function show(t){document.documentElement.className='theme-'+t;updateLogo();",
             "  return (logo.style.display!=='none')+','+(wm.style.display!=='none')+','+logo.style.props['--lg0']+','+logo.style.props['--lg1'];}",
-            "WScript.Echo(show('blood')+'|'+show('se98')+'|'+show('light')+'|'+show('black'));");
+            "WScript.Echo(show('bruised-red')+'|'+show('se98')+'|'+show('light')+'|'+show('black'));");
         string path = Path.Combine(Path.GetTempPath(), "KillerScan-ReportLogo-" + Guid.NewGuid().ToString("N") + ".js");
         File.WriteAllText(path, script);
         try
@@ -45,7 +45,7 @@ internal static class ReportLogoTests
             string error = process.StandardError.ReadToEnd().Trim();
             process.WaitForExit();
             if (process.ExitCode != 0) throw new InvalidOperationException("Report logo script failed: " + error);
-            // Blood has its own stroke, Light and Black the default green accent's, and Light the softer shadow.
+            // Bruised in red has its own stroke, Light and Black the default green accent's, and Light the softer shadow.
             // 98SE has the name in plain letters.
             const string expected = "true,false,#f8c99e,0.75|false,true,#f8c99e,0.75|true,false,#6be45c,0.42|true,false,#00ff66,0.75";
             if (output != expected)
@@ -58,7 +58,7 @@ internal static class ReportLogoTests
         {
             string key = theme.ToString().ToLowerInvariant();
             string themed = ReportExport.BuildHtml([new NetworkDevice { IpAddress = "192.0.2.10" }], "192.0.2.0/24", key);
-            if (!themed.Contains("html.theme-" + key + "{--bg:") || !themed.Contains("['" + key + "','"))
+            if (!themed.Contains("html.theme-" + key + (theme == Theme.Bruised ? "-red" : "") + "{--bg:") || !themed.Contains("['" + key + "','"))
                 throw new InvalidOperationException("The report has a palette and a swatch for the " + theme + " theme.");
         }
         // Trash Polka carries the app's window ink: the ink and the accent mask as embedded PNGs, scoped to the theme and

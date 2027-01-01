@@ -5,20 +5,29 @@ namespace KillerScan.Services
     /// <summary>
     /// The accent rules for each theme family, by its file name ("Dark", "98SE", "TrashPolka"): whether it takes
     /// accents, which accent its base palette bakes in, and the setting its chosen accent is saved under. The older
-    /// neutral families bake Green; Trash Polka bakes Red (Blood) and Exposure Orange (rust), so their overlays cover the
+    /// neutral families bake Green; Trash Polka and Bruised bake Red and Exposure Orange (rust), so their overlays cover the
     /// other seven, Green included.
     /// </summary>
     internal static class ThemeAccentRules
     {
         private static readonly HashSet<string> AccentFamilies = new(StringComparer.Ordinal)
         {
-            "Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure",
+            "Dark", "Light", "Black", "98SE", "TrashPolka", "Exposure", "Bruised",
         };
 
         internal static bool TakesAccents(string family) => AccentFamilies.Contains(family);
 
-        internal static string BakedAccent(string family) => family switch { "TrashPolka" => "Red", "Exposure" => "Orange", _ => "Green" };
+        internal static string BakedAccent(string family) => family switch { "TrashPolka" or "Bruised" => "Red", "Exposure" => "Orange", _ => "Green" };
 
         internal static string SettingKey(string family) => family + "Accent";
+
+        /// <summary>Bruised's color under the name its theme once had, or null for any other name. Blood, Greed and Cyanotic
+        /// were themes of their own and are still saved on people's computers. Such a name is read this way each time and
+        /// stays saved until something new is picked, so an older version still knows it. Its color goes before any that is
+        /// saved for Bruised.</summary>
+        internal static string? OldColor(string? savedTheme) => savedTheme switch { "Blood" => "Red", "Greed" => "Green", "Cyanotic" => "Blue", _ => null };
+
+        /// <summary>The name of a saved theme as it is today.</summary>
+        internal static string? NameOf(string? savedTheme) => OldColor(savedTheme) == null ? savedTheme : "Bruised";
     }
 }

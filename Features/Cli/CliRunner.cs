@@ -287,9 +287,12 @@ namespace KillerScan.Features.Cli
 
         private static readonly string[] HtmlThemes =
         [
-            "dark", "light", "black", "98se", "blood", "greed", "cyanotic", "ectoplasm",
+            "dark", "light", "black", "98se", "bruised", "ectoplasm",
             "decay", "malaise", "sepulchre", "delirium", "mourning", "trashpolka", "exposure"
         ];
+
+        // Three colors of Bruised were themes of their own before 2.1.0, and scripts still name them.
+        private static readonly string[] OldHtmlThemes = ["blood", "greed", "cyanotic"];
 
         /// <summary>
         /// Where the uiscan command is, or -1. It has to come first, after any demo switch, because
@@ -629,7 +632,7 @@ namespace KillerScan.Features.Cli
             var (format, formatFromExtension) = ResolveFormat(options, Value(options, "/format", "--format"), exportPath);
             if (format.Length == 0) return Usage(err, "format must be table, csv, json, or html, with only one format selected.");
             string theme = Value(options, "/theme", "--theme") ?? "dark";
-            if (!HtmlThemes.Contains(theme, StringComparer.OrdinalIgnoreCase))
+            if (!HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase))
                 return Usage(err, "/theme must name one of: " + string.Join(", ", HtmlThemes) + ".");
             var devices = entry.Devices.Select(saved => new NetworkDevice
             {
@@ -941,7 +944,7 @@ namespace KillerScan.Features.Cli
             int limit = ParsePositive(options, "/limit", "--limit");
             if (limit == -1) return Usage(err, "/limit must be a positive integer.");
             string theme = Value(options, "/theme", "--theme") ?? "dark";
-            if (!HtmlThemes.Contains(theme, StringComparer.OrdinalIgnoreCase))
+            if (!HtmlThemes.Concat(OldHtmlThemes).Contains(theme, StringComparer.OrdinalIgnoreCase))
                 return Usage(err, "/theme must name one of: " + string.Join(", ", HtmlThemes) + ".");
             int[]? ports = ParsePorts(Value(options, "/ports", "--ports"));
             if (ports != null && ports.Length == 0) return Usage(err, "/ports must be comma-separated numbers from 1 to 65535.");

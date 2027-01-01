@@ -147,9 +147,7 @@
     <sys:String x:Key="Str_Theme_Light">Jasny</sys:String>
     <sys:String x:Key="Str_Theme_Black">Czarny</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Krew</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Chciwość</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Sinica</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Siniak</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplazma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Rozkład</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Marazm</sys:String>

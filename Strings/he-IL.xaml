@@ -179,9 +179,7 @@
     <sys:String x:Key="Str_Theme_Light">בהיר</sys:String>
     <sys:String x:Key="Str_Theme_Black">שחור</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">דם</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">חמדנות</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">כחלון</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">חבול</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">אקטופלזמה</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ריקבון</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">חוסר נוחות</sys:String>

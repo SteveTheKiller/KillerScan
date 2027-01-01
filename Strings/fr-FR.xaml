@@ -155,9 +155,7 @@
     <sys:String x:Key="Str_Theme_Light">Clair</sys:String>
     <sys:String x:Key="Str_Theme_Black">Noir</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Sang</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Avarice</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotique</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Meurtri</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasme</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Décomposition</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>

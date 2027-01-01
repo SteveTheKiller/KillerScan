@@ -81,6 +81,7 @@ internal static class Program
             .SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime { ShutdownMode = ShutdownMode.OnExplicitShutdown });
 
         if (tabsOnly) { TabsSettle.Run(maximize: true); TabsSettle.Run(maximize: false); return Result(); }
+        OldThemesAreBruised();
         CodeFontIsInstalled();
         AddressesShowWhole();
         WindowParts.Run();
@@ -102,6 +103,13 @@ internal static class Program
         OpensBesideTheRail(Locale.EnUS, "from the left edge");
         OpensBesideTheRail(Locale.FaIR, "from the right edge, in Persian");
         return Result();
+    }
+
+    private static void OldThemesAreBruised()
+    {
+        string found = "";
+        try { BruisedSettingsTests.Run(); } catch (Exception ex) { found = ex.Message; }
+        Check("a saved Blood, Greed or Cyanotic opens as Bruised in its own color", found.Length == 0, found);
     }
 
     private static int Result()

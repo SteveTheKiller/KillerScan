@@ -179,9 +179,7 @@
     <sys:String x:Key="Str_Theme_Light">ہلکا</sys:String>
     <sys:String x:Key="Str_Theme_Black">سیاہ</sys:String>
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">خون</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">لالچ</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">نیلگوں</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">چوٹ زدہ</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">ایکٹوپلازم</sys:String>
     <sys:String x:Key="Str_Theme_Decay">زوال</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">بے چینی</sys:String>
