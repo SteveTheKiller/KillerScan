@@ -4,6 +4,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Keep Alive's states as words on the cards and in their log, in all eight colors. -->
+    <SolidColorBrush x:Key="WatchUpBrush" Color="#65dc72" />
+    <SolidColorBrush x:Key="WatchDownBrush" Color="#ffb0af" />
     <SolidColorBrush x:Key="KsCatViews" Color="#00fff9" />
     <SolidColorBrush x:Key="KsCatScan" Color="#39ff14" />
     <SolidColorBrush x:Key="KsCatDevice" Color="#ffd319" />
