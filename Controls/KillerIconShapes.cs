@@ -13,8 +13,8 @@ namespace KillerFamily.Controls
         internal const double Box = 16;
         /// <summary>How far the outline reaches around Body and Over: a line of twice this width with round joins, behind the shape.</summary>
         internal const double Outline = 1.08;
-        internal const string OutlineFrom = "#ffffff", OutlineTo = "#b4b4b4", BodyColor = "#070707", LightColor = "#f1f1f1";
-        /// <summary>The outline's gradient runs from this point to the other one, on both axes.</summary>
+        internal const string OutlineFrom = "#f0f0f0", OutlineTo = "#c0c0c0", BodyColor = "#070707", LightColor = "#e6e6e6";
+        /// <summary>The outline's gradient runs straight down, from this height to the other one.</summary>
         internal const double GradientFrom = 1.6, GradientTo = 14.4;
 
         internal static readonly Dictionary<string, KillerIconShape> ByName = new()

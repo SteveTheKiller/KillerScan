@@ -442,9 +442,9 @@ namespace KillerFamily.Controls
         {
             Color from = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineFrom), to = (Color)ColorConverter.ConvertFromString(KillerIconShapes.OutlineTo);
 #if NET48 || WINDOWS
-            var brush = new LinearGradientBrush(from, to, new Point(KillerIconShapes.GradientFrom, KillerIconShapes.GradientFrom), new Point(KillerIconShapes.GradientTo, KillerIconShapes.GradientTo)) { MappingMode = BrushMappingMode.Absolute };
+            var brush = new LinearGradientBrush(from, to, new Point(0, KillerIconShapes.GradientFrom), new Point(0, KillerIconShapes.GradientTo)) { MappingMode = BrushMappingMode.Absolute };   // straight down
 #else
-            Avalonia.RelativePoint At(double both) => new(both, both, Avalonia.RelativeUnit.Absolute);
+            Avalonia.RelativePoint At(double down) => new(0, down, Avalonia.RelativeUnit.Absolute);
             var brush = new Avalonia.Media.LinearGradientBrush { StartPoint = At(KillerIconShapes.GradientFrom), EndPoint = At(KillerIconShapes.GradientTo),
                 GradientStops = { new Avalonia.Media.GradientStop(from, 0), new Avalonia.Media.GradientStop(to, 1) } };
 #endif

@@ -427,7 +427,9 @@ namespace KillerFamily.Shell
             mark.Children.Add(shadow);
             mark.Children.Add(BrandWords(lead, accent, null));
             panel.Children.Add(mark);
-            return panel;
+            // The icon and the name in one piece, where the theme and the app have it.
+            KillerScan.Controls.AppMark.SetPlain(panel, true);
+            return new KillerScan.Controls.AppMark { HorizontalAlignment = HorizontalAlignment.Center, IsHitTestVisible = false, Children = { panel } };
         }
 
         /// <summary>The two wordmark words; a null brush takes the theme's text and accent logo colors.</summary>

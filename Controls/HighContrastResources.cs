@@ -141,7 +141,7 @@ namespace KillerFamily.Accessibility
                 "CalendarEvenColumnBrush", "CalendarOddColumnBrush", "CalendarEvenHeaderBrush", "CalendarOddHeaderBrush",
                 "CalendarOutsideMonthBrush", "CalendarWeekendBrush", "CalendarWeekendHeaderBrush", "CalendarDayHoverBrush",
                 "CalendarWeekendHoverBrush", "GraphCanvasBrush", "ListPaneBrush", "OutlineFaceBrush", "TextFieldBrush",
-                "SearchFieldBrush", "ScrollTrackBrush", "RadioWellBrush", "ChipFaceBrush", "ChipHoverBrush", "ChipHoverFaceBrush", "ChipBrush",
+                "SearchFieldBrush", "ScrollTrackBrush", "RadioWellBrush", "CheckBoxBackgroundBrush", "ChipFaceBrush", "ChipHoverBrush", "ChipHoverFaceBrush", "ChipBrush",
                 "ToolHoverFaceBrush", "ButtonFaceBrush", "ButtonHoverFaceBrush", "DangerFaceBrush",
                 "IconButtonFaceBrush", "IconButtonHoverFaceBrush", "IconButtonPressedFaceBrush",
                 "SecondaryGrayBrush", "SecondaryFaceBrush", "SecondaryHoverFaceBrush", "SecondaryPressedFaceBrush",
@@ -230,6 +230,9 @@ namespace KillerFamily.Accessibility
         {
             if (_owner == null || _overlay == null) return;
             foreach (Window window in Application.Current.Windows) SetIsActive(window, true);
+            // The app's name is in letters here, and a file's name stands beside it as it does beside letters.
+            foreach (string key in new[] { "FileNameMargin", "FileNameTransform" })
+                if (Application.Current.TryFindResource("Plain" + key) is { } plain) _overlay[key] = plain;
             // Locale loaders reserve merged dictionary slots. Local overrides leave those slots
             // and the saved app palette intact, including while a language or theme changes.
             var localKeys = new HashSet<object>();

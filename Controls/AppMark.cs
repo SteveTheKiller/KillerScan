@@ -1,0 +1,381 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+#if NET48 || WINDOWS
+using System.Windows.Automation.Peers;
+#endif
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using KillerFamily.Controls;
+#if NET48 || WINDOWS
+using PieceBase = System.Windows.FrameworkElement;
+#else
+using PieceBase = KillerFamily.Compat.DrawnElement;
+using System.Windows.Automation.Peers;
+#endif
+
+namespace KillerFamily.Controls
+{
+    /// <summary>What a part of the artwork is filled with. Paper is the border's fade over the part's own height.</summary>
+    internal enum KillerWordmarkInk { Black, Gray, Red, Stroke, Paper }
+
+    /// <summary>A part of the icon, or of the words with the stroke behind them. StartY and EndY are where a Paper part's fade begins and ends.</summary>
+    internal sealed class KillerWordmarkPart
+    {
+        internal KillerWordmarkPart(KillerWordmarkInk ink, bool icon, string path, double startY = 0, double endY = 0) =>
+            (Ink, Icon, Path, StartY, EndY) = (ink, icon, path, startY, endY);
+        internal KillerWordmarkInk Ink { get; }
+        internal bool Icon { get; }
+        internal string Path { get; }
+        internal double StartY { get; }
+        internal double EndY { get; }
+    }
+
+    /// <summary>A border and where it lies: the box it fills, and the start and the end of its fade.</summary>
+    internal sealed class KillerWordmarkBorder
+    {
+        internal KillerWordmarkBorder(double x, double y, double width, double height, double startX, double startY, double endX, double endY, string path) =>
+            (X, Y, Width, Height, StartX, StartY, EndX, EndY, Path) = (x, y, width, height, startX, startY, endX, endY, path);
+        internal double X { get; }
+        internal double Y { get; }
+        internal double Width { get; }
+        internal double Height { get; }
+        internal double StartX { get; }
+        internal double StartY { get; }
+        internal double EndX { get; }
+        internal double EndY { get; }
+        internal string Path { get; }
+    }
+
+    /// <summary>An app's icon and name in one piece, as Branding draws it (Resources/WordmarkArt.cs in each app). The unit is a title bar
+    /// pixel, and all paths share one set of coordinates. The parts come from back to front.</summary>
+    internal sealed class KillerWordmark
+    {
+        internal KillerWordmark(double baseline, double middle, KillerWordmarkPart[] parts, KillerWordmarkBorder whole, KillerWordmarkBorder icon, KillerWordmarkBorder words) =>
+            (Baseline, Middle, Parts, Whole, Icon, Words) = (baseline, middle, parts, whole, icon, words);
+        internal double Baseline { get; }
+        internal double Middle { get; }
+        internal KillerWordmarkPart[] Parts { get; }
+        internal KillerWordmarkBorder Whole { get; }
+        internal KillerWordmarkBorder Icon { get; }
+        internal KillerWordmarkBorder Words { get; }
+    }
+}
+
+namespace KillerScan.Controls
+{
+    /// <summary>What an AppMark shows: the icon and the name in one piece, or one of the two.</summary>
+    public enum AppMarkPart { Whole, Icon, Words }
+
+    /// <summary>
+    /// The app's icon and name in one piece on a shared border, for title bars, captions and the About card. An app gives it the artwork
+    /// at startup, beside DialogChrome.IconUri: <c>AppMark.Art = WordmarkArt.Own;</c>
+    /// <para>What it contains, such as a file's name, stands 8 after the border with its first text on the line "Killer" stands on.</para>
+    /// <para>The stroke has the accent's color (HeadingMarkerBrush). In a window from right to left the piece is on the other side and not
+    /// mirrored. 98SE and a Windows contrast theme (CutPaper is false) have no piece, and neither has an app without artwork. What they show
+    /// instead is a child marked <c>AppMark.Plain="True"</c>, which has the whole place to itself and is hidden while there is a piece.</para>
+    /// <para>The mark fills its bar's height and puts the middle of the icon and the stroke on the middle of the bar. A drip and the shadow
+    /// reach past it, so nothing around it clips.</para>
+    /// </summary>
+    public sealed class AppMark : Panel
+    {
+        // The looks of the piece. Everything that is likely to be tuned is here.
+        private static readonly Color First = Color.FromRgb(0xF0, 0xF0, 0xF0), Last = Color.FromRgb(0xC8, 0xC8, 0xC8);
+        private static readonly Color Black = Color.FromRgb(0x08, 0x08, 0x08), Gray = Color.FromRgb(0x30, 0x30, 0x30), Red = Color.FromRgb(0xD7, 0x1C, 0x1C);
+        /// <summary>The shadow in black: right, down, how soft as a standard deviation, and how strong on a dark and on a light theme.</summary>
+        private const double ShadowX = 0.9, ShadowY = 1.1, ShadowSoft = 1.0, ShadowOnDark = 0.75, ShadowOnLight = 0.42;
+        /// <summary>Between the border and the title.</summary>
+        private const double Gap = 8;
+
+        /// <summary>The app's own artwork, or null for a name in letters.</summary>
+        internal static KillerWordmark? Art { get; set; }
+
+        public static readonly DependencyProperty ShowsProperty = DependencyProperty.Register(
+            nameof(Shows), typeof(AppMarkPart), typeof(AppMark), new PropertyMetadata(AppMarkPart.Whole, Again));
+        public AppMarkPart Shows { get => GetValue(ShowsProperty) is AppMarkPart part ? part : AppMarkPart.Whole; set => SetValue(ShowsProperty, value); }
+
+        /// <summary>1 is a title bar's size, where the icon is about 30 high.</summary>
+        public static readonly DependencyProperty ScaleProperty = DependencyProperty.Register(
+            nameof(Scale), typeof(double), typeof(AppMark), new PropertyMetadata(1.0, Again));
+        public double Scale { get => GetValue(ScaleProperty) is double scale ? scale : 1; set => SetValue(ScaleProperty, value); }
+
+        private static readonly DependencyProperty PaperProperty = DependencyProperty.Register("Paper", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty StrokeProperty = DependencyProperty.Register("Stroke", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+        private static readonly DependencyProperty InkProperty = DependencyProperty.Register("Ink", typeof(object), typeof(AppMark), new PropertyMetadata(null, Again));
+
+        /// <summary>Marks what stands here while there is no piece.</summary>
+        public static readonly DependencyProperty PlainProperty = DependencyProperty.RegisterAttached("Plain", typeof(bool), typeof(AppMark), new PropertyMetadata(false));
+        public static bool GetPlain(DependencyObject on) => on.GetValue(PlainProperty) is true;
+        public static void SetPlain(DependencyObject on, bool value) => on.SetValue(PlainProperty, value);
+
+        private readonly Piece _piece;
+
+        public AppMark()
+        {
+            _piece = new Piece(this);
+            Children.Add(_piece);
+            this.SetResourceReference(PaperProperty, "CutPaper");
+            this.SetResourceReference(StrokeProperty, "HeadingMarkerBrush");
+            this.SetResourceReference(InkProperty, "TextBrush");
+        }
+
+        private static void Again(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is not AppMark mark || mark._piece is null) return;
+            mark.InvalidateMeasure();
+            mark._piece.InvalidateVisual();
+        }
+
+        /// <summary>Whether the icon and the name are one piece here, which the theme and the app's artwork decide.</summary>
+        public bool HasPiece => Art is not null && GetValue(PaperProperty) is true;
+
+        /// <summary>The scale at which the icon alone fills a square of this size, with its shadow.</summary>
+        internal static double IconScale(double side) => Art is { } art ? side / (Math.Max(art.Icon.Width, art.Icon.Height) + 2 * Reach) : 1;
+
+        private static KillerWordmarkBorder Border(KillerWordmark art, AppMarkPart part) => part switch { AppMarkPart.Icon => art.Icon, AppMarkPart.Words => art.Words, _ => art.Whole };
+
+        // The border's box without what hangs out of it at the foot, so that the middle of the icon and the stroke is the middle of this.
+        private Size Body(KillerWordmark art)
+        {
+            var border = Border(art, Shows);
+            return new Size(border.Width * Scale, 2 * (art.Middle - border.Y) * Scale);
+        }
+
+        protected override Size MeasureOverride(Size room)
+        {
+            bool piece = HasPiece;
+            _piece.Visibility = piece ? Visibility.Visible : Visibility.Collapsed;
+            double wide = 0, high = 0;
+            foreach (var child in Own())
+            {
+                bool plain = GetPlain(child);
+                child.Visibility = plain == piece ? Visibility.Collapsed : Visibility.Visible;
+                if (piece || !plain) continue;
+                child.Measure(room);
+                (wide, high) = (Math.Max(wide, child.DesiredSize.Width), Math.Max(high, child.DesiredSize.Height));
+            }
+            if (!piece || Art is not { } art) return new Size(wide, high);
+            Size body = Body(art);
+            _piece.Measure(body);
+            (wide, high) = (body.Width, body.Height);
+            foreach (var child in Own().Where(c => !GetPlain(c)))
+            {
+                child.Measure(new Size(Math.Max(0, room.Width - wide - Gap), double.PositiveInfinity));
+                if (child.DesiredSize.Width > 0) wide += Gap + child.DesiredSize.Width;
+            }
+            // Asking for more than there is would have WPF clip everything that hangs out.
+            return new Size(Math.Min(wide, room.Width), Math.Min(high, room.Height));
+        }
+
+        private IEnumerable<FrameworkElement> Own() => Children.OfType<FrameworkElement>().Where(c => !ReferenceEquals(c, _piece));
+
+        protected override Size ArrangeOverride(Size size)
+        {
+            if (!HasPiece || Art is not { } art)
+            {
+                foreach (var child in Own().Where(GetPlain)) child.Arrange(new Rect(0, 0, size.Width, size.Height));
+                return size;
+            }
+            Size body = Body(art);
+            // Never above the bar, where the window ends when it fills the screen.
+            double top = Math.Max(0, (size.Height - body.Height) / 2);
+            _piece.Arrange(new Rect(0, top, body.Width, body.Height));
+            double x = body.Width, line = top + (art.Baseline - Border(art, Shows).Y) * Scale;
+            foreach (var child in Own().Where(c => !GetPlain(c)))
+            {
+                x += child.DesiredSize.Width > 0 ? Gap : 0;
+                var place = new Rect(x, 0, Math.Max(0, Math.Min(child.DesiredSize.Width, size.Width - x)), child.DesiredSize.Height);
+                child.Arrange(place);
+                // Its first text is found once it has its place.
+                double stands = Title(child) is { } text ? text.TranslatePoint(new Point(0, Foot(text)), child).Y : child.DesiredSize.Height;
+                child.Arrange(new Rect(x, line - stands, place.Width, place.Height));   // the window rounds it to its own pixels
+                x += place.Width;
+            }
+            return size;
+        }
+
+        private static TextBlock? Title(DependencyObject at)
+        {
+            if (at is TextBlock { Text.Length: > 0, Visibility: Visibility.Visible } text) return text;
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(at); i++)
+                if (Title(VisualTreeHelper.GetChild(at, i)) is { } found) return found;
+            return null;
+        }
+
+#if NET48 || WINDOWS
+        private static double Foot(TextBlock text) => text.BaselineOffset;
+#else
+        private static double Foot(TextBlock text) => text.TextLayout.Baseline;
+#endif
+
+#if NET48 || WINDOWS
+        protected override AutomationPeer OnCreateAutomationPeer() => new NamePeer(this);
+#else
+        protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new NamePeer(this);
+#endif
+
+        /// <summary>A screen reader reads the piece as the app's name.</summary>
+#if NET48 || WINDOWS
+        private sealed class NamePeer : FrameworkElementAutomationPeer
+        {
+            internal NamePeer(AppMark mark) : base(mark) { }
+            private bool Speaks => ((AppMark)Owner).HasPiece;
+            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Text;
+            protected override string GetClassNameCore() => nameof(AppMark);
+            protected override string GetNameCore() => Speaks ? KillerScan.Services.AppInfo.DisplayName : "";
+            protected override bool IsControlElementCore() => Speaks;
+            protected override bool IsContentElementCore() => Speaks;
+        }
+#else
+        private sealed class NamePeer(AppMark mark) : Avalonia.Automation.Peers.ControlAutomationPeer(mark)
+        {
+            protected override Avalonia.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() => Avalonia.Automation.Peers.AutomationControlType.Text;
+            protected override string? GetNameCore() => mark.HasPiece ? KillerScan.Services.AppInfo.DisplayName : "";
+            protected override bool IsControlElementCore() => mark.HasPiece;
+            protected override bool IsContentElementCore() => mark.HasPiece;
+        }
+#endif
+
+        // ---- the piece ----
+
+        private static KillerWordmark? _known;
+        private static Dictionary<string, Geometry> _shapes = new();
+        private static Dictionary<(AppMarkPart, double), BitmapSource> _shadows = new();
+
+        private static void Renew()
+        {
+            if (ReferenceEquals(_known, Art)) return;
+            (_known, _shapes, _shadows) = (Art, new(), new());
+        }
+
+        private static Geometry Shape(string path)
+        {
+            Renew();
+            if (_shapes.TryGetValue(path, out var made)) return made;
+            Geometry shape = Geometry.Parse(path);
+#if NET48 || WINDOWS
+            shape.Freeze();
+#endif
+            return _shapes[path] = shape;
+        }
+
+        /// <summary>Pixels for one unit in the shadow's picture, and how far it reaches past the border. It is soft, so it is never sharper
+        /// than that on any screen.</summary>
+        private const int Fine = 3, Reach = 4;
+
+        // How wide or high the shadow's picture is for a border of this size, in units.
+        private static int Room(double side) => (int)Math.Ceiling(side + 2 * Reach);
+
+        /// <summary>The border's shadow, drawn once for each strength and then kept.</summary>
+        internal static BitmapSource? ShadowFor(AppMarkPart part, double strength)
+        {
+            if (Art is not { } art) return null;
+            Renew();
+            if (_shadows.TryGetValue((part, strength), out var made)) return made;
+            var border = Border(art, part);
+            int wide = Room(border.Width) * Fine, high = Room(border.Height) * Fine;
+            var visual = new DrawingVisual();
+            using (var opened = visual.RenderOpen())
+            {
+                DrawingContext dc = opened;   // an app's own Linux layer can give less than that here
+                dc.PushTransform(new MatrixTransform(new Matrix(Fine, 0, 0, Fine, (Reach - border.X) * Fine, (Reach - border.Y) * Fine)));
+                dc.DrawGeometry(Brushes.Black, null, Shape(border.Path));
+                dc.Pop();
+            }
+            var drawn = new RenderTargetBitmap(wide, high, 96, 96, PixelFormats.Pbgra32);
+            drawn.Render(visual);
+            var pixels = new byte[wide * high * 4];
+            drawn.CopyPixels(pixels, wide * 4, 0);
+            var dark = new double[wide * high];
+            for (int i = 0; i < dark.Length; i++) dark[i] = pixels[4 * i + 3];
+            dark = Soften(Soften(dark, wide, high, 1), wide, high, wide);
+            Array.Clear(pixels, 0, pixels.Length);
+            for (int i = 0; i < dark.Length; i++) pixels[4 * i + 3] = (byte)Math.Round(dark[i] * strength);
+            var picture = new WriteableBitmap(wide, high, 96, 96, PixelFormats.Pbgra32, null);
+            picture.WritePixels(new Int32Rect(0, 0, wide, high), pixels, wide * 4, 0);
+#if NET48 || WINDOWS
+            picture.Freeze();
+#endif
+            return _shadows[(part, strength)] = picture;
+        }
+
+        // One pass of a bell curve, along the rows with a step of 1 and down the columns with a step of one row.
+        private static double[] Soften(double[] from, int wide, int high, int step)
+        {
+            int reach = (int)Math.Ceiling(3 * ShadowSoft * Fine);
+            double[] bell = Enumerable.Range(-reach, 2 * reach + 1).Select(i => Math.Exp(-i * i / (2 * ShadowSoft * Fine * ShadowSoft * Fine))).ToArray();
+            double all = bell.Sum();
+            var to = new double[from.Length];
+            for (int y = 0; y < high; y++)
+                for (int x = 0; x < wide; x++)
+                {
+                    int at = step == 1 ? x : y, last = step == 1 ? wide : high;
+                    double sum = 0;
+                    for (int i = Math.Max(-reach, -at); i <= reach && at + i < last; i++) sum += bell[i + reach] * from[y * wide + x + i * step];
+                    to[y * wide + x] = sum / all;
+                }
+            return to;
+        }
+
+        private static Brush Fade(double top, double foot)
+        {
+            var fade = new LinearGradientBrush
+            {
+#if NET48 || WINDOWS
+                MappingMode = BrushMappingMode.Absolute,
+                StartPoint = new Point(0, top), EndPoint = new Point(0, foot),
+#else
+                StartPoint = new Avalonia.RelativePoint(0, top, Avalonia.RelativeUnit.Absolute), EndPoint = new Avalonia.RelativePoint(0, foot, Avalonia.RelativeUnit.Absolute),
+#endif
+            };
+            fade.GradientStops.Add(new GradientStop(First, 0));
+            fade.GradientStops.Add(new GradientStop(Last, 1));
+            return fade;
+        }
+
+        private sealed class Piece : PieceBase
+        {
+            private readonly AppMark _mark;
+            internal Piece(AppMark mark) => _mark = mark;
+
+#if !NET48 && !WINDOWS
+            /// <summary>As with a picture, its drawing is never mirrored.</summary>
+            protected override bool BypassFlowDirectionPolicies => true;
+#endif
+
+            protected override void OnRender(DrawingContext dc)
+            {
+                if (!_mark.HasPiece || Art is not { } art) return;
+                var border = Border(art, _mark.Shows);
+                double scale = _mark.Scale, back = 1, shift = 0;
+#if NET48 || WINDOWS
+                // WPF mirrors what an element draws in a window from right to left. This turns it back.
+                if (FlowDirection == FlowDirection.RightToLeft) (back, shift) = (-1, RenderSize.Width);
+                dc.DrawRectangle(Brushes.Transparent, null, new Rect(RenderSize));   // all of it can be clicked and has the tooltip
+#endif
+                dc.PushTransform(new MatrixTransform(new Matrix(back * scale, 0, 0, scale, shift - back * border.X * scale, -border.Y * scale)));
+                bool light = _mark.GetValue(InkProperty) is SolidColorBrush { Color: var ink } && ink.R + ink.G + ink.B < 384;
+                if (ShadowFor(_mark.Shows, light ? ShadowOnLight : ShadowOnDark) is { } shadow)
+                    dc.DrawImage(shadow, new Rect(border.X - Reach + ShadowX, border.Y - Reach + ShadowY, Room(border.Width), Room(border.Height)));
+                dc.DrawGeometry(Fade(border.StartY, border.EndY), null, Shape(border.Path));
+                foreach (var part in art.Parts)
+                {
+                    if (_mark.Shows == AppMarkPart.Icon && !part.Icon || _mark.Shows == AppMarkPart.Words && part.Icon) continue;
+                    Brush fill = part.Ink switch
+                    {
+                        KillerWordmarkInk.Stroke => _mark.GetValue(StrokeProperty) as Brush ?? Brushes.Transparent,
+                        KillerWordmarkInk.Paper => Fade(part.StartY, part.EndY),
+                        KillerWordmarkInk.Gray => new SolidColorBrush(Gray),
+                        KillerWordmarkInk.Red => new SolidColorBrush(Red),
+                        _ => new SolidColorBrush(Black),
+                    };
+                    dc.DrawGeometry(fill, null, Shape(part.Path));
+                }
+                dc.Pop();
+            }
+        }
+    }
+}

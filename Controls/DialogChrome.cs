@@ -31,6 +31,7 @@ using Image = KillerScan.Controls.AppIcon;   // the Linux icon draws itself and 
 //     DialogChrome.AppName       = "KillerNotes";
 //     DialogChrome.WordmarkSplit = 6;   // "Killer" | "Notes"
 //     DialogChrome.IconUri       = new Uri("pack://application:,,,/Resources/kn-icon.ico");
+//     AppMark.Art                = WordmarkArt.Own;   // the icon and the name in one piece (AppMark.cs)
 namespace KillerScan.Controls
 {
     internal static class DialogChrome
@@ -75,7 +76,18 @@ namespace KillerScan.Controls
         /// gradient on several themes, and TextBrush is the color calibrated for the CONTENT
         /// surface (black on a light theme), which vanishes against it.
         /// </summary>
-        public static UIElement Wordmark(string subtitle) => Wordmark(subtitle, AppName, WordmarkSplit, IconUri);
+        public static UIElement Wordmark(string subtitle)
+        {
+            // The icon and the name in one piece, where the theme and the app have it (AppMark.cs). A caption with a name of
+            // its own, as below, has no such piece.
+            var title = new TextBlock { Text = subtitle, TextTrimming = TextTrimming.CharacterEllipsis };
+            title.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            title.SetResourceReference(TextBlock.FontSizeProperty, "TitleSubtitleSize");
+            title.SetResourceReference(TextBlock.ForegroundProperty, "ChromeTextBrush");
+            UIElement row = Wordmark(subtitle, AppName, WordmarkSplit, IconUri);
+            AppMark.SetPlain(row, true);
+            return new AppMark { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Children = { title, row } };
+        }
 
         /// <summary>
         /// A caption with its own play on the name and its own icon, as KillerPDF's ColorPDF color
