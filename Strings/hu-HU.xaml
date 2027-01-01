@@ -872,7 +872,7 @@ Lehet, hogy a tűzfala blokkolja a Windows Management Instrumentation (WMI) szol
     <sys:String x:Key="Str_Key_IconsSmaller">Kisebb ikonok</sys:String>
     <sys:String x:Key="Str_Key_ZoomIn">Nagyítás</sys:String>
     <sys:String x:Key="Str_Key_ZoomOut">Kicsinyítés</sys:String>
-    <sys:String x:Key="Str_Key_Shortcuts">Parancsikonok</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Billentyűparancsok</sys:String>
     <sys:String x:Key="Str_Key_Shortcuts_Key">Billentyűk</sys:String>
     <sys:String x:Key="Str_Key_About">Névjegy</sys:String>
     <sys:String x:Key="Str_Key_CopyIp">IP másolása</sys:String>
