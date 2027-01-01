@@ -18,7 +18,7 @@ function open(page, saved) {
     document: { documentElement: { setAttribute(name, value) { html[name] = value; }, style: { setProperty() {} } } },
     localStorage: { getItem: key => data[key] ?? null, setItem(key, value) { data[key] = value; } },
   });
-  return { theme: html['data-theme'], color: html['data-bruised'], sepulchre: html['data-sepulchre'], data };
+  return { theme: html['data-theme'], color: html['data-bruised'], sepulchre: html['data-sepulchre'], mourning: html['data-mourning'], data };
 }
 
 // Dark, light and black, then the themes with a choice of colors, then the others. The same order as the app's menu.
@@ -45,6 +45,12 @@ for (const page of pages) {
     assert.deepEqual([picked.theme, picked.sepulchre, picked.color], ['sepulchre', 'yellow', 'purple']);
   });
 
+  test(`${page}: Mourning is purple until a color is picked, and keeps its color apart from the others`, () => {
+    assert.equal(open(page, { 'kscan-theme': 'mourning', 'kscan-se-accent': 'yellow' }).mourning, 'purple');
+    const picked = open(page, { 'kscan-theme': 'mourning', 'kscan-mo-accent': 'green', 'kscan-se-accent': 'yellow' });
+    assert.deepEqual([picked.theme, picked.mourning, picked.sepulchre], ['mourning', 'green', 'yellow']);
+  });
+
   test(`${page}: the theme menu has the app's themes in the app's order`, () => {
     const swatches = [...read(page + '.html').matchAll(/class="swatch[^>]*data-theme="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(swatches, MENU);
@@ -59,8 +65,8 @@ function texts(page) {
   return vm.runInContext('I18N', context);
 }
 
-test('every color of Bruised and Sepulchre has its logos', () => {
-  for (const theme of ['bruised', 'sepulchre']) for (const color of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'])
+test('every color of Bruised, Mourning and Sepulchre has its logos', () => {
+  for (const theme of ['bruised', 'mourning', 'sepulchre']) for (const color of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'])
     for (const kind of ['logo', 'whole']) assert.match(read(`brand/killerscan-${kind}-${theme}-${color}.svg`), /<svg/);
 });
 
