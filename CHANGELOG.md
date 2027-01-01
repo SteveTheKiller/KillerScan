@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A topology map saved as a web page shows device names in the app's font instead of Times.
 
 ### Changed
+- Refreshed the bundled MAC vendor database to 59,279 assignments.
 - Locations are called Places. Everybody starts in "My network", which saves every scan, and "Scan without saving" is in the same list. On the command line, `places` and `--place` join `locations` and `--location`, which still work. So do `places` and `-Place` in the PowerShell module.
 - The Place button opens a card with all your Places and the scans saved in this one. On a network KillerScan hasn't seen before, a bar offers a new Place for it.
 - HTML reports are over a third smaller.
