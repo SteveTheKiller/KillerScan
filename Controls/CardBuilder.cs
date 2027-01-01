@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -20,9 +21,9 @@ using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own 
 namespace KillerFamily.Controls
 {
     /// <summary>
-    /// A tile's shortcut line: the keys in brackets, and a long chord ("Ctrl+Alt+Shift+Left") split after the
-    /// plus nearest its middle onto two lines, so the shortcut never sets the tile's width or gets cut off.
-    /// Short chords like "Ctrl+Shift+G" stay on one line.
+    /// A tile's shortcut line: the keys in brackets. Two shortcuts that don't fit beside each other ("Ctrl+Alt+Shift+Left or
+    /// Alt+Shift+Left") get a line each. A single one is never split, however long it is: the tiles of its card are all as wide
+    /// as it needs (CardBuilder.FitLongestKeys).
     /// </summary>
     public sealed class TileKeysConverter : IValueConverter
     {
@@ -32,12 +33,12 @@ namespace KillerFamily.Controls
         public static string Format(string? keys)
         {
             if (string.IsNullOrEmpty(keys)) return string.Empty;
-            if (keys!.Length <= OneLine) return "(" + keys + ")";
-            int best = -1;
-            for (int i = 0; i < keys.Length - 1; i++)
-                if (keys[i] == '+' && (best < 0 || Math.Abs(i + 1 - keys.Length / 2.0) < Math.Abs(best + 1 - keys.Length / 2.0))) best = i;
-            return best < 0 ? "(" + keys + ")" : "(" + keys.Substring(0, best + 1) + "\n" + keys.Substring(best + 1) + ")";
+            return "(" + (keys!.Length <= OneLine ? keys : BetweenTwo.Replace(keys, "\n")) + ")";
         }
+
+        // The space before a shortcut that follows another one: after the word for "or", in any language, or after a slash. A
+        // comma goes on with the same shortcut ("Ctrl+Shift+D, E").
+        private static readonly Regex BetweenTwo = new(@"(?<=\S\s[^\s+,]+)\s(?=\S+\+\S|F\d+$)", RegexOptions.CultureInvariant);
 
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => Format(value as string);
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => Binding.DoNothing;
@@ -1080,7 +1081,7 @@ namespace KillerFamily.Controls
         /// The family card grid. Its rules, which this method enforces so apps don't relearn them:
         /// 1. Aim for three tiles across (CardColumns), so every card is the page cards' width. A long caption wraps
         ///    inside its tile; it never widens the card, unless one word is wider than a caption
-        ///    (FitLongestWord). The other exception: a fixed card of exactly
+        ///    (FitLongestWord) or one shortcut wider than a tile (FitLongestKeys). The other exception: a fixed card of exactly
         ///    four tiles that would leave a tile alone on a row is one row of four instead, wider by one tile, since a
         ///    lone tile with two empty spots beside it looks wrong. A fixed card of one or two tiles is only as wide as
         ///    its tiles, so no card has empty cells beside a short first row.
@@ -1196,7 +1197,10 @@ namespace KillerFamily.Controls
                 ColumnWidths = new double[ColumnDefinitions.Count];
                 foreach (UIElement child in Children)
                     if (GetColumn(child) is int c && c < ColumnWidths.Length) ColumnWidths[c] = Math.Max(ColumnWidths[c], child.DesiredSize.Width);
-                return size;
+                // Room for every column to be as wide as the widest tile. With only the sum of their own widths, a tile with a long
+                // shortcut kept its width and the others shared what was left.
+                double whole = ColumnWidths.DefaultIfEmpty(0).Max() * ColumnWidths.Length;
+                return new Size(Math.Max(size.Width, Math.Min(whole, constraint.Width)), size.Height);
             }
 
             // The rows with fewer tiles than columns, which would otherwise end in empty cells.
@@ -2282,6 +2286,38 @@ namespace KillerFamily.Controls
             card.Resources["CardCaptionWidthFor"] = card.MaxWidth;
         }
 
+        // What a tile has around its shortcut: its padding and its edge.
+        private const double AroundKeys = 6;
+        // What a card has around its tiles: the room for its shadow, its padding and its edge.
+        private const double AroundTiles = 44 + 16;
+
+        /// <summary>A shortcut is never cut off either: where a card would be too narrow for its tiles to be as wide as the longest
+        /// one, the card gets that much wider. A card that is free to grow does it by itself.</summary>
+        private static void FitLongestKeys(ContextMenu card, IEnumerable<string?> keys, int across)
+        {
+            double tile = LongestKeys(card, keys);
+            double need = tile * across + AroundTiles;
+            if (tile <= 0 || double.IsNaN(card.MaxWidth) || double.IsInfinity(card.MaxWidth) || card.MaxWidth >= need) return;
+            bool ownCaptions = card.Resources["CardCaptionWidthFor"] is double left && left == card.MaxWidth;
+            if (card.MinWidth >= card.MaxWidth) card.MinWidth = need;
+            card.MaxWidth = need;
+            if (ownCaptions) card.Resources["CardCaptionWidthFor"] = need;   // the captions' width still belongs to this card
+        }
+
+        // How wide a tile has to be for the longest of these shortcuts.
+        private static double LongestKeys(ContextMenu card, IEnumerable<string?> keys)
+        {
+            double widest = 0;
+            foreach (string text in keys.Where(k => !string.IsNullOrEmpty(k)).Select(TileKeysConverter.Format).Distinct())
+            {
+                var line = new TextBlock { Text = text, FontFamily = card.FontFamily, FontSize = 10 };
+                TextOptions.SetTextFormattingMode(line, TextFormattingMode.Display);
+                line.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                widest = Math.Max(widest, line.DesiredSize.Width);
+            }
+            return widest > 0 ? Math.Ceiling(widest) + AroundKeys : 0;
+        }
+
         private static Border Strip(ContextMenu card, string name, Panel grid, List<CardTile?> list)
         {
             foreach (var tile in list)
@@ -2358,6 +2394,7 @@ namespace KillerFamily.Controls
                 .SelectMany(t => new[] { t! }.Concat(t!.FlyoutTiles?.SelectMany(group => group) ?? []))
                 .Select(t => (t.Shown ?? t.Caption).TrimEnd('.', '…').TrimEnd());
             FitLongestWord(card, captions, across);
+            if (!card.IsOpen) FitLongestKeys(card, list.Select(t => t?.Keys), across);   // a flyout of an open card sees to its own
             var strip = new Border { Padding = new Thickness(0), Child = grid };
             strip.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
             AutomationProperties.SetName(strip, name);
@@ -2560,6 +2597,8 @@ namespace KillerFamily.Controls
                 {
                     int across = card.Resources["CardColumnsShown"] is int shown ? shown : CardColumns;
                     double width = columns == across ? card.ActualWidth : (card.ActualWidth - 44) / across * columns + 44;
+                    // Wider only for a shortcut that is longer than any on the card.
+                    width = Math.Max(width, LongestKeys(card, lists.SelectMany(l => l).Select(t => t.Keys)) * columns + AroundTiles);
                     // A long row (a URL) widens the flyout instead of being cut off.
                     // The CardMenu style's 280px floor would hold a two-across flyout at the card's width, so the floor
                     // drops to the flyout's own width too.

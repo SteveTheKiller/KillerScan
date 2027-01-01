@@ -2148,8 +2148,8 @@
                                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                                        TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource CardCaptionWidth}"/>
                             <!-- The shortcut on its own line, in brackets. AcceleratorKey carries it, so a screen reader
-                                 announces the same keys, and Show Shortcuts in Menus hides the line. A long chord splits
-                                 onto two lines (TileKeysConverter) instead of widening the tile. Keys read left to right
+                                 announces the same keys, and Show Shortcuts in Menus hides the line. Two shortcuts
+                                 get a line each (TileKeysConverter), and every tile is as wide as the longest. Keys read left to right
                                  in every language, or "(Ctrl+,)" would turn into "(,+Ctrl)". -->
                             <TextBlock x:Name="Shortcut" FlowDirection="LeftToRight" FontSize="10" Margin="0,2,0,0" HorizontalAlignment="Center"
                                        TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource DimTextBrush}"
