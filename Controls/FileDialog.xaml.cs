@@ -10,6 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using KillerFamily.Controls;
 using KillerScan.Services;
 
 namespace KillerScan.Controls
@@ -383,6 +384,9 @@ namespace KillerScan.Controls
             InitializeComponent();
             Closed += (_, _) => CloseDirectoryListing();
             FlyoutPlacement.CloseOnSecondClick(SortMenu, SortButton);
+            PlacesList.ContextMenu = OneTile("\uE77A", "Str_Menu_UnpinPlace", UnpinPlace);
+            FolderTreeCtl.ContextMenu = OneTile("\uE718", "Str_Menu_PinPlace", TreePin);
+            FileList.ContextMenu = OneTile("\uE718", "Str_Menu_PinPlace", FilePin);
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             ApplyAppName();
             Loaded += (_, _) => Anim.FadeIn(RootFade);
@@ -866,6 +870,14 @@ namespace KillerScan.Controls
             SyncPlacesSelection();
         }
 
+        // The right-click card of a place or a folder: its one action as a tile.
+        private static ContextMenu OneTile(string glyph, string key, Action run)
+        {
+            var card = CardBuilder.Menu(276);
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, Loc(key), [[new CardTile(glyph, Loc(key), null, run)]]), new Thickness(0)));
+            return card;
+        }
+
         private PickerPlace? _placesMenuPlace;
 
         private void Places_ContextMenuOpening(object sender, ContextMenuEventArgs e)
@@ -875,7 +887,7 @@ namespace KillerScan.Controls
             if (_placesMenuPlace is not { Pinned: true }) e.Handled = true;
         }
 
-        private void UnpinPlace_Click(object sender, RoutedEventArgs e)
+        private void UnpinPlace()
         {
             if (_placesMenuPlace is not { Pinned: true } pl) return;
             var list = PinnedPaths()
@@ -894,7 +906,7 @@ namespace KillerScan.Controls
             if (_filesMenuEntry is not { IsFolder: true }) e.Handled = true;   // only folders pin
         }
 
-        private void FilePin_Click(object sender, RoutedEventArgs e)
+        private void FilePin()
         {
             if (_filesMenuEntry is { IsFolder: true } en) PinPlace(en.FullPath);
         }
@@ -1072,7 +1084,7 @@ namespace KillerScan.Controls
             if (_treeMenuNode == null || _treeMenuNode.IsDrive) e.Handled = true;
         }
 
-        private void TreePin_Click(object sender, RoutedEventArgs e)
+        private void TreePin()
         {
             if (_treeMenuNode is { IsDrive: false } n && !string.IsNullOrEmpty(n.Path))
                 PinPlace(n.Path);

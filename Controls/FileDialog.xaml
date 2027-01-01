@@ -599,13 +599,6 @@
                              PreviewMouseLeftButtonDown="Places_PreviewMouseLeftButtonDown" PreviewMouseMove="Places_PreviewMouseMove"
                              PreviewMouseLeftButtonUp="Places_PreviewMouseLeftButtonUp" LostMouseCapture="Places_LostMouseCapture"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                        <ListBox.ContextMenu>
-                            <ContextMenu Style="{StaticResource CardMenu}" MinWidth="244" MaxWidth="244">
-                                <MenuItem Header="{DynamicResource Str_Menu_UnpinPlace}" Click="UnpinPlace_Click">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuIcon}" Text="&#xE77A;"/></MenuItem.Icon>
-                                </MenuItem>
-                            </ContextMenu>
-                        </ListBox.ContextMenu>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel Style="{StaticResource PickerRowContent}">
@@ -647,13 +640,6 @@
                               TreeViewItem.Expanded="FolderTree_Expanded"
                               ContextMenuOpening="FolderTree_ContextMenuOpening"
                               SelectedItemChanged="FolderTree_SelectedItemChanged">
-                        <TreeView.ContextMenu>
-                            <ContextMenu Style="{StaticResource CardMenu}" MinWidth="244" MaxWidth="244">
-                                <MenuItem Header="{DynamicResource Str_Menu_PinPlace}" Click="TreePin_Click">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuIcon}" Text="&#xE718;"/></MenuItem.Icon>
-                                </MenuItem>
-                            </ContextMenu>
-                        </TreeView.ContextMenu>
                         <TreeView.ItemContainerStyle>
                             <!-- Inherits the themed template and adds the two-way state bindings,
                                  so RevealInTree can drive the tree from code. -->
@@ -724,13 +710,6 @@
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                      ScrollViewer.CanContentScroll="False"
                                      PreviewMouseWheel="FileList_PreviewMouseWheel">
-                                <ListBox.ContextMenu>
-                                    <ContextMenu Style="{StaticResource CardMenu}" MinWidth="244" MaxWidth="244">
-                                        <MenuItem Header="{DynamicResource Str_Menu_PinPlace}" Click="FilePin_Click">
-                                            <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuIcon}" Text="&#xE718;"/></MenuItem.Icon>
-                                        </MenuItem>
-                                    </ContextMenu>
-                                </ListBox.ContextMenu>
                             </ListBox>
                             <TextBlock x:Name="EmptyHint" Text="{DynamicResource Str_Dlg_NoMatchingFiles}" Visibility="Collapsed"
                                        Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource UiFont}" FontSize="11"
