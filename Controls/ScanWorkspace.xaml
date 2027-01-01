@@ -343,7 +343,7 @@
                           Foreground="{DynamicResource TextBrush}"
                           BorderThickness="0"
                           GridLinesVisibility="Horizontal"
-                          HorizontalGridLinesBrush="{DynamicResource PaneBorderBrush}"
+                          HorizontalGridLinesBrush="{DynamicResource TableLineBrush}"
                           HeadersVisibility="Column"
                           CanUserSortColumns="True"
                           CanUserResizeColumns="True"
@@ -428,7 +428,7 @@
                                                 <TextBlock x:Name="sortGlyph" Grid.Column="1"
                                                            Text="&#x25B2;" FontSize="8"
                                                            VerticalAlignment="Center" Margin="6,1,0,0"
-                                                           Foreground="{DynamicResource PrimaryBrush}"
+                                                           Foreground="{DynamicResource TableHeadArrowBrush}"
                                                            Visibility="Collapsed"/>
                                             </Grid>
                                         </Border>
@@ -461,13 +461,14 @@
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                                                 <Setter TargetName="hdrBg" Property="Lifted" Value="True"/>
-                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TableHeadHoverTextBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
                                                 <Setter TargetName="hdrBg" Property="Tint" Value="{DynamicResource SelectionBg}"/>
                                                 <Setter TargetName="hdrBg" Property="Lifted" Value="False"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource TableHeadPressedTextBrush}"/>
+                                                <Setter TargetName="sortGlyph" Property="Foreground" Value="{DynamicResource TableHeadPressedArrowBrush}"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -582,7 +583,7 @@
                           PreviewMouseRightButtonDown="ServicesGrid_RightClick"
                           AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent"
                           Foreground="{DynamicResource TextBrush}" BorderThickness="0"
-                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource PaneBorderBrush}"
+                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{DynamicResource TableLineBrush}"
                           HeadersVisibility="Column" CanUserSortColumns="True" CanUserResizeColumns="True"
                           SelectionMode="Extended" ColumnHeaderHeight="28" RowHeight="28"
                           AlternationCount="2" RowStyle="{StaticResource DarkDataGridRow}"

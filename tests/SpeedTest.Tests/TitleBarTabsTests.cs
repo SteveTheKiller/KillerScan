@@ -114,7 +114,6 @@ internal static class TitleBarTabsTests
             AppDoors.Tab(window, view);
             InTitle("1700 wide, " + view);
         }
-        TopShade(window, shots, "1700 wide");
         HoverName(window, shots, "1700 wide");
         HeaderTabUnshaded(window, shots, "1700 wide");
         ScanBarCentered(window, shots, "1700 wide");
@@ -242,7 +241,6 @@ internal static class TitleBarTabsTests
             string at = $"{scale * 100:0}% app size";
             InTitle(at);
             LabelSteady(window, strip, at, Math.Round(29 * scale) - 2);
-            TopShade(window, shots, at);
             ScanBarCentered(window, shots, at);
             BarFits(window, at, scale);
             Save(window, shots, $"title-tabs-dark-{scale * 100:0}");
@@ -503,79 +501,6 @@ internal static class TitleBarTabsTests
             ?? throw new InvalidOperationException("The window card has no Tabs in title bar tile.");
         if (AppDoors.TileShowsOn(tile) != on) AppDoors.Click(tile);
         else AppDoors.Close(card);
-        Pump(300);
-    }
-
-    /// <summary>
-    /// The topology scrolled down with the tabs on top: the page's top scroll shade along the pane's top edge, read off
-    /// the render a few rows into the pane. It clears out of the active tab's column with a soft ease each side instead
-    /// of stopping at a hard edge there (WorkspaceTabs.UpdateTabScrollShadow).
-    /// </summary>
-    private static void TopShade(MainWindow window, string? shots, string when)
-    {
-        var scan = (FrameworkElement)Field(window, "_scanWorkspace")!;
-        AppDoors.Tab(window, "topology");
-        Pump(500);
-        var viewer = (ScrollViewer)scan.FindName("TopologyScrollViewer");
-        // Ctrl+wheel over the map, eight notches in (about 214%), and the wheel alone to scroll down.
-        AppDoors.Wheel(viewer, 8, System.Windows.Input.ModifierKeys.Control);
-        Pump(500);
-        int down = 0;
-        while (viewer.VerticalOffset < viewer.ScrollableHeight / 2 && down++ < 40) AppDoors.Wheel(viewer, -1);
-        Pump(300);
-        var root = (FrameworkElement)window.Content;
-        var pane = (FrameworkElement)window.FindName("DevicesPane");
-        var tab = (FrameworkElement)((System.Collections.IDictionary)Field(window, "_viewTabs")!)["topology"]!;
-        Rect p = Bounds(pane, root), t = Bounds(tab, root);
-        byte[] Render()
-        {
-            var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(root);
-            var pixels = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
-            bitmap.CopyPixels(pixels, bitmap.PixelWidth * 4, 0);
-            return pixels;
-        }
-        // The shade's own darkness: the render with the list's top cue against the same frame without it, so the cards
-        // and ink under the pane's top edge cancel out. STAND-IN for measuring only: the cue's opacity is zeroed for
-        // the second frame and restored; no picture is taken of that frame.
-        var cue = (Border?)typeof(MainWindow).GetMethod("TopCue", Any)!.Invoke(null, [viewer]);
-        if (cue == null) { Failures.Add($"{when}: the topology viewer has no top scroll cue."); return; }
-        var shaded = Render();
-        cue.Opacity = 0;
-        Pump(200);
-        var plain = Render();
-        cue.ClearValue(UIElement.OpacityProperty);
-        Pump(200);
-        int width = (int)root.ActualWidth;
-        double Luma(byte[] pixels, int x, int y) { int i = (y * width + x) * 4; return 0.0722 * pixels[i] + 0.7152 * pixels[i + 1] + 0.2126 * pixels[i + 2]; }
-        Console.WriteLine($"{when}: scrolled {viewer.VerticalOffset:0} of {viewer.ScrollableHeight:0}, pane top {p.Top:0.##}, tab {t.Left:0.##}-{t.Right:0.##}.");
-        // The shade eases out of the active tab's column over ColumnEase (12px) each side, so the strip just outside
-        // the tab sits between the shaded pane and the clear column: a ramp, never a hard edge.
-        // In percent of the light the shade takes away, so a dark card under the pane's edge reads the same shade as the
-        // lighter pane beside it: in absolute terms a near-black card can barely get darker.
-        // Rows just under the active tab's bottom edge: at app sizes over 100% the tab's face reaches 2 to 3px into the
-        // pane, and its own shade does not follow the cue's opacity, so rows inside the face would read as unshaded.
-        int top = (int)Math.Ceiling(Math.Max(p.Top, t.Bottom)) + 1;
-        double Dark(double from, double to)
-        {
-            double lost = 0, light = 0;
-            for (int y = top; y <= top + 3; y++)
-                for (int x = (int)Math.Round(from); x < (int)Math.Round(to); x++) { lost += Luma(plain, x, y) - Luma(shaded, x, y); light += Luma(plain, x, y); }
-            return light < 1 ? 0 : 100 * lost / light;
-        }
-        if (viewer.VerticalOffset < 1) Failures.Add($"{when}: the topology did not scroll for the top shade check (test setup).");
-        double inside = Dark(t.Left + 20, t.Right - 20);
-        foreach (var (side, outer, ramp) in new[] { ("left", Dark(t.Left - 40, t.Left - 14), Dark(t.Left - 9, t.Left - 3)),
-                     ("right", Dark(t.Right + 14, t.Right + 40), Dark(t.Right + 3, t.Right + 9)) })
-        {
-            Console.WriteLine($"{when}: top shade takes {outer:0.#}% of the light {side} of the tab, {ramp:0.#}% in the ease, {inside:0.#}% under the tab.");
-            if (outer < 8) Failures.Add($"{when}: no top shade {side} of the active tab ({outer:0.#}).");
-            // One shadow across the pane's top: under the tab it is the same as beside it, with no hole and no side fade.
-            if (Math.Abs(inside - outer) > 3 || Math.Abs(ramp - outer) > 3)
-                Failures.Add($"{when}: the top shade is not one even shadow {side} of the active tab ({outer:0.#}% beside, {ramp:0.#}% at its side, {inside:0.#}% under it).");
-        }
-        Save(window, shots, "title-tabs-topology-scrolled-" + when.Replace(' ', '-').Replace("%", ""));
-        AppDoors.Wheel(viewer, -8, System.Windows.Input.ModifierKeys.Control);
         Pump(300);
     }
 

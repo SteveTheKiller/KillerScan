@@ -76,6 +76,8 @@ namespace KillerScan.Services
             ThemeManager.SetIfAbsent(d, "WatchIdleBrush", Frozen(ansi[8]));
 
             bool flat = d["UseDialogCaption"] is true;
+            // Cut rows lie right on each other. 98SE has its line between two rows, and so has a contrast theme (App.xaml.cs).
+            d["TableLineBrush"] = flat ? d["PaneBorderBrush"] : Brushes.Transparent;
             if (flat)
             {
                 // A card's close X on 98SE: a caption button sized from the 20px band (DialogCloseWidth/Height, 18x16) and

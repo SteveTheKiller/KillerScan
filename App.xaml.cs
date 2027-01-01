@@ -65,13 +65,13 @@ namespace KillerScan
 
         /// <summary>
         /// The colors only KillerScan has, for Windows high contrast: a device type is written in the contrast text color
-        /// like the rest of its row, and 98SE's export button takes the window's.
+        /// like the rest of its row, and so are the lines between rows, and 98SE's export button takes the window's.
         /// </summary>
         internal static void AddContrastNames()
         {
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
                 "TypeCamera", "TypeDns", "TypeHa", "TypeHypervisor", "TypeIot", "TypeLinux", "TypeMedia", "TypeMobile", "TypeNas",
-                "TypePrinter", "TypeRouter", "TypeServer", "TypeSmarttv", "TypeSwitch", "TypeWindows");
+                "TypePrinter", "TypeRouter", "TypeServer", "TypeSmarttv", "TypeSwitch", "TypeWindows", "TableLineBrush");
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ExportButtonBackground", "InputDialogTitleBrush");
         }
 

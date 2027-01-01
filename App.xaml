@@ -37,7 +37,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                     <Grid>
-                    <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">
+                    <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false" controls:ScrollFade.Edges="All">
                         <ScrollViewer.Template>
                             <ControlTemplate TargetType="ScrollViewer">
                                 <Grid>
@@ -59,24 +59,11 @@
                                         <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
                                             Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
                                     </Border>
-                                    <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
-                                        Grid.Row="1" Grid.Column="0"
-                                        CanContentScroll="{TemplateBinding CanContentScroll}"/>
-                                    <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource ScrollTopCue}">
-                                        <Border.Visibility>
-                                            <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
-                                                <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                                <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                            </MultiBinding>
-                                        </Border.Visibility>
-                                    </Border>
-                                    <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollBottomCue}">
-                                        <Border.Visibility>
-                                            <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
-                                                <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                                <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
-                                            </MultiBinding>
-                                        </Border.Visibility>
+                                    <!-- Rows that go on fade out at the top and the foot, columns at the sides (ScrollFade.cs).
+                                         The sides' fade lies on the border. -->
+                                    <Border Grid.Row="1" Grid.Column="0">
+                                        <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                            CanContentScroll="{TemplateBinding CanContentScroll}"/>
                                     </Border>
                                     <ScrollBar x:Name="PART_VerticalScrollBar" Panel.ZIndex="100"
                                         Grid.Row="1" Grid.Column="1"
@@ -144,7 +131,7 @@
                                     <TextBlock x:Name="sortGlyph" Grid.Column="1"
                                                Text="&#x25B2;" FontSize="8"
                                                VerticalAlignment="Center" Margin="6,1,0,0"
-                                               Foreground="{DynamicResource PrimaryBrush}"
+                                               Foreground="{DynamicResource TableHeadArrowBrush}"
                                                Visibility="Collapsed"/>
                                 </Grid>
                             </Border>
@@ -174,13 +161,14 @@
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                                     <Setter TargetName="hdrBg" Property="Lifted" Value="True"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource TableHeadHoverTextBrush}"/>
                                 </Trigger>
                                 <Trigger Property="IsPressed" Value="True">
                                     <Setter TargetName="hdrBg" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
                                     <Setter TargetName="hdrBg" Property="Tint" Value="{DynamicResource SelectionBg}"/>
                                     <Setter TargetName="hdrBg" Property="Lifted" Value="False"/>
                                     <Setter Property="Foreground" Value="{DynamicResource TableHeadPressedTextBrush}"/>
+                                    <Setter TargetName="sortGlyph" Property="Foreground" Value="{DynamicResource TableHeadPressedArrowBrush}"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

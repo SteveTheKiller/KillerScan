@@ -154,7 +154,7 @@
                         <TextBlock Text="{DynamicResource Str_Watch_Events}" FontSize="10" Margin="0,8,0,3"
                                    Foreground="{DynamicResource MutedTextBrush}"/>
                         <Border Background="{DynamicResource WatchLogBrush}" BorderThickness="1"
-                                BorderBrush="{DynamicResource MenuBorderBrush}"
+                                controls:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                                 CornerRadius="{DynamicResource SmallCornerRadius}">
                             <Grid ClipToBounds="True">
                                 <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto" Padding="6,4">

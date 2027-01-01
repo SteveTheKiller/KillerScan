@@ -26,7 +26,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource PaneBorderBrush}"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource TableLineBrush}"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
             <Setter Property="RowHeight" Value="28"/>
             <Setter Property="AlternationCount" Value="2"/>

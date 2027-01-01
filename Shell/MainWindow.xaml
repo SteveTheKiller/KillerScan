@@ -224,7 +224,7 @@
                HorizontalOffset="-17" VerticalOffset="-13"
                TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
                UseLayoutRounding="True" SnapsToDevicePixels="True">
-            <Border Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
+            <Border Background="{DynamicResource MenuBackgroundBrush}" controls:PaneEdge.Line="{DynamicResource MenuBorderBrush}"
                     BorderThickness="1" CornerRadius="{DynamicResource FlyoutCornerRadius}" Padding="12,10" Margin="22,18,22,26"
                     PreviewMouseWheel="Menu_ForwardWheelToGrid">
                 <Border.Effect>
@@ -911,7 +911,7 @@
                      this centered card came out with square top corners. PanelCornerRadius is 6 on
                      every flat theme and 0 on 98SE, which is the shape a card wants. -->
                 <!-- Trash Polka: the card carries the split piece, as KillerPDF's shortcut card does. -->
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource OverlayEdgeBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" controls:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         controls:ThemeMotif.Part="Split" controls:ThemeMotif.BaseBrush="OverlayWindowBrush"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>
@@ -1021,7 +1021,7 @@
                      this centered card came out with square top corners. PanelCornerRadius is 6 on
                      every flat theme and 0 on 98SE, which is the shape a card wants. -->
                 <!-- Trash Polka: the card carries the split piece, as KillerPDF's About card does. -->
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" controls:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         controls:ThemeMotif.Part="Split" controls:ThemeMotif.BaseBrush="OverlayWindowBrush"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>
@@ -1205,7 +1205,7 @@
                         <DropShadowEffect Color="Black" BlurRadius="26" ShadowDepth="5" Direction="270" Opacity="0.6"/>
                     </Border.Effect>
                 </Border>
-                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+                <Border Background="{DynamicResource OverlayWindowBrush}" controls:PaneEdge.Line="{DynamicResource OverlayEdgeBrush}"
                         controls:ThemeMotif.Part="Split" controls:ThemeMotif.BaseBrush="OverlayWindowBrush"
                         BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                     <Grid>

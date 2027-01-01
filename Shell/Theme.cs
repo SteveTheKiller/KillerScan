@@ -58,7 +58,6 @@ namespace KillerScan.Shell
                     ApplyFlatChrome();
                     UpdateAccentStrip(animate: true);
                     RefreshWorkspaceLocale();
-                    UpdateSidebarFades();
                     RefreshSidebarWidth();   // a theme's font can need a wider panel for the dates
                 });
             }
@@ -837,53 +836,18 @@ namespace KillerScan.Shell
             (Services.Locale.ZhTW, "中文 (繁體)", "zh-TW"),
         ];
 
-        // Family standard (KillerPDF is the reference): ThemeRadio rows in a bare panel, autonym
-        // on the left, the plain locale code right-aligned in MutedTextBrush - no parentheses, no
-        // menu checkmark. Hosted through the same pass-through MenuItem container the theme
-        // flyout uses, so the radios render as rows instead of menu entries.
+        // KillerUI's language menu: a cut row for each language with its flag, its own name on the left and the plain
+        // code on the right. The current one is a picked row. Hosted through the same pass-through MenuItem container
+        // the theme flyout uses, so the radios render as rows instead of menu entries.
         private void BuildLanguageMenu(ContextMenu menu)
         {
             menu.Items.Clear();
             menu.Padding = new Thickness(0);   // the columns' margin is the whole 8px edge, as in the theme menu
 
-            // KillerUI's language menu: each hover row sits 8px from the card's outer edge, and the
-            // divider sits 8px from the hover boxes on both sides.
-            var columns = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(15, 7, 5, 7) };
-            // 226 = the old 200 plus the 18px flag and its 8px gap, so long names keep their room.
-            var left = new StackPanel { Width = 226 };
-            var right = new StackPanel { Width = 226 };
-            var divider = new Border
-            {
-                Width = 1,
-                Margin = new Thickness(6, 8, 16, 8),
-                Opacity = 0.18,
-                IsHitTestVisible = false,
-                OpacityMask = new LinearGradientBrush
-                {
-                    StartPoint = Services.GradientPoint.At(0, 0), EndPoint = Services.GradientPoint.At(0, 1),
-                    GradientStops =
-                    {
-                        new GradientStop(Colors.Transparent, 0),
-                        new GradientStop(Colors.Black, 0.15),
-                        new GradientStop(Colors.Black, 0.85),
-                        new GradientStop(Colors.Transparent, 1),
-                    },
-                },
-            };
-            divider.SetResourceReference(Border.BackgroundProperty, "TextBrush");
-            columns.Children.Add(left);
-            columns.Children.Add(divider);
-            columns.Children.Add(right);
-            // The rows take the language lists' spacing in place of the flyout rows' (on 98SE those are
-            // packed menu rows). Horizontal padding stays the radio row's.
-            var radioPad = (Thickness)Application.Current.FindResource("ThemeRadioPadding");
-            var rowPad = (Thickness)Application.Current.FindResource("LanguageRowPadding");
-            columns.Resources["ThemeRadioMargin"] = (Thickness)Application.Current.FindResource("LanguageRowMargin");
-            columns.Resources["ThemeRadioPadding"] = new Thickness(radioPad.Left, rowPad.Top, radioPad.Right, rowPad.Bottom);
+            // Up to three columns, as many as the window has room for (LanguageColumns.cs).
+            var columns = new Controls.LanguageColumns();
             // Only the languages this app builds in, so no row leaves it on English (ShippedLanguages.cs).
             var shipped = Array.FindAll(Languages, l => Services.ShippedLanguages.Ships(Services.LocaleManager.FileFor(l.Loc)));
-            int half = (shipped.Length + 1) / 2;
-            int index = 0;
             var current = Services.LocaleManager.Current;
 
             foreach (var (loc, name, code) in shipped)
@@ -908,7 +872,6 @@ namespace KillerScan.Shell
                     VerticalAlignment = VerticalAlignment.Center,
                     HorizontalAlignment = HorizontalAlignment.Right,
                 };
-                codeBlock.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
                 Grid.SetColumn(codeBlock, 2);
                 grid.Children.Add(flag);
                 grid.Children.Add(nameBlock);
@@ -919,17 +882,18 @@ namespace KillerScan.Shell
                     GroupName = "LangGroup",
                     Content = grid,
                     Tag = loc.ToString(),
-                    Style = TryFindResource("ThemeRadio") as Style,
-                    IsChecked = loc == current,
+                    Style = TryFindResource("LanguageRow") as Style,
                 };
+                // The code is quieter than the name, except on the picked row's own color.
+                void Code(object? sender, RoutedEventArgs? e) => codeBlock.SetResourceReference(TextBlock.ForegroundProperty, radio.IsChecked == true ? "LanguagePickedCodeBrush" : "MutedTextBrush");
+                radio.Checked += Code;
+                radio.Unchecked += Code;
+                radio.IsChecked = loc == current;
+                Code(null, null);
                 // Subscribed after IsChecked is set, so building the menu never fires a locale apply.
                 radio.Checked += Lang_Checked;
-                (index++ < half ? left : right).Children.Add(radio);
+                columns.Children.Add(radio);
             }
-            // The rows' 8px gap is for between rows; under the last one it would double the bottom edge.
-            foreach (var column in new[] { left, right })
-                if (column.Children.Count > 0 && column.Children[column.Children.Count - 1] is FrameworkElement last)
-                    last.Margin = new Thickness(last.Margin.Left, last.Margin.Top, last.Margin.Right, 0);
 
             // PanelMenuItem is the gutter-free container for custom menu panels, as in KillerUI.
             menu.Items.Add(new MenuItem

@@ -85,7 +85,7 @@ namespace KillerScan.Shell
 
             InitializeWorkspace();
             InitSidebar();
-            InitSidebarFades();
+            foreach (var list in new[] { HistoryList, LocationsList }) ScrollFade.SetEdges(list, FadeEdges.Top | FadeEdges.Bottom);
 
             WindowPlacement.Restore(this, App.GetSetting);          // window size/position from previous run
             InitAppScale();                                         // AppScale.cs (restore app-wide size)
