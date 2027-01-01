@@ -115,7 +115,7 @@ namespace KillerScan.Shell
             // A name can measure wider up here than in the row. Fitting by the last measurement alone sent the tabs up and
             // down without end, so the widest one counts.
             double name = _titleNameWidest = System.Math.Max(_titleNameWidest, WidestTabName());
-            double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - TitleTabGap - 2 * overhang) / count);
+            double each = System.Math.Min(System.Math.Max(TitleTabMax, name) * scale, (right - leftEnd - KillerFamily.Windowing.TitleTabs.Grab - 2 * overhang) / count);
             if (count == 0 || each < System.Math.Max(TitleTabMin, name) * scale) return false;
             left = right - each * count - 2 * overhang;
             width = each / scale;

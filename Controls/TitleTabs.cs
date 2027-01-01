@@ -26,7 +26,11 @@ using System.Windows;
 //     the two keep pushing each other at a boundary.
 //   - One tab hides the strip and the second brings it back. An app whose tabs are fixed views
 //     passes fixedViews and always shows them.
-//   - At least 120px of title bar stays empty to drag the window by.
+//   - No title bar is kept empty to drag the window by. The app's icon and name are always there for
+//     that, so the strip may begin right after the title's last control, with the same small gap as
+//     before the caption buttons.
+//   - In a long space the tabs have their full size. In a medium one they shrink a little together and
+//     fill the bar. In a short one a strip without an overflow menu moves to a row of its own.
 //   - When the tabs don't all fit, the strip stays in the title bar, shows as many as do and lists
 //     the rest in its overflow menu. The open tab always shows; the app's strip sees to that.
 //   - It drops into a row of its own only when not even one tab fits beside its buttons, and comes
@@ -82,10 +86,11 @@ namespace KillerFamily.Windowing
         public const double Widest = 165, Narrowest = 120, Crowded = 100;
         /// <summary>The widest a tab gets for the sake of its name, in an app that passes the names' widths to Fit.</summary>
         public const double Named = 240;
-        /// <summary>The empty title bar left to drag the window by.</summary>
-        public const double Grab = 120;
         /// <summary>The space between the strip and the caption buttons.</summary>
         public const double Gap = 8;
+        /// <summary>The space between the title's last control and the strip. None is kept to drag the window by: its icon and
+        /// name do that.</summary>
+        public const double Grab = Gap;
         /// <summary>How far a tab stands below the top of the title bar.</summary>
         public const double Clear = 2;
 

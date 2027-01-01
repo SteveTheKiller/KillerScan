@@ -111,7 +111,7 @@ namespace KillerScan.Controls
             Brush? edge = BorderBrush is SolidColorBrush ? BorderBrush : DividerBrush ?? BorderBrush;
             if (edge == null) return;
             // The outline ends on the page's line, not in the row that the tab tucks under it.
-            double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, _footLine);
+            double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, OnRow(_footLine));
             // Both sides go on a little below it and are cut off level, because the end of a slanted line is slanted too.
             bool raised = PaneEdge.Raises(this, edge);
             double inside = raised ? 0 : half, beyond = foot > 1 ? (raised ? 4 : 1) * line / foot : 0;
@@ -146,7 +146,21 @@ namespace KillerScan.Controls
         // Where only the page's shadow knows about the page, the tab covers the page's line and no more: the page's own grain begins
         // right under it, and a row that has both, or neither, would show across the foot. With a FootEdge the strip's shadow may lie
         // under the rest, and the tab covers that too.
-        private double FaceEnd(double h, double line) => FootEdge is null && !double.IsNaN(_pageEdge) ? Math.Min(h, _pageEdge + line) : h;
+        private double FaceEnd(double h, double line) => FootEdge is null && !double.IsNaN(_pageEdge) ? Math.Min(h, OnRow(_pageEdge + line)) : h;
+
+        /// <summary>A height in the tab, moved onto the row of pixels where a page rounds its line to (PickerBorder). At an uneven app size
+        /// the tab's own lines would else go on past it for a part of a pixel.</summary>
+        private double OnRow(double y)
+        {
+            if (PresentationSource.FromVisual(this) is not { RootVisual: FrameworkElement root, CompositionTarget: { } target }) return y;
+            try
+            {
+                var there = TransformToVisual(root);
+                double pixels = target.TransformToDevice.M22, top = there.Transform(new Point(0, 0)).Y * pixels, one = there.Transform(new Point(0, 1)).Y * pixels - top;
+                return Math.Abs(one) < 0.01 ? y : (Math.Floor(top + one * y + 0.5) - top) / one;
+            }
+            catch (InvalidOperationException) { return y; }   // not in the same tree
+        }
 
         /// <summary>The open tab and its page are one piece, and the page's shadow (PaneShade) runs around both.</summary>
         TabFace? IOpenTab.Face

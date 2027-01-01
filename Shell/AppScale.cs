@@ -58,12 +58,17 @@ namespace KillerScan.Shell
                 ApplyAppScale(saved);
         }
 
-        // One small step per wheel notch: fine-grained, no big jumps.
+        // One small step per wheel notch: fine-grained, no big jumps. Windows puts several notches in one message while the
+        // window is busy, and a touchpad sends parts of one, so they are added up.
+        private int _appScaleWheel;
         private void LogoBar_MouseWheel(object sender, MouseWheelEventArgs e)
         {
             EnsureAppScaleConfigured();
-            ApplyAppScale(_appScale + (e.Delta > 0 ? AppScaleStep : -AppScaleStep), persist: true);
             e.Handled = true;
+            _appScaleWheel += e.Delta;
+            int notches = _appScaleWheel / 120;
+            _appScaleWheel %= 120;
+            if (notches != 0) ApplyAppScale(_appScale + notches * AppScaleStep, persist: true);
         }
 
         // The wordmark is a client hit (for the wheel above), not caption, so drag and

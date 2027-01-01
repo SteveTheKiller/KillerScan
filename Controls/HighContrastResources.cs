@@ -199,12 +199,12 @@ namespace KillerFamily.Accessibility
             Brushes(System.Windows.Media.Brushes.Transparent, "TabMarkerBrush", "HeadingMarkerBrush");
             Brushes(windowTextBrush, "HeadingMarkerTextBrush");
             Brushes(highlightTextBrush, "TitleHoverTextBrush", "TitlePressedTextBrush");
-            Brushes(windowTextBrush, "TitleNameTextBrush", "CloseMarkBrush", "TabMarkerTextBrush","BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush",
-                "MenuRowHoverTextBrush", "MenuRowPressedTextBrush");
+            Brushes(windowTextBrush, "TitleNameTextBrush", "CloseMarkBrush", "TabMarkerTextBrush","BareTextBrush", "IconButtonEdgeBrush", "QuietTextBrush", "ChipTextBrush", "ChipOverTextBrush");
             Brushes(windowBrush, "BareFaceBrush");
             d["ComboRowMargin"] = new Thickness(0);
             Brushes(highlightBrush, "ToolHoverTextBrush", "PickerHeadHoverTextBrush", "QuietHoverTextBrush", "OnTextBrush", "IconButtonHoverEdgeBrush", "ComboPickedTextBrush");
-            Brushes(highlightTextBrush, "ComboHoverTextBrush", "ComboPickedHoverTextBrush", "TilePressedTextBrush", "SwitchOnTextBrush", "ChipOnTextBrush", "ChipPressedTextBrush");
+            Brushes(highlightTextBrush, "ComboHoverTextBrush", "ComboPickedHoverTextBrush", "TilePressedTextBrush", "SwitchOnTextBrush", "ChipOnTextBrush", "ChipPressedTextBrush",
+                "MenuRowHoverTextBrush", "MenuRowPressedTextBrush");
             // The main button under the pointer and pressed: a little of its words' color over the Highlight.
             var over = highlightTextBrush.Clone(); over.Opacity = 0.22; over.Freeze();
             Brushes(over, "PrimaryButtonHoverTintBrush", "PrimaryButtonPressTintBrush");

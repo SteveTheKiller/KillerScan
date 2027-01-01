@@ -69,11 +69,14 @@ KNOWN={'MultiDataTrigger in %s: no rule for {Binding Tag, ElementName=%s} and {B
  ('PrimaryButton','root','Path=(TextOptions.TextFormattingMode)'),('PrimaryButton','root','Height'),('DarkTextBox','InputRoot','AcceptsReturn'),
  ('DarkTextBox','InputRoot','IsEnabled'),('DarkPasswordBox','InputRoot','IsEnabled'))}|{'MultiDataTrigger in FolderTreeItem: no rule for (a binding written as an element) and {Binding HasItems, '+SELF}
 told=set()
-def untranslated(what,t):
-    """Says in the build that a rule is missing or means something else on Linux, once for each."""
+def said(what,t):
     e=t
     while e.nodeType==e.ELEMENT_NODE and not e.getAttribute('x:Key') and e.parentNode.nodeType==e.ELEMENT_NODE: e=e.parentNode
-    says='%s in %s: %s'%(t.tagName,e.getAttribute('x:Key') or e.tagName,what)
+    return '%s in %s: %s'%(t.tagName,e.getAttribute('x:Key') or e.tagName,what)
+def no_rule(conds): return 'no rule for '+' and '.join(c.getAttribute('Binding') or '(a binding written as an element)' for c in conds)
+def untranslated(what,t):
+    """Says in the build that a rule is missing or means something else on Linux, once for each."""
+    says=said(what,t)
     if says in KNOWN or says in told: return
     told.add(says); print('wpf2ava: not translated, '+says,file=sys.stderr)
 def conditions(t): return [t] if t.tagName in('Trigger','DataTrigger') else [c for g in kids(t) if g.tagName.endswith('.Conditions') for c in kids(g)]
@@ -159,7 +162,11 @@ def names(e,m):
     return m
 ON_SWITCH='[(c|Wpf.Compact)=True]'
 def theme_switch(t,b):
-    """Whether a template's trigger asks if 98SE is on, through the Tag of one of the template's own parts."""
+    """Whether a trigger asks if 98SE is on, through the Tag of one of its template's own parts, or together with something
+    else through the Tag its style gives the control."""
+    if t.tagName=='MultiDataTrigger' and b=='{Binding Tag, '+SELF:
+        while t.nodeType==t.ELEMENT_NODE and t.tagName!='Style': t=t.parentNode
+        return t.nodeType==t.ELEMENT_NODE and any(k.tagName=='Setter' and k.getAttribute('Property')=='Tag' and k.getAttribute('Value')=='{DynamicResource UseDialogCaption}' for k in kids(t))
     of=re.match(r'\{Binding Tag, ElementName=(\w+)\}$',b)
     while of and t.nodeType==t.ELEMENT_NODE and t.tagName!='ControlTemplate': t=t.parentNode
     return bool(of) and t.nodeType==t.ELEMENT_NODE and any(k.getAttribute('x:Name')==of.group(1) and k.getAttribute('Tag')=='{DynamicResource UseDialogCaption}' for k in t.getElementsByTagName('*'))
@@ -169,6 +176,7 @@ def trigger(t,root,nm,classes=None):
     sel=''; of={}   # of: what is asked of a part, by its name, and not of the control itself
     conds=conditions(t)
     if any('ShortcutHints' in c.getAttribute('Binding') or c.getAttribute('Property')=='AutomationProperties.AcceleratorKey' for c in conds): hand['shortcut line shown or not']+=1; return []
+    if classes is None and t.tagName=='MultiDataTrigger' and said(no_rule(conds),t) in KNOWN: hand['MultiDataTrigger']+=1; return []
     for c in conds:
         b=c.getAttribute('Binding')
         if classes is not None and b:
@@ -178,9 +186,10 @@ def trigger(t,root,nm,classes=None):
         if b.startswith('{Binding Visibility,'): sel+='.t-on'; continue   # On is bound to IsVisible
         own=re.match(r'\{Binding (IsMouseOver|IsPressed|IsDropDownOpen), RelativeSource=\{RelativeSource Self\}\}$',b)
         if own and sel.startswith(('.glyph',ON_SWITCH)): sel+=PSEUDO[(own.group(1),c.getAttribute('Value'))]; continue
+        if sel.startswith(ON_SWITCH) and re.match(r'\{Binding AcceptsReturn, RelativeSource=\{RelativeSource Self\}(, FallbackValue=False)?\}$',b): sel='[AcceptsReturn=%s]'%c.getAttribute('Value')+sel; continue   # ahead of the switch: Avalonia reads no [ behind it
         if t.tagName=='DataTrigger' and 'Converter=' in b: raise SystemExit('wpf2ava: no rule for the trigger on '+b)
         if t.tagName=='DataTrigger': sel+='.t-on' if c.getAttribute('Value')=='True' else '.'+cls(c.getAttribute('Value')); continue
-        if t.tagName=='MultiDataTrigger': hand['MultiDataTrigger']+=1; untranslated('no rule for '+' and '.join(x.getAttribute('Binding') or '(a binding written as an element)' for x in conds),t); return []
+        if t.tagName=='MultiDataTrigger': hand['MultiDataTrigger']+=1; untranslated(no_rule(conds),t); return []
         key=(c.getAttribute('Property'),c.getAttribute('Value'))
         if key[0].startswith('snap:'): dropped['Windows snap layout state']+=1; return []
         if key[0]=='kl:ComboDrop.OpensUp': sel+='.opens-up'; continue   # set with the property (Compat/Shell.cs, RegisterAttached)
@@ -478,7 +487,9 @@ def conv(e,intemplate=False):
             # A part whose own template asks for its Tag: the class has to be set on the part.
             itself='{Binding Tag, RelativeSource={RelativeSource Self}}'
             if e.getAttribute('Tag') and any(c.getAttribute('Binding')==itself and c.getAttribute('Value')=='True' for t in k.getElementsByTagName('DataTrigger') for c in conditions(t)): a.setdefault('c:Wpf.On',itself)
-            tm,st=template(kids(k)[0],own); ch.append(El(n,{},[tm])); ch.append(El(own+'.Styles',{},st)); continue
+            tm,st=template(kids(k)[0],own)
+            if any(ON_SWITCH in x.a['Selector'] for x in st): a.setdefault('c:Wpf.Compact','{DynamicResource UseDialogCaption}')   # no style of its own sets it
+            ch.append(El(n,{},[tm])); ch.append(El(own+'.Styles',{},st)); continue
         if n.endswith('.Style') and kids(k)[0].tagName=='Style':
             s=kids(k)[0]; on=re.match(r'\{StaticResource (\w+)\}',s.getAttribute('BasedOn'))
             if on and on.group(1) in watching: a.update(watching[on.group(1)])
