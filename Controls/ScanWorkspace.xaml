@@ -218,8 +218,8 @@
                                            FontSize="12" VerticalAlignment="Center" IsHitTestVisible="False" Margin="2,0,8,0"/>
                                 <TextBox x:Name="FilterInput" Background="Transparent" BorderThickness="0"
                                          Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource TextBrush}"
-                                         SelectionBrush="{DynamicResource PrimaryBrush}" SelectionOpacity="0.35"
-                                         SelectionTextBrush="{DynamicResource TextBrush}"
+                                         SelectionBrush="{DynamicResource TextSelectionBrush}" SelectionOpacity="{DynamicResource TextSelectionOpacity}"
+                                         SelectionTextBrush="{DynamicResource TextSelectionTextBrush}"
                                          FontSize="12" Padding="0,0,8,0" VerticalContentAlignment="Center"
                                          TextChanged="FilterInput_TextChanged"/>
                             </Grid>

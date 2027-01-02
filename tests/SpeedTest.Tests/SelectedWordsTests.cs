@@ -28,6 +28,18 @@ internal static class SelectedWordsTests
             page.FocusFilter();
             RealAppHost.Pump(500);
             Check(filter, "the filter");
+            // Its strength depends on the color too: yellow and lavender need a fainter one.
+            if (ThemeManager.SupportsAccents(theme))
+            {
+                var kept = ThemeManager.AccentChoiceFor(theme);
+                foreach (Accent accent in Enum.GetValues(typeof(Accent)))
+                {
+                    ThemeManager.ApplyAccent(theme, accent);
+                    page.FocusFilter();
+                    Check(filter, $"the filter in {accent}");
+                }
+                ThemeManager.ApplyAccent(theme, kept);
+            }
             filter.Clear();
             var dialog = new KillerScan.Controls.InputDialog("Rename device", "192.0.2.10", "Name:", "", "Save", "Cancel") { Owner = window };
             dialog.Show();
