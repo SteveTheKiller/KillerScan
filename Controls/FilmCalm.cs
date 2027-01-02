@@ -26,6 +26,13 @@ namespace KillerScan.Controls
         private const int Row = 3;
         private const double ToolbarsEnd = 130;
 
+        // Where a text begins that says nothing of it. Avalonia has a word of its own for that.
+#if NET48 || WINDOWS
+        private const TextAlignment AtStart = TextAlignment.Left;
+#else
+        private const TextAlignment AtStart = TextAlignment.Start;
+#endif
+
         /// <summary>One dark stretch: what it is behind, and how far the fade reaches past it at each side. Nothing at the window's edge.</summary>
         internal readonly record struct Stretch(Rect Behind, double Left, double Right);
 
@@ -200,7 +207,7 @@ namespace KillerScan.Controls
                     if (button || IsRead(on) || on.GetType().Name == "ScrollBar")
                     {
                         // A text often has more room than its words need.
-                        if (on is TextBlock { TextAlignment: TextAlignment.Left } text && text.DesiredSize.Width is > 0 and var words && words < place.Width)
+                        if (on is TextBlock { TextAlignment: AtStart or TextAlignment.Left } text && text.DesiredSize.Width is > 0 and var words && words < place.Width)
                             place = one.X <= other.X ? new Rect(place.X, place.Y, words, place.Height) : new Rect(place.Right - words, place.Y, words, place.Height);
                         if (strip is { } at2 && Meet(place, at2)) beside.Add(place);
                         if (!up) continue;
