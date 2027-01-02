@@ -12,7 +12,8 @@ env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 DOTNET_ROOT="$DOTNET_RO
     timeout 120 "$app" scan 127.0.0.1 --quick /export "$work/report.html" /quiet > "$work/out" 2>&1
 code=$?
 [ $code = 0 ] && [ -s "$work/report.html" ]; check "a report is written (exit $code)" $?
-grep -q "<span id='logo' class='logo' style='display:none'><svg" "$work/report.html" && grep -q 'var(--lg3)' "$work/report.html"
+grep -q "<span id='logo' class='logo' style='display:none'><svg" "$work/report.html" && grep -qF 'style="fill:var(--lg0)"' "$work/report.html" &&
+    grep -qF 'flood-opacity:var(--lg1)' "$work/report.html" && grep -qF 'style="fill:var(--lg2,#080808);stroke:var(--lg0);stroke-width:var(--lg3,0)' "$work/report.html"
 check "the report has the logo, with its color slots" $?
 
 # Both pictures have to be drawn, not only be there: an empty one has a single color.
