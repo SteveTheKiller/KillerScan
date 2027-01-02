@@ -69,6 +69,10 @@ namespace KillerScan.Controls
     ///                                           8px inside the pane's top corner, for a flyout
     ///                                           anchored to a button inside the pane
     ///
+    /// The room for a card's shadow may reach over the edge of the screen. WPF pushes a popup that does back onto the screen,
+    /// card and all, so a menu in a window at the screen's edge stood up to 22 pixels from its place, over the rail. Every
+    /// menu placed here is held where its rule has it. An app's own placement gets the same from Hold(menu).
+    ///
     /// Right-to-left windows (Arabic, Hebrew, Persian, Urdu) mirror every rule above: left and
     /// right here mean the start and end of the reading direction. A left sidebar's rail sits on
     /// the window's right, so its menus open in the pane beside it, eight pixels in from the
@@ -388,8 +392,89 @@ namespace KillerScan.Controls
             return BesideRail(pane, root, bounds);
         }
 
+        /// <summary>Keeps a menu or popup with a placement of its own where that placement has it, also where the room for its
+        /// shadow reaches over the edge of the screen. The card itself still stays on the screen.</summary>
+        internal static void Hold(FrameworkElement flyout)
+        {
+#if NET48 || WINDOWS
+            if (flyout.GetValue(HeldProperty) is true) return;
+            flyout.SetValue(HeldProperty, true);
+            // Each opening has a window of its own.
+            if (flyout is ContextMenu menu) menu.Opened += (_, _) => HoldWindow(menu);
+            else if (flyout is Popup popup) popup.Opened += (_, _) => HoldWindow(popup);
+#endif
+        }
+
+#if NET48 || WINDOWS
+        private static readonly DependencyProperty HeldProperty = DependencyProperty.RegisterAttached(
+            "Held", typeof(bool), typeof(FlyoutPlacement), new PropertyMetadata(false));
+
+        private static void HoldWindow(FrameworkElement flyout)
+        {
+            Visual? shown = flyout is Popup popup ? popup.Child : flyout;
+            if (shown == null || PresentationSource.FromVisual(shown) is not System.Windows.Interop.HwndSource source) return;
+            source.AddHook((IntPtr window, int message, IntPtr _, IntPtr details, ref bool _) =>
+            {
+                if (message != WindowPosChanging) return IntPtr.Zero;
+                var change = System.Runtime.InteropServices.Marshal.PtrToStructure<WindowPos>(details);
+                if ((change.Flags & NoMove) != 0 || PlaceOnScreen(flyout, source) is not { } place) return IntPtr.Zero;
+                change.X = (int)Math.Round(place.X);
+                change.Y = (int)Math.Round(place.Y);
+                System.Runtime.InteropServices.Marshal.StructureToPtr(change, details, false);
+                return IntPtr.Zero;
+            });
+            // It is there already, so it goes to its place now. The fade has not begun to show it.
+            SetWindowPos(source.Handle, IntPtr.Zero, 0, 0, 0, 0, NoSize | NoZOrder | NoActivate);
+        }
+
+        /// <summary>Where a flyout's own rule has its window, in the screen's pixels, with its card kept on the screen.</summary>
+        private static Point? PlaceOnScreen(FrameworkElement flyout, System.Windows.Interop.HwndSource source)
+        {
+            var menu = flyout as ContextMenu;
+            var popup = flyout as Popup;
+            if ((menu?.Placement ?? popup?.Placement) != PlacementMode.Custom) return null;
+            if ((menu?.CustomPopupPlacementCallback ?? popup?.CustomPopupPlacementCallback) is not { } rule) return null;
+            if ((menu?.PlacementTarget ?? popup?.PlacementTarget) is not FrameworkElement target || PresentationSource.FromVisual(target) == null) return null;
+            if ((menu ?? popup?.Child as FrameworkElement) is not { } shown || source.RootVisual is not FrameworkElement root || source.CompositionTarget is not { } drawn) return null;
+            if ((menu != null ? menu.Template?.FindName("MenuRoot", menu) as FrameworkElement : shown) is not { } card || !card.IsDescendantOf(root)) return null;
+
+            Rect Device(FrameworkElement part) => Rect.Transform(part.TransformToAncestor(root).TransformBounds(new Rect(part.RenderSize)), drawn.TransformToDevice);
+            Point origin = target.PointToScreen(new Point());
+            Point end = target.PointToScreen(new Point(target.RenderSize.Width, target.RenderSize.Height));
+            var size = new Size(Math.Abs(end.X - origin.X), Math.Abs(end.Y - origin.Y));
+            var places = rule(Device(shown).Size, size, new Point());
+            if (places is not { Length: 1 }) return null;   // with more than one WPF chooses
+            Point place = origin + (Vector)places[0].Point;
+
+            var on = new ScreenRect { Left = (int)Math.Min(origin.X, end.X), Top = (int)Math.Min(origin.Y, end.Y), Right = (int)Math.Max(origin.X, end.X), Bottom = (int)Math.Max(origin.Y, end.Y) };
+            var info = new ScreenInfo { Size = System.Runtime.InteropServices.Marshal.SizeOf<ScreenInfo>() };
+            if (!GetMonitorInfo(MonitorFromRect(ref on, NearestScreen), ref info)) return place;
+            ScreenRect screen = menu != null ? info.Work : info.Whole;   // as WPF has it: a menu stays clear of the taskbar
+            Rect face = Device(card);
+            return new Point(
+                Math.Max(screen.Left - face.Left, Math.Min(place.X, screen.Right - face.Right)),
+                Math.Max(screen.Top - face.Top, Math.Min(place.Y, screen.Bottom - face.Bottom)));
+        }
+
+        private const int WindowPosChanging = 0x46;
+        private const uint NoSize = 1, NoMove = 2, NoZOrder = 4, NoActivate = 16, NearestScreen = 2;
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct WindowPos { public IntPtr Window, After; public int X, Y, Width, Height; public uint Flags; }
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct ScreenRect { public int Left, Top, Right, Bottom; }
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct ScreenInfo { public int Size; public ScreenRect Whole, Work; public uint Flags; }
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr MonitorFromRect(ref ScreenRect rect, uint flags);
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool GetMonitorInfo(IntPtr monitor, ref ScreenInfo info);
+#endif
+
         internal static void Attach(Popup popup, UIElement? anchor)
         {
+            Hold(popup);
             _last = new WeakReference<FrameworkElement>(popup);
             popup.PlacementTarget = Root;
             popup.Placement = PlacementMode.Custom;
@@ -400,6 +485,7 @@ namespace KillerScan.Controls
 
         internal static void Attach(ContextMenu menu, UIElement? anchor)
         {
+            Hold(menu);
             _last = new WeakReference<FrameworkElement>(menu);
             menu.PlacementTarget = Root;
             menu.Placement = PlacementMode.Custom;
@@ -426,8 +512,12 @@ namespace KillerScan.Controls
                 menu.ClearValue(FrameworkElement.MaxWidthProperty);
                 return;
             }
-            // The language menu counts its columns from this (LanguageColumns.cs).
             menu.MaxWidth = Math.Max(0, root.ActualWidth - 2 * Inset) + halo.Left + halo.Right;
+            // The language menu counts its columns from the pane's width, and no menu grows wider with the app size, so that they stay
+            // beside the rail (LanguageColumns.cs, DialogScale.cs).
+            var beside = KillerFamily.Windowing.DialogScale.PaneRoomProperty;
+            if (_pane != null && _pane.IsDescendantOf(root) && _pane.ActualWidth > 0) menu.SetValue(beside, Math.Max(0, PaneIn(_pane, root).Width - 2 * Inset));
+            else menu.ClearValue(beside);
             double foot = root.ActualHeight;
             if (_side != SidebarSide.Top && _pane != null && _pane.IsDescendantOf(root) && _pane.ActualHeight > 0)
                 foot = Math.Min(foot, PaneIn(_pane, root).Bottom);
@@ -510,6 +600,7 @@ namespace KillerScan.Controls
         /// <summary>The pane's top-left corner, with no inset (Killendar's export scope popup).</summary>
         internal static void AttachTopLeft(Popup popup)
         {
+            Hold(popup);
             popup.PlacementTarget = _pane;
             popup.Placement = PlacementMode.Custom;
             popup.CustomPopupPlacementCallback =
@@ -520,6 +611,7 @@ namespace KillerScan.Controls
         /// in from the top and the right: the mirror of the rail flyouts' bottom corner.</summary>
         internal static void AttachTopRight(ContextMenu menu)
         {
+            Hold(menu);
             menu.PlacementTarget = _pane;
             menu.Placement = PlacementMode.Custom;
             menu.HorizontalOffset = 0;
@@ -537,6 +629,7 @@ namespace KillerScan.Controls
         /// button's right edge, 4px below it.</summary>
         internal static void AttachBelowRight(ContextMenu menu, FrameworkElement button)
         {
+            Hold(menu);
             menu.PlacementTarget = button;
             menu.Placement = PlacementMode.Custom;
             menu.HorizontalOffset = 0;
@@ -556,6 +649,7 @@ namespace KillerScan.Controls
         {
             var pane = _pane;
             if (pane is null) { Attach(menu, button); return; }
+            Hold(menu);
             _last = new WeakReference<FrameworkElement>(menu);
             menu.PlacementTarget = pane;
             menu.Placement = PlacementMode.Custom;
@@ -585,6 +679,7 @@ namespace KillerScan.Controls
         /// pane's top-left corner, or its top-right with <paramref name="alignRight"/>.</summary>
         internal static void AttachInsidePane(ContextMenu menu, UIElement button, bool alignRight = false)
         {
+            Hold(menu);
             menu.PlacementTarget = button;
             menu.Placement = PlacementMode.Custom;
             menu.HorizontalOffset = menu.VerticalOffset = 0;
@@ -595,6 +690,7 @@ namespace KillerScan.Controls
         /// <inheritdoc cref="AttachInsidePane(ContextMenu, UIElement, bool)"/>
         internal static void AttachInsidePane(Popup popup, UIElement button, bool alignRight = false)
         {
+            Hold(popup);
             popup.PlacementTarget = button;
             popup.Placement = PlacementMode.Custom;
             popup.HorizontalOffset = popup.VerticalOffset = 0;

@@ -238,6 +238,14 @@ namespace KillerFamily.Windowing
         private static Size RoomOf(Window? window)
             => (window == null ? null : WorkAreaFit.Room(window)) ?? new Size(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height);
 
+        /// <summary>How wide a menu's card can be and still stand beside the icon rail, in the window's own units. FlyoutPlacement.cs says
+        /// it for every menu of the rail, which then grows no further than that.</summary>
+        public static readonly DependencyProperty PaneRoomProperty = DependencyProperty.RegisterAttached(
+            "PaneRoom", typeof(double), typeof(DialogScale), new PropertyMetadata(double.PositiveInfinity));
+
+        private static double MenuRoom(ContextMenu menu, double wide, Thickness halo)
+            => menu.GetValue(PaneRoomProperty) is double room && wide > halo.Left + halo.Right ? room / (wide - halo.Left - halo.Right) : double.PositiveInfinity;
+
         // ---- Tooltips ----
         // A tooltip is a window of its own too, so every one is drawn at the app size of the window it belongs to, as far as the
         // screen holds it. Nothing has to be called for it.
@@ -317,13 +325,13 @@ namespace KillerFamily.Windowing
             MenuAsItWas(menu);
             Window? window = menu.PlacementTarget is { } target ? Window.GetWindow(target) : null;
             double scale = Of(window);
-            if (scale > 1 && menu.ActualWidth > 0) scale = Math.Max(1, Math.Min(scale, RoomOf(window).Width / menu.ActualWidth));
+            Thickness halo = menu.Template?.FindName("MenuRoot", menu) is FrameworkElement card ? card.Margin : default;
+            if (scale > 1 && menu.ActualWidth > 0) scale = Math.Max(1, Math.Min(MenuRoom(menu, menu.ActualWidth, halo), Math.Min(scale, RoomOf(window).Width / menu.ActualWidth)));
             if (scale == 1) return;
 
             var had = new object[MenuParts.Length];
             for (int i = 0; i < had.Length; i++) had[i] = menu.ReadLocalValue(MenuParts[i]);
             MenuHad.Add(menu, had);
-            Thickness halo = menu.Template?.FindName("MenuRoot", menu) is FrameworkElement card ? card.Margin : default;
             menu.LayoutTransform = new ScaleTransform(scale, scale);
             TextOptions.SetTextFormattingMode(menu, TextFormattingMode.Ideal);
             // Current values, so that whoever else keeps a menu's place, such as ContextMenuFlip, still finds the menu's own.
@@ -435,13 +443,16 @@ namespace KillerFamily.Windowing
             var window = KillerFamily.Compat.ContextMenu.RootOf(target) as Window;
             double scale = Of(window), width = child.Bounds.Width;
             if (scale > 1 && width > 0) scale = Math.Max(1, Math.Min(scale, RoomOf(window).Width / width));
+            Avalonia.Thickness halo = child.Margin;
+            if (menu != null)
+            {
+                foreach (var part in Avalonia.VisualTree.VisualExtensions.GetVisualChildren(menu)) { halo = ((Avalonia.Controls.Control)part).Margin; break; }
+                if (scale > 1) scale = Math.Max(1, Math.Min(scale, MenuRoom(menu, width, halo)));
+            }
             if (scale == 1) return;
             var larger = new Avalonia.Media.ScaleTransform(scale, scale);
             if (host is Avalonia.Controls.Primitives.PopupRoot own) own.Transform = larger;
             else ((Avalonia.Controls.Primitives.OverlayPopupHost)host).Transform = larger;
-            Avalonia.Thickness halo = child.Margin;
-            if (menu != null)
-                foreach (var part in Avalonia.VisualTree.VisualExtensions.GetVisualChildren(menu)) { halo = ((Avalonia.Controls.Control)part).Margin; break; }
             if (menu != null && !double.IsInfinity(menu.MaxHeight))
             {
                 double around = halo.Top + halo.Bottom;

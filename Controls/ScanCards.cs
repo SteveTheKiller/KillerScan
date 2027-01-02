@@ -61,6 +61,7 @@ internal static class ScanCards
         // Worked out here and not left to PlacementMode.Bottom. The menu's shadow halo has to lie over the button, and in a
         // window at the top of the screen WPF then opened the card above the button, where nobody sees it.
         menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Custom;
+        FlyoutPlacement.Hold(menu);   // the halo may reach over the edge of the screen
         menu.HorizontalOffset = menu.VerticalOffset = 0;
         menu.CustomPopupPlacementCallback = (popup, button, _) =>
         {

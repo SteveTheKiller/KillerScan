@@ -12,7 +12,7 @@ namespace KillerScan.Controls
     /// <summary>
     /// The rows of a language menu in columns of about ten, each read from its top down. Add the rows in their order and put the panel
     /// into the menu as its one item. It takes three columns where the menu may be wide enough for them, narrower ones before fewer, down
-    /// to the longest name with its code, and then two, or one. FlyoutPlacement.Attach gives the menu the window's width as it opens, so a
+    /// to the longest name with its code, and then two, or one. FlyoutPlacement.Attach gives the menu the content pane's width as it opens, so a
     /// window made narrower later changes nothing until the next time. In a menu from right to left the first column is on the right.
     /// Up and down go through a column and on into the next one, left and right to the column beside it.
     /// </summary>
@@ -59,11 +59,21 @@ namespace KillerScan.Controls
 
         private List<FrameworkElement> Languages() => [.. Children.OfType<FrameworkElement>().Where(row => !ReferenceEquals(row, _line))];
 
+        private double PaneRoom()
+        {
+            for (DependencyObject? up = VisualTreeHelper.GetParent(this); up is not null; up = VisualTreeHelper.GetParent(up))
+                if (up is ContextMenu menu) return (double)menu.GetValue(KillerFamily.Windowing.DialogScale.PaneRoomProperty);
+            return double.PositiveInfinity;
+        }
+
         private int High(int rows) => (rows + _columns - 1) / _columns;
 
         protected override Size MeasureOverride(Size room)
         {
             var rows = Languages();
+            // A rail's menu stays beside the rail. The card has a border of 1 around this panel and its margin.
+            double beside = PaneRoom() - Margin.Left - Margin.Right - 2;
+            if (beside < room.Width) room = new Size(Math.Max(0, beside), room.Height);
             double least = 0;
             foreach (var row in rows)
             {
