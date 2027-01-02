@@ -376,6 +376,20 @@ namespace KillerScan.Controls
             foreach (var run in new[] { WordAccent0, WordAccent1, WordAccent2, WordAccent3 }) run.Text = accent;
         }
 
+        /// <summary>Puts the address bar 8 under the lowest edge of the app's name, whose drips reach out of the title bar in some apps.
+        /// The window is taller by that, so the list keeps its height. Returns how much. 98SE stays as it is, and a name in letters has
+        /// the row's own margin.</summary>
+        private double MakeRoomUnderName()
+        {
+            if (this.TryFindResource("UseDialogCaption") is true) return 0;
+            double bar = this.TryFindResource("DialogTitleBarHeight") is double tall ? tall : 32, foot = TitleMark.FootIn(bar);
+            if (foot > 0) PathRow.Margin = new Thickness(16, Math.Ceiling(foot + 8) - bar, 16, 4);
+            double more = PathRow.Margin.Top + 4;   // the list's height was made for a row 4 up in the bar
+            MinHeight += more;
+            Height += more;
+            return more;
+        }
+
         public FileDialog() : this(FileDialogMode.Open) { }
 
         public FileDialog(FileDialogMode mode)
@@ -389,6 +403,7 @@ namespace KillerScan.Controls
             FileList.ContextMenu = OneTile("\uE718", "Str_Menu_PinPlace", FilePin);
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             ApplyAppName();
+            double more = MakeRoomUnderName();
             Loaded += (_, _) => Anim.FadeIn(RootFade);
             SourceInitialized += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this);
 
@@ -403,7 +418,7 @@ namespace KillerScan.Controls
                         System.Globalization.NumberStyles.Float, ci, out double h))
                 {
                     if (!double.IsNaN(w) && !double.IsInfinity(w) && w > 0) Width = Math.Max(MinWidth, w);
-                    if (!double.IsNaN(h) && !double.IsInfinity(h) && h > 0) Height = Math.Max(MinHeight, h);
+                    if (!double.IsNaN(h) && !double.IsInfinity(h) && h > 0) Height = Math.Max(MinHeight, h + more);
                 }
                 if (double.TryParse(Services.ThemeManager.GetSetting("FileDlgX"),
                         System.Globalization.NumberStyles.Float, ci, out double x) &&
@@ -442,7 +457,7 @@ namespace KillerScan.Controls
                     if (scale == 1 || Math.Abs(ActualWidth - openedWidth) >= 1 || Math.Abs(ActualHeight - openedHeight) >= 1)
                     {
                         Services.ThemeManager.SetSetting("FileDlgW", (ActualWidth / scale).ToString(ci));
-                        Services.ThemeManager.SetSetting("FileDlgH", (ActualHeight / scale).ToString(ci));
+                        Services.ThemeManager.SetSetting("FileDlgH", (ActualHeight / scale - more).ToString(ci));   // without the room, as it always was
                     }
                     Services.ThemeManager.SetSetting("FileDlgX", Left.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgY", Top.ToString(ci));

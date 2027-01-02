@@ -233,22 +233,13 @@
         </Style>
 
         <!-- The caption row, matching DialogFrame.BuildTitleBar (every other dialog): no
-             TitleBarPadding on a modern theme (it is the MAIN window's 14px logo inset), the icon
-             and title 6px in, and the close vertically centered at the right. On a Win98 caption
-             theme the row sits 4px in, TitleBarPadding's left inset, with no top inset: the 2px top
-             inset pushed a centered row 1px below the band's middle. -->
+             TitleBarPadding, and the close vertically centered at the right. The AppMark around it
+             stands DialogTitleBarPadding in, as in every other dialog. -->
         <Style x:Key="PickerTitleRow" TargetType="StackPanel">
             <Setter Property="Orientation" Value="Horizontal"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <!-- Stretch: the icon is pinned to TitleIconMargin's top, the text centers in the band. -->
             <Setter Property="VerticalAlignment" Value="Stretch"/>
-            <!-- The AppMark around it puts the icon 3 in from the card, as DialogFrame does (6 until KillerPDF 1.9.7). -->
-            <Setter Property="Margin" Value="0"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
-                    <Setter Property="Margin" Value="2,0,0,0"/>
-                </DataTrigger>
-            </Style.Triggers>
         </Style>
         <!-- The pane's raised edges (PaneEdge), as the main window's panes have, then 98SE's
              four-layer sunken edge. The bevel thicknesses are zero on the flat themes, so only
@@ -348,7 +339,7 @@
                 <Grid>
                     <!-- The icon and the name in one piece, with the caller's Title 8 after it (AppMark.cs). The row in
                          it is what 98SE, a contrast theme and an app without the artwork have. -->
-                    <kui:AppMark Caption="True" IsHitTestVisible="False" HorizontalAlignment="Left" Margin="2,0,0,0">
+                    <kui:AppMark x:Name="TitleMark" Caption="True" IsHitTestVisible="False" HorizontalAlignment="Left" Margin="{DynamicResource DialogTitleBarPadding}">
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                                FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
                                Foreground="{DynamicResource FilenameBrush}" TextTrimming="CharacterEllipsis"
@@ -405,13 +396,13 @@
 
             <!-- Path row: up one level + current path + view modes -->
             <!-- 16 at the sides like every other dialog body; only the two panes below keep the 4 px
-                 window gutter. -4 above takes the 12 spare under the title bar, which leaves 8. A Win98
-                 caption band (98SE) has no spare under its text, so the row takes those 8 itself instead
-                 of climbing into the caption. -->
-            <Grid Grid.Row="2">
+                 window gutter. The app's icon ends 3 px from the title bar's foot, so 5 above leaves 8 between
+                 it and this row. Where the icon and the name are one piece, MakeRoomUnderName measures the 8 from
+                 its lowest drip. A Win98 caption band (98SE) has its text inside it, so the row takes the 8 itself. -->
+            <Grid x:Name="PathRow" Grid.Row="2">
                 <Grid.Style>
                     <Style TargetType="Grid">
-                        <Setter Property="Margin" Value="16,-4,16,4"/>
+                        <Setter Property="Margin" Value="16,5,16,4"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
                                 <Setter Property="Margin" Value="16,8,16,4"/>

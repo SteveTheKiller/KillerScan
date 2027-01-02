@@ -209,6 +209,22 @@ namespace KillerScan.Controls
             return new Size(Math.Min(wide, room.Width), Math.Min(high, room.Height));
         }
 
+        /// <summary>The room a main window has over the name, and the height it centers the name in where the theme doesn't say (TitleBarSize.cs).</summary>
+        internal const double Above = 1, MainBar = 29;
+
+        // In the middle of the bar, and never above it, where the window ends when it fills the screen. A dialog's bar is taller than
+        // the part of the main window's bar the name is centered in, so there it goes where the main window has it.
+        private double Top(double bar, double body)
+        {
+            double free = Math.Max(0, bar - body);
+            if (!Caption) return free / 2;
+            double display = VisualTreeHelper.GetDpi(this).DpiScaleY, main = this.TryFindResource("TitleBarHeight") is double tall ? tall : MainBar;
+            return Math.Min(free, Math.Max(1, Math.Round(Above * display)) / display + Math.Max(0, main - body) / 2);
+        }
+
+        /// <summary>How far down the piece reaches in a dialog's title bar this tall, with what hangs out of it. 0 where there is no piece.</summary>
+        internal double FootIn(double bar) => HasPiece && Mark is { } art ? Top(bar, Body(art).Height) + Border(art, Shows).Height * Scale : 0;
+
         private IEnumerable<FrameworkElement> Own() => Children.OfType<FrameworkElement>().Where(c => !ReferenceEquals(c, _piece));
 
         protected override Size ArrangeOverride(Size size)
@@ -219,8 +235,7 @@ namespace KillerScan.Controls
                 return size;
             }
             Size body = Body(art);
-            // Never above the bar, where the window ends when it fills the screen.
-            double top = Math.Max(0, (size.Height - body.Height) / 2);
+            double top = Top(size.Height, body.Height);
             _piece.Arrange(new Rect(0, top, body.Width, body.Height));
             double x = body.Width, line = top + (art.Baseline - Border(art, Shows).Y) * Scale;
             foreach (var child in Own().Where(c => !GetPlain(c)))

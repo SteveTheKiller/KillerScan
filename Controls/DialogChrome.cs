@@ -96,7 +96,8 @@ namespace KillerScan.Controls
             return new AppMark
             {
                 Mark = piece, Called = piece is null ? null : name, Caption = true,
-                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Children = { title, row },
+                // As tall as its bar, in which it finds the main window's spot by itself.
+                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Stretch, Children = { title, row },
             };
         }
 

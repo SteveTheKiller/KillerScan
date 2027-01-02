@@ -674,10 +674,8 @@ namespace KillerScan.Services
             SetIfAbsent("DialogOuterBorderThickness", new Thickness(1));
             // Right 2: the card themes' close X has no visible face, so it reads against the card's
             // corner and sits as far in from the right edge as down from the top (16 px).
-            // Left 2: the caption icon sits as far in from the card's left edge as down from its top
-            // (the 27px icon centered in the 32px band), so it reads centered in the corner, as
-            // FileDialog's PickerTitleRow and KillerPDF 1.9.7's DialogFrame place it.
-            SetIfAbsent("DialogTitleBarPadding", new Thickness(2, 0, 2, 0));
+            // Left: the main window's own (TitleLogoMargin below, 4), so that the app's name is at one spot in every window.
+            SetIfAbsent("DialogTitleBarPadding", new Thickness(combined["TitleLogoMargin"] is Thickness logoAt ? logoAt.Left : 4, 0, 2, 0));
             SetIfAbsent("DialogFieldMargin", new Thickness(16, 12, 16, 0));
             // 10, the halo every dialog already reserved for its drop shadow. 98SE sets 0: it
             // casts no shadow, and an invisible 10px gutter would put the resize grab outside
