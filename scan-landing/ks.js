@@ -26,8 +26,8 @@
     hc:    { red:['#FF3131','#FF2929'], orange:['#FF910A','#FF910A'], yellow:['#FFEB00','#FFEB00'], green:['#00FF66','#00FF66'], teal:['#0AFFE7','#0AFFE7'], blue:['#298DFF','#298DFF'], purple:['#C34AFF','#BD37FF'], magenta:['#FF2BBD','#FF2BBD'] },
     // Trash Polka: hover and pressed stay on the base color, like the app.
     trashpolka: { red:['#D7263D','#D7263D'], orange:['#EE7B22','#EE7B22'], yellow:['#EED500','#EED500'], green:['#7A9A3A','#7A9A3A'], teal:['#1E9A96','#1E9A96'], blue:['#3A6FD0','#3A6FD0'], purple:['#8A4CC2','#8A4CC2'], magenta:['#E4588E','#E4588E'] },
-    // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
-    exposure: { red:['#F06661','#57070A'], orange:['#F26727','#662108'], yellow:['#F2A218','#5C3605'], green:['#46B855','#0B381A'], teal:['#39BDB8','#053C40'], blue:['#50A2EB','#082852'], purple:['#B770E0','#3C154C'], magenta:['#F068B0','#540A2D'] }
+    // Exposure: the bright tone is for what is thin, and what is filled is dark, except in yellow. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
+    exposure: { red:['#F06661','#57070A'], orange:['#F26727','#662108'], yellow:['#EAD900','#B09F00'], green:['#46B855','#0B381A'], teal:['#39BDB8','#053C40'], blue:['#50A2EB','#082852'], purple:['#B770E0','#3C154C'], magenta:['#F068B0','#540A2D'] }
   };
   PALETTES.forEach(function (t) { ACCENTS[t] = ACCENTS.dark; });   // only the names count, landing-paper.css paints these themes' buttons over these
   // SelectionBg (muted accent) for inactive tab/card edges; brightens to accent on hover. Mirrors KillerTools themes.ts.
@@ -36,14 +36,15 @@
     light: { red:'#FF6F61', orange:'#FF9F33', yellow:'#FFE81A', green:'#6BE45C', teal:'#38DCCB', blue:'#5CC4FF', purple:'#BB80FF', magenta:'#FF7AD0' },
     hc:    { red:'#380000', orange:'#4E2900', yellow:'#2E2B00', green:'#003314', teal:'#003832', blue:'#0A2C50', purple:'#250038', magenta:'#2E0022' },
     trashpolka: { red:'#4A1218', orange:'#55300E', yellow:'#EED500', green:'#303A1D', teal:'#153A39', blue:'#1D2D4A', purple:'#352346', magenta:'#502636' },
-    exposure: { red:'#422021', orange:'#42291F', yellow:'#42331F', green:'#26412D', teal:'#213F41', blue:'#222F41', purple:'#3B2741', magenta:'#422230' }
+    exposure: { red:'#422021', orange:'#42291F', yellow:'#3B361E', green:'#26412D', teal:'#213F41', blue:'#222F41', purple:'#3B2741', magenta:'#422230' }
   };
   function famFor(t) { return t === 'light' || t === 'hc' || OWN[t] ? t : 'dark'; }
   // Text on an accent fill uses white or near-black, whichever contrasts more with that fill.
   // Three accents are drawn lighter as text, for contrast. Swatches and filled buttons use the app's own color.
   var FILL = { '#FF7C77': '#EA524C', '#FF3131': '#FF2929', '#C34AFF': '#BD37FF',
-    '#F06661': '#57070A', '#F26727': '#662108', '#F2A218': '#5C3605', '#46B855': '#0B381A', '#39BDB8': '#053C40', '#50A2EB': '#082852', '#B770E0': '#3C154C', '#F068B0': '#540A2D' };
-  function fillOf(hex) { return FILL[String(hex).toUpperCase()] || hex; }
+    '#F06661': '#57070A', '#F26727': '#662108', '#46B855': '#0B381A', '#39BDB8': '#053C40', '#50A2EB': '#082852', '#B770E0': '#3C154C', '#F068B0': '#540A2D' };
+  // Exposure's yellow is Dark's too, and only Exposure fills with a darker one.
+  function fillOf(hex) { return hex === '#EAD900' && root.getAttribute('data-theme') === 'exposure' ? '#B09F00' : FILL[String(hex).toUpperCase()] || hex; }
   function readableOn(hex) {
     var lum = function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
     var l = lum(hex), dark = lum('#1e1f22');

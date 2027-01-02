@@ -3,7 +3,7 @@
    picture is here and decoded. Load this before the page's own script, which calls apply and clear. */
 (function () {
   'use strict';
-  var NAMES = { '#F06661': 'red', '#F26727': 'orange', '#F2A218': 'yellow', '#46B855': 'green', '#39BDB8': 'teal', '#50A2EB': 'blue', '#B770E0': 'purple', '#F068B0': 'magenta' };
+  var NAMES = { '#F06661': 'red', '#F26727': 'orange', '#EAD900': 'yellow', '#46B855': 'green', '#39BDB8': 'teal', '#50A2EB': 'blue', '#B770E0': 'purple', '#F068B0': 'magenta' };
   var SURFACES = ['page', 'chrome', 'film'], TRIES = 5;
   var root = document.documentElement, folder = new URL('brand/', document.currentScript.src).href;
   /* The decoded pictures. Kept, so an accent that comes back is there at once. */
@@ -78,7 +78,7 @@
 
   /* The print of a film's rim: its name, an arrow with the frame's number, and a barcode. It is killertools.net's
      (src/utils/exposure-print.ts), with its numbers, and the color is that of the holes in the accent's hue. */
-  var FILL = { red: [87, 7, 10], orange: [102, 33, 8], yellow: [92, 54, 5], green: [11, 56, 26], teal: [5, 60, 64], blue: [8, 40, 82], purple: [60, 21, 76], magenta: [84, 10, 45] };
+  var FILL = { red: [87, 7, 10], orange: [102, 33, 8], yellow: [176, 159, 0], green: [11, 56, 26], teal: [5, 60, 64], blue: [8, 40, 82], purple: [60, 21, 76], magenta: [84, 10, 45] };
   var FADE = 45, MOST = 90, LIGHT = 46, GROUP = 184, ARROW = 78.4, CODE = 120, CODE_WIDE = 44, WHOLE = CODE + CODE_WIDE, NAME = 38.9;
   function round(n) { return +n.toFixed(2); }
   function ink(alpha) {
