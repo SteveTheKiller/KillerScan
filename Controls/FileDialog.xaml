@@ -332,8 +332,9 @@
                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
 
             <!-- Title bar: transparent by default so it shows the card and its grain, one surface
-                 with the body, or the theme's own caption band where one is asked for (98SE). -->
-            <Border Grid.Row="0" Height="{DynamicResource DialogTitleBarHeight}"
+                 with the body, or the theme's own caption band where one is asked for (98SE). In front of the
+                 address bar, because a drip of the name can hang over it. The name takes no clicks, so the bar gets them. -->
+            <Border Grid.Row="0" Panel.ZIndex="1" Height="{DynamicResource DialogTitleBarHeight}"
                     Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Grid>
                 <Grid>
