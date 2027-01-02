@@ -80,6 +80,11 @@ internal static class ReportLogoTests
             || !html.Contains("@media print,(forced-colors:active){html.theme-exposure body::before") || !html.Contains("'exposure':['#8a2d0b','0.75']")
             || !System.Text.RegularExpressions.Regex.IsMatch(html, "<path id=\"name\" style=\"fill:var\\(--lg2,#080808\\)[^>]* d=\"M\\d") || !html.Contains("html.theme-exposure .logo{--lg2:#f6ead6"))
             throw new InvalidOperationException("Every report carries Exposure's film and its name under that theme only.");
+        // As in the app: what lies on the film is nearly black without film of its own, and headings are dark on paper.
+        string exposure = Line("html.theme-exposure{--bg:");
+        if (!exposure.Contains("--pane:#080504;") || !exposure.Contains("--surface:#c2b397;") || html.Contains("theme-exposure .tablewrap::before")
+            || !html.Contains("html.theme-exposure th,html.theme-exposure th:hover{color:#150d0a}"))
+            throw new InvalidOperationException("Exposure's report has a nearly black table with dark headings on beige.");
         using (var jpeg = new MemoryStream(Convert.FromBase64String(film.Substring(film.IndexOf(',') + 1))))
         {
             var frame = System.Windows.Media.Imaging.BitmapDecoder.Create(jpeg, System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames[0];

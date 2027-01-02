@@ -315,21 +315,18 @@ namespace KillerScan.Services
                 sb.AppendLine("html.theme-trashpolka tbody tr:nth-child(even) td{background:rgba(255,255,255,.094)}html.theme-trashpolka tbody tr:hover td{background:var(--hover)}");
                 sb.AppendLine("@media print,(forced-colors:active){html.theme-trashpolka body::before,html.theme-trashpolka body::after,html.theme-trashpolka .tablewrap::before,html.theme-trashpolka .tablewrap::after{display:none}}");
             }
-            sb.AppendLine("html.theme-exposure .logo{--lg2:#f6ead6;--lg3:150}");
+            sb.AppendLine("html.theme-exposure .logo{--lg2:#f6ead6;--lg3:150}html.theme-exposure th,html.theme-exposure th:hover{color:#150d0a}");
             // Mourning's page is light with dark words and its table dark with white ones. Lavender's page is dark and its headings light.
             sb.AppendLine("html[class*=theme-mourning] td{color:#fff;--accent:#fff;--row:#fff}html.theme-mourning-purple th,html.theme-mourning-purple th:hover{color:#211c2b}");
-            // Exposure's film behind the page with the app's light on it, and fainter in the table, as on the app's screens.
+            // Exposure's film behind the page with the app's light on it. The table lies on it as a card, nearly black and without film.
             if (ReportWallpaper.GetFilm() is { } film)
             {
-                sb.AppendLine("html.theme-exposure body::before,html.theme-exposure .tablewrap::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}");
+                sb.AppendLine("html.theme-exposure body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}");
                 sb.Append("html.theme-exposure{--film:url(").Append(film).AppendLine(")}");
                 sb.Append("html.theme-exposure body::before{background:").Append(FilmLight()).AppendLine(",var(--film) top center/cover no-repeat}");
-                sb.AppendLine("html.theme-exposure .tablewrap{position:relative;isolation:isolate;clip-path:inset(0)}");
-                sb.Append("html.theme-exposure .tablewrap::before{background:var(--film) top center/cover no-repeat;opacity:")
-                  .Append(KillerScan.Controls.FilmInk.ScreenOpacity.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)).AppendLine("}");
                 // The app's table: every other row lifted by RowAltBrush.
                 sb.AppendLine("html.theme-exposure tbody tr:nth-child(even) td{background:rgba(246,234,216,.078)}html.theme-exposure tbody tr:hover td{background:var(--hover)}");
-                sb.AppendLine("@media print,(forced-colors:active){html.theme-exposure body::before,html.theme-exposure .tablewrap::before{display:none}}");
+                sb.AppendLine("@media print,(forced-colors:active){html.theme-exposure body::before{display:none}}");
             }
             sb.AppendLine("</style></head><body><div class='wrap'>");
 
@@ -516,7 +513,7 @@ namespace KillerScan.Services
             new("se98",     "#c0c0c0", "#c0c0c0", "#ffffff", "#000080", "#000000", "#404040", "#808080", "#c0c0c0"),
             // Trash Polka: Dark's surfaces on a black ground, with its blood-red ink as the accent.
             new("trashpolka","#000000", "#333333", "#3a3a3a", "#d7263d", "#f2f2f2", "#bdbdbd", "#2e2e2e", "#404040"),
-            new("exposure", FilmBackground, "#261812", "#1d120e", "#f26727", "#f6ead8", "#c9b698", "#42291f", "#3e261c"),
+            new("exposure", FilmBackground, "#c2b397", "#080504", "#f26727", "#f6ead8", "#c9b698", "#42291f", "#3e261c"),
         ];
 
         // Only the right end of the window, the accent and the row under the mouse follow Sepulchre's color.
