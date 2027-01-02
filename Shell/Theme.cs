@@ -629,9 +629,9 @@ namespace KillerScan.Shell
             [(Accent.Red, "#D7263D"), (Accent.Orange, "#EE7B22"), (Accent.Yellow, "#EED500"), (Accent.Green, "#7A9A3A"),
              (Accent.Teal, "#1E9A96"), (Accent.Blue, "#3A6FD0"), (Accent.Purple, "#8A4CC2"), (Accent.Magenta, "#E4588E")];
 
-        // Oxblood, Rust, Dark amber, Bottle green, Deep teal, Prussian blue, Aubergine, Wine.
+        // Oxblood, Rust, Yellow, Bottle green, Deep teal, Prussian blue, Aubergine, Wine.
         private static readonly (Accent Accent, string Hex)[] ExposureStripColors =
-            [(Accent.Red, "#5A070A"), (Accent.Orange, "#6A2308"), (Accent.Yellow, "#5F3805"), (Accent.Green, "#0C3A1B"),
+            [(Accent.Red, "#5A070A"), (Accent.Orange, "#6A2308"), (Accent.Yellow, "#B9A600"), (Accent.Green, "#0C3A1B"),
              (Accent.Teal, "#053E42"), (Accent.Blue, "#082A55"), (Accent.Purple, "#3E1650"), (Accent.Magenta, "#580B2E")];
 
         private static readonly (Accent Accent, string Hex)[] BruisedStripColors =
