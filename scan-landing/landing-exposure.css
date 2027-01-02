@@ -24,7 +24,7 @@ html[data-theme="exposure"][style*="#F068B0" i] {--btn: #580B2E; --sel: #422230;
 /* What is picked, in the form landing-paper.css has it for the other themes. */
 html[data-theme="exposure"][style*="#F06661" i] { --sel-top: #5A070A; --sel-foot: #520709; --sel-text: #F6EAD6; }
 html[data-theme="exposure"][style*="#F26727" i] { --sel-top: #6A2308; --sel-foot: #612008; --sel-text: #F6EAD6; }
-html[data-theme="exposure"][style*="#EAD900" i] { --sel-top: #B9A600; --sel-foot: #A79700; --sel-text: #150D0A; --sel-tint: 30%; }
+html[data-theme="exposure"][style*="#EAD900" i] { --sel-top: #B9A600; --sel-foot: #A79700; --sel-text: #150D0A; --sel-tint: 45%; }
 html[data-theme="exposure"][style*="#46B855" i] { --sel-top: #0C3A1B; --sel-foot: #0B3519; --sel-text: #F6EAD6; }
 html[data-theme="exposure"][style*="#39BDB8" i] { --sel-top: #053E42; --sel-foot: #05393D; --sel-text: #F6EAD6; }
 html[data-theme="exposure"][style*="#50A2EB" i] { --sel-top: #082A55; --sel-foot: #08264E; --sel-text: #F6EAD6; }
