@@ -5,8 +5,9 @@
 
     <sys:Double x:Key="GrainOpacity">0.24</sys:Double>
     <sys:Double x:Key="IconShadowOpacity">1.0</sys:Double>
-    <!-- Fainter than elsewhere, so selected words can be read on a card. -->
-    <sys:Double x:Key="TextSelectionOpacity">0.26</sys:Double>
+    <!-- The accent in a darker tone, solid, so selected words can be read and the selection can be seen, also on a card. -->
+    <SolidColorBrush x:Key="TextSelectionBrush" Color="#776b40" po:Freeze="True"/>
+    <sys:Double x:Key="TextSelectionOpacity">1</sys:Double>
 
     <!-- Text-stroke shadows behind button labels. -->
     <DropShadowEffect x:Key="TextStroke"     Color="Black" BlurRadius="3" ShadowDepth="0.8" Direction="270" Opacity="0.7"/>

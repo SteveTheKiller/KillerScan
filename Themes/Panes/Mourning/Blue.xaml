@@ -3,7 +3,8 @@
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- The panes of Mourning in powder blue: dark, with white words. What isn't here is as in lavender (Mourning.xaml). -->
-    <sys:Double x:Key="TextSelectionOpacity">0.18</sys:Double>
+    <SolidColorBrush x:Key="TextSelectionBrush" Color="#ae5672" po:Freeze="True"/>
+    <sys:Double x:Key="TextSelectionOpacity">1</sys:Double>
     <SolidColorBrush x:Key="TextFooter" Color="#e1edf6" po:Freeze="True"/>
     <SolidColorBrush x:Key="MenuTextBrush" Color="#f0f6fa" po:Freeze="True"/>
     <SolidColorBrush x:Key="TreeLineBrush" Color="#99ffb9cf" po:Freeze="True"/>

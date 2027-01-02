@@ -3,8 +3,9 @@
                     xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- Delirium in yellow: dark ochre to plum, with sky blue. What isn't here is as in red (Delirium.xaml). -->
-    <!-- Fainter than elsewhere, so selected words can be read on the ochre of a text box. -->
-    <sys:Double x:Key="TextSelectionOpacity">0.22</sys:Double>
+    <!-- The sky blue in a darker tone, solid, so selected words can be read and the selection can be seen on the ochre of a text box. -->
+    <SolidColorBrush x:Key="TextSelectionBrush" Color="#467091" po:Freeze="True"/>
+    <sys:Double x:Key="TextSelectionOpacity">1</sys:Double>
     <SolidColorBrush x:Key="TextFooter" Color="#cbcdc8" po:Freeze="True"/>
     <SolidColorBrush x:Key="TreeLineBrush" Color="#715777" po:Freeze="True"/>
     <SolidColorBrush x:Key="TabEdgeBrush" Color="#668ccdff" po:Freeze="True"/>
