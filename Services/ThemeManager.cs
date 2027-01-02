@@ -414,6 +414,12 @@ namespace KillerScan.Services
             // theme keeps plain backgrounds. Set before the app's tokens so an app can turn it off.
             combined["ThemeMotif"] = theme is Theme.TrashPolka or Theme.Exposure;
 
+            // What lies on a page in Exposure is nearly black with a hint of the accent: a tile, a report's card, a node of a map, a log.
+            // Before the app's tokens, whose defaults for these are another surface.
+            if (combined["FilmMotif"] is true && combined["SurfaceBrush"] is SolidColorBrush raised)
+                foreach (string card in new[] { "MonitorCellBrush", "ReportCardBrush", "TopologyNodeBrush", "WatchLogBrush" })
+                    SetIfAbsent(combined, card, Frozen(ColorContrast.Mix(Colors.Black, raised.Color, 0.22)));
+
             // The app's own values go in before the family contract, so they win over its defaults.
             AppTokens?.Invoke(combined, theme, accent);
 

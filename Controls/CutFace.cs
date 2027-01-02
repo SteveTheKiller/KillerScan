@@ -420,7 +420,7 @@ namespace KillerScan.Controls
                 double line = CutTab.Hairline(this) * BorderThickness.Top;
                 Point[] middle = Inside(corners, line / 2);
                 // The list of a dropdown floats, so it has the edges of a menu.
-                if (Joined is not null && PaneEdge.Raises(this, BorderBrush)) CutTab.DrawEdges(dc, this, corners, PaneEdge.On(this, Background));
+                if (Joined is not null && PaneEdge.Raises(this, BorderBrush)) CutTab.DrawEdges(dc, this, corners, PaneEdge.On(this, Background, BorderBrush));
                 else dc.DrawGeometry(null, new Pen(BorderBrush!, line) { LineJoin = PenLineJoin.Miter }, CutTab.Shape(middle));
                 if (Joined is CutFace { IsCut: true } field && Shows(field.BorderBrush))
                     dc.DrawLine(new Pen(field.BorderBrush!, line), middle[Above ? 3 : 0], middle[Above ? 2 : 1]);

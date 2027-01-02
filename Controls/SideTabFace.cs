@@ -237,7 +237,7 @@ namespace KillerScan.Controls
                 double w = _tab.ActualWidth, h = _tab.ActualHeight;
                 if (_tab._cut is not { } cut || !(w > 0) || !(h > 0)) return;
                 CutTab.DrawEdges(drawingContext, this, new[] { new Point(cut.StartDown, cut.StartAlong), new Point(w, 0), new Point(w, h), new Point(cut.EndDown, h + cut.EndAlong) },
-                    PaneEdge.On(this, GetValue(FillProperty) as Brush), openRight: true);
+                    PaneEdge.On(this, GetValue(FillProperty) as Brush, TryFindResource("PaneBorderBrush") as Brush), openRight: true);
             }
         }
 

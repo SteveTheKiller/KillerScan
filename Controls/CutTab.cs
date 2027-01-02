@@ -695,7 +695,7 @@ namespace KillerScan.Controls
             if (wide > 0 && high > 0) pane.SetValue(SizeProperty, new Size(wide, high));
             else if (pane.GetValue(SizeProperty) is Size last) (wide, high) = (last.Width, last.Height);
             bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
-            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.GetValue(SidesProperty) is Thickness sides ? sides : new Thickness(1), pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush), LightOver(pane)) : line);
+            pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.GetValue(SidesProperty) is Thickness sides ? sides : new Thickness(1), pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush, line), LightOver(pane)) : line);
         }
 
         /// <summary>Where the light at the right edge of Exposure's window covers a pane's line and its shadow, in the pane's units: they begin to
@@ -773,16 +773,32 @@ namespace KillerScan.Controls
         internal static bool Raises(FrameworkElement on, Brush? line) => line is not null && on.TryFindResource("CutPaper") is true
             && Lines.Any(key => on.TryFindResource(key) is { } idle && (ReferenceEquals(line, idle) || line is SolidColorBrush a && idle is SolidColorBrush b && a.Color == b.Color));
 
-        /// <summary>The two colors of a pane's edges, or a tool bar's (IsBar), on this fill. Artwork has no color of its own and counts as the face it is drawn on.</summary>
-        internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill)
+        /// <summary>The two colors of a pane's edges, or a tool bar's (IsBar), on this fill. Artwork has no color of its own and counts as the face it is drawn on.
+        /// In Exposure the light edge of a pane and of its open tab, whose <paramref name="line"/> is the pane's, has a touch of the accent
+        /// and is as bright as without it.</summary>
+        internal static (Color Light, Color Dark) On(FrameworkElement on, Brush? fill, Brush? line = null)
+        {
+            var (light, dark, face, strength) = Plain(on, fill);
+            if (line is null || GetIsBar(on) || on.TryFindResource("FilmMotif") is not true || !ReferenceEquals(line, on.TryFindResource("PaneBorderBrush"))
+                || ColorContrast.Middle(on.TryFindResource("PrimaryBrush")) is not { A: 255 } accent) return (light, dark);
+            static double Bright(Color c) => 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B;
+            // Over the pane, white this strong is as bright as a gray of 187 that is a little stronger, and a gray can take a color.
+            const double gray = 187, touch = 0.38;
+            double of = Bright(accent), part = strength * (255 - Bright(face)) / (gray - Bright(face));
+            byte Part(byte from, double by) => (byte)Math.Round(Math.Max(0, Math.Min(255, from + by)));
+            return (light.A < 255 ? Color.FromArgb((byte)Math.Round(255 * Math.Min(1, part)), Part(187, touch * (accent.R - of)), Part(187, touch * (accent.G - of)), Part(187, touch * (accent.B - of)))
+                : Color.FromRgb(Part(light.R, part * touch * (accent.R - of)), Part(light.G, part * touch * (accent.G - of)), Part(light.B, part * touch * (accent.B - of))), dark);
+        }
+
+        private static (Color Light, Color Dark, Color Face, double Strength) Plain(FrameworkElement on, Brush? fill)
         {
             bool bare = !CutTab.Shows(fill);
             Color face = ColorContrast.Middle(fill);
             if (!bare && face.A == 0 && InkedOn?.Invoke(on) is { } key) face = ColorContrast.Middle(on.TryFindResource(key));
             if (bare || face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
             var (light, dark) = GetIsBar(on) ? CutShape.Strength(ColorContrast.Lightness(face)) : CutShape.PaneStrength(ColorContrast.Lightness(face));
-            return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))
-                : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark));
+            return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0), face, light)
+                : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark), face, light);
         }
     }
 }

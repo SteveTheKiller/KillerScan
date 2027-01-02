@@ -14,7 +14,7 @@ namespace KillerScan.Controls
     /// and controls of a footer. It shows in the free space between them. Where there is too little of that, there is no film.
     /// <para>It goes by where the controls really are, so an app marks nothing and a narrow window is right too. ThemeMotif asks for
     /// it again when the layout has changed and lays it over the film.</para>
-    /// <para>A main window's title bar has the print of a film's rim there instead of holes, where it asks for it.</para>
+    /// <para>A footer has the print of a film's rim there instead of holes, and so has a main window's title bar that asks for it.</para>
     /// <para>A sidebar has a row of film holes along the page, and that shows only where nothing is read or clicked too.</para>
     /// </summary>
     internal sealed class FilmCalm
@@ -36,7 +36,7 @@ namespace KillerScan.Controls
         /// <summary>The film's print beside the row, which stands sideways.</summary>
         private readonly record struct Words(string Text, double X, double Y);
 
-        /// <summary>A piece of the print in a main window's title bar: the film's name, a frame's number or a barcode. It is as strong as the
+        /// <summary>A piece of the print in a title bar or a footer: the film's name, a frame's number or a barcode. It is as strong as the
         /// film is where the piece is weakest, so a fade never cuts one.</summary>
         private readonly record struct Mark(string? Text, int Frame, bool Arrow, double X, double Strength);
 
@@ -51,8 +51,11 @@ namespace KillerScan.Controls
         /// <summary>How high the film's upper edge is: that of the title bar with the print, which grows with the app's size.</summary>
         internal double Upper { get; }
 
-        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print, List<Mark> marks, double? printed) =>
-            (Stretches, _runs, _print, _marks, HasPrint, Upper) = (stretches, runs, print, marks, printed is not null, printed ?? FilmInk.UpperEdgeHeight);
+        // How large the print is, and the middle of its line from the top of the bar.
+        private readonly double _size, _line;
+
+        private FilmCalm(List<Stretch> stretches, List<Run> runs, List<Words> print, List<Mark> marks, double? printed, double size, double line) =>
+            (Stretches, _runs, _print, _marks, HasPrint, Upper, _size, _line) = (stretches, runs, print, marks, printed is not null, printed ?? FilmInk.UpperEdgeHeight, size, line);
 
         /// <summary>The steps of the fade, from nothing to dark.</summary>
         internal static readonly (double At, double Alpha)[] Steps = Enumerable.Range(0, 9).Select(i => (i / 8.0, Dark * (i / 8.0) * (i / 8.0) * (3 - 2 * (i / 8.0)))).ToArray();
@@ -62,7 +65,9 @@ namespace KillerScan.Controls
         internal static FilmCalm In(FrameworkElement root, bool footer, FilmCalm? before)
         {
             double? printed = footer ? null : BarWithPrint(root);
-            double wide = root.ActualWidth, high = footer ? root.ActualHeight : printed ?? FilmInk.UpperEdgeHeight, size = high / FilmInk.UpperEdgeHeight;
+            double wide = root.ActualWidth, high = footer ? root.ActualHeight : printed ?? FilmInk.UpperEdgeHeight;
+            // A footer is lower than a title bar, and smaller letters couldn't be read there.
+            double size = Math.Max(footer ? 1 : 0, high / FilmInk.UpperEdgeHeight);
             var things = new List<Rect>();
             var buttons = new List<Rect>();
             // What is read or clicked where the sidebar's row of holes and its print would be, and the rows of a list there. The holes show
@@ -77,7 +82,7 @@ namespace KillerScan.Controls
             var all = new List<Stretch>();
             Bar(things, 0, high);
             var marks = new List<Mark>();
-            if (printed is not null) Marks();
+            if (footer || printed is not null) Marks();
             // Each row of a toolbar's buttons. Their icons are small, so they need no more than a little room around them.
             foreach (var row in buttons.GroupBy(b => Math.Round((b.Y + b.Height / 2) / 8)).Where(r => r.Count() >= Row))
                 Bar(row, Math.Max(high, row.Min(b => b.Top) - 4), row.Max(b => b.Bottom) + 4);
@@ -85,8 +90,8 @@ namespace KillerScan.Controls
             var print = new List<Words>();
             if (page is { } side) Holes(side.Edge, side.Way, side.Top);
             if (before is not null && before.Stretches.SequenceEqual(all) && before._runs.SequenceEqual(runs) && before._print.SequenceEqual(print)
-                && before.HasPrint == printed is not null && before.Upper == (printed ?? before.Upper) && before._marks.SequenceEqual(marks)) return before;
-            return new FilmCalm(all, runs, print, marks, printed);
+                && before.HasPrint == printed is not null && before.Upper == (printed ?? before.Upper) && before._line == high / 2 && before._marks.SequenceEqual(marks)) return before;
+            return new FilmCalm(all, runs, print, marks, printed, size, high / 2);
 
             void Marks()
             {
@@ -102,9 +107,20 @@ namespace KillerScan.Controls
                     // From one dark stretch to the next. The pieces begin where the film is nearly clear again.
                     double from = i == 0 ? 16 : dark[i - 1].Behind.Right + 0.75 * dark[i - 1].Right, to = i == dark.Count ? wide - FilmInk.LeakWide - 10 : dark[i].Behind.Left - 0.75 * dark[i].Left;
                     if (i < dark.Count && dark[i].Behind.Left <= 0 || i > 0 && dark[i - 1].Behind.Right >= wide) continue;
-                    // Where not even one group has room, the number with its arrow stands alone in the middle.
+                    // Where not even one group has room, the number with its arrow stands alone in the middle. In a footer that is the film's
+                    // name, with the number if that has room too, and nothing stands there without the name.
                     if (to - from < (BarsAt + BarsWide) * size)
                     {
+                        if (footer)
+                        {
+                            double name = WideOf(Film, FilmSize) * size, both = (NumberAt + WideOf(Number(group), NumberSize)) * size, free = to - from;
+                            if (free < name) continue;
+                            double x = (from + to - (free < both ? name : both)) / 2;
+                            Put(Film, false, x, name);
+                            if (free >= both) Put(Number(group), true, x + ArrowAt * size, both - ArrowAt * size);
+                            group++;
+                            continue;
+                        }
                         double number = (NumberAt - ArrowAt + WideOf(Number(group), NumberSize)) * size;
                         if (to - from >= number) Put(Number(group), true, (from + to - number) / 2, number);
                         group++;
@@ -161,7 +177,8 @@ namespace KillerScan.Controls
                     var (from, to) = spans[i];
                     if (from < 2 * Least) from = 0;
                     if (wide - to < 2 * Least) to = wide;
-                    double Soft(double free) => Math.Max(Least, Math.Min(Most, free / 3));
+                    // In a footer the fades are short where a whole group of the print wouldn't fit between the long ones.
+                    double Soft(double free) => Math.Max(Least, Math.Min(Most, free / 3)) is var far && footer && free - 1.5 * far < (BarsAt + BarsWide) * size ? Least : far;
                     double left = from == 0 ? 0 : Soft(from - (i > 0 ? spans[i - 1].To : 0)), right = to == wide ? 0 : Soft((i < spans.Count - 1 ? spans[i + 1].From : wide) - to);
                     all.Add(new Stretch(new Rect(from, top, Math.Max(0, to - from), Math.Max(0, bottom - top)), left, right));
                 }
@@ -225,7 +242,7 @@ namespace KillerScan.Controls
             return null;
         }
 
-        // ---- The print in the title bar --------------------------------------------------------------------------------------
+        // ---- The print in the title bar and the footer ----------------------------------------------------------------------
 
         // The film's name, the arrow with the frame's number and the barcode: where each begins in its group, and how far apart groups are.
         private const string Film = "KILLER 400";
@@ -246,8 +263,7 @@ namespace KillerScan.Controls
         internal DrawingGroup? Print(Color fill)
         {
             if (_marks.Count == 0) return null;
-            const double middle = FilmInk.UpperEdgeHeight / 2;
-            double size = Upper / FilmInk.UpperEdgeHeight;
+            double size = _size, middle = _line / size;
             var group = new DrawingGroup();
             using (var dc = group.Open())
                 foreach (var (text, frame, arrow, place, strength) in _marks)

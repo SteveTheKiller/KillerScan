@@ -150,7 +150,7 @@ namespace KillerScan.Controls
                 around[last] += (around[last] - around[last - 1]) * (more / (around[last].Y - around[last - 1].Y));
                 _turned = Turned();
                 dc.PushClip(new RectangleGeometry(new Rect(around.Min(p => p.X) - 1, -line, around.Max(p => p.X) - around.Min(p => p.X) + 2, foot + line)));
-                if (raised) CutTab.DrawLeaning(dc, this, around, PaneEdge.On(this, Background), lean.Amount);
+                if (raised) CutTab.DrawLeaning(dc, this, around, PaneEdge.On(this, Background, edge), lean.Amount);
                 else dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Bevel }, CutTab.Line(CutTab.Inside(around, half)));
                 dc.Pop();
                 return;
@@ -162,7 +162,7 @@ namespace KillerScan.Controls
             dc.PushClip(new RectangleGeometry(new Rect(-3 * CutTab.Hang, -line, w + 6 * CutTab.Hang, foot + line)));
             _turned = Turned();
             // As its pane, which it is one piece with. The edge along its foot lies below the clip.
-            if (raised) CutTab.DrawEdges(dc, this, new[] { startFar, endFar, end, start }, PaneEdge.On(this, Background), _turned.Flipped);
+            if (raised) CutTab.DrawEdges(dc, this, new[] { startFar, endFar, end, start }, PaneEdge.On(this, Background, edge), _turned.Flipped);
             else dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter }, CutTab.Line(start, startFar, endFar, end));
             dc.Pop();
         }

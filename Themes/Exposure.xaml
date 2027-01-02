@@ -60,6 +60,9 @@
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#F6EAD8" po:Freeze="True"/>
     <!-- Headings of tables and the second kind of button: warm paper. -->
     <SolidColorBrush x:Key="SecondaryGrayBrush"  Color="#C2B397" po:Freeze="True"/>
+    <!-- A heading and the open tab's name stand on a stroke of the same paper, with dark letters, in every accent. -->
+    <SolidColorBrush x:Key="TabMarkerBrush"      Color="#C2B397" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TabMarkerLetterBrush" Color="#150D0A" po:Freeze="True"/>
 
     <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#1A100C" po:Freeze="True"/>
     <SolidColorBrush x:Key="MenuBorderBrush"     Color="#42291F" po:Freeze="True"/>

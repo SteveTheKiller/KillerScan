@@ -282,6 +282,8 @@ public sealed class ThemeMotif : AvaloniaObject
             Over(Sink(0, 1), new Rect(behind.X - left, behind.Y, left, behind.Height));
             Over(Sink(1, 0), new Rect(behind.Right, behind.Y, right, behind.Height));
         }
+        // The footer's print is as strong as its piece says, and lies on all that.
+        if (seed == FilmInk.EdgeSeed && calm?.Print(accent) is { } below) all.Children.Add(below);
         foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high, calm?.Upper ?? FilmInk.UpperEdgeHeight))
         {
             // Only what is in the window, so nothing of it comes back mirrored at the edge.

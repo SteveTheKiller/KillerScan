@@ -8,8 +8,8 @@ namespace KillerScan.Controls
 {
     /// <summary>
     /// Exposure's artwork: a damaged strip of film. Scratches along the film, dust, hairs, peeling emulsion, a taped splice, a strip
-    /// of negatives and a small hole where the film melted. Its edges are behind the title bar and the footer: sprocket holes,
-    /// some of them torn, and the edge print. TrashPolkaInk hands these seeds on to here, so the pictures are built, kept, pinned
+    /// of negatives and a small hole where the film melted. Its edges are behind the title bar, with sprocket holes, some of
+    /// them torn, and behind the footer, where FilmCalm prints on them. TrashPolkaInk hands these seeds on to here, so the pictures are built, kept, pinned
     /// and released the way Trash Polka's are, and the types are the few that the phones draw with too (Screens/Kit/InkCanvas.cs).
     /// Words lie right on it, so no mark is brighter than <see cref="Cap"/>, where the theme's quiet words still have 4.5 to 1. What
     /// glows is told by its color and not by its brightness.
@@ -23,7 +23,7 @@ namespace KillerScan.Controls
     internal static class FilmInk
     {
         /// <summary>The window and its panes, the cards and menus, and the lower edge.</summary>
-        internal const int WindowSeed = 170, CardSeed = 171, EdgeSeed = 172;
+        internal const int WindowSeed = 170, CardSeed = 171, EdgeSeed = 173;   // 172 was the lower edge with holes, which may still be in the cache on disk
         internal static readonly int[] Seeds = [WindowSeed, CardSeed, EdgeSeed];
 
         /// <summary>The window shows its film in full, and a pane less of it, the same on every list and page. The damage is as strong everywhere.</summary>
@@ -561,30 +561,14 @@ namespace KillerScan.Controls
             {
                 _light = EdgeLight;
                 dc.DrawRectangle(Fill(Color.FromRgb(0x18, 0x14, 0x10), 1, 1), null, Box(0, 0, wide, UpperEdgeHeight));
-                Sprockets(UpperEdgeHeight, 8.5, 24, 17, 41, up: true);
+                Sprockets(8.5, 24, 17, 41);
                 _light = Light;
             }
 
-            // Behind the footer, which is 24 high: the holes, and under them the print.
-            private void LowerEdge()
-            {
-                dc.DrawRectangle(Fill(Edge, 1, 1), null, Box(0, 0, wide, high));
-                Sprockets(24, 2.5, 17, 11, 29, up: false);
-                int frame = 23;
-                for (double x = 0; x < wide; x += 1452, frame += 2)
-                {
-                    Print(x + 16, ">" + frame);
-                    Print(x + 210, "KILLER 400");
-                    Print(x + 400, ">" + frame + "A");
-                    Bars(x + 560);
-                    Print(x + 790, "SAFETY FILM");
-                    Print(x + 1050, ">" + (frame + 1));
-                    Bars(x + 1160);
-                    Print(x + 1346, ">" + (frame + 1) + "A");
-                }
-            }
+            // Behind the footer: the film alone. Its print goes by where the footer's words are (FilmCalm).
+            private void LowerEdge() => dc.DrawRectangle(Fill(Edge, 1, 1), null, Box(0, 0, wide, high));
 
-            private void Sprockets(double band, double top, double w, double h, double step, bool up)
+            private void Sprockets(double top, double w, double h, double step)
             {
                 Brush hole = Fill(Hole, 1, 1);
                 Pen rim = Line(Color.FromRgb(0xF0, 0xC2, 0x7A), 0.045, 0.75, 1), crack = Line(Color.FromRgb(0xF0, 0xC2, 0x7A), Cap, 0.9, 1);
@@ -595,8 +579,8 @@ namespace KillerScan.Controls
                     {
                         // Ripped open to the edge of the film.
                         torn = _r.Next(9, 14);
-                        double edge = up ? 0 : band, inner = up ? top + h * 0.72 : top + h * 0.28;
-                        var rip = new[] { At(x - 3, edge), At(x + w * 0.22, inner), At(x + w * 0.5, inner + (up ? 2 : -2)), At(x + w * 0.8, inner), At(x + w + 4, edge) };
+                        double inner = top + h * 0.72;
+                        var rip = new[] { At(x - 3, 0), At(x + w * 0.22, inner), At(x + w * 0.5, inner + 2), At(x + w * 0.8, inner), At(x + w + 4, 0) };
                         dc.DrawGeometry(Fill(Color.FromRgb(0x6A, 0x58, 0x4A), 0.024, 1), null, Shape(rip));
                         for (int i = 1; i < rip.Length; i++) dc.DrawLine(crack, rip[i - 1], rip[i]);
                         continue;
@@ -604,7 +588,7 @@ namespace KillerScan.Controls
                     dc.DrawGeometry(hole, rim, Rounded(x, top, w, h, Math.Min(5, h / 3)));
                     if (R(0, 1) < 0.12)
                     {
-                        Point corner = At(x + w - 1, up ? top : top + h), middle = At(x + w + 4, up ? top - 3 : top + h + 1.5), end = At(x + w + R(8, 12), up ? top - 1 : top + h + 2.5);
+                        Point corner = At(x + w - 1, top), middle = At(x + w + 4, top - 3), end = At(x + w + R(8, 12), top - 1);
                         dc.DrawLine(crack, corner, middle);
                         dc.DrawLine(crack, middle, end);
                     }
@@ -620,14 +604,6 @@ namespace KillerScan.Controls
                 ['L'] = "1010101010101F", ['M'] = "111B1515111111", ['R'] = "1E11111E141211", ['S'] = "0F10100E01011E", ['T'] = "1F040404040404",
                 ['Y'] = "11110A04040404", ['>'] = "00101C1F1C1000",
             };
-
-            private const double PrintTop = 15.5;
-
-            private void Print(double x, string words)
-            {
-                Brush ink = Fill(Amber, Cap, 1);
-                foreach (var (along, down, far) in Dots(words)) dc.DrawRectangle(ink, null, Box(x + along, PrintTop + down, far, 1));
-            }
 
             /// <summary>The dots of the film's print, 7 rows high. Dots side by side are one piece, so no seam shows between them.</summary>
             internal static IEnumerable<(int Along, int Down, int Far)> Dots(string words)
@@ -650,17 +626,6 @@ namespace KillerScan.Controls
                         }
                     }
                     x += letter == '>' ? 11 : 7;
-                }
-            }
-
-            // No product's number: the widths are made up.
-            private void Bars(double x)
-            {
-                Brush ink = Fill(Amber, Cap, 1);
-                foreach (int bar in new[] { 2, 2, 6, 2, 2, 6, 4, 2, 4, 2, 4, 2, 4, 2, 4, 4, 4 })
-                {
-                    dc.DrawRectangle(ink, null, Box(x, PrintTop, bar, 7));
-                    x += bar + (bar == 6 ? 4 : 3);
                 }
             }
 

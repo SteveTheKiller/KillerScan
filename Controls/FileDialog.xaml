@@ -234,12 +234,19 @@
 
         <!-- The caption row, matching DialogFrame.BuildTitleBar (every other dialog): no
              TitleBarPadding, and the close vertically centered at the right. The AppMark around it
-             stands DialogTitleBarPadding in, as in every other dialog. -->
+             stands DialogTitleBarPadding in, as in every other dialog. 98SE has 1 there, and this window's
+             name stands 4 in, so the row adds 3. -->
         <Style x:Key="PickerTitleRow" TargetType="StackPanel">
             <Setter Property="Orientation" Value="Horizontal"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <!-- Stretch: the icon is pinned to TitleIconMargin's top, the text centers in the band. -->
             <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="Margin" Value="0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, ElementName=RootBorder}" Value="True">
+                    <Setter Property="Margin" Value="3,0,0,0"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
         <!-- The pane's raised edges (PaneEdge), as the main window's panes have, then 98SE's
              four-layer sunken edge. The bevel thicknesses are zero on the flat themes, so only

@@ -867,7 +867,7 @@ namespace KillerScan.Controls
             if (part == MotifPart.Window && GetSecondPane(element)) part = MotifPart.Split;
             bool film = element.TryFindResource("FilmMotif") is true, edge = film && GetBaseBrush(element) == "FooterBackgroundBrush";
             if (edge) part = MotifPart.Popup;
-            if (part == MotifPart.None || element.TryFindResource("ThemeMotif") is not true || film && IsButtonFace(element)
+            if (part == MotifPart.None || element.TryFindResource("ThemeMotif") is not true || film && (IsButtonFace(element) || GetCell(element))   // Exposure's buttons are solid, and so is what lies on a page
                 || KillerFamily.Accessibility.HighContrastResources.GetIsActive(element) || SystemParameters.HighContrast
                 || element.TryFindResource(GetMotifBrush(element) ?? GetBaseBrush(element)) is not SolidColorBrush baseBrush
                 || element.TryFindResource(film ? "PrimaryFillBaseBrush" : "PrimaryBrush") is not SolidColorBrush accent   // the film is tinted with the dark one
@@ -1023,6 +1023,8 @@ namespace KillerScan.Controls
                     if (left > 0) all.Children.Add(Over(Sink(0, 1), new Rect(behind.Left - left, behind.Top, left, behind.Height)));
                     if (right > 0) all.Children.Add(Over(Sink(1, 0), new Rect(behind.Right, behind.Top, right, behind.Height)));
                 }
+            // The footer's print is as strong as its piece says, and lies on all that.
+            if (seed == FilmInk.EdgeSeed && calm?.Print(accent) is { } words) all.Children.Add(words);
             var broken = new DrawingGroup { Opacity = damage, ClipGeometry = new RectangleGeometry(new Rect(window)) };
             foreach (var part in seed == FilmInk.EdgeSeed ? FilmInk.DamageBelow(wide, high) : FilmInk.Damage(wide, high, calm?.Upper ?? FilmInk.UpperEdgeHeight))
             {

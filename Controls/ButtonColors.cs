@@ -66,10 +66,10 @@ internal static class InkTheme
     }
 
     // The ink of the open tab's stroke: Light's own, Trash Polka's heading ink, elsewhere the accent. Light writes on it in its
-    // own dark color, the others in black or white, whichever reads better. 98SE has no stroke.
+    // own dark color, the others in black or white, whichever reads better. Exposure's is its paper, which it names itself. 98SE has no stroke.
     private static void TabStroke(ResourceDictionary theme, bool classic)
     {
-        if (classic || (theme["MarkerBrush"] ?? theme["HeadingMarkerBrush"] ?? theme["PrimaryBrush"]) is not SolidColorBrush stroke) return;
+        if (classic || theme["FilmMotif"] is true ||(theme["MarkerBrush"] ?? theme["HeadingMarkerBrush"] ?? theme["PrimaryBrush"]) is not SolidColorBrush stroke) return;
         theme["TabMarkerBrush"] = stroke;
     }
 
@@ -81,7 +81,7 @@ internal static class InkTheme
         theme["PlainCaptions"] = classic && !high;
         theme["TabMarkerTextBrush"] = classic || high || theme["MarkerBrush"] is SolidColorBrush || theme["TabMarkerBrush"] is not SolidColorBrush stroke
             ? theme["TextBrush"]
-            : theme["WordmarkNameBrush"] is SolidColorBrush name ? name   // Exposure's strokes are dark, and everything on one has the letters of the app's name
+            : theme["TabMarkerLetterBrush"] is SolidColorBrush own ? own   // Exposure's letters on its paper
             : ColorContrast.Contrast(Colors.Black, stroke.Color) >= ColorContrast.Contrast(Colors.White, stroke.Color) ? Brushes.Black : Brushes.White;
     }
 
@@ -345,9 +345,9 @@ internal static class CutButtons
         // The words on a switch that the piece isn't on: quieter than the text, and still easy to read on the track.
         Same("SlideTextBrush", "MutedTextBrush");
         // The track has a pane's color. On light paper that is lighter than the window, and its edge was the darkest line around, so there it
-        // is a little darker than the window and has the soft edge of a card.
+        // is a little darker than the window and has the soft edge of a card. In Exposure it is as dark as a field.
         bool paper = !classic && Opaque(theme["PaneBrush"]) is { Length: > 0 } pane && ColorContrast.Lightness(pane[0]) > 50;
-        Same("SlideTrackBrush", paper ? "CardBorderBrush" : "PaneBrush");
+        Same("SlideTrackBrush", paper ? "CardBorderBrush" : theme["FilmMotif"] is true ? "TextFieldBrush" : "PaneBrush");
         Same("SlideEdgeBrush", paper ? "AppBorderBrush" : "InputBorderBrush");
         if (!classic && theme["MutedTextBrush"] is SolidColorBrush { Color: var muted } && Opaque(theme[paper ? "SlideTrackBrush" : "TextFieldBrush"]) is { Length: > 0 } track)
             theme["SlideTextBrush"] = Frozen(ColorContrast.ReadableOn(muted, track[0], 4.6));
