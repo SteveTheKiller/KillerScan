@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [2.1.0] - 2027-01-02
 
-2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, has a new look, and speaks Dutch and Thai.
+2.1.0 shows who is logged in on each Windows PC, saves your scans and speed tests from the start, has a new look, and is translated into Dutch and Thai.
 
 ### Fixed
 - The "Saved scans" Location from an older version no longer deletes itself, with its history and device names, when its last saved scan is moved or deleted.
