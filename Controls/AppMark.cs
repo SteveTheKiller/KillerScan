@@ -222,8 +222,8 @@ namespace KillerScan.Controls
             return Math.Min(free, Math.Max(1, Math.Round(Above * display)) / display + Math.Max(0, main - body) / 2);
         }
 
-        /// <summary>How far down the piece reaches in a dialog's title bar this tall, with what hangs out of it. 0 where there is no piece.</summary>
-        internal double FootIn(double bar) => HasPiece && Mark is { } art ? Top(bar, Body(art).Height) + Border(art, Shows).Height * Scale : 0;
+        /// <summary>How far down the piece's letters reach in a dialog's title bar this tall. A drip may hang lower. 0 where there is no piece.</summary>
+        internal double LettersEndIn(double bar) => HasPiece && Mark is { } art ? Top(bar, Body(art).Height) + (art.Baseline - Border(art, Shows).Y) * Scale : 0;
 
         private IEnumerable<FrameworkElement> Own() => Children.OfType<FrameworkElement>().Where(c => !ReferenceEquals(c, _piece));
 

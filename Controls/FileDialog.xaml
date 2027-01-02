@@ -398,7 +398,7 @@
             <!-- 16 at the sides like every other dialog body; only the two panes below keep the 4 px
                  window gutter. The app's icon ends 3 px from the title bar's foot, so 5 above leaves 8 between
                  it and this row. Where the icon and the name are one piece, MakeRoomUnderName measures the 8 from
-                 its lowest drip. A Win98 caption band (98SE) has its text inside it, so the row takes the 8 itself. -->
+                 its letters. A Win98 caption band (98SE) has its text inside it, so the row takes the 8 itself. -->
             <Grid x:Name="PathRow" Grid.Row="2">
                 <Grid.Style>
                     <Style TargetType="Grid">
