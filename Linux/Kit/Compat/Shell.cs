@@ -471,6 +471,16 @@ public class DrawnBorder : PeeredDecorator, Avalonia.Rendering.ICustomHitTest
         all = OnWholeRows(all, _rowsAt = ToDevice());
         if (Background != null) dc.DrawRectangle(Background, null, all.Deflate(b));
         if (BorderBrush == null) return;
+        if (BorderBrush is ITileBrush)
+        {
+            // A picture of the whole frame, as PaneEdge makes it in Exposure. Drawn one side at a time, all of it would be squeezed into each.
+            _on.DrawGeometry(BorderBrush, null, new Avalonia.Media.GeometryGroup
+            {
+                FillRule = Avalonia.Media.FillRule.EvenOdd,
+                Children = { new Avalonia.Media.RectangleGeometry(all), new Avalonia.Media.RectangleGeometry(all.Deflate(b)) },
+            });
+            return;
+        }
         if (b.Left > 0) dc.DrawRectangle(BorderBrush, null, new Rect(0, all.Y, b.Left, all.Height));
         if (b.Right > 0) dc.DrawRectangle(BorderBrush, null, new Rect(all.Width - b.Right, all.Y, b.Right, all.Height));
         if (b.Top > 0) dc.DrawRectangle(BorderBrush, null, new Rect(0, all.Y, all.Width, b.Top));
