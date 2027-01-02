@@ -7,6 +7,8 @@
          its own, and the values of its dark panes are in Panes/Mourning. -->
     <sys:Double x:Key="GrainOpacity">0.24</sys:Double>
     <sys:Double x:Key="IconShadowOpacity">0.9</sys:Double>
+    <!-- Faint enough that selected white words can be read right on a pane or on the window, which are lighter than a text box. -->
+    <sys:Double x:Key="TextSelectionOpacity">0.13</sys:Double>
 
     <!-- Text-stroke shadows behind button labels. -->
     <DropShadowEffect x:Key="TextStroke"     Color="Black" BlurRadius="3" ShadowDepth="0.8" Direction="270" Opacity="0.7"/>
