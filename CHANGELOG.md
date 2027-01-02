@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Linux, the terminal colors ports, unanswered traceroute steps and the interface part of an IPv6 address, as on Windows.
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
 - A topology map saved as a web page shows device names in the app's font instead of Times.
+- In the file window, the address bar no longer touches the title bar.
 
 ### Changed
 - Locations are called Places, and everybody starts in "My network", which saves every scan, with "Scan without saving" in the same list. The command line and the PowerShell module say `places` and `place` too, and the old names still work.

@@ -423,8 +423,9 @@ namespace KillerScan.Controls
                 System.Runtime.InteropServices.Marshal.StructureToPtr(change, details, false);
                 return IntPtr.Zero;
             });
-            // It is there already, so it goes to its place now. The fade has not begun to show it.
-            SetWindowPos(source.Handle, IntPtr.Zero, 0, 0, 0, 0, NoSize | NoZOrder | NoActivate);
+            // It is there already, so it goes to its place now. The fade has not begun to show it. One without a place of its own stays.
+            if (PlaceOnScreen(flyout, source) is { } place)
+                SetWindowPos(source.Handle, IntPtr.Zero, (int)Math.Round(place.X), (int)Math.Round(place.Y), 0, 0, NoSize | NoZOrder | NoActivate);
         }
 
         /// <summary>Where a flyout's own rule has its window, in the screen's pixels, with its card kept on the screen.</summary>
@@ -436,9 +437,10 @@ namespace KillerScan.Controls
             if ((menu?.CustomPopupPlacementCallback ?? popup?.CustomPopupPlacementCallback) is not { } rule) return null;
             if ((menu?.PlacementTarget ?? popup?.PlacementTarget) is not FrameworkElement target || PresentationSource.FromVisual(target) == null) return null;
             if ((menu ?? popup?.Child as FrameworkElement) is not { } shown || source.RootVisual is not FrameworkElement root || source.CompositionTarget is not { } drawn) return null;
-            if ((menu != null ? menu.Template?.FindName("MenuRoot", menu) as FrameworkElement : shown) is not { } card || !card.IsDescendantOf(root)) return null;
+            if (!shown.IsDescendantOf(root)) return null;
 
-            Rect Device(FrameworkElement part) => Rect.Transform(part.TransformToAncestor(root).TransformBounds(new Rect(part.RenderSize)), drawn.TransformToDevice);
+            Rect Inside(FrameworkElement part, Rect of) => Rect.Transform(part.TransformToAncestor(root).TransformBounds(of), drawn.TransformToDevice);
+            Rect Device(FrameworkElement part) => Inside(part, new Rect(part.RenderSize));
             Point origin = target.PointToScreen(new Point());
             Point end = target.PointToScreen(new Point(target.RenderSize.Width, target.RenderSize.Height));
             var size = new Size(Math.Abs(end.X - origin.X), Math.Abs(end.Y - origin.Y));
@@ -450,7 +452,11 @@ namespace KillerScan.Controls
             var info = new ScreenInfo { Size = System.Runtime.InteropServices.Marshal.SizeOf<ScreenInfo>() };
             if (!GetMonitorInfo(MonitorFromRect(ref on, NearestScreen), ref info)) return place;
             ScreenRect screen = menu != null ? info.Work : info.Whole;   // as WPF has it: a menu stays clear of the taskbar
-            Rect face = Device(card);
+            // The card. A menu with a template of the app's own doesn't name it, and there the placement takes the family's halo off too.
+            Thickness halo = DefaultCardHalo;
+            Rect face = menu == null ? Device(shown)
+                : menu.Template?.FindName("MenuRoot", menu) is FrameworkElement card ? Device(card)
+                : Inside(menu, new Rect(halo.Left, halo.Top, Math.Max(0, menu.RenderSize.Width - halo.Left - halo.Right), Math.Max(0, menu.RenderSize.Height - halo.Top - halo.Bottom)));
             return new Point(
                 Math.Max(screen.Left - face.Left, Math.Min(place.X, screen.Right - face.Right)),
                 Math.Max(screen.Top - face.Top, Math.Min(place.Y, screen.Bottom - face.Bottom)));
